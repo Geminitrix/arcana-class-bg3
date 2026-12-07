@@ -13,3 +13,11 @@ reduction 2 / 3 / 4 (LH83). Written: 10 files in `25`, the report `22.05/2026-12
 
 **Next:** the Lionheart's id table in taxonomy v2 (OR-59) for the Owner's review; then the Stats straight into the
 mod under `[fechado] ARC-0009`.
+
+**Later the same day — ids and stage 4.** The Owner approved the ids (LH84, DESIGN §12.5). Stage 4 written:
+`55/SPEC_ARC-0009.md` (17 features in implementation order, Stats / Osiris fields with vanilla anchors, probes P1–P16 with
+plan B, the level grants) and `61.02/Lionheart/QA_ARC-0009.md` (ready, 123 tests level by level). No TOOLKIT file (the
+Owner's choice, OR-3 in the ticket log).
+
+**Next:** the Owner's OK on the new ids the SPEC proposes (Pounce, Second Edge, the Throw landing), then the
+build under `[fechado] ARC-0009`.

@@ -6,7 +6,7 @@ state: synced
 
 # 🦁 The Lionheart — VIII · Strength · Aspect of Courage
 
-**Designed, not built** (work flow stage 3: design approved by the Owner and balance pass approved, 2026-12-07; ARC-0009). Frontline
+**Designed, not built** (work flow stage 4: design and balance pass approved, build kit ready — `SPEC_ARC-0009`, `QA_ARC-0009` — 2026-12-07; ARC-0009). Frontline
 duellist: the enemy with the highest maximum HP is the **Villain**; standing in its reach builds **Courage**, spent by
 cards with a price; every card has a **Lion** side (steel, damage) and a **Maiden** side (open hands, control). Casts with
 INT, secondary STR. Design: `21.04/Lionheart/DESIGN.md`; progression as designed: `21.03/Lionheart.md`.

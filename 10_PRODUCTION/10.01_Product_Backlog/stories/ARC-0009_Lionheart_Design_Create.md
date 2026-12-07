@@ -39,7 +39,7 @@ pushes with this ticket's id first in every commit message, and updates:
 | Balance pass | `20_GAME_DESIGN/22_Balance_DnD5e/22.05_Balance_Reports/` |
 | Role and axis column | `20_GAME_DESIGN/21_GDD_Arcana_Class/21.08_Subclass_Matrix.md` |
 | Handoffs (Context Keeper, Lore Writer, Localization) | the receiving department's folder, `HANDOFF_LeadClassDesigner_to_<Role>_ARC-0009.md` |
-| Implementation spec and Toolkit entry guide | `55/SPEC_ARC-0009.md`, `55/TOOLKIT_ARC-0009.md` (from `_TEMPLATE_TOOLKIT_GUIDE.md`) |
+| Implementation spec (no Toolkit guide: Claude writes the Stats, Owner 2026-12-07) | `55/SPEC_ARC-0009.md`; tests `61.02/Lionheart/QA_ARC-0009.md` |
 | Ticket progress | this file (criteria, gates, log); then `perl 80_TOOLS_AND_PIPELINE/82_Automation/update_board.pl` |
 
 **Already in the game, not committed yet (Owner, Toolkit, 2026-10-14):** tag `2a90eb1d…` renamed THETITAN →
@@ -54,7 +54,7 @@ ProgressionDescription still reads *Titan*. They are synced to `51` and wait for
 - [ ] Role and axis in `21.08` without duplicating another subclass (note: the class lacks a magical burst/DPR subclass — `10.06`, ARC-0008).
 - [x] Balance pass: numbers in `25.01`–`25.02`, arithmetic in `22.05`.
 - [ ] Handoffs sent (Context Keeper `05.02/Lionheart.md`, Lore Writer, Localization).
-- [ ] `SPEC_ARC-0009` and `TOOLKIT_ARC-0009` written for the Owner's Toolkit entry.
+- [x] `SPEC_ARC-0009` written (2026-12-07); `TOOLKIT_ARC-0009` not written — the Owner chose no typing file, Claude writes the Stats into the mod (OR-3, see the log).
 
 ## Gates
 
@@ -81,3 +81,4 @@ ProgressionDescription still reads *Titan*. They are synced to `51` and wait for
 - 2026-12-07 — Before the ids: the Owner asked for a clearer id standard → **ARC-0037** (taxonomy v2, origin + kind). The Lionheart's id table is written in v2 once the Owner approves ARC-0037's table.
 - 2026-12-07 — **Balance pass approved by the Owner** (game-balance, Power Budget 22.06): 10 master-data files (`FEAT_Lionheart_Courage`, `_Forms`, `_AspectAwakening`; seven `SPL_Lionheart_*`), report `22.05/2026-12-07_ARC-0009_Lionheart_Balance.md`, verdicts in `22.05/Lionheart.md`. Owner decisions LH79–LH83: the Maiden deals Strength modifier × slot level Bludgeoning (the Owner's idea; by slot used, Grip by the cantrip steps), crowd control on *Throw* (lands on another creature) and *Palm* (each enemy in reach), *Strangle* without a save, *Seal* and *Palm* Strength saves, Lion reduction 2 / 3 / 4. Propagated to DESIGN §4–§6, §12–§14, 23.02 sheets, 21.03, 21.08, 26.01, 05.00, 05.02. Next: the ids in taxonomy v2 for the Owner's review, then the Stats into the mod under `[fechado] ARC-0009`.
 - 2026-12-07 — **Ids approved by the Owner** (LH84): the table in `DESIGN.md` §12.5, taxonomy v2. Next: `SPEC_ARC-0009` and the completed `QA_ARC-0009` (stage 4), then the Stats into the mod under `[fechado] ARC-0009`.
+- 2026-12-07 — **Stage 4 (build kit) done:** `SPEC_ARC-0009` (status ready, 17 features in implementation order, probes P1–P16 with plan B, the level grants) and `QA_ARC-0009` (status ready, 123 tests level by level). **OR-3:** `TOOLKIT_ARC-0009` skipped by the Owner's decision (Claude writes the Stats straight into the mod). The SPEC proposes **new ids for the Owner's OK** (beyond LH84): `LIONHEART_POUNCE`/`_2`…`_6`, `LIONHEART_SECOND_EDGE`/`_Q`, `LIONHEART_THROWN_TECH`, `LIONHEART_THROW_LANDING_TECH`. Next: those ids, then the build under `[fechado] ARC-0009`.
