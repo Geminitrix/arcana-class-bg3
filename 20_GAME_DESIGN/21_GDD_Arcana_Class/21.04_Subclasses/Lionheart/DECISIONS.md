@@ -105,6 +105,7 @@ Working note for the design of **VIII · Strength**. Moved here on 2026-10-17 fr
 | LH81 | ***Strangle the Lion* has no saving throw** (settles DESIGN §13): the Villain is Restrained for 2 turns | Owner, 2026-12-07 (recommended: slot, ≥ 2 Courage, once per combat and the Villain only already limit it) |
 | LH82 | ***Maiden's Seal* and *Maiden's Palm* use Strength saves** (settles DESIGN §13), like *Grip* and *Throw* | Owner, 2026-12-07 (recommended) |
 | LH83 | **Lion damage reduction 2 / 3 / 4** at ranks 1 / 2 / 3 (the draft had 5 at rank 3) | Owner, 2026-12-07 (recommended: 5 would match the Barbarian's resistance with no uses) |
+| LH84 | **Ids approved** in taxonomy v2 (OR-59): the table in `DESIGN.md` §12.5 — containers `Target_Arcana_Drawn_Gen_<Card>` with children `<Type>_Arcana_Created_Spell_<Card>_<Side>`, the Aspect card `Shout_Arcana_Created_Spell_Aspect_Infinity`, statuses `LIONHEART_*` (forms with rank variants `_4` / `_8`), the Awakening `Aspect_Strength`, Osiris `ARCANA_Lionheart_*` | Owner, 2026-12-07 |
 
 ## State at hand-off (2026-10-15)
 

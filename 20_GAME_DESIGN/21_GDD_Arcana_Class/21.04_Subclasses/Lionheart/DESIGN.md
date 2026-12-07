@@ -2,7 +2,7 @@
 id: 21.04/Lionheart/DESIGN
 owner: Lead Class Designer
 state: design approved by the Owner (2026-12-07, LH1–LH78); balance pass approved (2026-12-07, LH79–LH83, values in 25, report in 22.05); not built
-reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6); 2026-12-07 ARC-0009 — balance pass (LH79–LH83): Maiden damage, crowd control on Throw and Palm, saves, reduction 2/3/4
+reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6); 2026-12-07 ARC-0009 — balance pass (LH79–LH83): Maiden damage, crowd control on Throw and Palm, saves, reduction 2/3/4; 2026-12-07 ARC-0009 — ids approved (LH84, §12.5)
 ---
 
 # The Lionheart — VIII · Strength · Aspect of Courage
@@ -12,7 +12,7 @@ reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-l
 > Aspect Awakening, the progression, the edge cases and the technical pattern that builds it.
 >
 > Designed 2026-10-11 → 2026-10-15 through the process in `21.04_Subclasses/_SUBCLASS_STANDARD.md` (ticket
-> ARC-0009; decisions LH1–LH83 in `DECISIONS.md`, texts in
+> ARC-0009; decisions LH1–LH84 in `DECISIONS.md`, texts in
 > `32.01/Lionheart.md`). Every gameplay effect lives in Stats, Osiris and Khonsu, so the subclass runs in
 > **both editions** (PC with the deck, console without Script Extender).
 >
@@ -558,11 +558,30 @@ per-level form statuses (dice and reduction steps at 1 / 4 / 8) come from a gene
 
 ### 12.5 Ids
 
-Final ids are fixed in `SPEC_ARC-0009` against `33.03` (glossary) and OR-59 (taxonomy v2, ARC-0037): cards
-`<Type>_Arcana_Drawn_Spell_*`, containers `<Type>_Arcana_Drawn_Gen_*` with their two children `<Type>_Arcana_Created_Spell_<Parent>_<Option>`, the Aspect card `<Type>_Arcana_Created_Spell_Infinity`,
-the reaction `Interrupt_Arcana_Inner_Reaction_TurnTheBlow`, passives `Arcana_Passive_*`, statuses in
-`SCREAMING_SNAKE_CASE` with the `LIONHEART_` prefix (vanilla already has courage-named statuses for the Paladin's
-aura), technical ones ending in `_TECH`.
+**Approved by the Owner on 2026-12-07 (LH84)**, in taxonomy v2 (OR-59, ARC-0037) with the subclass word as its display
+name (ADR-0011). `SPEC_ARC-0009` uses them as written; containers are `Target` (the `Gen_Command` pattern) and the Aspect
+card takes the `_Aspect_` infix of four of the five Aspect cards. No clash with vanilla (Pounce, Roar, Rend, Lion,
+Villain checked).
+
+| Piece | Id | Variants |
+|---|---|---|
+| *Claw / Grip* (cantrip) | `Target_Arcana_Drawn_Gen_ClawGrip` → `Target_Arcana_Created_Spell_ClawGrip_Claw`, `Target_Arcana_Created_Spell_ClawGrip_Grip` | — |
+| *Pounce / Shelter* | `Target_Arcana_Drawn_Gen_PounceShelter` → `Projectile_Arcana_Created_Spell_PounceShelter_Pounce`, `Target_Arcana_Created_Spell_PounceShelter_Shelter` | `_2`–`_6` |
+| *Rend / Throw* | `Target_Arcana_Drawn_Gen_RendThrow` → `Target_Arcana_Created_Spell_RendThrow_Rend`, `Target_Arcana_Created_Spell_RendThrow_Throw` | `_2`–`_6` |
+| *Roar / Seal* | `Target_Arcana_Drawn_Gen_RoarSeal` → `Shout_Arcana_Created_Spell_RoarSeal_Roar`, `Target_Arcana_Created_Spell_RoarSeal_Seal` | `_4`–`_6` |
+| *Fang / Palm* | `Target_Arcana_Drawn_Gen_FangPalm` → `Target_Arcana_Created_Spell_FangPalm_Fang`, `Target_Arcana_Created_Spell_FangPalm_Palm` | `_6` |
+| *Strangle the Lion* | `Target_Arcana_Drawn_Spell_StrangleTheLion` | `_4`–`_6` |
+| *Lion's Judgement* | `Target_Arcana_Drawn_Spell_LionsJudgement` | — |
+| *Infinity* | `Shout_Arcana_Created_Spell_Aspect_Infinity` | — |
+| *Turn the Blow* | `Interrupt_Arcana_Inner_Reaction_TurnTheBlow` | — |
+| Passives | `Arcana_Passive_StandBeforeTheBeast`, `Arcana_Passive_DrawingSteel`, `Arcana_Passive_TheGarland_I`, `Arcana_Passive_TheGarland_II`, `Arcana_Passive_SecondEdge`, `Arcana_Passive_TheOrdeal` | — |
+| Awakening | `Arcana_Passive_Aspect_Strength_Awakening`, `_I`, `_II`, `_III` · `ASPECT_AWAKENED_STRENGTH`, `_I`, `_II`, `_III` · `ASPECT_PROGRESS_STRENGTH` | — |
+| The Villain and Courage | `LIONHEART_VILLAIN` · `LIONHEART_COURAGE_1`…`LIONHEART_COURAGE_7` · `LIONHEART_COURAGE_GAIN_TECH`, `LIONHEART_COURAGE_SPEND_1_TECH`, `_SPEND_2_TECH`, `_SPEND_3_TECH`, `_SPEND_5_TECH`, `LIONHEART_COURAGE_SPEND_ALL_TECH`, `LIONHEART_COURAGE_FILL_TECH` | — |
+| The forms | `LIONHEART_LION`, `_4`, `_8` · `LIONHEART_MAIDEN`, `_4`, `_8` · `LIONHEART_VILLAIN_WARDED`, `_4`, `_8` (the Maiden's penalty on the Villain) | ranks 4 and 8 |
+| Other statuses | `LIONHEART_GRIPPED`, `LIONHEART_SEALED`, `LIONHEART_GARLAND_AURA`, `LIONHEART_GARLAND`, `LIONHEART_WEAR_THE_HIDE`, `LIONHEART_INFINITY`, `LIONHEART_TWELFTH_LABOUR`, `LIONHEART_TWELFTH_LABOUR_DOWNED`, `LIONHEART_STRANGLE_2_TECH`…`LIONHEART_STRANGLE_7_TECH`, `LIONHEART_SECOND_EDGE_FREE_TECH`, `LIONHEART_JUDGEMENT_STRIDE` | — |
+| Vanilla, reused | `BLEEDING`, `GAPING_WOUND`, `HAMSTRING`, `RESTRAINED`, `FRIGHTENED`, `PRONE`, `SILENCED` | — |
+| Osiris | goals `ARCANA_Lionheart_Villain`, `ARCANA_Lionheart_Courage`, `ARCANA_Lionheart_Awakening` · `DB_ARCANA_Lionheart_Villain`, `DB_ARCANA_Lionheart_Courage` | — |
+
 
 ---
 
