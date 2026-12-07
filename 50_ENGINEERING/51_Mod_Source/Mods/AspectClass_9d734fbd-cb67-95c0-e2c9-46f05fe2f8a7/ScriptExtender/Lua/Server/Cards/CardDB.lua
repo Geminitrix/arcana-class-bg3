@@ -139,6 +139,18 @@ D.cards = {
     -- the 3 copies per card, this card only): 3 emotions at level 1, 4 at 2, 6 at 3, 8 at 5 (R59).
     ["Target_Arcana_Drawn_Gen_WeaveSurge"] = { aspect = "Heartsong", copiesByLevel = { [1] = 9, [2] = 12, [3] = 18, [5] = 24 } },
 
+    -- The Lionheart. Two-sided cards are containers (Choose: Lion / Maiden; the sides are Created and listed in
+    -- D.containers); the other cards cost their level. Claw / Grip is a cantrip: 1 Thread, like any level-0 card.
+    ["Target_Arcana_Drawn_Gen_ClawGrip"] = { aspect = "Lionheart", cost = 1, keywords = { Choose = true } },
+    ["Target_Arcana_Drawn_Gen_PounceShelter"] = { aspect = "Lionheart", keywords = { Choose = true } },
+    ["Target_Arcana_Drawn_Gen_RendThrow"] = { aspect = "Lionheart", keywords = { Choose = true } },
+    ["Target_Arcana_Drawn_Gen_RoarSeal"] = { aspect = "Lionheart", keywords = { Choose = true } },
+    ["Target_Arcana_Drawn_Gen_FangPalm"] = { aspect = "Lionheart", keywords = { Choose = true } },
+    ["Target_Arcana_Drawn_Spell_StrangleTheLion"] = { aspect = "Lionheart" },
+    -- The capstone, once per long rest: one copy.
+    ["Target_Arcana_Drawn_Spell_LionsJudgement"] = { aspect = "Lionheart", keywords = { Unique = true } },
+    ["Shout_Arcana_Created_Spell_Aspect_Infinity"] = { aspect = "Lionheart" },
+
     ["Shout_DEBUG_Fated"] = { keywords = { Fated = true } },
     ["Shout_DEBUG_Fleeting"] = { keywords = { Fleeting = true } },
     ["Shout_DEBUG_Unique"] = { keywords = { Unique = true } },
@@ -158,6 +170,7 @@ D.statusConjures = {
     ASPECT_AWAKENED_STAR = { id = "Shout_Arcana_Created_Spell_Aspect_WishUponAStar", lasts = 99 },
     ASPECT_AWAKENED_DEATH = { id = "Target_Arcana_Created_Spell_Aspect_FinalToll", lasts = 99 },
     ASPECT_AWAKENED_TEMPERANCE = { id = "Shout_Arcana_Created_Spell_Aspect_TwoCups", lasts = 99 },
+    ASPECT_AWAKENED_STRENGTH = { id = "Shout_Arcana_Created_Spell_Aspect_Infinity", lasts = 99 },
     -- the Heartsong's ultimate: in hand while Overloaded; its RequirementConditions grey it out after
     HEARTSONG_OVERLOAD_FULL = { id = "Target_Arcana_Created_Spell_EmotionalOverload", lasts = 99 },
 }
@@ -206,6 +219,12 @@ D.containers = {
         "Target_Arcana_Created_Spell_WeaveSurge_Surprise", "Target_Arcana_Created_Spell_WeaveSurge_Sadness", "Target_Arcana_Created_Spell_WeaveSurge_Disgust",
         "Target_Arcana_Created_Spell_WeaveSurge_Anger", "Target_Arcana_Created_Spell_WeaveSurge_Anticipation",
     },
+    -- the Lionheart's two-sided cards: the Lion's side, then the Maiden's
+    ["Target_Arcana_Drawn_Gen_ClawGrip"] = { "Target_Arcana_Created_Spell_ClawGrip_Claw", "Target_Arcana_Created_Spell_ClawGrip_Grip" },
+    ["Target_Arcana_Drawn_Gen_PounceShelter"] = { "Projectile_Arcana_Created_Spell_PounceShelter_Pounce", "Target_Arcana_Created_Spell_PounceShelter_Shelter" },
+    ["Target_Arcana_Drawn_Gen_RendThrow"] = { "Target_Arcana_Created_Spell_RendThrow_Rend", "Target_Arcana_Created_Spell_RendThrow_Throw" },
+    ["Target_Arcana_Drawn_Gen_RoarSeal"] = { "Shout_Arcana_Created_Spell_RoarSeal_Roar", "Target_Arcana_Created_Spell_RoarSeal_Seal" },
+    ["Target_Arcana_Drawn_Gen_FangPalm"] = { "Target_Arcana_Created_Spell_FangPalm_Fang", "Target_Arcana_Created_Spell_FangPalm_Palm" },
 }
 
 -- A container and its children are one card: whichever side is in hand lights the other.

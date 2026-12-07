@@ -30,7 +30,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="ed97d6af-b08c-4141-b739-45c2abc7780a" />
+        <field name="UUID" type="IdTableFieldDefinition" value="3776d21f-8a21-44b7-9063-c6cccba67ae6" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Fated_2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="acedff5c-45db-43f5-b321-70d499e03a24" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Fated" />
@@ -40,7 +40,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="2aa93745-9b71-41a1-9157-c800ee56d770" />
+        <field name="UUID" type="IdTableFieldDefinition" value="0ad6880d-94f5-477a-8ece-a5bf6c1e02de" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Fated_3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="acedff5c-45db-43f5-b321-70d499e03a24" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Fated" />
@@ -50,7 +50,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="1fdd7b43-38d5-4232-adbd-fdd9d9c3861a" />
+        <field name="UUID" type="IdTableFieldDefinition" value="28e45d09-1d10-4297-b9fd-0e7d1918706c" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Fated_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="acedff5c-45db-43f5-b321-70d499e03a24" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Fated" />
@@ -60,7 +60,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="aeafa203-c9d0-4c16-a7fd-a3df176c8694" />
+        <field name="UUID" type="IdTableFieldDefinition" value="addca38b-4c10-4185-8cc6-f1af1576b8d5" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Fated_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="acedff5c-45db-43f5-b321-70d499e03a24" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Fated" />
@@ -70,7 +70,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="8ceb140b-9077-41b9-95ad-9cceeccdbe77" />
+        <field name="UUID" type="IdTableFieldDefinition" value="62d26c43-b8e1-4a42-a947-cd25cb095ccd" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Fated_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="acedff5c-45db-43f5-b321-70d499e03a24" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Fated" />
@@ -100,7 +100,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="ee495bde-d4b2-4e40-9296-380ece0b76d6" />
+        <field name="UUID" type="IdTableFieldDefinition" value="7563633e-0f68-4bb0-9cee-dc0cfcc6ee15" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Fleeting_2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e5ea687a-d4a9-4aea-bda4-fd10500d8509" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Fleeting" />
@@ -110,7 +110,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="152aff60-8805-4d4d-aca0-2a3cc9242b3a" />
+        <field name="UUID" type="IdTableFieldDefinition" value="f4fe1cf1-e3fa-413e-86c5-3bc33e660351" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Fleeting_3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e5ea687a-d4a9-4aea-bda4-fd10500d8509" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Fleeting" />
@@ -120,7 +120,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="735e1e32-f5ad-4794-affc-abb6890f0887" />
+        <field name="UUID" type="IdTableFieldDefinition" value="aef08beb-1422-4d73-9064-c6010c472edd" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Fleeting_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e5ea687a-d4a9-4aea-bda4-fd10500d8509" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Fleeting" />
@@ -130,7 +130,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="71c53bb0-2624-4d6c-8402-4b3b5e75688d" />
+        <field name="UUID" type="IdTableFieldDefinition" value="5dda115e-3e55-4af3-9afd-0d4de739678f" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Fleeting_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e5ea687a-d4a9-4aea-bda4-fd10500d8509" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Fleeting" />
@@ -140,7 +140,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="23fa749b-28ff-4bdf-94a4-0e46f3a6a36c" />
+        <field name="UUID" type="IdTableFieldDefinition" value="685d0825-89ea-4c3c-a9de-98ad2043e296" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Fleeting_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e5ea687a-d4a9-4aea-bda4-fd10500d8509" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Fleeting" />
@@ -210,7 +210,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="1983f55f-bf60-43eb-9032-ee298b8d18c3" />
+        <field name="UUID" type="IdTableFieldDefinition" value="eaa60a3e-e5f9-441b-a4ed-91148151cf2c" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Tangler_2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="ffbc9d27-e6cc-4d39-bf44-83cfcba26a1e" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Tangler" />
@@ -220,7 +220,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="bb237d5d-706e-464d-81e3-45e841d99163" />
+        <field name="UUID" type="IdTableFieldDefinition" value="87266bb5-ce73-444d-9476-c31779f8130d" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Tangler_3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="ffbc9d27-e6cc-4d39-bf44-83cfcba26a1e" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Tangler" />
@@ -230,7 +230,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="9ca0b7b0-75ea-4b3c-a92b-0a78ca59eaa1" />
+        <field name="UUID" type="IdTableFieldDefinition" value="c0677ac5-2379-4aa7-932f-bc278220fe8b" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Tangler_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="ffbc9d27-e6cc-4d39-bf44-83cfcba26a1e" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Tangler" />
@@ -240,7 +240,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="29cdbab1-32b9-4af2-80d9-3512be7c3636" />
+        <field name="UUID" type="IdTableFieldDefinition" value="e6b67555-2029-453c-9e17-26da73453347" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Tangler_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="ffbc9d27-e6cc-4d39-bf44-83cfcba26a1e" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Tangler" />
@@ -250,7 +250,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="7f5e40f0-e7df-4da8-b005-1ae7cbbb2766" />
+        <field name="UUID" type="IdTableFieldDefinition" value="6d5fcc44-7baa-417d-bf74-7e81e65dd624" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Tangler_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="ffbc9d27-e6cc-4d39-bf44-83cfcba26a1e" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Tangler" />
@@ -280,7 +280,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="0d2757cb-ebc7-417c-94ce-c983878fbc78" />
+        <field name="UUID" type="IdTableFieldDefinition" value="37fab48a-da83-45ac-ac0a-ee870f61bc2a" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Unique_2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="cbda14af-4944-442d-9b36-6771fad157ae" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Unique" />
@@ -290,7 +290,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="7042f99b-d607-48e7-872f-e44e2cc6eea1" />
+        <field name="UUID" type="IdTableFieldDefinition" value="782554e9-fc7a-4dce-93b4-cd51ee362939" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Unique_3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="cbda14af-4944-442d-9b36-6771fad157ae" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Unique" />
@@ -300,7 +300,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="4d193174-5a5a-4281-96ee-aa429fcc1d21" />
+        <field name="UUID" type="IdTableFieldDefinition" value="14a9258f-a4de-488c-8f81-417072938a42" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Unique_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="cbda14af-4944-442d-9b36-6771fad157ae" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Unique" />
@@ -310,7 +310,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="818a8a7a-51dc-47b8-9ef4-81170bd3c1ad" />
+        <field name="UUID" type="IdTableFieldDefinition" value="a0cb038b-be7c-49ac-b4d6-61d7d65d38f3" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Unique_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="cbda14af-4944-442d-9b36-6771fad157ae" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Unique" />
@@ -320,7 +320,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="479c115f-a914-4a78-aec5-b767c64d70e2" />
+        <field name="UUID" type="IdTableFieldDefinition" value="3cc71ee5-fa36-4319-8f02-cc3758562591" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Unique_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="cbda14af-4944-442d-9b36-6771fad157ae" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_DEBUG_Unique" />
@@ -1771,7 +1771,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="961d59be-077f-4a6e-889d-76d6f4dddf42" />
+        <field name="UUID" type="IdTableFieldDefinition" value="33f07a4d-75c5-4d6e-8654-1ede9d9715af" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_MirroredSelf_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3405af41-1983-4552-9b17-6a3c23201e08" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_MirroredSelf" />
@@ -1781,7 +1781,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="b983685b-8829-4797-95bd-f764919bb6d4" />
+        <field name="UUID" type="IdTableFieldDefinition" value="c4213166-bba8-4d05-9805-d61faf55ff26" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_MirroredSelf_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3405af41-1983-4552-9b17-6a3c23201e08" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_MirroredSelf" />
@@ -1817,7 +1817,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="28b7838b-870b-4996-82d3-b53700717bd8" />
+        <field name="UUID" type="IdTableFieldDefinition" value="99b0d17c-ee47-47dc-8dcf-31c6c14adb85" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Withdraw_3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7c0a814a-7eeb-4938-bd23-c0d81ccad215" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Withdraw" />
@@ -1827,7 +1827,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="8b7a3dea-50d8-41d3-b0e4-41a05e152938" />
+        <field name="UUID" type="IdTableFieldDefinition" value="fbb9a317-edb8-417a-bb06-c374f80abd40" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Withdraw_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7c0a814a-7eeb-4938-bd23-c0d81ccad215" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Withdraw" />
@@ -1837,7 +1837,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="8fe499db-171c-43ec-9690-c3cc9af76d37" />
+        <field name="UUID" type="IdTableFieldDefinition" value="66d65433-d79e-4ae7-a53f-32cadd7ca0e4" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Withdraw_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7c0a814a-7eeb-4938-bd23-c0d81ccad215" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Withdraw" />
@@ -1847,7 +1847,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="450ce5a4-c361-4fff-9ac4-718d083ccc9c" />
+        <field name="UUID" type="IdTableFieldDefinition" value="10ce323d-b14f-4c56-a5d1-849a11633fa5" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Withdraw_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7c0a814a-7eeb-4938-bd23-c0d81ccad215" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Withdraw" />
@@ -1882,7 +1882,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="ad985748-e94c-4ba5-91c8-00e386854a7f" />
+        <field name="UUID" type="IdTableFieldDefinition" value="9bd7db44-61f5-4cd4-a5b4-345f82e20a45" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_MirroredSpell_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="4561b52d-840a-43c2-8bba-b65e188e124f" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_MirroredSpell" />
@@ -1892,7 +1892,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="c0fc48ad-ad7f-4e0a-809c-787c320ff91d" />
+        <field name="UUID" type="IdTableFieldDefinition" value="d94f93ac-8d1b-4562-8d3b-06afa96be157" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_MirroredSpell_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="4561b52d-840a-43c2-8bba-b65e188e124f" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_MirroredSpell" />
@@ -1937,7 +1937,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="27acf61d-e136-434f-a0a9-497c0f45ed51" />
+        <field name="UUID" type="IdTableFieldDefinition" value="a886d4a2-d533-42e9-b7b4-2d28e71f2e08" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_GrandDeception_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="38de5d81-dc53-cb26-c714-2f8aafe8f8ea" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_GrandDeception" />
@@ -2037,7 +2037,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="938e1927-7511-4769-a1f4-153797829bf0" />
+        <field name="UUID" type="IdTableFieldDefinition" value="6023f9a1-3e40-4a38-aaef-77f53797aba7" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Reaction_WhichOne_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="d750cfc6-47af-6cd1-a47f-3d54026ca4a0" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Reaction_WhichOne" />
@@ -2047,7 +2047,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="d73cdd35-3a3c-4e2f-a484-f777cf9eaa0c" />
+        <field name="UUID" type="IdTableFieldDefinition" value="8bcd27c7-1960-463a-b461-1fb00a988885" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Reaction_WhichOne_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="d750cfc6-47af-6cd1-a47f-3d54026ca4a0" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Reaction_WhichOne" />
@@ -2057,7 +2057,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="b3633586-43cd-465c-b557-f40f604eb01b" />
+        <field name="UUID" type="IdTableFieldDefinition" value="62fb7837-dc2c-4e4f-9165-b8739c019f9d" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Reaction_WhichOne_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="d750cfc6-47af-6cd1-a47f-3d54026ca4a0" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Reaction_WhichOne" />
@@ -2098,7 +2098,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="9c817dd7-724e-4e39-89ab-96a89636c403" />
+        <field name="UUID" type="IdTableFieldDefinition" value="5c20038c-77bb-41dc-8c6a-6de3dcc7e849" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_LunarWisp_2" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="49aa7619-272f-46cc-935d-1f20468a2f1d" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_LunarWisp" />
@@ -2108,7 +2108,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="6a3141ea-87d3-455d-a98f-f787061e90b7" />
+        <field name="UUID" type="IdTableFieldDefinition" value="90ba85e6-ba30-4d2d-921d-ab571d88fbb3" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_LunarWisp_3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="49aa7619-272f-46cc-935d-1f20468a2f1d" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_LunarWisp" />
@@ -2118,7 +2118,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="a531bd2c-defc-4f5e-8bc3-9d1575f9df45" />
+        <field name="UUID" type="IdTableFieldDefinition" value="0ff4ab5a-ea9d-46fd-b29e-bfea1b4999f4" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_LunarWisp_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="49aa7619-272f-46cc-935d-1f20468a2f1d" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_LunarWisp" />
@@ -2128,7 +2128,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="fd90c8f7-6ac2-4c11-8eea-183e083e7d06" />
+        <field name="UUID" type="IdTableFieldDefinition" value="00952551-e41b-4db8-93eb-f7f289ed2a74" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_LunarWisp_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="49aa7619-272f-46cc-935d-1f20468a2f1d" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_LunarWisp" />
@@ -2138,7 +2138,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="901814e9-72dd-4661-be0c-14dc183fe6ba" />
+        <field name="UUID" type="IdTableFieldDefinition" value="0bd6aa72-1fa2-40d0-94c9-9385540a2b66" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_LunarWisp_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="49aa7619-272f-46cc-935d-1f20468a2f1d" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_LunarWisp" />
@@ -2175,7 +2175,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="d19e73f9-80da-4286-9815-7500921e9d7f" />
+        <field name="UUID" type="IdTableFieldDefinition" value="dbaf0cbc-7c1b-4ba3-beb7-16298f001bb4" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_StarRadiance_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="0a4758b4-e038-4e38-97bc-dfdca5aae5e9" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_StarRadiance" />
@@ -2185,7 +2185,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="ecd5d092-be33-4c26-9c02-44d318029577" />
+        <field name="UUID" type="IdTableFieldDefinition" value="a8c5c102-9790-4b5c-81ba-e5820c3994b0" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_StarRadiance_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="0a4758b4-e038-4e38-97bc-dfdca5aae5e9" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_StarRadiance" />
@@ -2195,7 +2195,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="25f61bba-9f63-466e-a4f3-f5c4fd723915" />
+        <field name="UUID" type="IdTableFieldDefinition" value="55fb458d-6c47-4ea3-ba9e-922b136a5d3a" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_StarRadiance_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="0a4758b4-e038-4e38-97bc-dfdca5aae5e9" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_StarRadiance" />
@@ -2235,7 +2235,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="bffdd8ac-c480-4530-a475-e3169dfb1228" />
+        <field name="UUID" type="IdTableFieldDefinition" value="802bc97d-2405-4680-b339-e2e183b019bc" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Wish_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="d1191be7-98b9-4f31-baaf-3959f3626456" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_Wish" />
@@ -2247,7 +2247,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="895e1b23-c1e9-4a39-a4f0-eba6a44bea5d" />
+        <field name="UUID" type="IdTableFieldDefinition" value="a04e961c-ae11-4ab6-bd28-34087704b4a2" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Wish_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="d1191be7-98b9-4f31-baaf-3959f3626456" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_Wish" />
@@ -2289,7 +2289,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="d31aa477-0e5d-4f92-8e98-325a31686e3a" />
+        <field name="UUID" type="IdTableFieldDefinition" value="cb97ff70-3d77-4b65-8c74-3bed25c94a3f" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_AstralFortitude_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="f09b2726-6810-4471-a322-3bb0ade94661" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_AstralFortitude" />
@@ -2504,7 +2504,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="df18bfd3-ebb2-4be5-b935-ab8f20a8618c" />
+        <field name="UUID" type="IdTableFieldDefinition" value="87811aab-6f48-40c5-a86a-a8ca1bb962e6" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_FlowState_3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="6eb6aba7-b315-4374-86b0-a84b08ee8167" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_FlowState" />
@@ -2514,7 +2514,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="a7032824-063b-4b1c-8c44-8104082a657a" />
+        <field name="UUID" type="IdTableFieldDefinition" value="fdd1e70a-3648-4869-8ab9-6985635d1343" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_FlowState_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="6eb6aba7-b315-4374-86b0-a84b08ee8167" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_FlowState" />
@@ -2524,7 +2524,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="bbcec714-0ad0-436b-9cff-8054c589298b" />
+        <field name="UUID" type="IdTableFieldDefinition" value="02ca1c94-71c9-4441-93ee-e394b74707aa" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_FlowState_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="6eb6aba7-b315-4374-86b0-a84b08ee8167" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_FlowState" />
@@ -2534,7 +2534,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="6aea5bcb-a01c-4211-a263-5a91959f7eef" />
+        <field name="UUID" type="IdTableFieldDefinition" value="7a42568b-afdd-4e6a-888b-68c5181fca82" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_FlowState_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="6eb6aba7-b315-4374-86b0-a84b08ee8167" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_FlowState" />
@@ -2575,7 +2575,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="0d2ec202-89aa-46d5-a3ff-6d95e3988801" />
+        <field name="UUID" type="IdTableFieldDefinition" value="6edb7902-c477-4d82-9552-a056eb8fc6e1" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_WindWhispers_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e45b3b5f-9bec-4d1e-9ab8-ffc5409dc459" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_WindWhispers" />
@@ -2585,7 +2585,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="087e8984-eb79-4c8a-bc1e-ccbbb1edc166" />
+        <field name="UUID" type="IdTableFieldDefinition" value="f9085fad-adbe-42d9-897e-ff92f449f1d7" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_WindWhispers_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e45b3b5f-9bec-4d1e-9ab8-ffc5409dc459" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_WindWhispers" />
@@ -2595,7 +2595,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="25181e3e-8daa-40ec-a9ee-25c93a9ee5c4" />
+        <field name="UUID" type="IdTableFieldDefinition" value="71c7595b-c086-40e6-98ac-6e3eb56857cb" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_WindWhispers_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e45b3b5f-9bec-4d1e-9ab8-ffc5409dc459" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_WindWhispers" />
@@ -2631,7 +2631,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="395d210a-8b36-473f-a7fd-75de60842b84" />
+        <field name="UUID" type="IdTableFieldDefinition" value="b5ed627b-b8ef-4bbf-8ea8-96b232542746" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Reaction_GaleDeflection_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="bbd74c29-9c73-478c-b623-d0f82aba2290" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Reaction_GaleDeflection" />
@@ -2641,7 +2641,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="62dd97e5-035a-4b09-abcc-957eb962ce9d" />
+        <field name="UUID" type="IdTableFieldDefinition" value="c78f4daa-cfa2-4b58-aa3e-02afc88b0040" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Reaction_GaleDeflection_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="bbd74c29-9c73-478c-b623-d0f82aba2290" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Reaction_GaleDeflection" />
@@ -2651,7 +2651,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="18570980-615c-4229-a93d-50b47f1a3f4d" />
+        <field name="UUID" type="IdTableFieldDefinition" value="7c0f730e-d9bd-4805-b3ac-70e29a906c4b" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Reaction_GaleDeflection_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="bbd74c29-9c73-478c-b623-d0f82aba2290" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Reaction_GaleDeflection" />
@@ -2689,7 +2689,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="120a5bfb-f550-43e6-88bc-9569f38121b9" />
+        <field name="UUID" type="IdTableFieldDefinition" value="21a9462d-a6c9-4515-8228-7099d9411eeb" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_ZephyrTempest_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="c3f8b549-294f-4d7f-baab-e862f8089474" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_ZephyrTempest" />
@@ -2702,7 +2702,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="68019888-d66d-40f5-beaa-3ee1327f1100" />
+        <field name="UUID" type="IdTableFieldDefinition" value="e36e9cbe-1bc3-413f-aeb8-8f3fbe46dc4d" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_ZephyrTempest_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="c3f8b549-294f-4d7f-baab-e862f8089474" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_ZephyrTempest" />
@@ -2743,7 +2743,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="faab522d-2515-4c88-a8f3-04337b5d59e7" />
+        <field name="UUID" type="IdTableFieldDefinition" value="384f5e1b-2333-4f8c-b3d7-84f3464fff9d" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Util_Spell_Untethered_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="690e626a-61ca-4205-b4e1-02ee41ea520c" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Util_Spell_Untethered" />
@@ -2769,7 +2769,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="8b55f6f6-c5ae-4b23-adfd-c77ed4f27694" />
+        <field name="UUID" type="IdTableFieldDefinition" value="04c3d3a8-bc8b-450a-8670-abc1006b3489" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_ZephyrTempestAlly_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3262092f-2b02-4d02-976c-39f9c270de07" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_ZephyrTempestAlly" />
@@ -2869,7 +2869,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="c43c63e0-fe8b-406d-8246-112819316126" />
+        <field name="UUID" type="IdTableFieldDefinition" value="80acff4b-a4db-4ae1-9d6c-17611b547860" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_ImmortalBlood_3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="0ee81d7c-9071-4c34-8c59-e40120e0221a" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_ImmortalBlood" />
@@ -2879,7 +2879,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="a1156b6a-0176-4a19-8c5e-be7cc0823419" />
+        <field name="UUID" type="IdTableFieldDefinition" value="1d982b2d-935c-460c-99f3-7e0519528d3e" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_ImmortalBlood_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="0ee81d7c-9071-4c34-8c59-e40120e0221a" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_ImmortalBlood" />
@@ -2889,7 +2889,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="aa79454d-f3cb-41b2-ae77-40758b71bb1d" />
+        <field name="UUID" type="IdTableFieldDefinition" value="09e95a99-2c43-404a-82f7-7b09947e7910" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_ImmortalBlood_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="0ee81d7c-9071-4c34-8c59-e40120e0221a" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_ImmortalBlood" />
@@ -2899,7 +2899,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="6e70f552-718f-4741-a941-112fceae0c88" />
+        <field name="UUID" type="IdTableFieldDefinition" value="49bada8e-ef39-4734-9e89-77bf16ce5922" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_ImmortalBlood_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="0ee81d7c-9071-4c34-8c59-e40120e0221a" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_ImmortalBlood" />
@@ -2937,7 +2937,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="9dc74e89-cac8-43ec-b700-1e9ee7bbb4ca" />
+        <field name="UUID" type="IdTableFieldDefinition" value="05bfb647-b7b1-484f-952c-c486b07187cb" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Indestructible_3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7fba7895-4e99-4a78-8294-f114b28fe05a" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_Indestructible" />
@@ -2947,7 +2947,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="67184d37-cf0f-46c5-ba22-6de15af7c27c" />
+        <field name="UUID" type="IdTableFieldDefinition" value="9bdf043e-ef63-4668-a128-02e6b450414f" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Indestructible_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7fba7895-4e99-4a78-8294-f114b28fe05a" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_Indestructible" />
@@ -2957,7 +2957,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="028390bf-5755-4ae7-a420-c9c61a780fd2" />
+        <field name="UUID" type="IdTableFieldDefinition" value="d7702d8e-e922-44ee-80c8-e636c9d6aa7b" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Indestructible_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7fba7895-4e99-4a78-8294-f114b28fe05a" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_Indestructible" />
@@ -2967,7 +2967,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="e852440c-9b64-4d66-b4d0-0183243e4143" />
+        <field name="UUID" type="IdTableFieldDefinition" value="5b476977-ca13-4ac9-9b62-b5d477847869" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Indestructible_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7fba7895-4e99-4a78-8294-f114b28fe05a" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_Indestructible" />
@@ -3001,7 +3001,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="915b3489-0db9-48b5-9f00-97106a1f83a8" />
+        <field name="UUID" type="IdTableFieldDefinition" value="bea00275-a633-4303-89e2-8b2d23c9d4af" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_InescapableDestruction_3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="691b74b4-25e4-4aef-af71-6205f7fec8bc" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_InescapableDestruction" />
@@ -3011,7 +3011,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="a4a65c4e-9a66-4825-a0cc-3f74eb544823" />
+        <field name="UUID" type="IdTableFieldDefinition" value="47ea9bf4-bec2-47b2-b3b0-530584dd0eb7" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_InescapableDestruction_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="691b74b4-25e4-4aef-af71-6205f7fec8bc" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_InescapableDestruction" />
@@ -3021,7 +3021,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="69405180-735a-4fe9-b05e-9163433d0d33" />
+        <field name="UUID" type="IdTableFieldDefinition" value="3755ae50-a586-40bd-9791-a6b7459c6121" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_InescapableDestruction_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="691b74b4-25e4-4aef-af71-6205f7fec8bc" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_InescapableDestruction" />
@@ -3031,7 +3031,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="77590034-a5e9-4599-9ff8-54faaf13bc72" />
+        <field name="UUID" type="IdTableFieldDefinition" value="d241ebe4-449b-493e-a859-eb7feb108560" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_InescapableDestruction_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="691b74b4-25e4-4aef-af71-6205f7fec8bc" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_InescapableDestruction" />
@@ -3066,7 +3066,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="fdca5be1-d93e-443a-90a8-ecdf9e0e7c54" />
+        <field name="UUID" type="IdTableFieldDefinition" value="efba6c1b-4800-46c1-9c21-b91ba5b9ebc2" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_BloodOffering_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="b01af0b8-062d-4540-f4fb-91ca900dddb7" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_BloodOffering" />
@@ -3079,7 +3079,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="4e905560-badd-40f8-ae38-e982d7ea155e" />
+        <field name="UUID" type="IdTableFieldDefinition" value="892d9a7e-2436-4adb-a880-ca52b7733072" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_BloodOffering_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="b01af0b8-062d-4540-f4fb-91ca900dddb7" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_BloodOffering" />
@@ -3092,7 +3092,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="204779c7-8e9a-4198-923c-79fdab27dbbf" />
+        <field name="UUID" type="IdTableFieldDefinition" value="7b793e77-6189-4ad5-bbf4-593f73293517" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_BloodOffering_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="b01af0b8-062d-4540-f4fb-91ca900dddb7" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_BloodOffering" />
@@ -3138,7 +3138,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="a89f9ffa-5385-42c2-abd7-91b819e63991" />
+        <field name="UUID" type="IdTableFieldDefinition" value="5f72ddaf-019b-4f0c-9433-e9462f5fe200" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_InuredToUndeath_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="a17b2b08-a246-4759-a6de-48915d46ac24" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_InuredToUndeath" />
@@ -3173,7 +3173,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="b449aced-dc1d-4a00-be4f-16297e0999ac" />
+        <field name="UUID" type="IdTableFieldDefinition" value="a6b73a2b-f331-466a-baa6-6e74384fc7db" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_Unbroken_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="ac467ea9-7ede-46f9-84de-b2255b255db8" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_Unbroken" />
@@ -3183,7 +3183,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="ccd7c3d8-f584-4c84-88b6-f0fe576ec327" />
+        <field name="UUID" type="IdTableFieldDefinition" value="5962335b-24d2-4755-92f6-726709730958" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Passive_Unbroken_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="ac467ea9-7ede-46f9-84de-b2255b255db8" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_Unbroken" />
@@ -3223,7 +3223,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="f02a42f7-c3ed-4b4c-9220-8650f2c90c79" />
+        <field name="UUID" type="IdTableFieldDefinition" value="5fe0679e-58b3-4fee-b039-5044a32cdd49" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_DeathsAspect_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3aa8479a-0a96-471b-969f-e4171d3b2c2f" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_DeathsAspect" />
@@ -3233,7 +3233,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="36d1000d-4bcd-46ae-bcef-21a3c6464d44" />
+        <field name="UUID" type="IdTableFieldDefinition" value="1b452b2a-843b-44cc-b9a4-0b1cc026a80e" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_DeathsAspect_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="3aa8479a-0a96-471b-969f-e4171d3b2c2f" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_DeathsAspect" />
@@ -3274,7 +3274,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="78a9f007-a336-40f9-b232-9d03e55c5c7b" />
+        <field name="UUID" type="IdTableFieldDefinition" value="e533efa5-6c64-4549-847b-972f1db38f63" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Reaction_Compassion_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="f8435026-0e32-09bd-0f4b-d493d16763a9" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Reaction_Compassion" />
@@ -3284,7 +3284,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="67ce0d3b-373f-42a9-9f52-d72e04422d3d" />
+        <field name="UUID" type="IdTableFieldDefinition" value="ca028191-d231-4d13-b752-7f4a4bd62fb6" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Reaction_Compassion_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="f8435026-0e32-09bd-0f4b-d493d16763a9" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Reaction_Compassion" />
@@ -3294,7 +3294,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="6a6ee3e5-118a-4794-8774-854017b2fa53" />
+        <field name="UUID" type="IdTableFieldDefinition" value="09357e66-c9c5-43cb-b888-8242527f9ef8" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Reaction_Compassion_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="f8435026-0e32-09bd-0f4b-d493d16763a9" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Reaction_Compassion" />
@@ -3329,7 +3329,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="1e565c50-e761-48fc-af2c-7f5b23a607ad" />
+        <field name="UUID" type="IdTableFieldDefinition" value="cae69f09-c7f8-402e-bd00-0b4bafa20b1f" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_SharedHeart_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="8096eff0-2a29-b632-165d-0b4fd5909254" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_SharedHeart" />
@@ -3403,7 +3403,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="861003f8-c234-41b6-8c3b-bc8192fb65bb" />
+        <field name="UUID" type="IdTableFieldDefinition" value="5d77e9cc-49d6-4ad4-b127-81e4ef00f51e" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Peripeteia_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="99dec5d7-6cdb-0593-8565-28a851c9694b" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_Peripeteia" />
@@ -3413,7 +3413,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="6eae4c7e-03cc-4c79-b8db-86197a85e9d7" />
+        <field name="UUID" type="IdTableFieldDefinition" value="4c8c7e95-a63a-4a5d-a660-7b19ed15c00e" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Peripeteia_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="99dec5d7-6cdb-0593-8565-28a851c9694b" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_Peripeteia" />
@@ -3423,7 +3423,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="dd5f6b7c-0633-42fe-ad43-06206be2e435" />
+        <field name="UUID" type="IdTableFieldDefinition" value="06241180-d23c-431a-86d4-33cc89cbb60d" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Peripeteia_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="99dec5d7-6cdb-0593-8565-28a851c9694b" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_Peripeteia" />
@@ -3506,6 +3506,104 @@
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent;Temporary" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="Requirements" type="StringTableFieldDefinition" value="Combat" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5b5abf51-358a-aaaf-1543-408e91eaa632" />
+        <field name="Name" type="NameTableFieldDefinition" value="LIONHEART SPELLS" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5a8b541a-a08d-6d16-c68c-89a38cad85da" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_RoarSeal_Roar" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="3" />
+        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Evocation" enumeration_type_name="SpellSchool" version="1" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_RoarSeal" />
+        <field name="AreaRadius" type="IntegerTableFieldDefinition" value="6" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Enemy() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
+        <field name="SpellRoll" type="StringTableFieldDefinition" value="not SavingThrow(Ability.Wisdom, SourceSpellDC())" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(2d4,Thunder,Magical);ApplyStatus(FRIGHTENED,100,2)" />
+        <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((2d4)/2,Thunder,Magical)" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION,100,-1)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Bear_GuardingRoar" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h6117fa7bgedb6gabf6g504fg5a8df2a51140" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h0b1dbcabg919agff53g7479g00a7572c6450" version="1" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(2d4,Thunder)" />
+        <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="Wisdom" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(FRIGHTENED,100,2)" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="5e57443f-284e-47b2-915e-5b6417db269c,,;d8b7f668-db2b-43b0-9707-5da2ed2cf27e,,;7521e279-1bb3-4105-b32d-8206234836a3,,;d172e037-7041-4352-9a20-5f4b185f9ef1,,;5bcdefbb-2194-46c2-ac77-0b2d8472a5f7,,;,,;,,;,,;,," />
+        <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="87a4a1c7-8a14-478e-ac4c-b92711494c9b" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="7da505c3-dffe-4d0c-8c15-d862d3bc4f76" />
+        <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="AnimationIntentType" type="EnumerationTableFieldDefinition" value="Aggressive" enumeration_type_name="SpellAnimationIntentType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b24888cb-8646-4b56-8ab5-543b94a870a4" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_RoarSeal_Roar_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5a8b541a-a08d-6d16-c68c-89a38cad85da" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_RoarSeal_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_RoarSeal_Roar" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(2d4,Thunder,Magical);ApplyStatus(FRIGHTENED,100,3)" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(FRIGHTENED,100,3)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="3a2fe67b-3424-4fa2-b3d9-6875bd82bb90" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_RoarSeal_Roar_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5a8b541a-a08d-6d16-c68c-89a38cad85da" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_RoarSeal_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_RoarSeal_Roar" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(2d4,Thunder,Magical);ApplyStatus(FRIGHTENED,100,4)" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(FRIGHTENED,100,4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="cecc54c7-7a33-443d-9fe1-652a734a7bd6" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_RoarSeal_Roar_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5a8b541a-a08d-6d16-c68c-89a38cad85da" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_RoarSeal_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_RoarSeal_Roar" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(2d4,Thunder,Magical);ApplyStatus(FRIGHTENED,100,5)" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(FRIGHTENED,100,5)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="093dad30-1e9f-2a2b-2ef7-ec893e727fa9" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Aspect_Infinity" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="0" />
+        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Evocation" enumeration_type_name="SpellSchool" version="1" />
+        <field name="Cooldown" type="EnumerationTableFieldDefinition" value="OncePerCombat" enumeration_type_name="CooldownType" version="1" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(SELF,LIONHEART_INFINITY,100,2);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION,100,-1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Self() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Transmutation_Haste" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="ha0cba68bg9649g0930g3228g69441f3da623" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hed4fd791g93d1g8130gea66ga773aaee705f" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(LIONHEART_INFINITY,100,2)" />
+        <field name="PreviewCursor" type="EnumerationTableFieldDefinition" value="Cast" enumeration_type_name="CursorMode" version="1" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="355a5479-07c9-4a34-9ab6-3b2669fdd248,,;,,;2ac8ee64-6d74-4cad-a74c-660ef3fc3d06,,;5bf6f6e6-353e-40f9-9a6f-0d6d16e19496,,;1c5627cb-6352-454b-9b84-c5b10ef2d201,,;,,;1cc6ba3b-fa78-48f8-858c-ac4c78fdb8fc,,;,,;,," />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Buff" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="None" enumeration_type_name="HitAnimationType" version="1" />
         <field name="Requirements" type="StringTableFieldDefinition" value="Combat" />
       </fields>
     </stat_object></stat_objects>

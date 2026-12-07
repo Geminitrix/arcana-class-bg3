@@ -139,14 +139,14 @@
         <field name="ParentUUID" type="GuidObjectTableFieldDefinition" value="799a9fd7-f042-411a-80ae-a0eb46e7f829" />
         <field name="NameFS" type="FixedStringTableFieldDefinition" value="Lionheart" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hdf65fa57g204cgec4fg7799g9cfb8d920370" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h88ac8d7bg07fbg6a4fgfcc8g55c5e264bf14" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h88ac8d7bg07fbg6a4fgfcc8g55c5e264bf14" version="2" />
         <field name="ProgressionTableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
         <field name="SoundClassType" type="FixedStringTableFieldDefinition" value="Fighter" />
         <field name="LearningStrategy" type="EnumerationTableFieldDefinition" value="AllChildren" enumeration_type_name="LearningStrategy" version="1" />
         <field name="MustPrepareSpells" type="BoolTableFieldDefinition" value="True" />
         <field name="CanLearnSpells" type="BoolTableFieldDefinition" value="True" />
         <field name="Tags" type="GuidObjectListTableFieldDefinition" value="1ae7017c-4884-4a43-bc4a-742fa0d201c0;2a90eb1d-2c5b-4916-aa75-9241449a307b" />
-        <field name="ClassEquipment" type="FixedStringTableFieldDefinition" value="EQP_CC_Palerider" />
+        <field name="ClassEquipment" type="FixedStringTableFieldDefinition" value="EQP_CC_Lionheart" />
         <field name="CharacterCreationPose" type="GuidTableFieldDefinition" value="0f07ec6e-4ef0-434e-9a51-1353260ccff8" />
       </fields>
     </stat_object>

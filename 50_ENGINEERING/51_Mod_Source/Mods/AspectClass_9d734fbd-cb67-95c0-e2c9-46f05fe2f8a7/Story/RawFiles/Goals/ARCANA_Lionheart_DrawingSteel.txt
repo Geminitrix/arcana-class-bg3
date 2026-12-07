@@ -1,0 +1,120 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+PROC_ARCANA_Lionheart_DrawingSteel_Init();
+
+KBSECTION
+// Drawing Steel: the Lionheart's two forms. The forms themselves are Stats (Arcana_Passive_DrawingSteel enters the
+// Lion on a weapon attack, Arcana_Passive_StandBeforeTheBeast enters the Maiden when the fight starts, the cards enter
+// the form of their side). This goal keeps the Villain's ward: while the Lionheart is in the Maiden, each of its
+// Villains wears LIONHEART_VILLAIN_WARDED of the Maiden's rank (the Lionheart its source); the ward goes when the
+// Maiden goes, and moves with the Villain. When the Lionheart's fight ends, both forms and the wards go.
+//
+// DBs:
+//   DB_ARCANA_Lionheart_Ward(Maiden, Ward)   table: the ward of each Maiden rank; rebuilt by the Init
+//   DB_ARCANA_Lionheart_Form(Status)   table: the six form statuses, removed when the fight ends; rebuilt by the Init
+// Reads: DB_ARCANA_Lionheart_Villain (ARCANA_Lionheart_StandBeforeTheBeast.txt).
+// Hooks: PROC_ARCANA_Lionheart_VillainChanged, PROC_ARCANA_Aspect_Reset.
+
+//REGION Tables
+PROC
+PROC_ARCANA_Lionheart_DrawingSteel_Init()
+AND
+DB_ARCANA_Lionheart_Ward(_Maiden, _Ward)
+THEN
+NOT DB_ARCANA_Lionheart_Ward(_Maiden, _Ward);
+
+PROC
+PROC_ARCANA_Lionheart_DrawingSteel_Init()
+AND
+DB_ARCANA_Lionheart_Form(_Status)
+THEN
+NOT DB_ARCANA_Lionheart_Form(_Status);
+
+PROC
+PROC_ARCANA_Lionheart_DrawingSteel_Init()
+THEN
+DB_ARCANA_Lionheart_Ward("LIONHEART_MAIDEN", "LIONHEART_VILLAIN_WARDED");
+DB_ARCANA_Lionheart_Ward("LIONHEART_MAIDEN_4", "LIONHEART_VILLAIN_WARDED_4");
+DB_ARCANA_Lionheart_Ward("LIONHEART_MAIDEN_8", "LIONHEART_VILLAIN_WARDED_8");
+DB_ARCANA_Lionheart_Form("LIONHEART_LION");
+DB_ARCANA_Lionheart_Form("LIONHEART_LION_4");
+DB_ARCANA_Lionheart_Form("LIONHEART_LION_8");
+DB_ARCANA_Lionheart_Form("LIONHEART_MAIDEN");
+DB_ARCANA_Lionheart_Form("LIONHEART_MAIDEN_4");
+DB_ARCANA_Lionheart_Form("LIONHEART_MAIDEN_8");
+
+IF
+SavegameLoaded()
+THEN
+PROC_ARCANA_Lionheart_DrawingSteel_Init();
+//END_REGION
+
+//REGION The ward follows the Maiden
+IF
+StatusApplied((CHARACTER)_LH, _Maiden, _, _)
+AND
+DB_ARCANA_Lionheart_Ward(_Maiden, _Ward)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _V)
+THEN
+ApplyStatus(_V, _Ward, -1.0, 1, _LH);
+
+// a Maiden status given again at the same rank is still on: its ward stays
+IF
+StatusRemoved((CHARACTER)_LH, _Maiden, _, _)
+AND
+DB_ARCANA_Lionheart_Ward(_Maiden, _Ward)
+AND
+HasActiveStatus(_LH, _Maiden, 0)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _V)
+THEN
+RemoveStatus(_V, _Ward, _LH);
+//END_REGION
+
+//REGION The ward moves with the Villain
+PROC
+PROC_ARCANA_Lionheart_VillainChanged((CHARACTER)_LH, (CHARACTER)_Old, (CHARACTER)_New, (STRING)_Cause)
+AND
+_Old != NULL_00000000-0000-0000-0000-000000000000
+AND
+DB_ARCANA_Lionheart_Ward(_, _Ward)
+THEN
+RemoveStatus(_Old, _Ward, _LH);
+
+PROC
+PROC_ARCANA_Lionheart_VillainChanged((CHARACTER)_LH, (CHARACTER)_Old, (CHARACTER)_New, (STRING)_Cause)
+AND
+_New != NULL_00000000-0000-0000-0000-000000000000
+AND
+DB_ARCANA_Lionheart_Ward(_Maiden, _Ward)
+AND
+HasActiveStatus(_LH, _Maiden, 1)
+THEN
+ApplyStatus(_New, _Ward, -1.0, 1, _LH);
+//END_REGION
+
+//REGION Cleanup
+// the Villains still stand here: this goal's reset runs before the Villain goal's
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_Villain(_Char, _V)
+AND
+DB_ARCANA_Lionheart_Ward(_, _Ward)
+THEN
+RemoveStatus(_V, _Ward, _Char);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+HasPassive(_Char, "Arcana_Passive_DrawingSteel", 1)
+AND
+DB_ARCANA_Lionheart_Form(_Status)
+THEN
+RemoveStatus(_Char, _Status, _Char);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

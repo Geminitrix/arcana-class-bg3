@@ -163,8 +163,8 @@
                 <node id="ClassDescription">
                     <attribute id="CanLearnSpells" type="bool" value="true"/>
                     <attribute id="CharacterCreationPose" type="guid" value="0f07ec6e-4ef0-434e-9a51-1353260ccff8"/>
-                    <attribute id="ClassEquipment" type="FixedString" value="EQP_CC_Palerider"/>
-                    <attribute id="Description" type="TranslatedString" handle="h88ac8d7bg07fbg6a4fgfcc8g55c5e264bf14" version="1"/>
+                    <attribute id="ClassEquipment" type="FixedString" value="EQP_CC_Lionheart"/>
+                    <attribute id="Description" type="TranslatedString" handle="h88ac8d7bg07fbg6a4fgfcc8g55c5e264bf14" version="2"/>
                     <attribute id="DisplayName" type="TranslatedString" handle="hdf65fa57g204cgec4fg7799g9cfb8d920370" version="1"/>
                     <attribute id="LearningStrategy" type="uint8" value="1"/>
                     <attribute id="MustPrepareSpells" type="bool" value="true"/>

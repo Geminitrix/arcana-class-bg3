@@ -69,7 +69,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="68e577c5-af50-4572-b6b8-4ae8e8eb10c2" />
+        <field name="UUID" type="IdTableFieldDefinition" value="e8975778-8f56-458c-b66c-b6b77644fc80" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Starbreath_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7624a623-2e8b-4b10-99a6-2f1e1dd74b52" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Teleportation_Arcana_Drawn_Spell_Starbreath" />
@@ -81,7 +81,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="c9b3db96-7762-4c17-825f-48daea27ab32" />
+        <field name="UUID" type="IdTableFieldDefinition" value="7dd9d92c-cee0-42fc-bbff-e5a4bedfb29f" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Starbreath_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7624a623-2e8b-4b10-99a6-2f1e1dd74b52" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Teleportation_Arcana_Drawn_Spell_Starbreath" />
@@ -93,7 +93,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="75ad8562-7a06-4eee-ae7c-9a099fd66f06" />
+        <field name="UUID" type="IdTableFieldDefinition" value="93367a7d-2b0e-45eb-a217-dc88f0028f4d" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Starbreath_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7624a623-2e8b-4b10-99a6-2f1e1dd74b52" />
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Teleportation_Arcana_Drawn_Spell_Starbreath" />

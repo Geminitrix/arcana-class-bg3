@@ -25,3 +25,14 @@ build under `[fechado] ARC-0009`.
 **LH85–LH86.** The Owner corrected the build kit: one Osiris goal per feature (now the studio rule **OR-16**), the
 Awakening goal `ARCANA_Aspect_Strength`; the Throw landing on alert with the Owner's idea (helper status → `ForceMoveEnded`
 → `GetPosition` → `CreateExplosionAtPosition`). Every id of the build approved. Next: the build under `[fechado] ARC-0009`.
+
+**The build (`[fechado] ARC-0009`).** Backup first, then feature by feature: Stats (`gen_lionheart.pl` → 5 patches,
+`stats_add.pl`, both copies), tables (`apply_lsx.pl`: progression 1–12 and a multiclass row, 5 spell lists, the skill
+list, preset, starting gear, defaults, the class texts), upcast variants (`gen_upcast_variants.pl` + `90_variants.patch`),
+the Awakening countdown (Strength rows in `ARCANA_Aspect_Common`; only the Strength part of the regenerated
+`ARC-0007/10_awakening.patch` was applied, the rest has drifted from the game), 7 Osiris goals (one per feature), the PC
+deck. Checks: `check_cards` (the Landing needed `ARCANA_IS_SPELL`), `check_osiris` 0 errors, `validate.pl` 0 errors,
+`verify_context` Lionheart clean. The Awakening passive renamed to the house pattern *8 - Strength: Awakening*.
+
+**Next:** the Owner reloads the Toolkit, compiles the Story (Claude reads `Story/log.txt`), then `QA_ARC-0009` and the
+probes P1–P16. Open: *Maiden's Palm*'s group part (new id), *Turn the Blow*'s push syntax.

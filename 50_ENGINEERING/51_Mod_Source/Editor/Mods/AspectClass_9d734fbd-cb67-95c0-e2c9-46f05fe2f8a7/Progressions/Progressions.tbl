@@ -1548,15 +1548,30 @@
     </stat_object>
     <stat_object color="#FFA52A2A" is_substat="false">
       <fields>
+        <field name="Name" type="NameTableFieldDefinition" value="New_Stat_151" />
+        <field name="UUID" type="IdTableFieldDefinition" value="41dc0a1b-f8ba-4ac1-b6fd-0a834e049c00" />
+        <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
+        <field name="Level" type="ByteTableFieldDefinition" value="1" />
+        <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="Proficiency(LightArmor);Proficiency(Shortswords);Proficiency(Scimitars);Proficiency(Longswords);Proficiency(Greatswords);Proficiency(Rapiers);Proficiency(Spears);Proficiency(Javelins);Proficiency(Glaives);Proficiency(Halberds);Proficiency(Pikes)" />
+        <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(6f462ccd-e790-4c05-aa7c-4735833e39cd,,,,AlwaysPrepared)" />
+        <field name="IsMulticlass" type="BoolTableFieldDefinition" value="True" />
+      </fields>
+    </stat_object>
+    <stat_object color="#FFA52A2A" is_substat="false">
+      <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_138" />
         <field name="UUID" type="IdTableFieldDefinition" value="8ee5117b-7a05-41f8-ae6f-7162b70de4f3" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
         <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
-        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_EmotionalAlchemy;Arcana_Passive_EmpathicSight" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="ProficiencyBonus(SavingThrow,Wisdom);ProficiencyBonus(SavingThrow,Charisma);Proficiency(LightArmor);Proficiency(Daggers);Proficiency(Quarterstaffs);Proficiency(LightCrossbows);Proficiency(Darts)" />
-        <field name="Selectors" type="StringTableFieldDefinition" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(df806fc1-79b4-7328-9e05-8726e513d941,4);SelectSkillsExpertise(f974ebd6-3725-4b90-bb5c-2b647d41615d,2);AddSpells(05269c79-116f-2b07-6dc1-deeefddc7ae4,,,,AlwaysPrepared)" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ProficiencyBonus(SavingThrow,Strength);ProficiencyBonus(SavingThrow,Wisdom);Proficiency(LightArmor);Proficiency(Shortswords);Proficiency(Scimitars);Proficiency(Longswords);Proficiency(Greatswords);Proficiency(Rapiers);Proficiency(Spears);Proficiency(Javelins);Proficiency(Glaives);Proficiency(Halberds);Proficiency(Pikes)" />
+        <field name="Selectors" type="StringTableFieldDefinition" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(198db6b7-aa52-4f6a-a10c-33098ca540a8,4);SelectSkillsExpertise(198db6b7-aa52-4f6a-a10c-33098ca540a8,2);AddSpells(6f462ccd-e790-4c05-aa7c-4735833e39cd,,,,AlwaysPrepared)" />
+        <field name="IsMulticlass" type="BoolTableFieldDefinition" value="False" />
       </fields>
     </stat_object>
     <stat_object color="#FFA52A2A" is_substat="false">
@@ -1567,6 +1582,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="2" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_TheGarland_I" />
       </fields>
     </stat_object>
     <stat_object color="#FFA52A2A" is_substat="false">
@@ -1577,6 +1593,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="3" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Strength_Awakening;Arcana_Passive_Aspect_Strength_I" />
       </fields>
     </stat_object>
     <stat_object color="#FFA52A2A" is_substat="false">
@@ -1597,6 +1614,8 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="5" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_SecondEdge" />
+        <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(61f183ea-5d9a-4981-81e9-0c98ac7d63c9,,,,AlwaysPrepared)" />
       </fields>
     </stat_object>
     <stat_object color="#FFA52A2A" is_substat="false">
@@ -1607,6 +1626,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="6" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(7e438827-66b6-49e9-9ecd-56c9f3fc01c0,,,,AlwaysPrepared)" />
       </fields>
     </stat_object>
     <stat_object color="#FFA52A2A" is_substat="false">
@@ -1617,6 +1637,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="7" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Strength_II;Arcana_Passive_TheGarland_II" />
       </fields>
     </stat_object>
     <stat_object color="#FFA52A2A" is_substat="false">
@@ -1637,6 +1658,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="9" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_TheOrdeal" />
       </fields>
     </stat_object>
     <stat_object color="#FFA52A2A" is_substat="false">
@@ -1647,6 +1669,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="10" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(003c1476-218b-4aec-848b-c89f4d0f21c7,,,,AlwaysPrepared)" />
       </fields>
     </stat_object>
     <stat_object color="#FFA52A2A" is_substat="false">
@@ -1657,6 +1680,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="11" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(d8d5eba5-a413-45c3-b43b-11588cf19e4b,,,,AlwaysPrepared)" />
       </fields>
     </stat_object>
     <stat_object color="#FFA52A2A" is_substat="false">
@@ -1667,6 +1691,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="12" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Strength_III" />
       </fields>
     </stat_object>
   </stat_objects>

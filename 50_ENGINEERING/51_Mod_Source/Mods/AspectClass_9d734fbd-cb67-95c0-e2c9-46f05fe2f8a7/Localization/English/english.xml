@@ -1278,11 +1278,11 @@
   <content contentuid="h710e1047gdc4cg523cgd844g0602cb34cb4a" version="2">The Kingmaker</content>
   <content contentuid="hfacb1d49g544agb0degda20ga52001b27e7a" version="2">Mystra wove the Kingmaker from the crowns that rise and fall on Fortune's wheel, a thread that decides who reigns. They bind friend and foe to the turning wheel, crown their allies as their enemies hit the bottom, and turn the whole wheel over when fortune runs against them.</content>
   <content contentuid="hdf65fa57g204cgec4fg7799g9cfb8d920370" version="1">The Lionheart</content>
-  <content contentuid="h88ac8d7bg07fbg6a4fgfcc8g55c5e264bf14" version="1">Placeholder</content>
+  <content contentuid="h88ac8d7bg07fbg6a4fgfcc8g55c5e264bf14" version="2">Mystra wove the Lionheart from the moment fear is faced instead of fled, a thread looped back on itself that never comes to an end. They mark the greatest beast on the field and stand before it, closing its jaw with open hands or drawing steel to bring it down.</content>
   <content contentuid="h37be6403g8baag52f3gfd44gcbd9f3f9a981" version="2">The Kingmaker</content>
   <content contentuid="hacfd9e61g06e9gc859g397dg9005a625c989" version="2">The Kingmaker turns the Weave into Fortune's wheel, raising allies to reign while their enemies fall.</content>
   <content contentuid="hf4729f74gfd13g0cbagc3b7g335f08b1e79a" version="1">The Lionheart</content>
-  <content contentuid="h14a673a9g1a14g2826g6141g414fa66d9607" version="1">placeholder</content>
+  <content contentuid="h14a673a9g1a14g2826g6141g414fa66d9607" version="2">The Lionheart loops the Weave into a thread that never breaks, standing before the greatest beast in every fight until it is tamed or slain.</content>
   <content contentuid="h0023cebdg7836gb045g818dgfaafa3763fd8" version="2">The Kingmaker</content>
   <content contentuid="h68d08803g63dfg5226g1111gdf4b4e896adc" version="2">Placeholder.</content>
   <content contentuid="ha017a8f9g12c5g65a8g0847g619abff1dff1" version="2">The Lionheart</content>
@@ -1747,4 +1747,112 @@
   <content contentuid="h9e77e181gbf95gdb37g6c70g8b1559642e34" version="1">The Double bursts where it stands, without spending its own turn.</content>
   <content contentuid="h94d4ef8dg09f5gd26cgc4f8gdfe67909f014" version="1">Splinter</content>
   <content contentuid="h7cc27542ge56fg430cg8d14g6358b9863ee7" version="1">Bound by a woven lie that deals [1] twice and leaves it &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restrained&lt;/LSTag&gt; at the end of its turn.</content>
+  <content contentuid="h3d423becgca54g04eaga052gb5d7f5dba65e" version="1">Villain</content>
+  <content contentuid="h85613afeg0ba9gf646g2e5fgfd53dfc1bd3a" version="1">Marked as the greatest beast on the field. The Lionheart who marked it gains &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt; by standing before it.</content>
+  <content contentuid="ha6ebace2g1dffgb37ag285bg57ec9f7a2f23" version="1">Courage earned by standing before the &lt;LSTag Type="Status" Tooltip="LIONHEART_VILLAIN"&gt;Villain&lt;/LSTag&gt;. Lion and Maiden cards spend it to strengthen their effects.&lt;br&gt;&lt;br&gt;Halved when the Villain changes.</content>
+  <content contentuid="h2fa53deege84eg0345ge1f9gbcbbfc5ea5d0" version="1">Courage (1)</content>
+  <content contentuid="he6f59100g7fd5g5ae0g8b6dg917840ac454e" version="1">Courage (2)</content>
+  <content contentuid="hdfa64ca8g2546ge082gb3e7g2439e5155be3" version="1">Courage (3)</content>
+  <content contentuid="h28e5de2eg972cgc12cg4d0dgf886771f952d" version="1">Courage (4)</content>
+  <content contentuid="h9d2916b0g1e61g6e44g4bdcgd2cb1f01bfa9" version="1">Courage (5)</content>
+  <content contentuid="h082e60d9g0e33g1ebegc173g97ac15682016" version="1">Courage (6)</content>
+  <content contentuid="h79f6a73fgdc18g98e8ga14dgaf08bdca25c8" version="1">Courage (7)</content>
+  <content contentuid="h139a5a9bg8d6fg6ed7g4afdgafde4a6c2cec" version="1">Courage</content>
+  <content contentuid="hf59866ddg7622g81ebgec60g859a775f72a9" version="1">Steel drawn against the beast. Weapon hits against your &lt;LSTag Type="Status" Tooltip="LIONHEART_VILLAIN"&gt;Villain&lt;/LSTag&gt; deal an additional [1], and damage from weapon attacks is reduced by [2].</content>
+  <content contentuid="hb20729a1g9f8dgf133g04e2g17326013bc30" version="1">Hands open, the beast held at bay. Without armour, your &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt; is 10 + your Dexterity modifier + your Strength modifier; in armour it increases by [1].&lt;br&gt;&lt;br&gt;Your &lt;LSTag Type="Status" Tooltip="LIONHEART_VILLAIN"&gt;Villain&lt;/LSTag&gt; has a [2] penalty to &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; against anyone but you.</content>
+  <content contentuid="hddd15f84gfb25g4b9fg6c37gfd0f981f15d1" version="1">Lion</content>
+  <content contentuid="h6e75f9d2gbccagae54g70f5ge51868842705" version="1">Maiden</content>
+  <content contentuid="hc309712bg38e5g873eg3e56g771fb161648a" version="1">Held at bay by the Lionheart. Has a [1] penalty to &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; against anyone but the Lionheart.</content>
+  <content contentuid="hb9e00462gea71g3315gf6deg714bc89d2fa7" version="1">Held at Bay</content>
+  <content contentuid="h7022c1a4g275ag5223gb374g5d6f6e697147" version="1">Stand Before the Beast</content>
+  <content contentuid="h52ab5492g8603g7aebg1167gfcdd1414637e" version="1">When your first turn in combat begins, the enemy with the highest maximum hit points becomes your &lt;LSTag Type="Status" Tooltip="LIONHEART_VILLAIN"&gt;Villain&lt;/LSTag&gt;. When it dies or leaves the fight, the next one takes its place.&lt;br&gt;&lt;br&gt;Gain 1 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt; when you end your turn within [1] of your Villain, and 1 each time it makes an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against you. You can hold up to 3 Courage.&lt;br&gt;&lt;br&gt;Every fight begins with you in the &lt;LSTag Type="Status" Tooltip="LIONHEART_MAIDEN"&gt;Maiden&lt;/LSTag&gt;.</content>
+  <content contentuid="hbf5a21a2g4df0gdb6ag872bg7775d50810d1" version="1">Drawing Steel</content>
+  <content contentuid="h2ce22efcge902gadb8g1d24g2dffc7f58b51" version="1">Attacking with a weapon puts you in the &lt;LSTag Type="Status" Tooltip="LIONHEART_LION"&gt;Lion&lt;/LSTag&gt;. Lion cards also put you in the Lion, and Maiden cards in the &lt;LSTag Type="Status" Tooltip="LIONHEART_MAIDEN"&gt;Maiden&lt;/LSTag&gt;. You are in one form at a time.&lt;br&gt;&lt;br&gt;Both forms grow stronger at levels 4 and 8.</content>
+  <content contentuid="h3db4b443g343ag8c0eg2109gc2bffd7b9a8a" version="1">The Garland I</content>
+  <content contentuid="h72cd5cbbg9398g8839g6fadg746b6268f075" version="1">Unbowed: in the &lt;LSTag Type="Status" Tooltip="LIONHEART_LION"&gt;Lion&lt;/LSTag&gt;, you can't be knocked &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt; or shoved.&lt;br&gt;&lt;br&gt;Turn the Blow: in the &lt;LSTag Type="Status" Tooltip="LIONHEART_MAIDEN"&gt;Maiden&lt;/LSTag&gt;, when an enemy within [1] makes an &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt; against an ally, you can use your reaction to push it away.</content>
+  <content contentuid="h359bcba9gb88fgda39gc7c0g9d691fe80a28" version="1">Turn the Blow</content>
+  <content contentuid="h12411716g5ad0gd0c6g8c24gb83751e89df9" version="1">Push an enemy within [1] away as it attacks an ally. The attack still happens.</content>
+  <content contentuid="hae6f5b8bg4fc2gcc19gb61eg257dee581f03" version="1">Claw / Grip</content>
+  <content contentuid="h2921484agb779ga51ag46d6gd5f0306558e0" version="1">Strike with the Lion's weapon, or seize with the Maiden's bare hands.</content>
+  <content contentuid="h245ce6feg6e74ga621g4854gc433834e893a" version="1">Lion's Claw</content>
+  <content contentuid="h0aa6c1c8g785bg6e96g8a93gc02718d35a84" version="1">Strike with your weapon and shove the target [1] away.</content>
+  <content contentuid="h81922db1gebc8g3780g51cagd2d85402857d" version="1">Maiden's Grip</content>
+  <content contentuid="hde5a3514g754fg2f60g5578g9bdcf3382d2f" version="1">Seize a creature with your bare hands. It takes damage equal to your Strength modifier and is &lt;LSTag Type="Status" Tooltip="LIONHEART_GRIPPED"&gt;Gripped&lt;/LSTag&gt;, unable to move until its next turn.&lt;br&gt;&lt;br&gt;The damage doubles at level 5 and triples at level 10.</content>
+  <content contentuid="h6c772257g62f7g14e8gc202gb41ca1079e17" version="1">Gripped</content>
+  <content contentuid="hd08b915ag3e0cg7a40gb9b0g9e341ee5a6d4" version="1">Held fast in the Lionheart's hands. Can't move.</content>
+  <content contentuid="h19f9dad5ge8b3gc43bg75b7gcfa4450018ff" version="1">Pounce / Shelter</content>
+  <content contentuid="hc4c5ecfagdc0eg7c6eg8dd3gf2a448f2d64d" version="1">Leap at the beast as the Lion, or move an ally out of harm's way as the Maiden.</content>
+  <content contentuid="h7fa81befgfc40g4a7age923gc2a6caf3c97a" version="1">Maiden's Shelter</content>
+  <content contentuid="hbaf3d453gadf6g7be6g0bc7g17a3c85b93a5" version="1">Push an adjacent ally [1] out of harm's way and gain [2] of movement.</content>
+  <content contentuid="hf8e87dbegb8a5gb2d0gefa5gdbe4a342923e" version="1">Lion's Pounce</content>
+  <content contentuid="hfdccd255g2eaeg834bg898fg3708237042b6" version="1">Leap at an enemy without provoking &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attacks&lt;/LSTag&gt;. Your next weapon hit this turn deals an additional [1].</content>
+  <content contentuid="hbb9b7cc3gb397g1613g8215g8ef0cd0145c0" version="1">The next weapon hit this turn deals an additional [1].</content>
+  <content contentuid="hf0946117ga768ge2d8g0b9dg6cd440ef00c9" version="1">Pounce</content>
+  <content contentuid="h44ce207cg8868g4ad7ga215gb22d5d9df074" version="1">Rend / Throw</content>
+  <content contentuid="ha167aaa0g9bc0g258dg15b1g8d88e8d82e1e" version="1">Wound the beast as the Lion, or put it on the ground as the Maiden. Both spend 2 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt; if you have it, for a stronger effect.</content>
+  <content contentuid="h89ae7b44gf454g468eg594ag46b302e2635a" version="1">Lion's Rend</content>
+  <content contentuid="hf0855960ge38cg92b6g4382g8d349627fc59" version="1">Tear into the target with your weapon. With 2 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;, it is also &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleeding&lt;/LSTag&gt;.</content>
+  <content contentuid="hfec3677fgd464g121dgff1cg0ac163aef202" version="1">Maiden's Throw</content>
+  <content contentuid="hc0455a42g1145g0a16g64aegb74a4e2fba6c" version="1">Hurl a creature up to Large size [1] away, knocking it &lt;LSTag Type="Status" Tooltip="PRONE"&gt;Prone&lt;/LSTag&gt;. A creature where it lands must also make the save or be knocked Prone and take the same damage. With 2 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;, it flies [2] farther and takes [3] more.</content>
+  <content contentuid="hd5f4d2c1ge62bg61c0gb111gf713c209765b" version="1">Thrown</content>
+  <content contentuid="h634b9cceg59ecg0257g4e10gb2bf7e74da48" version="1">Maiden's Throw</content>
+  <content contentuid="hff7531d2g0248gc5d2gaa47g6a180a027932" version="1">Second Edge</content>
+  <content contentuid="h229a4f50geefeg5b29ga84dg9e501f41b37d" version="1">After you attack with a weapon using your action, you can make one more weapon attack while you have &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;. Making it spends 1 Courage.&lt;br&gt;&lt;br&gt;Doesn't stack with Extra Attack.</content>
+  <content contentuid="hebfc2f74ga1c7gba82gedf4gbdad3762e7ee" version="1">Second Edge</content>
+  <content contentuid="h23b9b935g6b83g2276gbadeg034cf483e745" version="1">Can make one more weapon attack. Making it spends 1 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;.</content>
+  <content contentuid="hd410847cg4ed2g9d73ga262g9dd633abb234" version="1">Second Edge</content>
+  <content contentuid="h9cb2e36bg5cebgf761g4342gd6cb20c98b4f" version="1">Second Edge</content>
+  <content contentuid="hf22e126dg26ccgdf78gee26gfcb71c84e3c5" version="1">Strangle the Lion</content>
+  <content contentuid="hec38ce48gf51fgd8e3ge9bdg1bd2ec5bf0ae" version="1">Seize your &lt;LSTag Type="Status" Tooltip="LIONHEART_VILLAIN"&gt;Villain&lt;/LSTag&gt; with bare hands. It is &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restrained&lt;/LSTag&gt; with no &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt; and takes [1], plus 1d8 for each &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt; you have.&lt;br&gt;&lt;br&gt;Spends all your Courage and puts you in the &lt;LSTag Type="Status" Tooltip="LIONHEART_LION"&gt;Lion&lt;/LSTag&gt;; Second Edge costs no Courage this turn.</content>
+  <content contentuid="h4142897bgbe47gc1a4g76a8gdbd2f9ed737f" version="1">Strangle the Lion</content>
+  <content contentuid="hc6ed8a95g2fffgd1b7gfd11g1a706c9dcda5" version="1">Roar / Seal</content>
+  <content contentuid="h4462bc11g340fg3188g2f95gdc0250096412" version="1">Terrify the beasts around you as the Lion, or seal one beast's Weave as the Maiden.</content>
+  <content contentuid="haae3b0f1g6bc4g3cefgb2fdga7620267e452" version="1">Maiden's Seal</content>
+  <content contentuid="h17fea4c1g8da3g2f4fg140fgd7b22f18a38a" version="1">Seal the beast's Weave with your bare hands. It is &lt;LSTag Type="Status" Tooltip="LIONHEART_SEALED"&gt;Sealed&lt;/LSTag&gt;: it can't cast spells or take reactions, and its &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt; breaks.</content>
+  <content contentuid="h6117fa7bgedb6gabf6g504fg5a8df2a51140" version="1">Lion's Roar</content>
+  <content contentuid="h0b1dbcabg919agff53g7479g00a7572c6450" version="1">Roar at the enemies around you, dealing damage and possibly making them &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Frightened&lt;/LSTag&gt;.</content>
+  <content contentuid="hf7983ca0g6e49g9f8bg80d7g296ae47ac666" version="1">Sealed</content>
+  <content contentuid="h14efbe12g8292g11a4g73f3ga0f15ffacc0f" version="1">Its Weave is sealed. Can't cast spells or take reactions.</content>
+  <content contentuid="h43f7c0ffg50e8g112egfba7gb864e6f4f0c4" version="1">The Garland II</content>
+  <content contentuid="hc69906d7g0a64gfed9gb68dg4ecf62bee184" version="1">In the &lt;LSTag Type="Status" Tooltip="LIONHEART_LION"&gt;Lion&lt;/LSTag&gt;, damage from spells and other attacks is reduced as much as weapon damage. In the &lt;LSTag Type="Status" Tooltip="LIONHEART_MAIDEN"&gt;Maiden&lt;/LSTag&gt;, allies within [1] gain +1 &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;You can hold up to 5 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;.</content>
+  <content contentuid="hccf37ca4g69b6g5bf2gd36egef2ecb98c03e" version="1">The Garland</content>
+  <content contentuid="hc801842bg642bg2c92g4247g22438871030e" version="1">Allies within [1] gain +1 &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt;.</content>
+  <content contentuid="h19f326f7gdde6gab17g7121g963a74a981e7" version="1">Guarded by the Lionheart. +1 &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt;.</content>
+  <content contentuid="h9b6ce378gd266g5bf8g7151g51ff835300a0" version="1">The Ordeal</content>
+  <content contentuid="h28fb8434g66a3gf8ecg8a67g4ab35141eae1" version="1">When an ally within [1] is downed, the enemy that downed them becomes your &lt;LSTag Type="Status" Tooltip="LIONHEART_VILLAIN"&gt;Villain&lt;/LSTag&gt; and your &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt; fills to its maximum.</content>
+  <content contentuid="hd12d5cb0gb135g1ce0g01abg6b9f182a4772" version="1">Fang / Palm</content>
+  <content contentuid="hebc83878g51b3gc8e9gec13ga4a1c1896869" version="1">Bite deep as the Lion, or strike the weapon from the beast's hand as the Maiden. Both spend 3 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt; if you have it, for a stronger effect.</content>
+  <content contentuid="h3a165915g8d41g67cbgb6fcg5d47ab89f1dc" version="1">Lion's Fang</content>
+  <content contentuid="h88501c70g357bg6817g632dg90bc1e3ab6cb" version="1">Bite deep with your weapon. A &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleeding&lt;/LSTag&gt; target suffers a &lt;LSTag Type="Status" Tooltip="GAPING_WOUND"&gt;Gaping Wound&lt;/LSTag&gt; instead. With 3 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;, it is also &lt;LSTag Type="Status" Tooltip="HAMSTRING"&gt;Hamstrung&lt;/LSTag&gt;.</content>
+  <content contentuid="h8f10ab5bgb1afgc5dfg295cgff098b8d71aa" version="1">Maiden's Palm</content>
+  <content contentuid="h7320ee6dgde2aga128g8d5fgbad661e5fa7e" version="1">Strike the beast's weapon hand with your open palm, possibly leaving it &lt;LSTag Type="Status" Tooltip="DISARMED"&gt;Disarmed&lt;/LSTag&gt; for [1]. With 3 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;, it stays Disarmed [2] longer.</content>
+  <content contentuid="ha71d9571g9fd8g7d79g9093g2c1baeb9ca1a" version="1">Lion's Judgement</content>
+  <content contentuid="h21b195dfg278bg2258g6170gda05424f66bf" version="1">Judge an enemy with a weapon attack that has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. On a hit, a creature below 25% of its hit points and below 60 hit points dies; any other takes an additional [1].&lt;br&gt;&lt;br&gt;Spends 5 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;. If the creature dies, you gain [2] of movement and return to the &lt;LSTag Type="Status" Tooltip="LIONHEART_MAIDEN"&gt;Maiden&lt;/LSTag&gt;.</content>
+  <content contentuid="ha4dbebcegdec7g3576gdc2cg0c35f1e13365" version="1">Judgement Stride</content>
+  <content contentuid="hb3c37f01gbaf2g707eg49d1g8a095112a328" version="1">The judgement is done. Has [1] of extra movement.</content>
+  <content contentuid="ha9b73fb1g633bge9f6g5b09gcecb1fbd5f7c" version="2">8 - Strength: Awakening</content>
+  <content contentuid="h5047538eg6e9bg555dgb75fg542ad1e9f727" version="2">Spend Courage during a fight to awaken the Aspect of Courage until combat ends. Each goal you reach awakens one more tier.&lt;br&gt;&lt;br&gt;Level 3: spend 3 Courage to gain &lt;LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Strength_I"&gt;Wear the Hide&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Level 7: spend 5 Courage to also gain &lt;LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Strength_II"&gt;Many Heads&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Level 12: spend 8 Courage to awaken as the &lt;LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Strength_III"&gt;Aspect of Courage&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;The Awakening status shows how much is left to the next tier.</content>
+  <content contentuid="hf9c2471dg8983g591cg62a0g5bc7400c6001" version="1">Wear the Hide</content>
+  <content contentuid="h839ee227g04bcg4f13g44ddg099f641f4160" version="1">Wear the Hide: when your &lt;LSTag Type="Status" Tooltip="LIONHEART_VILLAIN"&gt;Villain&lt;/LSTag&gt; dies, keep all your &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt; and gain &lt;LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE"&gt;Wear the Hide&lt;/LSTag&gt; for 1 turn.&lt;br&gt;&lt;br&gt;Infinity: once per fight, stand in both forms at once for 2 turns.</content>
+  <content contentuid="hee2b9b3agdef4g1a59ga65eg5da2be4a77eb" version="1">Many Heads</content>
+  <content contentuid="h781fe1e9g8606g87f3g697cg97fb79081570" version="1">Many Heads: a second &lt;LSTag Type="Status" Tooltip="LIONHEART_VILLAIN"&gt;Villain&lt;/LSTag&gt; is marked by the same rule. Each head gains you Courage on its own, once per turn for each way of gaining it.</content>
+  <content contentuid="he7823c1ega3d9g1e87g964agda58f666731b" version="1">Aspect of Courage</content>
+  <content contentuid="h408603f6g7682g8cf0g8aafg9dd56ad778ef" version="1">The Twelfth Labour: the first time you would be downed while a &lt;LSTag Type="Status" Tooltip="LIONHEART_VILLAIN"&gt;Villain&lt;/LSTag&gt; stands, you regain all your hit points and your &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt; fills. Once per fight.&lt;br&gt;&lt;br&gt;You can hold up to 7 Courage.</content>
+  <content contentuid="hd16b6d14ge077g654cgc1a6ge36f9586cd5d" version="1">Aspect of Courage</content>
+  <content contentuid="ha67ea7f8g2f94g361cgf0c1g7a3bc40489ea" version="1">The Aspect of Courage is awake until the end of the fight.</content>
+  <content contentuid="h2dc1528bg38bageb01gc21egd31b28efb372" version="1">Awakening</content>
+  <content contentuid="h4ba66e16g1559gf08bg106cg2c84297ae355" version="1">Courage spent towards the Aspect of Courage.</content>
+  <content contentuid="ha0cba68bg9649g0930g3228g69441f3da623" version="1">Infinity</content>
+  <content contentuid="h8d997e49g97d0g3e72g6599gd3d9d8a02c6a" version="1">The thread loops back on itself: in the &lt;LSTag Type="Status" Tooltip="LIONHEART_LION"&gt;Lion&lt;/LSTag&gt; and the &lt;LSTag Type="Status" Tooltip="LIONHEART_MAIDEN"&gt;Maiden&lt;/LSTag&gt; at once.</content>
+  <content contentuid="ha3d91c63gd94eg2539g903eg75a747cf46a7" version="1">Wear the Hide</content>
+  <content contentuid="h89b4ced7gdae0gdd7dg892cg5d820f7e782f" version="1">Wearing the slain beast's hide. Has &lt;LSTag Tooltip="Resistance"&gt;Resistance&lt;/LSTag&gt; to all damage.</content>
+  <content contentuid="h63defb85g96cege298gb6a5gb24d72aa3674" version="1">The Twelfth Labour</content>
+  <content contentuid="he960985dgfb43g1537g3057ge94aa1b44577" version="1">The first time this fight that you would be downed, you regain all your hit points and your &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt; fills instead.</content>
+  <content contentuid="hed4fd791g93d1g8130gea66ga773aaee705f" version="1">Stand in the &lt;LSTag Type="Status" Tooltip="LIONHEART_LION"&gt;Lion&lt;/LSTag&gt; and the &lt;LSTag Type="Status" Tooltip="LIONHEART_MAIDEN"&gt;Maiden&lt;/LSTag&gt; at once for 2 turns: both forms' effects apply.</content>
+  <content contentuid="h2a2a2dc1ga474g3119g0d13gfb216d558f46" version="1">Awakening</content>
+  <content contentuid="ha4bc2bc7gfe28g2050g010bg459bd9b8f982" version="1">Courage left to spend to awaken Wear the Hide.</content>
+  <content contentuid="hc8e10111g25b3ga84agf6ebg3d4354321d7e" version="1">Awakening</content>
+  <content contentuid="h39c87c46gabbbg3051g2baag47bc53300a79" version="1">Courage left to spend to awaken Many Heads.</content>
+  <content contentuid="h719f8e85g45b2gc0c3gaa19g0e706f366782" version="1">Awakening</content>
+  <content contentuid="h0dadc567g1cbag9137g404ag09168b198901" version="1">Courage left to spend to awaken the Aspect of Courage.</content>
 </contentList>

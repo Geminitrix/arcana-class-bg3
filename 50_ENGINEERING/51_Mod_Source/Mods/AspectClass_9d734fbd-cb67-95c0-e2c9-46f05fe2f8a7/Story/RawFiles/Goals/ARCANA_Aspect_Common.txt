@@ -65,6 +65,7 @@ DB_ARCANA_Aspect("STAR", "ASPECT_PROGRESS_STAR", "ASPECT_AWAKENED_STAR", "Arcana
 DB_ARCANA_Aspect("DEATH", "ASPECT_PROGRESS_DEATH", "ASPECT_AWAKENED_DEATH", "Arcana_Passive_Aspect_Death_I");
 DB_ARCANA_Aspect("TEMPERANCE", "ASPECT_PROGRESS_TEMPERANCE", "ASPECT_AWAKENED_TEMPERANCE", "Arcana_Passive_Aspect_Temperance_I");
 DB_ARCANA_Aspect("WHEEL", "ASPECT_PROGRESS_WHEEL", "ASPECT_AWAKENED_WHEEL", "Arcana_Passive_Aspect_WheelOfFortune_I");
+DB_ARCANA_Aspect("STRENGTH", "ASPECT_PROGRESS_STRENGTH", "ASPECT_AWAKENED_STRENGTH", "Arcana_Passive_Aspect_Strength_I");
 // Aspect, tier, the passive that unlocks it by level, the tier's status, the goal in the subclass's unit
 DB_ARCANA_AspectTier("FOOL", 1, "Arcana_Passive_Aspect_Fool_I", "ASPECT_AWAKENED_FOOL_I", 3);
 DB_ARCANA_AspectTier("FOOL", 2, "Arcana_Passive_Aspect_Fool_II", "ASPECT_AWAKENED_FOOL_II", 5);
@@ -84,6 +85,9 @@ DB_ARCANA_AspectTier("TEMPERANCE", 3, "Arcana_Passive_Aspect_Temperance_III", "A
 DB_ARCANA_AspectTier("WHEEL", 1, "Arcana_Passive_Aspect_WheelOfFortune_I", "ASPECT_AWAKENED_WHEEL_I", 3);
 DB_ARCANA_AspectTier("WHEEL", 2, "Arcana_Passive_Aspect_WheelOfFortune_II", "ASPECT_AWAKENED_WHEEL_II", 5);
 DB_ARCANA_AspectTier("WHEEL", 3, "Arcana_Passive_Aspect_WheelOfFortune_III", "ASPECT_AWAKENED_WHEEL_III", 8);
+DB_ARCANA_AspectTier("STRENGTH", 1, "Arcana_Passive_Aspect_Strength_I", "ASPECT_AWAKENED_STRENGTH_I", 3);
+DB_ARCANA_AspectTier("STRENGTH", 2, "Arcana_Passive_Aspect_Strength_II", "ASPECT_AWAKENED_STRENGTH_II", 5);
+DB_ARCANA_AspectTier("STRENGTH", 3, "Arcana_Passive_Aspect_Strength_III", "ASPECT_AWAKENED_STRENGTH_III", 8);
 // how the progress is shown: COUNT = the number itself; HEAL / LOSS = converted back to hit points
 DB_ARCANA_AspectShow("FOOL", "COUNT");
 DB_ARCANA_AspectShow("HIGHPRIESTESS", "COUNT");
@@ -91,6 +95,7 @@ DB_ARCANA_AspectShow("STAR", "HEAL");
 DB_ARCANA_AspectShow("DEATH", "LOSS");
 DB_ARCANA_AspectShow("TEMPERANCE", "COUNT");
 DB_ARCANA_AspectShow("WHEEL", "COUNT");
+DB_ARCANA_AspectShow("STRENGTH", "COUNT");
 // INITSECTION does not run again in an existing save.
 IF
 SavegameLoaded()
@@ -247,6 +252,9 @@ DB_ARCANA_AspectProgress("TEMPERANCE", 3, "ASPECT_PROGRESS_TEMPERANCE_III");
 DB_ARCANA_AspectProgress("WHEEL", 1, "ASPECT_PROGRESS_WHEEL_I");
 DB_ARCANA_AspectProgress("WHEEL", 2, "ASPECT_PROGRESS_WHEEL_II");
 DB_ARCANA_AspectProgress("WHEEL", 3, "ASPECT_PROGRESS_WHEEL_III");
+DB_ARCANA_AspectProgress("STRENGTH", 1, "ASPECT_PROGRESS_STRENGTH_I");
+DB_ARCANA_AspectProgress("STRENGTH", 2, "ASPECT_PROGRESS_STRENGTH_II");
+DB_ARCANA_AspectProgress("STRENGTH", 3, "ASPECT_PROGRESS_STRENGTH_III");
 DB_ARCANA_AspectProgress("STAR", 1, "ASPECT_PROGRESS_STAR_I");
 DB_ARCANA_AspectProgress("STAR", 2, "ASPECT_PROGRESS_STAR_II");
 DB_ARCANA_AspectProgress("STAR", 3, "ASPECT_PROGRESS_STAR_III");

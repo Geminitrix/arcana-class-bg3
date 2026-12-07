@@ -400,5 +400,40 @@
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_DEBUG_Tangle;Shout_DEBUG_Fated;Shout_DEBUG_Fleeting;Shout_DEBUG_Unique;Shout_DEBUG_Tangler;Target_DEBUG_AddDoubt" />
       </fields>
     </stat_object>
+    <stat_object color="#FFA52A2A" is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="6f462ccd-e790-4c05-aa7c-4735833e39cd" />
+        <field name="Name" type="NameTableFieldDefinition" value="Lionheart Level 1" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_ClawGrip;Target_Arcana_Drawn_Gen_PounceShelter;Target_Arcana_Drawn_Gen_RendThrow" />
+      </fields>
+    </stat_object>
+    <stat_object color="#FFA52A2A" is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="61f183ea-5d9a-4981-81e9-0c98ac7d63c9" />
+        <field name="Name" type="NameTableFieldDefinition" value="Lionheart Level 5" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_StrangleTheLion" />
+      </fields>
+    </stat_object>
+    <stat_object color="#FFA52A2A" is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7e438827-66b6-49e9-9ecd-56c9f3fc01c0" />
+        <field name="Name" type="NameTableFieldDefinition" value="Lionheart Level 6" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_RoarSeal" />
+      </fields>
+    </stat_object>
+    <stat_object color="#FFA52A2A" is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="003c1476-218b-4aec-848b-c89f4d0f21c7" />
+        <field name="Name" type="NameTableFieldDefinition" value="Lionheart Level 10" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_FangPalm" />
+      </fields>
+    </stat_object>
+    <stat_object color="#FFA52A2A" is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d8d5eba5-a413-45c3-b43b-11588cf19e4b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Lionheart Level 11" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_LionsJudgement" />
+      </fields>
+    </stat_object>
   </stat_objects>
 </stats>

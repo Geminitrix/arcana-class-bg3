@@ -43,5 +43,12 @@
         <field name="Skills" type="StringTableFieldDefinition" value="Persuasion, Intimidation, Insight, History, Deception, Performance, Arcana, Religion" />
       </fields>
     </stat_object>
+    <stat_object color="#FFA52A2A" is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="198db6b7-aa52-4f6a-a10c-33098ca540a8" />
+        <field name="Name" type="NameTableFieldDefinition" value="The Lion Tamer Skill List" />
+        <field name="Skills" type="StringTableFieldDefinition" value="AnimalHandling, Insight, Persuasion, Medicine, Athletics, Intimidation, Perception, Survival" />
+      </fields>
+    </stat_object>
   </stat_objects>
 </stats>

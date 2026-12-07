@@ -1185,18 +1185,31 @@
                     <attribute id="UUID" type="guid" value="599e1b1a-c8cd-47d1-b790-c169bca584bb"/>
                 </node>
                 <node id="Progression">
-                    <attribute id="Boosts" type="LSString" value="ProficiencyBonus(SavingThrow,Wisdom);ProficiencyBonus(SavingThrow,Charisma);Proficiency(LightArmor);Proficiency(Daggers);Proficiency(Quarterstaffs);Proficiency(LightCrossbows);Proficiency(Darts)"/>
+                    <attribute id="Boosts" type="LSString" value="Proficiency(LightArmor);Proficiency(Shortswords);Proficiency(Scimitars);Proficiency(Longswords);Proficiency(Greatswords);Proficiency(Rapiers);Proficiency(Spears);Proficiency(Javelins);Proficiency(Glaives);Proficiency(Halberds);Proficiency(Pikes)"/>
+                    <attribute id="IsMulticlass" type="bool" value="true"/>
                     <attribute id="Level" type="uint8" value="1"/>
                     <attribute id="Name" type="LSString" value="Lionheart"/>
-                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_EmotionalAlchemy;Arcana_Passive_EmpathicSight"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
-                    <attribute id="Selectors" type="LSString" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(df806fc1-79b4-7328-9e05-8726e513d941,4);SelectSkillsExpertise(f974ebd6-3725-4b90-bb5c-2b647d41615d,2);AddSpells(05269c79-116f-2b07-6dc1-deeefddc7ae4,,,,AlwaysPrepared)"/>
+                    <attribute id="Selectors" type="LSString" value="AddSpells(6f462ccd-e790-4c05-aa7c-4735833e39cd,,,,AlwaysPrepared)"/>
+                    <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
+                    <attribute id="UUID" type="guid" value="41dc0a1b-f8ba-4ac1-b6fd-0a834e049c00"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Boosts" type="LSString" value="ProficiencyBonus(SavingThrow,Strength);ProficiencyBonus(SavingThrow,Wisdom);Proficiency(LightArmor);Proficiency(Shortswords);Proficiency(Scimitars);Proficiency(Longswords);Proficiency(Greatswords);Proficiency(Rapiers);Proficiency(Spears);Proficiency(Javelins);Proficiency(Glaives);Proficiency(Halberds);Proficiency(Pikes)"/>
+                    <attribute id="IsMulticlass" type="bool" value="false"/>
+                    <attribute id="Level" type="uint8" value="1"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(198db6b7-aa52-4f6a-a10c-33098ca540a8,4);SelectSkillsExpertise(198db6b7-aa52-4f6a-a10c-33098ca540a8,2);AddSpells(6f462ccd-e790-4c05-aa7c-4735833e39cd,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="8ee5117b-7a05-41f8-ae6f-7162b70de4f3"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="2"/>
                     <attribute id="Name" type="LSString" value="Lionheart"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_TheGarland_I"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="83679378-c3e6-4ede-9744-173948546521"/>
@@ -1204,6 +1217,7 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="3"/>
                     <attribute id="Name" type="LSString" value="Lionheart"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Strength_Awakening;Arcana_Passive_Aspect_Strength_I"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="6a111a52-6d7d-4feb-8126-d2bd5912632b"/>
@@ -1218,7 +1232,9 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="5"/>
                     <attribute id="Name" type="LSString" value="Lionheart"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_SecondEdge"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="AddSpells(61f183ea-5d9a-4981-81e9-0c98ac7d63c9,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="ddb7fb94-c920-4cd7-98cc-17dc41937671"/>
                 </node>
@@ -1226,12 +1242,14 @@
                     <attribute id="Level" type="uint8" value="6"/>
                     <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="AddSpells(7e438827-66b6-49e9-9ecd-56c9f3fc01c0,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="a56375fc-ee2d-4c45-a306-075dce002e35"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="7"/>
                     <attribute id="Name" type="LSString" value="Lionheart"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Strength_II;Arcana_Passive_TheGarland_II"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="aa147b56-0951-42f4-9b6b-ba0cf068a00b"/>
@@ -1246,6 +1264,7 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="9"/>
                     <attribute id="Name" type="LSString" value="Lionheart"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_TheOrdeal"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="ebb18e73-5433-4341-8c15-40eb63acd909"/>
@@ -1254,6 +1273,7 @@
                     <attribute id="Level" type="uint8" value="10"/>
                     <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="AddSpells(003c1476-218b-4aec-848b-c89f4d0f21c7,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="c1f3932a-82e3-4710-9aa0-22f416ea2d3e"/>
                 </node>
@@ -1261,12 +1281,14 @@
                     <attribute id="Level" type="uint8" value="11"/>
                     <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="AddSpells(d8d5eba5-a413-45c3-b43b-11588cf19e4b,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="7b677d30-704e-4d38-bea0-b1563c1ab96c"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="12"/>
                     <attribute id="Name" type="LSString" value="Lionheart"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Strength_III"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="85818201-d580-4c98-b8d5-75e277225200"/>

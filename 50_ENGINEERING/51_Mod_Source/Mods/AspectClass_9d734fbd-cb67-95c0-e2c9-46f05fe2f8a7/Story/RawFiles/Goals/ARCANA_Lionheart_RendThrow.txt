@@ -1,0 +1,91 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_Lionheart_Thrown((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "");
+NOT DB_ARCANA_Lionheart_Thrown((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "");
+PROC_ARCANA_Lionheart_RendThrow_Init();
+
+KBSECTION
+// Rend / Throw: the landing of Maiden's Throw. The Throw applies LIONHEART_THROWN_TECH (1 turn) to the enemy it throws;
+// when that forced move ends, the landing spell of the Throw's slot level bursts where the enemy lies (1.5 m, a
+// Strength save, Prone): the Lionheart casts it, and the thrown enemy is spared by its helper status, which runs out
+// by itself. A Throw that never moves its target leaves no landing.
+//
+// DBs:
+//   DB_ARCANA_Lionheart_ThrowLanding(Throw, Landing)   table: the landing of each Throw slot variant; rebuilt by the Init
+//   DB_ARCANA_Lionheart_Thrown(Lionheart, Target, Landing)   a cast Throw; deleted at the landing, at the Lionheart's
+//                                                          next turn start, and by the reset
+// Hooks: PROC_ARCANA_Aspect_Reset.
+
+//REGION Tables
+PROC
+PROC_ARCANA_Lionheart_RendThrow_Init()
+AND
+DB_ARCANA_Lionheart_ThrowLanding(_Throw, _Landing)
+THEN
+NOT DB_ARCANA_Lionheart_ThrowLanding(_Throw, _Landing);
+
+PROC
+PROC_ARCANA_Lionheart_RendThrow_Init()
+THEN
+DB_ARCANA_Lionheart_ThrowLanding("Target_Arcana_Created_Spell_RendThrow_Throw", "Projectile_Arcana_Inner_Spell_RendThrow_Landing");
+DB_ARCANA_Lionheart_ThrowLanding("Target_Arcana_Created_Spell_RendThrow_Throw_2", "Projectile_Arcana_Inner_Spell_RendThrow_Landing_2");
+DB_ARCANA_Lionheart_ThrowLanding("Target_Arcana_Created_Spell_RendThrow_Throw_3", "Projectile_Arcana_Inner_Spell_RendThrow_Landing_3");
+DB_ARCANA_Lionheart_ThrowLanding("Target_Arcana_Created_Spell_RendThrow_Throw_4", "Projectile_Arcana_Inner_Spell_RendThrow_Landing_4");
+DB_ARCANA_Lionheart_ThrowLanding("Target_Arcana_Created_Spell_RendThrow_Throw_5", "Projectile_Arcana_Inner_Spell_RendThrow_Landing_5");
+DB_ARCANA_Lionheart_ThrowLanding("Target_Arcana_Created_Spell_RendThrow_Throw_6", "Projectile_Arcana_Inner_Spell_RendThrow_Landing_6");
+
+IF
+SavegameLoaded()
+THEN
+PROC_ARCANA_Lionheart_RendThrow_Init();
+//END_REGION
+
+//REGION Maiden's Throw: the landing
+IF
+UsingSpellOnTarget((CHARACTER)_LH, (CHARACTER)_Target, _Spell, _, _, _)
+AND
+DB_ARCANA_Lionheart_ThrowLanding(_Spell, _Landing)
+AND
+DB_ARCANA_Lionheart_Thrown(_LH, _Target, _Old)
+THEN
+NOT DB_ARCANA_Lionheart_Thrown(_LH, _Target, _Old);
+
+IF
+UsingSpellOnTarget((CHARACTER)_LH, (CHARACTER)_Target, _Spell, _, _, _)
+AND
+DB_ARCANA_Lionheart_ThrowLanding(_Spell, _Landing)
+THEN
+DB_ARCANA_Lionheart_Thrown(_LH, _Target, _Landing);
+
+IF
+ForceMoveEnded(_, (CHARACTER)_Target, _)
+AND
+DB_ARCANA_Lionheart_Thrown(_LH, _Target, _Landing)
+AND
+HasActiveStatus(_Target, "LIONHEART_THROWN_TECH", 1)
+AND
+GetPosition(_Target, _X, _Y, _Z)
+THEN
+NOT DB_ARCANA_Lionheart_Thrown(_LH, _Target, _Landing);
+CreateExplosionAtPosition(_X, _Y, _Z, _Landing, 1, _LH);
+
+IF
+TurnStarted((CHARACTER)_LH)
+AND
+DB_ARCANA_Lionheart_Thrown(_LH, _Target, _Landing)
+THEN
+NOT DB_ARCANA_Lionheart_Thrown(_LH, _Target, _Landing);
+//END_REGION
+
+//REGION Cleanup
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_Thrown(_Char, _Target, _Landing)
+THEN
+NOT DB_ARCANA_Lionheart_Thrown(_Char, _Target, _Landing);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

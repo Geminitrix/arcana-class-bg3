@@ -1,0 +1,8 @@
+# ARC-0009 check_cards: the Landing deals damage, so it carries the Arcana spell mark (IsArcanaSpell, SIGIL).
+@file Spell_Projectile
+@set Projectile_Arcana_Inner_Spell_RendThrow_Landing TargetConditions Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)
+@set Projectile_Arcana_Inner_Spell_RendThrow_Landing_2 TargetConditions Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)
+@set Projectile_Arcana_Inner_Spell_RendThrow_Landing_3 TargetConditions Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)
+@set Projectile_Arcana_Inner_Spell_RendThrow_Landing_4 TargetConditions Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)
+@set Projectile_Arcana_Inner_Spell_RendThrow_Landing_5 TargetConditions Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)
+@set Projectile_Arcana_Inner_Spell_RendThrow_Landing_6 TargetConditions Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)

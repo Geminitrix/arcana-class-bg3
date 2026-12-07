@@ -289,6 +289,31 @@
                     <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Spell_Veilstep;Target_Arcana_Created_Gen_TwiceTold"/>
                     <attribute id="UUID" type="guid" value="2c7b0104-de34-44ec-afdd-7f688e49db54"/>
                 </node>
+                <node id="SpellList">
+                    <attribute id="Name" type="FixedString" value="Lionheart Level 1"/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Gen_ClawGrip;Target_Arcana_Drawn_Gen_PounceShelter;Target_Arcana_Drawn_Gen_RendThrow"/>
+                    <attribute id="UUID" type="guid" value="6f462ccd-e790-4c05-aa7c-4735833e39cd"/>
+                </node>
+                <node id="SpellList">
+                    <attribute id="Name" type="FixedString" value="Lionheart Level 5"/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Spell_StrangleTheLion"/>
+                    <attribute id="UUID" type="guid" value="61f183ea-5d9a-4981-81e9-0c98ac7d63c9"/>
+                </node>
+                <node id="SpellList">
+                    <attribute id="Name" type="FixedString" value="Lionheart Level 6"/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Gen_RoarSeal"/>
+                    <attribute id="UUID" type="guid" value="7e438827-66b6-49e9-9ecd-56c9f3fc01c0"/>
+                </node>
+                <node id="SpellList">
+                    <attribute id="Name" type="FixedString" value="Lionheart Level 10"/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Gen_FangPalm"/>
+                    <attribute id="UUID" type="guid" value="003c1476-218b-4aec-848b-c89f4d0f21c7"/>
+                </node>
+                <node id="SpellList">
+                    <attribute id="Name" type="FixedString" value="Lionheart Level 11"/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Spell_LionsJudgement"/>
+                    <attribute id="UUID" type="guid" value="d8d5eba5-a413-45c3-b43b-11588cf19e4b"/>
+                </node>
             </children>
         </node>
     </region>

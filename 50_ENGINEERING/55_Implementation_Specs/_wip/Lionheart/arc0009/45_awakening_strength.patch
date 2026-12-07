@@ -1,0 +1,50 @@
+# ARC-0009 feature 15: the Strength part of gen_awakening_progress.pl's 10_awakening.patch (the three countdown
+# statuses and the Awakening passive text). Only this part is applied: the rest of that patch has drifted from the game
+# (icons and handles changed by hand since ARC-0007) and would undo those changes.
+@loca AW_ASPECT_PROGRESS_STRENGTH_I_NAME Awakening
+@loca AW_ASPECT_PROGRESS_STRENGTH_I_DESC Courage left to spend to awaken Wear the Hide.
+@loca AW_ASPECT_PROGRESS_STRENGTH_II_NAME Awakening
+@loca AW_ASPECT_PROGRESS_STRENGTH_II_DESC Courage left to spend to awaken Many Heads.
+@loca AW_ASPECT_PROGRESS_STRENGTH_III_NAME Awakening
+@loca AW_ASPECT_PROGRESS_STRENGTH_III_DESC Courage left to spend to awaken the Aspect of Courage.
+@loca h5047538eg6e9bg555dgb75fg542ad1e9f727 Spend Courage during a fight to awaken the Aspect of Courage until combat ends. Each goal you reach awakens one more tier.<br><br>Level 3: spend 3 Courage to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Strength_I">Wear the Hide</LSTag>.<br><br>Level 7: spend 5 Courage to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Strength_II">Many Heads</LSTag>.<br><br>Level 12: spend 8 Courage to awaken as the <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Strength_III">Aspect of Courage</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.
+
+@file Status_BOOST
+@section LIONHEART STATUS
+
+new entry "ASPECT_PROGRESS_STRENGTH_I"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{AW_ASPECT_PROGRESS_STRENGTH_I_NAME}}"
+data "Description" "{{AW_ASPECT_PROGRESS_STRENGTH_I_DESC}}"
+data "Icon" "Spell_Enchantment_Heroism"
+data "StackId" "ASPECT_PROGRESS_STRENGTH"
+data "StackType" "Overwrite"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "FreezeDuration;IgnoreResting;ForceOverhead"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "ASPECT_PROGRESS_STRENGTH_II"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{AW_ASPECT_PROGRESS_STRENGTH_II_NAME}}"
+data "Description" "{{AW_ASPECT_PROGRESS_STRENGTH_II_DESC}}"
+data "Icon" "Spell_Enchantment_Heroism"
+data "StackId" "ASPECT_PROGRESS_STRENGTH"
+data "StackType" "Overwrite"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "FreezeDuration;IgnoreResting;ForceOverhead"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "ASPECT_PROGRESS_STRENGTH_III"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{AW_ASPECT_PROGRESS_STRENGTH_III_NAME}}"
+data "Description" "{{AW_ASPECT_PROGRESS_STRENGTH_III_DESC}}"
+data "Icon" "Spell_Enchantment_Heroism"
+data "StackId" "ASPECT_PROGRESS_STRENGTH"
+data "StackType" "Overwrite"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "FreezeDuration;IgnoreResting;ForceOverhead"
+data "StatusGroups" "SG_RemoveOnRespec"
+

@@ -41,7 +41,7 @@
                     <attribute id="UUID" type="guid" value="b12e3a18-3baa-4a3a-9934-7d4db45efebf"/>
                 </node>
                 <node id="DefaultValue">
-                    <attribute id="Add" type="LSString" value="Constitution;Intelligence"/>
+                    <attribute id="Add" type="LSString" value="Intelligence;Strength"/>
                     <attribute id="Level" type="int32" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="22551513-7ce1-43e0-b25c-d8c1ea4e7f1e"/>

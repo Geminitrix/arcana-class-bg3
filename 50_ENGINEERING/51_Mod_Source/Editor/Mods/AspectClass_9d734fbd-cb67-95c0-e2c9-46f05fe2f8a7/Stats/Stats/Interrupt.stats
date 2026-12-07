@@ -183,6 +183,29 @@
         <field name="InterruptDefaultValue" type="EnumerationListTableFieldDefinition" value="Ask;Enabled" enumeration_type_name="InterruptDefaultValue" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="03ffbf61-b745-fd74-2ea2-86f506f0d49e" />
+        <field name="Name" type="NameTableFieldDefinition" value="LIONHEART INTERRUPTS" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="4a461c51-9169-4fc2-1351-b7cbf0987b98" />
+        <field name="Name" type="NameTableFieldDefinition" value="Interrupt_Arcana_Inner_Reaction_TurnTheBlow" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h359bcba9gb88fgda39gc7c0g9d691fe80a28" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h12411716g5ad0gd0c6g8c24gb83751e89df9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(1.5)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
+        <field name="InterruptContext" type="EnumerationListTableFieldDefinition" value="OnPostRoll" enumeration_type_name="InterruptContext" version="1" />
+        <field name="InterruptContextScope" type="EnumerationListTableFieldDefinition" value="Nearby" enumeration_type_name="InterruptContextScope" version="1" />
+        <field name="Container" type="StringTableFieldDefinition" value="YesNoDecision" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="IsAbleToReact(context.Observer) and Enemy(context.Source,context.Observer) and HasInterruptedAttack() and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not DistanceToEntityGreaterThan(1.5, context.ObserverPosition, context.Source) and HasAnyStatus({'LIONHEART_MAIDEN','LIONHEART_MAIDEN_4','LIONHEART_MAIDEN_8'},{},{},context.Observer) and not AnyEntityIsItem()" />
+        <field name="Properties" type="StringTableFieldDefinition" value="Force(OBSERVER_SOURCE,1.5,OriginToEntity,Aggressive)" />
+        <field name="Cost" type="StringTableFieldDefinition" value="ReactionActionPoint:1" />
+        <field name="InterruptDefaultValue" type="EnumerationListTableFieldDefinition" value="Ask;Enabled" enumeration_type_name="InterruptDefaultValue" version="1" />
+      </fields>
+    </stat_object>
     <stat_object color="#FF000000" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="bf1beeb5-702e-4612-a02d-7a54e22384b9" />

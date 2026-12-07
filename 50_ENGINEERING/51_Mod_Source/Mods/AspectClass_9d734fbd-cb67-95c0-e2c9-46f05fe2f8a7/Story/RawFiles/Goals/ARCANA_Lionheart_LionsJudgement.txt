@@ -1,0 +1,48 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_Lionheart_Judging((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_Lionheart_Judging((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+
+KBSECTION
+// Lion's Judgement: the stride after a kill. The strike is Stats; when its target dies before the Lionheart's turn
+// ends, the Lionheart gains LIONHEART_JUDGEMENT_STRIDE (1 turn: 12 m of movement, and it enters the Maiden).
+//
+// DBs:
+//   DB_ARCANA_Lionheart_Judging(Lionheart, Target)   a Judgement cast this turn; deleted at the kill, at the
+//                                                  Lionheart's turn end, and by the reset
+// Hooks: PROC_ARCANA_Aspect_Reset.
+
+//REGION The stride after a kill
+IF
+UsingSpellOnTarget((CHARACTER)_LH, (CHARACTER)_Target, "Target_Arcana_Drawn_Spell_LionsJudgement", _, _, _)
+THEN
+DB_ARCANA_Lionheart_Judging(_LH, _Target);
+
+IF
+Died((CHARACTER)_Target)
+AND
+DB_ARCANA_Lionheart_Judging(_LH, _Target)
+THEN
+NOT DB_ARCANA_Lionheart_Judging(_LH, _Target);
+ApplyStatus(_LH, "LIONHEART_JUDGEMENT_STRIDE", 6.0, 1, _LH);
+
+IF
+TurnEnded((CHARACTER)_LH)
+AND
+DB_ARCANA_Lionheart_Judging(_LH, _Target)
+THEN
+NOT DB_ARCANA_Lionheart_Judging(_LH, _Target);
+//END_REGION
+
+//REGION Cleanup
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_Judging(_Char, _Target)
+THEN
+NOT DB_ARCANA_Lionheart_Judging(_Char, _Target);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

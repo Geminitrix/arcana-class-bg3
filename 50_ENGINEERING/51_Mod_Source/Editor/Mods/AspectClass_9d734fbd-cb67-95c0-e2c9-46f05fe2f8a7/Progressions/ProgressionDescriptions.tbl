@@ -212,7 +212,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_12" />
         <field name="UUID" type="IdTableFieldDefinition" value="2efe65ad-2641-4d63-a6c3-edabab7b3ca0" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf4729f74gfd13g0cbagc3b7g335f08b1e79a" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h14a673a9g1a14g2826g6141g414fa66d9607" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h14a673a9g1a14g2826g6141g414fa66d9607" version="2" />
         <field name="Type" type="FixedStringTableFieldDefinition" value="Lionheart" />
         <field name="ProgressionTableId" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
       </fields>

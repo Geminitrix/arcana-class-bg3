@@ -68,8 +68,8 @@
                     <attribute id="Charisma" type="int32" value="8"/>
                     <attribute id="ClassUUID" type="guid" value="4aeb16da-0119-4ba3-98df-34a0c1517be9"/>
                     <attribute id="Constitution" type="int32" value="13"/>
-                    <attribute id="Dexterity" type="int32" value="15"/>
-                    <attribute id="Intelligence" type="int32" value="10"/>
+                    <attribute id="Dexterity" type="int32" value="10"/>
+                    <attribute id="Intelligence" type="int32" value="15"/>
                     <attribute id="Strength" type="int32" value="15"/>
                     <attribute id="UUID" type="guid" value="ad784f71-735e-4d91-97ec-49087757a4a2"/>
                     <attribute id="Wisdom" type="int32" value="10"/>

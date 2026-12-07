@@ -41,7 +41,7 @@
                     <attribute id="UUID" type="guid" value="a389eb39-c184-4fc3-b17b-fa5ac1c943f9"/>
                 </node>
                 <node id="DefaultValue">
-                    <attribute id="Add" type="LSString" value="Athletics;Intimidation;Medicine;History;Nature;Investigation;Religion;Survival"/>
+                    <attribute id="Add" type="LSString" value="AnimalHandling;Insight;Persuasion;Medicine;Athletics;Intimidation;Perception;Survival"/>
                     <attribute id="Level" type="int32" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="8a13765c-7bdb-4c80-a159-fc6cf0cd7fd6"/>

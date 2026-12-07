@@ -1,0 +1,281 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_Lionheart_Villain((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_Lionheart_Villain((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+DB_ARCANA_Lionheart_Best((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0, 0, 0.0);
+NOT DB_ARCANA_Lionheart_Best((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0, 0, 0.0);
+DB_ARCANA_Lionheart_Replacing((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "");
+NOT DB_ARCANA_Lionheart_Replacing((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "");
+DB_ARCANA_Lionheart_Drop((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_Lionheart_Drop((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+
+KBSECTION
+// Stand Before the Beast: the Lionheart's Villain. The enemy with the highest maximum HP (ties: the higher level, then
+// the nearer; never a summon) is chosen at the Lionheart's turn start while it has no Villain, and kept until it dies,
+// leaves the fight or stops being an enemy; then the next one is chosen among the living. The Villain wears
+// LIONHEART_VILLAIN with the Lionheart as its source, so two Lionhearts keep separate Villains. Every change is
+// reported through PROC_ARCANA_Lionheart_VillainChanged(Lionheart, Old, New, Cause), Cause one of "ADDED" (Old is
+// NULL), "DIED", "LEFT" or "ORDEAL"; New is NULL when no enemy is left to choose.
+//
+// DBs:
+//   DB_ARCANA_Lionheart_Villain(Lionheart, Villain)   the Villains (two at Many Heads); deleted on a loss and by the reset
+//   DB_ARCANA_Lionheart_Best(Lionheart, Enemy, MaxHP, Level, Distance)   transient: the best candidate of one choice
+//   DB_ARCANA_Lionheart_Replacing(Lionheart, Old, Cause)   transient: the Villain a choice replaces
+//   DB_ARCANA_Lionheart_Drop(Lionheart, Villain)   transient: the head that PROC_ARCANA_Lionheart_SetVillain replaces
+// Reads: DB_ARCANA_Aspect_InCombat (ARCANA_Aspect_Common.txt).
+// Defines PROC_ARCANA_Lionheart_PickVillain(Lionheart) (adds a Villain; Many Heads) and
+// PROC_ARCANA_Lionheart_SetVillain(Lionheart, Enemy) (makes an enemy the Villain, replacing the head with the lower
+// maximum HP; The Ordeal). Calls PROC_ARCANA_Lionheart_VillainChanged. Hooks: PROC_ARCANA_Aspect_Reset.
+
+//REGION Mark and unmark
+PROC
+PROC_ARCANA_Lionheart_Mark((CHARACTER)_LH, (CHARACTER)_V)
+THEN
+DB_ARCANA_Lionheart_Villain(_LH, _V);
+ApplyStatus(_V, "LIONHEART_VILLAIN", -1.0, 1, _LH);
+
+PROC
+PROC_ARCANA_Lionheart_Unmark((CHARACTER)_LH, (CHARACTER)_V)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _V)
+THEN
+NOT DB_ARCANA_Lionheart_Villain(_LH, _V);
+RemoveStatus(_V, "LIONHEART_VILLAIN", _LH);
+//END_REGION
+
+//REGION The choice: a running best over the fight's enemies
+// Osiris has no sort: each candidate replaces the best so far only when it is strictly better.
+PROC
+PROC_ARCANA_Lionheart_PickVillain((CHARACTER)_LH)
+AND
+DB_ARCANA_Lionheart_Best(_LH, _X, _HP, _Level, _Dist)
+THEN
+NOT DB_ARCANA_Lionheart_Best(_LH, _X, _HP, _Level, _Dist);
+
+PROC
+PROC_ARCANA_Lionheart_PickVillain((CHARACTER)_LH)
+AND
+DB_ARCANA_Aspect_InCombat(_LH, _Combat)
+AND
+DB_ARCANA_Aspect_InCombat(_X, _Combat)
+AND
+_X != _LH
+AND
+IsEnemy(_LH, _X, 1)
+AND
+IsDead(_X, 0)
+AND
+IsSummon(_X, 0)
+AND
+NOT DB_ARCANA_Lionheart_Villain(_LH, _X)
+AND
+GetMaxHitpoints(_X, _HP)
+AND
+GetLevel(_X, _Level)
+AND
+GetDistanceTo(_LH, _X, _Dist)
+THEN
+PROC_ARCANA_Lionheart_Consider(_LH, _X, _HP, _Level, _Dist);
+
+PROC
+PROC_ARCANA_Lionheart_Consider((CHARACTER)_LH, (CHARACTER)_X, (INTEGER)_HP, (INTEGER)_Level, (REAL)_Dist)
+AND
+NOT DB_ARCANA_Lionheart_Best(_LH, _, _, _, _)
+THEN
+DB_ARCANA_Lionheart_Best(_LH, _X, _HP, _Level, _Dist);
+
+PROC
+PROC_ARCANA_Lionheart_Consider((CHARACTER)_LH, (CHARACTER)_X, (INTEGER)_HP, (INTEGER)_Level, (REAL)_Dist)
+AND
+DB_ARCANA_Lionheart_Best(_LH, _Old, _OldHP, _OldLevel, _OldDist)
+AND
+_OldHP < _HP
+THEN
+NOT DB_ARCANA_Lionheart_Best(_LH, _Old, _OldHP, _OldLevel, _OldDist);
+DB_ARCANA_Lionheart_Best(_LH, _X, _HP, _Level, _Dist);
+
+PROC
+PROC_ARCANA_Lionheart_Consider((CHARACTER)_LH, (CHARACTER)_X, (INTEGER)_HP, (INTEGER)_Level, (REAL)_Dist)
+AND
+DB_ARCANA_Lionheart_Best(_LH, _Old, _OldHP, _OldLevel, _OldDist)
+AND
+_OldHP == _HP
+AND
+_OldLevel < _Level
+THEN
+NOT DB_ARCANA_Lionheart_Best(_LH, _Old, _OldHP, _OldLevel, _OldDist);
+DB_ARCANA_Lionheart_Best(_LH, _X, _HP, _Level, _Dist);
+
+PROC
+PROC_ARCANA_Lionheart_Consider((CHARACTER)_LH, (CHARACTER)_X, (INTEGER)_HP, (INTEGER)_Level, (REAL)_Dist)
+AND
+DB_ARCANA_Lionheart_Best(_LH, _Old, _OldHP, _OldLevel, _OldDist)
+AND
+_OldHP == _HP
+AND
+_OldLevel == _Level
+AND
+_OldDist > _Dist
+THEN
+NOT DB_ARCANA_Lionheart_Best(_LH, _Old, _OldHP, _OldLevel, _OldDist);
+DB_ARCANA_Lionheart_Best(_LH, _X, _HP, _Level, _Dist);
+
+// the winner replaces a lost Villain, or is added
+PROC
+PROC_ARCANA_Lionheart_PickVillain((CHARACTER)_LH)
+AND
+DB_ARCANA_Lionheart_Best(_LH, _V, _HP, _Level, _Dist)
+AND
+DB_ARCANA_Lionheart_Replacing(_LH, _Old, _Cause)
+THEN
+NOT DB_ARCANA_Lionheart_Best(_LH, _V, _HP, _Level, _Dist);
+NOT DB_ARCANA_Lionheart_Replacing(_LH, _Old, _Cause);
+PROC_ARCANA_Lionheart_Mark(_LH, _V);
+PROC_ARCANA_Lionheart_VillainChanged(_LH, _Old, _V, _Cause);
+
+PROC
+PROC_ARCANA_Lionheart_PickVillain((CHARACTER)_LH)
+AND
+DB_ARCANA_Lionheart_Best(_LH, _V, _HP, _Level, _Dist)
+THEN
+NOT DB_ARCANA_Lionheart_Best(_LH, _V, _HP, _Level, _Dist);
+PROC_ARCANA_Lionheart_Mark(_LH, _V);
+PROC_ARCANA_Lionheart_VillainChanged(_LH, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, _V, "ADDED");
+
+// no enemy left to choose: the loss is still reported
+PROC
+PROC_ARCANA_Lionheart_PickVillain((CHARACTER)_LH)
+AND
+DB_ARCANA_Lionheart_Replacing(_LH, _Old, _Cause)
+THEN
+NOT DB_ARCANA_Lionheart_Replacing(_LH, _Old, _Cause);
+PROC_ARCANA_Lionheart_VillainChanged(_LH, _Old, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, _Cause);
+//END_REGION
+
+//REGION The first choice: at the Lionheart's turn start, while it has no Villain
+IF
+TurnStarted((CHARACTER)_LH)
+AND
+HasPassive(_LH, "Arcana_Passive_StandBeforeTheBeast", 1)
+AND
+DB_ARCANA_Aspect_InCombat(_LH, _)
+AND
+NOT DB_ARCANA_Lionheart_Villain(_LH, _)
+THEN
+PROC_ARCANA_Lionheart_PickVillain(_LH);
+//END_REGION
+
+//REGION Losing a Villain: death, leaving the fight, no longer an enemy
+PROC
+PROC_ARCANA_Lionheart_Lose((CHARACTER)_LH, (CHARACTER)_V, (STRING)_Cause)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _V)
+THEN
+PROC_ARCANA_Lionheart_Unmark(_LH, _V);
+DB_ARCANA_Lionheart_Replacing(_LH, _V, _Cause);
+PROC_ARCANA_Lionheart_PickVillain(_LH);
+
+IF
+Died((CHARACTER)_V)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _V)
+THEN
+PROC_ARCANA_Lionheart_Lose(_LH, _V, "DIED");
+
+IF
+LeftCombat((CHARACTER)_V, _)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _V)
+THEN
+PROC_ARCANA_Lionheart_Lose(_LH, _V, "LEFT");
+
+// charmed, or made an ally: checked at each turn start of the Lionheart
+IF
+TurnStarted((CHARACTER)_LH)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _V)
+AND
+IsEnemy(_LH, _V, 0)
+THEN
+PROC_ARCANA_Lionheart_Lose(_LH, _V, "LEFT");
+//END_REGION
+
+//REGION The Ordeal: an enemy made the Villain, replacing the head with the lower maximum HP
+PROC
+PROC_ARCANA_Lionheart_SetVillain((CHARACTER)_LH, (CHARACTER)_New)
+AND
+NOT DB_ARCANA_Lionheart_Villain(_LH, _New)
+AND
+NOT DB_ARCANA_Lionheart_Villain(_LH, _)
+THEN
+PROC_ARCANA_Lionheart_Mark(_LH, _New);
+PROC_ARCANA_Lionheart_VillainChanged(_LH, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, _New, "ADDED");
+
+PROC
+PROC_ARCANA_Lionheart_SetVillain((CHARACTER)_LH, (CHARACTER)_New)
+AND
+NOT DB_ARCANA_Lionheart_Villain(_LH, _New)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _Low)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _High)
+AND
+_Low != _High
+AND
+GetMaxHitpoints(_Low, _LowHP)
+AND
+GetMaxHitpoints(_High, _HighHP)
+AND
+_LowHP < _HighHP
+THEN
+DB_ARCANA_Lionheart_Drop(_LH, _Low);
+
+// one head, or two with the same maximum HP: the first one found
+PROC
+PROC_ARCANA_Lionheart_SetVillain((CHARACTER)_LH, (CHARACTER)_New)
+AND
+NOT DB_ARCANA_Lionheart_Villain(_LH, _New)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _Old)
+AND
+NOT DB_ARCANA_Lionheart_Drop(_LH, _)
+THEN
+DB_ARCANA_Lionheart_Drop(_LH, _Old);
+
+PROC
+PROC_ARCANA_Lionheart_SetVillain((CHARACTER)_LH, (CHARACTER)_New)
+AND
+DB_ARCANA_Lionheart_Drop(_LH, _Old)
+THEN
+NOT DB_ARCANA_Lionheart_Drop(_LH, _Old);
+PROC_ARCANA_Lionheart_Unmark(_LH, _Old);
+PROC_ARCANA_Lionheart_Mark(_LH, _New);
+PROC_ARCANA_Lionheart_VillainChanged(_LH, _Old, _New, "ORDEAL");
+//END_REGION
+
+//REGION Cleanup
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_Villain(_Char, _V)
+THEN
+PROC_ARCANA_Lionheart_Unmark(_Char, _V);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_Best(_Char, _X, _HP, _Level, _Dist)
+THEN
+NOT DB_ARCANA_Lionheart_Best(_Char, _X, _HP, _Level, _Dist);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_Replacing(_Char, _Old, _Cause)
+THEN
+NOT DB_ARCANA_Lionheart_Replacing(_Char, _Old, _Cause);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

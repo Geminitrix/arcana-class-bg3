@@ -1,0 +1,119 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_Lionheart_LabourDone((CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_Lionheart_LabourDone((CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+
+KBSECTION
+// Aspect of Strength (the Lionheart). Goal, Courage: every point of Courage spent in a fight counts (the count is
+// ARCANA_Lionheart_Courage.txt's; the tiers wake at the totals of ARCANA_Aspect_Common.txt). Tier I, Wear the Hide:
+// when a Villain dies, the Lionheart keeps its Courage whole and resists all damage for 1 turn (Infinity, the Tier I
+// card, is Stats). Tier II, Many Heads: a second Villain, chosen by the same rule. Tier III, The Twelfth Labour: while
+// a Villain stands, the first time the Lionheart would be downed in the fight it rises with full HP and Courage
+// (LIONHEART_TWELFTH_LABOUR and its DOWNED status are Stats; this goal gives and takes the status).
+//
+// DBs:
+//   DB_ARCANA_Lionheart_LabourDone(Lionheart)   The Twelfth Labour fired this fight; deleted by the reset
+//   DB_ARCANA_Lionheart_HideWorn(Lionheart)   Wear the Hide at a Villain's death; read and deleted by
+//                                           ARCANA_Lionheart_Courage.txt, which this goal runs before on Died
+// Reads: DB_ARCANA_AspectReached (ARCANA_Aspect_Common.txt), DB_ARCANA_Lionheart_Villain
+// (ARCANA_Lionheart_StandBeforeTheBeast.txt). Calls PROC_ARCANA_Lionheart_PickVillain. Hooks: PROC_ARCANA_Aspect_OnTier,
+// PROC_ARCANA_Lionheart_VillainChanged, PROC_ARCANA_Aspect_Reset.
+
+//REGION Tier I - Wear the Hide
+// DB_ARCANA_AspectReached keeps no Aspect: the tier passive tells the Lionheart's Tier I from another subclass's.
+IF
+Died((CHARACTER)_V)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _V)
+AND
+DB_ARCANA_AspectReached(_LH, 1)
+AND
+HasPassive(_LH, "Arcana_Passive_Aspect_Strength_I", 1)
+THEN
+DB_ARCANA_Lionheart_HideWorn(_LH);
+ApplyStatus(_LH, "LIONHEART_WEAR_THE_HIDE", 6.0, 1, _LH);
+//END_REGION
+
+//REGION Tier II - Many Heads
+PROC
+PROC_ARCANA_Aspect_OnTier((CHARACTER)_LH, (STRING)_Aspect, (INTEGER)_Tier)
+AND
+_Aspect == "STRENGTH"
+AND
+_Tier == 2
+THEN
+PROC_ARCANA_Lionheart_PickVillain(_LH);
+//END_REGION
+
+//REGION Tier III - The Twelfth Labour
+// the status stands while Tier III is reached, a Villain stands and the Labour has not fired this fight
+PROC
+PROC_ARCANA_Lionheart_Labour_Keep((CHARACTER)_LH)
+AND
+DB_ARCANA_AspectReached(_LH, 3)
+AND
+HasPassive(_LH, "Arcana_Passive_Aspect_Strength_III", 1)
+AND
+NOT DB_ARCANA_Lionheart_LabourDone(_LH)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _V)
+AND
+HasActiveStatus(_LH, "LIONHEART_TWELFTH_LABOUR", 0)
+THEN
+ApplyStatus(_LH, "LIONHEART_TWELFTH_LABOUR", -1.0, 1, _LH);
+
+PROC
+PROC_ARCANA_Lionheart_Labour_Keep((CHARACTER)_LH)
+AND
+NOT DB_ARCANA_Lionheart_Villain(_LH, _)
+THEN
+RemoveStatus(_LH, "LIONHEART_TWELFTH_LABOUR", _LH);
+
+PROC
+PROC_ARCANA_Aspect_OnTier((CHARACTER)_LH, (STRING)_Aspect, (INTEGER)_Tier)
+AND
+_Aspect == "STRENGTH"
+AND
+_Tier == 3
+THEN
+PROC_ARCANA_Lionheart_Labour_Keep(_LH);
+
+PROC
+PROC_ARCANA_Lionheart_VillainChanged((CHARACTER)_LH, (CHARACTER)_Old, (CHARACTER)_New, (STRING)_Cause)
+AND
+DB_ARCANA_AspectReached(_LH, 3)
+THEN
+PROC_ARCANA_Lionheart_Labour_Keep(_LH);
+
+IF
+StatusApplied((CHARACTER)_LH, "LIONHEART_TWELFTH_LABOUR_DOWNED", _, _)
+THEN
+DB_ARCANA_Lionheart_LabourDone(_LH);
+//END_REGION
+
+//REGION Cleanup
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_LabourDone(_Char)
+THEN
+NOT DB_ARCANA_Lionheart_LabourDone(_Char);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_HideWorn(_Char)
+THEN
+NOT DB_ARCANA_Lionheart_HideWorn(_Char);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+HasPassive(_Char, "Arcana_Passive_Aspect_Strength_III", 1)
+THEN
+RemoveStatus(_Char, "LIONHEART_TWELFTH_LABOUR", _Char);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

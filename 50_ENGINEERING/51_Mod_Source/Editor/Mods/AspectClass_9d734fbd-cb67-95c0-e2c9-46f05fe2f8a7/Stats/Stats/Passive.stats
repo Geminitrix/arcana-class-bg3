@@ -1196,6 +1196,127 @@
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="88932e3e-1d10-2dd5-3fe5-01cadf2501b0" />
+        <field name="Name" type="NameTableFieldDefinition" value="LIONHEART PASSIVES" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="60fb9fff-3ce2-17b4-a2f7-944afe445862" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_DrawingSteel" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hbf5a21a2g4df0gdb6ag872bg7775d50810d1" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2ce22efcge902gadb8g1d24g2dffc7f58b51" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Barbarian_Rage" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="IsWeaponAttack()" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION,100,-1)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="cce734f8-2689-c969-053d-e4eaac97d22d" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_TheGarland_II" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h43f7c0ffg50e8g112egfba7gb864e6f4f0c4" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc69906d7g0a64gfed9gb68dg4ecf62bee184" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="IF(HasStatus('LIONHEART_LION_4',context.Source) and not IsWeaponAttack()):DamageReduction(All,Flat,3);IF(HasStatus('LIONHEART_LION_8',context.Source) and not IsWeaponAttack()):DamageReduction(All,Flat,4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="4af6c83d-1d22-d922-e1d7-798ccd3b347b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_StandBeforeTheBeast" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7022c1a4g275ag5223gb374g5d6f6e697147" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h52ab5492g8603g7aebg1167gfcdd1414637e" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Divination_HuntersMark" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttacked;OnCombatStarted" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="(context.HasContextFlag(StatsFunctorContext.OnAttacked) and IsAttack() and HasStatus('LIONHEART_VILLAIN',context.Source,context.Target)) or context.HasContextFlag(StatsFunctorContext.OnCombatStarted)" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(context.HasContextFlag(StatsFunctorContext.OnAttacked)):ApplyStatus(SWAP,LIONHEART_COURAGE_GAIN_TECH,100,0);IF(context.HasContextFlag(StatsFunctorContext.OnCombatStarted) and ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(context.HasContextFlag(StatsFunctorContext.OnCombatStarted) and ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(context.HasContextFlag(StatsFunctorContext.OnCombatStarted) and not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="4fe81d9c-aa1e-78d6-4dd1-ca054fc283dc" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_TheGarland_I" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3db4b443g343ag8c0eg2109gc2bffd7b9a8a" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h72cd5cbbg9398g8839g6fadg746b6268f075" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(1.5)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="IF(HasAnyStatus({'LIONHEART_LION','LIONHEART_LION_4','LIONHEART_LION_8'},{},{},context.Source)):StatusImmunity(SG_Prone);IF(HasAnyStatus({'LIONHEART_LION','LIONHEART_LION_4','LIONHEART_LION_8'},{},{},context.Source)):Tag(CANT_SHOVE_THROW);UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_TurnTheBlow)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c7dc58a5-a913-8a3a-2614-6c86d773f3f5" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_SecondEdge" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hff7531d2g0248gc5d2gaa47g6a180a027932" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h229a4f50geefeg5b29ga84dg9e501f41b37d" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_ExtraAttack" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast;OnStatusRemoved;OnStatusApplied" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="((context.HasContextFlag(StatsFunctorContext.OnCast) and ExtraAttackSpellCheck() and HasUseCosts('ActionPoint', true) and not Tagged('EXTRA_ATTACK_BLOCKED',context.Source) and TurnBased(context.Source)) or (context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and StatusId('INITIAL_ATTACK_TECHNICAL') and TurnBased()) or (context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('LIONHEART_SECOND_EDGE_Q'))) and (HasAnyStatus({'LIONHEART_COURAGE_1','LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source) or HasStatus('LIONHEART_SECOND_EDGE_FREE_TECH',context.Source))" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(context.HasContextFlag(StatsFunctorContext.OnCast)):ApplyStatus(SELF,LIONHEART_SECOND_EDGE_Q,100,1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved)):ApplyStatus(LIONHEART_SECOND_EDGE_Q,100,1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and not HasHigherPriorityExtraAttackQueued('LIONHEART_SECOND_EDGE_Q') and not HasAnyExtraAttack()):ApplyStatus(LIONHEART_SECOND_EDGE,100,1)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="9fa05f1f-7879-9f16-e6d2-d31b814d0fc4" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_TheOrdeal" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9b6ce378gd266g5bf8g7151g51ff835300a0" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h28fb8434g66a3gf8ecg8a67g4ab35141eae1" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(9)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_RelentlessEndurance" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="ded2847f-a18e-8ec0-b1d2-4a3005b1bc87" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Aspect_Strength_Awakening" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="ha9b73fb1g633bge9f6g5b09gcecb1fbd5f7c" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h5047538eg6e9bg555dgb75fg542ad1e9f727" version="2" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Heroism" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="aa762251-7f88-07f4-4a2b-3bf4534bdd08" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Aspect_Strength_I" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf9c2471dg8983g591cg62a0g5bc7400c6001" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h839ee227g04bcg4f13g44ddg099f641f4160" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Heroism" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="f19b6743-0ec7-85aa-dab1-3e657ef40b78" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Aspect_Strength_II" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hee2b9b3agdef4g1a59ga65eg5da2be4a77eb" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h781fe1e9g8606g87f3g697cg97fb79081570" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Heroism" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="e6c94925-5718-b1e4-e915-dad729113a48" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Aspect_Strength_III" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="he7823c1ega3d9g1e87g964agda58f666731b" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h408603f6g7682g8cf0g8aafg9dd56ad778ef" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Heroism" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+      </fields>
+    </stat_object>
     <stat_object color="#FF000000" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="5a4bc2c3-69a6-438e-99c7-6ec47f7098a5" />
@@ -1270,5 +1391,6 @@
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(WisdomModifier*5);Distance(9)" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
-    </stat_object></stat_objects>
+    </stat_object>
+</stat_objects>
 </stats>

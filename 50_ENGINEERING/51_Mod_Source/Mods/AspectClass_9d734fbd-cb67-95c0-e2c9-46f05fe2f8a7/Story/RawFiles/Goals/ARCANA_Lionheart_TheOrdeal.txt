@@ -1,0 +1,106 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_Lionheart_LastHit((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_Lionheart_LastHit((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+
+KBSECTION
+// The Ordeal: when an ally of a Lionheart with Arcana_Passive_TheOrdeal is downed within 9 m of it, the enemy that
+// downed the ally becomes the Villain (with two heads, it replaces the one with the lower maximum HP), and Courage
+// fills to the cap without halving first. If that enemy already is a Villain, Courage only fills.
+//
+// DBs:
+//   DB_ARCANA_Lionheart_LastHit(Ally, Attacker)   who last struck each ally of a Lionheart (the attack's owner, so a
+//                                               summon's hit counts for its summoner); deleted by the ally's reset
+// Reads: DB_ARCANA_Aspect_InCombat (ARCANA_Aspect_Common.txt), DB_ARCANA_Lionheart_Villain
+// (ARCANA_Lionheart_StandBeforeTheBeast.txt). Calls PROC_ARCANA_Lionheart_SetVillain,
+// PROC_ARCANA_Lionheart_Courage_Fill. Hooks: PROC_ARCANA_Aspect_Reset.
+
+//REGION Who struck the ally last
+IF
+AttackedBy((CHARACTER)_Ally, (CHARACTER)_Attacker, _, _, _, _, _)
+AND
+DB_ARCANA_Lionheart_LastHit(_Ally, _Old)
+THEN
+NOT DB_ARCANA_Lionheart_LastHit(_Ally, _Old);
+
+IF
+AttackedBy((CHARACTER)_Ally, (CHARACTER)_Attacker, _, _, _, _, _)
+AND
+DB_ARCANA_Aspect_InCombat(_LH, _)
+AND
+HasPassive(_LH, "Arcana_Passive_TheOrdeal", 1)
+AND
+_LH != _Ally
+AND
+IsEnemy(_LH, _Ally, 0)
+AND
+IsEnemy(_LH, _Attacker, 1)
+THEN
+DB_ARCANA_Lionheart_LastHit(_Ally, _Attacker);
+//END_REGION
+
+//REGION The ally downed: the attacker becomes the Villain, Courage fills
+IF
+DownedChanged((CHARACTER)_Ally, 1)
+AND
+DB_ARCANA_Lionheart_LastHit(_Ally, _Attacker)
+AND
+DB_ARCANA_Aspect_InCombat(_LH, _)
+AND
+HasPassive(_LH, "Arcana_Passive_TheOrdeal", 1)
+AND
+_LH != _Ally
+AND
+IsEnemy(_LH, _Ally, 0)
+AND
+IsEnemy(_LH, _Attacker, 1)
+AND
+IsDead(_Attacker, 0)
+AND
+GetDistanceTo(_LH, _Ally, _Dist)
+AND
+_Dist <= 9.0
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _Attacker)
+THEN
+PROC_ARCANA_Lionheart_Courage_Fill(_LH);
+
+IF
+DownedChanged((CHARACTER)_Ally, 1)
+AND
+DB_ARCANA_Lionheart_LastHit(_Ally, _Attacker)
+AND
+DB_ARCANA_Aspect_InCombat(_LH, _)
+AND
+HasPassive(_LH, "Arcana_Passive_TheOrdeal", 1)
+AND
+_LH != _Ally
+AND
+IsEnemy(_LH, _Ally, 0)
+AND
+IsEnemy(_LH, _Attacker, 1)
+AND
+IsDead(_Attacker, 0)
+AND
+GetDistanceTo(_LH, _Ally, _Dist)
+AND
+_Dist <= 9.0
+AND
+NOT DB_ARCANA_Lionheart_Villain(_LH, _Attacker)
+THEN
+PROC_ARCANA_Lionheart_SetVillain(_LH, _Attacker);
+PROC_ARCANA_Lionheart_Courage_Fill(_LH);
+//END_REGION
+
+//REGION Cleanup
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_LastHit(_Char, _Attacker)
+THEN
+NOT DB_ARCANA_Lionheart_LastHit(_Char, _Attacker);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

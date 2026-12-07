@@ -50,10 +50,10 @@ my %COLOR = (DEBUG => '#FF000000', ARCANA => '#FF000000', VEILWALKER => '#FFFF69
              WINDBORN => '#FFDAA520', PALERIDER => '#FF2F4F4F', HEARTSONG => '#FF4B47C2', KINGMAKER => '#FF66CDAA', LIONHEART => '#FFB22222');
 my %PROGGROUP = (Arcana => 'ARCANA', map { (ucfirst lc $_ => $_) } @SUBCLASSES);
 # The Aspect of each subclass, as its Awakening ids spell it (Aspect passives, ASPECT_ statuses, Aspect cards, the two
-# Aspect interrupts). Add the Lionheart's when it has one.
+# Aspect interrupts).
 my @ASPECT = ([qr/HIGHPRIESTESS|HighPriestess|VeilLifts/ => 'VEILWALKER'], [qr/(?:^|_)(?:STAR|Star)(?:_|$)|WishUponAStar/ => 'STARCHILD'],
               [qr/FOOL|Fool/ => 'WINDBORN'], [qr/DEATH|Death|FinalToll/ => 'PALERIDER'], [qr/TEMPERANCE|Temperance|TwoCups/ => 'HEARTSONG'],
-              [qr/WHEEL|WheelOfFortune|Foreseen/ => 'KINGMAKER']);
+              [qr/WHEEL|WheelOfFortune|Foreseen/ => q(KINGMAKER)], [qr/STRENGTH|Strength|Aspect_Infinity/ => q(LIONHEART)]);
 sub aspect_group { my $n = shift; for (@ASPECT) { return $_->[1] if $n =~ $_->[0] } die "sort_stats: no subclass for the Awakening entry $n (add its Aspect to \@ASPECT)\n" }
 sub tier_rank { my $n = shift; $n =~ /_III(?:_|$)/ ? 3 : $n =~ /_II(?:_|$)/ ? 2 : $n =~ /_I(?:_|$)/ ? 1 : 0 }
 # a subclass word inside a name: HEARTSONG_GRUDGE, PALERIDER_DREAD, Shout_Veilwalker_Clone_Dismiss

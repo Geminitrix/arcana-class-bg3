@@ -34,6 +34,11 @@
                     <attribute id="Skills" type="LSString" value="Persuasion, Intimidation, Insight, History, Deception, Performance, Arcana, Religion"/>
                     <attribute id="UUID" type="guid" value="20cfaf8d-a20b-43bf-9396-1e72fede0bdd"/>
                 </node>
+                <node id="SkillList">
+                    <attribute id="Name" type="FixedString" value="The Lion Tamer Skill List"/>
+                    <attribute id="Skills" type="LSString" value="AnimalHandling, Insight, Persuasion, Medicine, Athletics, Intimidation, Perception, Survival"/>
+                    <attribute id="UUID" type="guid" value="198db6b7-aa52-4f6a-a10c-33098ca540a8"/>
+                </node>
             </children>
         </node>
     </region>

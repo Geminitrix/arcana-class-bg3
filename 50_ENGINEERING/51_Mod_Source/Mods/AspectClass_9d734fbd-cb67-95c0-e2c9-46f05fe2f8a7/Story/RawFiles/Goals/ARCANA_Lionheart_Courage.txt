@@ -1,0 +1,376 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_Lionheart_Courage((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0);
+NOT DB_ARCANA_Lionheart_Courage((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0);
+DB_ARCANA_Lionheart_Gained((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "");
+NOT DB_ARCANA_Lionheart_Gained((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "");
+DB_ARCANA_Lionheart_Spent((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0);
+NOT DB_ARCANA_Lionheart_Spent((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0);
+DB_ARCANA_Lionheart_Cap((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0);
+NOT DB_ARCANA_Lionheart_Cap((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0);
+DB_ARCANA_Lionheart_TwoHeads((CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_Lionheart_TwoHeads((CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+DB_ARCANA_Lionheart_HideWorn((CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_Lionheart_HideWorn((CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+PROC_ARCANA_Lionheart_Courage_Init();
+
+KBSECTION
+// Courage: the Lionheart's ledger. +1 when the Lionheart ends its turn within 3 m of a Villain, +1 each time a
+// Villain makes an attack roll against it (LIONHEART_COURAGE_GAIN_TECH, applied to the attacker by
+// Arcana_Passive_StandBeforeTheBeast); the cap is 3, 5 with The Garland II, 7 at the Aspect of Courage, and a gain at
+// the cap is lost. With two Villains (Many Heads) each head gives each kind of gain once per turn of the Lionheart.
+// Cards pay through the _SPEND_N_TECH statuses; Strangle the Lion spends all (_SPEND_ALL_TECH); The Twelfth Labour
+// fills (_FILL_TECH). Courage halves, rounded down, when a Villain dies or leaves, unless Wear the Hide stands. The
+// ledger is the truth; LIONHEART_COURAGE_1..7 (one StackId) only shows it. Every spend counts towards the Awakening.
+//
+// DBs:
+//   DB_ARCANA_Lionheart_CourageStatus(N, Status)   table: the display status of each amount; rebuilt by the Init
+//   DB_ARCANA_Lionheart_SpendTech(Status, N)   table: what each spend status costs; rebuilt by the Init
+//   DB_ARCANA_Lionheart_Courage(Lionheart, N)   the ledger; set to 0 when the Lionheart enters a fight, deleted by the reset
+//   DB_ARCANA_Lionheart_Gained(Lionheart, Villain, Trigger)   gains taken this turn with two heads; deleted at its turn start
+//   DB_ARCANA_Lionheart_Spent(Lionheart, N)   Courage spent this fight (the Awakening); deleted by the reset
+//   DB_ARCANA_Lionheart_Cap(Lionheart, N), DB_ARCANA_Lionheart_TwoHeads(Lionheart)   transient, same frame
+//   DB_ARCANA_Lionheart_HideWorn(Lionheart)   deleted here when it keeps the Courage whole (written by ARCANA_Aspect_Strength.txt)
+// Reads: DB_ARCANA_Lionheart_Villain (ARCANA_Lionheart_StandBeforeTheBeast.txt).
+// Defines PROC_ARCANA_Lionheart_Courage_Fill(Lionheart). Calls PROC_ARCANA_Aspect_Progress. Hooks:
+// PROC_ARCANA_Lionheart_VillainChanged, PROC_ARCANA_Aspect_Reset.
+
+//REGION Tables
+PROC
+PROC_ARCANA_Lionheart_Courage_Init()
+AND
+DB_ARCANA_Lionheart_CourageStatus(_N, _Status)
+THEN
+NOT DB_ARCANA_Lionheart_CourageStatus(_N, _Status);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Init()
+AND
+DB_ARCANA_Lionheart_SpendTech(_Status, _N)
+THEN
+NOT DB_ARCANA_Lionheart_SpendTech(_Status, _N);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Init()
+THEN
+DB_ARCANA_Lionheart_CourageStatus(1, "LIONHEART_COURAGE_1");
+DB_ARCANA_Lionheart_CourageStatus(2, "LIONHEART_COURAGE_2");
+DB_ARCANA_Lionheart_CourageStatus(3, "LIONHEART_COURAGE_3");
+DB_ARCANA_Lionheart_CourageStatus(4, "LIONHEART_COURAGE_4");
+DB_ARCANA_Lionheart_CourageStatus(5, "LIONHEART_COURAGE_5");
+DB_ARCANA_Lionheart_CourageStatus(6, "LIONHEART_COURAGE_6");
+DB_ARCANA_Lionheart_CourageStatus(7, "LIONHEART_COURAGE_7");
+DB_ARCANA_Lionheart_SpendTech("LIONHEART_COURAGE_SPEND_1_TECH", 1);
+DB_ARCANA_Lionheart_SpendTech("LIONHEART_COURAGE_SPEND_2_TECH", 2);
+DB_ARCANA_Lionheart_SpendTech("LIONHEART_COURAGE_SPEND_3_TECH", 3);
+DB_ARCANA_Lionheart_SpendTech("LIONHEART_COURAGE_SPEND_5_TECH", 5);
+
+IF
+SavegameLoaded()
+THEN
+PROC_ARCANA_Lionheart_Courage_Init();
+//END_REGION
+
+//REGION The ledger and its display
+PROC
+PROC_ARCANA_Lionheart_Courage_Set((CHARACTER)_LH, (INTEGER)_N)
+AND
+DB_ARCANA_Lionheart_Courage(_LH, _Old)
+THEN
+NOT DB_ARCANA_Lionheart_Courage(_LH, _Old);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Set((CHARACTER)_LH, (INTEGER)_N)
+THEN
+DB_ARCANA_Lionheart_Courage(_LH, _N);
+
+// the statuses share one StackId: the new amount replaces the shown one
+PROC
+PROC_ARCANA_Lionheart_Courage_Set((CHARACTER)_LH, (INTEGER)_N)
+AND
+DB_ARCANA_Lionheart_CourageStatus(_N, _Status)
+THEN
+ApplyStatus(_LH, _Status, -1.0, 1, _LH);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Set((CHARACTER)_LH, (INTEGER)_N)
+AND
+_N < 1
+AND
+DB_ARCANA_Lionheart_CourageStatus(_, _Status)
+THEN
+RemoveStatus(_LH, _Status, _LH);
+
+// 7 at the Aspect of Courage, 5 with The Garland II, else 3
+PROC
+PROC_ARCANA_Lionheart_Courage_GetCap((CHARACTER)_LH)
+AND
+DB_ARCANA_Lionheart_Cap(_LH, _Old)
+THEN
+NOT DB_ARCANA_Lionheart_Cap(_LH, _Old);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_GetCap((CHARACTER)_LH)
+AND
+HasPassive(_LH, "Arcana_Passive_Aspect_Strength_III", 1)
+THEN
+DB_ARCANA_Lionheart_Cap(_LH, 7);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_GetCap((CHARACTER)_LH)
+AND
+HasPassive(_LH, "Arcana_Passive_Aspect_Strength_III", 0)
+AND
+HasPassive(_LH, "Arcana_Passive_TheGarland_II", 1)
+THEN
+DB_ARCANA_Lionheart_Cap(_LH, 5);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_GetCap((CHARACTER)_LH)
+AND
+HasPassive(_LH, "Arcana_Passive_Aspect_Strength_III", 0)
+AND
+HasPassive(_LH, "Arcana_Passive_TheGarland_II", 0)
+THEN
+DB_ARCANA_Lionheart_Cap(_LH, 3);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Add((CHARACTER)_LH, (INTEGER)_Amount)
+AND
+NOT DB_ARCANA_Lionheart_Courage(_LH, _)
+THEN
+DB_ARCANA_Lionheart_Courage(_LH, 0);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Add((CHARACTER)_LH, (INTEGER)_Amount)
+THEN
+PROC_ARCANA_Lionheart_Courage_GetCap(_LH);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Add((CHARACTER)_LH, (INTEGER)_Amount)
+AND
+DB_ARCANA_Lionheart_Courage(_LH, _Old)
+AND
+DB_ARCANA_Lionheart_Cap(_LH, _Cap)
+AND
+_Old < _Cap
+AND
+IntegerSum(_Old, _Amount, _Sum)
+AND
+IntegerMin(_Sum, _Cap, _New)
+THEN
+NOT DB_ARCANA_Lionheart_Cap(_LH, _Cap);
+PROC_ARCANA_Lionheart_Courage_Set(_LH, _New);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Add((CHARACTER)_LH, (INTEGER)_Amount)
+AND
+DB_ARCANA_Lionheart_Cap(_LH, _Cap)
+THEN
+NOT DB_ARCANA_Lionheart_Cap(_LH, _Cap);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Fill((CHARACTER)_LH)
+THEN
+PROC_ARCANA_Lionheart_Courage_GetCap(_LH);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Fill((CHARACTER)_LH)
+AND
+DB_ARCANA_Lionheart_Cap(_LH, _Cap)
+THEN
+NOT DB_ARCANA_Lionheart_Cap(_LH, _Cap);
+PROC_ARCANA_Lionheart_Courage_Set(_LH, _Cap);
+
+IF
+EnteredCombat((CHARACTER)_LH, _)
+AND
+HasPassive(_LH, "Arcana_Passive_StandBeforeTheBeast", 1)
+THEN
+PROC_ARCANA_Lionheart_Courage_Set(_LH, 0);
+//END_REGION
+
+//REGION Gains: approach and threat
+// With two heads, a gain of the same kind from the same head counts once per turn of the Lionheart.
+PROC
+PROC_ARCANA_Lionheart_Courage_Gain((CHARACTER)_LH, (CHARACTER)_V, (STRING)_Trigger)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _Other)
+AND
+_Other != _V
+THEN
+DB_ARCANA_Lionheart_TwoHeads(_LH);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Gain((CHARACTER)_LH, (CHARACTER)_V, (STRING)_Trigger)
+AND
+NOT DB_ARCANA_Lionheart_TwoHeads(_LH)
+THEN
+PROC_ARCANA_Lionheart_Courage_Add(_LH, 1);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Gain((CHARACTER)_LH, (CHARACTER)_V, (STRING)_Trigger)
+AND
+DB_ARCANA_Lionheart_TwoHeads(_LH)
+AND
+NOT DB_ARCANA_Lionheart_Gained(_LH, _V, _Trigger)
+THEN
+DB_ARCANA_Lionheart_Gained(_LH, _V, _Trigger);
+PROC_ARCANA_Lionheart_Courage_Add(_LH, 1);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Gain((CHARACTER)_LH, (CHARACTER)_V, (STRING)_Trigger)
+AND
+DB_ARCANA_Lionheart_TwoHeads(_LH)
+THEN
+NOT DB_ARCANA_Lionheart_TwoHeads(_LH);
+
+IF
+TurnEnded((CHARACTER)_LH)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _V)
+AND
+IsDead(_V, 0)
+AND
+GetDistanceTo(_LH, _V, _Dist)
+AND
+_Dist <= 3.0
+THEN
+PROC_ARCANA_Lionheart_Courage_Gain(_LH, _V, "APPROACH");
+
+IF
+StatusApplied((CHARACTER)_V, "LIONHEART_COURAGE_GAIN_TECH", (CHARACTER)_LH, _)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _V)
+THEN
+PROC_ARCANA_Lionheart_Courage_Gain(_LH, _V, "THREAT");
+
+IF
+TurnStarted((CHARACTER)_LH)
+AND
+DB_ARCANA_Lionheart_Gained(_LH, _V, _Trigger)
+THEN
+NOT DB_ARCANA_Lionheart_Gained(_LH, _V, _Trigger);
+//END_REGION
+
+//REGION Spends: the cards' prices, Strangle the Lion, The Twelfth Labour
+PROC
+PROC_ARCANA_Lionheart_Courage_Spend((CHARACTER)_LH, (INTEGER)_N)
+AND
+DB_ARCANA_Lionheart_Courage(_LH, _Old)
+AND
+IntegerMin(_Old, _N, _Paid)
+AND
+_Paid > 0
+AND
+IntegerSubtract(_Old, _Paid, _New)
+THEN
+PROC_ARCANA_Lionheart_Courage_Set(_LH, _New);
+PROC_ARCANA_Lionheart_Courage_Count(_LH, _Paid);
+
+IF
+StatusApplied((CHARACTER)_LH, _Status, _, _)
+AND
+DB_ARCANA_Lionheart_SpendTech(_Status, _N)
+THEN
+PROC_ARCANA_Lionheart_Courage_Spend(_LH, _N);
+
+IF
+StatusApplied((CHARACTER)_LH, "LIONHEART_COURAGE_SPEND_ALL_TECH", _, _)
+AND
+DB_ARCANA_Lionheart_Courage(_LH, _All)
+THEN
+PROC_ARCANA_Lionheart_Courage_Spend(_LH, _All);
+
+IF
+StatusApplied((CHARACTER)_LH, "LIONHEART_COURAGE_FILL_TECH", _, _)
+THEN
+PROC_ARCANA_Lionheart_Courage_Fill(_LH);
+
+// every spend counts towards the Awakening, cumulative in the fight
+PROC
+PROC_ARCANA_Lionheart_Courage_Count((CHARACTER)_LH, (INTEGER)_Paid)
+AND
+NOT DB_ARCANA_Lionheart_Spent(_LH, _)
+THEN
+DB_ARCANA_Lionheart_Spent(_LH, 0);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Count((CHARACTER)_LH, (INTEGER)_Paid)
+AND
+DB_ARCANA_Lionheart_Spent(_LH, _Old)
+AND
+IntegerSum(_Old, _Paid, _Total)
+THEN
+NOT DB_ARCANA_Lionheart_Spent(_LH, _Old);
+DB_ARCANA_Lionheart_Spent(_LH, _Total);
+
+PROC
+PROC_ARCANA_Lionheart_Courage_Count((CHARACTER)_LH, (INTEGER)_Paid)
+AND
+HasPassive(_LH, "Arcana_Passive_Aspect_Strength_Awakening", 1)
+AND
+DB_ARCANA_Lionheart_Spent(_LH, _Total)
+THEN
+PROC_ARCANA_Aspect_Progress(_LH, "STRENGTH", _Total);
+//END_REGION
+
+//REGION A Villain lost: Courage halves, unless Wear the Hide keeps it whole
+PROC
+PROC_ARCANA_Lionheart_VillainChanged((CHARACTER)_LH, (CHARACTER)_Old, (CHARACTER)_New, (STRING)_Cause)
+AND
+_Cause != "ADDED"
+AND
+_Cause != "ORDEAL"
+AND
+NOT DB_ARCANA_Lionheart_HideWorn(_LH)
+AND
+DB_ARCANA_Lionheart_Courage(_LH, _N)
+AND
+IntegerDivide(_N, 2, _Half)
+THEN
+PROC_ARCANA_Lionheart_Courage_Set(_LH, _Half);
+
+PROC
+PROC_ARCANA_Lionheart_VillainChanged((CHARACTER)_LH, (CHARACTER)_Old, (CHARACTER)_New, (STRING)_Cause)
+AND
+DB_ARCANA_Lionheart_HideWorn(_LH)
+THEN
+NOT DB_ARCANA_Lionheart_HideWorn(_LH);
+//END_REGION
+
+//REGION Cleanup
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_Courage(_Char, _N)
+THEN
+NOT DB_ARCANA_Lionheart_Courage(_Char, _N);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+HasPassive(_Char, "Arcana_Passive_StandBeforeTheBeast", 1)
+AND
+DB_ARCANA_Lionheart_CourageStatus(_, _Status)
+THEN
+RemoveStatus(_Char, _Status, _Char);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_Gained(_Char, _V, _Trigger)
+THEN
+NOT DB_ARCANA_Lionheart_Gained(_Char, _V, _Trigger);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_Spent(_Char, _N)
+THEN
+NOT DB_ARCANA_Lionheart_Spent(_Char, _N);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

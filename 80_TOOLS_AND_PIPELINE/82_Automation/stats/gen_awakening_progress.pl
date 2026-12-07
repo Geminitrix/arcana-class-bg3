@@ -22,7 +22,7 @@ our $M = 'AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7';
 our $ROOT = abs_path(dirname(__FILE__) . '/../../..');
 sub slurp { my $p = shift; open my $h, '<:raw', $p or die "$p: $!"; local $/; my $s = <$h>; close $h; $s =~ s/\r\n/\n/g; $s }
 
-our @ORDER = qw(FOOL HIGHPRIESTESS TEMPERANCE WHEEL STAR DEATH);
+our @ORDER = qw(FOOL HIGHPRIESTESS TEMPERANCE WHEEL STRENGTH STAR DEATH);
 # passive: the tier passives' infix; tiers: their names; left: what the number counts (the status text);
 # do: the passive's opening; rule: an extra sentence; goal: the goal in words from the row value
 our %A = (
@@ -50,6 +50,12 @@ our %A = (
         do => 'Make your enemies fall while your allies reign',
         rule => 'Every Crossing counts, and while only one enemy is on the Wheel each Crossing counts twice.',
         goal => sub { "cause $_[0] Crossings" } },
+    # ARC-0009 (the Lionheart), 15 - Strength: Courage spent (SPEC_ARC-0009.md)
+    STRENGTH => { passive => 'Strength', aspect => 'Courage', icon => 'Spell_Enchantment_Heroism', mode => 'COUNT',
+        tiers => ['Wear the Hide', 'Many Heads', 'Aspect of Courage'],
+        left => 'Courage left to spend',
+        do => 'Spend Courage',
+        goal => sub { "spend $_[0] Courage" } },
     STAR => { passive => 'Star', aspect => 'Hope', icon => 'Spell_Evocation_DancingLights', mode => 'HEAL',
         tiers => ['Beacon', 'Sunrise', 'Aspect of Hope'],
         left => 'Hit points left to heal',

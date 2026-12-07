@@ -91,12 +91,12 @@
         <field name="UUID" type="IdTableFieldDefinition" value="ad784f71-735e-4d91-97ec-49087757a4a2" />
         <field name="ClassUUID" type="GuidObjectTableFieldDefinition" value="4aeb16da-0119-4ba3-98df-34a0c1517be9" />
         <field name="Strength" type="IntegerTableFieldDefinition" value="15" />
-        <field name="Dexterity" type="IntegerTableFieldDefinition" value="15" />
+        <field name="Dexterity" type="IntegerTableFieldDefinition" value="10" />
         <field name="Constitution" type="IntegerTableFieldDefinition" value="13" />
-        <field name="Intelligence" type="IntegerTableFieldDefinition" value="10" />
+        <field name="Intelligence" type="IntegerTableFieldDefinition" value="15" />
         <field name="Wisdom" type="IntegerTableFieldDefinition" value="10" />
         <field name="Charisma" type="IntegerTableFieldDefinition" value="8" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="LIONHEART STR / DEX" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="LIONHEART HEART AND HAND" />
       </fields>
     </stat_object>
   </stat_objects>

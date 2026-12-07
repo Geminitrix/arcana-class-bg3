@@ -7,14 +7,14 @@
 @loca AW_ASPECT_PROGRESS_FOOL_II_DESC Different enemies left to strike this round to awaken Restless Wind.
 @loca AW_ASPECT_PROGRESS_FOOL_III_NAME Awakening
 @loca AW_ASPECT_PROGRESS_FOOL_III_DESC Different enemies left to strike this round to awaken the Aspect of Curiosity.
-@loca h76abef56g542egceedg9549gf86ef239edc5 Strike different enemies with attacks within a single round during a fight to awaken the Aspect of Curiosity until combat ends. If fewer enemies stand when your turn begins than a goal asks for, strikes on any enemy count towards that goal instead. Each goal you reach awakens one more tier.<br><br>Level 3: strike 3 different enemies in one round to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_I">Wanderlust</LSTag>.<br><br>Level 7: strike 4 different enemies in one round to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_II">Restless Wind</LSTag>.<br><br>Level 12: strike 5 different enemies in one round to awaken as the <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_III">Aspect of Curiosity</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.
-@loca AW_ASPECT_PROGRESS_EMPRESS_I_NAME Awakening
-@loca AW_ASPECT_PROGRESS_EMPRESS_I_DESC Stacks of Doubt left to apply to awaken Veiled.
-@loca AW_ASPECT_PROGRESS_EMPRESS_II_NAME Awakening
-@loca AW_ASPECT_PROGRESS_EMPRESS_II_DESC Stacks of Doubt left to apply to awaken Two Pillars.
-@loca AW_ASPECT_PROGRESS_EMPRESS_III_NAME Awakening
-@loca AW_ASPECT_PROGRESS_EMPRESS_III_DESC Stacks of Doubt left to apply to awaken the Aspect of Doubt.
-@loca h8881b09bgce68g9efbg5381g5c6b0980ad97 Sow <LSTag Type="Status" Tooltip="DOUBT_1">Doubt</LSTag> in your enemies during a fight to awaken the Aspect of Doubt until combat ends. Each goal you reach awakens one more tier.<br><br>Level 3: apply 4 stacks of Doubt to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Empress_I">Veiled</LSTag>.<br><br>Level 7: apply 7 stacks of Doubt to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Empress_II">Two Pillars</LSTag>.<br><br>Level 12: apply 10 stacks of Doubt to awaken as the <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Empress_III">Aspect of Doubt</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.
+@loca h76abef56g542egceedg9549gf86ef239edc5 Strike different enemies with attacks within a single round during a fight to awaken the Aspect of Curiosity until combat ends. If fewer enemies stand when your turn begins than a goal asks for, strikes on any enemy count towards that goal instead. Each goal you reach awakens one more tier.<br><br>Level 3: strike 3 different enemies in one round to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_I">Wanderlust</LSTag>.<br><br>Level 7: strike 5 different enemies in one round to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_II">Restless Wind</LSTag>.<br><br>Level 12: strike 8 different enemies in one round to awaken as the <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_III">Aspect of Curiosity</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.
+@loca AW_ASPECT_PROGRESS_HIGHPRIESTESS_I_NAME Awakening
+@loca AW_ASPECT_PROGRESS_HIGHPRIESTESS_I_DESC Stacks of Doubt left to apply to awaken Veiled.
+@loca AW_ASPECT_PROGRESS_HIGHPRIESTESS_II_NAME Awakening
+@loca AW_ASPECT_PROGRESS_HIGHPRIESTESS_II_DESC Stacks of Doubt left to apply to awaken Two Pillars.
+@loca AW_ASPECT_PROGRESS_HIGHPRIESTESS_III_NAME Awakening
+@loca AW_ASPECT_PROGRESS_HIGHPRIESTESS_III_DESC Stacks of Doubt left to apply to awaken the Aspect of Doubt.
+@loca h8881b09bgce68g9efbg5381g5c6b0980ad97 Sow <LSTag Type="Status" Tooltip="DOUBT_1">Doubt</LSTag> in your enemies during a fight to awaken the Aspect of Doubt until combat ends. Each goal you reach awakens one more tier.<br><br>Level 3: apply 4 stacks of Doubt to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_HighPriestess_I">Veiled</LSTag>.<br><br>Level 7: apply 7 stacks of Doubt to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_HighPriestess_II">Two Pillars</LSTag>.<br><br>Level 12: apply 10 stacks of Doubt to awaken as the <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_HighPriestess_III">Aspect of Doubt</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.
 @loca AW_ASPECT_PROGRESS_TEMPERANCE_I_NAME Awakening
 @loca AW_ASPECT_PROGRESS_TEMPERANCE_I_DESC Reactions left to cause to awaken Resonance.
 @loca AW_ASPECT_PROGRESS_TEMPERANCE_II_NAME Awakening
@@ -28,6 +28,13 @@
 @loca AW_ASPECT_PROGRESS_WHEEL_III_NAME Awakening
 @loca AW_ASPECT_PROGRESS_WHEEL_III_DESC Crossings left to cause to awaken the Aspect of Anticipation.
 @loca h14195875g0974g11f1g034dgfee9405d137d Make your enemies fall while your allies reign during a fight to awaken the Aspect of Anticipation until combat ends. Every Crossing counts, and while only one enemy is on the Wheel each Crossing counts twice. Each goal you reach awakens one more tier.<br><br>Level 3: cause 3 Crossings to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_WheelOfFortune_I">Tyche</LSTag>.<br><br>Level 7: cause 5 Crossings to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_WheelOfFortune_II">Nemesis</LSTag>.<br><br>Level 12: cause 8 Crossings to awaken as the <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_WheelOfFortune_III">Aspect of Anticipation</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.
+@loca AW_ASPECT_PROGRESS_STRENGTH_I_NAME Awakening
+@loca AW_ASPECT_PROGRESS_STRENGTH_I_DESC Courage left to spend to awaken Wear the Hide.
+@loca AW_ASPECT_PROGRESS_STRENGTH_II_NAME Awakening
+@loca AW_ASPECT_PROGRESS_STRENGTH_II_DESC Courage left to spend to awaken Many Heads.
+@loca AW_ASPECT_PROGRESS_STRENGTH_III_NAME Awakening
+@loca AW_ASPECT_PROGRESS_STRENGTH_III_DESC Courage left to spend to awaken the Aspect of Courage.
+@loca h5047538eg6e9bg555dgb75fg542ad1e9f727 Spend Courage during a fight to awaken the Aspect of Courage until combat ends. Each goal you reach awakens one more tier.<br><br>Level 3: spend 3 Courage to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Strength_I">Wear the Hide</LSTag>.<br><br>Level 7: spend 5 Courage to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Strength_II">Many Heads</LSTag>.<br><br>Level 12: spend 8 Courage to awaken as the <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Strength_III">Aspect of Courage</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.
 @loca AW_ASPECT_PROGRESS_STAR_I_NAME Awakening
 @loca AW_ASPECT_PROGRESS_STAR_I_DESC Hit points left to heal to awaken Beacon.
 @loca AW_ASPECT_PROGRESS_STAR_II_NAME Awakening
@@ -82,37 +89,37 @@ data "RemoveEvents" "OnCombatEnded"
 data "StatusPropertyFlags" "FreezeDuration;IgnoreResting;ForceOverhead"
 data "StatusGroups" "SG_RemoveOnRespec"
 
-new entry "ASPECT_PROGRESS_EMPRESS_I"
+new entry "ASPECT_PROGRESS_HIGHPRIESTESS_I"
 type "StatusData"
 data "StatusType" "BOOST"
-data "DisplayName" "{{AW_ASPECT_PROGRESS_EMPRESS_I_NAME}}"
-data "Description" "{{AW_ASPECT_PROGRESS_EMPRESS_I_DESC}}"
+data "DisplayName" "{{AW_ASPECT_PROGRESS_HIGHPRIESTESS_I_NAME}}"
+data "Description" "{{AW_ASPECT_PROGRESS_HIGHPRIESTESS_I_DESC}}"
 data "Icon" "Spell_Necromancy_BestowCurse"
-data "StackId" "ASPECT_PROGRESS_EMPRESS"
+data "StackId" "ASPECT_PROGRESS_HIGHPRIESTESS"
 data "StackType" "Overwrite"
 data "RemoveEvents" "OnCombatEnded"
 data "StatusPropertyFlags" "FreezeDuration;IgnoreResting;ForceOverhead"
 data "StatusGroups" "SG_RemoveOnRespec"
 
-new entry "ASPECT_PROGRESS_EMPRESS_II"
+new entry "ASPECT_PROGRESS_HIGHPRIESTESS_II"
 type "StatusData"
 data "StatusType" "BOOST"
-data "DisplayName" "{{AW_ASPECT_PROGRESS_EMPRESS_II_NAME}}"
-data "Description" "{{AW_ASPECT_PROGRESS_EMPRESS_II_DESC}}"
+data "DisplayName" "{{AW_ASPECT_PROGRESS_HIGHPRIESTESS_II_NAME}}"
+data "Description" "{{AW_ASPECT_PROGRESS_HIGHPRIESTESS_II_DESC}}"
 data "Icon" "Spell_Necromancy_BestowCurse"
-data "StackId" "ASPECT_PROGRESS_EMPRESS"
+data "StackId" "ASPECT_PROGRESS_HIGHPRIESTESS"
 data "StackType" "Overwrite"
 data "RemoveEvents" "OnCombatEnded"
 data "StatusPropertyFlags" "FreezeDuration;IgnoreResting;ForceOverhead"
 data "StatusGroups" "SG_RemoveOnRespec"
 
-new entry "ASPECT_PROGRESS_EMPRESS_III"
+new entry "ASPECT_PROGRESS_HIGHPRIESTESS_III"
 type "StatusData"
 data "StatusType" "BOOST"
-data "DisplayName" "{{AW_ASPECT_PROGRESS_EMPRESS_III_NAME}}"
-data "Description" "{{AW_ASPECT_PROGRESS_EMPRESS_III_DESC}}"
+data "DisplayName" "{{AW_ASPECT_PROGRESS_HIGHPRIESTESS_III_NAME}}"
+data "Description" "{{AW_ASPECT_PROGRESS_HIGHPRIESTESS_III_DESC}}"
 data "Icon" "Spell_Necromancy_BestowCurse"
-data "StackId" "ASPECT_PROGRESS_EMPRESS"
+data "StackId" "ASPECT_PROGRESS_HIGHPRIESTESS"
 data "StackType" "Overwrite"
 data "RemoveEvents" "OnCombatEnded"
 data "StatusPropertyFlags" "FreezeDuration;IgnoreResting;ForceOverhead"
@@ -185,6 +192,42 @@ data "DisplayName" "{{AW_ASPECT_PROGRESS_WHEEL_III_NAME}}"
 data "Description" "{{AW_ASPECT_PROGRESS_WHEEL_III_DESC}}"
 data "Icon" "Spell_Divination_DetectThoughts"
 data "StackId" "ASPECT_PROGRESS_WHEEL"
+data "StackType" "Overwrite"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "FreezeDuration;IgnoreResting;ForceOverhead"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "ASPECT_PROGRESS_STRENGTH_I"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{AW_ASPECT_PROGRESS_STRENGTH_I_NAME}}"
+data "Description" "{{AW_ASPECT_PROGRESS_STRENGTH_I_DESC}}"
+data "Icon" "Spell_Enchantment_Heroism"
+data "StackId" "ASPECT_PROGRESS_STRENGTH"
+data "StackType" "Overwrite"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "FreezeDuration;IgnoreResting;ForceOverhead"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "ASPECT_PROGRESS_STRENGTH_II"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{AW_ASPECT_PROGRESS_STRENGTH_II_NAME}}"
+data "Description" "{{AW_ASPECT_PROGRESS_STRENGTH_II_DESC}}"
+data "Icon" "Spell_Enchantment_Heroism"
+data "StackId" "ASPECT_PROGRESS_STRENGTH"
+data "StackType" "Overwrite"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "FreezeDuration;IgnoreResting;ForceOverhead"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "ASPECT_PROGRESS_STRENGTH_III"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{AW_ASPECT_PROGRESS_STRENGTH_III_NAME}}"
+data "Description" "{{AW_ASPECT_PROGRESS_STRENGTH_III_DESC}}"
+data "Icon" "Spell_Enchantment_Heroism"
+data "StackId" "ASPECT_PROGRESS_STRENGTH"
 data "StackType" "Overwrite"
 data "RemoveEvents" "OnCombatEnded"
 data "StatusPropertyFlags" "FreezeDuration;IgnoreResting;ForceOverhead"
