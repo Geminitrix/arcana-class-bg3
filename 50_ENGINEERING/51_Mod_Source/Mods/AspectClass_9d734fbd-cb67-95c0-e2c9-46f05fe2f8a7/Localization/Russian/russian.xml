@@ -613,11 +613,11 @@
   <content contentuid="h3bfdd005g57d2g6a5cg4102g925e75e4e81b" version="1">DEBUG STATUS</content>
   <content contentuid="hf64cfeeagad8eg8b6bg5ae9g548b803e2402" version="1">ARCANA STATUS</content>
   <content contentuid="h73970ebbgc151g8e43g7aa8g637db01cdbe0" version="1">STARCHILD STATUS</content>
-  <content contentuid="h9ca2a3d3ge14bg059bg07c7g52304791be00" version="1">DECEIVER STATUS</content>
-  <content contentuid="h8779aba9g2bb2gbaceg207cg29baeb374193" version="1">UNBOUND STATUS</content>
-  <content contentuid="ha1eb42d4gdcafg4e0fge9d4g5c67d2c19579" version="1">ETERNAL STATUS</content>
+  <content contentuid="h9ca2a3d3ge14bg059bg07c7g52304791be00" version="1">VEILWALKER STATUS</content>
+  <content contentuid="h8779aba9g2bb2gbaceg207cg29baeb374193" version="1">WINDBORN STATUS</content>
+  <content contentuid="ha1eb42d4gdcafg4e0fge9d4g5c67d2c19579" version="1">PALERIDER STATUS</content>
   <content contentuid="h54ce9c84ga168g0213gaf75g7a78a50a5190" version="1">EQUIPMENT STATUS</content>
-  <content contentuid="h1c17a198ga773gc4c7g6039gbe223ceb016d" version="1">DECEIVER STATUS</content>
+  <content contentuid="h1c17a198ga773gc4c7g6039gbe223ceb016d" version="1">VEILWALKER STATUS</content>
   <content contentuid="he478c9eagee78g8da6g5481g5763e893c95c" version="1">Тайные осколки удалены</content>
   <content contentuid="h71b3f330g7b33ga878g3ac0g527527edc741" version="1">Тайный избыток</content>
   <content contentuid="h518e5fd0g2c0eg9de0gc683gbbce71317ab6" version="1">Каждый раз, когда ты применяешь заклинание, пополняй свои &lt;LSTag Type="ActionResource" Tooltip="ArcaneEssence"&gt;Тайные карты&lt;/LSTag&gt; на [1].</content>

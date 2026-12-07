@@ -18,7 +18,7 @@ my ($vc) = $ctx    =~ /Published version \*\*([\d.]+)\*\*/i;
 if (($vr // '') ne ($vc // '')) { print "version: README " . ($vr // '?') . " vs 05.00 " . ($vc // '?') . "\n"; $bad++ }
 
 my (%r, %c);
-while ($readme =~ /^\| (\w+)[^|]* \| [^|]+ \| ([^|]+?) \|$/mg) { $r{$1} = $2 }   # "Unbound (Windborn)" keys as Unbound
+while ($readme =~ /^\| (\w+)[^|]* \| [^|]+ \| ([^|]+?) \|$/mg) { $r{$1} = $2 }   # keyed by the first word of the row
 while ($ctx    =~ /^\| (\w+)[^|]* \| [^|]+ \| ([^|]+?) \|$/mg) { $c{$1} = $2 }
 for my $s (sort keys %c) {
   next if $s eq 'Subclass';

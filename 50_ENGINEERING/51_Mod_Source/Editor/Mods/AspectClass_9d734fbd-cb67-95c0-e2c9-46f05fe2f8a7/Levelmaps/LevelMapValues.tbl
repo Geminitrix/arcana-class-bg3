@@ -91,7 +91,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="Name" type="NameTableFieldDefinition" value="Resonant_Die6Neg" />
+        <field name="Name" type="NameTableFieldDefinition" value="Heartsong_Die6Neg" />
         <field name="UUID" type="IdTableFieldDefinition" value="f547421b-e27b-4f6c-b969-e2861132421b" />
         <field name="Level1" type="StringTableFieldDefinition" value="-1d6" />
         <field name="Level2" type="StringTableFieldDefinition" value="-1d6" />
@@ -117,7 +117,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="Name" type="NameTableFieldDefinition" value="Resonant_Die6" />
+        <field name="Name" type="NameTableFieldDefinition" value="Heartsong_Die6" />
         <field name="UUID" type="IdTableFieldDefinition" value="c80921ce-0450-4e6f-a496-2f69e637a3de" />
         <field name="Level1" type="StringTableFieldDefinition" value="1d6" />
         <field name="Level2" type="StringTableFieldDefinition" value="1d6" />
@@ -143,7 +143,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="Name" type="NameTableFieldDefinition" value="Resonant_Die4Neg" />
+        <field name="Name" type="NameTableFieldDefinition" value="Heartsong_Die4Neg" />
         <field name="UUID" type="IdTableFieldDefinition" value="259ccc06-9888-4067-ae84-429e4cea474e" />
         <field name="Level1" type="StringTableFieldDefinition" value="-1d4" />
         <field name="Level2" type="StringTableFieldDefinition" value="-1d4" />
@@ -169,7 +169,7 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="Name" type="NameTableFieldDefinition" value="Resonant_Die4" />
+        <field name="Name" type="NameTableFieldDefinition" value="Heartsong_Die4" />
         <field name="UUID" type="IdTableFieldDefinition" value="e7480976-ff78-4826-9576-e31f2ee9e7e0" />
         <field name="Level1" type="StringTableFieldDefinition" value="1d4" />
         <field name="Level2" type="StringTableFieldDefinition" value="1d4" />
@@ -369,7 +369,7 @@
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
-        <field name="Name" type="NameTableFieldDefinition" value="DECEIVER LEVELMAP" />
+        <field name="Name" type="NameTableFieldDefinition" value="VEILWALKER LEVELMAP" />
         <field name="UUID" type="IdTableFieldDefinition" value="e52c3b18-a00f-4e7a-9138-9be5b63ba230" />
       </fields>
     </stat_object>
@@ -401,7 +401,7 @@
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
-        <field name="Name" type="NameTableFieldDefinition" value="UNBOUND LEVELMAP" />
+        <field name="Name" type="NameTableFieldDefinition" value="WINDBORN LEVELMAP" />
         <field name="UUID" type="IdTableFieldDefinition" value="2cd452df-4d88-4d26-a3e4-4a9c0dcc3e55" />
       </fields>
     </stat_object>
@@ -433,7 +433,7 @@
     </stat_object>
     <stat_object color="#FF2F4F4F" is_substat="false">
       <fields>
-        <field name="Name" type="NameTableFieldDefinition" value="ETERNAL LEVELMAP" />
+        <field name="Name" type="NameTableFieldDefinition" value="PALERIDER LEVELMAP" />
         <field name="UUID" type="IdTableFieldDefinition" value="80441a5c-c484-4934-b107-805e1972dbc8" />
       </fields>
     </stat_object>

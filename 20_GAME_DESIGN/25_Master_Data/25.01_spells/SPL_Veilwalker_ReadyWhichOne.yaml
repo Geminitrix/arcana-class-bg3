@@ -1,0 +1,11 @@
+id: SPL_Veilwalker_ReadyWhichOne
+reviewed: "2026-10-16 ARC-0019 — values read from the game (Veil build, 2026-10-07); no change from DV18–DV30; 2026-10-16 ARC-0020 checked; 2026-10-16 ARC-0021 checked; 2026-11-25 ARC-0036 — DV37 (ids renamed), no change"
+kind: spell
+subclass: Veilwalker
+ticket: ARC-0019
+design: "21.04/Veilwalker/DESIGN.md §5, §8"
+balance_report: "22.05/Veilwalker.md"
+game_ids: [Shout_Arcana_Drawn_Reaction_WhichOne, Interrupt_Arcana_Inner_Reaction_WhichOne, Arcana_Passive_WhichOne]
+values:
+  uses_per_round: { value: 1, unit: count, note: "resource ArcanaReactWhichOne" }
+  doubt:          { value: 1, unit: count, note: "to the attacker" }

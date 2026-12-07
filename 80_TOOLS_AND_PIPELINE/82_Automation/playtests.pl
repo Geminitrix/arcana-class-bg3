@@ -22,7 +22,7 @@ use File::Path qw(make_path);
 my $T = '60_QA_AND_TESTING/61_Test_Plan';
 my $C = "$T/61.02_Test_Cases";
 my $TESTS = 'https://claude.ai/artifact/3us5sESX9EbPDksY6H7W1E';
-my %DISPLAY = (Unbound => 'Windborn', Deceiver => 'Veilwalker', Eternal => 'Palerider', Resonant => 'Heartsong');
+my %DISPLAY = ();   # folder name -> tab name when they differ (none since ARC-0038)
 my %STATUS = map { $_ => 1 } qw(draft ready in_qa done);
 my %PLAYABLE = (ready => 1, in_qa => 1);
 my @FIELDS = (['rule', 'Rule'], ['steps', 'Steps'], ['expected', 'Expected'], ['fails', 'Fails if'], ['planb', 'Plan B'],

@@ -103,7 +103,7 @@
                "fails" : "Either does nothing",
                "id" : "A.12",
                "kind" : "observe",
-               "rule" : "ARCANA_Unbound_AeolusBag, ARCANA_Aspect_Fool (line endings and header only)",
+               "rule" : "ARCANA_Windborn_AeolusBag, ARCANA_Aspect_Fool (line endings and header only)",
                "steps" : "With a Windborn, open Aeolus' Bag with two marked enemies; later cast The Calm",
                "title" : "The Windborn's bag and The Calm still work"
             }

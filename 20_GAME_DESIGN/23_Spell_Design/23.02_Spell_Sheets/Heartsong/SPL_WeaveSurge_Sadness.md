@@ -1,0 +1,20 @@
+---
+id: 23.02/Heartsong/SPL_WeaveSurge_Sadness
+owner: Spell Designer
+game_id: Target_Arcana_Created_Spell_WeaveSurge_Sadness
+design: 21.04/Heartsong/DESIGN.md §5.1
+reviewed: 2026-10-16 ARC-0014 — R49–R68 (design approved, build pending); 2026-10-16 ARC-0021 — display name checked, no change
+---
+
+# Sadness — an emotion of Weave Surge (container child)
+
+**Intent:** Make a caster let go.
+
+**Rules in words:** Peak Sadness, 1 turn: lets go — loses Concentration and its Bonus Action. Fades into Pensive. Opposite of Joy: the first Catharsis pair.
+
+| | |
+|---|---|
+| Gained at | level 3 (R59) |
+| Cost / resource | Action · level-1 slot (PC: 1 Thread) · +1 target per slot level · inside the *Weave Surge* container (R54); PC: one card, 3 copies per emotion known (R55) |
+| Numbers | `25.03_statuses/STA_Heartsong_States.yaml` |
+| In game | R1–R48 built and passed (ARC-0002); R49–R68 approved 2026-10-16 (ARC-0014) — build pending |

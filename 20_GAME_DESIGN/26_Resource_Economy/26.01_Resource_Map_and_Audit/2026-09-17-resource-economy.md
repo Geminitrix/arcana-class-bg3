@@ -76,7 +76,7 @@ Fórmula: `energia(turno) = min(teto de base da faixa, turno + início da faixa)
 
 Decks grandes se punem sozinhos; não é preciso deck máximo.
 
-**Por que 15 no começo é demais:** no nível 1 há poucas cartas, e um deck de 15 obrigaria a pôr 3 cópias de tudo. Hoje as subclasses têm de 1 a 3 cartas no nível 1, e o Unbound só chega a 5 títulos no nível 7.
+**Por que 15 no começo é demais:** no nível 1 há poucas cartas, e um deck de 15 obrigaria a pôr 3 cópias de tudo. Hoje as subclasses têm de 1 a 3 cartas no nível 1, e o Windborn só chega a 5 títulos no nível 7.
 **Regra de conteúdo:** pelo menos **4 títulos no nível 1**, para que um deck de 10 seja possível com escolha.
 
 **Curva de custo:** o deck precisa de cerca de **30% de cartas que caibam na energia do turno 1**. Um deck só com as cartas mais caras passa o turno 1 sem jogar nada (achado da simulação).
@@ -116,7 +116,7 @@ Decks grandes se punem sozinhos; não é preciso deck máximo.
    - carta de ação bônus: `0,6 × A(tier) + S(X + bônus)`;
    - `S` = 8 / 12 / 20 / 24 / 28 / 32 / 36 / 40 / 44 para os níveis 1–9;
    - `bônus = max(0, ⌈nível do personagem / 2⌉ − 6)`: a partir do nível 13, a carta ganha +1 nível efetivo a cada 2 níveis, via `LevelMapValue`.
-3. **Cerca de 1/3 das cartas de cada subclasse deve ser de ação bônus.** Hoje o Deceiver não tem nenhuma e fica preso a 1 carta por turno.
+3. **Cerca de 1/3 das cartas de cada subclasse deve ser de ação bônus.** Hoje o Veilwalker não tem nenhuma e fica preso a 1 carta por turno.
 4. **Cartas de energia (+Threads):** **não gastam ação nem ação bônus** (decidido). Uma "+1 Thread" que gasta a ação bônus quase nunca foi jogada na simulação.
 5. **Cartas de compra:** podem ter **efeitos extras** além da compra. A mão inicial 4 já existe para dar espaço a elas.
 6. **Cartas de energia e de compra:** 15–20% do deck, sem perda de desempenho.

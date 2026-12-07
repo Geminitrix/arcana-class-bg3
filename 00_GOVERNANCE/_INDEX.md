@@ -29,3 +29,4 @@ Studio rules, decisions, agent registry, licences.
 | ADR-0008 | Toolkit guides show numbers as a derived view | Accepted |
 | ADR-0009 | Every change propagates to every department, every session | Accepted |
 | ADR-0010 | One rulebook, and the Owner implements in the Toolkit | Accepted |
+| ADR-0011 | Subclass words follow the display names (amends ADR-0002) | Accepted |

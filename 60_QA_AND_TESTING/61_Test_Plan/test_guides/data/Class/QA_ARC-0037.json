@@ -1,0 +1,89 @@
+{
+   "before" : [
+      "ARC-0037 is applied and the Story is compiled: `log.txt` ends with `0 error(s)`.",
+      "One character per subclass (Veilwalker, Kingmaker, Heartsong, Starchild, Windborn) at level 12, a fight with three or"
+   ],
+   "sessions" : [
+      {
+         "id" : "ANY",
+         "name" : "Any level — full run",
+         "setup" : "Each subclass at level 12; a fight with three or more enemies.",
+         "tests" : [
+            {
+               "expected" : "It ends with `0 error(s)`",
+               "fails" : "Any error",
+               "id" : "A.1",
+               "rule" : "ARC-0037 (12 goals renamed)",
+               "steps" : "Compile in the Story Editor; open `Mods/AspectClass_…/Story/log.txt`",
+               "title" : "The Story compiles clean"
+            },
+            {
+               "expected" : "Each entry sits where it was, with its v2 id (`Arcana_Drawn_Spell_…`, `Arcana_Created_Spell_…`, `Arcana_Util_Spell_…`, `Arcana_Inner_…`); no `New_Stat`, nothing missing after any entry",
+               "fails" : "An entry moved or vanished, or an old `Card_` id is left",
+               "id" : "A.2",
+               "rule" : "OR-59 v2 (renamed in place, order kept)",
+               "steps" : "Open the Toolkit; look at the Arcana spells in the Stats Editor (Shout, Target, Projectile, Interrupt) and at Shapeshift / Rulebook",
+               "title" : "The Toolkit shows the new names in their old places"
+            },
+            {
+               "expected" : "Every test passes",
+               "fails" : "Any test fails, or the console shows a Lua error while loading",
+               "id" : "A.3",
+               "rule" : "`U.Category` reads origin + kind (`Const.lua`, `Util.lua`)",
+               "steps" : "In the Script Extender console, type `!arcanatest`",
+               "title" : "The Lua tests pass"
+            },
+            {
+               "expected" : "The opening hand is 4, one card a turn; cards in hand glow and cast, cards not in hand are locked; the higher-slot cast works (upcast variant)",
+               "fails" : "The hand is empty, a card in hand is locked, or a card outside the hand can be cast",
+               "id" : "A.4",
+               "rule" : "Drawn cards (`Drawn_Spell`, `Drawn_Gen`) are the deck",
+               "steps" : "With each subclass, start a fight; play three turns, casting every card drawn; cast one card from a higher slot",
+               "title" : "The deck draws and every card casts"
+            },
+            {
+               "expected" : "Weave Surge glows and opens its 8 emotions, each castable; every other Gen opens its options and they cast",
+               "fails" : "The container opens empty, or an option is locked while its parent is in hand",
+               "id" : "A.5",
+               "rule" : "`Drawn_Gen` parent, `Created_Spell_<Parent>_<Option>` children",
+               "steps" : "Draw and open each Gen card: Weave Surge (Heartsong), Command, Hemoplague; then the created ones, Twice-Told (Veilwalker) and Aeolus' Bag (Windborn)",
+               "title" : "Gen cards open their options"
+            },
+            {
+               "expected" : "The Ready card arms its reaction and the reaction prompt appears; Reweave works; the created card is usable",
+               "fails" : "No reaction is offered, or a created card is missing or locked",
+               "id" : "A.6",
+               "rule" : "`Drawn_Passive` / `Drawn_Reaction`; `Created_Spell`",
+               "steps" : "Play Ready: Gale Deflection (Windborn) and Ready: Compassion (Heartsong); then take a hit near an ally. Use Reweave on turn 1; create a card (Twice-Told, Withdraw or Zephyr Strike)",
+               "title" : "Ready cards arm and Created cards appear"
+            },
+            {
+               "expected" : "All three work out of combat; in combat they are locked",
+               "fails" : "A Group opens empty, or a utility casts in combat",
+               "id" : "A.7",
+               "rule" : "`Util_Spell`, `Util_Group` (Faceless, Convene the Court, familiars)",
+               "steps" : "Out of combat open Faceless and pick a form; open Convene the Court and appoint an ally; summon a familiar. Then start a fight",
+               "title" : "Utilities work out of combat and are locked in it"
+            },
+            {
+               "expected" : "Castable out of combat, pays a slot; the flight stays when the fight starts and ends when the fight ends; in combat it cannot be cast",
+               "fails" : "It can be cast in combat, not at all out of combat, the flight drops when the fight starts, or it stays after the fight",
+               "id" : "A.8",
+               "rule" : "WB68 (`Requirements !Combat`)",
+               "steps" : "Windborn, out of combat: cast Untethered and fly. Start a fight and fly in it. In combat, try to cast it again. End the fight. Repeat on the console edition",
+               "title" : "Untethered: out of combat only"
+            },
+            {
+               "expected" : "Every name and description shows (no handle or blank); every linked word opens its tooltip",
+               "fails" : "A text is blank or shows a handle, or a link opens an empty tooltip",
+               "id" : "A.9",
+               "rule" : "loca kept; LSTag `Tooltip` ids renamed",
+               "steps" : "Hover the tooltips of a card per subclass and of Untethered; hover each underlined word",
+               "title" : "Texts and tooltip links"
+            }
+         ]
+      }
+   ],
+   "ticket" : "ARC-0037",
+   "title" : "The Arcana — ids renamed to taxonomy v2 (any level)"
+}

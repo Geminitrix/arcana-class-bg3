@@ -13,7 +13,7 @@ D.PILE_FRAYED, D.PILE_UNRAVEL = "frayed", "unravel"
 -- spell's UseCosts: when a card's level changes, both move together.
 D.cards = {
     ["Target_Arcana_Drawn_Spell_Veilstep"] = {
-        aspect = "Deceiver",
+        aspect = "Veilwalker",
         cost = 3,
         conjures = {
             { id = "Shout_Arcana_Created_Spell_Withdraw", lasts = 2 },
@@ -21,17 +21,17 @@ D.cards = {
         },
     },
     ["Target_Arcana_Created_Spell_TwiceTold_Veilstep"] = {
-        aspect = "Deceiver",
+        aspect = "Veilwalker",
         cost = 2,
         conjures = { { id = "Shout_Arcana_Created_Spell_TwiceTold_Withdraw", lasts = 2 } },
     },
     ["Projectile_Arcana_Drawn_Spell_SeedOfDoubt"] = {
-        aspect = "Deceiver",
+        aspect = "Veilwalker",
         cost = 1,
         conjures = { { id = "Projectile_Arcana_Created_Spell_TwiceTold_SeedOfDoubt", lasts = 1 } },
     },
     ["Target_Arcana_Drawn_Spell_BindingFalsehood"] = {
-        aspect = "Deceiver",
+        aspect = "Veilwalker",
         cost = 2,
         conjures = { { id = "Target_Arcana_Created_Spell_TwiceTold_BindingFalsehood", lasts = 1 } },
     },
@@ -44,39 +44,39 @@ D.cards = {
     -- The children carry the cost (they inherit the parent's UseCosts) and are Created, so they
     -- never enter the deck; parentOf keeps them lit while the card itself is in hand.
     ["Target_Arcana_Drawn_Gen_Hemoplague"] = {
-        aspect = "Eternal",
+        aspect = "Palerider",
         cost = 4,
         keywords = { Choose = true },
     },
 
-    ["Target_Arcana_Created_Gen_TwiceTold"] = { aspect = "Deceiver", cost = 2 },
-    ["Projectile_Arcana_Created_Spell_TwiceTold_SeedOfDoubt"] = { aspect = "Deceiver", cost = 1 },
-    ["Target_Arcana_Created_Spell_TwiceTold_BindingFalsehood"] = { aspect = "Deceiver", cost = 1 },
-    ["Shout_Arcana_Created_Spell_Withdraw"] = { aspect = "Deceiver", cost = 1 },
-    ["Shout_Arcana_Created_Spell_TwiceTold_Withdraw"] = { aspect = "Deceiver", cost = 1 },
+    ["Target_Arcana_Created_Gen_TwiceTold"] = { aspect = "Veilwalker", cost = 2 },
+    ["Projectile_Arcana_Created_Spell_TwiceTold_SeedOfDoubt"] = { aspect = "Veilwalker", cost = 1 },
+    ["Target_Arcana_Created_Spell_TwiceTold_BindingFalsehood"] = { aspect = "Veilwalker", cost = 1 },
+    ["Shout_Arcana_Created_Spell_Withdraw"] = { aspect = "Veilwalker", cost = 1 },
+    ["Shout_Arcana_Created_Spell_TwiceTold_Withdraw"] = { aspect = "Veilwalker", cost = 1 },
     -- level 1 and no slot since 2026-09-27: one Thread in combat, free outside
     ["Zone_Arcana_Created_Spell_FinalSpark_Recreate"] = { aspect = "Starchild", cost = 1 },
-    ["Target_Arcana_Created_Spell_ZephyrStrike"] = { aspect = "Unbound", cost = 1 },
-    ["Rush_Arcana_Created_Spell_ZephyrRush"] = { aspect = "Unbound", cost = 1 },
+    ["Target_Arcana_Created_Spell_ZephyrStrike"] = { aspect = "Windborn", cost = 1 },
+    ["Rush_Arcana_Created_Spell_ZephyrRush"] = { aspect = "Windborn", cost = 1 },
     ["Shout_Arcana_Created_Spell_Reweave"] = { cost = 0 },
 
     -- A cantrip has no slot cost, so ARCANA_WEAVING has nothing to zero on it and only adds: it is
     -- the one case that tests the Add half of the mechanism on its own. 1 Thread, like any card.
-    ["Target_Arcana_Drawn_Spell_MaliciousWhispers"] = { aspect = "Deceiver", cost = 1 },
+    ["Target_Arcana_Drawn_Spell_MaliciousWhispers"] = { aspect = "Veilwalker", cost = 1 },
     -- Splinter on Command (DV32): a level-0 deck card, 1 Thread like a cantrip.
-    ["Target_Arcana_Drawn_Spell_SplinterOnCommand"] = { aspect = "Deceiver", cost = 1 },
-    ["Shout_Arcana_Drawn_Spell_HowlOfTheDead"] = { aspect = "Eternal", cost = 1 },
+    ["Target_Arcana_Drawn_Spell_SplinterOnCommand"] = { aspect = "Veilwalker", cost = 1 },
+    ["Shout_Arcana_Drawn_Spell_HowlOfTheDead"] = { aspect = "Palerider", cost = 1 },
 
     -- Ready: Gale Deflection (WB63): a normal card, one copy. Played, it keeps GALE_DEFLECTION_READY until combat
     -- ends; the reaction refills once a turn by itself (ArcanaReactGaleDeflection, ReplenishType Turn).
-    ["Shout_Arcana_Drawn_Reaction_GaleDeflection"] = { aspect = "Unbound", cost = 3, keywords = { Unique = true } },
+    ["Shout_Arcana_Drawn_Reaction_GaleDeflection"] = { aspect = "Windborn", cost = 3, keywords = { Unique = true } },
     -- Tier III of the High Priestess: conjured to the hand when she awakens it (statusConjures), never in the deck.
-    ["Shout_Arcana_Drawn_Reaction_WhichOne"] = { aspect = "Deceiver", cost = 3, keywords = { Unique = true } },
+    ["Shout_Arcana_Drawn_Reaction_WhichOne"] = { aspect = "Veilwalker", cost = 3, keywords = { Unique = true } },
 
     -- Spells with a cooldown of their own: a second copy would only ever be drawn dead.
-    ["Target_Arcana_Drawn_Spell_VeiledPrison"] = { aspect = "Deceiver", keywords = { Unique = true } },
-    ["Target_Arcana_Drawn_Spell_Marionette"] = { aspect = "Deceiver", keywords = { Unique = true } },
-    ["Shout_Arcana_Drawn_Spell_GrandDeception"] = { aspect = "Deceiver", keywords = { Unique = true } },
+    ["Target_Arcana_Drawn_Spell_VeiledPrison"] = { aspect = "Veilwalker", keywords = { Unique = true } },
+    ["Target_Arcana_Drawn_Spell_Marionette"] = { aspect = "Veilwalker", keywords = { Unique = true } },
+    ["Shout_Arcana_Drawn_Spell_GrandDeception"] = { aspect = "Veilwalker", keywords = { Unique = true } },
     ["Target_Arcana_Drawn_Spell_SolarPurge"] = { aspect = "Starchild", keywords = { Unique = true } },
     ["Teleportation_Arcana_Drawn_Spell_Starbreath"] = { aspect = "Starchild", keywords = { Unique = true } },
     ["Shout_Arcana_Drawn_Spell_StellarGrace"] = { aspect = "Starchild", keywords = { Unique = true } },
@@ -88,56 +88,56 @@ D.cards = {
     -- Their status lasts until the next long rest, so once played they have nothing left to do in
     -- this fight: straight to the exile.
     ["Shout_Arcana_Drawn_Passive_MirroredSpell"] = {
-        aspect = "Deceiver", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
+        aspect = "Veilwalker", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
     },
     ["Shout_Arcana_Drawn_Passive_LunarWisp"] = {
         aspect = "Starchild", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
     },
     ["Shout_Arcana_Drawn_Passive_ImmortalBlood"] = {
-        aspect = "Eternal", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
+        aspect = "Palerider", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
     },
     ["Shout_Arcana_Drawn_Passive_InescapableDestruction"] = {
-        aspect = "Eternal", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
+        aspect = "Palerider", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
     },
     ["Shout_Arcana_Drawn_Passive_Unbroken"] = {
-        aspect = "Eternal", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
+        aspect = "Palerider", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
     },
     ["Shout_Arcana_Drawn_Passive_InuredToUndeath"] = {
-        aspect = "Eternal", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
+        aspect = "Palerider", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
     },
-    ["Target_Arcana_Drawn_Spell_DeathWard"] = { aspect = "Eternal", keywords = { Unique = true } },
+    ["Target_Arcana_Drawn_Spell_DeathWard"] = { aspect = "Palerider", keywords = { Unique = true } },
     -- Blood Offering replaced the Darkness Rise card on 2026-09-28: Darkness Rise is now Tier I of the
-    -- Eternal's Aspect. A normal spell card, so it goes back to the discard.
-    ["Shout_Arcana_Drawn_Spell_BloodOffering"] = { aspect = "Eternal" },
+    -- Palerider's Aspect. A normal spell card, so it goes back to the discard.
+    ["Shout_Arcana_Drawn_Spell_BloodOffering"] = { aspect = "Palerider" },
 
     -- Aspect cards (2026-09-28): created when the subclass awakens its Aspect (ASPECT_AWAKENED_*, see
     -- D.statusConjures). Level 0 and no slot, so they cost no Threads; being conjured sends them to the
     -- exile, and the engine's own OncePerCombat cooldown does the same job on the console.
-    ["Shout_Arcana_Created_Spell_TheCalm"] = { aspect = "Unbound" },
+    ["Shout_Arcana_Created_Spell_TheCalm"] = { aspect = "Windborn" },
     -- The Windborn's ultimate (WB11): a Created ability, conjured while she has a mark to release (BAG_READY,
     -- D.statusConjures), no slot, no Thread -- otherwise the lock of non-cards would keep it out of combat.
-    ["Shout_Arcana_Created_Gen_AeolusBag"] = { aspect = "Unbound", cost = 0 },
-    ["Shout_Arcana_Created_Spell_Aspect_VeilLifts"] = { aspect = "Deceiver" },
+    ["Shout_Arcana_Created_Gen_AeolusBag"] = { aspect = "Windborn", cost = 0 },
+    ["Shout_Arcana_Created_Spell_Aspect_VeilLifts"] = { aspect = "Veilwalker" },
     ["Shout_Arcana_Created_Spell_Aspect_WishUponAStar"] = { aspect = "Starchild" },
-    ["Target_Arcana_Created_Spell_Aspect_FinalToll"] = { aspect = "Eternal" },
-    ["Shout_Arcana_Created_Spell_Aspect_TwoCups"] = { aspect = "Resonant" },
+    ["Target_Arcana_Created_Spell_Aspect_FinalToll"] = { aspect = "Palerider" },
+    ["Shout_Arcana_Created_Spell_Aspect_TwoCups"] = { aspect = "Heartsong" },
 
-    -- The Resonant (ARC-0002, 2026-10-12). Only what leaves the default; the eight Weave Surges and Emotional
+    -- The Heartsong (ARC-0002, 2026-10-12). Only what leaves the default; the eight Weave Surges and Emotional
     -- Contagion cost their level, as any card.
     -- Cantrip cards: 1 Thread. Temper too (R45): level 0 and a Bonus Action, free on the console, but every
     -- level-0 card costs a Thread in combat here.
-    ["Target_Arcana_Drawn_Spell_Heartstring"] = { aspect = "Resonant", cost = 1 },
-    ["Target_Arcana_Drawn_Spell_Temper"] = { aspect = "Resonant", cost = 1 },
+    ["Target_Arcana_Drawn_Spell_Heartstring"] = { aspect = "Heartsong", cost = 1 },
+    ["Target_Arcana_Drawn_Spell_Temper"] = { aspect = "Heartsong", cost = 1 },
     -- The capstone, once per long rest (R43): a second copy would only ever be drawn dead.
-    ["Shout_Arcana_Drawn_Spell_SharedHeart"] = { aspect = "Resonant", keywords = { Unique = true } },
+    ["Shout_Arcana_Drawn_Spell_SharedHeart"] = { aspect = "Heartsong", keywords = { Unique = true } },
     -- A reaction card (see D.reactions), once a round, so Unique.
-    ["Shout_Arcana_Drawn_Reaction_Compassion"] = { aspect = "Resonant", cost = 3, keywords = { Unique = true } },
+    ["Shout_Arcana_Drawn_Reaction_Compassion"] = { aspect = "Heartsong", cost = 3, keywords = { Unique = true } },
     -- The ultimate is a Created ability, not a card: conjured while Overloaded (D.statusConjures), no slot, no
     -- Thread (R22) -- otherwise the lock of non-cards would keep it out of combat.
-    ["Target_Arcana_Created_Spell_EmotionalOverload"] = { aspect = "Resonant", cost = 0 },
+    ["Target_Arcana_Created_Spell_EmotionalOverload"] = { aspect = "Heartsong", cost = 0 },
     -- ARC-0017 R54/R55: the eight emotions in one container card, 3 copies per emotion known (an exception to
     -- the 3 copies per card, this card only): 3 emotions at level 1, 4 at 2, 6 at 3, 8 at 5 (R59).
-    ["Target_Arcana_Drawn_Gen_WeaveSurge"] = { aspect = "Resonant", copiesByLevel = { [1] = 9, [2] = 12, [3] = 18, [5] = 24 } },
+    ["Target_Arcana_Drawn_Gen_WeaveSurge"] = { aspect = "Heartsong", copiesByLevel = { [1] = 9, [2] = 12, [3] = 18, [5] = 24 } },
 
     ["Shout_DEBUG_Fated"] = { keywords = { Fated = true } },
     ["Shout_DEBUG_Fleeting"] = { keywords = { Fleeting = true } },
@@ -158,8 +158,8 @@ D.statusConjures = {
     ASPECT_AWAKENED_STAR = { id = "Shout_Arcana_Created_Spell_Aspect_WishUponAStar", lasts = 99 },
     ASPECT_AWAKENED_DEATH = { id = "Target_Arcana_Created_Spell_Aspect_FinalToll", lasts = 99 },
     ASPECT_AWAKENED_TEMPERANCE = { id = "Shout_Arcana_Created_Spell_Aspect_TwoCups", lasts = 99 },
-    -- the Resonant's ultimate: in hand while Overloaded; its RequirementConditions grey it out after
-    RESONANT_OVERLOAD_FULL = { id = "Target_Arcana_Created_Spell_EmotionalOverload", lasts = 99 },
+    -- the Heartsong's ultimate: in hand while Overloaded; its RequirementConditions grey it out after
+    HEARTSONG_OVERLOAD_FULL = { id = "Target_Arcana_Created_Spell_EmotionalOverload", lasts = 99 },
 }
 
 -- Reaction cards (2026-09-30). Both editions share one rule: a reaction has a limit of uses per round,
@@ -175,7 +175,7 @@ D.reactions = {
         ready = "WHICH_ONE_READY", resource = "ArcanaReactWhichOne",
         used = "WHICH_ONE_USED_TECH", perRound = 1,
     },
-    -- the Resonant (ARC-0002): Weave Surge: Trust on an ally that takes damage
+    -- the Heartsong (ARC-0002): Weave Surge: Trust on an ally that takes damage
     ["Shout_Arcana_Drawn_Reaction_Compassion"] = {
         ready = "COMPASSION_READY", resource = "ArcanaReactCompassion",
         used = "COMPASSION_USED_TECH", perRound = 1,

@@ -26,11 +26,11 @@ export const ACCENT = {
 // Short label for the navbar.
 export const NAV_LABEL = {
   arcana: 'The Arcana',
-  unbound: 'Unbound',
-  deceiver: 'Deceiver',
+  unbound: 'Windborn',
+  deceiver: 'Veilwalker',
   starchild: 'Starchild',
-  eternal: 'Eternal',
-  resonant: 'Resonant',
+  eternal: 'Palerider',
+  resonant: 'Heartsong',
 };
 
 /** All deck cards of a page, in level order (levels above 12 are already excluded). */

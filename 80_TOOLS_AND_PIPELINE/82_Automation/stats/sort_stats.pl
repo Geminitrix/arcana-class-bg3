@@ -2,9 +2,9 @@
 # Organiza os arquivos de stats, dos dois lados (Public/*.txt e Editor/*.stats), na mesma ordem.
 # Regras pedidas pelo usuario em 2026-10-01 (a versao anterior ordenava em ordem alfabetica):
 #
-#   1. Uma divisoria por grupo, nesta ordem: DEBUG, ARCANA (a classe), DECEIVER, STARCHILD, UNBOUND,
-#      ETERNAL, RESONANT, KINGMAKER, AWAKEN (o Despertar do Aspecto). WEAPON / EQUIPMENT / BOON / CC SET ficam no fim, como
-#      estao. Arquivo sem divisoria ganha as que precisar; "DECIEVER STATUS" vira "DECEIVER POLYMORPHED STATUS" (nome de entrada vale
+#   1. Uma divisoria por grupo, nesta ordem: DEBUG, ARCANA (a classe), VEILWALKER, STARCHILD, WINDBORN,
+#      PALERIDER, HEARTSONG, KINGMAKER, LIONHEART; o Despertar de cada subclasse no fim do bloco dela (ARC-0038). WEAPON / EQUIPMENT / BOON / CC SET ficam no fim, como
+#      estao. Arquivo sem divisoria ganha as que precisar; "DECIEVER STATUS" vira "VEILWALKER POLYMORPHED STATUS" (nome de entrada vale
 #      para o mod inteiro: fora do Status_BOOST a divisoria de status leva o tipo).
 #   2. Quem e de quem sai das referencias, nao do lugar onde a entrada estava: as raizes sao as magias
 #      das listas e as passivas das progressoes de cada subclasse; o Despertar sao as entradas Aspect.
@@ -81,8 +81,8 @@ my $SPELLPFX = qr/^(?:Target|Shout|Projectile|Zone|Teleportation|Rush)_/;
 # Despertar: entradas que existem por causa dele
 # v2 ids (ARC-0037): the two Aspect interrupts lost the Aspect word, so they are named here.
 my $AWAKEN_ROOT = qr/^(?:Arcana_Passive_Aspect_|ASPECT_|Interrupt_Arcana_Inner_Reaction_(?:FoolsLuck|Foreseen)(?![A-Za-z0-9])|(?:Target|Shout|Rush|Projectile)_Arcana_Created_Spell_Aspect_)/;
-# Resonant (2026-10-06): the subclass has no progression yet, so its engine is recognised by name. Remove
-# this once the Resonant progression and lists exist (they become its roots like any subclass).
+# Heartsong (2026-10-06): the subclass has no progression yet, so its engine is recognised by name. Remove
+# this once the Heartsong progression and lists exist (they become its roots like any subclass).
 my $HEARTSONG_ROOT = qr/^(?:Target_Arcana_Created_Spell_WeaveSurge_[A-Z]|EMOTION_|MOOD_|FEELING_|CATHARSIS$|Arcana_Passive_(?:EmotionalAlchemy|EmpathicSight|ComplexFeelings|Overwhelm|MixedFeelings|Feeling[A-Z]))/;
 # Kingmaker (2026-10-15): its statuses that only Osiris applies (the Crossing, the crown) are recognised by name.
 my $KINGMAKER_ROOT = qr/^(?:KINGMAKER_|COURT_)/;
@@ -178,6 +178,10 @@ for my $n (sort keys %REACH) { my @g = sort { $GRANK{$a} <=> $GRANK{$b} } keys %
     elsif (my ($cur) = grep { $_ eq ($E{$n}{cursec} // '') } @g) { $GRP{$n} = $cur; $WHY{$n} = 'compartilhado, fica na secao atual: ' . join('/', @g);
            push @conflict, "$n (" . join('/', @g) . ") -> $cur (secao atual)" }
     else { $GRP{$n} = 'ARCANA'; $WHY{$n} = 'compartilhado (vai para a classe): ' . join('/', @g); push @conflict, "$n (" . join('/', @g) . ") -> ARCANA" } }
+# what a name-placed entry reaches is that subclass's too (EMOTION_ANTICIPATION unlocks the Anticipation Guard, ARC-0038)
+for my $g (@SUBCLASSES) {
+    for my $n (bfs([ grep { ($WHY{$_} // '') =~ /\(nome\)$/ && $GRP{$_} eq $g } @ORDER ], sub { my $x = $_[0]; !exists $GRP{$x} || (($WHY{$x} // '') =~ /\(nome\)$/ && $GRP{$x} eq $g) })) {
+        next if exists $GRP{$n}; $GRP{$n} = $g; $WHY{$n} = 'alcancado pelo nome da ' . lc $g } }
 # each subclass's Awakening reaches what is left: it joins that subclass, at the end of the block
 for my $g (@SUBCLASSES) {
     for my $n (bfs([ grep { $AWK{$_} && $GRP{$_} eq $g } @ORDER ], sub { my $x = $_[0]; !exists $GRP{$x} || ($AWK{$x} && $GRP{$x} eq $g) })) {
@@ -206,8 +210,9 @@ my %AFF;
           for my $c ($b =~ /id\s*=\s*"(\w+)"/g) { next if exists $GRP{$c} || !$E{$c} || !exists $GRP{$card};
               $GRP{$c} = $GRP{$card}; $WHY{$c} = "criada por $card (CardDB)"; $AFF{$c} = $card } } } }
 # Pelo nome: o status auxiliar fica com quem tem o mesmo nome-base (NEMESIS com NEMESIS_OWNER,
-# ETERNAL_UNDYING_DOWNED com ETERNAL_UNDYING, Mirror Withdraw com Mimic Withdraw...).
-sub core_name { my $n = lc shift; $n =~ s/^(?:target|shout|projectile|zone|teleportation|rush)_//; $n =~ s/^(?:arcana|deceiver)_//;
+# PALERIDER_UNDYING_DOWNED com PALERIDER_UNDYING, Mirror Withdraw com Mimic Withdraw...).
+sub core_name { my $n = lc shift; $n =~ s/^(?:target|shout|projectile|zone|teleportation|rush|interrupt)_//; $n =~ s/^(?:arcana|veilwalker)_//;
+    $n =~ s/^(?:drawn|created|util|inner)_(?:spell|gen|passive|reaction|group)_//;   # v2 ids (ARC-0037)
     $n =~ s/^(?:passive|card_spell|card_passive|card_ability|created|util|reaction|clone)_//; $n =~ s/^(?:mirror|mimic)//; $n }
 for my $pass (1 .. 2) { for my $n (@ORDER) { next if exists $GRP{$n} || $VAROF{$n};
     my $cn = core_name($n); my @tok = split /_/, $cn; my ($best, $bl) = (undef, 0);

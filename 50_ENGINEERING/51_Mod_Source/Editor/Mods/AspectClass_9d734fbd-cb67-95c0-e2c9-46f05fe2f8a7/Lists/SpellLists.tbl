@@ -116,224 +116,224 @@
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="507f2c2a-ccdd-44f0-bf45-ca3676e1a03f" />
-        <field name="Name" type="NameTableFieldDefinition" value="Deceiver Level 1" />
+        <field name="Name" type="NameTableFieldDefinition" value="Veilwalker Level 1" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_MaliciousWhispers;Target_Arcana_Drawn_Spell_Eidolon;Target_Arcana_Util_Spell_Friends" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0adfec11-637b-4057-9ac7-44ace76631b2" />
-        <field name="Name" type="NameTableFieldDefinition" value="Deceiver Level 2" />
+        <field name="Name" type="NameTableFieldDefinition" value="Veilwalker Level 2" />
         <field name="Spells" type="StringTableFieldDefinition" value="Projectile_Arcana_Drawn_Spell_SeedOfDoubt;Shout_Arcana_Util_Group_Faceless" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="f5216d9b-4fed-49f0-b1ea-8a5e2b831b59" />
-        <field name="Name" type="NameTableFieldDefinition" value="Deceiver Level 3" />
+        <field name="Name" type="NameTableFieldDefinition" value="Veilwalker Level 3" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_VeiledPrison" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="f1031a87-b0a5-418e-b671-4cf7c9b61c35" />
-        <field name="Name" type="NameTableFieldDefinition" value="Deceiver Level 4" />
+        <field name="Name" type="NameTableFieldDefinition" value="Veilwalker Level 4" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_SplinterOnCommand" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="9aac7d55-57b7-4942-afb4-1751e506b172" />
-        <field name="Name" type="NameTableFieldDefinition" value="Deceiver Level 5" />
+        <field name="Name" type="NameTableFieldDefinition" value="Veilwalker Level 5" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_BindingFalsehood" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="2c7b0104-de34-44ec-afdd-7f688e49db54" />
-        <field name="Name" type="NameTableFieldDefinition" value="Deceiver Level 6" />
+        <field name="Name" type="NameTableFieldDefinition" value="Veilwalker Level 6" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_Veilstep;Target_Arcana_Created_Gen_TwiceTold" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="55ff77d4-6dd9-4cda-8e9b-84ba78cf5a54" />
-        <field name="Name" type="NameTableFieldDefinition" value="Deceiver Level 9" />
+        <field name="Name" type="NameTableFieldDefinition" value="Veilwalker Level 9" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_Marionette" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="292cab8b-27ad-467c-9a99-2f0b7bddd406" />
-        <field name="Name" type="NameTableFieldDefinition" value="Deceiver Level 10" />
+        <field name="Name" type="NameTableFieldDefinition" value="Veilwalker Level 10" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_MirroredSelf;Shout_Arcana_Drawn_Passive_MirroredSpell" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="7134712c-169c-4210-9b13-541e9660392c" />
-        <field name="Name" type="NameTableFieldDefinition" value="Deceiver Level 11" />
+        <field name="Name" type="NameTableFieldDefinition" value="Veilwalker Level 11" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_GrandDeception" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="43261c49-335c-4231-ae5d-6a828cff974c" />
-        <field name="Name" type="NameTableFieldDefinition" value="Unbound Level 1" />
+        <field name="Name" type="NameTableFieldDefinition" value="Windborn Level 1" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_GaleBurst" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="272973cb-2504-439a-a1d8-ab4f7d815db3" />
-        <field name="Name" type="NameTableFieldDefinition" value="Unbound Level 2" />
+        <field name="Name" type="NameTableFieldDefinition" value="Windborn Level 2" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Gen_AeolusBag" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="706b4719-9a6d-42c0-8e08-8b273eb3e0e4" />
-        <field name="Name" type="NameTableFieldDefinition" value="Unbound Level 3" />
+        <field name="Name" type="NameTableFieldDefinition" value="Windborn Level 3" />
         <field name="Spells" type="StringTableFieldDefinition" value="Zone_Arcana_Drawn_Spell_WindBlast" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="438610de-b4a4-4a60-87e0-7f6c4034b140" />
-        <field name="Name" type="NameTableFieldDefinition" value="Unbound Level 5" />
+        <field name="Name" type="NameTableFieldDefinition" value="Windborn Level 5" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_WindWhispers" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="a841e643-352c-4b0c-92c5-3e9bf2ddfbb8" />
-        <field name="Name" type="NameTableFieldDefinition" value="Unbound Level 6" />
+        <field name="Name" type="NameTableFieldDefinition" value="Windborn Level 6" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Reaction_GaleDeflection;Shout_Arcana_Drawn_Spell_FlowState" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="87872209-4d00-4a57-8e24-02fbb18c75bc" />
-        <field name="Name" type="NameTableFieldDefinition" value="Unbound Level 7" />
+        <field name="Name" type="NameTableFieldDefinition" value="Windborn Level 7" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_ZephyrTempest" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="fc46dcfe-4126-4b55-92ab-87e8fb43e8f9" />
-        <field name="Name" type="NameTableFieldDefinition" value="Unbound Level 9" />
+        <field name="Name" type="NameTableFieldDefinition" value="Windborn Level 9" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Util_Spell_Untethered" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="87fc92d3-1b5e-4a2e-adf3-816b8cbb511f" />
-        <field name="Name" type="NameTableFieldDefinition" value="Unbound Level 10" />
+        <field name="Name" type="NameTableFieldDefinition" value="Windborn Level 10" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_ZephyrTempestAlly" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="f0892650-f4dd-41c1-bbe3-76cd7e361985" />
-        <field name="Name" type="NameTableFieldDefinition" value="Unbound Level 11" />
+        <field name="Name" type="NameTableFieldDefinition" value="Windborn Level 11" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_UnleashedWinds" />
       </fields>
     </stat_object>
     <stat_object color="#FF2F4F4F" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="2b712a9e-66d3-45af-bb20-38b750ea651a" />
-        <field name="Name" type="NameTableFieldDefinition" value="Eternal Level 1" />
+        <field name="Name" type="NameTableFieldDefinition" value="Palerider Level 1" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_BloodReaper;Target_Arcana_Drawn_Spell_Obliterate;Target_Arcana_Drawn_Spell_Transfusion;Target_Arcana_Util_Spell_DeadWhispers" />
       </fields>
     </stat_object>
     <stat_object color="#FF2F4F4F" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="49694d21-16e7-4637-a162-1a60bfc31d1b" />
-        <field name="Name" type="NameTableFieldDefinition" value="Eternal Level 3" />
+        <field name="Name" type="NameTableFieldDefinition" value="Palerider Level 3" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_DeathsGrasp;Shout_Arcana_Drawn_Spell_Indestructible;Shout_Arcana_Drawn_Passive_ImmortalBlood" />
       </fields>
     </stat_object>
     <stat_object color="#FF2F4F4F" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="b1299dd4-7dd8-49d4-bfbd-c52260802959" />
-        <field name="Name" type="NameTableFieldDefinition" value="Eternal Level 5" />
+        <field name="Name" type="NameTableFieldDefinition" value="Palerider Level 5" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_DeathWard;Shout_Arcana_Drawn_Passive_InescapableDestruction" />
       </fields>
     </stat_object>
     <stat_object color="#FF2F4F4F" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="6cc7bce7-943c-4b5c-b4b4-e5144917adf1" />
-        <field name="Name" type="NameTableFieldDefinition" value="Eternal Level 7" />
+        <field name="Name" type="NameTableFieldDefinition" value="Palerider Level 7" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Passive_Unbroken;Shout_Arcana_Drawn_Spell_BloodOffering" />
       </fields>
     </stat_object>
     <stat_object color="#FF2F4F4F" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="af1ededf-418f-4a60-9312-aa551b6cdec4" />
-        <field name="Name" type="NameTableFieldDefinition" value="Eternal Level 9" />
+        <field name="Name" type="NameTableFieldDefinition" value="Palerider Level 9" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_DeathsAspect;Target_Arcana_Drawn_Gen_Hemoplague" />
       </fields>
     </stat_object>
     <stat_object color="#FF2F4F4F" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="b295c7bf-22ba-4876-a273-edc0d7cee239" />
-        <field name="Name" type="NameTableFieldDefinition" value="Eternal Level 11" />
+        <field name="Name" type="NameTableFieldDefinition" value="Palerider Level 11" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_Hemorrhage;Shout_Arcana_Drawn_Passive_InuredToUndeath" />
       </fields>
     </stat_object>
     <stat_object color="#FF2F4F4F" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="a394a4ac-fdc1-474f-ad93-753de30cac15" />
-        <field name="Name" type="NameTableFieldDefinition" value="Eternal Level 12" />
+        <field name="Name" type="NameTableFieldDefinition" value="Palerider Level 12" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_RealmOfDeath" />
       </fields>
     </stat_object>
     <stat_object color="#FF2F4F4F" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="8abac308-3262-4ce8-99c2-3d3e9c6ba42e" />
-        <field name="Name" type="NameTableFieldDefinition" value="Eternal Level 13" />
+        <field name="Name" type="NameTableFieldDefinition" value="Palerider Level 13" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_HowlOfTheDead" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="05269c79-116f-2b07-6dc1-deeefddc7ae4" />
-        <field name="Name" type="NameTableFieldDefinition" value="Resonant Level 1" />
+        <field name="Name" type="NameTableFieldDefinition" value="Heartsong Level 1" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_WeaveSurge;Target_Arcana_Drawn_Spell_Heartstring;Target_Arcana_Created_Spell_EmotionalOverload" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="74e89dac-4330-83f6-cf7b-881854bd4663" />
-        <field name="Name" type="NameTableFieldDefinition" value="Resonant Level 2" />
+        <field name="Name" type="NameTableFieldDefinition" value="Heartsong Level 2" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_Temper" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="e0d34d66-e311-be56-1810-04f9ba0917fd" />
-        <field name="Name" type="NameTableFieldDefinition" value="Resonant Level 5" />
+        <field name="Name" type="NameTableFieldDefinition" value="Heartsong Level 5" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_WeaveSurge_Disgust;Target_Arcana_Created_Spell_WeaveSurge_Anger" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="f015022c-43e0-42f3-8f0a-0ab542e8641d" />
-        <field name="Name" type="NameTableFieldDefinition" value="Resonant Level 9" />
+        <field name="Name" type="NameTableFieldDefinition" value="Heartsong Level 9" />
         <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_EmotionalContagion" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="e9fb9260-2979-4c45-b326-59886e342963" />
-        <field name="Name" type="NameTableFieldDefinition" value="Resonant Level 10" />
+        <field name="Name" type="NameTableFieldDefinition" value="Heartsong Level 10" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Reaction_Compassion" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="e7063c7e-67e5-4887-8f3a-8ed09a03340f" />
-        <field name="Name" type="NameTableFieldDefinition" value="Resonant Level 11" />
+        <field name="Name" type="NameTableFieldDefinition" value="Heartsong Level 11" />
         <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_SharedHeart" />
       </fields>
     </stat_object>

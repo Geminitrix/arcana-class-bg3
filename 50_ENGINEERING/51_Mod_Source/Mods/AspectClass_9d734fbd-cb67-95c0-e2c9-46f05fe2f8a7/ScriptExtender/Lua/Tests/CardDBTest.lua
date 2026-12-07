@@ -9,7 +9,7 @@ return {
             local WS = "Target_Arcana_Drawn_Gen_WeaveSurge"
             T.eq(#D.containers[WS], 8)
             T.eq(D.parentOf["Target_Arcana_Created_Spell_WeaveSurge_Trust"], WS)
-            T.eq(D.Get(WS).aspect, "Resonant")
+            T.eq(D.Get(WS).aspect, "Heartsong")
         end,
         ["CostOf le o Level da magia, nao a tabela"] = function()
             local saved = D.io.spellLevel
@@ -55,7 +55,7 @@ return {
             T.eq(D.reactions["Shout_Arcana_Drawn_Reaction_GaleDeflection"], nil, "Gale Deflection is no reaction card")
             T.eq(D.Has("Shout_Arcana_Drawn_Reaction_GaleDeflection", "Unique"), true, "Gale Deflection is Unique")
         end,
-        ["The Resonant (ARC-0002): costs, Unique, the reaction, the conjured cards"] = function()
+        ["The Heartsong (ARC-0002): costs, Unique, the reaction, the conjured cards"] = function()
             T.eq(D.CostOf("Target_Arcana_Drawn_Spell_Heartstring"), 1, "a cantrip card: 1 Thread")
             T.eq(D.CostOf("Target_Arcana_Drawn_Spell_Temper"), 1, "level 0: 1 Thread, as every level-0 card (R45)")
             T.eq(D.Has("Shout_Arcana_Drawn_Spell_SharedHeart", "Unique"), true, "the capstone, once per long rest (R43)")
@@ -66,11 +66,11 @@ return {
             T.eq(r.used, "COMPASSION_USED_TECH")
             T.eq(r.perRound, 1)
             T.eq(D.statusConjures.ASPECT_AWAKENED_TEMPERANCE.id, "Shout_Arcana_Created_Spell_Aspect_TwoCups", "the Aspect card at Tier I")
-            T.eq(D.statusConjures.RESONANT_OVERLOAD_FULL.id, "Target_Arcana_Created_Spell_EmotionalOverload", "the ultimate while Overloaded (a Created spell is locked unless in hand)")
+            T.eq(D.statusConjures.HEARTSONG_OVERLOAD_FULL.id, "Target_Arcana_Created_Spell_EmotionalOverload", "the ultimate while Overloaded (a Created spell is locked unless in hand)")
             T.eq(D.CostOf("Target_Arcana_Created_Spell_EmotionalOverload"), 0, "no slot, no Thread (R22)")
             for _, id in ipairs({ "Target_Arcana_Drawn_Spell_Heartstring", "Target_Arcana_Drawn_Spell_Temper", "Shout_Arcana_Drawn_Spell_SharedHeart",
                     "Shout_Arcana_Drawn_Reaction_Compassion", "Shout_Arcana_Created_Spell_Aspect_TwoCups", "Target_Arcana_Created_Spell_EmotionalOverload" }) do
-                T.eq(D.Get(id).aspect, "Resonant", id)
+                T.eq(D.Get(id).aspect, "Heartsong", id)
             end
         end,
         ["Has reads keyword flags"] = function()

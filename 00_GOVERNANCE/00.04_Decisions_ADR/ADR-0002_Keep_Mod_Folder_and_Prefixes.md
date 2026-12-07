@@ -1,6 +1,6 @@
 # ADR-0002 · Keep the mod folder name and the id prefixes
 
-- **Status:** Accepted · 2026-10-11 · Owners
+- **Status:** Accepted · 2026-10-11 · Owners · subclass words amended by ADR-0011 (2026-12-07)
 
 ## Context
 The spec suggests `ArcanaClass_<UUID>` and an `ARC_` prefix. The published mod uses the folder

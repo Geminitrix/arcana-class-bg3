@@ -247,7 +247,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_20" />
         <field name="UUID" type="IdTableFieldDefinition" value="71db6872-91ab-4b2f-97e8-bac5da934f48" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
@@ -261,7 +261,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_45" />
         <field name="UUID" type="IdTableFieldDefinition" value="5a26cfd4-4d2c-461e-a939-e74ce87fe3c6" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Boosts" type="StringTableFieldDefinition" value="ProficiencyBonus(SavingThrow,Dexterity);ProficiencyBonus(SavingThrow,Wisdom)" />
@@ -275,7 +275,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_27" />
         <field name="UUID" type="IdTableFieldDefinition" value="8cf47f3b-3c5a-4736-ad7b-a6342fe06f1e" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="2" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_AeolusBag" />
@@ -287,7 +287,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_26" />
         <field name="UUID" type="IdTableFieldDefinition" value="fb53cf40-4c7a-4130-9b21-6f42fb58cb1c" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="3" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Fool_I;Arcana_Passive_Aspect_Fool_Awakening" />
@@ -299,7 +299,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_51" />
         <field name="UUID" type="IdTableFieldDefinition" value="c16cd90e-8c94-4cde-8b8c-fca87eae54df" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="4" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Zephyr_Gale;Arcana_Passive_TwinkleToes_4" />
@@ -311,7 +311,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_52" />
         <field name="UUID" type="IdTableFieldDefinition" value="bc0188a8-1914-4bb8-bb2c-e6f056ebad3b" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="5" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="ExtraAttack" />
@@ -323,7 +323,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_53" />
         <field name="UUID" type="IdTableFieldDefinition" value="494b7973-b45e-478c-a695-be4e0cb66e05" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="6" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(a841e643-352c-4b0c-92c5-3e9bf2ddfbb8,,,,AlwaysPrepared)" />
@@ -335,7 +335,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_54" />
         <field name="UUID" type="IdTableFieldDefinition" value="d67189a0-6e3b-4800-8155-6295ea2a8158" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="7" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_MagicStrikes;Arcana_Passive_Aspect_Fool_II" />
@@ -347,7 +347,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_55" />
         <field name="UUID" type="IdTableFieldDefinition" value="bacab022-3911-456f-9847-025d9e6ab7b5" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="8" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Zephyr_Storm;Arcana_Passive_TwinkleToes_8" />
@@ -359,7 +359,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_56" />
         <field name="UUID" type="IdTableFieldDefinition" value="1e8fdfd5-879c-455b-a5bd-0a52c7ea5dd9" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="9" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_EmptyState" />
@@ -371,7 +371,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_57" />
         <field name="UUID" type="IdTableFieldDefinition" value="e94f9a80-20e2-44cc-ab3c-bebfa5b61ab9" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="10" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(87fc92d3-1b5e-4a2e-adf3-816b8cbb511f,,,,AlwaysPrepared)" />
@@ -382,7 +382,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_58" />
         <field name="UUID" type="IdTableFieldDefinition" value="3be9c808-f46a-47c0-9562-9ca8009b2964" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="11" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(f0892650-f4dd-41c1-bbe3-76cd7e361985,,,,AlwaysPrepared)" />
@@ -393,7 +393,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_59" />
         <field name="UUID" type="IdTableFieldDefinition" value="207f9358-88f8-4c28-a7e5-4cbc5b528cc3" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="12" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_TwinkleToes_12;Arcana_Passive_Aspect_Fool_III;Arcana_Passive_Zephyr_Hurricane" />
@@ -405,7 +405,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_66" />
         <field name="UUID" type="IdTableFieldDefinition" value="e6cfeae8-e674-4047-a700-b16aadb04a2e" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="13" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -415,7 +415,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_65" />
         <field name="UUID" type="IdTableFieldDefinition" value="a5af06d5-7b4e-4d4c-b272-e01d4f5086b2" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="14" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -425,7 +425,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_64" />
         <field name="UUID" type="IdTableFieldDefinition" value="c63a38be-8cd1-43ba-9df2-cd790e25354b" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="15" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -435,7 +435,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_63" />
         <field name="UUID" type="IdTableFieldDefinition" value="3afb5634-4289-447a-973a-33fbdcd30d3d" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="16" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -445,7 +445,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_62" />
         <field name="UUID" type="IdTableFieldDefinition" value="f654f991-a4b7-452b-96b1-57029a496eb6" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="17" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -455,7 +455,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_61" />
         <field name="UUID" type="IdTableFieldDefinition" value="3cec7224-51fe-4b73-aff8-f0d9e23437d0" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="18" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -465,7 +465,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_60" />
         <field name="UUID" type="IdTableFieldDefinition" value="916ca4c5-e2fe-49a4-a2b2-b16addc0025e" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="19" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -475,7 +475,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_50" />
         <field name="UUID" type="IdTableFieldDefinition" value="d33bb4ba-8201-4993-a418-8c697850a2a1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="d75cb44d-bba6-43ad-851f-4497ec526e80" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Unbound" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Windborn" />
         <field name="Level" type="ByteTableFieldDefinition" value="20" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -484,7 +484,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_21" />
         <field name="UUID" type="IdTableFieldDefinition" value="0c560a79-48fa-4510-897f-081b7be96c1c" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
@@ -499,7 +499,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_46" />
         <field name="UUID" type="IdTableFieldDefinition" value="7df73cfc-f7f2-44f5-b017-c5d0c85e333d" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Boosts" type="StringTableFieldDefinition" value="ProficiencyBonus(SavingThrow,Charisma);ProficiencyBonus(SavingThrow,Intelligence);Proficiency(LightArmor);Proficiency(MusicalInstrument);Proficiency(Daggers);Proficiency(LightCrossbows);Proficiency(Quarterstaffs)" />
@@ -513,7 +513,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_41" />
         <field name="UUID" type="IdTableFieldDefinition" value="60599c85-c668-4f83-bdd5-3a4360e6812e" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="2" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(0adfec11-637b-4057-9ac7-44ace76631b2,,,,AlwaysPrepared)" />
@@ -524,7 +524,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_12" />
         <field name="UUID" type="IdTableFieldDefinition" value="8e9c09c9-9390-4c6f-9d49-0585c4ec842a" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="3" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_HighPriestess_I;Arcana_Passive_Aspect_HighPriestess_Awakening" />
@@ -536,7 +536,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_13" />
         <field name="UUID" type="IdTableFieldDefinition" value="4d97ac51-3722-46ce-8320-167c9bf8bdb1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="4" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(f1031a87-b0a5-418e-b671-4cf7c9b61c35,,,,AlwaysPrepared)" />
@@ -548,7 +548,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="ebf883a0-95be-41ea-a91c-792a45548e1c" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_TwoTruths" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="5" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(9aac7d55-57b7-4942-afb4-1751e506b172,,,,AlwaysPrepared)" />
@@ -559,7 +559,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_15" />
         <field name="UUID" type="IdTableFieldDefinition" value="cdee39e4-6ef1-4fca-8a34-9b9271b6751c" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="6" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(2c7b0104-de34-44ec-afdd-7f688e49db54,,,,AlwaysPrepared)" />
@@ -570,7 +570,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_16" />
         <field name="UUID" type="IdTableFieldDefinition" value="d355f68d-767d-42ed-81c6-b7c63e01d7f8" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="7" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_HighPriestess_II" />
@@ -581,7 +581,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_17" />
         <field name="UUID" type="IdTableFieldDefinition" value="b4abe228-1b61-4f53-872d-e294d4bc9925" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="8" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_VeilCap4" />
@@ -593,7 +593,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="3ce373b9-deb5-4c79-8592-0fe462f524fb" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Unveil" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="9" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(55ff77d4-6dd9-4cda-8e9b-84ba78cf5a54,,,,AlwaysPrepared)" />
@@ -604,7 +604,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_19" />
         <field name="UUID" type="IdTableFieldDefinition" value="f513be4f-254e-48ed-819c-9ee215eac88d" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="10" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(292cab8b-27ad-467c-9a99-2f0b7bddd406,,,,AlwaysPrepared)" />
@@ -615,7 +615,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_43" />
         <field name="UUID" type="IdTableFieldDefinition" value="efb9aec8-814e-450b-ab45-9bf06a6f94cd" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="11" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(7134712c-169c-4210-9b13-541e9660392c,,,,AlwaysPrepared)" />
@@ -626,7 +626,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_44" />
         <field name="UUID" type="IdTableFieldDefinition" value="dd366005-9385-440c-9515-5363933908c8" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="12" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_HighPriestess_III;Arcana_Passive_VeilCap5" />
@@ -637,7 +637,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_67" />
         <field name="UUID" type="IdTableFieldDefinition" value="04d20a3e-8978-41ce-b277-7f0166f00343" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="13" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -647,7 +647,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_68" />
         <field name="UUID" type="IdTableFieldDefinition" value="3086d886-1f7c-4616-aea2-7181695dcc64" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="14" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -657,7 +657,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_69" />
         <field name="UUID" type="IdTableFieldDefinition" value="38ddef2d-6c42-41a7-bf45-dc1a42fd9ac9" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="15" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -667,7 +667,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_70" />
         <field name="UUID" type="IdTableFieldDefinition" value="f772ae9f-951f-4898-9e17-5456de2e1e76" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="16" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -677,7 +677,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_71" />
         <field name="UUID" type="IdTableFieldDefinition" value="678e0915-e01b-46c2-8636-20d3e62ad121" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="17" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -687,7 +687,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_72" />
         <field name="UUID" type="IdTableFieldDefinition" value="27451cbd-2035-4412-be37-5a35734ff318" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="18" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -697,7 +697,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_73" />
         <field name="UUID" type="IdTableFieldDefinition" value="96337256-b050-43c0-973b-9fbd46858a77" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="19" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -707,7 +707,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_74" />
         <field name="UUID" type="IdTableFieldDefinition" value="2c4887f9-d4f8-4a95-974c-519643440029" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Deceiver" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="20" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -944,7 +944,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_83" />
         <field name="UUID" type="IdTableFieldDefinition" value="7da22dfc-39c0-49b0-b1d5-12e367c6a4ea" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(2b712a9e-66d3-45af-bb20-38b750ea651a,,,,AlwaysPrepared)" />
@@ -957,7 +957,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_103" />
         <field name="UUID" type="IdTableFieldDefinition" value="ba6d575a-d498-4c32-907e-c5e743c91eff" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Boosts" type="StringTableFieldDefinition" value="ProficiencyBonus(SavingThrow,Constitution);ProficiencyBonus(SavingThrow,Strength);Proficiency(LightArmor);Proficiency(MediumArmor);Proficiency(HeavyArmor);Proficiency(Shields);Proficiency(LightHammers);Proficiency(Clubs);Proficiency(Maces);Proficiency(Greatclubs);Proficiency(Warhammers);Proficiency(Mauls)" />
@@ -970,7 +970,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_84" />
         <field name="UUID" type="IdTableFieldDefinition" value="865d042b-5f79-4db9-93ee-e3577e216d81" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="2" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -980,7 +980,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_102" />
         <field name="UUID" type="IdTableFieldDefinition" value="0fe06ade-94c1-4618-9abe-4fe8e204ed7d" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="3" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Death_I;Arcana_Passive_Aspect_Death_Awakening" />
@@ -992,7 +992,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_101" />
         <field name="UUID" type="IdTableFieldDefinition" value="1daecba3-6643-45d9-8078-c796bb787182" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="4" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1002,7 +1002,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_100" />
         <field name="UUID" type="IdTableFieldDefinition" value="bfded755-89ad-4a71-9056-8d974216d0ac" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="5" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(b1299dd4-7dd8-49d4-bfbd-c52260802959,,,,AlwaysPrepared)" />
@@ -1014,7 +1014,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_93" />
         <field name="UUID" type="IdTableFieldDefinition" value="04235cd0-2232-4920-8531-f4853c65e478" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="6" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1024,7 +1024,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_99" />
         <field name="UUID" type="IdTableFieldDefinition" value="fca3a169-ac9f-4845-82bc-8c0a6683aa24" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="7" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Death_II" />
@@ -1036,7 +1036,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_98" />
         <field name="UUID" type="IdTableFieldDefinition" value="87e6c8e2-8c19-47f6-920f-56884667799f" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="8" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1046,7 +1046,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_97" />
         <field name="UUID" type="IdTableFieldDefinition" value="b66c5349-7135-4c4a-a568-5aa4e233f656" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="9" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(af1ededf-418f-4a60-9312-aa551b6cdec4,,,,AlwaysPrepared)" />
@@ -1057,7 +1057,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_96" />
         <field name="UUID" type="IdTableFieldDefinition" value="34688aec-d666-4523-94f2-5e15fca83e6f" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="10" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1067,7 +1067,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_85" />
         <field name="UUID" type="IdTableFieldDefinition" value="bc8bf8cf-3e3a-415f-8994-6fb15d33accc" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="11" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(b295c7bf-22ba-4876-a273-edc0d7cee239,,,,AlwaysPrepared)" />
@@ -1078,7 +1078,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_95" />
         <field name="UUID" type="IdTableFieldDefinition" value="a7c619e4-879d-417d-a811-f2c78243cd6e" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="12" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Death_III" />
@@ -1090,7 +1090,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_92" />
         <field name="UUID" type="IdTableFieldDefinition" value="728d8a19-1ce1-4972-9812-c4a00d30097e" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="13" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(8abac308-3262-4ce8-99c2-3d3e9c6ba42e,,,,AlwaysPrepared)" />
@@ -1101,7 +1101,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_94" />
         <field name="UUID" type="IdTableFieldDefinition" value="d0976032-b635-4504-be57-5804ffaa07ee" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="14" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1111,7 +1111,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_91" />
         <field name="UUID" type="IdTableFieldDefinition" value="1002d116-02bc-4995-b006-3745d55cab13" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="15" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1121,7 +1121,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_86" />
         <field name="UUID" type="IdTableFieldDefinition" value="99df3f37-0823-435e-872a-288610e37940" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="16" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1131,7 +1131,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_90" />
         <field name="UUID" type="IdTableFieldDefinition" value="b965d74f-79bb-40dd-be0f-fb4d8d9e3f30" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="17" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesRemoved" type="StringTableFieldDefinition" value="Arcana_Passive_Unbroken" />
@@ -1142,7 +1142,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_87" />
         <field name="UUID" type="IdTableFieldDefinition" value="8eaf37af-a4f1-4257-aa3f-e8d54cc47ea9" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="18" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1152,7 +1152,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_88" />
         <field name="UUID" type="IdTableFieldDefinition" value="243dd08e-902f-469e-93e1-f61d42f3478f" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="19" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1162,7 +1162,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_89" />
         <field name="UUID" type="IdTableFieldDefinition" value="8ba69d3c-9e0e-4a78-9637-8466e41314d2" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Eternal" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Palerider" />
         <field name="Level" type="ByteTableFieldDefinition" value="20" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1171,7 +1171,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_106" />
         <field name="UUID" type="IdTableFieldDefinition" value="ee7dbb64-0212-4bf5-4f96-84622a86079e" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1185,7 +1185,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_105" />
         <field name="UUID" type="IdTableFieldDefinition" value="9b7d0347-9665-88d7-b67a-618e607328c5" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1199,7 +1199,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_107" />
         <field name="UUID" type="IdTableFieldDefinition" value="e46fe9d7-def4-9b2f-cf17-eefb6944dbff" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="2" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1210,7 +1210,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_108" />
         <field name="UUID" type="IdTableFieldDefinition" value="a3489148-9988-240b-2b9c-b0e360c358f3" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="3" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1221,7 +1221,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_109" />
         <field name="UUID" type="IdTableFieldDefinition" value="dd0d6498-33d6-b008-0817-00b08dd3b514" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="4" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1231,7 +1231,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_110" />
         <field name="UUID" type="IdTableFieldDefinition" value="37a002f2-35d4-4c3f-4987-bd26ec63e7a4" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="5" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1242,7 +1242,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_111" />
         <field name="UUID" type="IdTableFieldDefinition" value="7e8eb917-4246-0728-8cab-32173f46bc35" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="6" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1253,7 +1253,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_112" />
         <field name="UUID" type="IdTableFieldDefinition" value="8935e1fd-3531-8bd4-3f0d-f328482167a2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="7" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1264,7 +1264,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_113" />
         <field name="UUID" type="IdTableFieldDefinition" value="5b746dab-5b89-1f26-b215-b742925f31a2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="8" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1274,7 +1274,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_114" />
         <field name="UUID" type="IdTableFieldDefinition" value="e6a3ecc3-04c3-5a05-de3c-0cffea170b50" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="9" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1286,7 +1286,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_115" />
         <field name="UUID" type="IdTableFieldDefinition" value="66ed8053-9c1d-b794-c756-5342a6769066" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="10" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1297,7 +1297,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_116" />
         <field name="UUID" type="IdTableFieldDefinition" value="7195b750-1ecc-caba-dcfd-bc218f0bf0af" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="11" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1308,7 +1308,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_117" />
         <field name="UUID" type="IdTableFieldDefinition" value="3cdd83e0-5f65-371d-7fcf-1c89cc87900e" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="12" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1319,7 +1319,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_118" />
         <field name="UUID" type="IdTableFieldDefinition" value="cac2246f-4121-5b68-9774-4ac329ebf2fc" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="13" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1329,7 +1329,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_119" />
         <field name="UUID" type="IdTableFieldDefinition" value="ce6328c1-9553-ccb7-ac83-8d73ca5ce4e1" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="14" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1339,7 +1339,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_120" />
         <field name="UUID" type="IdTableFieldDefinition" value="3edb6553-9dfe-eaa6-7a12-7c6e2c84ed2d" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="15" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1349,7 +1349,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_121" />
         <field name="UUID" type="IdTableFieldDefinition" value="a317404b-eea9-472f-3922-85b3ca469abf" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="16" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1359,7 +1359,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_122" />
         <field name="UUID" type="IdTableFieldDefinition" value="57193343-e14f-10df-4335-d5fa0ceec274" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="17" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1369,7 +1369,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_123" />
         <field name="UUID" type="IdTableFieldDefinition" value="67e0ab92-f1bb-702e-bf29-3cc685844558" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="18" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1379,7 +1379,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_124" />
         <field name="UUID" type="IdTableFieldDefinition" value="e136a5ea-90c7-f0a0-7637-528581a14860" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="19" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1389,7 +1389,7 @@
       <fields>
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_125" />
         <field name="UUID" type="IdTableFieldDefinition" value="d1a9d96e-097c-c2c9-b47b-6a718742c69d" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Resonant" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Heartsong" />
         <field name="Level" type="ByteTableFieldDefinition" value="20" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
@@ -1551,7 +1551,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_138" />
         <field name="UUID" type="IdTableFieldDefinition" value="8ee5117b-7a05-41f8-ae6f-7162b70de4f3" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Titan" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_EmotionalAlchemy;Arcana_Passive_EmpathicSight" />
@@ -1564,7 +1564,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_139" />
         <field name="UUID" type="IdTableFieldDefinition" value="83679378-c3e6-4ede-9744-173948546521" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Titan" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="2" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1574,7 +1574,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_140" />
         <field name="UUID" type="IdTableFieldDefinition" value="6a111a52-6d7d-4feb-8126-d2bd5912632b" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Titan" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="3" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1584,7 +1584,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_141" />
         <field name="UUID" type="IdTableFieldDefinition" value="0ebe88c4-5b67-47f3-b021-44d5e33e5cf3" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Titan" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="4" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1594,7 +1594,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_142" />
         <field name="UUID" type="IdTableFieldDefinition" value="ddb7fb94-c920-4cd7-98cc-17dc41937671" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Titan" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="5" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1604,7 +1604,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_143" />
         <field name="UUID" type="IdTableFieldDefinition" value="a56375fc-ee2d-4c45-a306-075dce002e35" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Titan" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="6" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1614,7 +1614,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_144" />
         <field name="UUID" type="IdTableFieldDefinition" value="aa147b56-0951-42f4-9b6b-ba0cf068a00b" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Titan" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="7" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1624,7 +1624,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_145" />
         <field name="UUID" type="IdTableFieldDefinition" value="e89563d8-a114-4b2d-81d9-258148660e64" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Titan" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="8" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1634,7 +1634,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_146" />
         <field name="UUID" type="IdTableFieldDefinition" value="ebb18e73-5433-4341-8c15-40eb63acd909" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Titan" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="9" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1644,7 +1644,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_147" />
         <field name="UUID" type="IdTableFieldDefinition" value="c1f3932a-82e3-4710-9aa0-22f416ea2d3e" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Titan" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="10" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1654,7 +1654,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_148" />
         <field name="UUID" type="IdTableFieldDefinition" value="7b677d30-704e-4d38-bea0-b1563c1ab96c" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Titan" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="11" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>
@@ -1664,7 +1664,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="New_Stat_149" />
         <field name="UUID" type="IdTableFieldDefinition" value="85818201-d580-4c98-b8d5-75e277225200" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
-        <field name="FSName" type="StringTableFieldDefinition" value="Titan" />
+        <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="12" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
       </fields>

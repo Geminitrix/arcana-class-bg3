@@ -54,8 +54,8 @@ for my $x (sort keys %e) {
     # magia da classe que causa dano precisa de uma marca, carta ou ARCANA_IS_SPELL: e por ela que o
     # IsArcanaSpell() reconhece o dano, e a marca SIGIL so detona com IsArcanaSpell() (2026-09-26)
     # excecao de design: o Splinter dos Doubles e a sua explosao do Tier III (ARC-0020, DV21) nao levam marca,
-    # de proposito -- um Splinter nunca detona a Seed (21.04/Deceiver/DESIGN.md §4.4)
-    if ($x =~ /_Arcana_|^Projectile_Deceiver_Clone_|^Target_Deceiver_Clone_|^Zone_Deceiver_Clone_/ && $x ne 'Projectile_Arcana_Inner_Spell_Splinter_Explosion') {
+    # de proposito -- um Splinter nunca detona a Seed (21.04/Veilwalker/DESIGN.md §4.4)
+    if ($x =~ /_Arcana_|^Projectile_Veilwalker_Clone_|^Target_Veilwalker_Clone_|^Zone_Veilwalker_Clone_/ && $x ne 'Projectile_Arcana_Inner_Spell_Splinter_Explosion') {
         my $sp = join ';', grep { defined } map { field($x, $_) } qw(SpellProperties SpellSuccess SpellFail);
         if ($sp =~ /DealDamage/ && !$marked && !(defined $r && $r =~ /not HasPassive\('ARCANA_IS_SPELL', context\.Source\)/)) {
             push @err, "dano sem marca da Arcana   $x (nao detona o SIGIL: ponha ARCANA_IS_SPELL no TargetConditions)";
@@ -63,7 +63,7 @@ for my $x (sort keys %e) {
     }
 
     if ($x =~ /_Arcana_Drawn_(?:Spell|Gen|Passive|Reaction)_/ && !$marked) { push @err, "carta sem a marca          $x" }
-    if ($x =~ /_Deceiver_Clone_/ && $marked)                   { push @err, "clone com a marca          $x (quem conjura e o clone, nao e carta)" }
+    if ($x =~ /_Veilwalker_Clone_/ && $marked)                   { push @err, "clone com a marca          $x (quem conjura e o clone, nao e carta)" }
     if ($marked && $b =~ /data "Level" ""/)                    { push @err, "Level em branco            $x (o Toolkit ja zerou o Withdraw assim)" }
 
     # campo proprio so com a marca, enquanto o pai tem condicao de verdade: a marca APAGOU a mira

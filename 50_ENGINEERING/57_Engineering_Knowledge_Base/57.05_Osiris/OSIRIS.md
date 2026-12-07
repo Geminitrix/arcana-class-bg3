@@ -24,7 +24,7 @@ This is the highest-leverage decision. Osiris is the **last** resort, not the fi
 
 **Reach for Osiris only when the effect needs memory across events or across entities.**
 In this mod that is the Aspect Awakening, the subclass engines that keep state across events (the
-Kingmaker's Wheel, the Deceiver's Doubles and Doubt, the Windborn's bag, the Resonant's Overload) and a few
+Kingmaker's Wheel, the Veilwalker's Doubles and Doubt, the Windborn's bag, the Heartsong's Overload) and a few
 spell helpers — §13.8 lists the goals. Everything else is Stats.
 
 **Osiris cannot:** read a Stats field, read a Boost, know a spell's level or cost, evaluate a Khonsu
@@ -63,7 +63,7 @@ ENDEXITSECTION
 
 ### One file per feature
 
-`ARCANA_<Area>_<Feature>.txt` — `ARCANA_Aspect_Common`, `ARCANA_Status_Hemorrhage`, `ARCANA_Deceiver_TheVeil`.
+`ARCANA_<Area>_<Feature>.txt` — `ARCANA_Aspect_Common`, `ARCANA_Status_Hemorrhage`, `ARCANA_Veilwalker_TheVeil`.
 Keep a feature's rules together; the story VM doesn't care about file boundaries, but you will. The layout
 inside the file is the house standard of §13.
 
@@ -76,8 +76,8 @@ fact table. A DB is declared implicitly by first use; its **name plus arity plus
 its identity, so `DB_Foo(_A)` and `DB_Foo(_A,_B)` are two unrelated databases.
 
 ```
-DB_Hemorrhage_Pos_Damage(_TheEternal, _Defender, 0);   // insert a fact
-NOT DB_Hemorrhage_Pos_Damage(_TheEternal, _Defender, _Old);  // delete a fact
+DB_Hemorrhage_Pos_Damage(_ThePalerider, _Defender, 0);   // insert a fact
+NOT DB_Hemorrhage_Pos_Damage(_ThePalerider, _Defender, _Old);  // delete a fact
 ```
 
 `NOT` means *delete* in the action half of a rule, and *absence* in the condition half. Same keyword,
@@ -115,7 +115,7 @@ debugging something that "still happens after the fix", test on a **fresh save**
 
 ```
 IF
-StatusApplied(_Defender, "HEMORRHAGE", _TheEternal, _)
+StatusApplied(_Defender, "HEMORRHAGE", _ThePalerider, _)
 AND
 GetHitpoints(_Defender, _HP)
 THEN
@@ -129,11 +129,11 @@ condition or a query that binds more variables. Actions after `THEN` each end wi
 
 ```
 PROC
-PROC_Hemorrhage_Burst((GUIDSTRING)_TheEternal, (GUIDSTRING)_Defender, (INTEGER)_TotalDamage)
+PROC_Hemorrhage_Burst((GUIDSTRING)_ThePalerider, (GUIDSTRING)_Defender, (INTEGER)_TotalDamage)
 AND
 _TotalDamage > 0
 THEN
-ApplyDamage(_Defender, _TotalDamage, "Necrotic", _TheEternal);
+ApplyDamage(_Defender, _TotalDamage, "Necrotic", _ThePalerider);
 ```
 
 Parameters are **explicitly typed in the definition**. Call it like an action: `PROC_Foo(_A, _B);`
@@ -227,7 +227,7 @@ which is the value the Toolkit's status editor uses for a permanent status. It d
 "6 turns".
 
 ✅ This mod passes `-6.0` for the Sigil — `ApplyStatus(_Target, "SEED", -6.0, …)` in
-`ARCANA_Deceiver_SeedOfDoubt.txt` and `ARCANA_Aspect_HighPriestess.txt` — so the mark is **permanent, by design**: it stays
+`ARCANA_Veilwalker_SeedOfDoubt.txt` and `ARCANA_Aspect_HighPriestess.txt` — so the mark is **permanent, by design**: it stays
 on the target until it detonates.
 
 Still: don't write `-6.0` when you mean a turn count. Use `-1` for permanent, and `36.0` for 6 turns.
@@ -457,7 +457,7 @@ Osiris has no `OR`. Write two `QRY` definitions with the same name and signature
 
 Osiris can't read Stats. To let a Stats condition depend on something only Osiris knows, have Osiris
 apply a technical status and have the Stats side test `HasStatus('…')`. The `*_LAST_CASTED` markers that
-gate the Deceiver's Mimic container are exactly this. ✅
+gate the Veilwalker's Mimic container are exactly this. ✅
 
 ---
 
@@ -504,7 +504,7 @@ Every goal follows this layout. `80_TOOLS_AND_PIPELINE/82_Automation/check_osiri
 ### 13.1 The file
 
 - Name `ARCANA_<Area>_<Feature>.txt` (E). Area: `Aspect`, `Spell`, `Status`, `Passive`, or the subclass system
-  (`Deceiver`, `Kingmaker`, `Resonant`, `CardFamilies`).
+  (`Veilwalker`, `Kingmaker`, `Heartsong`, `CardFamilies`).
 - ASCII only, CRLF line endings only, no tabs (E) — the Story Editor's own format.
 - The skeleton of §2, exactly (E).
 
@@ -560,7 +560,7 @@ ENDEXITSECTION
   its proof ("the osirislog of 2026-09-29 showed…" is evidence and may keep its date).
 - **No history** (E): no ticket ids, build tasks or stages, fix rounds, "rewritten on". The ticket and the git
   log hold that. Ids that point at the current design are fine: decision ids (`R26`, `SP112`, `D17`), Master
-  Data ids (`FEAT_Unbound_AeolusBag`), spec sections.
+  Data ids (`FEAT_Windborn_AeolusBag`), spec sections.
 - Region titles: what the block does, in the game's words (Tier II: Two Pillars; The Calm), at most ~110
   characters.
 - Comments go above the rule they explain; a line inside a rule (between actions) only when it explains that
@@ -585,7 +585,7 @@ ENDEXITSECTION
   a Long Rest. The header says which.
 - `CombatEnded(_Combat)` is any fight on the map. Clear only the rows of owners who are not still fighting
   elsewhere: a QRY that succeeds when `CombatGetGuidFor(_Owner, _Other)` gives an `_Other != _Combat`, used
-  negated (the Kingmaker's `QRY_ARCANA_Kingmaker_FightOver`, the Grudge's `QRY_ARCANA_Resonant_Grudge_FightOver`).
+  negated (the Kingmaker's `QRY_ARCANA_Kingmaker_FightOver`, the Grudge's `QRY_ARCANA_Heartsong_Grudge_FightOver`).
 - A DB that two goals touch is pinned in its owner's INITSECTION (W). Pin each column with the type its writers already use: read the PROC heads, not only the events (the Kingmaker's PROCs declare `(GUIDSTRING)_Owner`; a CHARACTER pin there failed the compile with "parameter 1 type mismatch … Rule skipped", ARC-0035). A failed compile leaves the previous `story.div.osi` in place: the game keeps running the old story until a compile succeeds.
 
 ### 13.7 Generated goals
@@ -595,7 +595,7 @@ Change the generator, then regenerate; never edit the output by hand. The genera
 | Goal | Generator (82_Automation/stats) |
 |---|---|
 | `ARCANA_CardFamilies` | `gen_upcast_variants.pl --apply` (game and Toolkit closed) |
-| `ARCANA_Resonant_Overload`, `ARCANA_Aspect_Temperance`, `ARCANA_Resonant_SharedHeart` | `ARC17_STAGE=4 perl gen_emotion_alchemy.pl` (into `55/_wip/Resonant`) |
+| `ARCANA_Heartsong_Overload`, `ARCANA_Aspect_Temperance`, `ARCANA_Heartsong_SharedHeart` | `ARC17_STAGE=4 perl gen_emotion_alchemy.pl` (into `55/_wip/Heartsong`) |
 | the countdown block of `ARCANA_Aspect_Common` | `gen_awakening_progress.pl` (into `55/_wip/ARC-0007`) |
 
 ### 13.8 The goals
@@ -603,9 +603,9 @@ Change the generator, then regenerate; never edit the output by hand. The genera
 | Goal | What it holds |
 |---|---|
 | `ARCANA_Aspect_Common` | the Awakening: roster of the fight, tiers, countdown, the reset hook |
-| `ARCANA_Aspect_Fool` · `_HighPriestess` · `_Star` · `_Death` · `_Temperance` | each Aspect's goal and tier effects (Windborn, Deceiver, Starchild, Eternal, Resonant) |
+| `ARCANA_Aspect_Fool` · `_HighPriestess` · `_Star` · `_Death` · `_Temperance` | each Aspect's goal and tier effects (Windborn, Veilwalker, Starchild, Palerider, Heartsong) |
 | `ARCANA_Kingmaker_Wheel` · `_Crossing` · `_CrownTheKing` · `_KingsCourt` · `_AtroposCut` · `_Peripeteia` · `_Usurp` · `_TurnTheSpoke` · `_Succession` | the Kingmaker: the Wheel (ledger, binds, turn, stop, leaving), the Crossing, the crown, the Court, one goal per card; its Aspect is `ARCANA_Aspect_WheelOfFortune` |
-| `ARCANA_Deceiver_TheVeil` · `_Doubt` · `_Splinter` · `_SplinterOnCommand` · `_SeedOfDoubt` · `_Veilstep` · `_TwiceTold` · `_GrandDeception` · `_MirroredSpell` · `_Faceless` | the Veilwalker, one goal per feature (DV36): the Doubles, the Doubt counter, the Splinter, Splinter on Command, the Seed, Veilstep and Twice-Told: Veilstep (swap with the Double), Grand Deception, Mirrored Spell, Faceless: Copy; its Aspect is `ARCANA_Aspect_HighPriestess` (the Stats ids keep *Empress*, OR-10) |
-| `ARCANA_Resonant_Overload` · `_Grudge` · `_SharedHeart` | the Resonant's Overload meter, Anger's grudge, Shared Heart |
-| `ARCANA_Status_Hemorrhage` | the Eternal's Hemorrhage bank |
+| `ARCANA_Veilwalker_TheVeil` · `_Doubt` · `_Splinter` · `_SplinterOnCommand` · `_SeedOfDoubt` · `_Veilstep` · `_TwiceTold` · `_GrandDeception` · `_MirroredSpell` · `_Faceless` | the Veilwalker, one goal per feature (DV36): the Doubles, the Doubt counter, the Splinter, Splinter on Command, the Seed, Veilstep and Twice-Told: Veilstep (swap with the Double), Grand Deception, Mirrored Spell, Faceless: Copy; its Aspect is `ARCANA_Aspect_HighPriestess` (the Stats ids keep *Empress*, OR-10) |
+| `ARCANA_Heartsong_Overload` · `_Grudge` · `_SharedHeart` | the Heartsong's Overload meter, Anger's grudge, Shared Heart |
+| `ARCANA_Status_Hemorrhage` | the Palerider's Hemorrhage bank |
 | `ARCANA_CardFamilies` | the card-variant table |

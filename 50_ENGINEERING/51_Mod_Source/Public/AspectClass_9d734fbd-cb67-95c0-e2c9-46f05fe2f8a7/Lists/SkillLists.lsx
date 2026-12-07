@@ -20,7 +20,7 @@
                     <attribute id="UUID" type="guid" value="b65fa7bc-0683-47eb-bb87-25ef7b4625b7"/>
                 </node>
                 <node id="SkillList">
-                    <attribute id="Name" type="FixedString" value="The Eternal Skill List"/>
+                    <attribute id="Name" type="FixedString" value="The Palerider Skill List"/>
                     <attribute id="Skills" type="LSString" value="Athletics, Intimidation, Medicine, History, Nature, Arcana, Religion, Survival"/>
                     <attribute id="UUID" type="guid" value="41e6f58d-0957-41dd-a6e3-393f7970b46a"/>
                 </node>

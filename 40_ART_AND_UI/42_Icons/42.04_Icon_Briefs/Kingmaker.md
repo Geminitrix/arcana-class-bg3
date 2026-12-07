@@ -8,8 +8,8 @@ reviewed: 2026-11-16 ARC-0008 — Swift Shears and Severance added (SP118, SP119
 # 42.04 · Icon briefs — The Kingmaker
 
 **State today:**
-- **Subclass icon — doesn't show in game.** The art exists as the Spinner (`42.02/class_and_subclasses/spinner.png`,
-  `…_ready_to_convert/classicons_spinner.png`) and the game has `Spinner.DDS` in the four ClassIcons folders, but the
+- **Subclass icon — doesn't show in game.** The art exists as the Kingmaker (`42.02/class_and_subclasses/spinner.png`,
+  `…_ready_to_convert/classicons_spinner.png`) and the game has `Kingmaker.DDS` in the four ClassIcons folders, but the
   ClassDescription `Name` is now `Kingmaker` and the file name must match it (`bg3_class_icon_folders`). Fix in SPEC
   stage 7 ("renames and icons"): `Kingmaker.DDS` in all four folders, then the Toolkit package regenerates
   `GUI/metadata.lsf`. Whether the Wheel-of-Fortune art still fits the Kingmaker is the Owner's call.

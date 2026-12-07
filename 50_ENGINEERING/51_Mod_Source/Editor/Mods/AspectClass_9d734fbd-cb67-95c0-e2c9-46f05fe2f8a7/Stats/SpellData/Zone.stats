@@ -302,7 +302,7 @@
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="9a07fb27-5dd5-4b38-b900-93c1b01f8b90" />
-        <field name="Name" type="NameTableFieldDefinition" value="UNBOUND SPELLS" />
+        <field name="Name" type="NameTableFieldDefinition" value="WINDBORN SPELLS" />
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="554a18f7-952e-494a-b301-7702a85d4bc9,,;,,;d30d2b40-c45a-45bd-94d7-9b2baaf0f77b,,;a601b33c-5320-455d-b4d4-74d6dc35b757,,;22dfbbf4-f417-4c84-b39e-2039315961e6,,;,,;5bfbe9f9-4fc3-4f26-b112-43d404db6a89,,;,,;,," />
       </fields>
     </stat_object>

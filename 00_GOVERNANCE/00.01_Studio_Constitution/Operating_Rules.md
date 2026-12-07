@@ -1,7 +1,7 @@
 ---
 id: 00.01/Operating_Rules
 owner: Owner (changes need the Owner's OK)
-updated: 2026-12-07 (OR-59 v2: origin + kind, debug `<Type>_DEBUG_` — Owner, ARC-0037)
+updated: 2026-12-07 (OR-59 v2: origin + kind, debug `<Type>_DEBUG_` — Owner, ARC-0037; OR-59 subclass words = display names — Owner, ARC-0038)
 replaces: Studio_Architecture_and_Agile_Flow_v0.4_PT.md (archived 2026-10-17, 93), 00.07 Implementation_Policy, the rule sections of AGENTS.md
 ---
 
@@ -144,9 +144,11 @@ is the ticket's `status:` field; the board (`/sync-board`) shows it.
   | Debug tool (never ships; outside the grid) | `<Type>_DEBUG_X` (passive `DEBUG_X`) | `Target_DEBUG_Kill`, `Shout_DEBUG_Fated` |
   | Passive (`Arcana_Passive_Equip_X` for items) | `Arcana_Passive_X` | `Arcana_Passive_TheRota` |
   | **Status** | **UPPER_SNAKE_CASE, no `ARCANA_` prefix**; hidden technical ones end `_TECH` / `_HELPER`; a subclass word only to avoid a vanilla collision | `WINDSWEPT`, `KINGMAKER_RISING`, `KINGMAKER_STEP_TECH` |
-  | Osiris goal files, `DB_` / `PROC_` / `QRY_`, item stats | `ARCANA_` | `ARCANA_Kingmaker_Wheel`, `DB_ARCANA_Courage`, `ARCANA_CC_EQP_Robe_Deceiver` |
+  | Osiris goal files, `DB_` / `PROC_` / `QRY_`, item stats | `ARCANA_` | `ARCANA_Kingmaker_Wheel`, `DB_ARCANA_Courage`, `ARCANA_CC_EQP_Robe_Veilwalker` |
   | Design documents only (never in the game) | `SPL_`, `FEAT_`, `STA_`, `CLS_`, `ICO_` | `SPL_Kingmaker_Coronation` |
 
+  A subclass word in an id is its display name: `Veilwalker`, `Starchild`, `Windborn`, `Palerider`, `Heartsong`, `Kingmaker`,
+  `Lionheart` (`VEILWALKER_` … in statuses; ADR-0011, ARC-0038).
   `X` is PascalCase English. Variants of one entry end `_N` (its level or slot band: `_3`), never `_SlotN`. In `.stats` the spell `Name` omits the type prefix (`Arcana_Drawn_Spell_X`). Before writing an
   id, check the glossary (`33.03`) and the vanilla extraction for a clash. A published entry is never renamed (OR-10); an
   unpublished one with a wrong name is renamed before release.

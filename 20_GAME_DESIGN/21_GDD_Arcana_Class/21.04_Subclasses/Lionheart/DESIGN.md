@@ -7,7 +7,7 @@ reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-l
 
 # The Lionheart — VIII · Strength · Aspect of Courage
 
-> Design document for the Arcana's subclass **The Lionheart** (internal name *Titan*). It describes everything
+> Design document for the Arcana's subclass **The Lionheart**. It describes everything
 > the subclass is and does: identity, the Villain and Courage, the two forms, every spell and passive, the
 > Aspect Awakening, the progression, the edge cases and the technical pattern that builds it.
 >
@@ -133,8 +133,8 @@ itself; ***The Twelfth Labour*** is the thread that won't end when the Lionheart
 | Starting gear | `EQP_CC_Lionheart` (in the game): light clothing, Shortsword, potions, Revivify scroll |
 | Sound set | Fighter (used by no other subclass) |
 
-> The game holds the progression **Titan** (`7643bf5a-62fa-44c4-ab73-572e655554d2`), levels 1–12, whose level
-> 1 copies the Resonant's kit as a placeholder; the internal name stays *Titan* (LH1). The build replaces its
+> The game holds the progression **Lionheart** (`7643bf5a-62fa-44c4-ab73-572e655554d2`), levels 1–12, whose level
+> 1 copies the Heartsong's kit as a placeholder; the internal name stays *Lionheart* (LH1). The build replaces its
 > content with this chassis and §9. The player-facing name is already *The Lionheart*.
 
 ---
@@ -566,8 +566,8 @@ aura), technical ones ending in `_TECH`.
 | Every value marked *(25)*: set in `25_Master_Data` from the balance pass (report in `22.05`) | Balance pass |
 | Saving throws: which ability *Maiden's Seal* and *Maiden's Palm* use; whether *Strangle the Lion* allows a save | Balance pass |
 | Emoji confirmed 🦁; Aspect VFX | Owner, Icon Artist |
-| Content of the *Titan* progression (`7643bf5a`) replaced by §9; ClassDescription and ProgressionDescription texts from §11 | Build |
-| The Eternal's rework: Bleeding, Gaping Wound and Hamstring now belong to the Lionheart's vocabulary | Eternal rework (future ticket) |
+| Content of the *Lionheart* progression (`7643bf5a`) replaced by §9; ClassDescription and ProgressionDescription texts from §11 | Build |
+| The Palerider's rework: Bleeding, Gaping Wound and Hamstring now belong to the Lionheart's vocabulary | Palerider rework (future ticket) |
 
 ## 14. To test in game
 

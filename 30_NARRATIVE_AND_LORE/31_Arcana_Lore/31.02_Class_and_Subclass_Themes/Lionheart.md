@@ -34,7 +34,7 @@ head. Strength took number VIII from Justice in the Rider–Waite deck.
 
 ## Vocabulary
 Use: **beast, Villain, Courage, stand, reach, hand, Lion, Maiden, steel, sheathe, garland, Labour, hide**.
-Never: **Titan** as a player-facing name (internal progression name only, LH1).
+Never: **Lionheart** as a player-facing name (internal progression name only, LH1).
 Card sides are written *Lion's X* / *Maiden's X*.
 
 ## Voice

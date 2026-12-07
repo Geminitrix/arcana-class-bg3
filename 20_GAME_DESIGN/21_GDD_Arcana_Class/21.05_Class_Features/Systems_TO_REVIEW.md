@@ -32,10 +32,10 @@ console edition.
 
   | Subclass | Secondary ability | Where it shows |
   |---|---|---|
-  | Unbound | **Dexterity** | Unarmed attacks (Flowing Strikes), Storm Fists, Gale Deflection, Fool Tier III |
-  | Deceiver | **Charisma** | Social skills, Aspect of Doubt (CHA to spell damage), High Priestess Tier III |
+  | Windborn | **Dexterity** | Unarmed attacks (Flowing Strikes), Storm Fists, Gale Deflection, Fool Tier III |
+  | Veilwalker | **Charisma** | Social skills, Aspect of Doubt (CHA to spell damage), High Priestess Tier III |
   | Starchild | **Wisdom** | Rejuvenation, Lunar Wisp, Cosmic Omen, Star Tier III |
-  | Eternal | **Constitution** | Hit points (the Sorrow ledger, Darkness Rise, Final Toll scale with max HP), Death Tier III |
+  | Palerider | **Constitution** | Hit points (the Sorrow ledger, Darkness Rise, Final Toll scale with max HP), Death Tier III |
 
   Each Tier III Aspect gives +3 to the secondary ability. 🎯 Design intent: no tier gives an ability bonus any more (`Rules/class-creation-rules.md` §9); each subclass replaces it with a mechanic of its engine.
 - All class spells are **Always Prepared**; nothing is prepared or swapped on rest.
@@ -53,7 +53,7 @@ console edition.
 | `ArcanaHandCard` | **Cards in Hand** | Lua, at combat start (PC only) | — | Counter of the hand (display) |
 | `ArcanaNotInHand` | **Not in Hand** | Never granted | — | The lock: a card not in hand costs 1 of it, so it can't be cast |
 | `ArcanaReactGaleDeflection` | hidden | Ready: Gale Deflection card | Never (only the card) | Gale Deflection charges (max 3) |
-| `ArcanaGaleDeflectReturn` | hidden | Unbound level 3 | Short Rest | The ricochet token after a full deflect |
+| `ArcanaGaleDeflectReturn` | hidden | Windborn level 3 | Short Rest | The ricochet token after a full deflect |
 | `ArcanaFoolsLuck` | hidden | Aspect Tier III | Each turn | Once-per-round gate of Fool's Luck |
 | `ArcanaReactWhichOne` | hidden | WHICH_ONE_READY (Ready: Which One?, High Priestess Tier III) | Each turn | Which One? once per round |
 
@@ -124,8 +124,8 @@ The prefix in the spell's id decides how the deck treats it.
 | **Utility** | `<Type>_Arcana_Util_Spell_X` (`_Util_Group_X` groups them on the bar) | Never; locked in combat | Action only (Guidance: slot + ritual, see base class); Untethered pays a slot | Arcane Hand, Third Eye, Faceless, familiars, Untethered |
 | **Reaction** | `Interrupt_Arcana_Inner_Reaction_X` + helper spells | Never | Its charge resource + reaction | Gale Deflection, Which One? |
 | **Helper** | `<Type>_Arcana_Inner_Spell_X` | No | — | Distortion explosion, Wind Riposte |
-| **Clone spell** | `<Type>_Deceiver_Clone_X` | No | — | Mirror: Sigil of Malice |
-| **Vanilla granted** | (vanilla id) | No; locked in combat | — | Light (Starchild), True Strike (Unbound) — listed in `CardDB.vanillaGranted` |
+| **Clone spell** | `<Type>_Veilwalker_Clone_X` | No | — | Mirror: Sigil of Malice |
+| **Vanilla granted** | (vanilla id) | No; locked in combat | — | Light (Starchild), True Strike (Windborn) — listed in `CardDB.vanillaGranted` |
 
 Markers read by Khonsu (`Scripts/thoth/helpers/`):
 - **`ARCANA_IS_CARD`** in a spell's `TargetConditions` → `IsCardSpell()`. This is what makes a spell a card.
@@ -217,8 +217,8 @@ use costs one charge plus the reaction.
 
 | Reaction | Card | Limit per round | Subclass |
 |---|---|---|---|
-| Gale Deflection | Ready: Gale Deflection (L2) | 3 | Unbound |
-| Which One? | Ready: Which One? (L3, Unique, conjured at High Priestess Tier III) | 1 | Deceiver |
+| Gale Deflection | Ready: Gale Deflection (L2) | 3 | Windborn |
+| Which One? | Ready: Which One? (L3, Unique, conjured at High Priestess Tier III) | 1 | Veilwalker |
 
 - **Console:** the card is cast; it applies `<X>_READY` (until combat ends) and adds one charge.
 - **PC:** the card is never cast. **Holding it in hand is the charge**; when the trigger happens the
@@ -254,10 +254,10 @@ Legends of Runeterra's champion level-up; the subclass is the champion.
 
 | Aspect | Objective | Goals (L3 / L7 / L12) | Aspect card |
 |---|---|---|---|
-| **0 - The Fool** (Unbound) | Strike different enemies within one round (reactions count). If fewer enemies stand at turn start than the goal, any hit counts | **3 / 4 / 5** enemies | Leap of Faith |
-| **2 - The High Priestess** (Deceiver) | Apply Doubt during the fight | **4 / 7 / 10** stacks | The Veil Lifts |
+| **0 - The Fool** (Windborn) | Strike different enemies within one round (reactions count). If fewer enemies stand at turn start than the goal, any hit counts | **3 / 4 / 5** enemies | Leap of Faith |
+| **2 - The High Priestess** (Veilwalker) | Apply Doubt during the fight | **4 / 7 / 10** stacks | The Veil Lifts |
 | **17 - The Star** (Starchild) | Heal allies (overhealing doesn't count) | **5× / 8× / 12×** your level in HP | Wish Upon a Star |
-| **13 - Death** (Eternal) | Lose HP during the fight; healing doesn't undo it | **30% / 50% / 70%** of max HP | The Final Toll |
+| **13 - Death** (Palerider) | Lose HP during the fight; healing doesn't undo it | **30% / 50% / 70%** of max HP | The Final Toll |
 
 Tier contents are in each subclass file. Technical pieces: Osiris `ARCANA_Aspect_Common.txt`
 (`DB_ARCANA_AspectTier`, `DB_ARCANA_AspectReached`, `PROC_ARCANA_Aspect_*`) plus one goal per Aspect;

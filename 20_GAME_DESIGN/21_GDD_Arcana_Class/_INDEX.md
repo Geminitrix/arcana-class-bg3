@@ -11,11 +11,11 @@ The class design document: pillars, identity, progression, subclasses, features.
 | `21.04_Subclasses` | One folder per subclass (`DESIGN.md`, `DECISIONS.md`, reviews `REFINE_<piece>.md`) |
 | `21.04_Subclasses/_SUBCLASS_STANDARD.md` | v2.1 — how to create and judge a design (any level can carry subclass content, D9): the Depth Model (cite as `DM-<id>`), felt progression, BG3 facts, gates (ARC-0016) |
 | `21.04_Subclasses/_SUBCLASS_REFINING.md` | How to diagnose and improve an existing class, subclass, feature, card or status family (ARC-0016) |
-| `21.04_Subclasses/Deceiver` | Rework |
+| `21.04_Subclasses/Veilwalker` | Rework |
 | `21.04_Subclasses/Starchild` | Rework |
-| `21.04_Subclasses/Eternal` | Rework |
-| `21.04_Subclasses/Unbound` | Rework |
-| `21.04_Subclasses/Resonant` | New (internal tag THEHEARTWEAVER); reviews: `REFINE_Resonant.md` (Owner proposal S1–S16), `REFINE_Resonant_2026-10-15.md` (v2 format, SG1–SG18, ARC-0014) |
+| `21.04_Subclasses/Palerider` | Rework |
+| `21.04_Subclasses/Windborn` | Rework |
+| `21.04_Subclasses/Heartsong` | New (internal tag THEHEARTWEAVER); reviews: `REFINE_Heartsong.md` (Owner proposal S1–S16), `REFINE_Heartsong_2026-10-15.md` (v2 format, SG1–SG18, ARC-0014) |
 | `21.04_Subclasses/Kingmaker` | New — designed (ARC-0008; was the Spinner) |
 | `21.04_Subclasses/Lionheart` | New |
 | `21.05_Class_Features` | FEAT_*.md (design text; numbers come from 25) |

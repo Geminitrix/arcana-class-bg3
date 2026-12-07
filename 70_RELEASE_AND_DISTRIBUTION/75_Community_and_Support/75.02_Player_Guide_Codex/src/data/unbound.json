@@ -1,6 +1,6 @@
 {
   "slug": "unbound",
-  "title": "The Unbound",
+  "title": "The Windborn",
   "hero": {
     "numeral": "0",
     "cardName": "THE FOOL",
@@ -10,9 +10,9 @@
     "eyebrow": "Arcana Subclass · 0 · The Fool · Aspect of Curiosity",
     "epigraph": {
       "html": "We leap before we look, and the Weave catches us wherever we land.",
-      "cite": "An Unbound"
+      "cite": "An Windborn"
     },
-    "ledeHtml": "<em>Mystra wove the Unbound from the first step of every journey, a thread that answers only to curiosity and the open road. They wear no armour and strike with open hands and moving air, slipping past every blow until the ground itself stops holding them down.</em> The Unbound is the Arcana's martial destiny: a fast, unarmoured striker who fights with fists and wind and turns every spell into one more blow. Pick it if you want to cross the battlefield in a single turn, reach every enemy before they act, and stay alive by never being where the hit lands."
+    "ledeHtml": "<em>Mystra wove the Windborn from the first step of every journey, a thread that answers only to curiosity and the open road. They wear no armour and strike with open hands and moving air, slipping past every blow until the ground itself stops holding them down.</em> The Windborn is the Arcana's martial destiny: a fast, unarmoured striker who fights with fists and wind and turns every spell into one more blow. Pick it if you want to cross the battlefield in a single turn, reach every enemy before they act, and stay alive by never being where the hit lands."
   },
   "sections": [
     {
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "prose",
-          "html": "<p>The Fool is card 0 of the Major Arcana. Every other Arcanum has a number that places it somewhere along the road; the Fool's zero places it before the road begins, which is why it can stand at the start of any journey. The card shows a young traveller at the edge of a cliff, a small bundle slung over one shoulder and a white flower in hand, a little dog at their heels. They are looking up at the sky, not down at the drop.</p>\n          <p>Read in a spread, the Fool means beginnings, freedom and trust: the step taken before you know where it leads, by someone who carries nothing that could hold them back. The traveller is not ignorant of the cliff. They simply believe the world will catch them.</p>\n          <p>That is the Unbound's destiny. Mystra wove them from the first step of every journey, so they travel light in the most literal sense: no armour, no weapon, nothing but open hands and the wind. In combat their curiosity pulls them towards every enemy on the field, and the Aspect of Curiosity awakens when they have touched as many of them as they can in a single round.</p>"
+          "html": "<p>The Fool is card 0 of the Major Arcana. Every other Arcanum has a number that places it somewhere along the road; the Fool's zero places it before the road begins, which is why it can stand at the start of any journey. The card shows a young traveller at the edge of a cliff, a small bundle slung over one shoulder and a white flower in hand, a little dog at their heels. They are looking up at the sky, not down at the drop.</p>\n          <p>Read in a spread, the Fool means beginnings, freedom and trust: the step taken before you know where it leads, by someone who carries nothing that could hold them back. The traveller is not ignorant of the cliff. They simply believe the world will catch them.</p>\n          <p>That is the Windborn's destiny. Mystra wove them from the first step of every journey, so they travel light in the most literal sense: no armour, no weapon, nothing but open hands and the wind. In combat their curiosity pulls them towards every enemy on the field, and the Aspect of Curiosity awakens when they have touched as many of them as they can in a single round.</p>"
         },
         {
           "type": "reading",
@@ -50,7 +50,7 @@
     },
     {
       "id": "overview",
-      "title": "Playing an Unbound",
+      "title": "Playing an Windborn",
       "kind": "blocks",
       "blocks": [
         {
@@ -66,7 +66,7 @@
     },
     {
       "id": "traits",
-      "title": "Core Unbound Traits",
+      "title": "Core Windborn Traits",
       "kind": "traits",
       "rows": [
         {
@@ -87,7 +87,7 @@
         },
         {
           "label": "Armour",
-          "html": "None. Every Unbound feature works only while you wear no armour and carry no shield."
+          "html": "None. Every Windborn feature works only while you wear no armour and carry no shield."
         },
         {
           "label": "Weapons",
@@ -103,18 +103,18 @@
         },
         {
           "label": "Starting Equipment",
-          "html": "Unbound's Robe (cloth, Armour Class 10), Shoes, camp clothes, 2 Potions of Healing, a Scroll of Revivify. No weapon."
+          "html": "Windborn's Robe (cloth, Armour Class 10), Shoes, camp clothes, 2 Potions of Healing, a Scroll of Revivify. No weapon."
         }
       ]
     },
     {
       "id": "progression",
-      "title": "Unbound Progression",
+      "title": "Windborn Progression",
       "kind": "progression",
       "intro": [
         {
           "type": "prose",
-          "html": "<p>Unbound features only; the base class adds its own at levels 1, 2 and 4 to 12 (see <a href=\"/arcana#progression\">The Arcana</a>). Every Unbound spell is Always Prepared.</p>"
+          "html": "<p>Windborn features only; the base class adds its own at levels 1, 2 and 4 to 12 (see <a href=\"/arcana#progression\">The Arcana</a>). Every Windborn spell is Always Prepared.</p>"
         }
       ],
       "columns": [
@@ -262,7 +262,7 @@
         },
         {
           "type": "prose",
-          "html": "<p>Each unarmed attack deals that die plus your Dexterity (or Strength) modifier as Bludgeoning damage. If your normal unarmed damage is already higher, it is kept.</p>\n          <h3>Zephyr Strike</h3>\n          <p>The engine of the subclass is <a href=\"#flowing-strikes-zephyr\">Flowing Strikes: Zephyr</a>. Whenever you make an unarmed attack, cast an Arcane spell or cast True Strike, you can make a <span class=\"kw\">Zephyr Strike</span> as a bonus action for the rest of that turn: one more unarmed attack against an enemy within reach. Every Unbound spell ends with the same line, <em>\"Afterwards, you can make a Zephyr Strike as a bonus action.\"</em> A Zephyr Strike is itself an unarmed attack, so as long as you have bonus actions left, the next one is ready.</p>\n          <p>That makes bonus actions your real currency. You have one each turn, and these features add more:</p>\n          <ul>\n            <li><a href=\"#flow-state\">Flow State</a> (level 3): one additional bonus action each turn while it lasts, two when cast with a level 5 or 6 slot.</li>\n            <li><a href=\"#awakening\">Restless Wind</a> (Aspect Tier II, level 7): once per turn, a Zephyr Strike doesn't cost a bonus action.</li>\n          </ul>\n          <p>Several Unbound spells (Wind Whispers, Storm Fists, Evasive Flow, Thunderclap) are cast as a bonus action themselves. Casting one still opens a Zephyr Strike, but you need a second bonus action to take it. From level 5, <a href=\"#flowing-assault\">Flowing Assault</a> gives your attack action a second, free attack.</p>"
+          "html": "<p>Each unarmed attack deals that die plus your Dexterity (or Strength) modifier as Bludgeoning damage. If your normal unarmed damage is already higher, it is kept.</p>\n          <h3>Zephyr Strike</h3>\n          <p>The engine of the subclass is <a href=\"#flowing-strikes-zephyr\">Flowing Strikes: Zephyr</a>. Whenever you make an unarmed attack, cast an Arcane spell or cast True Strike, you can make a <span class=\"kw\">Zephyr Strike</span> as a bonus action for the rest of that turn: one more unarmed attack against an enemy within reach. Every Windborn spell ends with the same line, <em>\"Afterwards, you can make a Zephyr Strike as a bonus action.\"</em> A Zephyr Strike is itself an unarmed attack, so as long as you have bonus actions left, the next one is ready.</p>\n          <p>That makes bonus actions your real currency. You have one each turn, and these features add more:</p>\n          <ul>\n            <li><a href=\"#flow-state\">Flow State</a> (level 3): one additional bonus action each turn while it lasts, two when cast with a level 5 or 6 slot.</li>\n            <li><a href=\"#awakening\">Restless Wind</a> (Aspect Tier II, level 7): once per turn, a Zephyr Strike doesn't cost a bonus action.</li>\n          </ul>\n          <p>Several Windborn spells (Wind Whispers, Storm Fists, Evasive Flow, Thunderclap) are cast as a bonus action themselves. Casting one still opens a Zephyr Strike, but you need a second bonus action to take it. From level 5, <a href=\"#flowing-assault\">Flowing Assault</a> gives your attack action a second, free attack.</p>"
         },
         {
           "type": "aside",
@@ -278,7 +278,7 @@
       "blocks": [
         {
           "type": "prose",
-          "html": "<p>The Unbound carries nothing that could hold them down. Every Unbound passive, spell and effect works <strong>only while you wear no armour and carry no shield</strong>. Clothing such as the Unbound's Robe is fine. Equipping armour or a shield switches your passives off and ends your active Unbound effects at once.</p>\n          <h3>Armour Class</h3>\n          <p><a href=\"#be-the-leaf\">Be the Leaf</a> sets your Armour Class to <strong>10 + your Dexterity modifier + your Wisdom modifier</strong>. It doesn't stack with Mage Armour. Two passives add +2 more while their spell is active: <a href=\"#eye-of-the-storm\">Eye of the Storm</a> (Untethered) and <a href=\"#momentum\">Momentum</a> (Thunderclap).</p>\n          <h3>Speed and the fall</h3>\n          <p><a href=\"#twinkle-toes\">Twinkle Toes</a> raises your movement speed at almost every odd level, all the way to level 20. <a href=\"#feather-fall\">Feather Fall</a>, from level 5, cuts your Falling damage and multiplies your Jump distance until you are Immune to falling at level 12.</p>"
+          "html": "<p>The Windborn carries nothing that could hold them down. Every Windborn passive, spell and effect works <strong>only while you wear no armour and carry no shield</strong>. Clothing such as the Windborn's Robe is fine. Equipping armour or a shield switches your passives off and ends your active Windborn effects at once.</p>\n          <h3>Armour Class</h3>\n          <p><a href=\"#be-the-leaf\">Be the Leaf</a> sets your Armour Class to <strong>10 + your Dexterity modifier + your Wisdom modifier</strong>. It doesn't stack with Mage Armour. Two passives add +2 more while their spell is active: <a href=\"#eye-of-the-storm\">Eye of the Storm</a> (Untethered) and <a href=\"#momentum\">Momentum</a> (Thunderclap).</p>\n          <h3>Speed and the fall</h3>\n          <p><a href=\"#twinkle-toes\">Twinkle Toes</a> raises your movement speed at almost every odd level, all the way to level 20. <a href=\"#feather-fall\">Feather Fall</a>, from level 5, cuts your Falling damage and multiplies your Jump distance until you are Immune to falling at level 12.</p>"
         },
         {
           "type": "table",
@@ -1254,11 +1254,11 @@
           "items": [
             {
               "term": "Arcane spell",
-              "html": "The Arcana's combat spells cast with Woven Spell Slots: every Unbound spell on this page and most Weaver Hand spells. Utility spells such as Arcane Recovery don't count. Each one you cast opens a Zephyr Strike."
+              "html": "The Arcana's combat spells cast with Woven Spell Slots: every Windborn spell on this page and most Weaver Hand spells. Utility spells such as Arcane Recovery don't count. Each one you cast opens a Zephyr Strike."
             },
             {
               "term": "No armour",
-              "html": "Every Unbound feature works only while you wear no armour and carry no shield. Equipping either switches your passives off and ends your active Unbound effects."
+              "html": "Every Windborn feature works only while you wear no armour and carry no shield. Equipping either switches your passives off and ends your active Windborn effects."
             },
             {
               "term": "Zephyr Strike",

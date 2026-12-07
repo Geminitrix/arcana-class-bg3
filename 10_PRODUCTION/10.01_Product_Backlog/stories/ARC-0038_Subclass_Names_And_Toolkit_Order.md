@@ -4,7 +4,7 @@ title: "Subclass names everywhere (Veilwalker, Windborn, Palerider, Heartsong, L
 type: chore
 epic: EPIC_Rework_Subclasses
 subclass: class
-status: in_progress
+status: in_qa
 owner: Mod Engineer
 implementation: claude
 priority: should
@@ -62,10 +62,10 @@ its own at the end. The internal names (Deceiver, Unbound, Eternal, Resonant, Ti
 
 ## Acceptance criteria
 
-- [ ] Dry run of the swap reviewed (counts per word and per file, file renames)
-- [ ] Backup, apply in one `[fechado] ARC-0038` message; 0 old words left outside history and compiled files
-- [ ] Every Stats file keeps its entry count; `check_osiris` 0 errors; `check_castable` same count as before
-- [ ] Toolkit: one block per subclass in the agreed order, Awakening at the end of each block, no orphan in ARCANA
+- [x] Dry run of the swap reviewed (counts per word and per file, file renames)
+- [x] Backup, apply in one `[fechado] ARC-0038` message; 0 old words left outside history and compiled files
+- [x] Every Stats file keeps its entry count; `check_osiris` 0 errors; `check_castable` same count as before
+- [x] Toolkit: one block per subclass in the agreed order, Awakening at the end of each block, no orphan in ARCANA
       that a name places
 - [ ] The Owner compiles the Story (`0 error(s)`), opens the Toolkit, runs `!arcanatest`; the class and subclass
       icons still show in character creation and on the hotbar
@@ -83,3 +83,24 @@ its own at the end. The internal names (Deceiver, Unbound, Eternal, Resonant, Ti
   progression copies the Heartsong's level 1 (a root two subclasses grant now counts for the first). v3 refuses to run
   before the swap. Apply waits for `[fechado] ARC-0038`; at the apply, tools/tests/docs follow (`gen_emotion_alchemy`
   keeps its v1 loca keys, as in ARC-0037), ADR-0011.
+- 2026-12-07 — **Applied (`[fechado] ARC-0038`).** Backup of the 4 mod parts (585 files) in
+  `94_Safety_Backups/ARC-0038_2026-12-07`; `rename_words.pl --apply`: 108 files written, 36 renamed (16 goals, 20 class
+  icons); 0 old words left in the mod outside `*.bak*` and the compiled Story. `sort_stats.pl` v3 applied. Then two
+  fixes in the sorter found by re-running it: what a name-placed entry reaches belongs to that subclass (the Heartsong's
+  `EMOTION_ANTICIPATION` / `EMOTION_TRUST` unlock On Guard and Shoulder to Shoulder, which sat under WINDBORN), and
+  `core_name` reads v2 ids (every `Interrupt_Arcana_Inner_Reaction_*` looked "similar" to every other); re-applied
+  (4 files: 2 interrupts to HEARTSONG, 3 entries reordered inside their own block); a second run changes nothing.
+  `check_osiris` 33 goals, 0 errors; every Stats file keeps its entries.
+- 2026-12-07 — **Tools, tests, documents.** 176 live files and folders renamed with `git mv` (`21.04`, `21.03`, `23.02`,
+  `25.01`–`25.04`, `05.02`, `26.01`, `31.02`, `32.01`, `42.04`, `61.02`, test guide data); 2,140 swaps in 237 live
+  files (lines pairing an old and a new name were left and reviewed by hand: "(internal: X)" notes removed, "was the
+  Titan" history kept). History stays as written (stories, daily logs, ADRs, `_wip`, patch notes, reports, closed
+  SPEC/TOOLKIT/QA files). `gen_emotion_alchemy` maps the new words back in its loca keys (`HW_RESONANT_…`): its patch
+  against the game adds no entry and no handle; 340/340 tests. Same 2 old failures elsewhere (`gen_awakening_progress`
+  Fool goals, `order_toolkit_guide` Interrupt type). `verify_context` finds every subclass file and progression
+  (Lionheart 5 granted). ADR-0011 written, ADR-0002 amended, OR-59 names the subclass words; glossaries updated; 51
+  synced (16 goals renamed), catalogs regenerated, test guides re-exported; `QA_ARC-0038` written. → `in_qa`.
+- Found, not changed (older than this ticket): 40 Weave Surge texts in `gen_emotion_alchemy` and 3 subclass panel
+  texts in `subclass_texts.pl` differ from the game's newer wording (same handles; the game is right); `05.02`
+  Veilwalker lists 2 v1 ids (`Shout_Arcana_Double_Splinter`, `Projectile_Arcana_Splinter_Explosion`); the Arcana Test
+  Guides page needs `/sync-test-guides` to load the renamed folders.

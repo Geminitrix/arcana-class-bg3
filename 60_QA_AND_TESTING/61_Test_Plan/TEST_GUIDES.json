@@ -4,26 +4,28 @@
       {
          "guides" : [
             "test_guides/data/Class/QA_ARC-0030.json",
-            "test_guides/data/Class/QA_ARC-0035.json"
+            "test_guides/data/Class/QA_ARC-0035.json",
+            "test_guides/data/Class/QA_ARC-0037.json",
+            "test_guides/data/Class/QA_ARC-0038.json"
          ],
          "name" : "Class"
       },
       {
          "guides" : [
-            "test_guides/data/Deceiver/QA_ARC-0020.json",
-            "test_guides/data/Deceiver/QA_ARC-0036.json"
-         ],
-         "name" : "Veilwalker"
-      },
-      {
-         "guides" : [
-            "test_guides/data/Resonant/QA_ARC-0017.json"
+            "test_guides/data/Heartsong/QA_ARC-0017.json"
          ],
          "name" : "Heartsong"
       },
       {
          "guides" : [
-            "test_guides/data/Unbound/QA_ARC-0026.json"
+            "test_guides/data/Veilwalker/QA_ARC-0020.json",
+            "test_guides/data/Veilwalker/QA_ARC-0036.json"
+         ],
+         "name" : "Veilwalker"
+      },
+      {
+         "guides" : [
+            "test_guides/data/Windborn/QA_ARC-0026.json"
          ],
          "name" : "Windborn"
       }

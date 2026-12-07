@@ -19,11 +19,11 @@ Extender) turns combat into a **deck builder** paid with **Threads**.
 
 | Subclass | Arcanum | Status |
 |---|---|---|
-| Unbound (Windborn) | 0 · The Fool | Existing — rework done (ARC-0026) |
-| Deceiver (Veilwalker) | II · The High Priestess | Existing — refining designed, build ready (ARC-0020) |
+| Windborn | 0 · The Fool | Existing — rework done (ARC-0026) |
+| Veilwalker | II · The High Priestess | Existing — refining designed, build ready (ARC-0020) |
 | Starchild | XVII · The Star | Existing — rework designed, build ready (ARC-0025) |
-| Eternal | XIII · Death | Existing — rework |
-| Resonant (Heartsong) | XIV · Temperance | Implemented — refining built, tests pending (ARC-0017) |
+| Palerider | XIII · Death | Existing — rework |
+| Heartsong | XIV · Temperance | Implemented — refining built, tests pending (ARC-0017) |
 | Kingmaker | X · Wheel of Fortune | Implemented — done (ARC-0008), playtested 1–12 |
 | Lionheart | VIII · Strength | New — designed (ARC-0009), build pending |
 

@@ -4,8 +4,8 @@
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="24dc8f7f-d65f-4940-8c5b-82a938a737fa" />
-        <field name="Name" type="NameTableFieldDefinition" value="EQP_CC_Deceiver" />
-        <field name="1" type="StatReferenceTableFieldDefinition" value="ARCANA_CC_ARM_Robe_Deceiver" />
+        <field name="Name" type="NameTableFieldDefinition" value="EQP_CC_Veilwalker" />
+        <field name="1" type="StatReferenceTableFieldDefinition" value="ARCANA_CC_ARM_Robe_Veilwalker" />
         <field name="2" type="StatReferenceTableFieldDefinition" value="ARM_Shoes" />
         <field name="3" type="StatReferenceTableFieldDefinition" value="ARM_Camp_Body" />
         <field name="4" type="StatReferenceTableFieldDefinition" value="ARM_Camp_Shoes" />
@@ -40,8 +40,8 @@
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="466455c8-630c-4d29-b138-fc6a9b632638" />
-        <field name="Name" type="NameTableFieldDefinition" value="EQP_CC_Unbound" />
-        <field name="1" type="StatReferenceTableFieldDefinition" value="ARCANA_CC_ARM_Robe_Unbound" />
+        <field name="Name" type="NameTableFieldDefinition" value="EQP_CC_Windborn" />
+        <field name="1" type="StatReferenceTableFieldDefinition" value="ARCANA_CC_ARM_Robe_Windborn" />
         <field name="2" type="StatReferenceTableFieldDefinition" value="ARM_Shoes" />
         <field name="3" type="StatReferenceTableFieldDefinition" value="ARM_Camp_Body" />
         <field name="4" type="StatReferenceTableFieldDefinition" value="ARM_Camp_Shoes" />
@@ -56,8 +56,8 @@
     <stat_object color="#FF9ACD32" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="4fc88759-981f-428d-a66a-80b4c947d206" />
-        <field name="Name" type="NameTableFieldDefinition" value="EQP_CC_Eternal" />
-        <field name="1" type="StatReferenceTableFieldDefinition" value="ARCANA_CC_ARM_Heavy_Eternal" />
+        <field name="Name" type="NameTableFieldDefinition" value="EQP_CC_Palerider" />
+        <field name="1" type="StatReferenceTableFieldDefinition" value="ARCANA_CC_ARM_Heavy_Palerider" />
         <field name="2" type="StatReferenceTableFieldDefinition" value="ARM_Shoes" />
         <field name="3" type="StatReferenceTableFieldDefinition" value="ARM_Camp_Body" />
         <field name="4" type="StatReferenceTableFieldDefinition" value="ARM_Camp_Shoes" />
@@ -73,7 +73,7 @@
     <stat_object color="#FFFA8072" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="b3a9e395-4b76-482d-932b-30618a06e02a" />
-        <field name="Name" type="NameTableFieldDefinition" value="EQP_CC_Resonant" />
+        <field name="Name" type="NameTableFieldDefinition" value="EQP_CC_Heartsong" />
         <field name="1" type="StatReferenceTableFieldDefinition" value="ARM_Bard" />
         <field name="2" type="StatReferenceTableFieldDefinition" value="ARM_Shoes" />
         <field name="3" type="StatReferenceTableFieldDefinition" value="ARM_Camp_Body" />

@@ -1,6 +1,6 @@
 {
   "slug": "deceiver",
-  "title": "The Deceiver",
+  "title": "The Veilwalker",
   "hero": {
     "numeral": "II",
     "cardName": "THE HIGH PRIESTESS",
@@ -10,9 +10,9 @@
     "eyebrow": "Arcana Subclass · II · The High Priestess · Aspect of Doubt",
     "epigraph": {
       "html": "We keep the veil between what is and what seems, and the Weave lets us stand on either side of it.",
-      "cite": "A Deceiver"
+      "cite": "A Veilwalker"
     },
-    "ledeHtml": "<em>Mystra wove the Deceiver from the veil between what is and what seems, a thread that no one watching can follow. They scatter Doubles that shatter when struck, sow Doubt until enemies can't trust their own eyes, and bind them with Sigils and chains.</em> The Deceiver fights from behind a crowd of illusions of themselves. Every Double that falls, every Sigil that bursts and every whisper that lands adds Doubt to an enemy's mind, until it breaks into delusion. Pick this destiny if you want to control a fight, fool your enemies and end it with one well-placed burst."
+    "ledeHtml": "<em>Mystra wove the Veilwalker from the veil between what is and what seems, a thread that no one watching can follow. They scatter Doubles that shatter when struck, sow Doubt until enemies can't trust their own eyes, and bind them with Sigils and chains.</em> The Veilwalker fights from behind a crowd of illusions of themselves. Every Double that falls, every Sigil that bursts and every whisper that lands adds Doubt to an enemy's mind, until it breaks into delusion. Pick this destiny if you want to control a fight, fool your enemies and end it with one well-placed burst."
   },
   "sections": [
     {
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "prose",
-          "html": "<p>The second card of the Major Arcana shows a woman seated on a stone throne between two pillars, one black and one white. Behind her hangs a veil, and what lies beyond it is never shown. A scroll rests half-hidden in her lap and a crescent moon sleeps at her feet. She does not act, she does not speak. She knows, and she keeps what she knows to herself.</p>\n          <p>The High Priestess is the card of secrets and intuition: the truth that sits just past what the eye can see, and the quiet certainty of someone who has already looked. Her two pillars are the two sides of every question, what is and what seems. She stands between them, at the threshold, and belongs to both.</p>\n          <p>For the faithful of the Weave, she is Mystra as the Lady of Mysteries, the goddess who keeps the secrets of magic behind her own veil. The Deceiver is her chosen keeper. Where other destinies change the world, the Deceiver changes what the world believes. Your Doubles are what seems, you are what is, and no one watching can say which is which.</p>"
+          "html": "<p>The second card of the Major Arcana shows a woman seated on a stone throne between two pillars, one black and one white. Behind her hangs a veil, and what lies beyond it is never shown. A scroll rests half-hidden in her lap and a crescent moon sleeps at her feet. She does not act, she does not speak. She knows, and she keeps what she knows to herself.</p>\n          <p>The High Priestess is the card of secrets and intuition: the truth that sits just past what the eye can see, and the quiet certainty of someone who has already looked. Her two pillars are the two sides of every question, what is and what seems. She stands between them, at the threshold, and belongs to both.</p>\n          <p>For the faithful of the Weave, she is Mystra as the Lady of Mysteries, the goddess who keeps the secrets of magic behind her own veil. The Veilwalker is her chosen keeper. Where other destinies change the world, the Veilwalker changes what the world believes. Your Doubles are what seems, you are what is, and no one watching can say which is which.</p>"
         },
         {
           "type": "reading",
@@ -50,12 +50,12 @@
     },
     {
       "id": "overview",
-      "title": "Playing a Deceiver",
+      "title": "Playing a Veilwalker",
       "kind": "blocks",
       "blocks": [
         {
           "type": "prose",
-          "html": "<p>The Deceiver is a controller who fights with illusions and finishes with bursts of Force and Psychic damage. A typical fight opens with <a href=\"#mirror-image\">Mirror Image</a> to put Doubles on the field and raise your Armour Class, and <a href=\"#sigil-of-malice\">Sigil of Malice</a> on the most dangerous enemy. Your Doubles then take their own turns: they walk into enemy lines and Shatter, or, from level 5, cast their own copies of your spells to detonate your Sigils. Each of these adds <span class=\"kw\">Doubt</span>, and every third stack leaves an enemy Deluded. Doubt also weakens Wisdom Saving Throws, so the more an enemy doubts, the more surely <a href=\"#veiled-prison\">Veiled Prison</a> and <a href=\"#marionette\">Marionette</a> take hold.</p>"
+          "html": "<p>The Veilwalker is a controller who fights with illusions and finishes with bursts of Force and Psychic damage. A typical fight opens with <a href=\"#mirror-image\">Mirror Image</a> to put Doubles on the field and raise your Armour Class, and <a href=\"#sigil-of-malice\">Sigil of Malice</a> on the most dangerous enemy. Your Doubles then take their own turns: they walk into enemy lines and Shatter, or, from level 5, cast their own copies of your spells to detonate your Sigils. Each of these adds <span class=\"kw\">Doubt</span>, and every third stack leaves an enemy Deluded. Doubt also weakens Wisdom Saving Throws, so the more an enemy doubts, the more surely <a href=\"#veiled-prison\">Veiled Prison</a> and <a href=\"#marionette\">Marionette</a> take hold.</p>"
         },
         {
           "type": "aside",
@@ -66,7 +66,7 @@
     },
     {
       "id": "traits",
-      "title": "Core Deceiver Traits",
+      "title": "Core Veilwalker Traits",
       "kind": "traits",
       "rows": [
         {
@@ -103,18 +103,18 @@
         },
         {
           "label": "Starting Equipment",
-          "html": "Deceiver's Robe (cloth, Armour Class 10), shoes, a Dagger, a Light Crossbow, a musical instrument of your choice, 2 Potions of Healing and a Scroll of Revivify"
+          "html": "Veilwalker's Robe (cloth, Armour Class 10), shoes, a Dagger, a Light Crossbow, a musical instrument of your choice, 2 Potions of Healing and a Scroll of Revivify"
         }
       ]
     },
     {
       "id": "progression",
-      "title": "Deceiver Progression",
+      "title": "Veilwalker Progression",
       "kind": "progression",
       "intro": [
         {
           "type": "prose",
-          "html": "<p>The Arcana's own features (Weaver Hand, Weave Knowledge, Arcane Recovery and the rest) are on <a href=\"/arcana#progression\">the class page</a>. This table lists what the Deceiver adds.</p>"
+          "html": "<p>The Arcana's own features (Weaver Hand, Weave Knowledge, Arcane Recovery and the rest) are on <a href=\"/arcana#progression\">the class page</a>. This table lists what the Veilwalker adds.</p>"
         }
       ],
       "columns": [
@@ -254,7 +254,7 @@
       "blocks": [
         {
           "type": "prose",
-          "html": "<p>Everything the Deceiver does feeds one engine with two halves. On the field stand your <span class=\"kw\">Doubles</span>, illusions of you that fight, distract and burst. In your enemies' minds grows <span class=\"kw\">Doubt</span>, which weakens them and, at its peak, leaves them Deluded. Your <span class=\"kw\">Sigil</span> links the two: a mark that you and your Doubles detonate for extra damage and more Doubt.</p>"
+          "html": "<p>Everything the Veilwalker does feeds one engine with two halves. On the field stand your <span class=\"kw\">Doubles</span>, illusions of you that fight, distract and burst. In your enemies' minds grows <span class=\"kw\">Doubt</span>, which weakens them and, at its peak, leaves them Deluded. Your <span class=\"kw\">Sigil</span> links the two: a mark that you and your Doubles detonate for extra damage and more Doubt.</p>"
         },
         {
           "type": "html",
@@ -981,7 +981,7 @@
       "blocks": [
         {
           "type": "prose",
-          "html": "<p>In every fight, the Deceiver can awaken the Aspect of Doubt: the High Priestess behind her veil, seen at last. What counts is <strong>every stack of Doubt you apply</strong>, from any source. Stacks sown by your Doubles count as yours, and so does the stack that turns an enemy Deluded. Your progress shows on your portrait as <em>Awakening Progress</em>.</p>\n          <p>The goals add up over a single fight: 4 stacks for the first tier, 7 in total for the second, 10 in total for the third. Each tier also needs the character level that unlocks it (3, 7 and 12). Tiers stack, and everything they grant lasts until combat ends, when the count starts again from zero.</p>"
+          "html": "<p>In every fight, the Veilwalker can awaken the Aspect of Doubt: the High Priestess behind her veil, seen at last. What counts is <strong>every stack of Doubt you apply</strong>, from any source. Stacks sown by your Doubles count as yours, and so does the stack that turns an enemy Deluded. Your progress shows on your portrait as <em>Awakening Progress</em>.</p>\n          <p>The goals add up over a single fight: 4 stacks for the first tier, 7 in total for the second, 10 in total for the third. Each tier also needs the character level that unlocks it (3, 7 and 12). Tiers stack, and everything they grant lasts until combat ends, when the count starts again from zero.</p>"
         },
         {
           "type": "tiers",
@@ -1095,7 +1095,7 @@
           "items": [
             {
               "term": "Double",
-              "html": "An illusion of the Deceiver with 1 hit point and Armour Class 12. It takes its own turn, can't be healed and acts only through its own spells, Dash and Disengage. An enemy that destroys it gains Doubt. Vanishes when combat ends, after a Long Rest or if you die."
+              "html": "An illusion of the Veilwalker with 1 hit point and Armour Class 12. It takes its own turn, can't be healed and acts only through its own spells, Dash and Disengage. An enemy that destroys it gains Doubt. Vanishes when combat ends, after a Long Rest or if you die."
             },
             {
               "term": "The Veil (1–5)",
@@ -1107,7 +1107,7 @@
             },
             {
               "term": "Doubt",
-              "html": "Unable to tell what is real. Each stack reduces Wisdom Saving Throws by 1, and Attack Rolls against the Deceiver and her Doubles by 1. Lasts 3 turns, refreshed by each new stack. A third stack leaves the creature Deluded."
+              "html": "Unable to tell what is real. Each stack reduces Wisdom Saving Throws by 1, and Attack Rolls against the Veilwalker and her Doubles by 1. Lasts 3 turns, refreshed by each new stack. A third stack leaves the creature Deluded."
             },
             {
               "term": "Deluded",
@@ -1115,7 +1115,7 @@
             },
             {
               "term": "Sigil",
-              "html": "The Deceiver's mark. Damage from her Arcane spells or her Doubles' spells, or her Ethereal Chains, detonates it for extra Psychic damage and 1 Doubt."
+              "html": "The Veilwalker's mark. Damage from her Arcane spells or her Doubles' spells, or her Ethereal Chains, detonates it for extra Psychic damage and 1 Doubt."
             },
             {
               "term": "Paranoia",

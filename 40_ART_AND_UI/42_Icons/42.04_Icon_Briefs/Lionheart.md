@@ -7,7 +7,7 @@ reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0
 
 # 42.04 · Icon briefs — The Lionheart
 
-**State today:** not built. The game's subclass icon is `Titan.DDS` (matching the ClassDescription `Name` *Titan*, which
+**State today:** not built. The game's subclass icon is `Lionheart.DDS` (matching the ClassDescription `Name` *Lionheart*, which
 stays, LH1); whether that art fits the Lionheart is the Owner's call. No spell has an icon yet — at the build each card
 borrows a vanilla icon unless these exist.
 

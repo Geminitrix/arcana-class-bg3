@@ -117,7 +117,7 @@ fires, or each failure becomes a fix (OR-1).
 
 ### A.12 · The Windborn's bag and The Calm still work
 
-- **Rule:** ARCANA_Unbound_AeolusBag, ARCANA_Aspect_Fool (line endings and header only)
+- **Rule:** ARCANA_Windborn_AeolusBag, ARCANA_Aspect_Fool (line endings and header only)
 - **Steps:** With a Windborn, open Aeolus' Bag with two marked enemies; later cast The Calm
 - **Expected:** The bag releases the marks and the wind blows; The Calm turns the turns left into gusts and reopens the bag
 - **Fails if:** Either does nothing

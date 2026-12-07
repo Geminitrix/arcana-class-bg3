@@ -1,6 +1,6 @@
 {
   "slug": "eternal",
-  "title": "The Eternal",
+  "title": "The Palerider",
   "hero": {
     "numeral": "XIII",
     "cardName": "DEATH",
@@ -10,9 +10,9 @@
     "eyebrow": "Arcana Subclass · XIII · Death · Aspect of Sorrow",
     "epigraph": {
       "html": "We have crossed our own ending, and the Weave turns every wound we take into strength.",
-      "cite": "An Eternal"
+      "cite": "An Palerider"
     },
-    "ledeHtml": "<em>Mystra wove the Eternal from an ending they refused to accept, a thread that crossed death and came back changed. They take the blows meant for others and grow harder to kill for it, draining the life from their foes and calling the grave to finish what their hammer began.</em> The Eternal stands in the front line in armour, swings a hammer or a maul twice a turn and adds Necrotic damage to every hit. The more it bleeds in a fight, the stronger it becomes: losing hit points is how it awakens its Aspect. Pick it if you want to be the wall your party hides behind, and the one that does not fall."
+    "ledeHtml": "<em>Mystra wove the Palerider from an ending they refused to accept, a thread that crossed death and came back changed. They take the blows meant for others and grow harder to kill for it, draining the life from their foes and calling the grave to finish what their hammer began.</em> The Palerider stands in the front line in armour, swings a hammer or a maul twice a turn and adds Necrotic damage to every hit. The more it bleeds in a fight, the stronger it becomes: losing hit points is how it awakens its Aspect. Pick it if you want to be the wall your party hides behind, and the one that does not fall."
   },
   "sections": [
     {
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "prose",
-          "html": "<p>The thirteenth card of the Major Arcana is Death. It usually shows a skeleton in black armour riding a pale horse and carrying a banner marked with a white rose. Kings and beggars fall before it alike, and behind it the sun rises between two towers.</p>\n          <p>For all its look, the card almost never means a death. It means an ending: a door that closes so that another can open, a life that has to finish before the next one starts. The rider does not stop; it passes through, and what it leaves behind is never the same.</p>\n          <p>That is the Eternal. Its life reached the end that every life reaches, and Mystra did not let it break. The Eternal walked through its own death and came back on the other side, carrying the grief of it as a weapon. It does not fear the blow that should kill it. It counts it.</p>"
+          "html": "<p>The thirteenth card of the Major Arcana is Death. It usually shows a skeleton in black armour riding a pale horse and carrying a banner marked with a white rose. Kings and beggars fall before it alike, and behind it the sun rises between two towers.</p>\n          <p>For all its look, the card almost never means a death. It means an ending: a door that closes so that another can open, a life that has to finish before the next one starts. The rider does not stop; it passes through, and what it leaves behind is never the same.</p>\n          <p>That is the Palerider. Its life reached the end that every life reaches, and Mystra did not let it break. The Palerider walked through its own death and came back on the other side, carrying the grief of it as a weapon. It does not fear the blow that should kill it. It counts it.</p>"
         },
         {
           "type": "reading",
@@ -34,7 +34,7 @@
               "Transition",
               "Letting go"
             ],
-            "html": "The Eternal lives through what should have been its end and comes back harder. Every wound it takes is counted towards its Awakening."
+            "html": "The Palerider lives through what should have been its end and comes back harder. Every wound it takes is counted towards its Awakening."
           },
           "reversed": {
             "title": "Reversed",
@@ -50,7 +50,7 @@
     },
     {
       "id": "overview",
-      "title": "Playing an Eternal",
+      "title": "Playing an Palerider",
       "kind": "blocks",
       "blocks": [
         {
@@ -66,7 +66,7 @@
     },
     {
       "id": "traits",
-      "title": "Core Eternal Traits",
+      "title": "Core Palerider Traits",
       "kind": "traits",
       "rows": [
         {
@@ -103,18 +103,18 @@
         },
         {
           "label": "Starting Equipment",
-          "html": "Eternal's Plate (Breastplate, Armour Class 16), Maul, Shoes, 2 Potions of Healing, Scroll of Revivify, camp clothes"
+          "html": "Palerider's Plate (Breastplate, Armour Class 16), Maul, Shoes, 2 Potions of Healing, Scroll of Revivify, camp clothes"
         }
       ]
     },
     {
       "id": "progression",
-      "title": "Eternal Progression",
+      "title": "Palerider Progression",
       "kind": "progression",
       "intro": [
         {
           "type": "note",
-          "html": "This table shows the Eternal's own features. You also gain every feature of the base class: see <a href=\"/arcana#progression\">Arcana Progression</a>. All Eternal spells are Always Prepared and are cast with a Woven Spell Slot of your current Slot Level."
+          "html": "This table shows the Palerider's own features. You also gain every feature of the base class: see <a href=\"/arcana#progression\">Arcana Progression</a>. All Palerider spells are Always Prepared and are cast with a Woven Spell Slot of your current Slot Level."
         }
       ],
       "columns": [
@@ -254,7 +254,7 @@
       "blocks": [
         {
           "type": "prose",
-          "html": "<p>The Eternal keeps count of what a fight takes from it. From level 3, every hit point you lose to damage during combat is added to a total of <strong>hit points lost this combat</strong>. Healing does not lower it: you can fall to half, heal back to full, and the loss still stands. The hit points you pay for <a href=\"#blood-offering\">Blood Offering</a> count too.</p>\n          <p>The total is measured against your hit point maximum. Lose <strong>30%</strong> and you awaken Tier I of the Aspect of Sorrow; <strong>50%</strong> awakens Tier II; <strong>70%</strong> awakens Tier III. Each tier also needs its level (3, 7 and 12), and each one stacks on the last. Everything resets when combat ends, so every fight starts from zero.</p>"
+          "html": "<p>The Palerider keeps count of what a fight takes from it. From level 3, every hit point you lose to damage during combat is added to a total of <strong>hit points lost this combat</strong>. Healing does not lower it: you can fall to half, heal back to full, and the loss still stands. The hit points you pay for <a href=\"#blood-offering\">Blood Offering</a> count too.</p>\n          <p>The total is measured against your hit point maximum. Lose <strong>30%</strong> and you awaken Tier I of the Aspect of Sorrow; <strong>50%</strong> awakens Tier II; <strong>70%</strong> awakens Tier III. Each tier also needs its level (3, 7 and 12), and each one stacks on the last. Everything resets when combat ends, so every fight starts from zero.</p>"
         },
         {
           "type": "html",
@@ -262,7 +262,7 @@
         },
         {
           "type": "table",
-          "html": "<table>\n            <caption>Example: an Eternal with 60 maximum hit points</caption>\n            <thead><tr><th>Goal</th><th class=\"num\">Share</th><th class=\"num\">Hit points lost</th><th>Awakens</th></tr></thead>\n            <tbody>\n              <tr><td>Tier I</td><td class=\"num\">30%</td><td class=\"num\">18</td><td>Sorrow: you emanate Darkness Rise and gain The Final Toll</td></tr>\n              <tr><td>Tier II</td><td class=\"num\">50%</td><td class=\"num\">30</td><td>Mourning: you drop to 1 hit point instead of 0, once; isolated enemies suffer Dread</td></tr>\n              <tr><td>Tier III</td><td class=\"num\">70%</td><td class=\"num\">42</td><td>Aspect of Sorrow: +3 Constitution and Harvest</td></tr>\n            </tbody>\n          </table>"
+          "html": "<table>\n            <caption>Example: an Palerider with 60 maximum hit points</caption>\n            <thead><tr><th>Goal</th><th class=\"num\">Share</th><th class=\"num\">Hit points lost</th><th>Awakens</th></tr></thead>\n            <tbody>\n              <tr><td>Tier I</td><td class=\"num\">30%</td><td class=\"num\">18</td><td>Sorrow: you emanate Darkness Rise and gain The Final Toll</td></tr>\n              <tr><td>Tier II</td><td class=\"num\">50%</td><td class=\"num\">30</td><td>Mourning: you drop to 1 hit point instead of 0, once; isolated enemies suffer Dread</td></tr>\n              <tr><td>Tier III</td><td class=\"num\">70%</td><td class=\"num\">42</td><td>Aspect of Sorrow: +3 Constitution and Harvest</td></tr>\n            </tbody>\n          </table>"
         },
         {
           "type": "aside",
@@ -271,7 +271,7 @@
         },
         {
           "type": "prose",
-          "html": "<h3>Paying in blood</h3>\n          <p>Several Eternal tools grow with your hit points, which makes Constitution worth more than it looks. <a href=\"#blood-offering\">Blood Offering</a> costs a tenth of your hit point maximum and feeds the count directly. <span class=\"kw\">Darkness Rise</span> deals 10% of your hit point maximum to every enemy in its aura each turn. <a href=\"#the-final-toll\">The Final Toll</a> deals damage equal to the hit points you have lost this combat, up to half your hit point maximum, so it hits hardest once you have bled past Mourning.</p>\n          <h3>Staying standing</h3>\n          <p>Losing hit points on purpose only works if you survive it. The Eternal layers its defences so the loss is slow and the last blow never lands.</p>"
+          "html": "<h3>Paying in blood</h3>\n          <p>Several Palerider tools grow with your hit points, which makes Constitution worth more than it looks. <a href=\"#blood-offering\">Blood Offering</a> costs a tenth of your hit point maximum and feeds the count directly. <span class=\"kw\">Darkness Rise</span> deals 10% of your hit point maximum to every enemy in its aura each turn. <a href=\"#the-final-toll\">The Final Toll</a> deals damage equal to the hit points you have lost this combat, up to half your hit point maximum, so it hits hardest once you have bled past Mourning.</p>\n          <h3>Staying standing</h3>\n          <p>Losing hit points on purpose only works if you survive it. The Palerider layers its defences so the loss is slow and the last blow never lands.</p>"
         },
         {
           "type": "table",
@@ -975,7 +975,7 @@
       "blocks": [
         {
           "type": "prose",
-          "html": "<p>From level 3, the Eternal awakens the Aspect of Death, the Aspect of Sorrow, by suffering. What is counted is the share of your hit point maximum you have lost during the current fight, and healing never takes it back (see <a href=\"#sorrow\">Sorrow</a>). Each goal you reach awakens one more tier, as long as your level allows it. The tiers stack and last until combat ends; while awakened you carry the status <strong>13 - Death: Awakened I</strong>, <strong>II</strong> or <strong>III</strong>.</p>"
+          "html": "<p>From level 3, the Palerider awakens the Aspect of Death, the Aspect of Sorrow, by suffering. What is counted is the share of your hit point maximum you have lost during the current fight, and healing never takes it back (see <a href=\"#sorrow\">Sorrow</a>). Each goal you reach awakens one more tier, as long as your level allows it. The tiers stack and last until combat ends; while awakened you carry the status <strong>13 - Death: Awakened I</strong>, <strong>II</strong> or <strong>III</strong>.</p>"
         },
         {
           "type": "tiers",
@@ -1088,7 +1088,7 @@
             },
             {
               "term": "Dread",
-              "html": "Isolated and afraid. Has Disadvantage on Attack Rolls against the Eternal."
+              "html": "Isolated and afraid. Has Disadvantage on Attack Rolls against the Palerider."
             },
             {
               "term": "Frightened",

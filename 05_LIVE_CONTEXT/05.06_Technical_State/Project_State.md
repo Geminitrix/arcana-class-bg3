@@ -108,7 +108,7 @@ art, publishing images, backups and the archive (`.gitignore`).
 | `82_Automation/sync_data.sh` | Mirror the deck system from the game folder into `mod/` |
 | `53.03_Validators/run_tests.lua` | Offline Lua test suite (Lua 5.4 at `C:\Users\victr\AppData\Local\Programs\Lua\bin\lua.exe`) |
 | `82_Automation/stats/gen_upcast_variants.pl` | Generates every `<card>_N` upcast variant and `ARCANA_CardFamilies.txt`. **Re-run after adding, renaming or releveling a card.** Keeps hand edits to variant fields |
-| `82_Automation/stats/sort_stats.pl --apply` | Keeps stats grouped (DEBUG / ARCANA / DECEIVER / STARCHILD / UNBOUND / ETERNAL) and every child after its parent |
+| `82_Automation/stats/sort_stats.pl --apply` | Keeps stats grouped (DEBUG / ARCANA / VEILWALKER / STARCHILD / WINDBORN / PALERIDER) and every child after its parent |
 | `82_Automation/stats/check_cards.pl` | Lint: card markers, costs, `GROUND:` on ground spells, child-before-parent, literal card names in Osiris triggers. Run after every Toolkit publish |
 | `82_Automation/stats/stats_add.pl` | Applies `*.patch` files (Public `.txt` + Editor `.stats` + `english.xml` together) |
 | `93_Old_Versions/2026-10-11_design_archive/tools/aspect_structure.pl` | (archived, one-off) Aspect tier passives in the progressions. Do not rerun: it would undo the Veil rework |
@@ -125,13 +125,13 @@ SE console (PC): `!arcanatest`, `!arcanahand`, `!arcanapool`, `!arcanathreads`, 
 |---|---|
 | Threads refill, Spare Thread, opening hand, Reweave | ✅ Verified |
 | Aspect Awakening, per-tier goals (all four Aspects: tiers, Awakened I/II/III, progress) | ✅ Verified 2026-10-03 |
-| Harvest only for the Eternal (Unbound, Deceiver, Starchild at Tier III no longer get it) | ✅ Verified 2026-10-03 |
+| Harvest only for the Palerider (Windborn, Veilwalker, Starchild at Tier III no longer get it) | ✅ Verified 2026-10-03 |
 | Blood Offering feeding the Sorrow ledger | ✅ Verified 2026-10-03 (cast credits MaxHP/10) |
 | Mirror Image clone hotbar | ✅ Verified |
 | Mimic descriptions and the repointed spell links | ✅ Verified 2026-10-03 |
 | Slot → Thread conversion, hand resource, reaction gates, Hemoplague container | ⏳ Written and tested offline, not confirmed in game |
 | Toolkit play mode freezes in combat | ❌ Cause unknown |
-| Dismissing the clone after it has cast | ⏳ The vanilla Dismiss changed weapon stance first (~2 s, only after the clone had cast). The clone now gets `Shout_Deceiver_Clone_Dismiss` (Sheathing `DontChange`) from `ARCANA_Spell_MirrorImage.txt` (2026-10-03); compile and test pending |
+| Dismissing the clone after it has cast | ⏳ The vanilla Dismiss changed weapon stance first (~2 s, only after the clone had cast). The clone now gets `Shout_Veilwalker_Clone_Dismiss` (Sheathing `DontChange`) from `ARCANA_Spell_MirrorImage.txt` (2026-10-03); compile and test pending |
 
 ---
 

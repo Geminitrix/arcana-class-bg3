@@ -18,7 +18,7 @@
         <field name="ProgressionUUID" type="GuidTableFieldDefinition" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb" />
         <field name="Level" type="IntegerTableFieldDefinition" value="1" />
         <field name="DefaultValues" type="StringTableFieldDefinition" value="Deception;Insight;Intimidation;Performance;Persuasion;Perception;History;Investigation" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="The Deceiver" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="The Veilwalker" />
       </fields>
     </stat_object>
     <stat_object color="#FF6495ED" is_substat="false">
@@ -38,7 +38,7 @@
         <field name="ProgressionUUID" type="GuidTableFieldDefinition" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f" />
         <field name="Level" type="IntegerTableFieldDefinition" value="1" />
         <field name="DefaultValues" type="StringTableFieldDefinition" value="Athletics;Intimidation;Medicine;History;Nature;Investigation;Religion;Survival" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="The Eternal" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="The Palerider" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
@@ -48,7 +48,7 @@
         <field name="ProgressionUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
         <field name="Level" type="IntegerTableFieldDefinition" value="1" />
         <field name="DefaultValues" type="StringTableFieldDefinition" value="Insight;Persuasion;Medicine;Performance;Perception;Religion;AnimalHandling;Intimidation" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="The Resonant" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="The Heartsong" />
       </fields>
     </stat_object>
     <stat_object color="#FF66CDAA" is_substat="false">
@@ -68,7 +68,7 @@
         <field name="ProgressionUUID" type="GuidTableFieldDefinition" value="7643bf5a-62fa-44c4-ab73-572e655554d2" />
         <field name="Level" type="IntegerTableFieldDefinition" value="1" />
         <field name="DefaultValues" type="StringTableFieldDefinition" value="Athletics;Intimidation;Medicine;History;Nature;Investigation;Religion;Survival" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="The Titan" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="The Lionheart" />
       </fields>
     </stat_object>
   </stat_objects>

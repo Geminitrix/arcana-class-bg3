@@ -69,8 +69,8 @@ the four inscriptions are the four positions, and "one rises as another falls" i
 Every Arcana Aspect is an emotion. **Anticipation** is the Kingmaker's: every position says what comes
 next, and between two of the Kingmaker's turns nothing changes. The player knows that the fighter will
 reign next turn and the ogre will hit the bottom, and plans the whole party's round around it. The
-Resonant also casts a Weave Surge called Anticipation (Plutchik's emotion); the overlap is deliberate —
-the feeling the Resonant surges for one turn is the one the Kingmaker lives in.
+Heartsong also casts a Weave Surge called Anticipation (Plutchik's emotion); the overlap is deliberate —
+the feeling the Heartsong surges for one turn is the one the Kingmaker lives in.
 
 ### 2.3 Mystra and the Weave
 
@@ -132,7 +132,7 @@ crown one, cast down another, cut a thread off the Wheel.
 | Starting gear | Court clothes, Rapier, Hand Crossbow (built in the Toolkit) |
 | Sound set | Sorcerer (used by no other subclass) |
 
-> Built (ARC-0008 stage 1): the former *Spinner* placeholder (`a688d11f-edff-44c5-95ac-0e4999ebf876`) now holds
+> Built (ARC-0008 stage 1): the former *Kingmaker* placeholder (`a688d11f-edff-44c5-95ac-0e4999ebf876`) now holds
 > this chassis and §10 under the name Kingmaker; tag `THEKINGMAKER`, starting gear `EQP_CC_Kingmaker`, class tag
 > Sorcerer, default skills Persuasion · Intimidation · Insight · History.
 
@@ -215,7 +215,7 @@ Ready: Foreseen do. The whole round is played in a known state.
 | **The Kingmaker dies** | No turn, so the Wheel stops; positions stay until combat ends |
 | **A creature on the Wheel dies** | It leaves the Wheel. An enemy's position may pass by *Succession* (level 9); an ally's never does (the crown follows §4.3) |
 | **Summons and temporary allies** | Can be on the Wheel (summons count as allies, enemy summons as enemies); a creature unsummoned leaves the Wheel; a summon is never King |
-| **Charm, domination, a change of faction** | **A creature's side is fixed when it enters the Wheel.** Whoever entered as an ally counts as an ally until it leaves, and the reverse. The party never takes its own Crossing; an enemy dominated by the Deceiver's Marionette can still be crossed |
+| **Charm, domination, a change of faction** | **A creature's side is fixed when it enters the Wheel.** Whoever entered as an ally counts as an ally until it leaves, and the reverse. The party never takes its own Crossing; an enemy dominated by the Veilwalker's Marionette can still be crossed |
 | **Creatures that join mid-combat** | Start off the Wheel until bound |
 | **Two Kingmakers in the party** | **Each Kingmaker owns a separate Wheel** (SP113, replaces SP93's shared Wheel): it turns at that Kingmaker's own turn start, with its own King and Court; **a creature can be on one Wheel only**. (The shared Wheel would have refactored the whole goal and can't be tested without two Kingmakers; Osiris can't read initiative order) |
 
@@ -552,7 +552,7 @@ technical ones ending in `_TECH`; Osiris goals `ARCANA_Kingmaker_*` (one per fea
 | Emoji and Aspect VFX; a crown on the emblem | Owner, Icon Artist |
 | Icons: every Kingmaker entry borrows a vanilla icon (`42.04/Kingmaker.md`) | Icon Artist, ARC-0008 stage 7 |
 | PC deck entries (CardDB) and the stage-7 wrap-up | ARC-0008 stage 7 |
-| The role sits close to the Resonant's (support through states); a future magical burst/DPR subclass fills the class's gap | Future ticket (Owner) |
+| The role sits close to the Heartsong's (support through states); a future magical burst/DPR subclass fills the class's gap | Future ticket (Owner) |
 
 ## 15. To test in game
 

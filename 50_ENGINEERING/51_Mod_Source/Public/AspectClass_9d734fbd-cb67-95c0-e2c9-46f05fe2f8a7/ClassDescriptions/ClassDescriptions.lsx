@@ -31,12 +31,12 @@
                 <node id="ClassDescription">
                     <attribute id="CanLearnSpells" type="bool" value="true"/>
                     <attribute id="CharacterCreationPose" type="guid" value="0f07ec6e-4ef0-434e-9a51-1353260ccff8"/>
-                    <attribute id="ClassEquipment" type="FixedString" value="EQP_CC_Unbound"/>
+                    <attribute id="ClassEquipment" type="FixedString" value="EQP_CC_Windborn"/>
                     <attribute id="Description" type="TranslatedString" handle="hf756bce1g79bag5985ga624gb4cc6e843978" version="4"/>
                     <attribute id="DisplayName" type="TranslatedString" handle="h8bcf3e57gbc72gd8bbg1503g0762e93077a9" version="5"/>
                     <attribute id="LearningStrategy" type="uint8" value="1"/>
                     <attribute id="MustPrepareSpells" type="bool" value="true"/>
-                    <attribute id="Name" type="FixedString" value="Unbound"/>
+                    <attribute id="Name" type="FixedString" value="Windborn"/>
                     <attribute id="ParentGuid" type="guid" value="799a9fd7-f042-411a-80ae-a0eb46e7f829"/>
                     <attribute id="ProgressionTableUUID" type="guid" value="d75cb44d-bba6-43ad-851f-4497ec526e80"/>
                     <attribute id="SoundClassType" type="FixedString" value="Monk"/>
@@ -53,12 +53,12 @@
                 <node id="ClassDescription">
                     <attribute id="CanLearnSpells" type="bool" value="true"/>
                     <attribute id="CharacterCreationPose" type="guid" value="0f07ec6e-4ef0-434e-9a51-1353260ccff8"/>
-                    <attribute id="ClassEquipment" type="FixedString" value="EQP_CC_Deceiver"/>
+                    <attribute id="ClassEquipment" type="FixedString" value="EQP_CC_Veilwalker"/>
                     <attribute id="Description" type="TranslatedString" handle="hcf1e5160g3e20g0953g6e16gd8b38b0e15f7" version="3"/>
                     <attribute id="DisplayName" type="TranslatedString" handle="hb81e98eega13fg6615g76c0g3efacc02c3f3" version="2"/>
                     <attribute id="LearningStrategy" type="uint8" value="1"/>
                     <attribute id="MustPrepareSpells" type="bool" value="true"/>
-                    <attribute id="Name" type="FixedString" value="Deceiver"/>
+                    <attribute id="Name" type="FixedString" value="Veilwalker"/>
                     <attribute id="ParentGuid" type="guid" value="799a9fd7-f042-411a-80ae-a0eb46e7f829"/>
                     <attribute id="ProgressionTableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
                     <attribute id="SoundClassType" type="FixedString" value="Bard"/>
@@ -97,12 +97,12 @@
                 <node id="ClassDescription">
                     <attribute id="CanLearnSpells" type="bool" value="true"/>
                     <attribute id="CharacterCreationPose" type="guid" value="0f07ec6e-4ef0-434e-9a51-1353260ccff8"/>
-                    <attribute id="ClassEquipment" type="FixedString" value="EQP_CC_Eternal"/>
+                    <attribute id="ClassEquipment" type="FixedString" value="EQP_CC_Palerider"/>
                     <attribute id="Description" type="TranslatedString" handle="h9f0b264cgfbe5g9544g296dg0d621ef7d5a0" version="3"/>
                     <attribute id="DisplayName" type="TranslatedString" handle="h7ac7eac9gbf5agecf6ga785g9a2ba2671a13" version="1"/>
                     <attribute id="LearningStrategy" type="uint8" value="1"/>
                     <attribute id="MustPrepareSpells" type="bool" value="true"/>
-                    <attribute id="Name" type="FixedString" value="Eternal"/>
+                    <attribute id="Name" type="FixedString" value="Palerider"/>
                     <attribute id="ParentGuid" type="guid" value="799a9fd7-f042-411a-80ae-a0eb46e7f829"/>
                     <attribute id="ProgressionTableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
                     <attribute id="SoundClassType" type="FixedString" value="Paladin"/>
@@ -119,12 +119,12 @@
                 <node id="ClassDescription">
                     <attribute id="CanLearnSpells" type="bool" value="true"/>
                     <attribute id="CharacterCreationPose" type="guid" value="0f07ec6e-4ef0-434e-9a51-1353260ccff8"/>
-                    <attribute id="ClassEquipment" type="FixedString" value="EQP_CC_Resonant"/>
+                    <attribute id="ClassEquipment" type="FixedString" value="EQP_CC_Heartsong"/>
                     <attribute id="Description" type="TranslatedString" handle="h39d6214cg3283g6e70g879fg48b1471b7f07" version="2"/>
                     <attribute id="DisplayName" type="TranslatedString" handle="h69ec90e9g512cgf7d7g0487g20c0e6c56a43" version="2"/>
                     <attribute id="LearningStrategy" type="uint8" value="1"/>
                     <attribute id="MustPrepareSpells" type="bool" value="true"/>
-                    <attribute id="Name" type="FixedString" value="Resonant"/>
+                    <attribute id="Name" type="FixedString" value="Heartsong"/>
                     <attribute id="ParentGuid" type="guid" value="799a9fd7-f042-411a-80ae-a0eb46e7f829"/>
                     <attribute id="ProgressionTableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="SoundClassType" type="FixedString" value="Cleric"/>
@@ -163,12 +163,12 @@
                 <node id="ClassDescription">
                     <attribute id="CanLearnSpells" type="bool" value="true"/>
                     <attribute id="CharacterCreationPose" type="guid" value="0f07ec6e-4ef0-434e-9a51-1353260ccff8"/>
-                    <attribute id="ClassEquipment" type="FixedString" value="EQP_CC_Eternal"/>
+                    <attribute id="ClassEquipment" type="FixedString" value="EQP_CC_Palerider"/>
                     <attribute id="Description" type="TranslatedString" handle="h88ac8d7bg07fbg6a4fgfcc8g55c5e264bf14" version="1"/>
                     <attribute id="DisplayName" type="TranslatedString" handle="hdf65fa57g204cgec4fg7799g9cfb8d920370" version="1"/>
                     <attribute id="LearningStrategy" type="uint8" value="1"/>
                     <attribute id="MustPrepareSpells" type="bool" value="true"/>
-                    <attribute id="Name" type="FixedString" value="Titan"/>
+                    <attribute id="Name" type="FixedString" value="Lionheart"/>
                     <attribute id="ParentGuid" type="guid" value="799a9fd7-f042-411a-80ae-a0eb46e7f829"/>
                     <attribute id="ProgressionTableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="SoundClassType" type="FixedString" value="Fighter"/>

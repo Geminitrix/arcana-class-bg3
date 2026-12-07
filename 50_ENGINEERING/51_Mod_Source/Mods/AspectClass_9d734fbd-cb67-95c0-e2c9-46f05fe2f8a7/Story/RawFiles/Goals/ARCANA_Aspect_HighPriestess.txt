@@ -15,7 +15,7 @@ NOT DB_ARCANA_DoubleStruckAt((CHARACTER)00000000-0000-0000-0000-000000000000, 0.
 KBSECTION
 // The High Priestess: the Veilwalker's Aspect of Doubt - the Awakening count and what each tier does.
 //   Goal: every stack of Doubt she applies is one step (DB_ARCANA_DoubtStep rows, written by
-//   ARCANA_Deceiver_Doubt.txt); 4 / 7 / 10 in ARCANA_Aspect_Common.txt, whose tables key this Aspect as "HIGHPRIESTESS"
+//   ARCANA_Veilwalker_Doubt.txt); 4 / 7 / 10 in ARCANA_Aspect_Common.txt, whose tables key this Aspect as "HIGHPRIESTESS"
 //   (the key and the Stats ids ASPECT_AWAKENED_HIGHPRIESTESS_*, Arcana_Passive_Aspect_HighPriestess_* are published names, OR-10).
 //   Tier I (Veiled) lives in the DOUBT statuses; its Aspect card is The Veil Lifts (every Double splinters, survivors
 //   with Doubt become Deluded). Tier II (Two Pillars): once per turn, when an enemy becomes Deluded in her name, the
@@ -24,18 +24,18 @@ KBSECTION
 //   a Double an enemy destroys bursts where it was struck, and Ready: Which One? swaps her with her nearest Double.
 //
 // DBs:
-//   DB_ARCANA_HighPriestessChained(Deceiver)       Two Pillars already chained this turn. Deleted at her turn start
+//   DB_ARCANA_HighPriestessChained(Veilwalker)       Two Pillars already chained this turn. Deleted at her turn start
 //                                                  and by the reset.
-//   DB_ARCANA_HighPriestessBest(Deceiver, Foe, Dist)  transient: the nearest candidate for the Seed.
+//   DB_ARCANA_HighPriestessBest(Veilwalker, Foe, Dist)  transient: the nearest candidate for the Seed.
 //   DB_ARCANA_WhichOneBest(Owner, Double, Dist)    transient: the nearest Double for Which One?. Also cleared by the
 //                                                  reset.
 //   DB_ARCANA_VeilLiftsBy(Foe, Owner)              an enemy The Veil Lifts touched, waiting 900 ms for its Doubt.
 //                                                  Deleted by the timer and by the reset.
 //   DB_ARCANA_DoubleStruckAt(Double, X, Y, Z)      where a Double was last struck (or where it died, if nothing struck
 //                                                  it). Deleted by the purge (PROC_ARCANA_Doubles_OnPurge).
-// Reads: DB_ARCANA_DoubtStep (consumes it), DB_ARCANA_DoubtCount (ARCANA_Deceiver_Doubt.txt); DB_ARCANA_Double,
+// Reads: DB_ARCANA_DoubtStep (consumes it), DB_ARCANA_DoubtCount (ARCANA_Veilwalker_Doubt.txt); DB_ARCANA_Double,
 // DB_ARCANA_DoubleGone, DB_ARCANA_DoubleOf, DB_ARCANA_DoubleNoBlame, DB_ARCANA_DoubleKiller
-// (ARCANA_Deceiver_TheVeil.txt); DB_ARCANA_Aspect_InCombat, DB_ARCANA_AspectReached (ARCANA_Aspect_Common.txt);
+// (ARCANA_Veilwalker_TheVeil.txt); DB_ARCANA_Aspect_InCombat, DB_ARCANA_AspectReached (ARCANA_Aspect_Common.txt);
 // DB_ARCANA_CardFamily. Calls PROC_ARCANA_Aspect_Step, PROC_ARCANA_Doubt_Raise, PROC_ARCANA_Doubles_Retire.
 // Hooks: PROC_ARCANA_Aspect_Reset, PROC_ARCANA_Doubles_OnPurge (called by The Veil's purge).
 
@@ -101,38 +101,38 @@ PROC_ARCANA_Doubt_Raise(_Foe, _Owner);
 
 //REGION Tier II - Two Pillars: the Deluded enemy's nearest un-Seeded neighbour within 6 m gains her Seed
 IF
-StatusApplied((CHARACTER)_Foe, "DELUDED", (CHARACTER)_Deceiver, _)
+StatusApplied((CHARACTER)_Foe, "DELUDED", (CHARACTER)_Veilwalker, _)
 THEN
-PROC_ARCANA_HighPriestess_Chain(_Deceiver, _Foe);
+PROC_ARCANA_HighPriestess_Chain(_Veilwalker, _Foe);
 
 PROC
-PROC_ARCANA_HighPriestess_Chain((CHARACTER)_Deceiver, (CHARACTER)_From)
+PROC_ARCANA_HighPriestess_Chain((CHARACTER)_Veilwalker, (CHARACTER)_From)
 AND
-DB_ARCANA_AspectReached(_Deceiver, 2)
+DB_ARCANA_AspectReached(_Veilwalker, 2)
 AND
-NOT DB_ARCANA_HighPriestessChained(_Deceiver)
+NOT DB_ARCANA_HighPriestessChained(_Veilwalker)
 AND
-DB_ARCANA_Aspect_InCombat(_Deceiver, _Combat)
+DB_ARCANA_Aspect_InCombat(_Veilwalker, _Combat)
 THEN
-PROC_ARCANA_HighPriestess_ClearBest(_Deceiver);
-PROC_ARCANA_HighPriestess_Consider(_Deceiver, _From, _Combat);
-PROC_ARCANA_HighPriestess_Mark(_Deceiver);
+PROC_ARCANA_HighPriestess_ClearBest(_Veilwalker);
+PROC_ARCANA_HighPriestess_Consider(_Veilwalker, _From, _Combat);
+PROC_ARCANA_HighPriestess_Mark(_Veilwalker);
 
 PROC
-PROC_ARCANA_HighPriestess_ClearBest((CHARACTER)_Deceiver)
+PROC_ARCANA_HighPriestess_ClearBest((CHARACTER)_Veilwalker)
 AND
-DB_ARCANA_HighPriestessBest(_Deceiver, _Cand, _Dist)
+DB_ARCANA_HighPriestessBest(_Veilwalker, _Cand, _Dist)
 THEN
-NOT DB_ARCANA_HighPriestessBest(_Deceiver, _Cand, _Dist);
+NOT DB_ARCANA_HighPriestessBest(_Veilwalker, _Cand, _Dist);
 
 PROC
-PROC_ARCANA_HighPriestess_Consider((CHARACTER)_Deceiver, (CHARACTER)_From, (GUIDSTRING)_Combat)
+PROC_ARCANA_HighPriestess_Consider((CHARACTER)_Veilwalker, (CHARACTER)_From, (GUIDSTRING)_Combat)
 AND
 DB_ARCANA_Aspect_InCombat(_Cand, _Combat)
 AND
 _Cand != _From
 AND
-IsEnemy(_Deceiver, _Cand, 1)
+IsEnemy(_Veilwalker, _Cand, 1)
 AND
 IsDead(_Cand, 0)
 AND
@@ -142,45 +142,45 @@ GetDistanceTo(_From, _Cand, _Dist)
 AND
 _Dist <= 6.0
 THEN
-PROC_ARCANA_HighPriestess_Offer(_Deceiver, _Cand, _Dist);
+PROC_ARCANA_HighPriestess_Offer(_Veilwalker, _Cand, _Dist);
 
 PROC
-PROC_ARCANA_HighPriestess_Offer((CHARACTER)_Deceiver, (CHARACTER)_Cand, (REAL)_Dist)
+PROC_ARCANA_HighPriestess_Offer((CHARACTER)_Veilwalker, (CHARACTER)_Cand, (REAL)_Dist)
 AND
-DB_ARCANA_HighPriestessBest(_Deceiver, _Old, _OldDist)
+DB_ARCANA_HighPriestessBest(_Veilwalker, _Old, _OldDist)
 AND
 _Dist < _OldDist
 THEN
-NOT DB_ARCANA_HighPriestessBest(_Deceiver, _Old, _OldDist);
-DB_ARCANA_HighPriestessBest(_Deceiver, _Cand, _Dist);
+NOT DB_ARCANA_HighPriestessBest(_Veilwalker, _Old, _OldDist);
+DB_ARCANA_HighPriestessBest(_Veilwalker, _Cand, _Dist);
 
 PROC
-PROC_ARCANA_HighPriestess_Offer((CHARACTER)_Deceiver, (CHARACTER)_Cand, (REAL)_Dist)
+PROC_ARCANA_HighPriestess_Offer((CHARACTER)_Veilwalker, (CHARACTER)_Cand, (REAL)_Dist)
 AND
-NOT DB_ARCANA_HighPriestessBest(_Deceiver, _, _)
+NOT DB_ARCANA_HighPriestessBest(_Veilwalker, _, _)
 THEN
-DB_ARCANA_HighPriestessBest(_Deceiver, _Cand, _Dist);
+DB_ARCANA_HighPriestessBest(_Veilwalker, _Cand, _Dist);
 
 PROC
-PROC_ARCANA_HighPriestess_Mark((CHARACTER)_Deceiver)
+PROC_ARCANA_HighPriestess_Mark((CHARACTER)_Veilwalker)
 AND
-DB_ARCANA_HighPriestessBest(_Deceiver, _Cand, _Dist)
+DB_ARCANA_HighPriestessBest(_Veilwalker, _Cand, _Dist)
 THEN
-NOT DB_ARCANA_HighPriestessBest(_Deceiver, _Cand, _Dist);
-DB_ARCANA_HighPriestessChained(_Deceiver);
-ApplyStatus(_Cand, "SEED", -6.0, 1, _Deceiver);
+NOT DB_ARCANA_HighPriestessBest(_Veilwalker, _Cand, _Dist);
+DB_ARCANA_HighPriestessChained(_Veilwalker);
+ApplyStatus(_Cand, "SEED", -6.0, 1, _Veilwalker);
 
 IF
-TurnStarted((CHARACTER)_Deceiver)
+TurnStarted((CHARACTER)_Veilwalker)
 AND
-DB_ARCANA_HighPriestessChained(_Deceiver)
+DB_ARCANA_HighPriestessChained(_Veilwalker)
 THEN
-NOT DB_ARCANA_HighPriestessChained(_Deceiver);
+NOT DB_ARCANA_HighPriestessChained(_Veilwalker);
 //END_REGION
 
 //REGION Tier III - the lie explodes: every Splinter is one 4 m burst, a destroyed Double bursts by itself
 // Vanilla Death Burst pattern (GLO_CombatNPCs.txt: CreateExplosionAtPosition at the creature; the projectile's
-// ExplodeRadius sets the area, 25: SPL_Deceiver_Splinter tier3_radius_next). She is the caster, so the damage and the
+// ExplodeRadius sets the area, 25: SPL_Veilwalker_Splinter tier3_radius_next). She is the caster, so the damage and the
 // Doubt are hers. At Tier III the Splinter shout deals nothing (its SpellProperties read ASPECT_AWAKENED_HIGHPRIESTESS_III
 // through GetSummoner), so a Splinter is never two bursts.
 // A Splinter cast at Tier III: its own turn, Splinter on Command, The Veil Lifts.

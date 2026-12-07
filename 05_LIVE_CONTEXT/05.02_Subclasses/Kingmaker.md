@@ -7,10 +7,10 @@ state: synced
 # ⏳ The Kingmaker — X · Wheel of Fortune · Aspect of Anticipation
 
 **Built in the game files (levels 1–12, ARC-0008 stages 1–6) and playtested: QA_ARC-0008 67 tests, 66 pass, 1 skipped (2026-11-25); not in the published 3.1.0.28.**
-Was *the Spinner* (renamed and redesigned in ARC-0008). Force multiplier: creatures ride the Wheel of Fortune's four
+Was *the Kingmaker* (renamed and redesigned in ARC-0008). Force multiplier: creatures ride the Wheel of Fortune's four
 positions; an enemy that falls while an ally reigns suffers a Crossing. Casts with INT, secondary CHA. Design:
 `21.04/Kingmaker/DESIGN.md`; decisions SP47–SP120: `21.04/Kingmaker/DECISIONS.md`. Tag `THEKINGMAKER`
-(`f9985485-9df1-43a7-b603-52ac336ebb01`); progression `a688d11f-edff-44c5-95ac-0e4999ebf876` (the former Spinner
+(`f9985485-9df1-43a7-b603-52ac336ebb01`); progression `a688d11f-edff-44c5-95ac-0e4999ebf876` (the former Kingmaker
 placeholder).
 
 ## Chassis
@@ -79,7 +79,7 @@ Against `21.04/_SUBCLASS_STANDARD.md` §3.
 | T1–T3 | ✅ | Osiris + Stats; vanilla patterns; upcasts generated |
 | T4 conventions | ✅ | Ids fixed and built (`SPEC_ARC-0008`) |
 | D1 Identity Sheet | ⚠️ | Emoji and Aspect VFX open |
-| D2 sources agree | ⚠️ | Documents propagated 2026-10-15; the subclass icon files are still `Spinner.DDS` (SPEC stage 7) |
+| D2 sources agree | ⚠️ | Documents propagated 2026-10-15; the subclass icon files are still `Kingmaker.DDS` (SPEC stage 7) |
 
 **Complexity budget (§15, a suggestion):** 11 combat actions by level 12 and one utility; one main resource
 (positions) and one secondary (the Court).
@@ -87,5 +87,5 @@ Against `21.04/_SUBCLASS_STANDARD.md` §3.
 ## Open
 Story recompile after the 2026-11-16 adjustments, then probes A1–D3 + Severance (`55/_wip/Kingmaker/adjust_2026-11-14/`)
 and the Awakening pace with one Crossing per Reigning ally · Probes P1–P48 (Owner) · SPEC stage 7: PC deck (`CardDB.lua`), renames, icons — the subclass icon doesn't show
-(`42.04/Kingmaker.md`) · emoji and Aspect VFX · the role sits close to the Resonant's; a magical burst/DPR subclass is
+(`42.04/Kingmaker.md`) · emoji and Aspect VFX · the role sits close to the Heartsong's; a magical burst/DPR subclass is
 planned (Owner, 2026-10-13).

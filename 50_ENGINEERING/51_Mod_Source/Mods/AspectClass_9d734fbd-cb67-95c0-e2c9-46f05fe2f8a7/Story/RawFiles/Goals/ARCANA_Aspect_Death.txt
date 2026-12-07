@@ -3,95 +3,95 @@ SubGoalCombiner SGC_AND
 INITSECTION
 
 KBSECTION
-// Aspect of Death (the Eternal). Goal, Sorrow: every point of damage the Eternal takes in combat goes into a
+// Aspect of Death (the Palerider). Goal, Sorrow: every point of damage the Palerider takes in combat goes into a
 // ledger that healing does not undo. Each tier has its own goal: 30% / 50% / 70% of maximum HP (the table in
 // ARCANA_Aspect_Common.txt, in thousandths). The same ledger is The Final Toll's damage.
 //
 // DBs:
-//   DB_ARCANA_SorrowLedger(Eternal, Damage)   the damage taken this fight. Deleted by the reset when she leaves
+//   DB_ARCANA_SorrowLedger(Palerider, Damage)   the damage taken this fight. Deleted by the reset when she leaves
 //                                             combat.
 // Reads: DB_ARCANA_Aspect_InCombat, DB_ARCANA_AspectReached (ARCANA_Aspect_Common.txt), DB_ARCANA_CardFamily.
 // Hooks: PROC_ARCANA_Aspect_OnAwakened, PROC_ARCANA_Aspect_OnTier, PROC_ARCANA_Aspect_Reset.
 
 //REGION Ledger and goal
 IF
-AttackedBy((CHARACTER)_Eternal, _, _, _, _Amount, _, _)
+AttackedBy((CHARACTER)_Palerider, _, _, _, _Amount, _, _)
 AND
 _Amount > 0
 AND
-HasPassive(_Eternal, "Arcana_Passive_Aspect_Death_I", 1)
+HasPassive(_Palerider, "Arcana_Passive_Aspect_Death_I", 1)
 AND
-IsInCombat(_Eternal, 1)
+IsInCombat(_Palerider, 1)
 THEN
-PROC_ARCANA_Death_Suffer(_Eternal, _Amount);
+PROC_ARCANA_Death_Suffer(_Palerider, _Amount);
 
 // Blood Offering: AttackedBy does not fire for self-damage (tested 2026-10-02), so the cast credits the same
 // MaxHP/10 that the card's SpellProperties takes.
 IF
-CastedSpell((CHARACTER)_Eternal, _Spell, _, _, _)
+CastedSpell((CHARACTER)_Palerider, _Spell, _, _, _)
 AND
 DB_ARCANA_CardFamily(_Spell, "Shout_Arcana_Drawn_Spell_BloodOffering")
 AND
-HasPassive(_Eternal, "Arcana_Passive_Aspect_Death_I", 1)
+HasPassive(_Palerider, "Arcana_Passive_Aspect_Death_I", 1)
 AND
-IsInCombat(_Eternal, 1)
+IsInCombat(_Palerider, 1)
 AND
-GetMaxHitpoints(_Eternal, _Max)
+GetMaxHitpoints(_Palerider, _Max)
 AND
 IntegerDivide(_Max, 10, _Cost)
 AND
 _Cost > 0
 THEN
-PROC_ARCANA_Death_Suffer(_Eternal, _Cost);
+PROC_ARCANA_Death_Suffer(_Palerider, _Cost);
 
 PROC
-PROC_ARCANA_Death_Suffer((CHARACTER)_Eternal, (INTEGER)_Amount)
+PROC_ARCANA_Death_Suffer((CHARACTER)_Palerider, (INTEGER)_Amount)
 AND
-NOT DB_ARCANA_SorrowLedger(_Eternal, _)
+NOT DB_ARCANA_SorrowLedger(_Palerider, _)
 THEN
-DB_ARCANA_SorrowLedger(_Eternal, 0);
+DB_ARCANA_SorrowLedger(_Palerider, 0);
 
 PROC
-PROC_ARCANA_Death_Suffer((CHARACTER)_Eternal, (INTEGER)_Amount)
+PROC_ARCANA_Death_Suffer((CHARACTER)_Palerider, (INTEGER)_Amount)
 AND
-DB_ARCANA_SorrowLedger(_Eternal, _Old)
+DB_ARCANA_SorrowLedger(_Palerider, _Old)
 AND
 IntegerSum(_Old, _Amount, _Sum)
 THEN
-NOT DB_ARCANA_SorrowLedger(_Eternal, _Old);
-DB_ARCANA_SorrowLedger(_Eternal, _Sum);
-PROC_ARCANA_Death_Measure(_Eternal, _Sum);
+NOT DB_ARCANA_SorrowLedger(_Palerider, _Old);
+DB_ARCANA_SorrowLedger(_Palerider, _Sum);
+PROC_ARCANA_Death_Measure(_Palerider, _Sum);
 
 // the loss in thousandths of maximum HP (300 = 30%)
 PROC
-PROC_ARCANA_Death_Measure((CHARACTER)_Eternal, (INTEGER)_Sum)
+PROC_ARCANA_Death_Measure((CHARACTER)_Palerider, (INTEGER)_Sum)
 AND
-GetMaxHitpoints(_Eternal, _Max)
+GetMaxHitpoints(_Palerider, _Max)
 AND
 IntegerProduct(_Sum, 1000, _Sum1000)
 AND
 IntegerDivide(_Sum1000, _Max, _PerMille)
 THEN
-PROC_ARCANA_Aspect_Progress(_Eternal, "DEATH", _PerMille);
+PROC_ARCANA_Aspect_Progress(_Palerider, "DEATH", _PerMille);
 //END_REGION
 
 //REGION Tier I (Sorrow) and Tier II (Mourning)
 PROC
-PROC_ARCANA_Aspect_OnAwakened((CHARACTER)_Eternal, (STRING)_Aspect)
+PROC_ARCANA_Aspect_OnAwakened((CHARACTER)_Palerider, (STRING)_Aspect)
 AND
 _Aspect == "DEATH"
 THEN
-ApplyStatus(_Eternal, "DARKNESS_RISE_AURA", -1.0, 1, _Eternal);
+ApplyStatus(_Palerider, "DARKNESS_RISE_AURA", -1.0, 1, _Palerider);
 
 PROC
-PROC_ARCANA_Aspect_OnTier((CHARACTER)_Eternal, (STRING)_Aspect, (INTEGER)_Tier)
+PROC_ARCANA_Aspect_OnTier((CHARACTER)_Palerider, (STRING)_Aspect, (INTEGER)_Tier)
 AND
 _Aspect == "DEATH"
 AND
 _Tier == 2
 THEN
-ApplyStatus(_Eternal, "ETERNAL_UNDYING", -1.0, 1, _Eternal);
-ApplyStatus(_Eternal, "ETERNAL_DREAD_AURA", -1.0, 1, _Eternal);
+ApplyStatus(_Palerider, "PALERIDER_UNDYING", -1.0, 1, _Palerider);
+ApplyStatus(_Palerider, "PALERIDER_DREAD_AURA", -1.0, 1, _Palerider);
 //END_REGION
 
 //REGION Tier III: Harvest
@@ -99,31 +99,31 @@ ApplyStatus(_Eternal, "ETERNAL_DREAD_AURA", -1.0, 1, _Eternal);
 IF
 Died(_Dead)
 AND
-DB_ARCANA_Aspect_InCombat(_Eternal, _)
+DB_ARCANA_Aspect_InCombat(_Palerider, _)
 AND
-DB_ARCANA_AspectReached(_Eternal, 3)
+DB_ARCANA_AspectReached(_Palerider, 3)
 AND
-HasPassive(_Eternal, "Arcana_Passive_Aspect_Death_III", 1)
+HasPassive(_Palerider, "Arcana_Passive_Aspect_Death_III", 1)
 AND
-HasActiveStatus(_Eternal, "HARVEST_SPENT", 0)
+HasActiveStatus(_Palerider, "HARVEST_SPENT", 0)
 AND
-IsEnemy(_Eternal, _Dead, 1)
+IsEnemy(_Palerider, _Dead, 1)
 AND
-GetDistanceTo(_Eternal, _Dead, _Dist)
+GetDistanceTo(_Palerider, _Dead, _Dist)
 AND
 _Dist <= 9.0
 THEN
-ApplyStatus(_Eternal, "HARVEST_ACTION", 6.0, 1, _Eternal);
-ApplyStatus(_Eternal, "HARVEST_SPENT", 6.0, 1, _Eternal);
+ApplyStatus(_Palerider, "HARVEST_ACTION", 6.0, 1, _Palerider);
+ApplyStatus(_Palerider, "HARVEST_SPENT", 6.0, 1, _Palerider);
 //END_REGION
 
 //REGION The Final Toll: damage = the ledger, capped at half the maximum HP
 IF
-StatusApplied((CHARACTER)_Foe, "FINAL_TOLL_TECH", (CHARACTER)_Eternal, _)
+StatusApplied((CHARACTER)_Foe, "FINAL_TOLL_TECH", (CHARACTER)_Palerider, _)
 AND
-DB_ARCANA_SorrowLedger(_Eternal, _Ledger)
+DB_ARCANA_SorrowLedger(_Palerider, _Ledger)
 AND
-GetMaxHitpoints(_Eternal, _Max)
+GetMaxHitpoints(_Palerider, _Max)
 AND
 IntegerDivide(_Max, 2, _Cap)
 AND
@@ -131,7 +131,7 @@ IntegerMin(_Ledger, _Cap, _Damage)
 AND
 _Damage > 0
 THEN
-ApplyDamage(_Foe, _Damage, "Necrotic", _Eternal);
+ApplyDamage(_Foe, _Damage, "Necrotic", _Palerider);
 //END_REGION
 
 //REGION Cleanup
@@ -154,8 +154,8 @@ PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
 AND
 HasPassive(_Char, "Arcana_Passive_Aspect_Death_II", 1)
 THEN
-RemoveStatus(_Char, "ETERNAL_DREAD_AURA", _Char);
-RemoveStatus(_Char, "ETERNAL_UNDYING", _Char);
+RemoveStatus(_Char, "PALERIDER_DREAD_AURA", _Char);
+RemoveStatus(_Char, "PALERIDER_UNDYING", _Char);
 //END_REGION
 EXITSECTION
 

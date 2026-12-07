@@ -87,7 +87,7 @@
 <p style="text-align: center; font-style: italic;">Each subclass has a different relationship with fate &mdash; and a completely different set of hands.</p>
 <p style="text-align: center; color: #d8ac64; font-size: 13px;">✦&nbsp;&nbsp;✦&nbsp;&nbsp;✦</p>
 <p>&nbsp;</p>
-<p style="color: #f83fa5; font-size: 19px; font-weight: bold;">🪞 THE DECEIVER</p>
+<p style="color: #f83fa5; font-size: 19px; font-weight: bold;">🪞 THE VEILWALKER</p>
 <p style="color: #f83fa5; font-size: 12px;">III &middot; The Empress</p>
 <blockquote>
 <p>"We are the shadow behind every decision, wearing faces the world never questions."</p>
@@ -127,7 +127,7 @@
 </tbody>
 </table>
 </div>
-<p>The Deceiver doesn't beat the room &mdash; it rewrites who was in it. You mark targets with a <strong>Sigil</strong> that makes every following Arcane spell hit harder, then take enemies off the board one mind at a time. <strong>Telepathy</strong> from Level 1 means you are reading the table before anyone else has picked up their cards.</p>
+<p>The Veilwalker doesn't beat the room &mdash; it rewrites who was in it. You mark targets with a <strong>Sigil</strong> that makes every following Arcane spell hit harder, then take enemies off the board one mind at a time. <strong>Telepathy</strong> from Level 1 means you are reading the table before anyone else has picked up their cards.</p>
 <p><strong>Level 1</strong></p>
 <ul>
 <li><strong>Sigil of Malice</strong> (1 Card) &mdash; Hurl a surge of arcane force at a creature, dealing damage and marking it with Sigil.</li>
@@ -267,7 +267,7 @@
 </ul>
 <p><strong>FANTASY</strong>&nbsp; A healer whose magic is starlight given purpose.<br><strong>DIALOGUE TAG</strong>&nbsp; <strong>Druid</strong> &mdash; nature and the cosmos respond to you.</p>
 <p>&nbsp;</p>
-<p style="color: #f2c939; font-size: 19px; font-weight: bold;">🍃 THE UNBOUND</p>
+<p style="color: #f2c939; font-size: 19px; font-weight: bold;">🍃 THE WINDBORN</p>
 <p style="color: #f2c939; font-size: 12px;">0 &middot; The Fool</p>
 <blockquote>
 <p>"We move with the wandering wind, never bound to any path, free beneath the open sky."</p>
@@ -360,7 +360,7 @@
 </ul>
 <p><strong>FANTASY</strong>&nbsp; Weightless, fast, and always exactly where you need to be.<br><strong>DIALOGUE TAG</strong>&nbsp; <strong>Monk</strong> &mdash; true discipline of the body.</p>
 <p>&nbsp;</p>
-<p style="color: #5dbc74; font-size: 19px; font-weight: bold;">💀 THE ETERNAL</p>
+<p style="color: #5dbc74; font-size: 19px; font-weight: bold;">💀 THE PALERIDER</p>
 <p style="color: #5dbc74; font-size: 12px;">XIII &middot; Death</p>
 <blockquote>
 <p>"We stand unbroken before the endless cycle, enduring where others fade."</p>
@@ -400,7 +400,7 @@
 </tbody>
 </table>
 </div>
-<p>The only Arcana that casts off <strong>Constitution</strong> &mdash; every point of it makes you both harder to kill and better at killing. The Eternal gets <strong>Extra Attack</strong> at Level 5 and spends the rest of the game converting its own health total into a weapon.</p>
+<p>The only Arcana that casts off <strong>Constitution</strong> &mdash; every point of it makes you both harder to kill and better at killing. The Palerider gets <strong>Extra Attack</strong> at Level 5 and spends the rest of the game converting its own health total into a weapon.</p>
 <p><strong>Level 1</strong></p>
 <ul>
 <li><strong>Blood Reaper</strong> (Bonus Action, 1 Card) &mdash; Tear flesh and draw forth a bloody fragment, leaving your foe Bleeding.</li>
@@ -419,7 +419,7 @@
 <ul>
 <li><strong>Death Ward</strong> (2 Cards, once per short rest) &mdash; Protect a creature from death; the next time damage would drop it to 0 hit points, it stays conscious with 1 instead.</li>
 <li><strong>Extra Attack</strong> (Passive) &mdash; Attack twice, instead of once, whenever you take the Attack action.</li>
-<li><strong>Inescapable Destruction</strong> (Passive) &mdash; A vanilla passive granted to the Eternal at this level.</li>
+<li><strong>Inescapable Destruction</strong> (Passive) &mdash; A vanilla passive granted to the Palerider at this level.</li>
 </ul>
 <p><strong>Level 7</strong></p>
 <ul>
@@ -434,7 +434,7 @@
 <p><strong>Level 11</strong></p>
 <ul>
 <li><strong>Hemorrhage</strong> (4 Cards) &mdash; Sculpt a sphere of entropic energy that devastates the area, inflicting Hemorrhage and Gaping Wounds for 2 turns.</li>
-<li><strong>Inured to Undeath</strong> (Passive) &mdash; A vanilla passive granted to the Eternal at this level.</li>
+<li><strong>Inured to Undeath</strong> (Passive) &mdash; A vanilla passive granted to the Palerider at this level.</li>
 </ul>
 <p><strong>Level 12</strong></p>
 <ul>
@@ -464,7 +464,7 @@
 <p>&nbsp;</p>
 <p style="color: #c579d9; font-size: 22px; font-weight: bold;"><strong>PLANNED CONTENT</strong></p>
 <ul>
-<li>New subclass: <strong>The Titan</strong>.</li>
+<li>New subclass: <strong>The Lionheart</strong>.</li>
 <li>New progression system: <strong>Boons</strong>.</li>
 <li>Unique equipment sets tied to each Arcana path.</li>
 <li>New abilities, ongoing balance passes, and gameplay improvements.</li>
@@ -477,10 +477,10 @@
 <p>&nbsp;</p>
 <p style="color: #c579d9; font-size: 22px; font-weight: bold;"><strong>FREQUENTLY ASKED QUESTIONS</strong></p>
 <p><strong>Is it necessary to play past Level 12 for the base Arcana experience?</strong><br>No. Everything through Level 12 is the complete, core experience of the mod. From Level 13 onward, what you gain are exclusive, empowered versions of abilities you already received earlier &mdash; a bonus layer for long campaigns, not a requirement.</p>
-<p><strong>Is Arcana compatible with Level 20 mods?</strong><br><strong>Yes &mdash; properly, and there's real content to back it up.</strong> Every damage die, heal, unarmed strike (for The Unbound) and scaling value in the class has a hand-written entry for all 20 levels, and from Level 13 onward you gain new Arcana-wide passives plus an empowered version of your subclass's signature ability. You gain feats at 4th, 8th and 12th level by default, or install one of the optional Feat Every Level / Feat Every 2 Levels add-ons to change the pace.</p>
+<p><strong>Is Arcana compatible with Level 20 mods?</strong><br><strong>Yes &mdash; properly, and there's real content to back it up.</strong> Every damage die, heal, unarmed strike (for The Windborn) and scaling value in the class has a hand-written entry for all 20 levels, and from Level 13 onward you gain new Arcana-wide passives plus an empowered version of your subclass's signature ability. You gain feats at 4th, 8th and 12th level by default, or install one of the optional Feat Every Level / Feat Every 2 Levels add-ons to change the pace.</p>
 <p><strong>Do I have to wait until Level 3 to pick a subclass?</strong><br>No. You choose your path in <strong>character creation</strong>, and each one starts with its own outfit, proficiencies, saving throws and abilities.</p>
 <p><strong>Does it use spell slots?</strong><br>No. Arcana uses <strong>Arcane Cards</strong>, a single pooled resource that refreshes on Long Rest and can be partly recovered with Arcane Recovery.</p>
-<p><strong>Do the subclasses have unique Dialogue Tags?</strong><br><strong>Yes.</strong> Deceiver reacts as a Bard, Starchild as a Druid, Unbound as a Monk, and Eternal as a Paladin &mdash; chosen to match each identity for roleplay immersion.</p>
+<p><strong>Do the subclasses have unique Dialogue Tags?</strong><br><strong>Yes.</strong> Veilwalker reacts as a Bard, Starchild as a Druid, Windborn as a Monk, and Palerider as a Paladin &mdash; chosen to match each identity for roleplay immersion.</p>
 <p><strong>Can I multiclass into Arcana?</strong><br>Yes, you can multiclass into it. It just isn't designed for that &mdash; Arcana was built as a complete class with its own beginning, middle and endgame. That said, you're free to build however you like.</p>
 <p><strong>Is it safe to add to an existing save?</strong><br>Adding it mid-playthrough is fine. As with any class mod, <strong>removing</strong> it from a save where a character is using it is not &mdash; back up first.</p>
 <p>&nbsp;</p>

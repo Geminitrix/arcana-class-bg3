@@ -34,14 +34,14 @@ come back here at `/sync-test-guides`. **Intent:** the tidied goals play exactly
 
 ### A.2 · An upcast Distortion still offers Withdraw
 - **Rule:** RISKS A4 (the card table is cleared and refilled)
-- **Steps:** Deceiver; cast Distortion with a higher slot than its own level.
+- **Steps:** Veilwalker; cast Distortion with a higher slot than its own level.
 - **Expected:** a Double appears where she stood and Withdraw is offered.
 - **Fails if:** Withdraw is not offered.
 - **Result:** —
 
 ### A.3 · A Double at level 5 or more keeps the Mirror spells of its tier
 - **Rule:** RISKS A5 (the shapeshift rule table moved to an Init)
-- **Steps:** Deceiver level 5+ with Two Truths, on the old save; summon a Double with Mirror Image.
+- **Steps:** Veilwalker level 5+ with Two Truths, on the old save; summon a Double with Mirror Image.
 - **Expected:** the Double has the Mirror spells of her level's slot tier.
 - **Fails if:** the Double only has Shatter, Dismiss, Dash and Disengage.
 - **Result:** —
@@ -55,7 +55,7 @@ come back here at `/sync-test-guides`. **Intent:** the tidied goals play exactly
 
 ### A.5 · The Veil Lifts still deludes the survivors with Doubt
 - **Rule:** RISKS A3 (the 900 ms timer is cancelled before its launch)
-- **Steps:** Deceiver at Tier III with an enemy at 1 Doubt near a Double; cast The Veil Lifts.
+- **Steps:** Veilwalker at Tier III with an enemy at 1 Doubt near a Double; cast The Veil Lifts.
 - **Expected:** that enemy becomes Deluded.
 - **Fails if:** the enemy keeps its Doubt and is not Deluded.
 - **Result:** —
@@ -87,10 +87,10 @@ come back here at `/sync-test-guides`. **Intent:** the tidied goals play exactly
 
 ### A.9 · An angered enemy holds its grudge only for the fight it is in
 - **Rule:** RISKS B2, A6
-- **Steps:** Resonant; let an enemy hit an ally, then give that enemy Anger; finish the fight; in a new fight, give Anger
+- **Steps:** Heartsong; let an enemy hit an ally, then give that enemy Anger; finish the fight; in a new fight, give Anger
   to an enemy nobody has hit yet.
 - **Expected:** in the first fight the grudge points at the ally it hit; in the second, the enemy takes the fallback
-  (the Resonant), not a grudge from the old fight.
+  (the Heartsong), not a grudge from the old fight.
 - **Fails if:** the second enemy holds a grudge on someone from the first fight.
 - **Result:** —
 
@@ -103,7 +103,7 @@ come back here at `/sync-test-guides`. **Intent:** the tidied goals play exactly
 
 ### A.11 · Hemorrhage still bursts
 - **Rule:** RISKS B4 (renamed DB and PROCs)
-- **Steps:** Eternal; apply Hemorrhage to an enemy, hit it twice, let the status end.
+- **Steps:** Palerider; apply Hemorrhage to an enemy, hit it twice, let the status end.
 - **Expected:** the enemy takes necrotic damage equal to the hit points it lost while it had the status.
 - **Fails if:** no burst, or a burst of another amount.
 - **Result:** —

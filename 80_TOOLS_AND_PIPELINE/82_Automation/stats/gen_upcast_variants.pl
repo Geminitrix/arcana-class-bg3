@@ -113,7 +113,7 @@ my (%grantLevel, %firstSlot, @warnEarly);
     $s = $slurp->("$base/Public/$mod/Progressions/Progressions.lsx");
     while ($s =~ /<node id="Progression">(.*?)<\/node>/sg) { my $b = $1; my %a;
         $a{$1} = $2 while $b =~ /id="(\w+)" type="\w+" value="([^"]*)"/g;
-        next unless ($a{Name} // '') =~ /^(?:Arcana|Deceiver|Starchild|Unbound|Eternal|Titan|Kingmaker)$/; my $L = $a{Level};
+        next unless ($a{Name} // '') =~ /^(?:Arcana|Veilwalker|Starchild|Windborn|Palerider|Lionheart|Kingmaker)$/; my $L = $a{Level};
         push @roots, [$_, $L] for grep { length } split /;/, ($a{PassivesAdded} // '');
         for my $sel (split /;/, ($a{Selectors} // '')) {
             if    ($sel =~ /^(?:AddSpells|SelectSpells)\(([0-9a-f-]{36})/)     { push @roots, [$_, $L] for @{ $list{$1}  // [] } }
@@ -319,7 +319,7 @@ for my $n (sort keys %plan) {
     }
 }
 
-# (4b, o helper IsDeceiverOneTargetSpell.khn com a lista de SpellId do Mirrored Charm, saiu em
+# (4b, o helper IsVeilwalkerOneTargetSpell.khn com a lista de SpellId do Mirrored Charm, saiu em
 # 2026-09-27: o Mirrored Self passou a escolher as magias por propriedade, em IsMirroredSelfSpell.khn,
 # como o Twinned do jogo base, e nao precisa mais de lista nem de variante enumerada.)
 
@@ -343,7 +343,7 @@ $khnNote = sprintf("%d variante(s) com campos editados preservados", scalar keys
     my $goal = "$dir/ARCANA_CardFamilies.txt";
     # Os goals sao CRLF. O cat -A do Git Bash esconde o CR e ja enganou uma checagem minha, entao o
     # fim de linha e lido de um goal existente em vez de assumido.
-    my $w = "$dir/ARCANA_Deceiver_Veilstep.txt";   # was ARCANA_Spell_Withdraw, then ARCANA_Deceiver_Withdraw (ARC-0020 split the goals)
+    my $w = "$dir/ARCANA_Veilwalker_Veilstep.txt";   # was ARCANA_Spell_Withdraw, then ARCANA_Deceiver_Withdraw (ARC-0020 split the goals; ARC-0038 renamed Deceiver)
     my $g = exists $pending{$w} ? $pending{$w} : do { open my $h,'<:raw',$w or die "$w: $!"; local $/; my $x=<$h>; close $h; $x };
     my $nl = ($g =~ /\r\n/) ? "\r\n" : "\n";
     my @facts;

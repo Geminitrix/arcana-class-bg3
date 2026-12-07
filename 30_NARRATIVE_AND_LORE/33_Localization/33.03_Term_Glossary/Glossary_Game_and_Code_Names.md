@@ -13,9 +13,9 @@
 | **Awakened I/II/III** | Visible status listing active tier bonuses (`ASPECT_AWAKENED_<X>_I/II/III`) |
 | **Aspect card** | The Created card unlocked at Tier I (Leap of Faith, The Veil Lifts, Wish Upon a Star, The Final Toll) |
 | **Mystra / the Weave** | Goddess of magic / the fabric of magic; the class's patron and theme |
-| **Lionheart** | Subclass (VIII · **Strength**, **Aspect of Courage**; crimson), was the *Titan*: designed (ARC-0009), not built. The game's progression and ClassDescription keep the internal name `Titan` (LH1) |
+| **Lionheart** | Subclass (VIII · **Strength**, **Aspect of Courage**; crimson), was the *Titan*: designed (ARC-0009), not built. Since ARC-0038 the game's progression and ClassDescription are named `Lionheart` (they kept `Titan` before, LH1; ADR-0011) |
 | **Kingmaker** | Subclass (X · **Wheel of Fortune**, **Aspect of Anticipation**; teal), was the *Spinner* (renamed in ARC-0008); creatures ride the Wheel's four positions. Built 1–12; internal progression name and ids keep `Kingmaker` |
-| **Secondary ability** | The subclass's own stat beside Intelligence: Unbound DEX, Deceiver CHA, Starchild WIS, Eternal CON |
+| **Secondary ability** | The subclass's own stat beside Intelligence: Windborn DEX, Veilwalker CHA, Starchild WIS, Palerider CON |
 
 ## Resources
 
@@ -69,20 +69,20 @@ Pattern `<Type>_Arcana_<Origin>_<Kind>_<Name>[_N]` (taxonomy v2, OR-59, ARC-0037
 
 | Term | Subclass | Meaning |
 |---|---|---|
-| **Zephyr Strike** | Unbound | Bonus-action unarmed attack granted after unarmed attacks and Arcane cards |
-| **Wind Riposte** | Unbound | Automatic unarmed counter while Wind Whispers is up |
-| **Fool's Luck** | Unbound | Tier III: first attack against you each round misses |
+| **Zephyr Strike** | Windborn | Bonus-action unarmed attack granted after unarmed attacks and Arcane cards |
+| **Wind Riposte** | Windborn | Automatic unarmed counter while Wind Whispers is up |
+| **Fool's Luck** | Windborn | Tier III: first attack against you each round misses |
 | **Seed (`SEED`) / burst** | Veilwalker | Laid by Seed of Doubt; bursts for Psychic and 1 Doubt on her next Arcane spell damage |
 | **Twice-Told / Reflected** | Veilwalker | Bonus-action recast of her last card (`…_Created_TwiceTold_X`) / the Doubles' half-damage copies (`…_Arcana_Inner_Spell_Double_ReflectedSeed`, `_ReflectedFalsehood`) |
-| **Doubles / Doubt / Deluded** | Deceiver | 1-HP illusions of her (The Veil) / stacking debuff on enemies / the 3rd stack: Confused 1 turn |
-| **Which One?** | Deceiver | Tier III reaction card: swap with the nearest Double when an attack would hit |
+| **Doubles / Doubt / Deluded** | Veilwalker | 1-HP illusions of her (The Veil) / stacking debuff on enemies / the 3rd stack: Confused 1 turn |
+| **Which One?** | Veilwalker | Tier III reaction card: swap with the nearest Double when an attack would hit |
 | **Rejuvenation** | Starchild | Starcall self-buff; makes Astral Infusion free |
 | **Moonlit / Sunlit / Eclipse** | Starchild | Awakening riders on allies (Cold / Fire / resistances) |
 | **Undying Hope** | Starchild | Tier III: first ally downed regains half HP |
-| **Darkness Rise** | Eternal | Tier I aura of decay |
-| **Mourning** | Eternal | Tier II: drop to 1 HP once; isolated enemy has Disadvantage |
-| **Harvest** | Eternal | Tier III: extra action when a hostile dies within 9 m |
-| **Sorrow ledger** | Eternal | Running total of HP lost this fight (goal + Final Toll) |
+| **Darkness Rise** | Palerider | Tier I aura of decay |
+| **Mourning** | Palerider | Tier II: drop to 1 HP once; isolated enemy has Disadvantage |
+| **Harvest** | Palerider | Tier III: extra action when a hostile dies within 9 m |
+| **Sorrow ledger** | Palerider | Running total of HP lost this fight (goal + Final Toll) |
 | **The Wheel / on the Wheel** | Kingmaker | A creature carrying one of the four positions; turns at the Kingmaker's turn (`ARCANA_Kingmaker_Wheel`) |
 | **Rising · Reigning · Falling · Fallen** | Kingmaker | The four positions (`KINGMAKER_RISING/REIGNING/FALLING/FALLEN`), Latin *Regnabo · Regno · Regnavi · Sum sine regno* in the tooltip |
 | **King · Regent** | Kingmaker | The ally Reigning longest wears the crown (`KINGMAKER_KING`); other Reigning allies (`KINGMAKER_REGENT`) |

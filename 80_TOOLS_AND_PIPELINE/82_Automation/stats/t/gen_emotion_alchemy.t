@@ -37,7 +37,7 @@ my $ss = Alchemy::spell_success('Fear');
 my @f = split /;(?=IF\()/, $ss;
 like($f[0], qr/^IF\(not \(.*:ApplyStatus\(EMOTION_FEAR,100,1\)$/, 'first functor: the no-reaction case applies the peak (risk R1)');
 is(scalar(() = $f[0] =~ /HasStatus\('MOOD_/g), 8, 'the no-reaction case checks all 8 moods');
-like($ss, qr/IF\(HasStatus\('MOOD_SERENE'\) and HasPassive\('Arcana_Passive_ComplexFeelings', context\.Source\) and not HasStatus\('RESONANT_TIER2', context\.Source\)\):ApplyStatus\(FEELING_GUILT,100,2\)/, 'a gated reaction');
+like($ss, qr/IF\(HasStatus\('MOOD_SERENE'\) and HasPassive\('Arcana_Passive_ComplexFeelings', context\.Source\) and not HasStatus\('HEARTSONG_TIER2', context\.Source\)\):ApplyStatus\(FEELING_GUILT,100,2\)/, 'a gated reaction');
 like($ss, qr/DealDamage\(LevelMapValue\(Catharsis_Damage\),Psychic,Magical\).*RegainHitPoints\(LevelMapValue\(Catharsis_Damage\)\).*ApplyStatus\(CATHARSIS,100,0\)$/, 'Catharsis harms, heals, then clears the moods last');
 none('each Surge: 1 base case + intensify + 6 feelings x 2 (Tier II) + 5 Catharsis functors (2 for Tier I); the refund is in Osiris', grep { (() = Alchemy::spell_success($_) =~ /IF\(/g) != 19 } @W);
 
@@ -55,7 +55,7 @@ is_deeply([map { my $re = $_; scalar grep { /$re/ } @entries } qr/$surge_re/, qr
     [8, 8, 24, 16], '8 Surges, 8 moods, 24 feelings, 16 emotions');
 my %dup; $dup{$_}++ for @entries;
 none('no duplicate entry', grep { $dup{$_} > 1 } sort keys %dup);
-my %cited; $cited{$1}++ while $p =~ /(?:ApplyStatus\((?:SELF,)?|RemoveStatus\(|HasStatus\(')((?:EMOTION|MOOD|FEELING|CATHARSIS|RESONANT)\w*)/g;
+my %cited; $cited{$1}++ while $p =~ /(?:ApplyStatus\((?:SELF,)?|RemoveStatus\(|HasStatus\(')((?:EMOTION|MOOD|FEELING|CATHARSIS|HEARTSONG)\w*)/g;
 $cited{$1}++ while $p =~ /(Arcana_Passive_(?:EmotionalAlchemy|EmpathicSight|ComplexFeelings|Overwhelm|MixedFeelings|Feeling\w+))/g;
 none('every cited status/passive is defined', grep { !$defined{$_} } sort keys %cited);
 
@@ -68,7 +68,7 @@ like($p, qr/^new entry "EMOTION_TERROR"\ntype "StatusData"\ndata "StatusType" "F
 like($p, qr/^new entry "EMOTION_AMAZEMENT"\ntype "StatusData"\ndata "StatusType" "INCAPACITATED"\nusing "STUNNED"\n/m, 'Amazement: INCAPACITATED, using STUNNED');
 like($p, qr/^new entry "FEELING_AWE"\ntype "StatusData"\ndata "StatusType" "INCAPACITATED"\nusing "HYPNOTIC_PATTERN"\n/m, 'Awe: INCAPACITATED, using HYPNOTIC_PATTERN');
 like(block($p, 'EMOTION_TERROR'), qr/data "RemoveConditions" ""/, 'Terror clears the inherited per-turn save');
-like(block($p, 'EMOTION_AMAZEMENT'), qr/data "OnApplyFunctors" "RemoveStatus\(MOOD_DISTRACTED\);BreakConcentration\(\);ApplyStatus\(RESONANT_EXCESS_SPENT,100,-1\)"/, 'Amazement keeps BreakConcentration (and marks its excess, R50)');
+like(block($p, 'EMOTION_AMAZEMENT'), qr/data "OnApplyFunctors" "RemoveStatus\(MOOD_DISTRACTED\);BreakConcentration\(\);ApplyStatus\(HEARTSONG_EXCESS_SPENT,100,-1\)"/, 'Amazement keeps BreakConcentration (and marks its excess, R50)');
 none('statuses with `using` inherit TickType', grep { block($p, $_) =~ /^data "TickType"/m } qw(FEELING_AWE EMOTION_TERROR EMOTION_AMAZEMENT));
 
 # ---- StackIds: peaks and intense share EMOTION, moods share MOOD, each feeling its own
@@ -118,12 +118,12 @@ is_deeply([map { $_->[1] } Alchemy::removals({ Target_Arcana_Drawn_Spell_Emotion
     { Target_Arcana_Drawn_Spell_EmotionalContagion => 'Spell_Target' })], [], 'removals: the upcast variants of a generated card stay (Emotional Contagion)');
 
 # ---- paths after the Lumox migration
-like(Alchemy::default_out(), qr{/50_ENGINEERING/55_Implementation_Specs/_wip/Resonant$}, 'patches go to 55/_wip/Resonant');
+like(Alchemy::default_out(), qr{/50_ENGINEERING/55_Implementation_Specs/_wip/Heartsong$}, 'patches go to 55/_wip/Heartsong');
 
 # ---- master data (25) is the only source of numbers
-is(Alchemy::master('STA_Resonant_Peaks', 'joy_aura_radius')->{value}, 3, 'reads a plain value from 25');
-is_deeply(Alchemy::master('STA_Resonant_Catharsis', 'damage')->{by_level}, { 1 => '2d8', 5 => '3d8', 10 => '4d8' }, 'reads by_level from 25');
-like(Alchemy::master('STA_Resonant_States', 'mood_duration')->{value}, qr/^\d+$/, 'mood duration is a number read from 25');
+is(Alchemy::master('STA_Heartsong_Peaks', 'joy_aura_radius')->{value}, 3, 'reads a plain value from 25');
+is_deeply(Alchemy::master('STA_Heartsong_Catharsis', 'damage')->{by_level}, { 1 => '2d8', 5 => '3d8', 10 => '4d8' }, 'reads by_level from 25');
+like(Alchemy::master('STA_Heartsong_States', 'mood_duration')->{value}, qr/^\d+$/, 'mood duration is a number read from 25');
 
 # ---- Catharsis by level
 my $lm; { local $Alchemy::STAGE = 0; $lm = Alchemy::catharsis_levelmap(); }   # stage 0 (R67 moves the last step to 9)
@@ -136,41 +136,41 @@ like(Alchemy::spell_success('Fear'), qr/DealDamage\(LevelMapValue\(Catharsis_Dam
 
 # ---- refund (R16): Osiris applies it when a reaction status lands (the Surge's line had grown past the
 #      Toolkit's 4096-character read limit, 2026-10-12)
-unlike(Alchemy::spell_success($_), qr/RESONANT_REFUND_TECH/, "refund is not in $_\'s SpellSuccess") for qw(Joy Fear);
+unlike(Alchemy::spell_success($_), qr/HEARTSONG_REFUND_TECH/, "refund is not in $_\'s SpellSuccess") for qw(Joy Fear);
 my $og = Alchemy::overload_goal();
-is(scalar(() = $og =~ /DB_ARCANA_Resonant_Reaction\("(?:FEELING_\w+|EMOTION_\w+|CATHARSIS)"\);/g), 33, 'refund: the 33 reaction statuses (24 feelings, 8 intense, Catharsis)');
-like($og, qr/StatusApplied\(_Target, _Status, \(CHARACTER\)_Resonant, _\)\r?\nAND\r?\nDB_ARCANA_Resonant_Reaction\(_Status\)\r?\nAND\r?\nHasPassive\(_Resonant, "Arcana_Passive_EmotionalAlchemy", 1\)\r?\nTHEN\r?\nApplyStatus\(_Resonant, "RESONANT_REFUND_TECH", 0\.0, 1, _Resonant\);/, 'refund: any reaction a Resonant causes');
-unlike($og, qr/DB_ARCANA_Resonant_Reaction\("RESONANT_TWO_CUPS_CATHARSIS"\)/, 'refund: The Two Cups is not a Surge');
+is(scalar(() = $og =~ /DB_ARCANA_Heartsong_Reaction\("(?:FEELING_\w+|EMOTION_\w+|CATHARSIS)"\);/g), 33, 'refund: the 33 reaction statuses (24 feelings, 8 intense, Catharsis)');
+like($og, qr/StatusApplied\(_Target, _Status, \(CHARACTER\)_Heartsong, _\)\r?\nAND\r?\nDB_ARCANA_Heartsong_Reaction\(_Status\)\r?\nAND\r?\nHasPassive\(_Heartsong, "Arcana_Passive_EmotionalAlchemy", 1\)\r?\nTHEN\r?\nApplyStatus\(_Heartsong, "HEARTSONG_REFUND_TECH", 0\.0, 1, _Heartsong\);/, 'refund: any reaction a Heartsong causes');
+unlike($og, qr/DB_ARCANA_Heartsong_Reaction\("HEARTSONG_TWO_CUPS_CATHARSIS"\)/, 'refund: The Two Cups is not a Surge');
 none('no stats line comes near the 4096-character read limit (the .stats twin adds ~100)', map { /^new entry "([^"]+)"/ ? () : length($_) > 3900 ? substr($_, 0, 40) : () } split /\n/, $p);
-my $rf = block($p, 'RESONANT_REFUND_TECH');
+my $rf = block($p, 'HEARTSONG_REFUND_TECH');
 is(scalar(() = $rf =~ /RestoreResource\(SELF,ArcanaSpellSlot,1,\d\)/g), 6, 'one slot refund per slot level 1-6');
-like($rf, qr/ApplyStatus\(SELF,RESONANT_REFUND_USED,100,1\)"$/m, 'the used flag is set last');
-none('every slot refund is guarded by the used flag', grep { !/not HasStatus\('RESONANT_REFUND_USED'\)/ } $rf =~ /(IF\([^:]*\):RestoreResource)/g);
+like($rf, qr/ApplyStatus\(SELF,HEARTSONG_REFUND_USED,100,1\)"$/m, 'the used flag is set last');
+none('every slot refund is guarded by the used flag', grep { !/not HasStatus\('HEARTSONG_REFUND_USED'\)/ } $rf =~ /(IF\([^:]*\):RestoreResource)/g);
 
 like(join(' ', map { $lt{$_} } grep { /EMOTIONALALCHEMY_DESC$/ } keys %lt), qr/you regain the spell slot it used\. Once per turn\./, 'Emotional Alchemy explains the refund');
 
 # ---- behaviour peaks (R15, R17)
 my $pk = sub { block($p, 'EMOTION_' . uc shift) };
 like($pk->('Joy'), qr/data "AuraRadius" "3"\n/, 'Joy: contagious aura of 3 m');
-like(block($p, 'RESONANT_JOY_CONTAGION'), qr/Advantage\(AttackRoll\).*"RemoveEvents" "OnAttack"/s, 'contagion: next attack only');
+like(block($p, 'HEARTSONG_JOY_CONTAGION'), qr/Advantage\(AttackRoll\).*"RemoveEvents" "OnAttack"/s, 'contagion: next attack only');
 like($pk->('Anticipation'), qr/UnlockInterrupt\(Interrupt_Arcana_Inner_Reaction_AnticipationGuard\)/, 'Anticipation: guard interrupt');
 like($pk->('Fear'), qr/"StatusGroups" "SG_Frightened;SG_Condition"/, 'Fear: Frightened group');
-like($pk->('Surprise'), qr/"Boosts" "ActionResourceBlock\(ReactionActionPoint\)".*ApplyStatus\(RESONANT_SURPRISE_OPENING,100,1\)/s, 'Surprise: no reaction, opening');
-like(block($p, 'RESONANT_SURPRISE_OPENING'), qr/Advantage\(AttackTarget\).*"RemoveEvents" "OnAttacked"/s, 'opening: first attack only');
+like($pk->('Surprise'), qr/"Boosts" "ActionResourceBlock\(ReactionActionPoint\)".*ApplyStatus\(HEARTSONG_SURPRISE_OPENING,100,1\)/s, 'Surprise: no reaction, opening');
+like(block($p, 'HEARTSONG_SURPRISE_OPENING'), qr/Advantage\(AttackTarget\).*"RemoveEvents" "OnAttacked"/s, 'opening: first attack only');
 like($pk->('Sadness'), qr/"Boosts" "ActionResourceBlock\(BonusActionPoint\)".*BreakConcentration\(\)/s, 'Sadness: lets go');
-like(block($p, 'RESONANT_GRUDGE'), qr/"StatusGroups" "SG_Taunted"/, 'grudge: taunted group');
+like(block($p, 'HEARTSONG_GRUDGE'), qr/"StatusGroups" "SG_Taunted"/, 'grudge: taunted group');
 like($p, qr/^new entry "Interrupt_Arcana_Inner_Reaction_AnticipationGuard"\ntype "InterruptData"\n(?:.*\n)*?data "InterruptContext" "OnEnterAttackRange"/m, 'guard: enters reach');
 
 # ---- stage 1b: probe fixes (R25-R28)
 none('no Surge keeps the INT gate', grep { block($p, Alchemy::spell_id($_)) =~ /IntelligenceGreaterThan/ } @W);
 none('every Surge skips constructs', grep { block($p, Alchemy::spell_id($_)) !~ /not Tagged\('CONSTRUCT'\)/ } @W);
-like($pk->('Joy'), qr/"AuraStatuses" "IF\(Ally\(\) or Self\(\)\):ApplyStatus\(RESONANT_JOY_CONTAGION,100,1\)"/, 'Joy: the Joyful creature shares it');
+like($pk->('Joy'), qr/"AuraStatuses" "IF\(Ally\(\) or Self\(\)\):ApplyStatus\(HEARTSONG_JOY_CONTAGION,100,1\)"/, 'Joy: the Joyful creature shares it');
 like($pk->('Anticipation'), qr/"TickType" "StartTurn".*"StatusPropertyFlags" "[^"]*TickingWithSource/s, 'Anticipation lasts until your next turn');
 none('Anger and Rage do not attack the nearest by themselves', grep { $pk->($_) =~ /AiArchetypeOverride/ } qw(Anger Rage));
-like(block($p, 'RESONANT_ANGER_FALLBACK'), qr/AiArchetypeOverride\(madness,99\)/, 'the fallback attacks the nearest');
+like(block($p, 'HEARTSONG_ANGER_FALLBACK'), qr/AiArchetypeOverride\(madness,99\)/, 'the fallback attacks the nearest');
 like($pk->('Trust'), qr/UnlockInterrupt\(Interrupt_Arcana_Inner_Reaction_TrustShoulder\)/, 'Trust: shoulder to shoulder');
 like($p, qr/^new entry "Interrupt_Arcana_Inner_Reaction_TrustShoulder"\ntype "InterruptData"\n(?:.*\n)*?data "InterruptContext" "OnPreDamage"/m, 'shoulder: before the damage');
-like(block($p, 'RESONANT_TRUST_SHOULDERED'), qr/Resistance\(All, Resistant\);RedirectDamage\(1\)/, 'shouldered: Warding Bond boosts');
+like(block($p, 'HEARTSONG_TRUST_SHOULDERED'), qr/Resistance\(All, Resistant\);RedirectDamage\(1\)/, 'shouldered: Warding Bond boosts');
 unlike($p, qr/^new entry "Interrupt_Arcana_TrustFollowUp"/m, 'the follow-up interrupt is no longer generated');
 is_deeply([map { "$_->[0]|$_->[1]" } Alchemy::removals({ Interrupt_Arcana_TrustFollowUp => 'Interrupt', Interrupt_Arcana_Other => 'Interrupt' }, {})],
     ['Interrupt|Interrupt_Arcana_TrustFollowUp'], 'removals: the retired follow-up goes, other interrupts stay');
@@ -181,28 +181,28 @@ none('Anger and Rage keep their reaction (opportunity attacks, P4)', grep { $pk-
 none('Surge tooltips no longer repeat the refund (Owner, 2026-10-12: Emotional Alchemy tells it)', grep { ($lt{Alchemy::key(Alchemy::spell_id($_), 'EXTRA')} // '') =~ /Any reaction gives back/ } @W);
 
 # ---- stage 2: Overload
-my $full = block($p0, 'RESONANT_OVERLOAD_FULL');   # stage 0
+my $full = block($p0, 'HEARTSONG_OVERLOAD_FULL');   # stage 0
 like($full, qr/"TickType" "StartTurn"/, 'full: hurts at the start of your turn');
 like($full, qr/ClassLevelHigherOrEqualThan\(11,'Arcana'\)\):DealDamage\(6,Psychic,Magical\)/, 'full at level 11+: 6 Psychic');
 like(block($p, 'Arcana_Passive_Overload'), qr/"DisplayName"/, 'the Overload passive exists');
 like($lt{'HW_ARCANA_PASSIVE_OVERLOAD_DESC'} // '', qr/Emotional Overload/, 'the passive names the ultimate');
 # stage 7: the DEBUG scaffold is retired (everything arrives by the progression); it is archived in 90_ARCHIVE
-unlike($p, qr/^new entry "(?:Shout_Arcana_Util_DEBUG_Resonant|RESONANT_DEBUG)"/m, 'the DEBUG scaffold is no longer generated');
-none('the DEBUG scaffold is retired from the game', grep { my $n = $_; !grep { $_->[1] eq $n } Alchemy::removals({ $n => 'Spell_Shout' }, {}) } qw(Shout_Arcana_Util_DEBUG_Resonant RESONANT_DEBUG));
+unlike($p, qr/^new entry "(?:Shout_Arcana_Util_DEBUG_Heartsong|HEARTSONG_DEBUG)"/m, 'the DEBUG scaffold is no longer generated');
+none('the DEBUG scaffold is retired from the game', grep { my $n = $_; !grep { $_->[1] eq $n } Alchemy::removals({ $n => 'Spell_Shout' }, {}) } qw(Shout_Arcana_Util_DEBUG_Heartsong HEARTSONG_DEBUG));
 my $eo = block($p0, 'Target_Arcana_Created_Spell_EmotionalOverload');   # stage 0
 like($eo, qr/"UseCosts" "BonusActionPoint:1"
 /, 'Emotional Overload: a bonus action, no slot or Thread (R22, R48)');
-like($eo, qr/^data "RequirementConditions" "HasStatus\('RESONANT_OVERLOAD_FULL'\)"$/m, 'only while Overloaded: greyed out until then (P8, vanilla HasStatus(\'SG_Rage\'))');
-unlike($eo, qr/^data "TargetConditions" "[^"]*RESONANT_OVERLOAD_FULL/m, 'the Overloaded check is not a target condition (P8)');
+like($eo, qr/^data "RequirementConditions" "HasStatus\('HEARTSONG_OVERLOAD_FULL'\)"$/m, 'only while Overloaded: greyed out until then (P8, vanilla HasStatus(\'SG_Rage\'))');
+unlike($eo, qr/^data "TargetConditions" "[^"]*HEARTSONG_OVERLOAD_FULL/m, 'the Overloaded check is not a target condition (P8)');
 unlike($eo, qr/"SpellRoll"/, 'no saving throw');
 is(scalar(() = $eo =~ /IF\(HasStatus\('FEELING_\w+'\)\):DealDamage\(1d6,Psychic,Magical\)/g), 24, '1d6 Psychic per feeling, all 24');
 like($eo, qr/ApplyStatus\(PARALYZED,100,2\)/, 'Paralysed 2 turns (vanilla PARALYZED)');
-like($eo, qr/ApplyStatus\(SELF,RESONANT_OVERLOAD_SPENT_TECH,100,0\)/, 'tells Osiris to empty the meter');
+like($eo, qr/ApplyStatus\(SELF,HEARTSONG_OVERLOAD_SPENT_TECH,100,0\)/, 'tells Osiris to empty the meter');
 my $g = $g0;   # stage 0
-is(scalar(() = $g =~ /DB_ARCANA_Resonant_OverloadPoints\("EMOTION_\w+", 1\)/g), 8, '+1 for each of the 8 peaks');
-is(scalar(() = $g =~ /DB_ARCANA_Resonant_OverloadPoints\("(?:FEELING_\w+|EMOTION_\w+|CATHARSIS)", 2\)/g), 33, '+2 for 24 feelings, 8 intense, Catharsis');
-like($g, qr/DB_ARCANA_Resonant_OverloadMax\(5, 11\).*DB_ARCANA_Resonant_OverloadMax\(20, 20\)/s, 'size by level from 25');
-like($g, qr/HasPassive\(_Resonant, "Arcana_Passive_Overload", 1\)/, 'counts only for a Resonant with the passive');
+is(scalar(() = $g =~ /DB_ARCANA_Heartsong_OverloadPoints\("EMOTION_\w+", 1\)/g), 8, '+1 for each of the 8 peaks');
+is(scalar(() = $g =~ /DB_ARCANA_Heartsong_OverloadPoints\("(?:FEELING_\w+|EMOTION_\w+|CATHARSIS)", 2\)/g), 33, '+2 for 24 feelings, 8 intense, Catharsis');
+like($g, qr/DB_ARCANA_Heartsong_OverloadMax\(5, 11\).*DB_ARCANA_Heartsong_OverloadMax\(20, 20\)/s, 'size by level from 25');
+like($g, qr/HasPassive\(_Heartsong, "Arcana_Passive_Overload", 1\)/, 'counts only for a Heartsong with the passive');
 unlike($g, qr/[^\x00-\x7F]/, 'ASCII only');
 like($g, qr/\r\n/, 'CRLF, like the other goals');
 
@@ -217,37 +217,37 @@ like($wl, qr/id="Level4" type="LSString" value="1d6".*id="Level5" type="LSString
 like($wl, qr/id="Level10" type="LSString" value="3d6"/, 'weapon rider: 3d6 from level 10');
 like($wl, qr/value="Overload_WeaponPsychic".*value="$Alchemy::WEAPON_MAP_UUID"/s, 'weapon map: name and fixed UUID');
 unlike($eo, qr/"SpellFlags" "[^"]*IsSpell/, 'Emotional Overload is not a spell (usable while silenced)');
-like($g, qr/DB_ARCANA_Resonant_OverloadMax\(1, 5\).*DB_ARCANA_Resonant_OverloadMax\(3, 8\)/s, 'meter from level 1: 5, then 8 at level 3');
-like($g, qr/IntegerProduct\(_Lvl, 6, _Secs\)\r?\nAND\r?\nIntegerToReal\(_Secs, _Dur\)\r?\nTHEN\r?\n(?:[^\r\n]*\r?\n)*?ApplyStatus\(_Resonant, "RESONANT_OVERLOAD_FULL", _Dur, 1, _Resonant\);/, 'Overloaded lasts the character level in turns');
-like($g, qr/StatusRemoved\(\(CHARACTER\)_Resonant, "RESONANT_OVERLOAD_FULL", _, _\)\r?\nTHEN\r?\nPROC_ARCANA_Resonant_Overload_Reset\(_Resonant\);/, 'the meter empties when Overloaded ends');
+like($g, qr/DB_ARCANA_Heartsong_OverloadMax\(1, 5\).*DB_ARCANA_Heartsong_OverloadMax\(3, 8\)/s, 'meter from level 1: 5, then 8 at level 3');
+like($g, qr/IntegerProduct\(_Lvl, 6, _Secs\)\r?\nAND\r?\nIntegerToReal\(_Secs, _Dur\)\r?\nTHEN\r?\n(?:[^\r\n]*\r?\n)*?ApplyStatus\(_Heartsong, "HEARTSONG_OVERLOAD_FULL", _Dur, 1, _Heartsong\);/, 'Overloaded lasts the character level in turns');
+like($g, qr/StatusRemoved\(\(CHARACTER\)_Heartsong, "HEARTSONG_OVERLOAD_FULL", _, _\)\r?\nTHEN\r?\nPROC_ARCANA_Heartsong_Overload_Reset\(_Heartsong\);/, 'the meter empties when Overloaded ends');
 
 # ---- stage 2c: the meter persists, shows a percentage; visible passives and statuses (Owner rules)
-my $ov = block($p, 'RESONANT_OVERLOAD');
+my $ov = block($p, 'HEARTSONG_OVERLOAD');
 unlike($ov, qr/OnCombatEnded/, 'the meter persists between combats');
 like($ov, qr/"StatusPropertyFlags" "[^"]*ForceOverhead/, 'the meter shows on the character (ForceOverhead)');
 unlike($full, qr/OnCombatEnded/, 'Overloaded runs its course across combats');
 like($full, qr/"StatusPropertyFlags" "[^"]*ForceOverhead/, 'Overloaded shows on the character (ForceOverhead)');
-none('every visible Resonant passive is Highlighted', grep { block($p, $_) !~ /^data "Properties" "Highlighted"$/m }
+none('every visible Heartsong passive is Highlighted', grep { block($p, $_) !~ /^data "Properties" "Highlighted"$/m }
     qw(Arcana_Passive_EmotionalAlchemy Arcana_Passive_EmpathicSight Arcana_Passive_ComplexFeelings Arcana_Passive_Overwhelm Arcana_Passive_MixedFeelings Arcana_Passive_Overload));
 like($lt0{'HW_RESONANT_OVERLOAD_DESC'} // '', qr/Overloaded.*level 5/s, 'the meter text names Overloaded and when Emotional Overload arrives');
 like($lt0{'HW_RESONANT_OVERLOAD_FULL_DESC'} // '', qr/Psychic damage equal to your spell slot level/, 'Overloaded says how much it hurts');
 like($lt0{'HW_RESONANT_OVERLOAD_FULL_DESC'} // '', qr/level 5/, 'Overloaded says Emotional Overload needs level 5');
-unlike($g, qr/IsInCombat\(_Resonant, 1\)/, 'the meter counts in and out of combat');
+unlike($g, qr/IsInCombat\(_Heartsong, 1\)/, 'the meter counts in and out of combat');
 unlike($g, qr/LeftCombat/, 'leaving a combat does not empty the meter');
 like($g, qr/IntegerProduct\(_N, 100, _N100\)\r?\nAND\r?\nIntegerDivide\(_N100, _Max, _Pct\)/, 'the meter shows the percentage of its maximum');
-like($g, qr/_Pct < 1\r?\nTHEN\r?\nPROC_ARCANA_Resonant_Overload_ShowPct\(_Resonant, 1\);/, 'never shows 0 while it holds anything');
+like($g, qr/_Pct < 1\r?\nTHEN\r?\nPROC_ARCANA_Heartsong_Overload_ShowPct\(_Heartsong, 1\);/, 'never shows 0 while it holds anything');
 
-# ---- a duplicated field makes the Toolkit drop the rest of the table (2026-10-12: RESONANT_OVERLOAD_SPENT_TECH)
+# ---- a duplicated field makes the Toolkit drop the rest of the table (2026-10-12: HEARTSONG_OVERLOAD_SPENT_TECH)
 none('no entry repeats a field', map { my ($n, $b) = @$_; my %c; $c{$_}++ for $b =~ /^data "(\w+)"/mg; (grep { $c{$_} > 1 } keys %c) ? $n : () } map { [(/^new entry "([^"]+)"/)[0] // "", $_] } split /\n(?=new entry )/, $p);
 
 # ---- stage 3.0b (R32): the meter always shows, at 0% too
-like($g, qr/PROC_ARCANA_Resonant_Overload_ShowEmpty\(\(CHARACTER\)_Resonant\)\r?\nAND\r?\nHasPassive\(_Resonant, "Arcana_Passive_Overload", 1\)\r?\nAND\r?\nNOT DB_ARCANA_Resonant_Overload\(_Resonant, _\)\r?\nAND\r?\nNOT DB_ARCANA_Resonant_OverloadFull\(_Resonant\)\r?\nTHEN\r?\nApplyStatus\(_Resonant, "RESONANT_OVERLOAD", -1\.0, 1, _Resonant\);/, 'an empty meter is a permanent status with no number');
-like($g, qr/SavegameLoaded\(\)\r?\nAND\r?\nDB_Players\(_Resonant\)\r?\nTHEN\r?\nPROC_ARCANA_Resonant_Overload_ShowEmpty\(_Resonant\);/, 'every player Resonant shows the meter after a load');
+like($g, qr/PROC_ARCANA_Heartsong_Overload_ShowEmpty\(\(CHARACTER\)_Heartsong\)\r?\nAND\r?\nHasPassive\(_Heartsong, "Arcana_Passive_Overload", 1\)\r?\nAND\r?\nNOT DB_ARCANA_Heartsong_Overload\(_Heartsong, _\)\r?\nAND\r?\nNOT DB_ARCANA_Heartsong_OverloadFull\(_Heartsong\)\r?\nTHEN\r?\nApplyStatus\(_Heartsong, "HEARTSONG_OVERLOAD", -1\.0, 1, _Heartsong\);/, 'an empty meter is a permanent status with no number');
+like($g, qr/SavegameLoaded\(\)\r?\nAND\r?\nDB_Players\(_Heartsong\)\r?\nTHEN\r?\nPROC_ARCANA_Heartsong_Overload_ShowEmpty\(_Heartsong\);/, 'every player Heartsong shows the meter after a load');
 none('the meter also appears on level up, on joining the party and on entering a combat',
-    grep { $g !~ /IF\r?\n\Q$_\E\r?\nTHEN\r?\nPROC_ARCANA_Resonant_Overload_ShowEmpty\(_Resonant\);/ } 'LeveledUp(_Resonant)', 'CharacterJoinedParty(_Resonant)', 'EnteredCombat((CHARACTER)_Resonant, _)');
-like($g, qr/PROC_ARCANA_Resonant_Overload_Reset\(\(CHARACTER\)_Resonant\)\r?\nTHEN\r?\nRemoveStatus\(_Resonant, "RESONANT_OVERLOAD_FULL", _Resonant\);\r?\nPROC_ARCANA_Resonant_Overload_ShowEmpty\(_Resonant\);/, 'a reset shows the empty meter instead of removing it');
+    grep { $g !~ /IF\r?\n\Q$_\E\r?\nTHEN\r?\nPROC_ARCANA_Heartsong_Overload_ShowEmpty\(_Heartsong\);/ } 'LeveledUp(_Heartsong)', 'CharacterJoinedParty(_Heartsong)', 'EnteredCombat((CHARACTER)_Heartsong, _)');
+like($g, qr/PROC_ARCANA_Heartsong_Overload_Reset\(\(CHARACTER\)_Heartsong\)\r?\nTHEN\r?\nRemoveStatus\(_Heartsong, "HEARTSONG_OVERLOAD_FULL", _Heartsong\);\r?\nPROC_ARCANA_Heartsong_Overload_ShowEmpty\(_Heartsong\);/, 'a reset shows the empty meter instead of removing it');
 
-# ---- stage 3.1: Heartstring (cantrip, the Deceiver cantrip's pattern: Malicious Whispers)
+# ---- stage 3.1: Heartstring (cantrip, the Veilwalker cantrip's pattern: Malicious Whispers)
 my $hs = block($p0, 'Target_Arcana_Drawn_Spell_Heartstring');
 like($hs, qr/^data "Level" "0"$/m, 'Heartstring is a cantrip');
 like($hs, qr/^data "UseCosts" "ActionPoint:1"$/m, 'Heartstring: an action, no slot');
@@ -269,11 +269,11 @@ none('Temper: the emotion is applied before the mood is spent', grep { my $m = A
 unlike($tss, qr/FEELING_|CATHARSIS|EMOTION_(?:ECSTASY|ADMIRATION|TERROR|AMAZEMENT|GRIEF|LOATHING|RAGE|VIGILANCE)/, 'Temper never causes a reaction (R7)');
 ok(!defined &Alchemy::temper_goal, 'Temper needs no Osiris goal any more');
 none('the old Temper sides and their statuses are retired', grep { my $n = $_; !grep { $_->[1] eq $n } Alchemy::removals({ $n => 'Spell_Target' }, {}) }
-    qw(Target_Arcana_Drawn_Spell_Temper_Left Target_Arcana_Drawn_Spell_Temper_Right RESONANT_TEMPER_LEFT_TECH RESONANT_TEMPER_RIGHT_TECH));
+    qw(Target_Arcana_Drawn_Spell_Temper_Left Target_Arcana_Drawn_Spell_Temper_Right HEARTSONG_TEMPER_LEFT_TECH HEARTSONG_TEMPER_RIGHT_TECH));
 
 # ---- stage 3.3 (R37): Read the Room is gone -- Empathic Sight already gives Advantage on Insight
-unlike($p, qr/^new entry "(?:Shout_Arcana_Util_ReadTheRoom|RESONANT_READ_THE_ROOM)"/m, 'Read the Room is not generated');
-none('Read the Room is retired', grep { my $n = $_; !grep { $_->[1] eq $n } Alchemy::removals({ $n => 'Spell_Shout' }, {}) } qw(Shout_Arcana_Util_ReadTheRoom RESONANT_READ_THE_ROOM));
+unlike($p, qr/^new entry "(?:Shout_Arcana_Util_ReadTheRoom|HEARTSONG_READ_THE_ROOM)"/m, 'Read the Room is not generated');
+none('Read the Room is retired', grep { my $n = $_; !grep { $_->[1] eq $n } Alchemy::removals({ $n => 'Spell_Shout' }, {}) } qw(Shout_Arcana_Util_ReadTheRoom HEARTSONG_READ_THE_ROOM));
 
 # ---- stage 3.4: Ready: Compassion (the mod's Which One: card -> READY status -> interrupt; Hellish Rebuke's UseSpell)
 my $cc = block($p, 'Shout_Arcana_Drawn_Reaction_Compassion');
@@ -302,25 +302,25 @@ like($ec, qr/^data "Level" "3"$/m, 'Contagion: a level 3 card (R34)');
 like($ec, qr/^data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:3"$/m, 'Contagion: an action and a level 3 slot');
 like($ec, qr/^data "SpellFlags" "[^"]*IsConcentration/m, 'Contagion: Concentration');
 unlike($ec, qr/"SpellRoll"/, 'Contagion: no saving throw (R33)');
-like($ec, qr/ApplyStatus\(RESONANT_CONTAGION,100,10\)/, 'Contagion: 10 turns from 25');
-my $ca = block($p, 'RESONANT_CONTAGION');
+like($ec, qr/ApplyStatus\(HEARTSONG_CONTAGION,100,10\)/, 'Contagion: 10 turns from 25');
+my $ca = block($p, 'HEARTSONG_CONTAGION');
 like($ca, qr/"AuraRadius" "6"/, 'Contagion: 6 m aura from 25');
 is(scalar(() = $ca =~ /IF\(not Self\(\) and Ally\(\) and HasStatus\('(MOOD_\w+)', context\.Source\)\):ApplyStatus\(\1,100,1\)/g), 8, 'the aura copies the bearer\'s mood to its allies only (R35, P11), one branch per mood, renewed each turn');
 
 # ---- stage 3: the new cards carry the card mark; the new shown statuses show on the character
 none('new cards carry the card mark', grep { block($p, $_) !~ /not HasPassive\('ARCANA_IS_CARD', context\.Source\)/ }
     qw(Target_Arcana_Drawn_Spell_Heartstring Target_Arcana_Drawn_Spell_Temper Target_Arcana_Drawn_Spell_EmotionalContagion Shout_Arcana_Drawn_Reaction_Compassion));
-none('new shown statuses are ForceOverhead', grep { block($p, $_) !~ /"StatusPropertyFlags" "[^"]*ForceOverhead/ } qw(COMPASSION_READY RESONANT_CONTAGION));
+none('new shown statuses are ForceOverhead', grep { block($p, $_) !~ /"StatusPropertyFlags" "[^"]*ForceOverhead/ } qw(COMPASSION_READY HEARTSONG_CONTAGION));
 
 # ---- stage 4: Aspect Awakening -- 14 · Temperance (the Empress's frame: ARCANA_Aspect_Common + tier statuses)
 my $AW = "HasStatus('ASPECT_AWAKENED_TEMPERANCE', context.Source)";
-# 4.3 Tier I: Catharsis +1d8 (25: STA_Resonant_Catharsis#tier1_bonus)
+# 4.3 Tier I: Catharsis +1d8 (25: STA_Heartsong_Catharsis#tier1_bonus)
 my $jss = Alchemy::spell_success('Joy');
 like($jss, qr/\QIF(HasStatus('MOOD_PENSIVE') and not Ally() and not Self() and $AW):DealDamage(1d8,Psychic,Magical)\E/, 'Tier I: Catharsis hurts 1d8 more');
 like($jss, qr/\QIF(HasStatus('MOOD_PENSIVE') and (Ally() or Self()) and $AW):RegainHitPoints(1d8)\E/, 'Tier I: Catharsis heals 1d8 more');
-# 4.4 Tier I: the moods you create last 2 turns longer (25: FEAT_Resonant_AspectAwakening#tier1_mood_extend)
+# 4.4 Tier I: the moods you create last 2 turns longer (25: FEAT_Heartsong_AspectAwakening#tier1_mood_extend)
 none('Tier I: every peak leaves its mood 2 turns longer once awakened (not after a Temper replay, R49)', map { my $e = $_; my $m = Alchemy::mood_id($e);
-    grep { block($p3, $_) !~ /\QIF(RemoveCause(StatusRemoveCause.TimeOut) and not HasStatus('RESONANT_REPLAY') and not $AW):ApplyStatus($m,100,5);IF(RemoveCause(StatusRemoveCause.TimeOut) and not HasStatus('RESONANT_REPLAY') and $AW):ApplyStatus($m,100,7)\E/ }
+    grep { block($p3, $_) !~ /\QIF(RemoveCause(StatusRemoveCause.TimeOut) and not HasStatus('HEARTSONG_REPLAY') and not $AW):ApplyStatus($m,100,5);IF(RemoveCause(StatusRemoveCause.TimeOut) and not HasStatus('HEARTSONG_REPLAY') and $AW):ApplyStatus($m,100,7)\E/ }
     Alchemy::peak_id($e) } @W);
 # 4.2 tier statuses and passives
 my $awk = block($p, 'ASPECT_AWAKENED_TEMPERANCE');
@@ -341,34 +341,34 @@ like($tc, qr/"AreaRadius" "18"/, 'Two Cups: 18 m from 25');
 like($tc, qr/"UseCosts" "ActionPoint:1"\n/, 'Two Cups: an action, no slot');
 like($tc, qr/"Requirements" "Combat"/, 'Two Cups: in combat');
 like($tc, qr/not HasPassive\('ARCANA_IS_CARD', context\.Source\)/, 'Two Cups: card mark');
-like($tc, qr/\QIF(not Ally() and not Self()):DealDamage(LevelMapValue(Catharsis_Damage),Psychic,Magical);IF(not Ally() and not Self()):DealDamage(1d8,Psychic,Magical);IF(Ally() or Self()):RegainHitPoints(LevelMapValue(Catharsis_Damage));IF(Ally() or Self()):RegainHitPoints(1d8);ApplyStatus(RESONANT_TWO_CUPS_CATHARSIS,100,0)\E/, 'Two Cups: a Catharsis with the Tier I bonus');
+like($tc, qr/\QIF(not Ally() and not Self()):DealDamage(LevelMapValue(Catharsis_Damage),Psychic,Magical);IF(not Ally() and not Self()):DealDamage(1d8,Psychic,Magical);IF(Ally() or Self()):RegainHitPoints(LevelMapValue(Catharsis_Damage));IF(Ally() or Self()):RegainHitPoints(1d8);ApplyStatus(HEARTSONG_TWO_CUPS_CATHARSIS,100,0)\E/, 'Two Cups: a Catharsis with the Tier I bonus');
 unlike($tc, qr/ApplyStatus\(CATHARSIS,/, 'Two Cups does not apply CATHARSIS (R38)');
-is(scalar(() = block($p, 'RESONANT_TWO_CUPS_CATHARSIS') =~ /RemoveStatus\(MOOD_\w+\)/g), 8, 'the Two Cups Catharsis spends every mood');
-unlike($g, qr/RESONANT_TWO_CUPS_CATHARSIS/, 'the Overload ignores The Two Cups (R38)');
+is(scalar(() = block($p, 'HEARTSONG_TWO_CUPS_CATHARSIS') =~ /RemoveStatus\(MOOD_\w+\)/g), 8, 'the Two Cups Catharsis spends every mood');
+unlike($g, qr/HEARTSONG_TWO_CUPS_CATHARSIS/, 'the Overload ignores The Two Cups (R38)');
 # 4.1 the goal and the Common rows
 my $ag = $ag0;   # stage 0
-is(scalar(() = $ag =~ /DB_ARCANA_Resonant_AwakeningStatus\("[A-Z_]+"\);/g), 34, 'Awakening: 24 feelings, 8 intense, Catharsis, Two Cups Catharsis');
-like($ag, qr/StatusApplied\(_Target, _Status, \(CHARACTER\)_Resonant, _\)\r?\nAND\r?\nDB_ARCANA_Resonant_AwakeningStatus\(_Status\)\r?\nAND\r?\nHasPassive\(_Resonant, "Arcana_Passive_Aspect_Temperance_Awakening", 1\)\r?\nTHEN\r?\nPROC_ARCANA_Aspect_Step\(_Resonant, "TEMPERANCE"\);/, 'each reaction is one step');
+is(scalar(() = $ag =~ /DB_ARCANA_Heartsong_AwakeningStatus\("[A-Z_]+"\);/g), 34, 'Awakening: 24 feelings, 8 intense, Catharsis, Two Cups Catharsis');
+like($ag, qr/StatusApplied\(_Target, _Status, \(CHARACTER\)_Heartsong, _\)\r?\nAND\r?\nDB_ARCANA_Heartsong_AwakeningStatus\(_Status\)\r?\nAND\r?\nHasPassive\(_Heartsong, "Arcana_Passive_Aspect_Temperance_Awakening", 1\)\r?\nTHEN\r?\nPROC_ARCANA_Aspect_Step\(_Heartsong, "TEMPERANCE"\);/, 'each reaction is one step');
 my $cr4 = Alchemy::common_rows();
 like($cr4, qr/DB_ARCANA_Aspect\("TEMPERANCE", "ASPECT_PROGRESS_TEMPERANCE", "ASPECT_AWAKENED_TEMPERANCE", "Arcana_Passive_Aspect_Temperance_I"\);/, 'Common: the aspect row');
 like($cr4, qr/"TEMPERANCE", 1, "Arcana_Passive_Aspect_Temperance_I", "ASPECT_AWAKENED_TEMPERANCE_I", 3\).*"TEMPERANCE", 2, .*, 6\).*"TEMPERANCE", 3, .*, 15\)/s, 'Common: goals 3 / 6 / 15 from 25');
 like($cr4, qr/DB_ARCANA_AspectShow\("TEMPERANCE", "COUNT"\);/, 'Common: shown as a count');
 # 4.6 Tier II, R40: feelings last 2 turns longer; once per turn a Weave Surge costs no action (the Fool's Zephyr pattern)
-my $T2 = "HasStatus('RESONANT_TIER2', context.Source)";   # short on purpose: it repeats 12 times per Surge
-my $t2s = block($p, 'RESONANT_TIER2');
+my $T2 = "HasStatus('HEARTSONG_TIER2', context.Source)";   # short on purpose: it repeats 12 times per Surge
+my $t2s = block($p, 'HEARTSONG_TIER2');
 like($t2s, qr/"StatusPropertyFlags" "IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator"/, 'Tier II marker: hidden');
 like($t2s, qr/"RemoveEvents" "OnCombatEnded"/, 'Tier II marker: ends with the combat');
-like($ag, qr/_Tier == 2\r?\nTHEN\r?\nApplyStatus\(_Resonant, "RESONANT_SURGE_FREE", 6\.0, 1, _Resonant\);\r?\nApplyStatus\(_Resonant, "RESONANT_TIER2", -1\.0, 1, _Resonant\);/, 'Tier II marker: applied on reaching Tier II');
-like($ag, qr/RemoveStatus\(_Char, "RESONANT_TIER2", _Char\);/, 'Tier II marker: removed when the combat ends');
+like($ag, qr/_Tier == 2\r?\nTHEN\r?\nApplyStatus\(_Heartsong, "HEARTSONG_SURGE_FREE", 6\.0, 1, _Heartsong\);\r?\nApplyStatus\(_Heartsong, "HEARTSONG_TIER2", -1\.0, 1, _Heartsong\);/, 'Tier II marker: applied on reaching Tier II');
+like($ag, qr/RemoveStatus\(_Char, "HEARTSONG_TIER2", _Char\);/, 'Tier II marker: removed when the combat ends');
 like($jss, qr/\QIF(HasStatus('MOOD_ACCEPTING') and not $T2):ApplyStatus(FEELING_LOVE,100,2);IF(HasStatus('MOOD_ACCEPTING') and $T2):ApplyStatus(FEELING_LOVE,100,4)\E/, 'Tier II: a feeling lasts 2 turns longer');
 none('Tier II: every feeling branch of every Surge has both durations', map { my $s = Alchemy::spell_success($_); my $n = () = $s =~ /\Q and not $T2):ApplyStatus(FEELING_\E/g; my $m = () = $s =~ /\Q and $T2):ApplyStatus(FEELING_\E/g; ($n == $m && $n > 0) ? () : $_ } @W);
 unlike($ag, qr/HarmonyMood|HarmonyBest|LastSurge|Harmonized/, 'the old Harmony (nearest creature gains a mood) is gone (R40)');
-is(scalar(() = $ag =~ /DB_ARCANA_Resonant_SurgeRoot\("Target_Arcana_Created_Spell_WeaveSurge_\w+", "[A-Z]+"\);/g), 8, 'the 8 Surges by card (variants through DB_ARCANA_CardFamily)');
-like($ag, qr/PROC_ARCANA_Aspect_OnTier\(\(CHARACTER\)_Resonant, \(STRING\)_Aspect, \(INTEGER\)_Tier\)\r?\nAND\r?\n_Aspect == "TEMPERANCE"\r?\nAND\r?\n_Tier == 2\r?\nTHEN\r?\nApplyStatus\(_Resonant, "RESONANT_SURGE_FREE", 6\.0, 1, _Resonant\);/, 'Tier II: the free Surge on awakening');
-like($ag, qr/TurnStarted\(\(CHARACTER\)_Resonant\)\r?\nAND\r?\nDB_ARCANA_AspectReached\(_Resonant, 2\)\r?\nAND\r?\nHasPassive\(_Resonant, "Arcana_Passive_Aspect_Temperance_II", 1\)\r?\nTHEN\r?\nApplyStatus\(_Resonant, "RESONANT_SURGE_FREE", 6\.0, 1, _Resonant\);/, 'Tier II: a free Surge every turn (the Resonant only)');
-like($ag, qr/CastedSpell\(\(CHARACTER\)_Resonant, _Spell, _, _, _\)\r?\nAND\r?\nDB_ARCANA_CardFamily\(_Spell, _Root\)\r?\nAND\r?\nDB_ARCANA_Resonant_SurgeRoot\(_Root, _\)\r?\nAND\r?\nHasActiveStatus\(_Resonant, "RESONANT_SURGE_FREE", 1\)\r?\nTHEN\r?\nRemoveStatus\(_Resonant, "RESONANT_SURGE_FREE", _Resonant\);/, 'Tier II: spent by the first Surge');
-like($ag, qr/PROC_ARCANA_Aspect_Reset\(\(CHARACTER\)_Char\)\r?\nTHEN\r?\nRemoveStatus\(_Char, "RESONANT_SURGE_FREE", _Char\);/, 'leaving the combat removes the free Surge');
-my $sf = block($p, 'RESONANT_SURGE_FREE');
+is(scalar(() = $ag =~ /DB_ARCANA_Heartsong_SurgeRoot\("Target_Arcana_Created_Spell_WeaveSurge_\w+", "[A-Z]+"\);/g), 8, 'the 8 Surges by card (variants through DB_ARCANA_CardFamily)');
+like($ag, qr/PROC_ARCANA_Aspect_OnTier\(\(CHARACTER\)_Heartsong, \(STRING\)_Aspect, \(INTEGER\)_Tier\)\r?\nAND\r?\n_Aspect == "TEMPERANCE"\r?\nAND\r?\n_Tier == 2\r?\nTHEN\r?\nApplyStatus\(_Heartsong, "HEARTSONG_SURGE_FREE", 6\.0, 1, _Heartsong\);/, 'Tier II: the free Surge on awakening');
+like($ag, qr/TurnStarted\(\(CHARACTER\)_Heartsong\)\r?\nAND\r?\nDB_ARCANA_AspectReached\(_Heartsong, 2\)\r?\nAND\r?\nHasPassive\(_Heartsong, "Arcana_Passive_Aspect_Temperance_II", 1\)\r?\nTHEN\r?\nApplyStatus\(_Heartsong, "HEARTSONG_SURGE_FREE", 6\.0, 1, _Heartsong\);/, 'Tier II: a free Surge every turn (the Heartsong only)');
+like($ag, qr/CastedSpell\(\(CHARACTER\)_Heartsong, _Spell, _, _, _\)\r?\nAND\r?\nDB_ARCANA_CardFamily\(_Spell, _Root\)\r?\nAND\r?\nDB_ARCANA_Heartsong_SurgeRoot\(_Root, _\)\r?\nAND\r?\nHasActiveStatus\(_Heartsong, "HEARTSONG_SURGE_FREE", 1\)\r?\nTHEN\r?\nRemoveStatus\(_Heartsong, "HEARTSONG_SURGE_FREE", _Heartsong\);/, 'Tier II: spent by the first Surge');
+like($ag, qr/PROC_ARCANA_Aspect_Reset\(\(CHARACTER\)_Char\)\r?\nTHEN\r?\nRemoveStatus\(_Char, "HEARTSONG_SURGE_FREE", _Char\);/, 'leaving the combat removes the free Surge');
+my $sf = block($p, 'HEARTSONG_SURGE_FREE');
 like($sf, qr/"Boosts" "UnlockSpellVariant\(IsWeaveSurge\(\),ModifyUseCosts\(Replace,ActionPoint,0,0,ActionPoint\),ModifyIconGlow\(\),ModifyTooltipDescription\(\)\)"/, 'free Surge: no action (vanilla Extra Attack variant)');
 like($sf, qr/"TickType" "EndTurn"/, 'free Surge: one turn');
 like($sf, qr/"RemoveEvents" "OnCombatEnded"/, 'free Surge: ends with the combat');
@@ -381,18 +381,18 @@ like($lt{'HW_ASPECT_AWAKENED_TEMPERANCE_II_DESC'} // '', qr/Harmony: Feelings yo
 # upcast Surge's targets). In the peak's own OnApplyFunctors: the free Surge is still on the caster while the spell
 # resolves on all its targets; Osiris removes it only after the cast.
 none('R42: every peak brings its mood at once while the caster has the free Surge (7 turns: Tier I +2)', grep { my $m = Alchemy::mood_id($_);
-    block($p3, Alchemy::peak_id($_)) !~ /^data "OnApplyFunctors" "[^"]*\QIF(HasStatus('RESONANT_SURGE_FREE', context.Source)):ApplyStatus($m,100,7)\E/m } @W);
-like(block($p, 'EMOTION_SURPRISE'), qr/^data "OnApplyFunctors" "ApplyStatus\(RESONANT_SURPRISE_OPENING,100,1\);IF\(HasStatus\('RESONANT_SURGE_FREE'/m, 'R42 keeps a peak\'s own OnApply (Surprise)');
-none('R42 is only on the peaks, not on the intense emotions', grep { block($p, Alchemy::intense_id($_)) =~ /RESONANT_SURGE_FREE/ } @W);
-unlike($ag, qr/DB_ARCANA_Resonant_Echo|DB_ARCANA_Resonant_PeakMood/, 'R42: no Osiris mark any more');
+    block($p3, Alchemy::peak_id($_)) !~ /^data "OnApplyFunctors" "[^"]*\QIF(HasStatus('HEARTSONG_SURGE_FREE', context.Source)):ApplyStatus($m,100,7)\E/m } @W);
+like(block($p, 'EMOTION_SURPRISE'), qr/^data "OnApplyFunctors" "ApplyStatus\(HEARTSONG_SURPRISE_OPENING,100,1\);IF\(HasStatus\('HEARTSONG_SURGE_FREE'/m, 'R42 keeps a peak\'s own OnApply (Surprise)');
+none('R42 is only on the peaks, not on the intense emotions', grep { block($p, Alchemy::intense_id($_)) =~ /HEARTSONG_SURGE_FREE/ } @W);
+unlike($ag, qr/DB_ARCANA_Heartsong_Echo|DB_ARCANA_Heartsong_PeakMood/, 'R42: no Osiris mark any more');
 # R41: a Surge can target any creature; the player decides
 none('Surges target any creature (R41)', grep { block($p, Alchemy::spell_id($_)) =~ /^data "TargetConditions" "[^"]*(?:Ally\(\)|HasStatus\('MOOD_)/m } @W);
 # 4.7 Tier III
-like($ag, qr/UsingSpellOnTarget\(\(CHARACTER\)_Resonant, \(CHARACTER\)_Target, _Spell, _, _, _\)\r?\nAND\r?\nDB_ARCANA_CardFamily\(_Spell, "Target_Arcana_Created_Spell_EmotionalOverload"\)\r?\nAND\r?\nDB_ARCANA_AspectReached\(_Resonant, 3\)/, 'Tier III: Emotional Overload from Tier III (by card family, the check_cards rule)');
+like($ag, qr/UsingSpellOnTarget\(\(CHARACTER\)_Heartsong, \(CHARACTER\)_Target, _Spell, _, _, _\)\r?\nAND\r?\nDB_ARCANA_CardFamily\(_Spell, "Target_Arcana_Created_Spell_EmotionalOverload"\)\r?\nAND\r?\nDB_ARCANA_AspectReached\(_Heartsong, 3\)/, 'Tier III: Emotional Overload from Tier III (by card family, the check_cards rule)');
 unlike($ag, qr/UsingSpellOnTarget\([^\r\n]*"Target_/, 'no card name compared in an event (check_cards)');
-like($ag, qr/IsEnemy\(_Resonant, _Cand, 1\)/, 'Tier III: enemies only');
-like($ag, qr/ApplyStatus\(_Cand, "PARALYZED", 6\.0, 1, _Resonant\);/, 'Tier III: the others are Paralysed 1 turn');
-is(scalar(() = $ag =~ /DB_ARCANA_Resonant_Feeling\("FEELING_\w+"\);/g), 24, 'Tier III: the 24 feelings');
+like($ag, qr/IsEnemy\(_Heartsong, _Cand, 1\)/, 'Tier III: enemies only');
+like($ag, qr/ApplyStatus\(_Cand, "PARALYZED", 6\.0, 1, _Heartsong\);/, 'Tier III: the others are Paralysed 1 turn');
+is(scalar(() = $ag =~ /DB_ARCANA_Heartsong_Feeling\("FEELING_\w+"\);/g), 24, 'Tier III: the 24 feelings');
 unlike($ag, qr/[^\x00-\x7F]/, 'Temperance goal: ASCII only');
 like($ag, qr/\r\n/, 'Temperance goal: CRLF');
 
@@ -408,20 +408,20 @@ like($sh, qr/ApplyStatus\(SHARED_HEART,100,-1\)/, 'Shared Heart: linked until th
 my $shs = block($p, 'SHARED_HEART');
 like($shs, qr/"RemoveEvents" "OnCombatEnded"/, 'the link ends with the combat');
 like($shs, qr/"StatusPropertyFlags" "[^"]*ForceOverhead/, 'the link is shown');
-my $shc = block($p, 'RESONANT_SHARED_CATHARSIS');
+my $shc = block($p, 'HEARTSONG_SHARED_CATHARSIS');
 like($shc, qr/"OnApplyFunctors" "RegainHitPoints\(LevelMapValue\(Catharsis_Damage\)\);RemoveStatus\(MOOD_/, 'shared Catharsis: heals, then spends the moods (R44)');
 is(scalar(() = $shc =~ /RemoveStatus\(MOOD_\w+\)/g), 8, 'shared Catharsis: every mood');
 # R46: the free Surge on linked allies (R24) is gone
-unlike($p, qr/^new entry "RESONANT_SHARED_REFUND_TECH"/m, 'R46: no free-Surge refund any more');
-ok((grep { $_->[1] eq 'RESONANT_SHARED_REFUND_TECH' } Alchemy::removals({ RESONANT_SHARED_REFUND_TECH => 'Status_BOOST' }, {})) ? 1 : 0, 'R46: the free-Surge refund is retired from the game');
+unlike($p, qr/^new entry "HEARTSONG_SHARED_REFUND_TECH"/m, 'R46: no free-Surge refund any more');
+ok((grep { $_->[1] eq 'HEARTSONG_SHARED_REFUND_TECH' } Alchemy::removals({ HEARTSONG_SHARED_REFUND_TECH => 'Status_BOOST' }, {})) ? 1 : 0, 'R46: the free-Surge refund is retired from the game');
 my $hg = Alchemy::shared_heart_goal();
-is(scalar(() = $hg =~ /DB_ARCANA_Resonant_SharedResult\("(?:EMOTION|FEELING)_\w+"\);/g), scalar(grep { $_->{kind} eq 'A' } values %Alchemy::FEELING), 'R46/R57: only the helpful feelings are copied');
-unlike($hg, qr/DB_ARCANA_Resonant_SharedResult\("EMOTION_/, 'R46: no peak or intense emotion is copied');
-like($hg, qr/StatusApplied\(\(CHARACTER\)_Target, _Status, \(CHARACTER\)_Resonant, _\)\r?\nAND\r?\nDB_ARCANA_Resonant_SharedResult\(_Status\)\r?\nAND\r?\nHasPassive\(_Resonant, "Arcana_Passive_EmotionalAlchemy", 1\)\r?\nAND\r?\nHasActiveStatus\(_Target, "SHARED_HEART", 1\)/, 'a Resonant\'s Surge result on a linked creature');
+is(scalar(() = $hg =~ /DB_ARCANA_Heartsong_SharedResult\("(?:EMOTION|FEELING)_\w+"\);/g), scalar(grep { $_->{kind} eq 'A' } values %Alchemy::FEELING), 'R46/R57: only the helpful feelings are copied');
+unlike($hg, qr/DB_ARCANA_Heartsong_SharedResult\("EMOTION_/, 'R46: no peak or intense emotion is copied');
+like($hg, qr/StatusApplied\(\(CHARACTER\)_Target, _Status, \(CHARACTER\)_Heartsong, _\)\r?\nAND\r?\nDB_ARCANA_Heartsong_SharedResult\(_Status\)\r?\nAND\r?\nHasPassive\(_Heartsong, "Arcana_Passive_EmotionalAlchemy", 1\)\r?\nAND\r?\nHasActiveStatus\(_Target, "SHARED_HEART", 1\)/, 'a Heartsong\'s Surge result on a linked creature');
 like($hg, qr/ApplyStatus\(_Other, _Status, _Dur, 1, _Target\);/, 'the copy\'s source is the linked target: counted once, never copied again (R19)');
 like($hg, qr/GetStatusTurns\(_Target, _Status, _Turns\)/, 'the copy keeps the turns');
-like($hg, qr/ApplyStatus\(_Other, "RESONANT_SHARED_CATHARSIS", 0\.0, 1, _Target\);/, 'a Catharsis heals every other linked creature (R44)');
-unlike($hg, qr/SharedRefunded|RESONANT_SHARED_REFUND_TECH/, 'R46: no free Surge on linked allies');
+like($hg, qr/ApplyStatus\(_Other, "HEARTSONG_SHARED_CATHARSIS", 0\.0, 1, _Target\);/, 'a Catharsis heals every other linked creature (R44)');
+unlike($hg, qr/SharedRefunded|HEARTSONG_SHARED_REFUND_TECH/, 'R46: no free Surge on linked allies');
 unlike($og, qr/SHARED_HEART/, 'R46: the reaction refund treats a linked target as any other');
 # R47: a feeling braided again in the fight adds its turns (vanilla StackType Additive, RAGE_FRENZY_BURNOUT)
 none('R47: every feeling is Additive', grep { block($p, 'FEELING_' . uc $Alchemy::FEELING{$_}{name}) !~ /^data "StackType" "Additive"$/m } keys %Alchemy::FEELING);
@@ -434,16 +434,16 @@ like($hg, qr/\r\n/, 'Shared Heart goal: CRLF');
 # R49: using a mood spends it; only an emotion that fades on its own leaves a mood
 none('R49: an intense emotion leaves nothing when it ends', grep { block($p, Alchemy::intense_id($_)) =~ /^data "OnRemoveFunctors"/m } @W);
 none("R49: a peak's fade skips the mood after a Temper replay, then clears the marker", grep {
-    block($p, Alchemy::peak_id($_)) !~ /^data "OnRemoveFunctors" "IF\(RemoveCause\(StatusRemoveCause\.TimeOut\) and not HasStatus\('RESONANT_REPLAY'\)[^"]*ApplyStatus\(MOOD_[^"]*;RemoveStatus\(RESONANT_REPLAY\)"$/m } @W);
+    block($p, Alchemy::peak_id($_)) !~ /^data "OnRemoveFunctors" "IF\(RemoveCause\(StatusRemoveCause\.TimeOut\) and not HasStatus\('HEARTSONG_REPLAY'\)[^"]*ApplyStatus\(MOOD_[^"]*;RemoveStatus\(HEARTSONG_REPLAY\)"$/m } @W);
 my $t17 = block($p, 'Target_Arcana_Drawn_Spell_Temper');
-like($t17, qr/^data "SpellSuccess" "ApplyStatus\(RESONANT_REPLAY,100,2\);/m, 'R49: Temper marks the replay before the emotion');
-like(block($p, 'RESONANT_REPLAY'), qr/DisableOverhead/, 'R49: the replay marker is hidden');
+like($t17, qr/^data "SpellSuccess" "ApplyStatus\(HEARTSONG_REPLAY,100,2\);/m, 'R49: Temper marks the replay before the emotion');
+like(block($p, 'HEARTSONG_REPLAY'), qr/DisableOverhead/, 'R49: the replay marker is hidden');
 like($lt{HW_TARGET_ARCANA_CARD_SPELL_TEMPER_DESC} // '', qr/^Spend a creature's mood .*leaves nothing/, "R49: Temper's text says the mood is spent");
 # R50: excess once per fight
-like(block($p, 'RESONANT_EXCESS_SPENT'), qr/^data "RemoveEvents" "OnCombatEnded"$/m, 'R50: the excess marker clears at combat end');
-none('R50: every intense emotion marks its creature', grep { block($p, Alchemy::intense_id($_)) !~ /ApplyStatus\(RESONANT_EXCESS_SPENT,100,-1\)/ } @W);
+like(block($p, 'HEARTSONG_EXCESS_SPENT'), qr/^data "RemoveEvents" "OnCombatEnded"$/m, 'R50: the excess marker clears at combat end');
+none('R50: every intense emotion marks its creature', grep { block($p, Alchemy::intense_id($_)) !~ /ApplyStatus\(HEARTSONG_EXCESS_SPENT,100,-1\)/ } @W);
 none('R50: Intensify only on a creature that has not felt its excess', grep { my $s = $_;
-    Alchemy::spell_success($s) !~ /IF\(HasStatus\('${\Alchemy::mood_id($s)}'\) and HasPassive\('Arcana_Passive_Overwhelm', context\.Source\) and not HasStatus\('RESONANT_EXCESS_SPENT'\)\):ApplyStatus\(${\Alchemy::intense_id($s)},100,1\)/ } @W);
+    Alchemy::spell_success($s) !~ /IF\(HasStatus\('${\Alchemy::mood_id($s)}'\) and HasPassive\('Arcana_Passive_Overwhelm', context\.Source\) and not HasStatus\('HEARTSONG_EXCESS_SPENT'\)\):ApplyStatus\(${\Alchemy::intense_id($s)},100,1\)/ } @W);
 # R57: automatic effects never braid a hindering feeling on an ally
 my @hind = grep { my $r = Alchemy::reaction('Trust', $_); $r->{kind} eq 'feeling' && Alchemy::feeling_of('Trust', $_)->{kind} eq 'I' } @W;
 is_deeply(\@hind, ['Fear'], 'R57: Trust braids one hindering feeling (on Apprehensive: Submission)');
@@ -457,31 +457,31 @@ none('R57: Shared Heart copies only helpful feelings', grep { my $k = $_; $Alche
 like($hg17, qr/"FEELING_LOVE"/, 'R57: Shared Heart still copies Love');
 # the stage switch: stage 0 is today's game
 { local $Alchemy::STAGE = 0; my $p0 = Alchemy::build_engine_patch();
-  unlike($p0, qr/RESONANT_EXCESS_SPENT|RESONANT_REPLAY|CompassionTrust/, 'ARC17_STAGE=0 writes the game of today'); }
+  unlike($p0, qr/HEARTSONG_EXCESS_SPENT|HEARTSONG_REPLAY|CompassionTrust/, 'ARC17_STAGE=0 writes the game of today'); }
 
 # ==== ARC-0017 stage 2 -- the Overload (R51-R53, R56, R66-R68)
-my $full17 = block($p, 'RESONANT_OVERLOAD_FULL');
+my $full17 = block($p, 'HEARTSONG_OVERLOAD_FULL');
 unlike($full17, qr/BlockSpellCast|CharacterWeaponDamage/, 'R51: Overloaded neither silences nor adds a weapon rider');
 like($full17, qr/IF\(not ClassLevelHigherOrEqualThan\(5,'Arcana'\)\):DealDamage\(1d4,Psychic,Magical\);IF\(ClassLevelHigherOrEqualThan\(5,'Arcana'\) and not ClassLevelHigherOrEqualThan\(9,'Arcana'\)\):DealDamage\(2d4,Psychic,Magical\);IF\(ClassLevelHigherOrEqualThan\(9,'Arcana'\)\):DealDamage\(3d4,Psychic,Magical\)/,
     'R51/R67: Psychic each turn 1d4 / 2d4 from 5 / 3d4 from 9 (25 overloaded_tick_next)');
-like($full17, qr/^data "OnApplyFunctors" "IF\(not ClassLevelHigherOrEqualThan\(5,'Arcana'\)\):ApplyStatus\(RESONANT_OVERLOADED_MIND_1,100,-1\);.*ApplyStatus\(RESONANT_OVERLOADED_MIND_9,100,-1\)"$/m, 'R52: the mind penalty by band, applied with the state');
-like($full17, qr/^data "OnRemoveFunctors" "RemoveStatus\(RESONANT_OVERLOADED_MIND_1\);RemoveStatus\(RESONANT_OVERLOADED_MIND_5\);RemoveStatus\(RESONANT_OVERLOADED_MIND_9\)"$/m, 'R52: and removed with it');
+like($full17, qr/^data "OnApplyFunctors" "IF\(not ClassLevelHigherOrEqualThan\(5,'Arcana'\)\):ApplyStatus\(HEARTSONG_OVERLOADED_MIND_1,100,-1\);.*ApplyStatus\(HEARTSONG_OVERLOADED_MIND_9,100,-1\)"$/m, 'R52: the mind penalty by band, applied with the state');
+like($full17, qr/^data "OnRemoveFunctors" "RemoveStatus\(HEARTSONG_OVERLOADED_MIND_1\);RemoveStatus\(HEARTSONG_OVERLOADED_MIND_5\);RemoveStatus\(HEARTSONG_OVERLOADED_MIND_9\)"$/m, 'R52: and removed with it');
 for my $b ([1, -1], [5, -2], [9, -3]) { my ($l, $n) = @$b;
-    like(block($p, "RESONANT_OVERLOADED_MIND_$l"), qr/"Boosts" "RollBonus\(SavingThrow,$n,Intelligence\);RollBonus\(SavingThrow,$n,Wisdom\);RollBonus\(SavingThrow,$n,Charisma\)"/, "R52: band $l, $n to mental saves (flat)") }
+    like(block($p, "HEARTSONG_OVERLOADED_MIND_$l"), qr/"Boosts" "RollBonus\(SavingThrow,$n,Intelligence\);RollBonus\(SavingThrow,$n,Wisdom\);RollBonus\(SavingThrow,$n,Charisma\)"/, "R52: band $l, $n to mental saves (flat)") }
 like($lt{HW_RESONANT_OVERLOAD_FULL_DESC} // '', qr/Intelligence, Wisdom and Charisma/, "R51: Overloaded's text names the mental saves");
 unlike($lt{HW_RESONANT_OVERLOAD_FULL_DESC} // '', qr/can't cast spells/, "R51: and no silence");
 my $og17 = Alchemy::overload_goal();
-like($og17, qr/HasActiveStatus\(_Resonant, "RESONANT_OVERLOAD_FULL", 1\)\r?\nAND\r?\nIsEnemy\(_Resonant, _Target, 1\)\r?\nAND\r?\nNOT DB_ARCANA_Resonant_RiderUsed\(_Resonant\)/, 'R51: the Surge rider -- Overloaded, an enemy, not yet this turn');
-like($og17, qr/THEN\r?\nDB_ARCANA_Resonant_RiderUsed\(_Resonant\);\r?\nApplyStatus\(_Target, _Tech, 0\.0, 1, _Resonant\);/, 'R51: the rider marks its turn at once (a DB: a multi-target Surge sees it)');
-like($og17, qr/TurnStarted\(\(CHARACTER\)_Resonant\)\r?\nAND\r?\nDB_ARCANA_Resonant_RiderUsed\(_Resonant\)\r?\nTHEN\r?\nNOT DB_ARCANA_Resonant_RiderUsed\(_Resonant\);/, 'R51: the rider guard clears at the turn start');
+like($og17, qr/HasActiveStatus\(_Heartsong, "HEARTSONG_OVERLOAD_FULL", 1\)\r?\nAND\r?\nIsEnemy\(_Heartsong, _Target, 1\)\r?\nAND\r?\nNOT DB_ARCANA_Heartsong_RiderUsed\(_Heartsong\)/, 'R51: the Surge rider -- Overloaded, an enemy, not yet this turn');
+like($og17, qr/THEN\r?\nDB_ARCANA_Heartsong_RiderUsed\(_Heartsong\);\r?\nApplyStatus\(_Target, _Tech, 0\.0, 1, _Heartsong\);/, 'R51: the rider marks its turn at once (a DB: a multi-target Surge sees it)');
+like($og17, qr/TurnStarted\(\(CHARACTER\)_Heartsong\)\r?\nAND\r?\nDB_ARCANA_Heartsong_RiderUsed\(_Heartsong\)\r?\nTHEN\r?\nNOT DB_ARCANA_Heartsong_RiderUsed\(_Heartsong\);/, 'R51: the rider guard clears at the turn start');
 for my $b ([1, '1d4'], [5, '2d4'], [9, '3d4']) { my ($l, $d) = @$b;
-    like(block($p, "RESONANT_RIDER_TECH_$l"), qr/"OnApplyFunctors" "DealDamage\($d,Psychic,Magical\)"/, "R51: rider band $l deals $d") }
-like($og17, qr/LeftCombat\(\(CHARACTER\)_Resonant, _\)/, 'R53: the end of a fight settles the meter');
+    like(block($p, "HEARTSONG_RIDER_TECH_$l"), qr/"OnApplyFunctors" "DealDamage\($d,Psychic,Magical\)"/, "R51: rider band $l deals $d") }
+like($og17, qr/LeftCombat\(\(CHARACTER\)_Heartsong, _\)/, 'R53: the end of a fight settles the meter');
 like($og17, qr/IntegerDivide\(_N, 2, _Half\)/, 'R53: to half');
-like($og17, qr/StatusRemoved\(\(CHARACTER\)_Resonant, "RESONANT_OVERLOAD_FULL", _, _\)\r?\nAND\r?\nNOT DB_ARCANA_Resonant_Settling\(_Resonant\)\r?\nTHEN\r?\nPROC_ARCANA_Resonant_Overload_Reset/, 'R53: settling a full meter does not empty it');
+like($og17, qr/StatusRemoved\(\(CHARACTER\)_Heartsong, "HEARTSONG_OVERLOAD_FULL", _, _\)\r?\nAND\r?\nNOT DB_ARCANA_Heartsong_Settling\(_Heartsong\)\r?\nTHEN\r?\nPROC_ARCANA_Heartsong_Overload_Reset/, 'R53: settling a full meter does not empty it');
 my $ag17 = Alchemy::temperance_goal();
-like($ag17, qr/_Tier == 3\r?\nAND\r?\nNOT DB_ARCANA_Resonant_OverloadFull\(_Resonant\)\r?\nTHEN\r?\nPROC_ARCANA_Resonant_Overload_Fill\(_Resonant\);/, 'R56: waking Tier III fills the meter');
-like($og17, qr/PROC_ARCANA_Resonant_Overload_Fill\(\(CHARACTER\)_Resonant\)\r?\nAND\r?\nGetLevel\(_Resonant, _Lvl\)\r?\nAND\r?\nDB_ARCANA_Resonant_OverloadMax\(_Lvl, _Max\)\r?\nTHEN\r?\nPROC_ARCANA_Resonant_Overload_Add\(_Resonant, _Max\);/, 'R56: through the usual path');
+like($ag17, qr/_Tier == 3\r?\nAND\r?\nNOT DB_ARCANA_Heartsong_OverloadFull\(_Heartsong\)\r?\nTHEN\r?\nPROC_ARCANA_Heartsong_Overload_Fill\(_Heartsong\);/, 'R56: waking Tier III fills the meter');
+like($og17, qr/PROC_ARCANA_Heartsong_Overload_Fill\(\(CHARACTER\)_Heartsong\)\r?\nAND\r?\nGetLevel\(_Heartsong, _Lvl\)\r?\nAND\r?\nDB_ARCANA_Heartsong_OverloadMax\(_Lvl, _Max\)\r?\nTHEN\r?\nPROC_ARCANA_Heartsong_Overload_Add\(_Heartsong, _Max\);/, 'R56: through the usual path');
 unlike($ag17, qr/PARALYZED|WaveCollect/, 'R68/R67: no Osiris paralysis wave any more (the area is rank III)');
 my $eo17 = block($p, 'Target_Arcana_Created_Spell_EmotionalOverload');
 like($eo17, qr/^data "Level" "1"$/m, 'R66: a level-1 slot spell');
@@ -491,12 +491,12 @@ like($eo17, qr/^data "SpellSuccess" "[^"]*ApplyStatus\(IRRESISTIBLE_DANCE,100,1\
 like($eo17, qr/IF\(HasStatus\('ASPECT_AWAKENED_TEMPERANCE_III', context\.Source\)\):ApplyStatus\(IRRESISTIBLE_DANCE,100,2\)/, 'R68: 2 turns at Tier III');
 like($eo17, qr/^data "SpellFail" "[^"]*IF\(HasStatus\('FEELING_LOVE'\)\):DealDamage\(\(1d6\)\/2,Psychic,Magical\)/m, 'R51: a made save takes half (vanilla (XdY)/2)');
 unlike($eo17, qr/^data "SpellFail" "[^"]*IRRESISTIBLE_DANCE/m, 'R51: no dance on a made save');
-like($eo17, qr/^data "SpellSuccess" "[^"]*ApplyStatus\(RESONANT_FATIGUE_TECH,100,0\)/m, 'R51: Mental Fatigue either way (marker, Osiris sets its duration) -- fail');
-like($eo17, qr/^data "SpellFail" "[^"]*ApplyStatus\(RESONANT_FATIGUE_TECH,100,0\)/m, '... and on a made save');
+like($eo17, qr/^data "SpellSuccess" "[^"]*ApplyStatus\(HEARTSONG_FATIGUE_TECH,100,0\)/m, 'R51: Mental Fatigue either way (marker, Osiris sets its duration) -- fail');
+like($eo17, qr/^data "SpellFail" "[^"]*ApplyStatus\(HEARTSONG_FATIGUE_TECH,100,0\)/m, '... and on a made save');
 unlike($eo17, qr/PARALYZED/, 'R68: no paralysis');
 like($eo17, qr/^data "Icon" "Spell_IntellectDevourer_SynapticDischarge"$/m, 'R51: the Synaptic Discharge icon');
-like($og17, qr/StatusApplied\(\(CHARACTER\)_Target, "RESONANT_FATIGUE_TECH", \(CHARACTER\)_Resonant, _\)\r?\nAND\r?\nGetLevel\(_Resonant, _Lvl\)/, 'R51: Osiris applies Mental Fatigue for the level');
-like($og17, qr/ApplyStatus\(_Target, "MAG_PSYCHIC_MENTAL_FATIGUE", _Dur, 1, _Resonant\);\r?\nApplyStatus\(_Target, "MAG_PSYCHIC_MENTAL_FATIGUE_DURATION_TECHNICAL", 6\.0, 1, _Resonant\);/, 'R51: the vanilla status and its duration cap');
+like($og17, qr/StatusApplied\(\(CHARACTER\)_Target, "HEARTSONG_FATIGUE_TECH", \(CHARACTER\)_Heartsong, _\)\r?\nAND\r?\nGetLevel\(_Heartsong, _Lvl\)/, 'R51: Osiris applies Mental Fatigue for the level');
+like($og17, qr/ApplyStatus\(_Target, "MAG_PSYCHIC_MENTAL_FATIGUE", _Dur, 1, _Heartsong\);\r?\nApplyStatus\(_Target, "MAG_PSYCHIC_MENTAL_FATIGUE_DURATION_TECHNICAL", 6\.0, 1, _Heartsong\);/, 'R51: the vanilla status and its duration cap');
 my $free = block($p, 'Arcana_Passive_Overload');   # the free cast rides on the Overload passive: no new progression row
 like($free, qr/"Boosts" "UnlockSpellVariant\(SpellId\('Target_Arcana_Created_Spell_EmotionalOverload'\) or SpellId\('Target_Arcana_Created_Spell_EmotionalOverload_2'\) or SpellId\('Target_Arcana_Created_Spell_EmotionalOverload_3'\) or SpellId\('Target_Arcana_Created_Spell_EmotionalOverload_4'\) or SpellId\('Target_Arcana_Created_Spell_EmotionalOverload_5'\) or SpellId\('Target_Arcana_Created_Spell_EmotionalOverload_6'\),ModifyUseCosts\(Replace,ArcanaSpellSlot,0,-1,ArcanaSpellSlot\),ModifyUseCosts\(Replace,SpellSlotsGroup,0,-1,SpellSlotsGroup\)\)"/, 'R66: the free cast (DEBUG_INFINITE_SPELLS pattern)');
 unlike($free, qr/ModifyTooltipDescription/, 'R66: no tooltip change');
@@ -516,24 +516,24 @@ none('R54: each emotion points to the container and holds none', grep { my $b = 
     $b !~ /^data "SpellContainerID" "Target_Arcana_Drawn_Gen_WeaveSurge"$/m || $b !~ /^data "ContainerSpells" ""$/m } @W);
 none('R54: each emotion is named by its emotion alone', grep { ($lt{ Alchemy::key(Alchemy::spell_id($_), 'NAME') } // '') ne $_ } @W);
 my %unlock = (Joy => 1, Trust => 1, Fear => 1, Anticipation => 2, Surprise => 3, Sadness => 3, Disgust => 5, Anger => 5);
-none('R54/R59: an emotion opens at the level the Resonant learns it (probe B6)', grep { my $b = block($p, Alchemy::spell_id($_)); my $l = $unlock{$_};
+none('R54/R59: an emotion opens at the level the Heartsong learns it (probe B6)', grep { my $b = block($p, Alchemy::spell_id($_)); my $l = $unlock{$_};
     $l == 1 ? $b =~ /RequirementConditions/ : $b !~ /^data "RequirementConditions" "ClassLevelHigherOrEqualThan\($l,'Arcana'\)"$/m } @W);
 { local $Alchemy::STAGE = 2; unlike(Alchemy::build_engine_patch(), qr/Target_Arcana_Drawn_Gen_WeaveSurge/, 'stage 2 has no container yet'); }
 
 # ==== ARC-0017 stage 4 -- growth, cantrip, capstone, passives, texts (R58-R65, R67)
 # R62/R67: the dice states grow at 5 and 9 through level maps (vanilla RollBonus(Attack,LevelMapValue(SuperiorityDie)); probe B7)
-like(block($p, 'FEELING_HOPE'), qr/RollBonus\(Attack,LevelMapValue\(Resonant_Die4\)\)/, 'R62: Hope grows');
-like(block($p, 'FEELING_DESPAIR'), qr/RollBonus\(Attack,LevelMapValue\(Resonant_Die4Neg\)\)/, 'R62: Despair grows (a negative map)');
-like(block($p, 'MOOD_APPREHENSIVE'), qr/RollBonus\(SavingThrow,LevelMapValue\(Resonant_Die4Neg\),Wisdom\)/, 'R62: Apprehensive grows');
-like(block($p, 'FEELING_AGGRESSIVENESS'), qr/CharacterWeaponDamage\(LevelMapValue\(Resonant_Die4\)\)/, 'R62: Aggressiveness grows');
-like(block($p, 'FEELING_REMORSE_TECH'), qr/DealDamage\(LevelMapValue\(Resonant_Die6\),Psychic,Magical\)/, 'R62: Remorse grows');
-like(block($p, 'FEELING_MORBIDNESS_TECH'), qr/RegainHitPoints\(LevelMapValue\(Resonant_Die6\)\)/, 'R62: Morbidness grows');
+like(block($p, 'FEELING_HOPE'), qr/RollBonus\(Attack,LevelMapValue\(Heartsong_Die4\)\)/, 'R62: Hope grows');
+like(block($p, 'FEELING_DESPAIR'), qr/RollBonus\(Attack,LevelMapValue\(Heartsong_Die4Neg\)\)/, 'R62: Despair grows (a negative map)');
+like(block($p, 'MOOD_APPREHENSIVE'), qr/RollBonus\(SavingThrow,LevelMapValue\(Heartsong_Die4Neg\),Wisdom\)/, 'R62: Apprehensive grows');
+like(block($p, 'FEELING_AGGRESSIVENESS'), qr/CharacterWeaponDamage\(LevelMapValue\(Heartsong_Die4\)\)/, 'R62: Aggressiveness grows');
+like(block($p, 'FEELING_REMORSE_TECH'), qr/DealDamage\(LevelMapValue\(Heartsong_Die6\),Psychic,Magical\)/, 'R62: Remorse grows');
+like(block($p, 'FEELING_MORBIDNESS_TECH'), qr/RegainHitPoints\(LevelMapValue\(Heartsong_Die6\)\)/, 'R62: Morbidness grows');
 none('R62: no flat die left in the growing states', grep { block($p, $_) =~ /(?<![\w(])-?1d[46]\b/ }
     qw(FEELING_HOPE FEELING_DESPAIR MOOD_APPREHENSIVE FEELING_AGGRESSIVENESS FEELING_REMORSE_TECH FEELING_MORBIDNESS_TECH FEELING_DELIGHT FEELING_PESSIMISM));
 my $dl = Alchemy::dice_levelmaps();
-like($dl, qr/id="Level4" type="LSString" value="1d4".*id="Level5" type="LSString" value="1d6".*id="Level9" type="LSString" value="1d8".*value="Resonant_Die4"/s, 'R67: the d4 map 1d4 / 1d6 at 5 / 1d8 at 9');
-like($dl, qr/id="Level9" type="LSString" value="1d10".*value="Resonant_Die6"/s, 'R67: the d6 map up to 1d10 at 9');
-like($dl, qr/id="Level1" type="LSString" value="-1d4".*value="Resonant_Die4Neg"/s, 'R67: the negative d4 map');
+like($dl, qr/id="Level4" type="LSString" value="1d4".*id="Level5" type="LSString" value="1d6".*id="Level9" type="LSString" value="1d8".*value="Heartsong_Die4"/s, 'R67: the d4 map 1d4 / 1d6 at 5 / 1d8 at 9');
+like($dl, qr/id="Level9" type="LSString" value="1d10".*value="Heartsong_Die6"/s, 'R67: the d6 map up to 1d10 at 9');
+like($dl, qr/id="Level1" type="LSString" value="-1d4".*value="Heartsong_Die4Neg"/s, 'R67: the negative d4 map');
 like(Alchemy::catharsis_levelmap(), qr/id="Level8" type="LSString" value="3d8".*id="Level9" type="LSString" value="4d8"/s, 'R67: Catharsis grows at 9, not 10');
 # R61 Heartstring
 my $hs17 = block($p, 'Target_Arcana_Drawn_Spell_Heartstring');
@@ -541,12 +541,12 @@ like($hs17, qr/IF\(HasStatus\('FEELING_LOVE'\)\):DealDamage\(1d4,Psychic,Magical
 unlike($hs17, qr/SetStatusDuration/, 'R61: the mood extension is gone');
 # R63 Tier I
 none('R63: a peak fades into its mood for the normal length, Tier I or not', grep { my $m = Alchemy::mood_id($_);
-    block($p, Alchemy::peak_id($_)) !~ /^data "OnRemoveFunctors" "IF\(RemoveCause\(StatusRemoveCause\.TimeOut\) and not HasStatus\('RESONANT_REPLAY'\)\):ApplyStatus\($m,100,5\);RemoveStatus\(RESONANT_REPLAY\)"$/m } @W);
+    block($p, Alchemy::peak_id($_)) !~ /^data "OnRemoveFunctors" "IF\(RemoveCause\(StatusRemoveCause\.TimeOut\) and not HasStatus\('HEARTSONG_REPLAY'\)\):ApplyStatus\($m,100,5\);RemoveStatus\(HEARTSONG_REPLAY\)"$/m } @W);
 is($lt{HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_I_DESC}, 'Catharsis deals or restores an extra 1d8.', 'R63: Resonance text');
 # R58 Shared Heart
-like(block($p, 'Shout_Arcana_Drawn_Spell_SharedHeart'), qr/ApplyStatus\(RESONANT_SHARED_JOY,100,1\)/, 'R58: Joy on cast');
-like(block($p, 'RESONANT_SHARED_JOY'), qr/^using "EMOTION_JOY"$/m, 'R58: the Joy peak (it fades into Serene)');
-unlike(Alchemy::overload_goal(), qr/RESONANT_SHARED_JOY/, 'R58: it fills no Overload');
+like(block($p, 'Shout_Arcana_Drawn_Spell_SharedHeart'), qr/ApplyStatus\(HEARTSONG_SHARED_JOY,100,1\)/, 'R58: Joy on cast');
+like(block($p, 'HEARTSONG_SHARED_JOY'), qr/^using "EMOTION_JOY"$/m, 'R58: the Joy peak (it fades into Serene)');
+unlike(Alchemy::overload_goal(), qr/HEARTSONG_SHARED_JOY/, 'R58: it fills no Overload');
 # R60 / R49 / R57 texts
 my $op = block($p, 'Arcana_Passive_Opposites');
 like($op, qr/"Properties" "Highlighted"/, 'R60: Opposites is a visible passive');

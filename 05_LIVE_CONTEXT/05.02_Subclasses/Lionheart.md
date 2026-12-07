@@ -12,8 +12,8 @@ cards with a price; every card has a **Lion** side (steel, damage) and a **Maide
 INT, secondary STR. Design: `21.04/Lionheart/DESIGN.md`; progression as designed: `21.03/Lionheart.md`.
 
 ## In the game today
-The slot is the progression **Titan** (`7643bf5a-62fa-44c4-ab73-572e655554d2`, internal name kept, LH1), levels 1–12.
-It grants only a placeholder copy of the **Resonant level-1 kit** (WIS/CHA saves, light armour, Emotional Alchemy,
+The slot is the progression **Lionheart** (`7643bf5a-62fa-44c4-ab73-572e655554d2`, internal name kept, LH1), levels 1–12.
+It grants only a placeholder copy of the **Heartsong level-1 kit** (WIS/CHA saves, light armour, Emotional Alchemy,
 Empathic Sight, Weave Surge: Joy / Trust / Fear, Heartstring, Emotional Overload). Not in the published version 3.1.0.28.
 
 ## Depth audit (2026-10-15, design; updated 2026-10-17)
@@ -29,8 +29,8 @@ Against `21.04/_SUBCLASS_STANDARD.md` §3.
 | B1–B4 | ❌ | No numbers yet — balance pass (`22.05/Lionheart.md`, DESIGN §12.4) |
 | T2 proven | ⚠️ | Vanilla patterns found for most rules (DECISIONS T2 findings); open: Maiden AC in light armour, a status holding `Sheathing`, Turn the Blow into Prone |
 | D1 Identity Sheet | ⚠️ | Aspect VFX open |
-| D2 sources agree | ⚠️ | Documents propagated 2026-10-17; the game still holds the Titan placeholder until the build |
+| D2 sources agree | ⚠️ | Documents propagated 2026-10-17; the game still holds the Lionheart placeholder until the build |
 
 ## Open
 Owner review of the design · balance pass · SPEC_ARC-0009 and the Toolkit guides (the Owner types the build, OR-11) ·
-Aspect VFX · the Eternal's rework loses Bleeding / Gaping Wound / Hamstring to the Lionheart's vocabulary.
+Aspect VFX · the Palerider's rework loses Bleeding / Gaping Wound / Hamstring to the Lionheart's vocabulary.

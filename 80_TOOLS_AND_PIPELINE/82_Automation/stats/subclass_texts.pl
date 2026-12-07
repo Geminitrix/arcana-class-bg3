@@ -1,7 +1,7 @@
 #!/usr/bin/perl
 # One voice for the subclasses (2026-10-07): the class description, the SUBCLASSES panel line and the tag line of every
 # Arcana subclass, written as if by the same hand -- Mystra, the Weave and each one's Major Arcanum. Also gives the
-# Resonant its ProgressionDescription (what the character creation reads to list a subclass's proficiencies) and
+# Heartsong its ProgressionDescription (what the character creation reads to list a subclass's proficiencies) and
 # rewrites the shared warning every Weave Surge shows (TooltipExtraTexts 70aa3de3...).
 #
 #   perl subclass_texts.pl            # shows what would change
@@ -29,35 +29,35 @@ my $TAGS = "$G/Public/$M/Tags";
 # handle => [where, text]
 my @TEXT = (
     # ClassDescription (character creation)
-    [hf756bce1g79bag5985ga624gb4cc6e843978 => 'Unbound class', "Mystra wove the Unbound from the first step of every journey, a thread that answers only to curiosity and the open road. They wear no armour and strike with open hands and moving air, slipping past every blow until the ground itself stops holding them down."],
-    [hcf1e5160g3e20g0953g6e16gd8b38b0e15f7 => 'Deceiver class', "Mystra wove the Veilwalker from the veil between what is and what seems, a thread that no one watching can follow. They scatter Doubles that splinter when struck, plant seeds of doubt until enemies can't trust their own eyes, and bind them with woven lies."],
+    [hf756bce1g79bag5985ga624gb4cc6e843978 => 'Windborn class', "Mystra wove the Windborn from the first step of every journey, a thread that answers only to curiosity and the open road. They wear no armour and strike with open hands and moving air, slipping past every blow until the ground itself stops holding them down."],
+    [hcf1e5160g3e20g0953g6e16gd8b38b0e15f7 => 'Veilwalker class', "Mystra wove the Veilwalker from the veil between what is and what seems, a thread that no one watching can follow. They scatter Doubles that splinter when struck, plant seeds of doubt until enemies can't trust their own eyes, and bind them with woven lies."],
     [h759e0860g058eg3b3cg9db9g676e24da5bbc => 'Starchild class', "Mystra wove the Starchild from the light that remains after disaster, a thread of hope that never stops shining. They mend wounds that should have been fatal, shelter their allies beneath solar and lunar wards, and call the fallen back from the edge of death."],
-    [h9f0b264cgfbe5g9544g296dg0d621ef7d5a0 => 'Eternal class', "Mystra wove the Eternal from an ending they refused to accept, a thread that crossed death and came back changed. They take the blows meant for others and grow harder to kill for it, draining the life from their foes and calling the grave to finish what their hammer began."],
-    [h39d6214cg3283g6e70g879fg48b1471b7f07 => 'Resonant class', "Mystra wove the Resonant from the feelings that pass between every living thing, a thread that tempers one emotion with another. They surge joy, trust or fear into a creature's Weave, then braid what lingers into stronger feelings that lift allies and break enemies from within."],
+    [h9f0b264cgfbe5g9544g296dg0d621ef7d5a0 => 'Palerider class', "Mystra wove the Palerider from an ending they refused to accept, a thread that crossed death and came back changed. They take the blows meant for others and grow harder to kill for it, draining the life from their foes and calling the grave to finish what their hammer began."],
+    [h39d6214cg3283g6e70g879fg48b1471b7f07 => 'Heartsong class', "Mystra wove the Heartsong from the feelings that pass between every living thing, a thread that tempers one emotion with another. They surge joy, trust or fear into a creature's Weave, then braid what lingers into stronger feelings that lift allies and break enemies from within."],
     # ProgressionDescription (the SUBCLASSES panel)
-    [h9a3184f7g73a8g6169g04a6g6dc398547d7f => 'Unbound panel', "The Unbound follows the Weave into the unknown, striking with open hands and moving air and never standing where an enemy expects."],
-    [h8b19f5f0ge250g11dag5e72ge061bcb595b7 => 'Deceiver panel', "The Deceiver walks the veil of the Weave, scattering Doubles and sowing Doubt until no enemy can tell which of them is real."],
+    [h9a3184f7g73a8g6169g04a6g6dc398547d7f => 'Windborn panel', "The Windborn follows the Weave into the unknown, striking with open hands and moving air and never standing where an enemy expects."],
+    [h8b19f5f0ge250g11dag5e72ge061bcb595b7 => 'Veilwalker panel', "The Veilwalker walks the veil of the Weave, scattering Doubles and sowing Doubt until no enemy can tell which of them is real."],
     [h954ca604g57b2g3440gdfb5g59a0b3091dd5 => 'Starchild panel', "The Starchild carries the light of the Weave after every fall, mending wounds and sheltering allies beneath solar and lunar wards."],
-    [h0dae60d6g9f46g25a0gcb51g715871fe028c => 'Eternal panel', "The Eternal holds the Weave where life gives way to death, enduring every wound and turning its own pain into strength."],
-    # Tags (DisplayDescription). The Resonant's tag line is the model and stays as it is.
+    [h0dae60d6g9f46g25a0gcb51g715871fe028c => 'Palerider panel', "The Palerider holds the Weave where life gives way to death, enduring every wound and turning its own pain into strength."],
+    # Tags (DisplayDescription). The Heartsong's tag line is the model and stays as it is.
     [h6aff0d51g6aa0g755egd26eg75d9f3248133 => 'Arcana tag', "We were chosen by the Lady of Mysteries, and the Weave answers when we pull on its threads."],
-    [h65e864dfg6fabg0d32gef8bgf8558787ab9c => 'Unbound tag', "We leap before we look, and the Weave catches us wherever we land."],
-    [hc27cd946g92a0g2987g3dd1g84ed4d9cc824 => 'Deceiver tag', "We keep the veil between what is and what seems, and the Weave lets us stand on either side of it."],
+    [h65e864dfg6fabg0d32gef8bgf8558787ab9c => 'Windborn tag', "We leap before we look, and the Weave catches us wherever we land."],
+    [hc27cd946g92a0g2987g3dd1g84ed4d9cc824 => 'Veilwalker tag', "We keep the veil between what is and what seems, and the Weave lets us stand on either side of it."],
     [hde71b0a3gc617gb8d2ga14fgb29bea7aa3d7 => 'Starchild tag', "We keep a light burning after every fall, and the Weave lets us pour it into the wounded."],
-    [h4d8e58d1g9816g64c0geebag689df505140a => 'Eternal tag', "We have crossed our own ending, and the Weave turns every wound we take into strength."],
+    [h4d8e58d1g9816g64c0geebag689df505140a => 'Palerider tag', "We have crossed our own ending, and the Weave turns every wound we take into strength."],
     # The warning on every Weave Surge (gen_emotion_alchemy.pl, $SURGE_WARNING)
     [h40f84675gd665g2edcg95ffga40feba3891b => 'Surge warning', '<LSTag Type="Image" Info="SoftWarning"/> If the target already carries a mood, this surge reacts with it through <LSTag Type="Passive" Tooltip="Arcana_Passive_EmotionalAlchemy">Emotional Alchemy</LSTag> instead, and the mood is spent.'],
 );
 
-# The Resonant's line in the SUBCLASSES panel (new)
+# The Heartsong's line in the SUBCLASSES panel (new)
 sub det_uuid   { my @h = unpack '(A4)8', md5_hex("arcana-heartweaver:" . shift); "$h[0]$h[1]-$h[2]-$h[3]-$h[4]-$h[5]$h[6]$h[7]" }
 sub det_handle { my @h = unpack '(A4)8', md5_hex("arcana-heartweaver-loca:" . shift); "h$h[0]$h[1]g$h[2]g$h[3]g$h[4]g$h[5]$h[6]$h[7]" }
 my $HW_TABLE = '62727cb1-9114-ffbf-7fdb-51e28f73bd0f';
 my $HW_PD    = det_uuid('progression_description');
 my $HW_PD_NAME = det_handle('progression_description_name');
 my $HW_PD_DESC = det_handle('progression_description_desc');
-my %NEW_TEXT = ($HW_PD_NAME => 'The Resonant',
-    $HW_PD_DESC => "The Resonant tempers one feeling of the Weave with another, surging emotions into creatures and braiding what lingers into stronger feelings.");
+my %NEW_TEXT = ($HW_PD_NAME => 'The Heartsong',
+    $HW_PD_DESC => "The Heartsong tempers one feeling of the Weave with another, surging emotions into creatures and braiding what lingers into stronger feelings.");
 
 # ---------- io (keeps BOM and line endings)
 sub slurp { my $p = shift; open my $h, '<:raw', $p or die "$p: $!"; local $/; my $s = <$h>; close $h; $s }
@@ -94,7 +94,7 @@ for my $f (@CITING) {
     if ($s ne $o) { $out{$f} = $s; push @log, "version ~ $f" }
 }
 
-# ---------- the Resonant's ProgressionDescription (after the Eternal's, both sides)
+# ---------- the Heartsong's ProgressionDescription (after the Palerider's, both sides)
 {
     my $f = "$G/Public/$M/Progressions/ProgressionDescriptions.lsx"; my $s = $out{$f} // slurp($f); my $n = eol($s);
     unless ($s =~ /\Q$HW_PD\E/) {
@@ -105,8 +105,8 @@ for my $f (@CITING) {
             qq{                    <attribute id="Type" type="FixedString" value="Heartweaver"/>},
             qq{                    <attribute id="UUID" type="guid" value="$HW_PD"/>},
             '                </node>', '';
-        $s =~ s{(<attribute id="UUID" type="guid" value="f21ac0a6-141d-4620-a411-555952da764e"/>\r?\n\s*</node>\r?\n)}{$1$node} or die "lsx: Eternal node not found\n";
-        $out{$f} = $s; push @log, "lsx + ProgressionDescription Resonant $HW_PD";
+        $s =~ s{(<attribute id="UUID" type="guid" value="f21ac0a6-141d-4620-a411-555952da764e"/>\r?\n\s*</node>\r?\n)}{$1$node} or die "lsx: Palerider node not found\n";
+        $out{$f} = $s; push @log, "lsx + ProgressionDescription Heartsong $HW_PD";
     }
     $f = "$G/Editor/Mods/$M/Progressions/ProgressionDescriptions.tbl"; $s = $out{$f} // slurp($f); $n = eol($s);
     unless ($s =~ /\Q$HW_PD\E/) {
@@ -118,8 +118,8 @@ for my $f (@CITING) {
             '        <field name="Type" type="FixedStringTableFieldDefinition" value="Heartweaver" />',
             qq{        <field name="ProgressionTableId" type="GuidTableFieldDefinition" value="$HW_TABLE" />},
             '      </fields>', '    </stat_object>', '';
-        $s =~ s{(value="f21ac0a6-141d-4620-a411-555952da764e" />.*?</stat_object>\r?\n)}{$1$obj}s or die "tbl: Eternal object not found\n";
-        $out{$f} = $s; push @log, "tbl + ProgressionDescription Resonant $HW_PD";
+        $s =~ s{(value="f21ac0a6-141d-4620-a411-555952da764e" />.*?</stat_object>\r?\n)}{$1$obj}s or die "tbl: Palerider object not found\n";
+        $out{$f} = $s; push @log, "tbl + ProgressionDescription Heartsong $HW_PD";
     }
 }
 

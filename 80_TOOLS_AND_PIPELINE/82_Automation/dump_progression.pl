@@ -46,7 +46,7 @@ while ($x =~ /<node id="Progression">(.*?)(?=<node id="Progression">|<\/region>)
   for my $k (qw(Name Level Boosts PassivesAdded PassivesRemoved Selectors TableUUID AllowImprovement)) { ($r{$k}) = $b=~/id="$k"[^>]*value="([^"]*)"/ }
   push @rows, \%r;
 }
-my %order=(Arcana=>0,Unbound=>1,Deceiver=>2,Starchild=>3,Eternal=>4);
+my %order=(Arcana=>0,Windborn=>1,Veilwalker=>2,Starchild=>3,Palerider=>4);
 for my $r (sort { ($order{$a->{Name}}//9) <=> ($order{$b->{Name}}//9) || $a->{Name} cmp $b->{Name} || $a->{Level} <=> $b->{Level} } @rows) {
   print "\n=== $r->{Name} L$r->{Level}", ($r->{AllowImprovement}?' [ASI]':''), "\n";
   print "  Boosts: $r->{Boosts}\n" if $r->{Boosts};

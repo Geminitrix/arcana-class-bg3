@@ -10,8 +10,8 @@ use strict; use warnings; use utf8;
 binmode STDOUT, ':utf8';
 
 my %file = (Arcana => '05_LIVE_CONTEXT/05.01_Class/Arcana_Base_Class.md');
-$file{$_} = "05_LIVE_CONTEXT/05.02_Subclasses/$_.md" for qw(Unbound Deceiver Starchild Eternal Resonant Kingmaker Lionheart);
-my %alias = (Titan => 'Lionheart');   # internal progression name → studio name (to confirm)
+$file{$_} = "05_LIVE_CONTEXT/05.02_Subclasses/$_.md" for qw(Windborn Veilwalker Starchild Palerider Heartsong Kingmaker Lionheart);
+my %alias = ();   # progression name → studio name when they differ (none since ARC-0038)
 
 # known stats entries
 my %known;

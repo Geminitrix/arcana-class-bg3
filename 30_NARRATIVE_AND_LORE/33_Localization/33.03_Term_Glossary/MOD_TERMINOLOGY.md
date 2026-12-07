@@ -37,15 +37,15 @@ Internal identifiers (`ArcaneEssence`, `Target_IND_MageHand`, `ARCANE_SHARDS`) a
 ## Subclass display names (see [[Subclasses Comparison]] for mechanics)
 
 **From ARC-0021 (Owner, 2026-10-16), English:** The Windborn (internal Unbound) · The Veilwalker (Deceiver) · The
-Palerider (Eternal) · The Heartsong (Resonant); Starchild, Kingmaker and Lionheart unchanged. The table below is the
+Palerider (Eternal) · The Heartsong (Resonant); Starchild, Kingmaker and Lionheart unchanged. Since ARC-0038 the internal names are the same (ADR-0011). The table below is the
 game today; each subclass's row changes with its build, and the translations in the localization round (ARC-0013).
 
 | English | PT-BR | FR | DE | RU |
 |---|---|---|---|---|
-| Arcane Spells: The Unbound | Magias Arcanas: O Desprendido | Sorts arcaniques : L'Affranchi | Arkane Zauber: Der Ungebundene | Заклинания Арканы: Освобождённый |
-| Arcane Spells: The Deceiver | Magias Arcanas: O Enganador | Sorts arcaniques : Le Trompeur | Arkane Zauber: Der Täuscher | Заклинания Арканы: Обманщик |
+| Arcane Spells: The Windborn | Magias Arcanas: O Desprendido | Sorts arcaniques : L'Affranchi | Arkane Zauber: Der Ungebundene | Заклинания Арканы: Освобождённый |
+| Arcane Spells: The Veilwalker | Magias Arcanas: O Enganador | Sorts arcaniques : Le Trompeur | Arkane Zauber: Der Täuscher | Заклинания Арканы: Обманщик |
 | Arcane Spells: The Starchild | Magias Arcanas: A Criança das Estrelas | Sorts arcaniques : L'Enfant des étoiles | Arkane Zauber: Das Sternenkind | Заклинания Арканы: Дитя звёзд |
-| Arcane Spells: The Eternal | Magias Arcanas: O Eterno | Sorts arcaniques : L'Éternel | Arkane Zauber: Der Ewige | Заклинания Арканы: Вечный |
+| Arcane Spells: The Palerider | Magias Arcanas: O Eterno | Sorts arcaniques : L'Éternel | Arkane Zauber: Der Ewige | Заклинания Арканы: Вечный |
 
 ## Numbered/tarot-style feature names
 
@@ -58,9 +58,9 @@ Some capstone features use a `N - Name` tarot-card pattern — keep the number, 
 | 13 - Death | 13 — A Morte |
 | 17 - The Star | 17 — A Estrela |
 
-## The Resonant (reviewed 2026-10-16 ARC-0014 — R49–R68 terms; rows marked ★ reach the game with the build)
+## The Heartsong (reviewed 2026-10-16 ARC-0014 — R49–R68 terms; rows marked ★ reach the game with the build)
 
-English is final in game; the other 15 languages have no Resonant strings yet (Localization, pending).
+English is final in game; the other 15 languages have no Heartsong strings yet (Localization, pending).
 
 | English | Meaning | Never |
 |---|---|---|
@@ -73,11 +73,11 @@ English is final in game; the other 15 languages have no Resonant strings yet (L
 | Feeling: <Feeling> | Two emotions braided (24 dyads of Plutchik's wheel) | — |
 | Catharsis | Opposite emotions snap: damage to enemies, healing to allies | — |
 | Emotional Alchemy | The core rule (reaction by distance on the wheel) | — |
-| Overload / Overloaded | The meter of what the Resonant feels / its full state (★ a Mental Fatigue variant on the Resonant, R51) | Overflow (base class: Arcane Overflow) |
+| Overload / Overloaded | The meter of what the Heartsong feels / its full state (★ a Mental Fatigue variant on the Heartsong, R51) | Overflow (base class: Arcane Overflow) |
 | Emotional Overload | The ultimate that spends the full meter | Overflow |
-| Temper · Heartstring · Emotional Contagion · Ready: Compassion · Shared Heart · The Two Cups | The Resonant's other cards | Turn the Wheel (retired, R4) |
+| Temper · Heartstring · Emotional Contagion · Ready: Compassion · Shared Heart · The Two Cups | The Heartsong's other cards | Turn the Wheel (retired, R4) |
 | Resonance · Harmony · Aspect of Empathy | Awakening tiers I · II · III | Attunement (deck keyword Attuned) |
-| The Resonant | The subclass | Heartweaver (retired working name) |
+| The Heartsong | The subclass | Heartweaver (retired working name) |
 
 ## The Kingmaker (reviewed 2026-10-15 ARC-0008 — propagation, 00.08)
 
@@ -96,16 +96,16 @@ English is final in game (`32.01/Kingmaker.md`); the other 15 languages have no 
 | Tyche · Nemesis · Aspect of Anticipation | Awakening tiers I · II · III | — |
 | The Kingmaker | The subclass | Spinner (retired working name) |
 
-## The Deceiver (reviewed 2026-10-16 ARC-0019 — DV18–DV32 terms; ARC-0020 checked, no change; rows marked ★ reach the game with the build)
+## The Veilwalker (reviewed 2026-10-16 ARC-0019 — DV18–DV32 terms; ARC-0020 checked, no change; rows marked ★ reach the game with the build)
 
-English is final in game for the unmarked rows (`32.01/Deceiver.md`); the other 15 languages have no Deceiver strings
+English is final in game for the unmarked rows (`32.01/Veilwalker.md`); the other 15 languages have no Veilwalker strings
 yet (Localization, pending). Internal ids follow these names since DV37 (ARC-0036: `SeedOfDoubt`, `SEED`, `Eidolon`, `Veilstep`,
 `BindingFalsehood`, `TwiceTold`, `HighPriestess`) — never translate or show them.
 
 | English | Meaning | Never |
 |---|---|---|
 | The Veil | The core rule: every lie an enemy believes plants Doubt; at the third, it is Deluded (DV19) | — |
-| Double · Double of the Veil | A 1-HP illusion of the Deceiver with its own turn | clone, Mirror Image (as a creature) |
+| Double · Double of the Veil | A 1-HP illusion of the Veilwalker with its own turn | clone, Mirror Image (as a creature) |
 | Doubt · Deluded | The stacks on an enemy · the Confused state at the third stack | — |
 | ★ Eidolon | The card that summons Doubles (the cloud-Helen) | Mirror Image |
 | ★ Seed of Doubt · ★ Seed | The card · the status it lays, which bursts on her next Arcane damage | Sigil of Malice, Sigil, mark |
@@ -121,11 +121,11 @@ yet (Localization, pending). Internal ids follow these names since DV37 (ARC-003
 | Veiled Prison · Marionette · Grand Deception · Mirrored Spell · Mirrored Self · Ready: Which One? · The Veil Lifts | Her other cards | Hostile Takeover, Mental Prison, Hypnotic Gaze (retired) |
 | Two Truths · Unveil | Passives at 5 and 9 | — |
 | 2 - The High Priestess · Veiled · Two Pillars · Aspect of Doubt | Awakening and tiers I · II · III | Empress, Aspect of Love |
-| The Deceiver | The subclass | — |
+| The Veilwalker | The subclass | — |
 
 ## The Windborn (reviewed 2026-10-17 ARC-0022 — WB0–WB48 terms; ARC-0026 stage 1 checked (probes castable), no change; WB49 checked, no change; P8 fix applied, no change; 2026-10-17 ARC-0026 — stage 1 complete, WB50 checked, no change; 2026-10-17 ARC-0026 — stage 2 applied, no change; 2026-10-17 ARC-0026 — Toolkit guides per level (the Owner types), no change; retired entries kept (OR-10); 2026-10-18 ARC-0026 — WB51 (rebuild from zero, OR-59 ids) checked, no change; 2026-10-23 ARC-0026 — the Owner's Toolkit build (WB52–WB61): Zephyr's ranks, the Tempests, Unleashed Winds, the West Wind; 2026-10-23 ARC-0026 — WB63 (names kept as in the game; Gale Deflection once a turn) and the WB62 fixes applied (dbc714b); rows marked ★ arrived with that build)
 
-English is final in game for the unmarked rows (`32.01/Unbound.md`). Internal ids keep the old names (`Unbound`, `Fool`,
+English is final in game for the unmarked rows (`32.01/Windborn.md`). Internal ids may use other names (`Fool`,
 `TwinkleToes`, `Weightless`, `FlowingStrikeZephyr`) — never translate or show them.
 
 | English | Meaning | Never |
@@ -192,7 +192,7 @@ container with three children (Stars · Sun · Moon): translate the container an
 | Claw / Grip, Pounce / Shelter, Rend / Throw, Roar / Seal, Fang / Palm, Strangle the Lion, Lion's Judgement, Infinity | The cards | — |
 | Stand Before the Beast, Drawing Steel, The Garland I / II, Second Edge, The Ordeal, Turn the Blow | Passives and the reaction | — |
 | The Nemean Lion (*Wear the Hide*) · The Hydra (*Many Heads*) · Aspect of Courage (*The Twelfth Labour*) | Awakening tiers I · II · III | — |
-| The Lionheart | The subclass | Titan (internal name only) |
+| The Lionheart | The subclass | Titan (internal name until ARC-0038) |
 
 ## Known unresolved terminology issue
 

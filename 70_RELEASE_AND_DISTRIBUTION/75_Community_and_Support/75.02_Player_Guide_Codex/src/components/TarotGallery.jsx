@@ -5,7 +5,7 @@ import { Sparkles } from 'lucide-react';
 const SUBCLASSES = [
   {
     id: 'unbound',
-    title: 'Unbound',
+    title: 'Windborn',
     numeral: '0',
     archetype: 'The Fool',
     image: '/img/emblems/unbound.png',
@@ -14,7 +14,7 @@ const SUBCLASSES = [
   },
   {
     id: 'deceiver',
-    title: 'Deceiver',
+    title: 'Veilwalker',
     numeral: 'II',
     archetype: 'The High Priestess',
     image: '/img/emblems/deceiver.png',
@@ -32,7 +32,7 @@ const SUBCLASSES = [
   },
   {
     id: 'eternal',
-    title: 'Eternal',
+    title: 'Palerider',
     numeral: 'XIII',
     archetype: 'Death',
     image: '/img/emblems/eternal.png',
@@ -41,7 +41,7 @@ const SUBCLASSES = [
   },
   {
     id: 'resonant',
-    title: 'Resonant',
+    title: 'Heartsong',
     numeral: 'XIV',
     archetype: 'Temperance',
     // Fallback since resonant.png emblem might not exist yet; we'll try loading it, if it breaks we could handle it via onError, but let's assume it exists or will exist.
@@ -107,7 +107,7 @@ function TarotCard({ card }) {
               src={card.image} 
               alt={card.title}
               onError={(e) => {
-                // If Resonant emblem is not yet imported, show a default visual
+                // If Heartsong emblem is not yet imported, show a default visual
                 e.target.style.display = 'none';
                 e.target.parentElement.innerHTML = `<div class="w-full h-full rounded-full bg-gradient-to-br ${card.color} opacity-40"></div>`;
               }}

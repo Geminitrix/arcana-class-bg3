@@ -123,7 +123,7 @@ NOT DB_ARCANA_Aspect_InCombat(_Char, _Combat);
 PROC_ARCANA_Aspect_Reset(_Char);
 //END_REGION
 
-//REGION Plain count (High Priestess, Windborn, Kingmaker, Resonant): +1 per event, in combat only
+//REGION Plain count (High Priestess, Windborn, Kingmaker, Heartsong): +1 per event, in combat only
 PROC
 PROC_ARCANA_Aspect_Step((CHARACTER)_Char, (STRING)_Aspect)
 AND

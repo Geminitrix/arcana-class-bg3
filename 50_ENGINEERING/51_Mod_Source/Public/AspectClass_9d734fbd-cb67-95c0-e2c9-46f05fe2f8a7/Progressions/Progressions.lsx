@@ -238,7 +238,7 @@
                 <node id="Progression">
                     <attribute id="IsMulticlass" type="bool" value="true"/>
                     <attribute id="Level" type="uint8" value="1"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_EarthlyTies;Arcana_Passive_BeTheLeaf;Arcana_Passive_Agility;Arcana_Passive_Precision;Arcana_Passive_TwinkleToes_1;Arcana_Passive_TheOpenRoad;Arcana_Passive_Zephyr;Monk_SoundSwitch;UnlockedSpellSlotLevel1"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(43261c49-335c-4231-ae5d-6a828cff974c,,,,AlwaysPrepared)"/>
@@ -249,7 +249,7 @@
                     <attribute id="Boosts" type="LSString" value="ProficiencyBonus(SavingThrow,Dexterity);ProficiencyBonus(SavingThrow,Wisdom)"/>
                     <attribute id="IsMulticlass" type="bool" value="false"/>
                     <attribute id="Level" type="uint8" value="1"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_EarthlyTies;Arcana_Passive_BeTheLeaf;Arcana_Passive_Agility;Arcana_Passive_Precision;Arcana_Passive_TwinkleToes_1;Arcana_Passive_TheOpenRoad;Arcana_Passive_Zephyr;Monk_SoundSwitch;UnlockedSpellSlotLevel1"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(46830276-a1ea-46dd-909e-ad4bf0059235,4);SelectSkillsExpertise(f974ebd6-3725-4b90-bb5c-2b647d41615d,2);AddSpells(43261c49-335c-4231-ae5d-6a828cff974c,,,,AlwaysPrepared)"/>
@@ -258,7 +258,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="2"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_AeolusBag"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(272973cb-2504-439a-a1d8-ab4f7d815db3,,,,AlwaysPrepared)"/>
@@ -267,7 +267,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="3"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Fool_I;Arcana_Passive_Aspect_Fool_Awakening"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(706b4719-9a6d-42c0-8e08-8b273eb3e0e4,,,,AlwaysPrepared)"/>
@@ -276,7 +276,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="4"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Zephyr_Gale;Arcana_Passive_TwinkleToes_4"/>
                     <attribute id="PassivesRemoved" type="LSString" value="Arcana_Passive_TwinkleToes_1"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
@@ -285,7 +285,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="5"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="PassivesAdded" type="LSString" value="ExtraAttack"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(438610de-b4a4-4a60-87e0-7f6c4034b140,,,,AlwaysPrepared)"/>
@@ -295,7 +295,7 @@
                 <node id="Progression">
                     <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaGaleDeflectReturn,1,0);ActionResource(ArcanaReactGaleDeflection,1,0)"/>
                     <attribute id="Level" type="uint8" value="6"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(a841e643-352c-4b0c-92c5-3e9bf2ddfbb8,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="d75cb44d-bba6-43ad-851f-4497ec526e80"/>
@@ -303,7 +303,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="7"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_MagicStrikes;Arcana_Passive_Aspect_Fool_II"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(87872209-4d00-4a57-8e24-02fbb18c75bc,,,,AlwaysPrepared)"/>
@@ -312,7 +312,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="8"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Zephyr_Storm;Arcana_Passive_TwinkleToes_8"/>
                     <attribute id="PassivesRemoved" type="LSString" value="Arcana_Passive_TwinkleToes_4"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
@@ -321,7 +321,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="9"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_EmptyState"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(fc46dcfe-4126-4b55-92ab-87e8fb43e8f9,,,,AlwaysPrepared)"/>
@@ -330,7 +330,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="10"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(87fc92d3-1b5e-4a2e-adf3-816b8cbb511f,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="d75cb44d-bba6-43ad-851f-4497ec526e80"/>
@@ -338,7 +338,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="11"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(f0892650-f4dd-41c1-bbe3-76cd7e361985,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="d75cb44d-bba6-43ad-851f-4497ec526e80"/>
@@ -346,7 +346,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="12"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_TwinkleToes_12;Arcana_Passive_Aspect_Fool_III;Arcana_Passive_Zephyr_Hurricane"/>
                     <attribute id="PassivesRemoved" type="LSString" value="Arcana_Passive_TwinkleToes_8"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
@@ -355,56 +355,56 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="13"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="d75cb44d-bba6-43ad-851f-4497ec526e80"/>
                     <attribute id="UUID" type="guid" value="e6cfeae8-e674-4047-a700-b16aadb04a2e"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="14"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="d75cb44d-bba6-43ad-851f-4497ec526e80"/>
                     <attribute id="UUID" type="guid" value="a5af06d5-7b4e-4d4c-b272-e01d4f5086b2"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="15"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="d75cb44d-bba6-43ad-851f-4497ec526e80"/>
                     <attribute id="UUID" type="guid" value="c63a38be-8cd1-43ba-9df2-cd790e25354b"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="16"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="d75cb44d-bba6-43ad-851f-4497ec526e80"/>
                     <attribute id="UUID" type="guid" value="3afb5634-4289-447a-973a-33fbdcd30d3d"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="17"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="d75cb44d-bba6-43ad-851f-4497ec526e80"/>
                     <attribute id="UUID" type="guid" value="f654f991-a4b7-452b-96b1-57029a496eb6"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="18"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="d75cb44d-bba6-43ad-851f-4497ec526e80"/>
                     <attribute id="UUID" type="guid" value="3cec7224-51fe-4b73-aff8-f0d9e23437d0"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="19"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="d75cb44d-bba6-43ad-851f-4497ec526e80"/>
                     <attribute id="UUID" type="guid" value="916ca4c5-e2fe-49a4-a2b2-b16addc0025e"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="20"/>
-                    <attribute id="Name" type="LSString" value="Unbound"/>
+                    <attribute id="Name" type="LSString" value="Windborn"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="d75cb44d-bba6-43ad-851f-4497ec526e80"/>
                     <attribute id="UUID" type="guid" value="d33bb4ba-8201-4993-a418-8c697850a2a1"/>
@@ -413,7 +413,7 @@
                     <attribute id="Boosts" type="LSString" value="Proficiency(LightArmor);Proficiency(MusicalInstrument);Proficiency(Daggers);Proficiency(LightCrossbows);Proficiency(Quarterstaffs)"/>
                     <attribute id="IsMulticlass" type="bool" value="true"/>
                     <attribute id="Level" type="uint8" value="1"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_TheVeil"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(507f2c2a-ccdd-44f0-bf45-ca3676e1a03f,,,,AlwaysPrepared)"/>
@@ -424,7 +424,7 @@
                     <attribute id="Boosts" type="LSString" value="ProficiencyBonus(SavingThrow,Charisma);ProficiencyBonus(SavingThrow,Intelligence);Proficiency(LightArmor);Proficiency(MusicalInstrument);Proficiency(Daggers);Proficiency(LightCrossbows);Proficiency(Quarterstaffs)"/>
                     <attribute id="IsMulticlass" type="bool" value="false"/>
                     <attribute id="Level" type="uint8" value="1"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_TheVeil"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(1135673f-7380-4c84-b4f6-f35199cdaae9,4);SelectSkillsExpertise(f974ebd6-3725-4b90-bb5c-2b647d41615d,2);SelectEquipment(aab8c5b5-eacf-4867-8e5f-bd4de3a9132e,1,BardInstrument);AddSpells(507f2c2a-ccdd-44f0-bf45-ca3676e1a03f,,,,AlwaysPrepared)"/>
@@ -433,7 +433,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="2"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(0adfec11-637b-4057-9ac7-44ace76631b2,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
@@ -441,7 +441,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="3"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_HighPriestess_I;Arcana_Passive_Aspect_HighPriestess_Awakening"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(f5216d9b-4fed-49f0-b1ea-8a5e2b831b59,,,,AlwaysPrepared)"/>
@@ -450,7 +450,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="4"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(f1031a87-b0a5-418e-b671-4cf7c9b61c35,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
@@ -458,7 +458,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="5"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_TwoTruths"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(9aac7d55-57b7-4942-afb4-1751e506b172,,,,AlwaysPrepared)"/>
@@ -467,7 +467,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="6"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(2c7b0104-de34-44ec-afdd-7f688e49db54,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
@@ -475,7 +475,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="7"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_HighPriestess_II"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
@@ -483,7 +483,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="8"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_VeilCap4"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
@@ -491,7 +491,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="9"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Unveil"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(55ff77d4-6dd9-4cda-8e9b-84ba78cf5a54,,,,AlwaysPrepared)"/>
@@ -500,7 +500,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="10"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(292cab8b-27ad-467c-9a99-2f0b7bddd406,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
@@ -508,7 +508,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="11"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(7134712c-169c-4210-9b13-541e9660392c,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
@@ -516,7 +516,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="12"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_HighPriestess_III;Arcana_Passive_VeilCap5"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
@@ -524,56 +524,56 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="13"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
                     <attribute id="UUID" type="guid" value="04d20a3e-8978-41ce-b277-7f0166f00343"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="14"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
                     <attribute id="UUID" type="guid" value="3086d886-1f7c-4616-aea2-7181695dcc64"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="15"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
                     <attribute id="UUID" type="guid" value="38ddef2d-6c42-41a7-bf45-dc1a42fd9ac9"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="16"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
                     <attribute id="UUID" type="guid" value="f772ae9f-951f-4898-9e17-5456de2e1e76"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="17"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
                     <attribute id="UUID" type="guid" value="678e0915-e01b-46c2-8636-20d3e62ad121"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="18"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
                     <attribute id="UUID" type="guid" value="27451cbd-2035-4412-be37-5a35734ff318"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="19"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
                     <attribute id="UUID" type="guid" value="96337256-b050-43c0-973b-9fbd46858a77"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="20"/>
-                    <attribute id="Name" type="LSString" value="Deceiver"/>
+                    <attribute id="Name" type="LSString" value="Veilwalker"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
                     <attribute id="UUID" type="guid" value="2c4887f9-d4f8-4a95-974c-519643440029"/>
@@ -746,7 +746,7 @@
                     <attribute id="Boosts" type="LSString" value="Proficiency(LightArmor);Proficiency(MediumArmor);Proficiency(HeavyArmor);Proficiency(Shields);Proficiency(LightHammers);Proficiency(Clubs);Proficiency(Maces);Proficiency(Greatclubs);Proficiency(Warhammers);Proficiency(Mauls)"/>
                     <attribute id="IsMulticlass" type="bool" value="true"/>
                     <attribute id="Level" type="uint8" value="1"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(2b712a9e-66d3-45af-bb20-38b750ea651a,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
@@ -756,7 +756,7 @@
                     <attribute id="Boosts" type="LSString" value="ProficiencyBonus(SavingThrow,Constitution);ProficiencyBonus(SavingThrow,Strength);Proficiency(LightArmor);Proficiency(MediumArmor);Proficiency(HeavyArmor);Proficiency(Shields);Proficiency(LightHammers);Proficiency(Clubs);Proficiency(Maces);Proficiency(Greatclubs);Proficiency(Warhammers);Proficiency(Mauls)"/>
                     <attribute id="IsMulticlass" type="bool" value="false"/>
                     <attribute id="Level" type="uint8" value="1"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(41e6f58d-0957-41dd-a6e3-393f7970b46a,4);SelectSkillsExpertise(f974ebd6-3725-4b90-bb5c-2b647d41615d,2);AddSpells(2b712a9e-66d3-45af-bb20-38b750ea651a,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
@@ -764,14 +764,14 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="2"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
                     <attribute id="UUID" type="guid" value="865d042b-5f79-4db9-93ee-e3577e216d81"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="3"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Death_I;Arcana_Passive_Aspect_Death_Awakening"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(49694d21-16e7-4637-a162-1a60bfc31d1b,,,,AlwaysPrepared)"/>
@@ -780,14 +780,14 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="4"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
                     <attribute id="UUID" type="guid" value="1daecba3-6643-45d9-8078-c796bb787182"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="5"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="PassivesAdded" type="LSString" value="ExtraAttack"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(b1299dd4-7dd8-49d4-bfbd-c52260802959,,,,AlwaysPrepared)"/>
@@ -796,14 +796,14 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="6"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
                     <attribute id="UUID" type="guid" value="04235cd0-2232-4920-8531-f4853c65e478"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="7"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Death_II"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(6cc7bce7-943c-4b5c-b4b4-e5144917adf1,,,,AlwaysPrepared)"/>
@@ -812,14 +812,14 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="8"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
                     <attribute id="UUID" type="guid" value="87e6c8e2-8c19-47f6-920f-56884667799f"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="9"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(af1ededf-418f-4a60-9312-aa551b6cdec4,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
@@ -827,14 +827,14 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="10"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
                     <attribute id="UUID" type="guid" value="34688aec-d666-4523-94f2-5e15fca83e6f"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="11"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(b295c7bf-22ba-4876-a273-edc0d7cee239,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
@@ -842,7 +842,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="12"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Death_III"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(a394a4ac-fdc1-474f-ad93-753de30cac15,,,,AlwaysPrepared)"/>
@@ -851,7 +851,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="13"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(8abac308-3262-4ce8-99c2-3d3e9c6ba42e,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
@@ -859,28 +859,28 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="14"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
                     <attribute id="UUID" type="guid" value="d0976032-b635-4504-be57-5804ffaa07ee"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="15"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
                     <attribute id="UUID" type="guid" value="1002d116-02bc-4995-b006-3745d55cab13"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="16"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
                     <attribute id="UUID" type="guid" value="99df3f37-0823-435e-872a-288610e37940"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="17"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="PassivesRemoved" type="LSString" value="Arcana_Passive_Unbroken"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
@@ -888,21 +888,21 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="18"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
                     <attribute id="UUID" type="guid" value="8eaf37af-a4f1-4257-aa3f-e8d54cc47ea9"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="19"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
                     <attribute id="UUID" type="guid" value="243dd08e-902f-469e-93e1-f61d42f3478f"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="20"/>
-                    <attribute id="Name" type="LSString" value="Eternal"/>
+                    <attribute id="Name" type="LSString" value="Palerider"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="b5a43d76-fd80-4c29-b149-7690e1e1e18f"/>
                     <attribute id="UUID" type="guid" value="8ba69d3c-9e0e-4a78-9637-8466e41314d2"/>
@@ -911,7 +911,7 @@
                     <attribute id="Boosts" type="LSString" value="Proficiency(LightArmor);Proficiency(Daggers);Proficiency(Quarterstaffs);Proficiency(LightCrossbows);Proficiency(Darts)"/>
                     <attribute id="IsMulticlass" type="bool" value="true"/>
                     <attribute id="Level" type="uint8" value="1"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_EmotionalAlchemy;Arcana_Passive_EmpathicSight;Arcana_Passive_Overload"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(05269c79-116f-2b07-6dc1-deeefddc7ae4,,,,AlwaysPrepared)"/>
@@ -922,7 +922,7 @@
                     <attribute id="Boosts" type="LSString" value="ProficiencyBonus(SavingThrow,Wisdom);ProficiencyBonus(SavingThrow,Charisma);Proficiency(LightArmor);Proficiency(Daggers);Proficiency(Quarterstaffs);Proficiency(LightCrossbows);Proficiency(Darts)"/>
                     <attribute id="IsMulticlass" type="bool" value="false"/>
                     <attribute id="Level" type="uint8" value="1"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_EmotionalAlchemy;Arcana_Passive_EmpathicSight;Arcana_Passive_Overload"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(df806fc1-79b4-7328-9e05-8726e513d941,4);SelectSkillsExpertise(f974ebd6-3725-4b90-bb5c-2b647d41615d,2);AddSpells(05269c79-116f-2b07-6dc1-deeefddc7ae4,,,,AlwaysPrepared)"/>
@@ -931,7 +931,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="2"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(74e89dac-4330-83f6-cf7b-881854bd4663,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
@@ -939,7 +939,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="3"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Temperance_I;Arcana_Passive_Aspect_Temperance_Awakening;Arcana_Passive_Opposites"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
@@ -947,14 +947,14 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="4"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="dd0d6498-33d6-b008-0817-00b08dd3b514"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="5"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_DeeperFeelings_5"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
@@ -962,7 +962,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="6"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_ComplexFeelings"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
@@ -970,7 +970,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="7"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Overwhelm;Arcana_Passive_Aspect_Temperance_II"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
@@ -978,14 +978,14 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="8"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="5b746dab-5b89-1f26-b215-b742925f31a2"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="9"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_MixedFeelings;Arcana_Passive_DeeperFeelings_9"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(f015022c-43e0-42f3-8f0a-0ab542e8641d,,,,AlwaysPrepared)"/>
@@ -994,7 +994,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="10"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(e9fb9260-2979-4c45-b326-59886e342963,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
@@ -1002,7 +1002,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="11"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(e7063c7e-67e5-4887-8f3a-8ed09a03340f,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
@@ -1010,7 +1010,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="12"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Temperance_III"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
@@ -1018,56 +1018,56 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="13"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="cac2246f-4121-5b68-9774-4ac329ebf2fc"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="14"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="ce6328c1-9553-ccb7-ac83-8d73ca5ce4e1"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="15"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="3edb6553-9dfe-eaa6-7a12-7c6e2c84ed2d"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="16"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="a317404b-eea9-472f-3922-85b3ca469abf"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="17"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="57193343-e14f-10df-4335-d5fa0ceec274"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="18"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="67e0ab92-f1bb-702e-bf29-3cc685844558"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="19"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="e136a5ea-90c7-f0a0-7637-528581a14860"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="20"/>
-                    <attribute id="Name" type="LSString" value="Resonant"/>
+                    <attribute id="Name" type="LSString" value="Heartsong"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="d1a9d96e-097c-c2c9-b47b-6a718742c69d"/>
@@ -1187,7 +1187,7 @@
                 <node id="Progression">
                     <attribute id="Boosts" type="LSString" value="ProficiencyBonus(SavingThrow,Wisdom);ProficiencyBonus(SavingThrow,Charisma);Proficiency(LightArmor);Proficiency(Daggers);Proficiency(Quarterstaffs);Proficiency(LightCrossbows);Proficiency(Darts)"/>
                     <attribute id="Level" type="uint8" value="1"/>
-                    <attribute id="Name" type="LSString" value="Titan"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_EmotionalAlchemy;Arcana_Passive_EmpathicSight"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(df806fc1-79b4-7328-9e05-8726e513d941,4);SelectSkillsExpertise(f974ebd6-3725-4b90-bb5c-2b647d41615d,2);AddSpells(05269c79-116f-2b07-6dc1-deeefddc7ae4,,,,AlwaysPrepared)"/>
@@ -1196,77 +1196,77 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="2"/>
-                    <attribute id="Name" type="LSString" value="Titan"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="83679378-c3e6-4ede-9744-173948546521"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="3"/>
-                    <attribute id="Name" type="LSString" value="Titan"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="6a111a52-6d7d-4feb-8126-d2bd5912632b"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="4"/>
-                    <attribute id="Name" type="LSString" value="Titan"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="0ebe88c4-5b67-47f3-b021-44d5e33e5cf3"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="5"/>
-                    <attribute id="Name" type="LSString" value="Titan"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="ddb7fb94-c920-4cd7-98cc-17dc41937671"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="6"/>
-                    <attribute id="Name" type="LSString" value="Titan"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="a56375fc-ee2d-4c45-a306-075dce002e35"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="7"/>
-                    <attribute id="Name" type="LSString" value="Titan"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="aa147b56-0951-42f4-9b6b-ba0cf068a00b"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="8"/>
-                    <attribute id="Name" type="LSString" value="Titan"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="e89563d8-a114-4b2d-81d9-258148660e64"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="9"/>
-                    <attribute id="Name" type="LSString" value="Titan"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="ebb18e73-5433-4341-8c15-40eb63acd909"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="10"/>
-                    <attribute id="Name" type="LSString" value="Titan"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="c1f3932a-82e3-4710-9aa0-22f416ea2d3e"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="11"/>
-                    <attribute id="Name" type="LSString" value="Titan"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="7b677d30-704e-4d38-bea0-b1563c1ab96c"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="12"/>
-                    <attribute id="Name" type="LSString" value="Titan"/>
+                    <attribute id="Name" type="LSString" value="Lionheart"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
                     <attribute id="UUID" type="guid" value="85818201-d580-4c98-b8d5-75e277225200"/>

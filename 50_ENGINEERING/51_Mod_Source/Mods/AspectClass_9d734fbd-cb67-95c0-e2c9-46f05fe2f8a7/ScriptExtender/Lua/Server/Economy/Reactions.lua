@@ -49,7 +49,7 @@ function R.Sync(char, st, keepCharges)
     for id, r in pairs(D.reactions) do
         local n = st.combat and copies(st, id) or 0
         -- a character that never had the card has nothing to switch off, and may not even own the
-        -- resource (a Deceiver has no ArcanaReactGaleDeflection)
+        -- resource (a Veilwalker has no ArcanaReactGaleDeflection)
         if n > 0 or (st.list or {})[id] then
             local ready = R.io.hasStatus(char, r.ready)
             if n > 0 and not ready then

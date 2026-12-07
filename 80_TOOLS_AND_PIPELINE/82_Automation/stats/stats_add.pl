@@ -10,7 +10,7 @@
 # Formato do patch (LF):
 #   # comentario
 #   @file Status_BOOST          arquivo Public (sem .txt) das entradas seguintes
-#   @section UNBOUND STATUS     divisoria sob a qual entradas NOVAS entram ("-" = fim do arquivo)
+#   @section WINDBORN STATUS     divisoria sob a qual entradas NOVAS entram ("-" = fim do arquivo)
 #   @remove NOME                apaga a entrada dos dois lados (aviso se nao existir)
 #   @set NOME CAMPO VALOR...    troca ou acrescenta um campo de uma entrada existente
 #   @loca CHAVE Texto...        string em ingles. CHAVE livre = handle novo e deterministico;

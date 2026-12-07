@@ -33,13 +33,13 @@ No one on the wheel controls it. The Kingmaker reads the card literally.
   mort, vive le roi"* (*Succession*).
 - **Science:** phase in a cycle — keeping the party and the enemies in anti-phase is the puzzle.
 - **Fiction:** the Small Council of *A Song of Ice and Fire* (the Court); DIO, Faceless Void, Bard (*The Wheel Stops*).
-- **Aspect:** Anticipation — every position says what comes next. The Resonant's *Weave Surge: Anticipation* is the same
+- **Aspect:** Anticipation — every position says what comes next. The Heartsong's *Weave Surge: Anticipation* is the same
   emotion for one turn; the overlap is deliberate.
 
 ## Vocabulary
 Use: **the Wheel, on the Wheel, turn, position, rise, reign, fall, crown, uncrown, cast down, thread, cut, Crossing,
 Hubris, King, Regent, Court, office, appoint, shears, sever** (*Swift Shears*, *Severance*: Atropos' tools, SP118–SP119).
-Never: **Spinner** (the retired working name), **Hand of the King** (it is *King's Hand*, SP101), the work-specific
+Never: **Kingmaker** (the retired working name), **Hand of the King** (it is *King's Hand*, SP101), the work-specific
 Small Council titles replaced by SP101, **Cast Down / Crown / Nudge** as card names (renamed SP102).
 Lowercase *wheel* only inside "Fortune's wheel"; the mechanic is always **the Wheel**.
 

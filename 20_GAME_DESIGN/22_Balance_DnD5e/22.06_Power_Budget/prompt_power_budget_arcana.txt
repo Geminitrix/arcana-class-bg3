@@ -175,10 +175,10 @@ BLOCO ARCANA (variáveis específicas do meu mod)
 ==================================================
 
 Contexto: "The Arcana" é uma classe custom de BG3, temática da Trama/Mystra e dos Arcanos Maiores (sem citar tarô diretamente). Classe base com núcleo de Adivinhação (Portent no nível 2, Expert Divination no nível 4). Quatro subclasses, cada uma com seu atributo de conjuração:
-- Deceiver (CAR) — ilusão, charme, cópias (Faceless: Copy, Mirrored Self/Spell, Hollow Image, Mental Prison, Hostile Takeover, Terrify)
+- Veilwalker (CAR) — ilusão, charme, cópias (Faceless: Copy, Mirrored Self/Spell, Hollow Image, Mental Prison, Hostile Takeover, Terrify)
 - Starchild (SAB) — evocação, cura e radiante (Starcall, Star Radiance, Astral Fortitude, Lunar Aegis, Stellar Grace, Cosmic Omen, Lunar Wisp)
-- Unbound (DES) — monge arcano, mobilidade e ataques desarmados (Flow State, Storm Fists, Evasive Flow, Deflect Missiles, Momentum, Eye of the Storm, Empty State)
-- Eternal (CON) — necromancia, sangue e tanque corpo a corpo (Death's Grasp, Transfusion, Hemoplague, Hemorrhage, Realm of Death, Immortal Blood, Unbroken, Extra Attack no 5)
+- Windborn (DES) — monge arcano, mobilidade e ataques desarmados (Flow State, Storm Fists, Evasive Flow, Deflect Missiles, Momentum, Eye of the Storm, Empty State)
+- Palerider (CON) — necromancia, sangue e tanque corpo a corpo (Death's Grasp, Transfusion, Hemoplague, Hemorrhage, Realm of Death, Immortal Blood, Unbroken, Extra Attack no 5)
 
 Restrição de implementação: o mod precisa ser compatível com console, então nada de Script Extender. Marque qualquer ideia que dependa dele como inviável.
 
@@ -203,8 +203,8 @@ A2. Arcane Shards (recurso secundário, só em combate)
 Peça: valor de 1 Shard; ritmo esperado de geração por turno (depende do nível médio das magias lançadas); em que turno do combate cada EX fica disponível; se o fato de zerar ao fim do combate justifica um desconto no custo; e o risco de loop (magia gera Shard → EX forte → mais magias).
 
 A3. Outras cargas e limitadores da classe
-- GaleDeflectMissiles_Charge (Unbound): recarrega no descanso curto
-- HollowImage_Charge (Deceiver): recarrega por turno
+- GaleDeflectMissiles_Charge (Windborn): recarrega no descanso curto
+- HollowImage_Charge (Veilwalker): recarrega por turno
 - Portent (dados pré-rolados) e Expert Divination (recuperação ao gastar slot/carta, conferir comportamento no mod)
 - Cosmic Omen (Starchild), recarga no descanso
 - Status "usado" que limita 1x por descanso longo (ex.: ARCANE_MASTERY_USED)
@@ -220,7 +220,7 @@ Regras a incluir no esquema:
 - Valor da versatilidade (mais escolhas = mais poder e mais adaptação)
 
 A5. Afinidade de Escola
-Cada subclasse tem uma escola fixa (Deceiver = Ilusão, Starchild = Evocação, Unbound = Transmutação, Eternal = Necromancia) e a classe base escolhe 1 escola extra (Abjuração, Conjuração ou Encantamento). Bônus em avaliação: (A) −1 carta no custo, mínimo 1; ou (B) +1 na CD e no ataque mágico. Compare as duas opções em pontos por dia.
+Cada subclasse tem uma escola fixa (Veilwalker = Ilusão, Starchild = Evocação, Windborn = Transmutação, Palerider = Necromancia) e a classe base escolhe 1 escola extra (Abjuração, Conjuração ou Encantamento). Bônus em avaliação: (A) −1 carta no custo, mínimo 1; ou (B) +1 na CD e no ataque mágico. Compare as duas opções em pontos por dia.
 
 A6. Efeitos customizados do mod que precisam de peso
 Sete Estrelas (7 projéteis de 1d4 força que nunca erram, cada um com um efeito de escola), Glifos com efeito extra (−2 CA, gelo, Queimando, salto de relâmpago, empurrão, Off Balance, Enraizado, Marcado, Farol), Rasgo na Trama (zona anti-magia), Eco de Magia (50% do dano no próximo turno), Pressentimento, Fio do Destino, Destino Selado, Roda da Fortuna, Déjà Vu, Retroceder, Pausa, Fogo Prateado.

@@ -94,7 +94,7 @@ That's the short version. Check the [b]Change Logs[/b] tab for the complete brea
 [center][font=serif][i]Each subclass has a different relationship with fate — and a completely different set of hands.[/i][/font][/center]
 [center][font=serif]✦  ✦  ✦[/font][/center]
 [line]
-[center][font=serif][size=5][color=#f83fa5][b]🪞 THE DECEIVER[/b][/color][/size][/font][/center]
+[center][font=serif][size=5][color=#f83fa5][b]🪞 THE VEILWALKER[/b][/color][/size][/font][/center]
 [center][font=serif][size=2][color=#f83fa5]III · THE EMPRESS[/color][/size][/font][/center]
 [quote][i][font=serif]"We are the shadow behind every decision, wearing faces the world never questions."[/font][/i][/quote]
 [center][font=serif][color=#f83fa5][b]CHARISMA  ✦  CONTROL & ILLUSION  ✦  LIGHT ARMOUR, DAGGERS, CROSSBOWS, INSTRUMENTS[/b][/color][/font][/center]
@@ -120,7 +120,7 @@ That's the short version. Check the [b]Change Logs[/b] tab for the complete brea
 [td][font=serif][color=#f83fa5]★[/color][color=#55585f]☆☆☆☆[/color][/font][/td]
 [/tr]
 [/table]
-[font=serif]The Deceiver doesn't beat the room — it rewrites who was in it. You mark targets with a [b]Sigil[/b] that makes every following Arcane spell hit harder, then take enemies off the board one mind at a time. [b]Telepathy[/b] from Level 1 means you are reading the table before anyone else has picked up their cards.[/font]
+[font=serif]The Veilwalker doesn't beat the room — it rewrites who was in it. You mark targets with a [b]Sigil[/b] that makes every following Arcane spell hit harder, then take enemies off the board one mind at a time. [b]Telepathy[/b] from Level 1 means you are reading the table before anyone else has picked up their cards.[/font]
 
 [font=serif][b]Level 1[/b][/font]
 [list]
@@ -264,7 +264,7 @@ That's the short version. Check the [b]Change Logs[/b] tab for the complete brea
 [color=#79baf8][font=serif][b]FANTASY[/b][/font][/color][font=serif]  A healer whose magic is starlight given purpose.[/font]
 [font=serif][color=#79baf8][b]DIALOGUE TAG[/b][/color]  [b]Druid[/b] — nature and the cosmos respond to you.[/font]
 [line]
-[center][font=serif][size=5][color=#f2c939][b]🍃 THE UNBOUND[/b][/color][/size][/font][/center]
+[center][font=serif][size=5][color=#f2c939][b]🍃 THE WINDBORN[/b][/color][/size][/font][/center]
 [center][font=serif][size=2][color=#f2c939]0 · THE FOOL[/color][/size][/font][/center]
 [quote][i][font=serif]"We move with the wandering wind, never bound to any path, free beneath the open sky."[/font][/i][/quote]
 [center][font=serif][color=#f2c939][b]DEXTERITY  ✦  UNARMED & MOBILITY  ✦  NO ARMOUR — AND THAT IS THE POINT[/b][/color][/font][/center]
@@ -352,7 +352,7 @@ That's the short version. Check the [b]Change Logs[/b] tab for the complete brea
 [font=serif][color=#f2c939][b]FANTASY[/b][/color]  Weightless, fast, and always exactly where you need to be.[/font]
 [font=serif][color=#f2c939][b]DIALOGUE TAG[/b][/color]  [b]Monk[/b] — true discipline of the body.[/font]
 [line]
-[center][font=serif][size=5][color=#5dbc74][b]💀 THE ETERNAL[/b][/color][/size][/font][/center]
+[center][font=serif][size=5][color=#5dbc74][b]💀 THE PALERIDER[/b][/color][/size][/font][/center]
 [center][font=serif][size=2][color=#5dbc74]XIII · DEATH[/color][/size][/font][/center]
 [quote][i][font=serif]"We stand unbroken before the endless cycle, enduring where others fade."[/font][/i][/quote]
 [center][font=serif][color=#5dbc74][b]CONSTITUTION  ✦  NECROMANTIC FRONTLINE  ✦  HEAVY ARMOUR, SHIELDS, MAULS AND WARHAMMERS[/b][/color][/font][/center]
@@ -378,7 +378,7 @@ That's the short version. Check the [b]Change Logs[/b] tab for the complete brea
 [td][font=serif][color=#5dbc74]★[/color][color=#55585f]☆☆☆☆[/color][/font][/td]
 [/tr]
 [/table]
-[font=serif]The only Arcana that casts off [b]Constitution[/b] — every point of it makes you both harder to kill and better at killing. The Eternal gets [b]Extra Attack[/b] at Level 5 and spends the rest of the game converting its own health total into a weapon.[/font]
+[font=serif]The only Arcana that casts off [b]Constitution[/b] — every point of it makes you both harder to kill and better at killing. The Palerider gets [b]Extra Attack[/b] at Level 5 and spends the rest of the game converting its own health total into a weapon.[/font]
 
 [font=serif][b]Level 1[/b][/font]
 [list]
@@ -400,7 +400,7 @@ That's the short version. Check the [b]Change Logs[/b] tab for the complete brea
 [list]
 [*][font=serif][b]Death Ward[/b] (2 Cards, once per short rest) — Protect a creature from death; the next time damage would drop it to 0 hit points, it stays conscious with 1 instead.[/font][/*]
 [*][font=serif][b]Extra Attack[/b] (Passive) — Attack twice, instead of once, whenever you take the Attack action.[/font][/*]
-[*][font=serif][b]Inescapable Destruction[/b] (Passive) — A vanilla passive granted to the Eternal at this level.[/font][/*]
+[*][font=serif][b]Inescapable Destruction[/b] (Passive) — A vanilla passive granted to the Palerider at this level.[/font][/*]
 [/list]
 
 [font=serif][b]Level 7[/b][/font]
@@ -418,7 +418,7 @@ That's the short version. Check the [b]Change Logs[/b] tab for the complete brea
 [font=serif][b]Level 11[/b][/font]
 [list]
 [*][font=serif][b]Hemorrhage[/b] (4 Cards) — Sculpt a sphere of entropic energy that devastates the area, inflicting Hemorrhage and Gaping Wounds for 2 turns.[/font][/*]
-[*][font=serif][b]Inured to Undeath[/b] (Passive) — A vanilla passive granted to the Eternal at this level.[/font][/*]
+[*][font=serif][b]Inured to Undeath[/b] (Passive) — A vanilla passive granted to the Palerider at this level.[/font][/*]
 [/list]
 
 [font=serif][b]Level 12[/b][/font]
@@ -451,7 +451,7 @@ That's the short version. Check the [b]Change Logs[/b] tab for the complete brea
 [line]
 [center][font=serif][size=5][color=#c579d9][b]PLANNED CONTENT[/b][/color][/size][/font][/center]
 [list]
-[*][font=serif]New subclass: [b]The Titan[/b].[/font][/*]
+[*][font=serif]New subclass: [b]The Lionheart[/b].[/font][/*]
 [*][font=serif]New progression system: [b]Boons[/b].[/font][/*]
 [*][font=serif]Unique equipment sets tied to each Arcana path.[/font][/*]
 [*][font=serif]New abilities, ongoing balance passes, and gameplay improvements.[/font][/*]
@@ -467,7 +467,7 @@ Boons are a future progression system designed to reward exploration, difficult 
 [font=serif]No. Everything through Level 12 is the complete, core experience of the mod. From Level 13 onward, what you gain are exclusive, empowered versions of abilities you already received earlier — a bonus layer for long campaigns, not a requirement.[/font]
 
 [font=serif][color=#c579d9][b]Is Arcana compatible with Level 20 mods?[/b][/color][/font]
-[font=serif][b]Yes — properly, and there's real content to back it up.[/b] Every damage die, heal, unarmed strike (for The Unbound) and scaling value in the class has a hand-written entry for all 20 levels, and from Level 13 onward you gain new Arcana-wide passives plus an empowered version of your subclass's signature ability. You gain feats at 4th, 8th and 12th level by default, or install one of the optional Feat Every Level / Feat Every 2 Levels add-ons to change the pace.[/font]
+[font=serif][b]Yes — properly, and there's real content to back it up.[/b] Every damage die, heal, unarmed strike (for The Windborn) and scaling value in the class has a hand-written entry for all 20 levels, and from Level 13 onward you gain new Arcana-wide passives plus an empowered version of your subclass's signature ability. You gain feats at 4th, 8th and 12th level by default, or install one of the optional Feat Every Level / Feat Every 2 Levels add-ons to change the pace.[/font]
 
 [font=serif][color=#c579d9][b]Do I have to wait until Level 3 to pick a subclass?[/b][/color][/font]
 [font=serif]No. You choose your path in [b]character creation[/b], and each one starts with its own outfit, proficiencies, saving throws and abilities.[/font]
@@ -476,7 +476,7 @@ Boons are a future progression system designed to reward exploration, difficult 
 [font=serif]No. Arcana uses [b]Arcane Cards[/b], a single pooled resource that refreshes on Long Rest and can be partly recovered with Arcane Recovery.[/font]
 
 [font=serif][color=#c579d9][b]Do the subclasses have unique Dialogue Tags?[/b][/color][/font]
-[font=serif][b]Yes.[/b] Deceiver reacts as a Bard, Starchild as a Druid, Unbound as a Monk, and Eternal as a Paladin — chosen to match each identity for roleplay immersion.[/font]
+[font=serif][b]Yes.[/b] Veilwalker reacts as a Bard, Starchild as a Druid, Windborn as a Monk, and Palerider as a Paladin — chosen to match each identity for roleplay immersion.[/font]
 
 [font=serif][color=#c579d9][b]Can I multiclass into Arcana?[/b][/color][/font]
 [font=serif]Yes, you can multiclass into it. It just isn't designed for that — Arcana was built as a complete class with its own beginning, middle and endgame. That said, you're free to build however you like.[/font]

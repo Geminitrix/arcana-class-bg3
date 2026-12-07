@@ -7,8 +7,8 @@ reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0
 
 # 21.03 · Progression — The Lionheart (levels 1–12)
 
-What each level grants on top of the base class, **as designed** (work flow stage 3, not built: the game's *Titan*
-progression `7643bf5a` still holds the Resonant's level-1 kit as a placeholder). Numbers: `25` after the balance pass;
+What each level grants on top of the base class, **as designed** (work flow stage 3, not built: the game's *Lionheart*
+progression `7643bf5a` still holds the Heartsong's level-1 kit as a placeholder). Numbers: `25` after the balance pass;
 sheets: `23.02_Spell_Sheets/Lionheart/`.
 
 | Level | Passives and rules | Cards | Why here |

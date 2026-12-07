@@ -59,7 +59,7 @@ Energia disponível em cada turno do personagem, por faixa de nível (detalhes e
 | `ArcanaThread` | **criado** em 2026-09-17 (`d6f4f7d5-b4b2-453c-b1bb-35b67d2d1547`) | energia de combate. `ReplenishType` = `Never` (o Lua controla). Máximo 6, dado pela progressão. Nome no jogo: **Threads** |
 | `ArcanaNotInHand` | já existe (`MaxValue 0`) | recurso impagável do bloqueio; tooltip "Not in Hand" |
 | `ArcanaSpellSlot` | já existe (`ShortRest`, **`MaxLevel 9`**) | Woven Spell Slots, fora de combate e na edição console |
-| `DeceiverDeck` / `StarchildDeck` / `UnboundDeck` / `EternalDeck` | já existem | recursos de subclasse — **fora do escopo** deste spec |
+| `VeilwalkerDeck` / `StarchildDeck` / `WindbornDeck` / `PaleriderDeck` | já existem | recursos de subclasse — **fora do escopo** deste spec |
 
 O `ArcanaThread` foi escrito direto no `.tbl` e no `.lsx`, com o texto em `english.xml` (plano, Task 11). Falta o autor fazer *Reload Stats* e salvar no Toolkit.
 
@@ -75,7 +75,7 @@ O `ArcanaThread` foi escrito direto no `.tbl` e no `.lsx`, com o texto em `engli
 | `Arcana_Card_Ability_` | **entra no deck** (carta flex). Custa Threads pelo nível da magia; o slot é substituído por 0 | livre; o custo em `ArcanaSpellSlot` existe só para o brilho e ela se comporta como Ritual | ⏳ o Lua ainda a trata como "nunca tocada" (comportamento antigo do `Ability_`); a lógica flex vem no plano de mecânicas |
 | `Arcana_Card_Passive_` | entra no deck; ao ser jogada só liga uma passiva exclusiva de combate, removida quando o combate termina. As cartas de ativação de reação são deste tipo (o papel de "reação" fica nos dados do `CardDB`) | — | ⏳ não existe ainda |
 | `Arcana_Card_Landmark_` | entra no deck; só cria um landmark no terreno | — | ⏳ futuro |
-| qualquer outra (vanilla, `Deceiver_Clone_`, helpers) | ignorada | ignorada | — |
+| qualquer outra (vanilla, `Veilwalker_Clone_`, helpers) | ignorada | ignorada | — |
 
 O pool é **derivado do grimório** (`SpellBook`). Uma magia `Arcana_Card_Spell_` concedida temporariamente (por `AddSpell`) não entra na lista persistente: só entram as que o `CardDB` não marca como `conjuredOnly`.
 
@@ -212,7 +212,7 @@ GLOW  = UnlockSpellVariant(SpellId('<id>'),ModifyUseCosts(Replace,ArcanaSpellSlo
 
 ```lua
 ["Target_Arcana_Card_Distortion"] = {
-  aspect   = "Deceiver",          -- Mystra | Deceiver | Starchild | Unbound | Eternal
+  aspect   = "Veilwalker",          -- Mystra | Veilwalker | Starchild | Windborn | Palerider
   cost     = 2,                   -- Threads
   keywords = { Fated=false, Unique=false, Fleeting=false },
   conjures = { { id="Shout_Arcana_Token_Withdraw", lasts=2 },
@@ -298,7 +298,7 @@ A lógica pura tem 80 testes automáticos, que rodam fora do jogo (Lua 5.4) e de
 8. Reweave: aparece só no turno 1 e troca a mão.
 9. Fated, Fleeting, Unique e Tangle com cartas DEBUG.
 10. Fim do combate libera tudo; save/load no meio do combate; `reset` não duplica.
-11. Clone do Deceiver **não** recebe deck (checa `IsPlayer`, a tag `ARCANA` e o sufixo de summon).
+11. Clone do Veilwalker **não** recebe deck (checa `IsPlayer`, a tag `ARCANA` e o sufixo de summon).
 
 ## 14. Fora do escopo
 

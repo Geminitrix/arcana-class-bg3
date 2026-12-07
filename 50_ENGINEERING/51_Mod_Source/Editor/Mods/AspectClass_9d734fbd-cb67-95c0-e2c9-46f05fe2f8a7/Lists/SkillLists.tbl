@@ -25,7 +25,7 @@
     <stat_object color="#FF2F4F4F" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="41e6f58d-0957-41dd-a6e3-393f7970b46a" />
-        <field name="Name" type="NameTableFieldDefinition" value="The Eternal Skill List" />
+        <field name="Name" type="NameTableFieldDefinition" value="The Palerider Skill List" />
         <field name="Skills" type="StringTableFieldDefinition" value="Athletics, Intimidation, Medicine, History, Nature, Arcana, Religion, Survival" />
       </fields>
     </stat_object>

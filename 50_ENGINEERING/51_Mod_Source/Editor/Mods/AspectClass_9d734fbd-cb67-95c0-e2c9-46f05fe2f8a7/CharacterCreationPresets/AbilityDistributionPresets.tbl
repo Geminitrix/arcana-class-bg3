@@ -12,7 +12,7 @@
         <field name="Intelligence" type="IntegerTableFieldDefinition" value="15" />
         <field name="Wisdom" type="IntegerTableFieldDefinition" value="10" />
         <field name="Charisma" type="IntegerTableFieldDefinition" value="15" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="Deceiver INT / CHA" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="Veilwalker INT / CHA" />
       </fields>
     </stat_object>
     <stat_object color="#FF6495ED" is_substat="false">
@@ -40,7 +40,7 @@
         <field name="Intelligence" type="IntegerTableFieldDefinition" value="15" />
         <field name="Wisdom" type="IntegerTableFieldDefinition" value="10" />
         <field name="Charisma" type="IntegerTableFieldDefinition" value="10" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="Unbound INT / DEX" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="Windborn INT / DEX" />
       </fields>
     </stat_object>
     <stat_object color="#FF6B8E23" is_substat="false">
@@ -54,7 +54,7 @@
         <field name="Intelligence" type="IntegerTableFieldDefinition" value="15" />
         <field name="Wisdom" type="IntegerTableFieldDefinition" value="10" />
         <field name="Charisma" type="IntegerTableFieldDefinition" value="10" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="Eternal INT / CON" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="Palerider INT / CON" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
@@ -68,7 +68,7 @@
         <field name="Intelligence" type="IntegerTableFieldDefinition" value="15" />
         <field name="Wisdom" type="IntegerTableFieldDefinition" value="15" />
         <field name="Charisma" type="IntegerTableFieldDefinition" value="13" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="Resonant INT / WIS" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="Heartsong INT / WIS" />
       </fields>
     </stat_object>
     <stat_object color="#FF66CDAA" is_substat="false">
@@ -96,7 +96,7 @@
         <field name="Intelligence" type="IntegerTableFieldDefinition" value="10" />
         <field name="Wisdom" type="IntegerTableFieldDefinition" value="10" />
         <field name="Charisma" type="IntegerTableFieldDefinition" value="8" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="TITAN STR / DEX" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="LIONHEART STR / DEX" />
       </fields>
     </stat_object>
   </stat_objects>

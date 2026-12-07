@@ -1,0 +1,65 @@
+{
+   "before" : [
+      "ARC-0038 is applied and the Story is compiled: `log.txt` ends with `0 error(s)`.",
+      "One character per subclass (Veilwalker, Starchild, Windborn, Palerider, Heartsong, Kingmaker) at level 12, a fight"
+   ],
+   "sessions" : [
+      {
+         "id" : "ANY",
+         "name" : "Any level — full run",
+         "setup" : "Each subclass at level 12; a fight with three or more enemies.",
+         "tests" : [
+            {
+               "expected" : "It ends with `0 error(s)`; the goal list shows no `Deceiver`, `Unbound`, `Eternal` or `Resonant`",
+               "fails" : "Any error, or a goal is missing",
+               "id" : "A.1",
+               "rule" : "ARC-0038 (16 goals renamed, e.g. `ARCANA_Veilwalker_TheVeil`, `ARCANA_Heartsong_Grudge`)",
+               "steps" : "Compile in the Story Editor; open `Mods/AspectClass_…/Story/log.txt`",
+               "title" : "The Story compiles clean"
+            },
+            {
+               "expected" : "Blocks in this order: DEBUG, ARCANA, VEILWALKER, STARCHILD, WINDBORN, PALERIDER, HEARTSONG, KINGMAKER (LIONHEART when it has entries); each subclass's Awakening (Awakening, I, II, III) at the end of its own block, no AWAKEN block at the end; the Heartsong's reactions On Guard and Shoulder to Shoulder under HEARTSONG",
+               "fails" : "An entry vanished, a block has an old name, or `New_Stat` appears after an entry",
+               "id" : "A.2",
+               "rule" : "`sort_stats.pl` v3 (ARC-0038)",
+               "steps" : "Open the Toolkit; in the Stats Editor look at Spell_Target, Spell_Shout, Passive, Interrupt and Status_BOOST",
+               "title" : "The Toolkit shows one block per subclass"
+            },
+            {
+               "expected" : "Every subclass shows its name, description and icon (The Palerider, The Heartsong, The Lionheart…); the hotbar shows the class icon",
+               "fails" : "A blank name, a handle, a missing or default icon",
+               "id" : "A.3",
+               "rule" : "ClassDescriptions, Progressions and `ClassIcons/<Name>.DDS` renamed together",
+               "steps" : "Create an Arcana character; open the subclass list; hover each subclass; pick the Lionheart and look at its icon; in game, look at the class icon on the hotbar",
+               "title" : "Character creation: names and icons"
+            },
+            {
+               "expected" : "Every test passes; the opening hand is 4 and every card in hand casts",
+               "fails" : "A test fails, a Lua error shows while loading, or a card in hand is locked",
+               "id" : "A.4",
+               "rule" : "Lua and CardDB use the new words (`ARCANA_Veilwalker_*` goals, `Veilwalker` ids)",
+               "steps" : "In the Script Extender console, type `!arcanatest`; then start a fight with each subclass and cast the cards drawn for two turns",
+               "title" : "The Lua tests pass and the deck draws"
+            },
+            {
+               "expected" : "Every feature works as before; the statuses show their names and icons",
+               "fails" : "A feature does nothing, or a status shows a handle or no icon",
+               "id" : "A.5",
+               "rule" : "renamed statuses and goals (`PALERIDER_*`, `HEARTSONG_*`, `ARCANA_Veilwalker_*`, `ARCANA_Windborn_*`)",
+               "steps" : "Veilwalker: create Doubles and apply Doubt. Windborn: touch an enemy and use Aeolus' Bag. Palerider: lose HP and watch the Final Toll. Heartsong: cast a Weave Surge and fill the Overload meter. Kingmaker: appoint a courtier",
+               "title" : "Subclass features fire"
+            },
+            {
+               "expected" : "English texts say Veilwalker, Windborn, Palerider, Heartsong, Lionheart; no handle or blank",
+               "fails" : "An old name shows in English, or a text is blank",
+               "id" : "A.6",
+               "rule" : "English loca swapped (handles kept); translations follow in the localization pass",
+               "steps" : "Hover the tooltips of a card per subclass, the Aspect Awakening passive, and the subclass panel line",
+               "title" : "Texts"
+            }
+         ]
+      }
+   ],
+   "ticket" : "ARC-0038",
+   "title" : "The Arcana — subclass names everywhere and the Toolkit order (any level)"
+}

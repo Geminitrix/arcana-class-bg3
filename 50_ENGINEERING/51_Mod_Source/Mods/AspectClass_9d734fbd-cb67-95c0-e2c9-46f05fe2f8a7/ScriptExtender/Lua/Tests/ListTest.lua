@@ -21,7 +21,7 @@ end
 return {
     name = "List",
     cases = {
-        -- ARC-0017 R55: Weave Surge holds 3 copies per emotion the Resonant knows (an exception, this card only)
+        -- ARC-0017 R55: Weave Surge holds 3 copies per emotion the Heartsong knows (an exception, this card only)
         ["Weave Surge: 3 copies per emotion known, by level"] = function()
             local WS = "Target_Arcana_Drawn_Gen_WeaveSurge"
             T.eq(L.MaxCopies(WS, 1), 9)

@@ -26,7 +26,7 @@ class is the **Aspect of Mystra**.
 |---|---|
 | Hit points | **10** at level 1, **+6** per level (d10 curve, like Fighter/Paladin/Ranger) |
 | Primary / spellcasting ability | **Intelligence** for every subclass (set on the base class) |
-| Secondary ability | Set by the subclass: Unbound DEX · Deceiver CHA · Starchild WIS · Eternal CON |
+| Secondary ability | Set by the subclass: Windborn DEX · Veilwalker CHA · Starchild WIS · Palerider CON |
 | Subclass | Chosen at **level 1** |
 | Proficiencies | **None** from the base class — armour, weapons and saving throws all come from the subclass |
 | Skills | From the subclass list: **4 skills + 2 Expertise** at level 1 |
@@ -93,7 +93,7 @@ except **Weaver Hand: Guide**, a *ritual utility*: it has a slot cost so it can 
 | **Third Eye: Projection** | 10 | 4 · Conjuration | Long Rest · Concentration | Project an invisible magical eye to scout ahead |
 | **Arcane Gate** | 12 | 6 · Conjuration | Long Rest · Concentration | Two linked teleportation portals |
 
-Deceiver and Eternal add their own subclass utilities (Faceless, Friends, Dead Whispers).
+Veilwalker and Palerider add their own subclass utilities (Faceless, Friends, Dead Whispers).
 
 ---
 
@@ -143,7 +143,7 @@ spells re-themed as the Weave shaped into a hand. Every name starts with *Weaver
 | **Electrify** (Shocking Grasp) | 4 (choice) | 2 · Evocation | Melee spell attack: 1d8 Lightning, no reactions, Advantage against metal | 2d8 / 3d8 / 4d8 / 5d8 |
 
 Granted at level 4, the level-2 cards never meet a slot below 2, so their variants start at `_3`. The
-vanilla Produce Flame (Starchild) and Chill Touch (Eternal) grants were removed when these arrived.
+vanilla Produce Flame (Starchild) and Chill Touch (Palerider) grants were removed when these arrived.
 
 ---
 

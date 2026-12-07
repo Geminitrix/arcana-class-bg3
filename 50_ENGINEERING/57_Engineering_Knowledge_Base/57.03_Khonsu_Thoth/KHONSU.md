@@ -283,7 +283,7 @@ differently. Passing the schema is necessary, not sufficient.
 | `IsArcanaAttackSpell.khn` | `IsArcanaAttackSpell()` | `IsCardSpell() & HasStringInSpellRoll('Attack')` |
 | `IsArcanaSaveSpell.khn` | `IsArcanaSaveSpell()` | `IsCardSpell() & (HasStringInSpellRoll('SavingThrow') \| HasStringInFunctorConditions('SavingThrow'))` |
 | `IsArcanaCantrip.khn` | `IsArcanaCantrip()` | Fixed `SpellId(...)` OR-chain over the 8 class cantrips |
-| `IsMirroredSelfSpell.khn` | `IsMirroredSelfSpell()` | `IsArcanaSpell()` + Target or Projectile type + no area + no Summon functor, read from spell properties like vanilla Twinned (no list, so upcast variants count); drives **Mirrored Self**. Replaced `IsDeceiverOneTargetSpell` (a `SpellId` list) on 2026-09-27 |
+| `IsMirroredSelfSpell.khn` | `IsMirroredSelfSpell()` | `IsArcanaSpell()` + Target or Projectile type + no area + no Summon functor, read from spell properties like vanilla Twinned (no list, so upcast variants count); drives **Mirrored Self**. Replaced `IsVeilwalkerOneTargetSpell` (a `SpellId` list) on 2026-09-27 |
 | `UseSpellSlot.khn` | `UseSpellSlot()` | Spell that costs a SpellSlot / WarlockSpellSlot / SpellSlotsGroup; drives **Mirrored Spell** |
 
 > ⚠️ Known defect: `IsArcanaCantrip()` lists `SpellId('Target_Friends')`, but the mod's cantrip is

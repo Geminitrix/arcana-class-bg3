@@ -4,7 +4,7 @@
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="e97201cd-1668-477c-996c-75f66eb1275a" />
-        <field name="Name" type="NameTableFieldDefinition" value="DECEIVER POLYMORPHED STATUS" />
+        <field name="Name" type="NameTableFieldDefinition" value="VEILWALKER POLYMORPHED STATUS" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h1c17a198ga773gc4c7g6039gbe223ceb016d" version="1" />
       </fields>
     </stat_object>

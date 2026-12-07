@@ -513,8 +513,8 @@ Valores **por turno em que o efeito está ativo**, contra 1 alvo. Multiplique po
 
 | Elemento Mecânico | Valor em Pontos / Peso | Justificativa do Peso |
 |---|---|---|
-| `GaleDeflectMissiles_Charge` (Unbound, 1x/DC) | **(1d10 + DES + nível) × 0,6 por uso × U 2–3** | No nível 3: ≈ 7 por uso, ≈ 17/dia. Parecido com o Deflect Missiles do Monk, que é mais livre |
-| `HollowImage_Charge` (Deceiver, por turno) + 2 Shards + reação | **Limite 1x/turno**; custo −0,3A − 2 × V_shard | O limite real são os Shards |
+| `GaleDeflectMissiles_Charge` (Windborn, 1x/DC) | **(1d10 + DES + nível) × 0,6 por uso × U 2–3** | No nível 3: ≈ 7 por uso, ≈ 17/dia. Parecido com o Deflect Missiles do Monk, que é mais livre |
+| `HollowImage_Charge` (Veilwalker, por turno) + 2 Shards + reação | **Limite 1x/turno**; custo −0,3A − 2 × V_shard | O limite real são os Shards |
 | Portent | **0,5 × valor do evento-chave × 2 dados por DL** ≈ **12% de D no T1** | Forte, igual ao Wizard de Adivinhação (referência vanilla) |
 | Expert Divination | **Conferir no jogo** como está no mod | No vanilla, recupera slot ao lançar Adivinhação de nível 2+ |
 | Cosmic Omen (Starchild) | **0,5 × valor do evento × usos** | Mesma lógica do Portent |
@@ -618,7 +618,7 @@ Valores **por turno em que o efeito está ativo**, contra 1 alvo. Multiplique po
 
 **Marcos do tier:**
 - Feats nos níveis 4, 8, 12, 16 e 19 (+7% de D cada).
-- Ataque Extra no 5 (Eternal).
+- Ataque Extra no 5 (Palerider).
 - EX nos níveis 13, 15, 17 e 19.
 - Capstones no 20.
 - Não junte uma lista nova com um desses marcos no mesmo nível (o Grimório já evita).

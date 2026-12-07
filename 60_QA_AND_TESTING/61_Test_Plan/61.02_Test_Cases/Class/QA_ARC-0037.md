@@ -1,6 +1,6 @@
 ---
 id: QA_ARC-0037
-title: Playtest — the whole class — ids renamed to taxonomy v2 (any level)
+title: Playtest — The Arcana — ids renamed to taxonomy v2 (any level)
 type: playtest
 subclass: class
 build: ARC-0037
@@ -9,7 +9,7 @@ owner: QA Lead
 created: 2026-12-07
 ---
 
-# QA_ARC-0037 · The whole class — ids renamed to taxonomy v2 (any level)
+# QA_ARC-0037 · The Arcana — ids renamed to taxonomy v2 (any level)
 
 **Goal:** play every test and mark it on Arcana Test Guides (https://claude.ai/artifact/3us5sESX9EbPDksY6H7W1E); results come
 back here at `/sync-test-guides`. **Intent:** ARC-0037 renamed 218 ids in place to `<Type>_Arcana_<Origin>_<Kind>_<Name>`
@@ -20,7 +20,7 @@ becomes a fix (OR-1).
 ## Before you start
 
 - ARC-0037 is applied and the Story is compiled: `log.txt` ends with `0 error(s)`.
-- One character per subclass (Veilwalker, Kingmaker, Resonant, Starchild, Windborn) at level 12, a fight with three or
+- One character per subclass (Veilwalker, Kingmaker, Heartsong, Starchild, Windborn) at level 12, a fight with three or
   more enemies. PC edition with Script Extender for A.3–A.6; the console edition for A.8.
 
 ## Any level — full run
@@ -62,7 +62,7 @@ becomes a fix (OR-1).
 ### A.5 · Gen cards open their options
 
 - **Rule:** `Drawn_Gen` parent, `Created_Spell_<Parent>_<Option>` children
-- **Steps:** Draw and open each Gen card: Weave Surge (Resonant), Command, Hemoplague; then the created ones, Twice-Told (Veilwalker) and Aeolus' Bag (Windborn)
+- **Steps:** Draw and open each Gen card: Weave Surge (Heartsong), Command, Hemoplague; then the created ones, Twice-Told (Veilwalker) and Aeolus' Bag (Windborn)
 - **Expected:** Weave Surge glows and opens its 8 emotions, each castable; every other Gen opens its options and they cast
 - **Fails if:** The container opens empty, or an option is locked while its parent is in hand
 - **Result:** —
@@ -70,7 +70,7 @@ becomes a fix (OR-1).
 ### A.6 · Ready cards arm and Created cards appear
 
 - **Rule:** `Drawn_Passive` / `Drawn_Reaction`; `Created_Spell`
-- **Steps:** Play Ready: Gale Deflection (Windborn) and Ready: Compassion (Resonant); then take a hit near an ally. Use Reweave on turn 1; create a card (Twice-Told, Withdraw or Zephyr Strike)
+- **Steps:** Play Ready: Gale Deflection (Windborn) and Ready: Compassion (Heartsong); then take a hit near an ally. Use Reweave on turn 1; create a card (Twice-Told, Withdraw or Zephyr Strike)
 - **Expected:** The Ready card arms its reaction and the reaction prompt appears; Reweave works; the created card is usable
 - **Fails if:** No reaction is offered, or a created card is missing or locked
 - **Result:** —
