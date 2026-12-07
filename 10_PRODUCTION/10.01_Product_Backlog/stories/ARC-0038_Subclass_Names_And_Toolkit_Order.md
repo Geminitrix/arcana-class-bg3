@@ -104,3 +104,8 @@ its own at the end. The internal names (Deceiver, Unbound, Eternal, Resonant, Ti
   texts in `subclass_texts.pl` differ from the game's newer wording (same handles; the game is right); `05.02`
   Veilwalker lists 2 v1 ids (`Shout_Arcana_Double_Splinter`, `Projectile_Arcana_Splinter_Explosion`); the Arcana Test
   Guides page needs `/sync-test-guides` to load the renamed folders.
+- 2026-12-07 — **Owner's checks:** Story compiled, `0 error(s)` (QA A.1 pass); Toolkit blocks and order right (A.2 pass);
+  class and subclass icons with the right names (A.3 pass). `!arcanatest` and the Script Extender tests (A.4) wait for
+  the SE build test; A.5–A.6 still to play. `/sync-test-guides` run: Test Guides page republished with the renamed
+  folders and QA_ARC-0037/0038; 37 ARC-0020 results came in from the page (its L1.4 FAIL note is now pass, as the
+  Owner set it on the page).

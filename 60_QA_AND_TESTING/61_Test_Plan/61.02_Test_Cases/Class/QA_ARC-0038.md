@@ -34,7 +34,7 @@ proves a renamed name still resolves, or its failure becomes a fix (OR-1).
 - **Steps:** Compile in the Story Editor; open `Mods/AspectClass_…/Story/log.txt`
 - **Expected:** It ends with `0 error(s)`; the goal list shows no `Deceiver`, `Unbound`, `Eternal` or `Resonant`
 - **Fails if:** Any error, or a goal is missing
-- **Result:** —
+- **Result:** pass — Owner: Story compiled, 0 error(s) (reported in chat).
 
 ### A.2 · The Toolkit shows one block per subclass
 
@@ -42,7 +42,7 @@ proves a renamed name still resolves, or its failure becomes a fix (OR-1).
 - **Steps:** Open the Toolkit; in the Stats Editor look at Spell_Target, Spell_Shout, Passive, Interrupt and Status_BOOST
 - **Expected:** Blocks in this order: DEBUG, ARCANA, VEILWALKER, STARCHILD, WINDBORN, PALERIDER, HEARTSONG, KINGMAKER (LIONHEART when it has entries); each subclass's Awakening (Awakening, I, II, III) at the end of its own block, no AWAKEN block at the end; the Heartsong's reactions On Guard and Shoulder to Shoulder under HEARTSONG
 - **Fails if:** An entry vanished, a block has an old name, or `New_Stat` appears after an entry
-- **Result:** —
+- **Result:** pass — Owner: Toolkit blocks and order all correct (reported in chat).
 
 ### A.3 · Character creation: names and icons
 
@@ -50,7 +50,7 @@ proves a renamed name still resolves, or its failure becomes a fix (OR-1).
 - **Steps:** Create an Arcana character; open the subclass list; hover each subclass; pick the Lionheart and look at its icon; in game, look at the class icon on the hotbar
 - **Expected:** Every subclass shows its name, description and icon (The Palerider, The Heartsong, The Lionheart…); the hotbar shows the class icon
 - **Fails if:** A blank name, a handle, a missing or default icon
-- **Result:** —
+- **Result:** pass — Owner: icons show with the correct names (reported in chat).
 
 ### A.4 · The Lua tests pass and the deck draws
 

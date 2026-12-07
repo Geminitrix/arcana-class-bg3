@@ -31,7 +31,7 @@ the design: every test proves an id still resolves, or its failure becomes a fix
 - **Steps:** Compile in the Story Editor; open `Mods/AspectClass_…/Story/log.txt`
 - **Expected:** It ends with `0 error(s), 0 warning(s)`
 - **Fails if:** Any error or warning
-- **Result:** —
+- **Result:** pass — log.txt 21:41: 0 error(s), 0 warning(s) (Owner compiled; read by Claude).
 
 ### A.2 · The Toolkit shows the new names in their old places
 

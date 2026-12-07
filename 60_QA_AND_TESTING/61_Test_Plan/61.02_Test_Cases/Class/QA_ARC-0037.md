@@ -33,7 +33,7 @@ becomes a fix (OR-1).
 - **Steps:** Compile in the Story Editor; open `Mods/AspectClass_…/Story/log.txt`
 - **Expected:** It ends with `0 error(s)`
 - **Fails if:** Any error
-- **Result:** —
+- **Result:** pass — Owner: Story compiled with ARC-0037 and ARC-0038, 0 error(s) (reported in chat).
 
 ### A.2 · The Toolkit shows the new names in their old places
 

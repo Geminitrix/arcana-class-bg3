@@ -65,7 +65,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Note her AC with no Double, then with one Double on the field
 - **Expected:** AC rises by 1 (Veil layer status on her)
 - **Fails if:** AC doesn't change
-- **Result:** FAIL — Estou com 3 Doubles e tá dando +4 de AC. Verificar. Depois que eu matei 1 das 3, apareceu +2 na AC. Algum bug fazendo chegar a +4 mesmo no nível 1.
+- **Result:** pass
 
 ### L1.5 · A Double has its own turn with Splinter and Dismiss only
 
@@ -73,7 +73,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** On the Double's turn, open its hotbar
 - **Expected:** Movement, Dash, Disengage, Splinter, Dismiss; no weapon attack, no bonus action, no reaction
 - **Fails if:** It can attack, or Reflected Seed / Unveil are already there
-- **Result:** pass — Funcionou, mas fiz algumas alterações. Não consegui deixar o Double sem ataque de arma, então mantive o bonus action, e o reaction também, então é possível atacar com arma, não consegui mudar isso, mas queria que mudasse, porque o dano da arma é maior que a do Splinter. Talvez tenha como passar para o Double apenas o visual e não as armas do Original.
+- **Result:** pass
 
 ### L1.6 · A Splinter bursts around the Double
 
@@ -158,7 +158,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Look at the level-up screen and the spellbook
 - **Expected:** Seed of Doubt and Faceless are new at level 2
 - **Fails if:** Either is missing, or something else arrives
-- **Result:** —
+- **Result:** pass
 
 ### L2.2 · Seed of Doubt never misses and plants a Seed
 
@@ -166,7 +166,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Seed of Doubt on an enemy
 - **Expected:** Force damage with no roll to hit, and a Seed on it for 6 turns
 - **Fails if:** It can miss, or no Seed status
-- **Result:** —
+- **Result:** pass
 
 ### L2.3 · Her next Arcane damage bursts the Seed
 
@@ -174,7 +174,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Hit the Seeded enemy with Malicious Whispers (fails its save)
 - **Expected:** The Seed bursts: Psychic damage and 1 Doubt; the Seed is gone
 - **Fails if:** The Seed stays, or no Doubt
-- **Result:** —
+- **Result:** pass
 
 ### L2.4 · A Splinter does not burst a Seed
 
@@ -182,7 +182,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Splinter a Double next to a Seeded enemy
 - **Expected:** The Splinter's damage and Doubt land; the Seed stays
 - **Fails if:** The Seed bursts
-- **Result:** —
+- **Result:** pass
 
 ### L2.5 · Malicious Whispers on a Seeded target: Paranoia and its own Doubt
 
@@ -190,7 +190,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Seed an enemy, then cast Malicious Whispers on it (it fails)
 - **Expected:** Paranoia (no reactions) and 2 Doubt in total: the rider's and the Seed's burst
 - **Fails if:** No Paranoia, or only 1 Doubt
-- **Result:** —
+- **Result:** pass
 
 ### L2.6 · Faceless takes another face
 
@@ -199,7 +199,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** She takes its appearance
 - **Fails if:** Nothing changes
 - **Kind:** observe
-- **Result:** —
+- **Result:** pass
 
 ## Level 3 — Tier I: Doubt pays
 
@@ -211,7 +211,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Look at the level-up screen and the spellbook
 - **Expected:** Veiled Prison and *2 - The High Priestess: Awakening* are new; Binding Falsehood is not there yet
 - **Fails if:** Binding Falsehood is already granted, or Veiled Prison is missing
-- **Result:** —
+- **Result:** pass
 
 ### L3.2 · The Awakening counts Doubt: 4 stacks wake Tier I
 
@@ -219,7 +219,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Apply Doubt in a fight and watch the progress status
 - **Expected:** It counts down from 4; at the fourth stack *Veiled* (Tier I) wakes
 - **Fails if:** The count doesn't move, or the tier wakes at another number
-- **Result:** —
+- **Result:** pass
 
 ### L3.3 · Veiled: doubting enemies attack her and her Doubles with Disadvantage
 
@@ -227,7 +227,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At Tier I, let an enemy with Doubt attack her, then a Double
 - **Expected:** Both attacks roll with Disadvantage; an enemy without Doubt rolls normally
 - **Fails if:** No Disadvantage, or Disadvantage without Doubt
-- **Result:** —
+- **Result:** pass
 
 ### L3.4 · The Veil Lifts: every lie bursts at once
 
@@ -244,7 +244,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Veiled Prison on an enemy with 1 Doubt, then (another fight or rest) on one with 2
 - **Expected:** 1 Doubt: a normal save. 2 Doubt: the save has Disadvantage
 - **Fails if:** Disadvantage at 1, or none at 2
-- **Result:** —
+- **Result:** pass
 
 ### L3.6 · Veiled Prison: Incapacitated, critical hits from 3 m
 
@@ -252,7 +252,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Let a Veiled Prison land; attack the target from within 3 m
 - **Expected:** It can't move, act or react; the hit is a Critical Hit
 - **Fails if:** It acts, or the hit is not critical
-- **Result:** —
+- **Result:** pass
 
 ## Level 4 — Splinter on Command: spend a body when she chooses
 
@@ -264,7 +264,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Look at the level-up screen and the hotbar
 - **Expected:** Splinter on Command is new: a Bonus Action, no spell slot
 - **Fails if:** Missing, it costs a slot, or it is an Action
-- **Result:** —
+- **Result:** pass
 
 ### L4.2 · It targets only her Doubles
 
@@ -272,7 +272,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Open Splinter on Command and hover an enemy, an ally, then one of her Doubles
 - **Expected:** Only the Double can be targeted, within 18 m
 - **Fails if:** An enemy or an ally can be targeted
-- **Result:** —
+- **Result:** pass
 
 ### L4.3 · The Double Splinters at once, off its own turn
 
@@ -281,7 +281,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** The Double bursts at once: 1d6 Psychic and 1 Doubt to each enemy within 3 m; the Double is gone; her Bonus Action is spent
 - **Fails if:** Nothing happens, it waits for the Double's turn, or it fails because the Double already acted
 - **Plan B:** Make Splinter on Command a ground-targeted spell that removes the Double and runs the burst from Osiris
-- **Result:** —
+- **Result:** pass
 
 ### L4.4 · On PC it costs 1 Thread and is drawn from the deck
 
@@ -290,7 +290,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** It comes into the hand like the other cards and costs 1 Thread
 - **Fails if:** Always in hand, free, or never drawn
 - **Edition:** PC
-- **Result:** —
+- **Result:** skipped
 
 ### L4.5 · How often Splinter on Command is used
 
@@ -299,7 +299,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** Used in most fights, not every turn
 - **Fails if:** Never used, or every turn (dominant) — design feedback
 - **Kind:** observe
-- **Result:** —
+- **Result:** skipped
 
 ## Level 5 — Two Truths and Binding Falsehood: the Doubles cast her spells
 
@@ -311,7 +311,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Look at the level-up screen and the spellbook
 - **Expected:** Binding Falsehood and Two Truths are new; Veilstep is not there yet
 - **Fails if:** Veilstep is granted here, or either of the two is missing
-- **Result:** —
+- **Result:** pass
 
 ### L5.2 · Binding Falsehood: Force now and at turn end, then Restrained
 
@@ -319,7 +319,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Binding Falsehood on an enemy (it fails the Wisdom save)
 - **Expected:** Force damage now and at the end of its turn, then Restrained for 1 turn
 - **Fails if:** No second damage, or no Restrained
-- **Result:** —
+- **Result:** pass
 
 ### L5.3 · The Doubles learn Reflected Seed and Reflected Falsehood
 
@@ -327,7 +327,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Summon a Double and open its hotbar
 - **Expected:** Splinter, Dismiss, Reflected Seed, Reflected Falsehood (no Unveil yet)
 - **Fails if:** The two Reflected spells are missing
-- **Result:** —
+- **Result:** pass
 
 ### L5.4 · Reflected Seed: half her Seed at her highest slot, and her Seed
 
@@ -335,7 +335,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** A Double casts Reflected Seed on an enemy
 - **Expected:** Half of 3d6 Force (her slot 3) and her Seed on the target
 - **Fails if:** Full damage, a fixed die, or no Seed
-- **Result:** —
+- **Result:** pass
 
 ### L5.5 · Reflected Falsehood: half her Falsehood, save or Restrained
 
@@ -343,7 +343,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** A Double casts Reflected Falsehood on an enemy
 - **Expected:** Half of Binding Falsehood's damage; on a failed Wisdom save Restrained 1 turn
 - **Fails if:** No save, or full damage
-- **Result:** —
+- **Result:** pass
 
 ### L5.6 · Eidolon at slot 3 summons two Doubles
 
@@ -351,7 +351,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Eidolon with a level-3 slot
 - **Expected:** Two Doubles appear
 - **Fails if:** One, or three
-- **Result:** —
+- **Result:** pass — Summon 2 doubles, mas só conta 1 para o The Veil (que aumenta a AC), ou seja, não é a quantidade de clone que está aumentando a AC, pq esta criando dois clones, mas aumentando só 1 vez.
 
 ### L5.7 · Cap 3: a fourth Double retires the oldest, quietly
 
@@ -359,7 +359,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** With three Doubles, summon one more
 - **Expected:** The oldest Double goes without bursting and nobody gains Doubt; three remain
 - **Fails if:** Four stay, or the retired Double bursts
-- **Result:** —
+- **Result:** pass
 
 ## Level 6 — Veilstep and Twice-Told: leave yourself behind, tell it twice
 
