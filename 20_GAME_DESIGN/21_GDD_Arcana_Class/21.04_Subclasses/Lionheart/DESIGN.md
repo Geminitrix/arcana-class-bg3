@@ -1,8 +1,8 @@
 ---
 id: 21.04/Lionheart/DESIGN
 owner: Lead Class Designer
-state: design approved by the Owner (2026-12-07, LH1–LH78); balance pass pending (every *(25)* value); not built
-reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6)
+state: design approved by the Owner (2026-12-07, LH1–LH78); balance pass approved (2026-12-07, LH79–LH83, values in 25, report in 22.05); not built
+reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6); 2026-12-07 ARC-0009 — balance pass (LH79–LH83): Maiden damage, crowd control on Throw and Palm, saves, reduction 2/3/4
 ---
 
 # The Lionheart — VIII · Strength · Aspect of Courage
@@ -12,13 +12,12 @@ reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-l
 > Aspect Awakening, the progression, the edge cases and the technical pattern that builds it.
 >
 > Designed 2026-10-11 → 2026-10-15 through the process in `21.04_Subclasses/_SUBCLASS_STANDARD.md` (ticket
-> ARC-0009; decisions LH1–LH78 in `DECISIONS.md`, texts in
+> ARC-0009; decisions LH1–LH83 in `DECISIONS.md`, texts in
 > `32.01/Lionheart.md`). Every gameplay effect lives in Stats, Osiris and Khonsu, so the subclass runs in
 > **both editions** (PC with the deck, console without Script Extender).
 >
-> **Numbers live in `25_Master_Data`** (ADR-0005). Where a value is needed this spec says *(25)*; values
-> already proposed in the brainstorm are shown as *(25, draft N)* and are inputs to the balance pass, not
-> final. Ranges in metres, action types and level placement are design and are final unless a test proves
+> **Numbers live in `25_Master_Data`** (ADR-0005). Where a value is needed this spec says *(25)*; the balance pass
+> (2026-12-07) set every one of them (`22.05/2026-12-07_ARC-0009_Lionheart_Balance.md`). Ranges in metres, action types and level placement are design and are final unless a test proves
 > them wrong; a duration in turns is design too, except where it is marked *(25)*.
 
 ---
@@ -134,7 +133,7 @@ itself; ***The Twelfth Labour*** is the thread that won't end when the Lionheart
 | Sound set | Fighter (used by no other subclass) |
 
 > The game holds the progression **Lionheart** (`7643bf5a-62fa-44c4-ab73-572e655554d2`), levels 1–12, whose level
-> 1 copies the Heartsong's kit as a placeholder; the internal name stays *Lionheart* (LH1). The build replaces its
+> 1 copies the Heartsong's kit as a placeholder; named Lionheart since ARC-0038 (ADR-0011; LH1 kept *Titan*). The build replaces its
 > content with this chassis and §9. The player-facing name is already *The Lionheart*.
 
 ---
@@ -169,13 +168,13 @@ That passive explains the whole engine once; no card restates it.
 |---|---|
 | **Gain: approach** | +1 when the Lionheart **ends their turn within reach** of the Villain. Reach is a distance *(25)* that covers reach weapons (Glaive, Halberd, Pike) |
 | **Gain: threat** | +1 whenever the Villain **attacks the Lionheart**, hit or miss |
-| **Cap** | **3** at levels 1–6 · **5** at 7–11 · **7** from 12 *(25, drafts)*. A gain at the cap is lost |
+| **Cap** | **3** at levels 1–6 · **5** at 7–11 · **7** from 12 *(25)*. A gain at the cap is lost |
 | **Spend** | A card with a **price** pays it automatically when the Lionheart has that much Courage and adds its rider; with less, it plays its base effect and spends nothing. **Only the ultimate spends all.** *Second Edge* spends 1 when the extra attack is used |
 | **Reset** | Courage is 0 at the start of each combat and is cleared when it ends |
 | **Visible** | The status **Courage** on the Lionheart shows the count (1 to the cap) |
 
 **Prices:** *Second Edge* 1 · *Rend / Throw* 2 · *Fang / Palm* 3 · *Lion's Judgement* 5 (required) ·
-*Strangle the Lion* all (at least 2) *(25, drafts)*. The cantrip, *Pounce / Shelter* and *Roar / Seal* never
+*Strangle the Lion* all (at least 2) *(25)*. The cantrip, *Pounce / Shelter* and *Roar / Seal* never
 spend Courage.
 
 ### 4.4 Resolution order
@@ -220,8 +219,8 @@ hand before the beast. Each form has an offence and a defence; nothing else in t
 | | **Lion** — steel in hand | **Maiden** — open hands |
 |---|---|---|
 | **Offence** | The Lionheart's weapon attacks deal **+1d4** damage to the Villain | The Villain takes **−1d4** on attack rolls (weapon and spell attacks) against every creature that is not the Lionheart |
-| **Defence** | Damage from **weapon attacks** reduced by **2** *(25, draft)* | **Unarmoured:** AC = 10 + DEX + **Strength** (the Nemean hide; no cap) · **in light armour:** a small flat AC bonus *(25)* |
-| **Grows** (the forms' ranks — the signature button) | 1d4 → 1d6 (level 4) → 1d8 (level 8); reduction 2 → 3 → 5 *(25, drafts)* | −1d4 → −1d6 (level 4) → −1d8 (level 8); light-armour bonus per level band *(25)* |
+| **Defence** | Damage from **weapon attacks** reduced by **2** *(25)* | **Unarmoured:** AC = 10 + DEX + **Strength** (the Nemean hide; no cap) · **in light armour:** a small flat AC bonus *(25)* |
+| **Grows** (the forms' ranks — the signature button) | 1d4 → 1d6 (level 4) → 1d8 (level 8); reduction 2 → 3 → 4 *(25)* | −1d4 → −1d6 (level 4) → −1d8 (level 8); light-armour bonus per level band *(25)* |
 
 ### 5.2 *Drawing Steel* (level 1)
 
@@ -250,20 +249,25 @@ support (*Shelter*, *The Garland II*), never healing or buffs as a focus.
 
 The Maiden's sides follow one axis each: she closes **the legs** (Grip), **the footing** (Throw), **the claws**
 (Palm), **the jaw** (Seal) and finally **the whole beast** (Strangle). The Lion's sides strike, wound and hunt.
-Maiden saving throws use the Lionheart's spell save DC.
+Maiden saving throws use the Lionheart's spell save DC, and every Maiden save is **Strength** (LH82).
+
+**The open hand's damage (LH79).** Each Maiden side with a save also deals a little **Bludgeoning** damage: the
+Lionheart's **Strength modifier × the slot level used** *(25)*, half on a success — symbolic damage that grows like an
+upcast; her value is the control. The cantrip *Grip* deals it on a failure only and multiplies by the class's cantrip
+steps *(25)*.
 
 **Card levels and upcast (LH78) — *steel grows, the hand holds longer*.** A card's level is the highest Woven Spell
 Slot on the level it arrives. Each slot level above it gives the **Lion side one more damage die** and the **Maiden side
-more control** (distance, duration) *(25)*. A slot never pays Courage. Variants `_N` come from the generator (§12.3).
+more control** (distance, duration) *(25)* — and one more × of Strength in her damage. A slot never pays Courage. Variants `_N` come from the generator (§12.3).
 
 | Card | Arrives | Card level | Upcast | Lion side gains per level | Maiden side gains per level |
 |---|---|---|---|---|---|
-| *Claw / Grip* | 1 | cantrip | — | — | — |
+| *Claw / Grip* | 1 | cantrip | — | — | — (Grip's damage follows the cantrip steps) |
 | *Pounce / Shelter* | 1 | 1 | `_2`–`_6` | Pounce's bonus damage +1 die | Shelter throws the ally farther |
-| *Rend / Throw* | 1 | 1 | `_2`–`_6` | Rend +1 die | Throw farther, +1 fall-damage die |
+| *Rend / Throw* | 1 | 1 | `_2`–`_6` | Rend +1 die | Throw farther, ×1 more Strength |
 | *Strangle the Lion* | 5 | 3 | `_4`–`_6` | +1 Bludgeoning die (on top of the Courage spent) | — (Restrained duration stays) |
-| *Roar / Seal* | 6 | 3 | `_4`–`_6` | Roar: Frightened lasts longer | Seal lasts longer |
-| *Fang / Palm* | 10 | 5 | `_6` | Fang +1 die | Palm: Disarmed lasts longer |
+| *Roar / Seal* | 6 | 3 | `_4`–`_6` | Roar: Frightened lasts longer | Seal lasts longer, ×1 more Strength |
+| *Fang / Palm* | 10 | 5 | `_6` | Fang +1 die | Palm: Disarmed lasts longer, ×1 more Strength |
 | *Lion's Judgement* | 11 | 6 | — | — | — |
 | *Infinity* | Tier I | created | — | — | — |
 
@@ -272,8 +276,8 @@ more control** (distance, duration) *(25)*. A slot never pays Courage. Variants 
 ### 6.1 *Claw / Grip* — cantrip, Action (level 1)
 
 - ***Lion's Claw*** — a weapon attack; on a hit the target is **shoved 1.5 m**.
-- ***Maiden's Grip*** — the target makes a **Strength** saving throw; on a failure its **movement is 0** until the
-  start of the Lionheart's next turn.
+- ***Maiden's Grip*** — the target makes a **Strength** saving throw; on a failure it takes the open hand's damage and its
+  **movement is 0** until the start of the Lionheart's next turn.
 - The baseline turn. **Never spends Courage.**
 
 ### 6.2 *Pounce / Shelter* — level 1, Bonus Action
@@ -288,14 +292,16 @@ more control** (distance, duration) *(25)*. A slot never pays Courage. Variants 
 
 - ***Lion's Rend*** — a heavy weapon strike *(25)*. **With 2 Courage:** the target is **Bleeding** (vanilla `BLEEDING`).
 - ***Maiden's Throw*** — with an open hand the Lionheart turns the enemy's own momentum against it: **Strength**
-  save; on a failure the enemy is thrown a few metres *(25)* and lands **Prone**. Creatures larger than **Large**
-  can't be thrown. **With 2 Courage:** greater distance and fall damage *(25)*.
+  save; the open hand's damage, and on a failure the enemy is thrown a few metres *(25)* and lands **Prone**. If it
+  **lands on another creature**, that creature makes the save too: the same damage, Prone on a failure (LH80).
+  Creatures larger than **Large** can't be thrown. **With 2 Courage:** greater distance and fall damage *(25)*.
 
 ### 6.4 *Roar / Seal* — level 6, Action
 
-- ***Lion's Roar*** — enemies in an area *(25)* make a **Wisdom** save or are **Frightened** *(25 turns)*.
-- ***Maiden's Seal*** — the target makes a save *(ability: 25)*; on a failure it is **Silenced**, its
-  **Concentration breaks** and it **loses its reaction** until the start of the Lionheart's next turn. She seals
+- ***Lion's Roar*** — enemies in an area *(25)* around the Lionheart make a **Wisdom** save: a small **Thunder** damage *(25)*, half on a
+  success, and **Frightened** *(25 turns)* on a failure.
+- ***Maiden's Seal*** — the target makes a **Strength** save: the open hand's damage, and on a failure it is
+  **Silenced**, its **Concentration breaks** and it **loses its reaction** *(25 turns)*. She seals
   the beast's Weave.
 - No Courage price.
 
@@ -305,7 +311,7 @@ Heracles and the Nemean lion: the card's hand closing the beast's jaw.
 
 - **Target: the Villain only.** **Once per combat.** Costs a slot / Threads like any card and needs **at least 2
   Courage**; it **spends all** of it.
-- The Villain is **Restrained** *(25 turns)* and takes **Bludgeoning** damage that grows with the Courage spent
+- The Villain is **Restrained** *(25 turns)*, **no saving throw** (LH81), and takes **Bludgeoning** damage that grows with the Courage spent
   *(25)*.
 - Then the Lionheart switches to the **Lion** for free, and ***Second Edge* costs no Courage for the rest of this
   turn.**
@@ -317,8 +323,9 @@ Heracles and the Nemean lion: the card's hand closing the beast's jaw.
 - ***Lion's Fang*** — a heavy weapon strike *(25)*; if the target is **Bleeding**, the bleeding becomes a **Gaping
   Wound** (vanilla `GAPING_WOUND`). **With 3 Courage:** the target is **Hamstrung** (vanilla `HAMSTRING`, movement
   halved) — the hunter cuts the tendon so the prey can't run.
-- ***Maiden's Palm*** — an open-hand strike at the weapon hand: save *(ability: 25)*; on a failure the target is
-  **Disarmed**. **With 3 Courage:** the Disarmed lasts longer *(25)*.
+- ***Maiden's Palm*** — an open-hand strike at the weapon hands: **each enemy of the Lionheart's choice within
+  melee reach** makes a **Strength** save and is **Disarmed** *(25 turns)* on a failure; only the main target takes the
+  open hand's damage (LH80). **With 3 Courage:** the Disarmed lasts longer *(25)*.
 
 ### 6.7 *Second Edge* — passive, level 5
 
@@ -330,7 +337,7 @@ is spent. It's the only extra attack the subclass has — the second blade is ea
 
 Garen's *Demacian Justice*; the Justice whose number Strength carries.
 
-- **Requires 5 Courage** *(25, draft)* and spends it. A Lion strike on one enemy (any enemy, not only the Villain).
+- **Requires 5 Courage** *(25)* and spends it. A Lion strike on one enemy (any enemy, not only the Villain).
 - If the target is below **25% HP** *and* below a **fixed HP cap** *(25)*, it **dies**. Otherwise it takes **heavy
   damage** *(25)*. One rule for every enemy — no boss detection is needed (the Power Word Kill pattern).
 - After a kill the Lionheart **sheathes** — enters the **Maiden** — and gains **12 m** of movement.
@@ -430,7 +437,7 @@ Veilwalker (DV35) took: a rank upgrades what the player already uses, so it adds
 | **5** | ***Second Edge*** · ***Strangle the Lion*** (ultimate) | "The second blade and the finishing hold" | 2 |
 | **6** | *Roar / Seal* | "I frighten the pack or seal the beast's Weave" | 1 |
 | **7** | Tier II ***The Hydra*** (*Many Heads*) · ***The Garland II*** (reduction vs spells / allies' AC) · Courage cap 5 | "Two beasts at once" | 2 + growth |
-| **8** | **The forms, rank 3:** Lion +1d8 and reduction 5 · Maiden −1d8 *(25)* (+ feat) | "My forms at their height" | 0 (growth) |
+| **8** | **The forms, rank 3:** Lion +1d8 and reduction 4 · Maiden −1d8 *(25)* (+ feat) | "My forms at their height" | 0 (growth) |
 | **9** | ***The Ordeal*** | "I answer a fallen ally" | 1 |
 | **10** | *Fang / Palm* | "I hunt the prey or take its claws" | 1 |
 | **11** | ***Lion's Judgement*** (capstone) | "I bring the beast down" | 1 |
@@ -538,7 +545,7 @@ Everything is Stats, Osiris and Khonsu; nothing needs Script Extender. Signature
 ### 12.3 Generator
 
 The Courage family (`LIONHEART_COURAGE_1…7`, the `_TECH` statuses for +1, −1, −2, −3, −5, −all, fill) and the
-per-level form statuses (dice and reduction steps at 1 / 3 / 7) come from a generator in
+per-level form statuses (dice and reduction steps at 1 / 4 / 8) come from a generator in
 `80_TOOLS_AND_PIPELINE/82_Automation/stats/`, like `gen_emotion_alchemy.pl`. Cards' upcast variants come from
 `gen_upcast_variants.pl`.
 
@@ -563,8 +570,6 @@ aura), technical ones ending in `_TECH`.
 
 | Item | Decided in |
 |---|---|
-| Every value marked *(25)*: set in `25_Master_Data` from the balance pass (report in `22.05`) | Balance pass |
-| Saving throws: which ability *Maiden's Seal* and *Maiden's Palm* use; whether *Strangle the Lion* allows a save | Balance pass |
 | Emoji confirmed 🦁; Aspect VFX | Owner, Icon Artist |
 | Content of the *Lionheart* progression (`7643bf5a`) replaced by §9; ClassDescription and ProgressionDescription texts from §11 | Build |
 | The Palerider's rework: Bleeding, Gaping Wound and Hamstring now belong to the Lionheart's vocabulary | Palerider rework (future ticket) |
@@ -584,6 +589,8 @@ aura), technical ones ending in `_TECH`.
 | Maiden penalty | The Villain attacking an ally rolls −1d4; attacking the Lionheart rolls normally; the penalty ends when the Lionheart enters the Lion |
 | Maiden AC | Unarmoured: AC = 10 + DEX + STR; in light armour: armour AC + the flat bonus, no Strength |
 | Lion reduction | A weapon hit is reduced; a spell isn't until level 7 |
+| The open hand's damage | *Throw* at slot 1 deals the Strength modifier, at slot 3 three times it; `StrengthModifier*N` parses (fallback: a sum) |
+| *Throw* landing, *Palm* group | A thrown enemy landing on another knocks it Prone on a failed save; *Palm* disarms two adjacent enemies that fail |
 | Unbowed | The Lion can't be shoved or knocked Prone |
 | Turn the Blow | An enemy next to the Lionheart attacks an ally: it is shoved 1.5 m after the attack |
 | Second Edge | With 0 Courage no extra attack is offered; with 1 it is, and using it spends 1; not using it spends nothing |

@@ -6,7 +6,7 @@ state: synced
 
 # 🦁 The Lionheart — VIII · Strength · Aspect of Courage
 
-**Designed, not built** (work flow stage 3: design written, Owner review and balance pass pending; ARC-0009). Frontline
+**Designed, not built** (work flow stage 3: design approved by the Owner and balance pass approved, 2026-12-07; ARC-0009). Frontline
 duellist: the enemy with the highest maximum HP is the **Villain**; standing in its reach builds **Courage**, spent by
 cards with a price; every card has a **Lion** side (steel, damage) and a **Maiden** side (open hands, control). Casts with
 INT, secondary STR. Design: `21.04/Lionheart/DESIGN.md`; progression as designed: `21.03/Lionheart.md`.
@@ -26,11 +26,11 @@ Against `21.04/_SUBCLASS_STANDARD.md` §3.
 | S1–S6 | ✅ | Card read literally; Heracles; Rachman; Garen, Jarvan IV, Seiya / Naruto; aikido |
 | W1–W2 | ✅ | Class sentence (LH74); Seal, Garland, Infinity, The Twelfth Labour carry the Weave |
 | M1–M6, K1–K6 | ✅ | One rule (Stand Before the Beast); something at every level 1–12, the forms in ranks at 1, 4, 8 (LH77); ultimate Strangle the Lion; cantrip and Bonus Action at 1 |
-| B1–B4 | ❌ | No numbers yet — balance pass (`22.05/Lionheart.md`, DESIGN §12.4) |
+| B1–B4 | ❌ | Numbers set by the balance pass (2026-12-07): `25` (`FEAT_Lionheart_*`, `SPL_Lionheart_*`), verdicts in `22.05/Lionheart.md`; to confirm in playtest |
 | T2 proven | ⚠️ | Vanilla patterns found for most rules (DECISIONS T2 findings); open: Maiden AC in light armour, a status holding `Sheathing`, Turn the Blow into Prone |
 | D1 Identity Sheet | ⚠️ | Aspect VFX open |
 | D2 sources agree | ⚠️ | Documents propagated 2026-10-17; the game still holds the Lionheart placeholder until the build |
 
 ## Open
-Owner review of the design · balance pass · SPEC_ARC-0009 and the Toolkit guides (the Owner types the build, OR-11) ·
+SPEC_ARC-0009 and the Toolkit guides (the Owner types the build, OR-11) ·
 Aspect VFX · the Palerider's rework loses Bleeding / Gaping Wound / Hamstring to the Lionheart's vocabulary.

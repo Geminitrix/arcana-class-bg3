@@ -1,0 +1,18 @@
+id: FEAT_Lionheart_Courage
+kind: feature
+subclass: Lionheart
+ticket: ARC-0009
+design: "21.04/Lionheart/DESIGN.md §4.3"
+balance_report: "22.05/2026-12-07_ARC-0009_Lionheart_Balance.md"
+game_ids: []
+values:
+  reach:          { value: 3, unit: metres, note: "approach gain: Osiris GetDistanceTo from the Lionheart to the Villain (centre to centre) at the end of the Lionheart's turn; covers reach weapons; test in game (DESIGN §14)" }
+  cap:            { value: 3, unit: points, by_level: { 1: 3, 7: 5, 12: 7 }, note: "a gain at the cap is lost" }
+  gain_approach:  { value: 1, unit: points, note: "per Villain in reach at the end of the Lionheart's turn (Tier II: at most once per Villain per turn)" }
+  gain_threat:    { value: 1, unit: points, note: "per attack roll of a Villain against the Lionheart, hit or miss (Tier II: at most once per Villain per turn)" }
+  price_second_edge:     { value: 1, unit: points }
+  price_rend_throw:      { value: 2, unit: points }
+  price_fang_palm:       { value: 3, unit: points }
+  price_lions_judgement: { value: 5, unit: points, note: "required, then spent" }
+  strangle_minimum:      { value: 2, unit: points, note: "Strangle the Lion needs at least this and spends all" }
+  villain_change:        { value: "half, rounded down", note: "Tier I keeps it whole when the Villain dies; The Ordeal fills to the cap" }

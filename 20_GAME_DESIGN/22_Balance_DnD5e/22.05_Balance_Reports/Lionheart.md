@@ -1,24 +1,31 @@
 ---
 id: 22.05/Lionheart
 owner: Balance Designer
-source: 21.04/Lionheart/DECISIONS.md (LH1–LH76), DESIGN.md §4–§8, §13
-reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77 (level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78: upcast row added
+source: 21.04/Lionheart/DECISIONS.md (LH1–LH83), DESIGN.md §4–§8
+reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77, LH78 checked; 2026-12-07 ARC-0009 — balance pass approved by the Owner (LH79–LH83)
 ---
 
 # 22.05 · Balance — The Lionheart (current verdict)
 
-**No balance pass yet** (work flow stage 3). Every value marked *(25)* in the design is a draft; nothing is in
-`25_Master_Data`. The pass writes `FEAT_Lionheart_Courage`, `FEAT_Lionheart_Forms`, `FEAT_Lionheart_AspectAwakening` and
-the seven `SPL_Lionheart_*` entries (DESIGN §12.4), then replaces this file's verdicts. Currency: `22.06/Arcana_Power_Budget.md`.
+**Balance pass done and approved by the Owner on 2026-12-07** (ARC-0009). The arithmetic is in
+`2026-12-07_ARC-0009_Lionheart_Balance.md`; the values are in `25_Master_Data` (`FEAT_Lionheart_Courage`,
+`FEAT_Lionheart_Forms`, `FEAT_Lionheart_AspectAwakening`, seven `SPL_Lionheart_*`). Not built yet: every verdict is
+arithmetic, to confirm in playtest (report §9). Currency: `22.06/Arcana_Power_Budget.md`.
 
-| Area | Verdict | What the pass must check |
+| Area | Verdict | Numbers |
 |---|---|---|
-| Courage gain (approach + threat, cap 3 / 5 / 7) | ⏳ pending | Turns to the first price (2) and to the ultimate (2+); a Villain that keeps away starves it |
-| Lion: +1d4 → 1d8 vs the Villain, reduction 2 → 5 | ⏳ pending | Damage share against the Fighter / Barbarian anchors at the same level; reduction vs light armour |
-| Maiden: AC 10 + DEX + STR unarmoured, −1d4 → 1d8 to the Villain's attacks on others | ⏳ pending | AC against the Monk / Barbarian formulas; the penalty's value to the party |
-| Second Edge (Extra Attack paid with 1 Courage) | ⏳ pending | Uptime from level 5 versus a free Extra Attack |
-| Strangle the Lion (ultimate, once per combat) | ⏳ pending | Damage per Courage spent; Restrained duration; whether it allows a save (DESIGN §13) |
-| Lion's Judgement (execute under 25% and an HP cap) | ⏳ pending | The HP cap so bosses take damage, not death |
-| Awakening (Courage spent) | ⏳ pending | Turn of Tier I in a normal fight and against a lone boss |
-| The Twelfth Labour (rise at full HP and Courage, once per combat) | ⚠️ watch | A full reset is strong; check it against the other Tier III effects |
-| Upcast (LH78: one Lion die or more Maiden control per slot level above the card's) | ⏳ pending | Die size per card; how much distance / duration per level; Rend at slot 6 (+5 dice) against the Fighter anchor
+| Courage gain (approach + threat, reach 3 m, cap 3 / 5 / 7) | ✅ balanced | ≈ 1.3 / 1.55 / 1.8 a round; first price on turn 2–3; overflows the cap at T2–T3 (a point ≈ 0.5A) |
+| Lion: +1d4 → 1d6 → 1d8 vs the Villain | ✅ balanced | A Lion turn at T2 ≈ 15.8, between the Fighter (≈ 15) and the Barbarian (18–21) |
+| Lion reduction 2 → 3 → 4 | ✅ balanced (LH83) | ≈ 36 % of a T2 hit at level 8, under the Barbarian's resistance |
+| Maiden: AC 10 + DEX + STR unarmoured, +1 / +1 / +2 in light armour; −1d4 → 1d8 on the Villain | ✅ balanced | Matches the Barbarian's formula; the penalty ≈ 0.15–0.25A a turn |
+| Maiden damage (STR × slot level; *Grip* ×1 / 2 / 3) | ✅ balanced (LH79) | *Grip* 0.74–1.0A; *Seal* R 1.0; *Palm* R 1.0 (LH80) |
+| *Throw* | ⚠️ situational | R 0.4 at slot 1 → 0.8 at slot 6; its value is BG3's chasms and surfaces, and the second creature (LH80) |
+| *Pounce* +2d6, *Rend* +2d8, *Fang* +8d8 | ✅ balanced · ⚠️ *Pounce* slightly weak | R ≈ 0.7 / 0.95 / 0.88 |
+| *Roar* (6 m, 2d4 Thunder, Frightened 2 turns) | ✅ balanced | R 1.0 with ≈ 2.5 enemies |
+| *Second Edge* (Extra Attack for 1 Courage) | ✅ balanced | ≈ 80 % of Lion turns from turn 2 |
+| *Strangle the Lion* (no save, Restrained 2 turns, 2d8 + 1d8 per Courage) | ✅ balanced (LH81) | R 1.04; 0.95 at level 12 with 7 Courage |
+| *Lion's Judgement* (Advantage; under 25 % and 60 HP dies; else 12d8 Radiant) | ✅ balanced | R 0.88; a 400-HP boss is executable only from 15 % |
+| Awakening 3 / 5 / 8 Courage spent | ✅ balanced | Each tier on turn 3–4 at its level; no lone-boss rule needed |
+| *The Twelfth Labour* | ✅ watch | ≈ 8 % of D a day (Tier III, lethal damage and a Villain standing) |
+| Upcast (one die, or one more × of Strength and more control, per slot level) | ✅ as the class | Below a native card of that level (R ≈ 0.75), like every Arcana card |
+| Totals | ✅ lean weak | T1 ≈ 80 %, T2 ≈ 95–105 % with cards, T3 ≈ 95 % with the capstone and Tier III |

@@ -1,0 +1,12 @@
+id: FEAT_Lionheart_AspectAwakening
+kind: feature
+subclass: Lionheart
+ticket: ARC-0009
+design: "21.04/Lionheart/DESIGN.md §8"
+balance_report: "22.05/2026-12-07_ARC-0009_Lionheart_Balance.md"
+game_ids: []
+values:
+  goal_tier1: { value: 3, unit: count, note: "Courage spent in the fight (prices, Second Edge, Strangle's whole spend, Lion's Judgement), cumulative" }
+  goal_tier2: { value: 5, unit: count }
+  goal_tier3: { value: 8, unit: count }
+  twelfth_labour: { value: "HP and Courage to their maximum", note: "Tier III, once per combat, while a Villain stands" }

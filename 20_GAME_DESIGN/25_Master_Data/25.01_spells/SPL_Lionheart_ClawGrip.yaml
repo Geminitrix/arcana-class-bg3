@@ -1,0 +1,12 @@
+id: SPL_Lionheart_ClawGrip
+kind: spell
+subclass: Lionheart
+ticket: ARC-0009
+design: "21.04/Lionheart/DESIGN.md §6.1"
+balance_report: "22.05/2026-12-07_ARC-0009_Lionheart_Balance.md"
+game_ids: []
+values:
+  card_level:   { value: 0, note: "cantrip, Action; never spends Courage" }
+  claw_shove:   { value: 1.5, unit: metres, note: "Lion: a weapon attack, no extra damage; on a hit the target is shoved" }
+  grip_damage:  { value: "Strength modifier x 1", unit: damage, type: Bludgeoning, by_level: { 1: "StrengthModifier*1", 5: "StrengthModifier*2", 10: "StrengthModifier*3" }, note: "Maiden: Strength save, damage only on a failure; the class's cantrip steps (5, 10)" }
+  grip_movement: { value: 0, unit: metres, note: "on a failure, until the start of the Lionheart's next turn" }

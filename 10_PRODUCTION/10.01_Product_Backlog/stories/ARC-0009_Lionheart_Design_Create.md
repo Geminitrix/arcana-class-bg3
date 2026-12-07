@@ -11,7 +11,7 @@ priority: must
 value: 5
 effort: 4
 inputs: [21.04/_SUBCLASS_STANDARD.md, 05.02/Lionheart.md, 21.08_Subclass_Matrix.md, 10.06_Impediments/Open_Questions.md]
-outputs: [21.04/Lionheart/DECISIONS.md, 21.04/Lionheart/DESIGN.md, 32.01/Lionheart.md, 21.03/Lionheart.md, 23.02/Lionheart/, 22.05/Lionheart.md, 26.01/Lionheart.md, 31.02/Lionheart.md, 42.04/Lionheart.md, 61.02/Lionheart/QA_ARC-0009.md, 05.02/Lionheart.md; pending: 25.01/SPL_Lionheart_*, 25.02/FEAT_Lionheart_* (balance pass), 55/SPEC_ARC-0009.md, TOOLKIT_ARC-0009.md, QA_ARC-0009.md completed]
+outputs: [21.04/Lionheart/DECISIONS.md, 21.04/Lionheart/DESIGN.md, 32.01/Lionheart.md, 21.03/Lionheart.md, 23.02/Lionheart/, 22.05/Lionheart.md, 26.01/Lionheart.md, 31.02/Lionheart.md, 42.04/Lionheart.md, 61.02/Lionheart/QA_ARC-0009.md, 05.02/Lionheart.md, 25.01/SPL_Lionheart_* (7), 25.02/FEAT_Lionheart_* (3), 22.05/2026-12-07_ARC-0009_Lionheart_Balance.md; pending: 55/SPEC_ARC-0009.md, TOOLKIT_ARC-0009.md, QA_ARC-0009.md completed]
 blocked_by: []
 sprint: S01
 created: 2026-10-14
@@ -52,7 +52,7 @@ ProgressionDescription still reads *Titan*. They are synced to `51` and wait for
 - [ ] Every Owner decision recorded in `55/_wip/Lionheart/decisions.md`; open points listed in the spec.
 - [ ] Raising spec written in `21.04/Lionheart/` (§1.5 sections, Identity Sheet complete).
 - [ ] Role and axis in `21.08` without duplicating another subclass (note: the class lacks a magical burst/DPR subclass — `10.06`, ARC-0008).
-- [ ] Balance pass: numbers in `25.01`–`25.02`, arithmetic in `22.05`.
+- [x] Balance pass: numbers in `25.01`–`25.02`, arithmetic in `22.05`.
 - [ ] Handoffs sent (Context Keeper `05.02/Lionheart.md`, Lore Writer, Localization).
 - [ ] `SPEC_ARC-0009` and `TOOLKIT_ARC-0009` written for the Owner's Toolkit entry.
 
@@ -79,3 +79,4 @@ ProgressionDescription still reads *Titan*. They are synced to `51` and wait for
 - 2026-12-07 — LH78: card levels (highest slot on arrival) and upcast option A (Lion +1 die, Maiden more control; a slot never pays Courage), propagated.
 - 2026-12-07 — **The Owner approved the design** (stage 3, LH1–LH78); next: the balance pass (25, 22.05), then the ids for review. **Owner: no separate file — Claude writes the Stats straight into the mod** (implementation: owner → claude; each write still needs `[fechado] ARC-0009`, OR-11; a step outside the usual Toolkit flow, logged per OR-3).
 - 2026-12-07 — Before the ids: the Owner asked for a clearer id standard → **ARC-0037** (taxonomy v2, origin + kind). The Lionheart's id table is written in v2 once the Owner approves ARC-0037's table.
+- 2026-12-07 — **Balance pass approved by the Owner** (game-balance, Power Budget 22.06): 10 master-data files (`FEAT_Lionheart_Courage`, `_Forms`, `_AspectAwakening`; seven `SPL_Lionheart_*`), report `22.05/2026-12-07_ARC-0009_Lionheart_Balance.md`, verdicts in `22.05/Lionheart.md`. Owner decisions LH79–LH83: the Maiden deals Strength modifier × slot level Bludgeoning (the Owner's idea; by slot used, Grip by the cantrip steps), crowd control on *Throw* (lands on another creature) and *Palm* (each enemy in reach), *Strangle* without a save, *Seal* and *Palm* Strength saves, Lion reduction 2 / 3 / 4. Propagated to DESIGN §4–§6, §12–§14, 23.02 sheets, 21.03, 21.08, 26.01, 05.00, 05.02. Next: the ids in taxonomy v2 for the Owner's review, then the Stats into the mod under `[fechado] ARC-0009`.

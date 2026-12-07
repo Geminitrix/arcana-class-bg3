@@ -1,0 +1,15 @@
+id: SPL_Lionheart_RoarSeal
+kind: spell
+subclass: Lionheart
+ticket: ARC-0009
+design: "21.04/Lionheart/DESIGN.md §6.4"
+balance_report: "22.05/2026-12-07_ARC-0009_Lionheart_Balance.md"
+game_ids: []
+values:
+  card_level:      { value: 3, note: "Action; no Courage price" }
+  roar_radius:     { value: 6, unit: metres, note: "enemies around the Lionheart; Wisdom save" }
+  roar_damage:     { value: 2d4, unit: damage, type: Thunder, note: "half on a success" }
+  roar_frightened: { value: 2, unit: turns, note: "on a failure; +1 turn per slot level above 3" }
+  seal_save:       { value: Strength, note: "Owner, 2026-12-07" }
+  seal_damage:     { value: "Strength modifier x slot level", unit: damage, type: Bludgeoning, note: "StrengthModifier*N in each _N variant (x3 at the card's level); half on a success" }
+  seal_duration:   { value: 2, unit: turns, note: "on a failure: Silenced, Concentration broken, no reaction; +1 turn per slot level above 3" }

@@ -8,7 +8,7 @@ reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0
 # 21.03 · Progression — The Lionheart (levels 1–12)
 
 What each level grants on top of the base class, **as designed** (work flow stage 3, not built: the game's *Lionheart*
-progression `7643bf5a` still holds the Heartsong's level-1 kit as a placeholder). Numbers: `25` after the balance pass;
+progression `7643bf5a` still holds the Heartsong's level-1 kit as a placeholder). Numbers: `25` (balance pass 2026-12-07);
 sheets: `23.02_Spell_Sheets/Lionheart/`.
 
 | Level | Passives and rules | Cards | Why here |
@@ -20,7 +20,7 @@ sheets: `23.02_Spell_Sheets/Lionheart/`.
 | **5** | Second Edge (Extra Attack paid with Courage) | Strangle the Lion (ultimate) | The level the subclass becomes itself |
 | **6** | — | Roar / Seal | Frighten the pack or seal the beast's Weave |
 | **7** | The Garland II (reduction vs spells / allies' AC) · Courage cap 5 · Tier II The Hydra (two Villains) | — | Two beasts at once |
-| **8** | The forms, rank 3 (Lion +1d8, reduction 5 · Maiden −1d8) — *feat level* | — | The forms at their height |
+| **8** | The forms, rank 3 (Lion +1d8, reduction 4 · Maiden −1d8) — *feat level* | — | The forms at their height |
 | **9** | The Ordeal (a downed ally's killer becomes the Villain, Courage fills) | — | Answers a fallen ally |
 | **10** | — | Fang / Palm | Hunts the prey: the bleeding becomes a wound, the tendon is cut |
 | **11** | — | Lion's Judgement (capstone, execute) | Brings the beast down |
