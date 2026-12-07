@@ -16,10 +16,20 @@
 #      fim do grupo, em ordem alfabetica.
 #   4. Pai de `using` sempre antes do filho -- o motor le de cima para baixo.
 #
-#   perl sort_stats.pl            # relatorio: o que mudaria de grupo, conflitos, orfaos (nao grava)
-#   perl sort_stats.pl --apply    # grava (jogo e Toolkit fechados)
+#
+# v3 (ARC-0038, Owner 2026-12-07): the groups carry the subclass display names (VEILWALKER, STARCHILD, WINDBORN,
+# PALERIDER, HEARTSONG, KINGMAKER, LIONHEART); there is no AWAKEN group any more: each Awakening entry belongs to the
+# subclass of its Aspect and sits at the END of that subclass's block (tiers in order). The old AWAKEN dividers are
+# dropped. An entry no root reaches but whose name carries a subclass word (HEARTSONG_GRUDGE) goes to that subclass.
+#
+#   perl sort_stats.pl                  # relatorio: o que mudaria de grupo, conflitos, orfaos (nao grava)
+#   perl sort_stats.pl --out DIR        # writes the sorted files under DIR (same relative paths), not into Data
+#   perl sort_stats.pl --apply          # grava (jogo e Toolkit fechados)
+#   SORT_OVERLAY=DIR perl sort_stats.pl ...   reads DIR first (a rename_words.pl dry run; its _removals.txt hides
+#                                             the old goal files), so a sort can be checked before the rename lands
 use strict; use warnings;
 use Digest::MD5 qw(md5_hex);
+use File::Path qw(make_path); use File::Basename qw(dirname);
 
 my $G   = $ENV{BG3_DATA} // 'C:/Program Files (x86)/Steam/steamapps/common/Baldurs Gate 3/Data';
 my $M   = 'AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7';
@@ -27,12 +37,28 @@ my $PUB = "$G/Public/$M/Stats/Generated/Data";
 my $EDS = "$G/Editor/Mods/$M/Stats";
 my $apply   = grep { $_ eq '--apply' } @ARGV;
 my $verbose = grep { $_ eq '--verbose' } @ARGV;
+my ($OUT) = map { $ARGV[$_ + 1] } grep { $ARGV[$_] eq '--out' } 0 .. $#ARGV;
+my $OVL = $ENV{SORT_OVERLAY};
+my %GONE; if ($OVL && -f "$OVL/_removals.txt") { open my $h, '<', "$OVL/_removals.txt" or die $!; chomp(my @r = <$h>); s/\r$// for @r; $GONE{"$G/$_"} = 1 for grep { length } @r }
+sub src { my $p = shift; return $p unless $OVL; (my $rel = $p) =~ s/^\Q$G\E\///; -e "$OVL/$rel" ? "$OVL/$rel" : $p }
+sub dst { my $p = shift; return $p unless $OUT; (my $rel = $p) =~ s/^\Q$G\E\///; make_path(dirname("$OUT/$rel")); "$OUT/$rel" }
 
-my @GROUPS = qw(DEBUG ARCANA DECEIVER STARCHILD UNBOUND ETERNAL RESONANT KINGMAKER AWAKEN);
+my @GROUPS = qw(DEBUG ARCANA VEILWALKER STARCHILD WINDBORN PALERIDER HEARTSONG KINGMAKER LIONHEART);
+my @SUBCLASSES = @GROUPS[2 .. $#GROUPS];
 my %GRANK; $GRANK{$GROUPS[$_]} = $_ for 0 .. $#GROUPS;
-my %COLOR = (DEBUG => '#FF000000', ARCANA => '#FF000000', DECEIVER => '#FFFF69B4', STARCHILD => '#FF800080',
-             UNBOUND => '#FFDAA520', ETERNAL => '#FF2F4F4F', RESONANT => '#FF4B47C2', KINGMAKER => '#FF66CDAA', AWAKEN => '#FF1E90FF');
-my %PROGGROUP = (Arcana => 'ARCANA', Deceiver => 'DECEIVER', Starchild => 'STARCHILD', Unbound => 'UNBOUND', Eternal => 'ETERNAL', Resonant => 'RESONANT', Kingmaker => 'KINGMAKER');
+my %COLOR = (DEBUG => '#FF000000', ARCANA => '#FF000000', VEILWALKER => '#FFFF69B4', STARCHILD => '#FF800080',
+             WINDBORN => '#FFDAA520', PALERIDER => '#FF2F4F4F', HEARTSONG => '#FF4B47C2', KINGMAKER => '#FF66CDAA', LIONHEART => '#FFB22222');
+my %PROGGROUP = (Arcana => 'ARCANA', map { (ucfirst lc $_ => $_) } @SUBCLASSES);
+# The Aspect of each subclass, as its Awakening ids spell it (Aspect passives, ASPECT_ statuses, Aspect cards, the two
+# Aspect interrupts). Add the Lionheart's when it has one.
+my @ASPECT = ([qr/HIGHPRIESTESS|HighPriestess|VeilLifts/ => 'VEILWALKER'], [qr/(?:^|_)(?:STAR|Star)(?:_|$)|WishUponAStar/ => 'STARCHILD'],
+              [qr/FOOL|Fool/ => 'WINDBORN'], [qr/DEATH|Death|FinalToll/ => 'PALERIDER'], [qr/TEMPERANCE|Temperance|TwoCups/ => 'HEARTSONG'],
+              [qr/WHEEL|WheelOfFortune|Foreseen/ => 'KINGMAKER']);
+sub aspect_group { my $n = shift; for (@ASPECT) { return $_->[1] if $n =~ $_->[0] } die "sort_stats: no subclass for the Awakening entry $n (add its Aspect to \@ASPECT)\n" }
+sub tier_rank { my $n = shift; $n =~ /_III(?:_|$)/ ? 3 : $n =~ /_II(?:_|$)/ ? 2 : $n =~ /_I(?:_|$)/ ? 1 : 0 }
+# a subclass word inside a name: HEARTSONG_GRUDGE, PALERIDER_DREAD, Shout_Veilwalker_Clone_Dismiss
+my $WORD = join '|', map { ($_, ucfirst lc $_) } @SUBCLASSES;
+sub word_group { my $n = shift; $n =~ /(?:^|_)($WORD)(?:_|$|[A-Z])/ ? uc $1 : undef }
 # arquivos organizados: .txt => [.stats, tipo, sufixo da divisoria]. Armor/Character/Weapon nao sao de classe.
 my %FILES = (
     Interrupt           => ['Stats/Interrupt.stats',              'InterruptData', 'INTERRUPTS'],
@@ -57,20 +83,20 @@ my $SPELLPFX = qr/^(?:Target|Shout|Projectile|Zone|Teleportation|Rush)_/;
 my $AWAKEN_ROOT = qr/^(?:Arcana_Passive_Aspect_|ASPECT_|Interrupt_Arcana_Inner_Reaction_(?:FoolsLuck|Foreseen)(?![A-Za-z0-9])|(?:Target|Shout|Rush|Projectile)_Arcana_Created_Spell_Aspect_)/;
 # Resonant (2026-10-06): the subclass has no progression yet, so its engine is recognised by name. Remove
 # this once the Resonant progression and lists exist (they become its roots like any subclass).
-my $RESONANT_ROOT = qr/^(?:Target_Arcana_Created_Spell_WeaveSurge_[A-Z]|EMOTION_|MOOD_|FEELING_|CATHARSIS$|Arcana_Passive_(?:EmotionalAlchemy|EmpathicSight|ComplexFeelings|Overwhelm|MixedFeelings|Feeling[A-Z]))/;
+my $HEARTSONG_ROOT = qr/^(?:Target_Arcana_Created_Spell_WeaveSurge_[A-Z]|EMOTION_|MOOD_|FEELING_|CATHARSIS$|Arcana_Passive_(?:EmotionalAlchemy|EmpathicSight|ComplexFeelings|Overwhelm|MixedFeelings|Feeling[A-Z]))/;
 # Kingmaker (2026-10-15): its statuses that only Osiris applies (the Crossing, the crown) are recognised by name.
 my $KINGMAKER_ROOT = qr/^(?:KINGMAKER_|COURT_)/;
 
 sub slurp { open my $h, '<:raw', $_[0] or die "$_[0]: $!"; local $/; my $s = <$h>; close $h; $s }
 sub uuid_for { my @h = unpack '(A4)8', md5_hex("arcana-divider:" . shift); "$h[0]$h[1]-$h[2]-$h[3]-$h[4]-$h[5]$h[6]$h[7]" }
 sub is_div  { (my $n = shift) =~ s/$SPELLPFX//; $n =~ /^[A-Z][A-Z ]*[A-Z]$/ && $n =~ / / }
-sub div_word { (my $n = shift) =~ s/$SPELLPFX//; my ($w) = $n =~ /^([A-Z]+)/; $w = 'DECEIVER' if ($w // '') eq 'DECIEVER'; $w }
+sub div_word { (my $n = shift) =~ s/$SPELLPFX//; my ($w) = $n =~ /^([A-Z]+)/; $w = 'VEILWALKER' if ($w // '') eq 'DECIEVER'; $w }
 
 # ---------------------------------------------------------------- leitura dos .txt
 my (%E, @ORDER);     # nome => { file, text, fields, using, div, cursec }
 my (%TXT);           # arquivo => { head, crlf, items => [nomes] }
 for my $f (sort keys %FILES) {
-    my $p = "$PUB/$f.txt"; next unless -e $p;
+    my $p = src("$PUB/$f.txt"); next unless -e $p;
     my $s = slurp($p); my $crlf = $s =~ /\r\n/ ? 1 : 0; $s =~ s/\r\n/\n/g;
     my @ch = split /(?=^new entry ")/m, $s; my $head = ($ch[0] // '') =~ /^new entry "/ ? '' : shift @ch;
     my ($sec, @names) = ('');
@@ -103,16 +129,17 @@ for my $n (@ORDER) { my %r;
 
 # ---------------------------------------------------------------- raizes (progressoes e listas)
 my (%LIST, %PLIST);
-{ my $s = slurp("$G/Public/$M/Lists/SpellLists.lsx");
+{ my $s = slurp(src("$G/Public/$M/Lists/SpellLists.lsx"));
   while ($s =~ /<node id="SpellList">(.*?)<\/node>/sg) { my $b = $1; my ($sp) = $b =~ /id="Spells" type="\w+" value="([^"]*)"/; my ($u) = $b =~ /id="UUID" type="\w+" value="([^"]*)"/;
       $LIST{$u} = [ grep { length } split /[;,]/, ($sp // '') ] if $u } }
-{ my $s = slurp("$G/Public/$M/Lists/PassiveLists.lsx");
+{ my $s = slurp(src("$G/Public/$M/Lists/PassiveLists.lsx"));
   while ($s =~ /<node id="PassiveList">(.*?)<\/node>/sg) { my $b = $1; my ($ps) = $b =~ /id="Passives" type="\w+" value="([^"]*)"/; my ($u) = $b =~ /id="UUID" type="\w+" value="([^"]*)"/;
       $PLIST{$u} = [ grep { length } split /[;,]/, ($ps // '') ] if $u } }
 my %ROOT;    # grupo => [ [nome, chave_magia, chave_passiva] ]
-{ my $s = slurp("$G/Public/$M/Progressions/Progressions.lsx");
+{ my $s = slurp(src("$G/Public/$M/Progressions/Progressions.lsx"));
   while ($s =~ /<node id="Progression">(.*?)<\/node>/sg) { my $b = $1; my %a; $a{$1} = $2 while $b =~ /id="(\w+)" type="\w+" value="([^"]*)"/g;
-      my $g = $PROGGROUP{$a{Name} // ''} or next; my $L = $a{Level} // 99;
+      my $g = $PROGGROUP{$a{Name} // ''} or die "sort_stats: progression '$a{Name}' has no group -- v3 expects the subclass display names (run rename_words.pl first, ARC-0038)\n";
+      my $L = $a{Level} // 99;
       for my $p (grep { length } split /;/, ($a{PassivesAdded} // '')) { push @{ $ROOT{$g} }, [$p, 'p', $L] }
       for my $sel (split /;/, ($a{Selectors} // '')) {
           if ($sel =~ /^(?:AddSpells|SelectSpells)\(([0-9a-f-]{36})/) { push @{ $ROOT{$g} }, [$_, 's', $L] for @{ $LIST{$1} // [] } }
@@ -120,15 +147,15 @@ my %ROOT;    # grupo => [ [nome, chave_magia, chave_passiva] ]
       for my $sp (($a{Boosts} // '') =~ /UnlockSpell\((\w+)/g) { push @{ $ROOT{$g} }, [$sp, 's', $L] } } }
 
 # ---------------------------------------------------------------- dono de cada entrada
-my (%GRP, %WHY);
+my (%GRP, %WHY, %AWK);   # %AWK: Awakening entries, emitted at the end of their subclass block
 for my $n (@ORDER) {
     if ($n =~ /DEBUG/i)                                      { $GRP{$n} = 'DEBUG';  $WHY{$n} = 'nome' }
-    elsif ($n =~ $AWAKEN_ROOT)                               { $GRP{$n} = 'AWAKEN'; $WHY{$n} = 'Despertar' }
+    elsif ($n =~ $AWAKEN_ROOT)                               { $GRP{$n} = aspect_group($n); $AWK{$n} = 1; $WHY{$n} = 'Despertar' }
     elsif ($n =~ $KINGMAKER_ROOT)                      { $GRP{$n} = 'KINGMAKER'; $WHY{$n} = 'Kingmaker (nome)' }
-    elsif ($n =~ $RESONANT_ROOT)                        { $GRP{$n} = 'RESONANT'; $WHY{$n} = 'Resonant (nome)' } }
+    elsif ($n =~ $HEARTSONG_ROOT)                       { $GRP{$n} = 'HEARTSONG'; $WHY{$n} = 'Heartsong (nome)' } }
 # WEAPON / EQUIPMENT / BOON / CC SET so valem para quem nenhuma raiz alcanca: uma publicacao do Toolkit ja
 # despejou passivas do Despertar debaixo de EQUIPMENT PASSIVES.
-sub keep_sec { my $c = $E{$_[0]}{cursec} // ''; length $c && !exists $GRANK{$c} && $c ne 'DECIEVER' ? $c : undef }
+sub keep_sec { my $c = $E{$_[0]}{cursec} // ''; length $c && !exists $GRANK{$c} && $c ne 'DECIEVER' && $c ne 'AWAKEN' ? $c : undef }
 sub bfs { my ($starts, $ok) = @_; my (@q, %seen, @out) = (@$starts);
     while (@q) { my $n = shift @q; next if $seen{$n}++ || !$E{$n} || $E{$n}{div} || !$ok->($n); push @out, $n;
         push @q, @{ $VARS{$n} // [] }, @{ $REF{$n} // [] } } @out }
@@ -136,22 +163,35 @@ sub bfs { my ($starts, $ok) = @_; my (@q, %seen, @out) = (@$starts);
 for my $n (bfs([ map { $_->[0] } @{ $ROOT{ARCANA} // [] } ], sub { !exists $GRP{$_[0]} })) { $GRP{$n} = 'ARCANA'; $WHY{$n} = 'progressao Arcana' }
 # subclasses: quem so uma alcanca e dela; quem varias alcancam fica onde estava
 my %REACH;
-for my $g (qw(DECEIVER STARCHILD UNBOUND ETERNAL KINGMAKER)) {
-    $REACH{$_}{$g} = 1 for bfs([ map { $_->[0] } @{ $ROOT{$g} // [] } ], sub { !exists $GRP{$_[0]} }) }
+# a root two subclasses grant belongs to the first in the order: the Lionheart placeholder (ARC-0009 pending) copies
+# the Heartsong's level 1, and without this the Heartsong kit would fall to ARCANA as "shared"
+my (%ROOTED, @dupRoots);
+for my $g (@SUBCLASSES) { my %mine;
+    for my $r (@{ $ROOT{$g} // [] }) { my $n = $r->[0];
+        if (defined $ROOTED{$n} && $ROOTED{$n} ne $g) { push @dupRoots, "$n ($g, ja de $ROOTED{$n})" unless $mine{"dup$n"}++; next }
+        $ROOTED{$n} = $g; $mine{$n} = 1 }
+    $REACH{$_}{$g} = 1 for bfs([ grep { $mine{$_} } map { $_->[0] } @{ $ROOT{$g} // [] } ], sub { !exists $GRP{$_[0]} }) }
 my @conflict;
 for my $n (sort keys %REACH) { my @g = sort { $GRANK{$a} <=> $GRANK{$b} } keys %{ $REACH{$n} };
     if (@g == 1) { $GRP{$n} = $g[0]; $WHY{$n} = 'alcancado pela ' . lc $g[0] }
-    else { my $cur = $E{$n}{cursec}; my ($keep) = grep { $_ eq ($cur eq 'DECIEVER' ? 'DECEIVER' : $cur) } @g;
-           $GRP{$n} = 'ARCANA'; $WHY{$n} = 'compartilhado (vai para a classe): ' . join('/', @g); push @conflict, "$n (" . join('/', @g) . ") -> ARCANA" } }
-# o Despertar alcanca o que sobrou
-for my $n (bfs([ grep { ($GRP{$_} // '') eq 'AWAKEN' } @ORDER ], sub { my $x = $_[0]; !exists $GRP{$x} || $GRP{$x} eq 'AWAKEN' })) {
-    next if exists $GRP{$n}; $GRP{$n} = 'AWAKEN'; $WHY{$n} = 'alcancado pelo Despertar' }
+    # shared, but already in the section of one of them (the Lionheart placeholder copies the Heartsong's level 1): stays
+    elsif (my ($cur) = grep { $_ eq ($E{$n}{cursec} // '') } @g) { $GRP{$n} = $cur; $WHY{$n} = 'compartilhado, fica na secao atual: ' . join('/', @g);
+           push @conflict, "$n (" . join('/', @g) . ") -> $cur (secao atual)" }
+    else { $GRP{$n} = 'ARCANA'; $WHY{$n} = 'compartilhado (vai para a classe): ' . join('/', @g); push @conflict, "$n (" . join('/', @g) . ") -> ARCANA" } }
+# each subclass's Awakening reaches what is left: it joins that subclass, at the end of the block
+for my $g (@SUBCLASSES) {
+    for my $n (bfs([ grep { $AWK{$_} && $GRP{$_} eq $g } @ORDER ], sub { my $x = $_[0]; !exists $GRP{$x} || ($AWK{$x} && $GRP{$x} eq $g) })) {
+        next if exists $GRP{$n}; $GRP{$n} = $g; $AWK{$n} = 1; $WHY{$n} = 'alcancado pelo Despertar' } }
+# a subclass word in the name places what no root reached (HEARTSONG_GRUDGE, PALERIDER_DREAD)
+for my $n (@ORDER) { next if exists $GRP{$n}; my $g = word_group($n) or next; $GRP{$n} = $g; $WHY{$n} = 'nome da subclasse' }
 # O que so o Osiris aplica (copias do Mirror Image, Withdraw, os status de cada Aspecto...) nao aparece
 # nos stats de ninguem. Se um goal cita a entrada e as outras entradas que ele cita sao todas de um grupo
 # so, ela vai para esse grupo, logo depois da primeira delas (AFF).
 my %AFF;
-{ my $gd = "$G/Mods/$M/Story/RawFiles/Goals"; opendir my $dh, $gd or die "$gd: $!";
-  my %goal; for my $gf (grep { /\.txt$/ } readdir $dh) { my $s = slurp("$gd/$gf"); $s =~ s{//[^\n]*}{}g;
+{ my $gd = "$G/Mods/$M/Story/RawFiles/Goals"; my %gpath;
+  for my $d ($gd, $OVL ? "$OVL/Mods/$M/Story/RawFiles/Goals" : ()) { opendir my $dh, $d or next;
+      $gpath{$_} = "$d/$_" for grep { /\.txt$/ && !$GONE{"$gd/$_"} } readdir $dh }
+  my %goal; for my $gf (sort keys %gpath) { my $s = slurp($gpath{$gf}); $s =~ s{//[^\n]*}{}g;
       my (%seen, @names); for my $w ($s =~ /([A-Za-z][A-Za-z0-9_]*)/g) { push @names, $w if $E{$w} && !$E{$w}{div} && !$seen{$w}++ } $goal{$gf} = \@names }
   for my $n (@ORDER) { next if exists $GRP{$n} || $VAROF{$n};
       my (%g, $first);
@@ -160,7 +200,7 @@ my %AFF;
       next unless keys %g == 1; my ($grp) = keys %g;
       $GRP{$n} = $grp; $WHY{$n} = "goal do Osiris (junto de $first)"; $AFF{$n} = $first } }
 # Cartas que o baralho do SE cria (CardDB.lua, "conjures"): ficam junto da carta que as cria.
-{ my $db = "$G/Mods/$M/ScriptExtender/Lua/Server/Cards/CardDB.lua";
+{ my $db = src("$G/Mods/$M/ScriptExtender/Lua/Server/Cards/CardDB.lua");
   if (-e $db) { my $s = slurp($db);
       while ($s =~ /\["(\w+)"\]\s*=\s*\{((?:(?!\n    \["|\n\}).)*?conjures\s*=\s*\{.*?)\n    \}/sg) { my ($card, $b) = ($1, $2);
           for my $c ($b =~ /id\s*=\s*"(\w+)"/g) { next if exists $GRP{$c} || !$E{$c} || !exists $GRP{$card};
@@ -182,18 +222,22 @@ my @orphan;
 for my $n (@ORDER) { next if exists $GRP{$n};
     if ($VAROF{$n} && exists $GRP{ $VAROF{$n} }) { $GRP{$n} = $GRP{ $VAROF{$n} }; $WHY{$n} = 'variante'; next }
     if (defined(my $k = keep_sec($n))) { $GRP{$n} = "KEEP:$k"; $WHY{$n} = 'secao fora das classes'; next }
-    my $c = $E{$n}{cursec}; $c = 'DECEIVER' if ($c // '') eq 'DECIEVER';
+    my $c = $E{$n}{cursec}; $c = 'VEILWALKER' if ($c // '') eq 'DECIEVER';
     $GRP{$n} = exists $GRANK{$c // ''} ? $c : 'ARCANA'; $WHY{$n} = 'orfao (mantido)'; push @orphan, "$n [$E{$n}{file}] -> $GRP{$n}" }
 for my $n (@ORDER) { $GRP{$n} = $GRP{ $VAROF{$n} } if $VAROF{$n} && $GRP{$n} ne $GRP{ $VAROF{$n} } }
+# what an Awakening entry brought along (goal, CardDB, similar name) and the variants ride with it, at the block's end
+for (1 .. 3) { for my $n (@ORDER) { next if $AWK{$n};
+    my $p = $AFF{$n} // $VAROF{$n}; $AWK{$n} = 1 if defined $p && $AWK{$p} && $GRP{$p} eq $GRP{$n} } }
 
 # ---------------------------------------------------------------- ordem dentro do grupo
 # Ancora: a primeira raiz (na ordem de nivel) cuja busca alcanca a entrada, e a posicao nessa busca.
 my (%ANC_S, %ANC_P);
 for my $g (@GROUPS) {
     my @roots = @{ $ROOT{$g} // [] };
-    push @roots, map { [$_, 'a', 0] } grep { $GRP{$_} eq $g && $_ =~ $AWAKEN_ROOT } @ORDER if $g eq 'AWAKEN';
+    # the Awakening roots come last, tier by tier (Awakening, I, II, III)
+    push @roots, map { [$_, 'a', tier_rank($_)] } grep { $AWK{$_} && $GRP{$_} eq $g && $_ =~ $AWAKEN_ROOT } @ORDER;
     my %rk; for my $r (@roots) { my ($n, $k, $L) = @$r; my $lv = $k eq 's' ? (level($n) // 9) : 9;
-        my $key = $k eq 's' ? [0, $lv, $L] : $k eq 'p' ? [1, $L, 0] : [2, 0, 0];
+        my $key = $k eq 's' ? [0, $lv, $L] : $k eq 'p' ? [1, $L, 0] : [2, $L, 0];
         $rk{$n} = $key if !$rk{$n} || "@$key" lt "@{ $rk{$n} }" }
     my @s = sort { $rk{$a}[0] <=> $rk{$b}[0] || $rk{$a}[1] <=> $rk{$b}[1] || $rk{$a}[2] <=> $rk{$b}[2] || $a cmp $b } keys %rk;
     my @p = sort { ($rk{$a}[0] == 1 ? 0 : 1) <=> ($rk{$b}[0] == 1 ? 0 : 1) || $rk{$a}[1] <=> $rk{$b}[1] || $rk{$a}[2] <=> $rk{$b}[2] || $a cmp $b } keys %rk;
@@ -223,7 +267,9 @@ for my $f (sort keys %TXT) {
     my $anc = $f =~ /^(?:Passive|Interrupt)$/ ? \%ANC_P : \%ANC_S;
     my @items = grep { !$E{$_}{div} } @{ $TXT{$f}{items} };
     my @divs  = grep { $E{$_}{div} } @{ $TXT{$f}{items} };
-    my %divFor; for my $d (@divs) { my $w = div_word($d); $divFor{ $w eq 'DECEIVER' || $w eq 'DECIEVER' ? 'DECEIVER' : $w } //= $d }
+    # v3: the AWAKEN dividers go (their entries now sit at the end of each subclass block)
+    my @drop  = grep { div_word($_) eq 'AWAKEN' } @divs; @divs = grep { div_word($_) ne 'AWAKEN' } @divs;
+    my %divFor; for my $d (@divs) { my $w = div_word($d); $divFor{ $w eq 'DECIEVER' ? 'VEILWALKER' : $w } //= $d }
     # grupos e secoes
     my (%by, @keepOrder);
     for my $n (@items) { my $g = $GRP{$n}; push @{ $by{$g} }, $n }
@@ -248,7 +294,7 @@ for my $f (sort keys %TXT) {
         # variante cuja base esta na mesma secao sai junto com ela (pelo $emit)
         my %inGroup = map { $_ => 1 } @{ $by{$g} };
         my @base = grep { !($VAROF{$_} && $inGroup{ $VAROF{$_} }) } @{ $by{$g} };
-        @base = sort { anchor_cmp($anc, $a, $b) } @base;
+        @base = sort { ($AWK{$a} ? 1 : 0) <=> ($AWK{$b} ? 1 : 0) || anchor_cmp($anc, $a, $b) } @base;
         $emit->($_) for @base;
     }
     # divisorias que ficaram sem grupo (vazias) vao para o fim da parte de classes, sem perder nada
@@ -261,16 +307,18 @@ for my $f (sort keys %TXT) {
             $ins++ while $ins <= $#order && ($VAROF{ $order[$ins] } // '') eq $p; splice @order, $ins, 0, $c; $fixes++; $again = 1; last }
         last unless $again }
     push @warn, "$f: ciclo de using" if $cap <= 0;
-    my %a = map { $_ => 1 } @{ $TXT{$f}{items} }, @newDivs; my %b = map { $_ => 1 } @order;
+    my %dropped = map { $_ => 1 } @drop; my %a = map { $_ => 1 } (grep { !$dropped{$_} } @{ $TXT{$f}{items} }), @newDivs; my %b = map { $_ => 1 } @order;
     die "$f: conjunto de entradas mudou\n" if join("\0", sort keys %a) ne join("\0", sort keys %b);
-    my $moved = 0; for my $n (@items) { $moved++ if ($GRP{$n} =~ /^KEEP:(.*)/ ? $1 : $GRP{$n}) ne (($E{$n}{cursec} // '') eq 'DECIEVER' ? 'DECEIVER' : ($E{$n}{cursec} // '')) }
+    my $moved = 0; for my $n (@items) { $moved++ if ($GRP{$n} =~ /^KEEP:(.*)/ ? $1 : $GRP{$n}) ne (($E{$n}{cursec} // '') eq 'DECIEVER' ? 'VEILWALKER' : ($E{$n}{cursec} // '')) }
     push @log, sprintf "%-20s %4d entradas, %3d mudam de secao, %d divisoria(s) nova(s)%s%s", $f, scalar @items, $moved, scalar @newDivs,
         (@newDivs ? " [" . join(', ', @newDivs) . "]" : ''), ($fixes ? ", $fixes filho(s) depois do pai" : '');
-    $out{$f} = { order => \@order, stats => $statsRel, newDivs => \@newDivs };
+    $log[-1] .= ", " . scalar(@drop) . " AWAKEN divisoria(s) removida(s)" if @drop;
+    $out{$f} = { order => \@order, stats => $statsRel, newDivs => \@newDivs, drop => \@drop };
 }
 
 # ---------------------------------------------------------------- relatorio
 print "== POR ARQUIVO ==\n", map { "  $_\n" } @log;
+print "\n== RAIZES REPETIDAS (", scalar @dupRoots, ") -- dadas por duas subclasses: contam para a primeira ==\n", map { "  $_\n" } @dupRoots;
 print "\n== COMPARTILHADOS (", scalar @conflict, ") -- usados por mais de uma subclasse: vao para ARCANA ==\n", map { "  $_\n" } @conflict;
 print "\n== ORFAOS (", scalar @orphan, ") -- nenhuma raiz alcanca; ficam na secao em que estavam ==\n", map { "  $_\n" } @orphan;
 if ($verbose) { print "\n== ORDEM ==\n";
@@ -278,12 +326,12 @@ if ($verbose) { print "\n== ORDEM ==\n";
 print "\n== AVISOS ==\n", map { "  $_\n" } @warn;
 
 # ---------------------------------------------------------------- gravacao
-exit 0 unless $apply;
+exit 0 unless $apply || $OUT;
 for my $f (sort keys %out) {
     my $o = $out{$f}; my $nl = $TXT{$f}{crlf} ? "\r\n" : "\n";
     my $txt = $TXT{$f}{head} . join('', map { "$E{$_}{text}\n\n" } @{ $o->{order} }); $txt =~ s/\n/$nl/g if $TXT{$f}{crlf};
     # .stats: mesmos objetos, mesma ordem; o nome no .stats nao tem o prefixo do tipo de magia
-    my $sp = "$EDS/$o->{stats}"; my $s = slurp($sp); my $bom = $s =~ s/^\xEF\xBB\xBF// ? "\xEF\xBB\xBF" : '';
+    my $sp = "$EDS/$o->{stats}"; my $s = slurp(src($sp)); my $bom = $s =~ s/^\xEF\xBB\xBF// ? "\xEF\xBB\xBF" : '';
     my $snl = $s =~ /\r\n/ ? "\r\n" : "\n";
     my ($head, $body, $tail) = $s =~ /\A(.*?<stat_objects>)(.*)(\s*<\/stat_objects>.*)\z/s or die "$sp: sem <stat_objects>\n";
     my ($ind) = $body =~ /\n([ \t]*)<stat_object\b/; $ind //= '    ';
@@ -293,10 +341,11 @@ for my $f (sort keys %out) {
         if ($E{$n}{new}) { my $g = $E{$n}{group}; my $i2 = "$ind  "; my $i3 = "$ind    ";
             push @parts, qq{<stat_object color="$COLOR{$g}" is_substat="false">$snl$i2<fields>$snl$i3<field name="UUID" type="IdTableFieldDefinition" value="} . uuid_for("$f/$n") . qq{" />$snl$i3<field name="Name" type="NameTableFieldDefinition" value="$sn" />$snl$i2</fields>$snl$ind</stat_object>}; next }
         my $c = delete $obj{$sn}; die "$sp: $sn nao existe no .stats\n" unless defined $c;
-        $c =~ s/value="DECIEVER STATUS"/value="DECEIVER POLYMORPHED STATUS"/; push @parts, $c }
+        $c =~ s/value="DECIEVER STATUS"/value="VEILWALKER POLYMORPHED STATUS"/; push @parts, $c }
+    for my $d (@{ $o->{drop} }) { my $sn = $d; $sn =~ s/$SPELLPFX// if $f =~ /^Spell_/; delete $obj{$sn} }
     die "$sp: objetos sem par no .txt: " . join(', ', sort keys %obj) . "\n" if %obj;
     my $new = $bom . $head . join('', map { "$snl$ind$_" } @parts) . $tail;
-    $txt =~ s/new entry "DECIEVER STATUS"/new entry "DECEIVER POLYMORPHED STATUS"/;
-    for ([ "$PUB/$f.txt", $txt ], [ $sp, $new ]) { open my $h, '>:raw', $_->[0] or die $!; print $h $_->[1]; close $h }
+    $txt =~ s/new entry "DECIEVER STATUS"/new entry "VEILWALKER POLYMORPHED STATUS"/;
+    for ([ dst("$PUB/$f.txt"), $txt ], [ dst($sp), $new ]) { open my $h, '>:raw', $_->[0] or die $!; print $h $_->[1]; close $h }
 }
 print "\n*** GRAVADO ***\n";
