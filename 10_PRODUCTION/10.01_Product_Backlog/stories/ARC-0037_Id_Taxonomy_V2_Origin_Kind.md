@@ -4,7 +4,7 @@ title: "Id taxonomy v2: every Arcana id says its origin (Drawn / Created / Util 
 type: chore
 epic: EPIC_Rework_Subclasses
 subclass: class
-status: backlog
+status: ready
 owner: Mod Engineer
 implementation: claude
 priority: should
@@ -40,8 +40,11 @@ Extender both know from the name alone where the spell comes from and what it do
   is a spell). Only the names that break the pattern are fixed.
 - **Everything may be renamed: nothing of the Arcana has reached players.** (Checked: every current prefix and every
   `Arcana_Passive_` is newer than the published 3.1.0.28 — `76.02/DIFF_v3.1.0.28_to_v3.1.0.44.md`.)
+- **The table and Claude's calls approved** (2026-12-07), with one change: **debug tools are always
+  `<Type>_DEBUG_<Name>`**, simpler, outside the grid (`Target_DEBUG_Kill`, `Shout_DEBUG_Fated`); the debug passive keeps
+  `DEBUG_ArcanaSpells`.
 
-## The standard (replaces the OR-59 spell rows once approved)
+## The standard (OR-59 v2, approved 2026-12-07)
 
 `<Type>_Arcana_<Origin>_<Kind>_<Name>[_N]` — `Type` is the engine's (`Target`, `Shout`, `Projectile`, `Rush`, `Zone`,
 `Teleportation`, `Interrupt`); `Name` PascalCase English; `_N` the upcast variant (follows its root).
@@ -51,7 +54,7 @@ Extender both know from the name alone where the spell comes from and what it do
 | `Drawn` | in the deck; combat via Threads, out of combat via `ArcanaSpellSlot` | deck card: locked unless in hand, glows in hand |
 | `Created` | made during play, never in the deck (Aspect cards, a Gen's options, tokens, Reweave) | glows while it (or its parent) is in hand |
 | `Util` | out of combat only (lore, roleplay, utilities) | locked in combat; `Requirements "!Combat"` for console |
-| `Inner` | not a card: interrupts, helpers, sub-projectiles, summon spells, debug tools | ignored |
+| `Inner` | not a card: interrupts, helpers, sub-projectiles, summon spells | ignored |
 
 | Kind | Means | Example |
 |---|---|---|
@@ -62,16 +65,13 @@ Extender both know from the name alone where the spell comes from and what it do
 | `Group` | a container that only organises the bar | `Shout_Arcana_Util_Group_Faceless` |
 
 Outside the grid, unchanged in shape: passives `Arcana_Passive_<Name>` (`Arcana_Passive_Equip_X` for items), statuses
-(UPPER_SNAKE_CASE), Osiris `ARCANA_` / `DB_ARCANA_`, item stats, design ids.
+(UPPER_SNAKE_CASE), debug tools `<Type>_DEBUG_<Name>` (passive `DEBUG_<Name>`), Osiris `ARCANA_` / `DB_ARCANA_`, item stats, design ids.
 
-**Claude's calls (correct any):**
+**Claude's calls (approved by the Owner 2026-12-07):**
 - Every grid id carries both words, `Inner` too (`Projectile_Arcana_Inner_Spell_Veilstep_Explosion`): the code reads a
   fixed position (`_Arcana_<Origin>_<Kind>_`) and never guesses.
 - The item spell keeps `Equip` as its origin word: `Projectile_Arcana_Equip_Spell_Moonstone` (an item grants it; not a
   card, not machinery). The Lua treats it like `Inner`.
-- `DEBUG` sits right after the kind, and the origin follows what the tool must do: deck tests stay `Drawn`
-  (`Shout_Arcana_Drawn_Spell_DEBUG_Fated`), the other tools are `Inner` so they also work in combat
-  (`Target_Arcana_Inner_Spell_DEBUG_Kill`; today `Target_DEBUG_Kill`).
 - A Gen's option names drop the old repeated word: `EmotionJoy` → `WeaveSurge_Joy`.
 - A typo is fixed on the way: `ComprehendMistery` → `ComprehendMystery`.
 - An interrupt's own projectile is a `Spell`, not a `Reaction` (`Projectile_Arcana_Inner_Spell_GaleDeflection`), so no
@@ -84,13 +84,15 @@ Outside the grid, unchanged in shape: passives `Arcana_Passive_<Name>` (`Arcana_
 | `Arcana_Passive_Court_Level7` · `_Court_Level9` | `Arcana_Passive_Court_7` · `_Court_9` | `_N` is the level (OR-59) |
 | `Arcana_Passive_BetheLeaf` | `Arcana_Passive_BeTheLeaf` | PascalCase |
 | `Arcana_Passive_Comprehend_Art` | `Arcana_Passive_ComprehendArt` | one name, no stray `_` |
-| `DEBUG_ArcanaSpells` | `Arcana_Passive_DEBUG_ArcanaSpells` | the passive prefix |
 
 ## The code (Lua)
 
 `Const.lua` drops `C.PREFIX` / `C.CATEGORY_ORDER`; `U.Category` reads `_Arcana_(%a+)_(%a+)_` and maps
 Drawn + Spell/Gen → `Card`, Drawn + Passive/Reaction → `Passive` (the deck categories stay as they are),
-`Created` → `Created`, `Util` → `Util`, anything else → nil. The `Ability` and `Reaction` categories go (no card used
+`Created` → `Created`, `Util` → `Util`, anything else → nil. Debug ids (`^%a+_DEBUG_`) are outside the grid: a small
+`C.DEBUG_CATEGORY` table gives the five deck-test ones their category (`Shout_DEBUG_Fated`, `_Fleeting`, `_Unique`,
+`_Tangler` → `Card`; `Shout_DEBUG_Tangle` → `Created`) so the keyword tests still draw; every other debug tool → nil
+(never locked, so it also works in combat; today `Target_Arcana_Util_DEBUG_AddDoubt` is locked there). The `Ability` and `Reaction` categories go (no card used
 them). `Overhead.lua` strips `^%a+_Arcana_%a+_%a+_`. `CardDB.lua` keys, `skipPrefixes`
 (`Shout_Arcana_Util_Spell_Faceless_`, `Target_Arcana_Util_Spell_ArcaneFamiliar_`), `C.REWEAVE_TOKEN`, the tests.
 Khonsu reads `ARCANA_IS_CARD` and the slot group, not names; only `ArcanaHelpers.khn`'s literal ids change.
@@ -119,7 +121,7 @@ The `.txt` and `.stats` copies hold the same entries (1186; checked 2026-12-07).
 
 ## Acceptance criteria
 
-- [ ] The rename table (appendix) approved by the Owner; OR-59 spell rows replaced by the v2 standard
+- [x] The rename table (appendix) approved by the Owner; OR-59 spell rows replaced by the v2 standard
 - [ ] Backup, then a script renames in place in one `[fechado] ARC-0037` message
 - [ ] **Order kept:** each Stats `.txt` / `.stats` keeps its entry count and sequence
 - [ ] `grep -rlaP` over the mod tree finds none of the old ids; `check_castable.pl`, `check_osiris.pl` 0/0; Lua tests pass;
@@ -139,25 +141,23 @@ The `.txt` and `.stats` copies hold the same entries (1186; checked 2026-12-07).
 - 2026-12-07 — created from the Owner's request during ARC-0009 (the Lionheart's ids wait for this standard) and the
   answers above. Table generated read-only from the game's Stats (231 roots; variants follow). Waiting for the Owner's
   approval of the table.
+- 2026-12-07 — **Approved by the Owner**, debug tools changed to `<Type>_DEBUG_<Name>` (7 rows; 13 debug ids already fit).
+  OR-59 rows replaced by v2. 218 roots change. → `ready` (dry run and apply under `[fechado] ARC-0037`).
 
 ## Appendix — rename table (roots; `_2`…`_6` variants follow)
 
-Generated 2026-12-07 from `Public/…/Stats/Generated/Data` (`55/_wip/Class/ARC-0037/map.pl`, read-only) plus three
-hand fixes (`ComprehendMystery`, `DEBUG_Tangle`, `Equip_Spell_Moonstone`); the apply reads
+Generated 2026-12-07 from `Public/…/Stats/Generated/Data` (`55/_wip/Class/ARC-0037/map.pl`, read-only) plus hand fixes
+(`ComprehendMystery`, `Equip_Spell_Moonstone`, the Owner's debug rule); the apply reads
 `55/_wip/Class/ARC-0037/rename_table.tsv`. Faceless's race/sex children and the
 Court's roles are listed one by one (a Group's children keep their names).
 
-### A. Deck cards (Drawn) (66)
+### A. Deck cards (Drawn) (62)
 
 | Now | New | Why |
 |---|---|---|
 | `Projectile_Arcana_Card_Spell_SeedOfDoubt` | `Projectile_Arcana_Drawn_Spell_SeedOfDoubt` | deck card |
 | `Projectile_Arcana_Card_Spell_Starcall` | `Projectile_Arcana_Drawn_Spell_Starcall` | deck card |
 | `Projectile_Arcana_Card_Spell_SpokeOfTheWheel` | `Projectile_Arcana_Drawn_Spell_SpokeOfTheWheel` | deck card |
-| `Shout_Arcana_Card_Spell_DEBUG_Fated` | `Shout_Arcana_Drawn_Spell_DEBUG_Fated` | deck card |
-| `Shout_Arcana_Card_Spell_DEBUG_Fleeting` | `Shout_Arcana_Drawn_Spell_DEBUG_Fleeting` | deck card |
-| `Shout_Arcana_Card_Spell_DEBUG_Tangler` | `Shout_Arcana_Drawn_Spell_DEBUG_Tangler` | deck card |
-| `Shout_Arcana_Card_Spell_DEBUG_Unique` | `Shout_Arcana_Drawn_Spell_DEBUG_Unique` | deck card |
 | `Shout_Arcana_Card_Spell_SharedHeart` | `Shout_Arcana_Drawn_Spell_SharedHeart` | deck card |
 | `Shout_Arcana_Card_Spell_GrandDeception` | `Shout_Arcana_Drawn_Spell_GrandDeception` | deck card |
 | `Shout_Arcana_Card_Spell_StarRadiance` | `Shout_Arcana_Drawn_Spell_StarRadiance` | deck card |
@@ -233,14 +233,13 @@ Court's roles are listed one by one (a Group's children keep their names).
 | `Shout_Arcana_Card_Passive_Unbroken` | `Shout_Arcana_Drawn_Passive_Unbroken` | Ready card turns on an effect |
 | `Shout_Arcana_Card_Passive_WhichOne` | `Shout_Arcana_Drawn_Reaction_WhichOne` | Ready card arms a reaction |
 
-### C. Created (48)
+### C. Created (47)
 
 | Now | New | Why |
 |---|---|---|
 | `Projectile_Arcana_Created_TwiceTold_SeedOfDoubt` | `Projectile_Arcana_Created_Spell_TwiceTold_SeedOfDoubt` | option of a Gen container |
 | `Rush_Arcana_Created_ZephyrRush` | `Rush_Arcana_Created_Spell_ZephyrRush` | created card |
 | `Rush_Arcana_Created_ZephyrRush_Storm` | `Rush_Arcana_Created_Spell_ZephyrRush_Storm` | created card |
-| `Shout_Arcana_Created_Tangle_DEBUG` | `Shout_Arcana_Created_Spell_DEBUG_Tangle` | created card |
 | `Shout_Arcana_Created_Reweave` | `Shout_Arcana_Created_Spell_Reweave` | created card |
 | `Shout_Arcana_Created_Withdraw` | `Shout_Arcana_Created_Spell_Withdraw` | created card |
 | `Shout_Arcana_Created_TwiceTold_Withdraw` | `Shout_Arcana_Created_Spell_TwiceTold_Withdraw` | created card · **not-learned** |
@@ -363,36 +362,21 @@ Court's roles are listed one by one (a Group's children keep their names).
 | `Target_Arcana_Util_Court_MasterOfShips` | `Target_Arcana_Util_Spell_Court_MasterOfShips` | grouped by Target_Arcana_Util_ConveneTheCourt (keeps its name) |
 | `Teleportation_Arcana_Util_ArcaneGate` | `Teleportation_Arcana_Util_Spell_ArcaneGate` | utility |
 
-### E. Not a card (Inner) and outside the grid (35)
+### E. Not a card (Inner) and outside the grid (20)
 
 | Now | New | Why |
 |---|---|---|
-| `Projectile_Arcana_Util_DEBUG_SeedOfDoubt` | `Projectile_Arcana_Inner_Spell_DEBUG_SeedOfDoubt` | debug tool · **debug** |
 | `Projectile_Arcana_Veilstep_Explosion` | `Projectile_Arcana_Inner_Spell_Veilstep_Explosion` | helper / sub-spell |
 | `Projectile_Arcana_TwiceTold_Veilstep_Explosion` | `Projectile_Arcana_Inner_Spell_TwiceTold_Veilstep_Explosion` | helper / sub-spell |
 | `Projectile_Arcana_Splinter_Explosion` | `Projectile_Arcana_Inner_Spell_Splinter_Explosion` | helper / sub-spell |
 | `Projectile_Arcana_Double_ReflectedSeed` | `Projectile_Arcana_Inner_Spell_Double_ReflectedSeed` | summon spell |
-| `Projectile_DEBUG_Starcall` | `Projectile_Arcana_Inner_Spell_DEBUG_Starcall` | debug tool · **debug** |
 | `Projectile_Arcana_Reaction_GaleDeflection` | `Projectile_Arcana_Inner_Spell_GaleDeflection` | reaction helper (not an interrupt) |
 | `Projectile_Arcana_Card_Ability_Fly_Untethered` | `Projectile_Arcana_Inner_Spell_Untethered_Fly` | flight granted by the status |
 | `Projectile_Arcana_Equip_Moonstone` | `Projectile_Arcana_Equip_Spell_Moonstone` | item spell: Equip stays outside the four origins, gains the kind word |
-| `Shout_DEBUG_LongRest` | `Shout_Arcana_Inner_Spell_DEBUG_LongRest` | debug tool · **debug** |
 | `Shout_Arcana_Double_Splinter` | `Shout_Arcana_Inner_Spell_Double_Splinter` | summon spell |
-| `Shout_DEBUG_BloodOffering` | `Shout_Arcana_Inner_Spell_DEBUG_BloodOffering` | debug tool · **debug** |
-| `Target_DEBUG_IncreaseHP` | `Target_Arcana_Inner_Spell_DEBUG_IncreaseHP` | debug tool · **debug** |
-| `Target_DEBUG_HealHP` | `Target_Arcana_Inner_Spell_DEBUG_HealHP` | debug tool · **debug** |
-| `Target_DEBUG_ApplyFeeling` | `Target_Arcana_Inner_Spell_DEBUG_ApplyFeeling` | debug tool · **debug** |
-| `Target_Arcana_Util_DEBUG_AddDoubt` | `Target_Arcana_Inner_Spell_DEBUG_AddDoubt` | debug tool · **debug** |
-| `Target_DEBUG_InfiniteSpells` | `Target_Arcana_Inner_Spell_DEBUG_InfiniteSpells` | debug tool · **debug** |
-| `Target_DEBUG_InfiniteSpells_Reverse` | `Target_Arcana_Inner_Spell_DEBUG_InfiniteSpells_Reverse` | debug tool · **debug** |
-| `Target_DEBUG_Invisibility` | `Target_Arcana_Inner_Spell_DEBUG_Invisibility` | debug tool · **debug** |
-| `Target_DEBUG_Kill` | `Target_Arcana_Inner_Spell_DEBUG_Kill` | debug tool · **debug** |
-| `Target_DEBUG_RemoveCourt` | `Target_Arcana_Inner_Spell_DEBUG_RemoveCourt` | debug tool · **debug** |
 | `Target_Arcana_Double_ReflectedFalsehood` | `Target_Arcana_Inner_Spell_Double_ReflectedFalsehood` | summon spell |
 | `Target_Arcana_Double_Unveil` | `Target_Arcana_Inner_Spell_Double_Unveil` | summon spell |
-| `Target_DEBUG_AstralInfusion` | `Target_Arcana_Inner_Spell_DEBUG_AstralInfusion` | debug tool · **debug** |
 | `Target_Arcana_WindRiposte` | `Target_Arcana_Inner_Spell_WindRiposte` | helper / sub-spell |
-| `Target_DEBUG_Obliterate` | `Target_Arcana_Inner_Spell_DEBUG_Obliterate` | debug tool · **debug** |
 | `Interrupt_Arcana_WindWhispers_Riposte` | `Interrupt_Arcana_Inner_Reaction_WindWhispers_Riposte` | interrupt |
 | `Interrupt_Arcana_Reaction_GaleDeflection` | `Interrupt_Arcana_Inner_Reaction_GaleDeflection` | reaction machinery (interrupt) |
 | `Interrupt_Arcana_AnticipationGuard` | `Interrupt_Arcana_Inner_Reaction_AnticipationGuard` | interrupt |
@@ -402,3 +386,15 @@ Court's roles are listed one by one (a Group's children keep their names).
 | `Interrupt_Arcana_Reaction_WhichOne` | `Interrupt_Arcana_Inner_Reaction_WhichOne` | reaction machinery (interrupt) |
 | `Interrupt_Arcana_Aspect_FoolsLuck` | `Interrupt_Arcana_Inner_Reaction_FoolsLuck` | Aspect interrupt |
 | `Interrupt_Arcana_Aspect_Foreseen` | `Interrupt_Arcana_Inner_Reaction_Foreseen` | Aspect interrupt |
+
+### F. Debug tools (7)
+
+| Now | New | Why |
+|---|---|---|
+| `Projectile_Arcana_Util_DEBUG_SeedOfDoubt` | `Projectile_DEBUG_SeedOfDoubt` | debug: <Type>_DEBUG_<Name> (Owner 2026-12-07) |
+| `Shout_Arcana_Card_Spell_DEBUG_Fated` | `Shout_DEBUG_Fated` | debug: <Type>_DEBUG_<Name> (Owner 2026-12-07) |
+| `Shout_Arcana_Card_Spell_DEBUG_Fleeting` | `Shout_DEBUG_Fleeting` | debug: <Type>_DEBUG_<Name> (Owner 2026-12-07) |
+| `Shout_Arcana_Card_Spell_DEBUG_Tangler` | `Shout_DEBUG_Tangler` | debug: <Type>_DEBUG_<Name> (Owner 2026-12-07) |
+| `Shout_Arcana_Card_Spell_DEBUG_Unique` | `Shout_DEBUG_Unique` | debug: <Type>_DEBUG_<Name> (Owner 2026-12-07) |
+| `Shout_Arcana_Created_Tangle_DEBUG` | `Shout_DEBUG_Tangle` | debug: <Type>_DEBUG_<Name> (Owner 2026-12-07) |
+| `Target_Arcana_Util_DEBUG_AddDoubt` | `Target_DEBUG_AddDoubt` | debug: <Type>_DEBUG_<Name> (Owner 2026-12-07) |

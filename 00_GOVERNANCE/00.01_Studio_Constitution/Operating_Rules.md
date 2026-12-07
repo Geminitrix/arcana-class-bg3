@@ -1,7 +1,7 @@
 ---
 id: 00.01/Operating_Rules
 owner: Owner (changes need the Owner's OK)
-updated: 2026-11-25 (OR-59: summon spells, `_N` variants — Owner, ARC-0036)
+updated: 2026-12-07 (OR-59 v2: origin + kind, debug `<Type>_DEBUG_` — Owner, ARC-0037)
 replaces: Studio_Architecture_and_Agile_Flow_v0.4_PT.md (archived 2026-10-17, 93), 00.07 Implementation_Policy, the rule sections of AGENTS.md
 ---
 
@@ -127,26 +127,27 @@ is the ticket's `status:` field; the board (`/sync-board`) shows it.
 - **OR-56** Cite files by their Johnny.Decimal id (`22.04`, `ARC-0142`). Folders `ID_Name_In_Snake_Case`; tickets
   `ARC-####`, its Toolkit and playtest files `TOOLKIT_ARC-####` / `QA_ARC-####`; design ids `SPL_`, `FEAT_`, `STA_`, `ICO_`; shipped mod ids keep their prefixes (OR-10).
 - **OR-57** No spaces or accents in any file that ships with the mod.
-- **OR-59** **Every id written in a SPEC, TOOLKIT_ARC or QA_ARC follows the mod's patterns** (taxonomy of 2026-09-19,
-  ADR-0002; the code side reads them by prefix, so a wrong prefix breaks the deck export):
+- **OR-59** **Every id written in a SPEC, TOOLKIT_ARC or QA_ARC follows the mod's patterns** (taxonomy **v2** of 2026-12-07,
+  ARC-0037, after ADR-0002; the code side reads origin and kind from the name, so a wrong word breaks the deck export).
+  Spells read **`<Type>_Arcana_<Origin>_<Kind>_<Name>[_N]`**: every spell carries both words. Until ARC-0037 is applied the
+  game still holds the v1 names (`Card_Spell`, `Card_Passive`, `Card_Ability`…); its table maps each one:
 
-  | Kind | Pattern | Example |
+  | What | Pattern | Example |
   |---|---|---|
-  | Deck spell (combat via Threads, out of combat via `ArcanaSpellSlot`) | `<Type>_Arcana_Card_Spell_X` | `Target_Arcana_Card_Spell_Distortion` |
-  | Flex spell (in the deck and usable out of combat) | `<Type>_Arcana_Card_Ability_X` | `Shout_Arcana_Card_Ability_Untethered` |
-  | Reaction / passive card (enables a combat-only passive or reaction) | `<Type>_Arcana_Card_Passive_X` | `Shout_Arcana_Card_Passive_Compassion` |
-  | Created card (never in the deck, keyword `Created`; Aspect cards too) | `<Type>_Arcana_Created_X` | `Shout_Arcana_Created_RotaFortunae` |
-  | Utility / lore / roleplay (not in the deck, no combat use) | `<Type>_Arcana_Util_X` | `Shout_Arcana_Util_Faceless` |
-  | Reaction (the interrupt) and its helpers | `Interrupt_Arcana_Reaction_X` / `<Type>_Arcana_Reaction_X` | `Interrupt_Arcana_Reaction_TurnTheBlow` |
-  | Equipment spell | `<Type>_Arcana_Equip_X` | `Projectile_Arcana_Equip_Moonstone` |
-  | Helper / sub-projectile (not castable) | `<Type>_Arcana_X` | `Projectile_Arcana_Veilstep_Explosion` |
-  | A summon's own spell (cast by the summon, never by her; e.g. the Veilwalker's Doubles) | `<Type>_Arcana_<Summon>_X` | `Projectile_Arcana_Double_ReflectedSeed` |
+  | Origin `Drawn` — in the deck (combat via Threads, out of combat via `ArcanaSpellSlot`) | `<Type>_Arcana_Drawn_<Kind>_X` | `Target_Arcana_Drawn_Spell_Veilstep` |
+  | Origin `Created` — made during play, never in the deck (Aspect cards, a Gen's options, tokens) | `<Type>_Arcana_Created_<Kind>_X` | `Shout_Arcana_Created_Spell_RotaFortunae` |
+  | Origin `Util` — out of combat only (lore, roleplay, utilities; `Requirements "!Combat"`) | `<Type>_Arcana_Util_<Kind>_X` | `Shout_Arcana_Util_Spell_Untethered` |
+  | Origin `Inner` — not a card: interrupts, helpers, sub-projectiles, a summon's own spells | `<Type>_Arcana_Inner_<Kind>_X` | `Interrupt_Arcana_Inner_Reaction_TurnTheBlow`, `Projectile_Arcana_Inner_Spell_Double_ReflectedSeed` |
+  | Kind `Spell` (does its effect now) · `Passive` (Ready card that turns on a combat effect) · `Reaction` (Ready card that arms a reaction; on `Inner`, the interrupt) | `…_<Origin>_Spell_X` · `_Passive_X` · `_Reaction_X` | `Shout_Arcana_Drawn_Passive_ImmortalBlood`, `Shout_Arcana_Drawn_Reaction_GaleDeflection` |
+  | Kind `Gen` (container whose children are the card's options; children `Created_Spell_<Parent>_<Option>`) · `Group` (container that only organises the bar; children keep their names) | `…_<Origin>_Gen_X` · `_Group_X` | `Target_Arcana_Drawn_Gen_Command` → `Target_Arcana_Created_Spell_Command_Halt`; `Shout_Arcana_Util_Group_Faceless` |
+  | Equipment spell (granted by an item) | `<Type>_Arcana_Equip_Spell_X` | `Projectile_Arcana_Equip_Spell_Moonstone` |
+  | Debug tool (never ships; outside the grid) | `<Type>_DEBUG_X` (passive `DEBUG_X`) | `Target_DEBUG_Kill`, `Shout_DEBUG_Fated` |
   | Passive (`Arcana_Passive_Equip_X` for items) | `Arcana_Passive_X` | `Arcana_Passive_TheRota` |
   | **Status** | **UPPER_SNAKE_CASE, no `ARCANA_` prefix**; hidden technical ones end `_TECH` / `_HELPER`; a subclass word only to avoid a vanilla collision | `WINDSWEPT`, `KINGMAKER_RISING`, `KINGMAKER_STEP_TECH` |
   | Osiris goal files, `DB_` / `PROC_` / `QRY_`, item stats | `ARCANA_` | `ARCANA_Kingmaker_Wheel`, `DB_ARCANA_Courage`, `ARCANA_CC_EQP_Robe_Deceiver` |
   | Design documents only (never in the game) | `SPL_`, `FEAT_`, `STA_`, `CLS_`, `ICO_` | `SPL_Kingmaker_Coronation` |
 
-  `X` is PascalCase English. Variants of one entry end `_N` (its level or slot band: `_3`), never `_SlotN`. In `.stats` the spell `Name` omits the type prefix (`Arcana_Card_Spell_X`). Before writing an
+  `X` is PascalCase English. Variants of one entry end `_N` (its level or slot band: `_3`), never `_SlotN`. In `.stats` the spell `Name` omits the type prefix (`Arcana_Drawn_Spell_X`). Before writing an
   id, check the glossary (`33.03`) and the vanilla extraction for a clash. A published entry is never renamed (OR-10); an
   unpublished one with a wrong name is renamed before release.
 

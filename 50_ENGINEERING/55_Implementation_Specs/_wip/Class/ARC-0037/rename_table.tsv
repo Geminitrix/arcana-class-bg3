@@ -1,13 +1,13 @@
 file	old	new	rule	flag	lists	prog	stats	osi	lua	khn
 Spell_Projectile.txt	Projectile_Arcana_Card_Spell_SeedOfDoubt	Projectile_Arcana_Drawn_Spell_SeedOfDoubt	deck card		1	0	18	12	5	0
-Spell_Projectile.txt	Projectile_Arcana_Util_DEBUG_SeedOfDoubt	Projectile_Arcana_Inner_Spell_DEBUG_SeedOfDoubt	debug tool	debug	0	0	1	0	0	0
+Spell_Projectile.txt	Projectile_Arcana_Util_DEBUG_SeedOfDoubt	Projectile_DEBUG_SeedOfDoubt	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	1	0	0	0
 Spell_Projectile.txt	Projectile_Arcana_Created_TwiceTold_SeedOfDoubt	Projectile_Arcana_Created_Spell_TwiceTold_SeedOfDoubt	option of Target_Arcana_Created_TwiceTold		0	0	14	10	3	0
 Spell_Projectile.txt	Projectile_Arcana_Veilstep_Explosion	Projectile_Arcana_Inner_Spell_Veilstep_Explosion	helper / sub-spell		0	0	12	0	1	0
 Spell_Projectile.txt	Projectile_Arcana_TwiceTold_Veilstep_Explosion	Projectile_Arcana_Inner_Spell_TwiceTold_Veilstep_Explosion	helper / sub-spell		0	0	13	0	0	0
 Spell_Projectile.txt	Projectile_Arcana_Splinter_Explosion	Projectile_Arcana_Inner_Spell_Splinter_Explosion	helper / sub-spell		0	0	2	3	0	0
 Spell_Projectile.txt	Projectile_Arcana_Double_ReflectedSeed	Projectile_Arcana_Inner_Spell_Double_ReflectedSeed	summon spell		0	0	9	0	0	0
 Spell_Projectile.txt	Projectile_Arcana_Card_Spell_Starcall	Projectile_Arcana_Drawn_Spell_Starcall	deck card		1	0	17	12	0	0
-Spell_Projectile.txt	Projectile_DEBUG_Starcall	Projectile_Arcana_Inner_Spell_DEBUG_Starcall	debug tool	debug	0	0	1	0	0	0
+Spell_Projectile.txt	Projectile_DEBUG_Starcall	Projectile_DEBUG_Starcall	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	1	0	0	0
 Spell_Projectile.txt	Projectile_Arcana_Reaction_GaleDeflection	Projectile_Arcana_Inner_Spell_GaleDeflection	reaction helper (not an interrupt)		0	0	2	0	0	0
 Spell_Projectile.txt	Projectile_Arcana_Card_Ability_Fly_Untethered	Projectile_Arcana_Inner_Spell_Untethered_Fly	flight granted by the status		0	0	2	2	1	0
 Spell_Projectile.txt	Projectile_Arcana_Card_Spell_SpokeOfTheWheel	Projectile_Arcana_Drawn_Spell_SpokeOfTheWheel	deck card		1	0	1	2	0	0
@@ -15,13 +15,13 @@ Spell_Projectile.txt	Projectile_Arcana_Equip_Moonstone	Projectile_Arcana_Equip_S
 Spell_Rush.txt	Rush_Arcana_Created_ZephyrRush	Rush_Arcana_Created_Spell_ZephyrRush	created card		0	0	11	4	3	0
 Spell_Rush.txt	Rush_Arcana_Created_ZephyrRush_Storm	Rush_Arcana_Created_Spell_ZephyrRush_Storm	created card		0	0	4	2	1	0
 Spell_Shout.txt	Shout_Arcana_Card_Passive_Compassion	Shout_Arcana_Drawn_Reaction_Compassion	Ready card arms a reaction		1	0	10	8	4	0
-Spell_Shout.txt	Shout_Arcana_Card_Spell_DEBUG_Fated	Shout_Arcana_Drawn_Spell_DEBUG_Fated	deck card		1	0	16	12	5	0
-Spell_Shout.txt	Shout_Arcana_Card_Spell_DEBUG_Fleeting	Shout_Arcana_Drawn_Spell_DEBUG_Fleeting	deck card		1	0	16	12	2	0
-Spell_Shout.txt	Shout_Arcana_Card_Spell_DEBUG_Tangler	Shout_Arcana_Drawn_Spell_DEBUG_Tangler	deck card		1	0	16	12	3	0
-Spell_Shout.txt	Shout_Arcana_Card_Spell_DEBUG_Unique	Shout_Arcana_Drawn_Spell_DEBUG_Unique	deck card		1	0	16	12	2	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_DEBUG_Fated	Shout_DEBUG_Fated	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	1	0	16	12	5	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_DEBUG_Fleeting	Shout_DEBUG_Fleeting	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	1	0	16	12	2	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_DEBUG_Tangler	Shout_DEBUG_Tangler	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	1	0	16	12	3	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_DEBUG_Unique	Shout_DEBUG_Unique	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	1	0	16	12	2	0
 Spell_Shout.txt	Shout_Arcana_Card_Spell_SharedHeart	Shout_Arcana_Drawn_Spell_SharedHeart	deck card		1	0	4	4	3	0
-Spell_Shout.txt	Shout_Arcana_Created_Tangle_DEBUG	Shout_Arcana_Created_Spell_DEBUG_Tangle	created card		1	0	1	2	4	0
-Spell_Shout.txt	Shout_DEBUG_LongRest	Shout_Arcana_Inner_Spell_DEBUG_LongRest	debug tool	debug	0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Created_Tangle_DEBUG	Shout_DEBUG_Tangle	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	1	0	1	2	4	0
+Spell_Shout.txt	Shout_DEBUG_LongRest	Shout_DEBUG_LongRest	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	2	0	0	0
 Spell_Shout.txt	Shout_Arcana_Util_ProduceFlame	Shout_Arcana_Util_Spell_ProduceFlame	utility		1	0	1	0	0	0
 Spell_Shout.txt	Shout_Arcana_Util_ArcaneRecovery	Shout_Arcana_Util_Spell_ArcaneRecovery	utility		1	0	1	0	0	0
 Spell_Shout.txt	Shout_Arcana_Util_ComprehendArt	Shout_Arcana_Util_Spell_ComprehendArt	utility		1	0	16	0	0	0
@@ -97,7 +97,7 @@ Spell_Shout.txt	Shout_Arcana_Card_Passive_ImmortalBlood	Shout_Arcana_Drawn_Passi
 Spell_Shout.txt	Shout_Arcana_Card_Spell_Indestructible	Shout_Arcana_Drawn_Spell_Indestructible	deck card		1	0	13	10	0	0
 Spell_Shout.txt	Shout_Arcana_Card_Passive_InescapableDestruction	Shout_Arcana_Drawn_Passive_InescapableDestruction	Ready card turns on an effect		1	0	13	10	2	0
 Spell_Shout.txt	Shout_Arcana_Card_Spell_BloodOffering	Shout_Arcana_Drawn_Spell_BloodOffering	deck card		1	0	11	9	1	0
-Spell_Shout.txt	Shout_DEBUG_BloodOffering	Shout_Arcana_Inner_Spell_DEBUG_BloodOffering	debug tool	debug	0	0	1	0	0	0
+Spell_Shout.txt	Shout_DEBUG_BloodOffering	Shout_DEBUG_BloodOffering	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	1	0	0	0
 Spell_Shout.txt	Shout_Arcana_Card_Passive_InuredToUndeath	Shout_Arcana_Drawn_Passive_InuredToUndeath	Ready card turns on an effect		1	0	4	4	2	0
 Spell_Shout.txt	Shout_Arcana_Card_Passive_Unbroken	Shout_Arcana_Drawn_Passive_Unbroken	Ready card turns on an effect		1	0	7	6	2	0
 Spell_Shout.txt	Shout_Arcana_Card_Spell_DeathsAspect	Shout_Arcana_Drawn_Spell_DeathsAspect	deck card		1	0	7	6	0	0
@@ -110,15 +110,15 @@ Spell_Shout.txt	Shout_Arcana_Created_Aspect_WishUponAStar	Shout_Arcana_Created_S
 Spell_Shout.txt	Shout_Arcana_Created_Aspect_TwoCups	Shout_Arcana_Created_Spell_Aspect_TwoCups	created card		0	0	2	2	4	0
 Spell_Shout.txt	Shout_Arcana_Created_RotaFortunae	Shout_Arcana_Created_Spell_RotaFortunae	created card		0	0	4	2	0	0
 Spell_Shout.txt	Shout_Arcana_Created_Foreseen	Shout_Arcana_Created_Spell_Foreseen	created card		0	0	2	2	0	0
-Spell_Target.txt	Target_DEBUG_IncreaseHP	Target_Arcana_Inner_Spell_DEBUG_IncreaseHP	debug tool	debug	0	0	8	0	0	0
-Spell_Target.txt	Target_DEBUG_HealHP	Target_Arcana_Inner_Spell_DEBUG_HealHP	debug tool	debug	0	0	2	0	0	0
-Spell_Target.txt	Target_DEBUG_ApplyFeeling	Target_Arcana_Inner_Spell_DEBUG_ApplyFeeling	debug tool	debug	0	0	1	0	0	0
-Spell_Target.txt	Target_Arcana_Util_DEBUG_AddDoubt	Target_Arcana_Inner_Spell_DEBUG_AddDoubt	debug tool	debug	1	0	1	0	0	0
-Spell_Target.txt	Target_DEBUG_InfiniteSpells	Target_Arcana_Inner_Spell_DEBUG_InfiniteSpells	debug tool	debug	0	0	3	0	0	0
-Spell_Target.txt	Target_DEBUG_InfiniteSpells_Reverse	Target_Arcana_Inner_Spell_DEBUG_InfiniteSpells_Reverse	debug tool	debug	0	0	1	0	0	0
-Spell_Target.txt	Target_DEBUG_Invisibility	Target_Arcana_Inner_Spell_DEBUG_Invisibility	debug tool	debug	0	0	1	0	0	0
-Spell_Target.txt	Target_DEBUG_Kill	Target_Arcana_Inner_Spell_DEBUG_Kill	debug tool	debug	0	0	2	0	0	0
-Spell_Target.txt	Target_DEBUG_RemoveCourt	Target_Arcana_Inner_Spell_DEBUG_RemoveCourt	debug tool	debug	0	0	1	0	0	0
+Spell_Target.txt	Target_DEBUG_IncreaseHP	Target_DEBUG_IncreaseHP	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	8	0	0	0
+Spell_Target.txt	Target_DEBUG_HealHP	Target_DEBUG_HealHP	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	2	0	0	0
+Spell_Target.txt	Target_DEBUG_ApplyFeeling	Target_DEBUG_ApplyFeeling	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	1	0	0	0
+Spell_Target.txt	Target_Arcana_Util_DEBUG_AddDoubt	Target_DEBUG_AddDoubt	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	1	0	1	0	0	0
+Spell_Target.txt	Target_DEBUG_InfiniteSpells	Target_DEBUG_InfiniteSpells	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	3	0	0	0
+Spell_Target.txt	Target_DEBUG_InfiniteSpells_Reverse	Target_DEBUG_InfiniteSpells_Reverse	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	1	0	0	0
+Spell_Target.txt	Target_DEBUG_Invisibility	Target_DEBUG_Invisibility	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	1	0	0	0
+Spell_Target.txt	Target_DEBUG_Kill	Target_DEBUG_Kill	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	2	0	0	0
+Spell_Target.txt	Target_DEBUG_RemoveCourt	Target_DEBUG_RemoveCourt	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	1	0	0	0
 Spell_Target.txt	Target_Arcana_Card_Spell_BladeWard	Target_Arcana_Drawn_Spell_BladeWard	deck card		1	0	1	2	0	0
 Spell_Target.txt	Target_Arcana_Card_Spell_Enlarge	Target_Arcana_Drawn_Spell_Enlarge	deck card		1	0	1	2	0	0
 Spell_Target.txt	Target_Arcana_Util_MageHand	Target_Arcana_Util_Spell_MageHand	utility		1	0	1	0	0	0
@@ -163,7 +163,7 @@ Spell_Target.txt	Target_Arcana_Created_TwiceTold	Target_Arcana_Created_Gen_Twice
 Spell_Target.txt	Target_Arcana_Double_ReflectedFalsehood	Target_Arcana_Inner_Spell_Double_ReflectedFalsehood	summon spell		0	0	9	0	0	0
 Spell_Target.txt	Target_Arcana_Double_Unveil	Target_Arcana_Inner_Spell_Double_Unveil	summon spell		0	0	1	0	1	0
 Spell_Target.txt	Target_Arcana_Card_Spell_AstralInfusion	Target_Arcana_Drawn_Spell_AstralInfusion	deck card		1	0	17	12	0	0
-Spell_Target.txt	Target_DEBUG_AstralInfusion	Target_Arcana_Inner_Spell_DEBUG_AstralInfusion	debug tool	debug	0	0	1	0	0	0
+Spell_Target.txt	Target_DEBUG_AstralInfusion	Target_DEBUG_AstralInfusion	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	1	0	0	0
 Spell_Target.txt	Target_Arcana_Card_Spell_LunarAegis	Target_Arcana_Drawn_Spell_LunarAegis	deck card		1	0	13	10	0	0
 Spell_Target.txt	Target_Arcana_Card_Spell_SolarPurge	Target_Arcana_Drawn_Spell_SolarPurge	deck card		1	0	13	10	2	0
 Spell_Target.txt	Target_Arcana_Card_Spell_LucentSingularity	Target_Arcana_Drawn_Spell_LucentSingularity	deck card		1	0	10	8	0	0
@@ -177,7 +177,7 @@ Spell_Target.txt	Target_Arcana_WindRiposte	Target_Arcana_Inner_Spell_WindRiposte
 Spell_Target.txt	Target_Arcana_Util_DeadWhispers	Target_Arcana_Util_Spell_DeadWhispers	utility		1	0	1	0	0	1
 Spell_Target.txt	Target_Arcana_Card_Spell_BloodReaper	Target_Arcana_Drawn_Spell_BloodReaper	deck card		1	0	16	12	0	0
 Spell_Target.txt	Target_Arcana_Card_Spell_Obliterate	Target_Arcana_Drawn_Spell_Obliterate	deck card		1	0	17	12	0	0
-Spell_Target.txt	Target_DEBUG_Obliterate	Target_Arcana_Inner_Spell_DEBUG_Obliterate	debug tool	debug	0	0	1	0	0	0
+Spell_Target.txt	Target_DEBUG_Obliterate	Target_DEBUG_Obliterate	debug: <Type>_DEBUG_<Name> (Owner 2026-12-07)	debug	0	0	1	0	0	0
 Spell_Target.txt	Target_Arcana_Card_Spell_Transfusion	Target_Arcana_Drawn_Spell_Transfusion	deck card		1	0	16	12	1	0
 Spell_Target.txt	Target_Arcana_Card_Spell_DeathsGrasp	Target_Arcana_Drawn_Spell_DeathsGrasp	deck card		1	0	13	10	0	0
 Spell_Target.txt	Target_Arcana_Card_Spell_DeathWard	Target_Arcana_Drawn_Spell_DeathWard	deck card		1	0	10	8	2	0
