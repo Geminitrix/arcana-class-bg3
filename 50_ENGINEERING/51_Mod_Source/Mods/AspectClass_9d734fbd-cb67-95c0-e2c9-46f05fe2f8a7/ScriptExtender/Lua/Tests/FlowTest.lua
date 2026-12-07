@@ -6,8 +6,8 @@ local Th = Req("Server/Economy/Threads.lua")
 local F = Req("Server/Core/Flow.lua")
 
 local LIST = {
-    Shout_Arcana_Card_Spell_A = 3, Shout_Arcana_Card_Spell_B = 3, Shout_Arcana_Card_Spell_C = 3,
-    Shout_Arcana_Card_Spell_D = 3, Shout_Arcana_Card_Spell_E = 3,
+    Shout_Arcana_Drawn_Spell_A = 3, Shout_Arcana_Drawn_Spell_B = 3, Shout_Arcana_Drawn_Spell_C = 3,
+    Shout_Arcana_Drawn_Spell_D = 3, Shout_Arcana_Drawn_Spell_E = 3,
 }
 
 local savedIo, value
@@ -78,13 +78,13 @@ return {
         ["Cast moves a hand card to Frayed"] = function()
             local st = begin()
             F.StartTurn("c", st, yes)
-            F.Cast("c", st, "Shout_Arcana_Card_Spell_E")
+            F.Cast("c", st, "Shout_Arcana_Drawn_Spell_E")
             T.eq(drawnCount(st), 3)
-            T.list(st.frayed, { "Shout_Arcana_Card_Spell_E" })
+            T.list(st.frayed, { "Shout_Arcana_Drawn_Spell_E" })
         end,
         ["Cast out of combat touches no pile"] = function()
             local st = S.New()
-            F.Cast("c", st, "Shout_Arcana_Card_Spell_A")
+            F.Cast("c", st, "Shout_Arcana_Drawn_Spell_A")
             T.eq(#st.frayed, 0)
             T.eq(#st.hand, 0)
         end,

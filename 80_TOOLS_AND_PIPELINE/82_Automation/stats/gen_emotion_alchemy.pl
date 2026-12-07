@@ -142,8 +142,8 @@ our %EMO = (
     Trust => { side => 'A', icon => 'Spell_Abjuration_ShieldOfFaith',
         flavour => "Steady an ally with a thread of trust.",
         effect  => "The target stands shoulder to shoulder with its allies, sharing the blows meant for them.",
-        # R27: shoulder to shoulder -- a reaction that shares a hit aimed at a nearby ally (Interrupt_Arcana_TrustShoulder)
-        peak    => { boosts => 'UnlockInterrupt(Interrupt_Arcana_TrustShoulder)', tick => 'StartTurn',
+        # R27: shoulder to shoulder -- a reaction that shares a hit aimed at a nearby ally (Interrupt_Arcana_Inner_Reaction_TrustShoulder)
+        peak    => { boosts => 'UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_TrustShoulder)', tick => 'StartTurn',
                      extra => { StatusPropertyFlags => 'TickingWithSource' },   # P2: counts on the Resonant's turn, like Anticipation
                      params => 'Distance(' . master('STA_Resonant_Peaks', 'trust_shoulder_range')->{value} . ')',
                      text => 'Shoulder to shoulder: when an ally within [1] is hit by an attack, it can use its reaction to share the blow. The ally is Resistant to it, and it takes the same damage.' },
@@ -208,8 +208,8 @@ our %EMO = (
     Anticipation => { side => 'A', icon => 'Spell_Transmutation_Longstrider',
         flavour => "Pull a taut thread of anticipation through an ally's Weave.",
         effect  => "The target stands on guard and strikes the first enemy that comes within reach.",
-        # R17: on guard -- a reaction attack when an enemy enters its reach (Interrupt_Arcana_AnticipationGuard)
-        peak    => { boosts => 'UnlockInterrupt(Interrupt_Arcana_AnticipationGuard)', tick => 'StartTurn',
+        # R17: on guard -- a reaction attack when an enemy enters its reach (Interrupt_Arcana_Inner_Reaction_AnticipationGuard)
+        peak    => { boosts => 'UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_AnticipationGuard)', tick => 'StartTurn',
                      text => 'On guard: when an enemy enters its reach, it can use its reaction to attack first.',
                      extra => { StatusPropertyFlags => 'TickingWithSource' } },   # R28: counts on the Resonant's turn, so it covers the round
         mood    => { name => 'Interested', fx => 'with its movement speed increased by [1]', boosts => 'ActionResource(Movement,3,0)',
@@ -303,8 +303,30 @@ sub mood_id    { 'MOOD_' . uc $EMO{$_[0]}{mood}{name} }
 sub intense_id { 'EMOTION_' . uc $EMO{$_[0]}{intense}{name} }
 sub feeling_of { $FEELING{ pair(@_) } }
 sub feeling_id { 'FEELING_' . uc feeling_of(@_)->{name} }
-sub spell_id   { 'Target_Arcana_Card_Spell_Emotion' . $_[0] }
-sub key        { my $k = uc join '_', @_; $k =~ s/[^A-Z0-9_]/_/g; "HW_$k" }   # loca key
+sub spell_id   { 'Target_Arcana_Created_Spell_WeaveSurge_' . $_[0] }   # v2 id (ARC-0037): an option of the Weave Surge
+# Loca keys keep the v1 ids (ARC-0037): stats_add.pl derives a free key's handle from the key, so a renamed id
+# would mint new handles for texts the game already has.
+our %V1_KEY = (
+    'Interrupt_Arcana_Inner_Reaction_AnticipationGuard' => 'Interrupt_Arcana_AnticipationGuard',
+    'Interrupt_Arcana_Inner_Reaction_Compassion' => 'Interrupt_Arcana_Reaction_Compassion',
+    'Interrupt_Arcana_Inner_Reaction_TrustShoulder' => 'Interrupt_Arcana_TrustShoulder',
+    'Shout_Arcana_Drawn_Reaction_Compassion' => 'Shout_Arcana_Card_Passive_Compassion',
+    'Shout_Arcana_Drawn_Reaction_GaleDeflection' => 'Shout_Arcana_Card_Passive_GaleDeflection',
+    'Shout_Arcana_Drawn_Spell_SharedHeart' => 'Shout_Arcana_Card_Spell_SharedHeart',
+    'Shout_Arcana_Created_Spell_Aspect_TwoCups' => 'Shout_Arcana_Created_Aspect_TwoCups',
+    'Target_Arcana_Drawn_Spell_EmotionalContagion' => 'Target_Arcana_Card_Spell_EmotionalContagion',
+    'Target_Arcana_Drawn_Spell_Heartstring' => 'Target_Arcana_Card_Spell_Heartstring',
+    'Target_Arcana_Drawn_Spell_Temper' => 'Target_Arcana_Card_Spell_Temper',
+    'Target_Arcana_Drawn_Gen_WeaveSurge' => 'Target_Arcana_Card_Spell_WeaveSurge',
+    'Target_Arcana_Created_Spell_CompassionTrust' => 'Target_Arcana_Created_CompassionTrust',
+    'Target_Arcana_Created_Spell_EmotionalOverload' => 'Target_Arcana_Created_EmotionalOverload',
+);
+sub key {   # loca key
+    my @p = @_;
+    $p[0] = $V1_KEY{$p[0]} // $p[0];
+    $p[0] =~ s/^Target_Arcana_Created_Spell_WeaveSurge_/Target_Arcana_Card_Spell_Emotion/;
+    my $k = uc join '_', @p; $k =~ s/[^A-Z0-9_]/_/g; "HW_$k"
+}
 
 # The reaction of Surge `$s` on a creature carrying the mood of emotion `$m`.
 sub reaction {
@@ -584,7 +606,7 @@ sub hidden_status {
         StackId => $id, StatusPropertyFlags => 'DisableOverhead;DisableCombatlog;DisablePortraitIndicator', $field => $functors)];
 }
 
-our $OVERLOAD_SPELL = 'Target_Arcana_Created_EmotionalOverload';
+our $OVERLOAD_SPELL = 'Target_Arcana_Created_Spell_EmotionalOverload';
 
 sub build_passives {
     my $love = st_tag('FEELING_LOVE', 'Love'); my $catharsis = st_tag('CATHARSIS', 'Catharsis');
@@ -674,7 +696,7 @@ sub reaction_list {
     join('', map { "$_<br>" } @lines);
 }
 
-our $WEAVE_SURGE = 'Target_Arcana_Card_Spell_WeaveSurge';
+our $WEAVE_SURGE = 'Target_Arcana_Drawn_Gen_WeaveSurge';
 # the level each emotion is learnt at: R59 from stage 4 (Anticipation at 2), the ARC-0002 map before it
 sub unlock_level { my $e = shift; my %u = (Joy => 1, Trust => 1, Fear => 1, Anticipation => (at(4) ? 2 : 3), Surprise => 3, Sadness => 3, Disgust => 5, Anger => 5); $u{$e} }
 
@@ -748,17 +770,18 @@ sub existing_entries {
 # hand-off (R36: one spell now), Read the Room (R37: Empathic Sight already covers Insight), the DEBUG scaffold
 # (stage 7: everything arrives by the progression; the entries are in 90_ARCHIVE).
 our %RETIRED = map { $_ => 1 } qw(Interrupt_Arcana_TrustFollowUp
-    Target_Arcana_Card_Spell_Temper_Left Target_Arcana_Card_Spell_Temper_Right RESONANT_TEMPER_LEFT_TECH RESONANT_TEMPER_RIGHT_TECH
+    Target_Arcana_Drawn_Spell_Temper_Left Target_Arcana_Drawn_Spell_Temper_Right RESONANT_TEMPER_LEFT_TECH RESONANT_TEMPER_RIGHT_TECH
     Shout_Arcana_Util_ReadTheRoom RESONANT_READ_THE_ROOM Shout_Arcana_Util_DEBUG_Resonant RESONANT_DEBUG
     RESONANT_SHARED_REFUND_TECH);   # R46: Shared Heart no longer makes Surges free
 sub removals {
     my ($have, $new) = @_;   # $new: name => file
     # the variants of every card generated here (Emotional Contagion also matches the old Emotion* pattern)
-    my %ours = map { my $e = $_; map { ("${e}_$_" => 1) } 2 .. 6 } (map { spell_id($_) } @WHEEL), grep { /^\w+_Arcana_Card_/ } keys %$new;
+    my %ours = map { my $e = $_; map { ("${e}_$_" => 1) } 2 .. 6 } (map { spell_id($_) } @WHEEL), grep { /^\w+_Arcana_(?:Drawn|Created)_/ } keys %$new;
     my @rm;
     for my $n (sort keys %$have) {
         next if $ours{$n};
-        next unless $n =~ /^Target_Arcana_Card_Spell_(?:Emotion|Feeling)\w*$/ || $n =~ /^(?:EMOTION|MOOD|FEELING)_\w+$/ || $RETIRED{$n};
+        # v2 Surges (ARC-0037) and the v1 Emotion*/Feeling* names, kept so an old copy is still cleaned up
+        next unless $n =~ /^Target_Arcana_(?:Created_Spell_WeaveSurge_|Card_Spell_(?:Emotion|Feeling))\w*$/ || $n =~ /^(?:EMOTION|MOOD|FEELING)_\w+$/ || $RETIRED{$n};
         push @rm, [$have->{$n}, $n] unless ($new->{$n} // '') eq $have->{$n};
     }
     @rm;
@@ -775,15 +798,15 @@ our @STATUS_FILES = (['Status_BOOST', 'ARCANA STATUS'], ['Status_FEAR', '-'], ['
 # Guard: OnEnterAttackRange, Self, UseAttack(), Stack AttackOfOpportunity (vanilla Interrupt_PolearmMaster).
 sub build_interrupts {
     my $r = master('STA_Resonant_Peaks', 'trust_shoulder_range')->{value};
-    entry('Interrupt_Arcana_TrustShoulder', 'InterruptData',
-        DisplayName => loca(key('Interrupt_Arcana_TrustShoulder', 'NAME'), 'Shoulder to Shoulder'),
-        Description => loca(key('Interrupt_Arcana_TrustShoulder', 'DESC'), 'When a nearby ally is hit by an attack, share the blow: the ally is Resistant to it, and you take the same damage.'),
+    entry('Interrupt_Arcana_Inner_Reaction_TrustShoulder', 'InterruptData',
+        DisplayName => loca(key('Interrupt_Arcana_Inner_Reaction_TrustShoulder', 'NAME'), 'Shoulder to Shoulder'),
+        Description => loca(key('Interrupt_Arcana_Inner_Reaction_TrustShoulder', 'DESC'), 'When a nearby ally is hit by an attack, share the blow: the ally is Resistant to it, and you take the same damage.'),
         Icon => $EMO{Trust}{icon}, InterruptContext => 'OnPreDamage', InterruptContextScope => 'Nearby', Container => 'YesNoDecision',
         Conditions => "IsAbleToReact(context.Observer) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and IsAttack() and HasDamageEffectFlag(DamageFlags.Hit) and not DistanceToEntityGreaterThan($r, context.ObserverPosition, context.Target) and not AnyEntityIsItem()",
         Properties => 'ApplyStatus(OBSERVER_TARGET,RESONANT_TRUST_SHOULDERED,100,1)', Cost => 'ReactionActionPoint:1', InterruptDefaultValue => 'Ask;Enabled')
-  . entry('Interrupt_Arcana_AnticipationGuard', 'InterruptData',
-        DisplayName => loca(key('Interrupt_Arcana_AnticipationGuard', 'NAME'), 'On Guard'),
-        Description => loca(key('Interrupt_Arcana_AnticipationGuard', 'DESC'), 'When an enemy enters your reach, attack it first.'),
+  . entry('Interrupt_Arcana_Inner_Reaction_AnticipationGuard', 'InterruptData',
+        DisplayName => loca(key('Interrupt_Arcana_Inner_Reaction_AnticipationGuard', 'NAME'), 'On Guard'),
+        Description => loca(key('Interrupt_Arcana_Inner_Reaction_AnticipationGuard', 'DESC'), 'When an enemy enters your reach, attack it first.'),
         Icon => $EMO{Anticipation}{icon}, InterruptContext => 'OnEnterAttackRange', InterruptContextScope => 'Self', Container => 'YesNoDecision',
         Conditions => 'Self(context.Source,context.Observer) and IsAbleToReact(context.Observer) and Enemy() and not AnyEntityIsItem()',
         Properties => 'UseAttack()', Cost => 'ReactionActionPoint:1', Stack => 'AttackOfOpportunity', InterruptDefaultValue => 'Ask;Enabled');
@@ -854,7 +877,7 @@ sub write_file { my ($path, $s) = @_; make_path(dirname($path)); open my $h, '>:
 # Paralysis: vanilla PARALYZED (INCAPACITATED, no RemoveConditions). Numbers: 25 SPL_Resonant_EmotionalOverload.
 sub build_overload_spell {
     return build_overload_spell2() if at(2);
-    my $id = 'Target_Arcana_Created_EmotionalOverload';
+    my $id = 'Target_Arcana_Created_Spell_EmotionalOverload';
     my $dmg = master('SPL_Resonant_EmotionalOverload', 'damage_per_feeling')->{value};
     my $turns = master('SPL_Resonant_EmotionalOverload', 'paralysed')->{value};
     my @feel = map { 'FEELING_' . uc $FEELING{$_}{name} } sort { $FEELING{$a}{name} cmp $FEELING{$b}{name} } keys %FEELING;
@@ -1050,13 +1073,13 @@ sub overload_stage2 {
 
 # ---------------------------------------------------------------- stage 3: the spells outside the Surges (spec §7)
 our $CARD_MARK = "not HasPassive('ARCANA_IS_CARD', context.Source)";
-# the shout animation of the mod's Ready cards (Shout_Arcana_Card_Passive_GaleDeflection)
+# the shout animation of the mod's Ready cards (Shout_Arcana_Drawn_Reaction_GaleDeflection)
 our $SHOUT_ANIMATION = '355a5479-07c9-4a34-9ab6-3b2669fdd248,,;,,;2ac8ee64-6d74-4cad-a74c-660ef3fc3d06,,;5bf6f6e6-353e-40f9-9a6f-0d6d16e19496,,;1c5627cb-6352-454b-9b84-c5b10ef2d201,,;,,;1cc6ba3b-fa78-48f8-858c-ac4c78fdb8fc,,;,,;,,';
 
 # Heartstring (§7.1): the cantrip pattern of the Deceiver's Malicious Whispers (D4Cantrip, Wisdom, Potent
 # Cantrip on a save). A mood lasts longer with vanilla SetStatusDuration(<status>,<turns>,Add) (MAG_ZOC_FORCE_CONDUIT).
 sub build_heartstring {
-    my $id = 'Target_Arcana_Card_Spell_Heartstring';
+    my $id = 'Target_Arcana_Drawn_Spell_Heartstring';
     my $ext = master('SPL_Resonant_Heartstring', 'mood_extend')->{value};
     my $dmg = 'LevelMapValue(D4Cantrip)';   # 25 SPL_Resonant_Heartstring#damage: 1d4 / 2d4 / 3d4, the vanilla cantrip map
     my $per = plain(master('SPL_Resonant_Heartstring', 'per_feeling_next')->{value});
@@ -1086,7 +1109,7 @@ sub build_heartstring {
 # the peak's behaviour and renews the mood. Pure Stats: every peak first (a functor reads the mood before it is
 # spent), then the moods are removed. It applies a peak, never a reaction (R7).
 sub build_temper {
-    my $c = 'Target_Arcana_Card_Spell_Temper';
+    my $c = 'Target_Arcana_Drawn_Spell_Temper';
     my $success = join ';', (at(1) ? 'ApplyStatus(RESONANT_REPLAY,100,2)' : ()),   # R49: the replayed emotion leaves nothing
         (map { "IF(HasStatus('" . mood_id($_) . "')):ApplyStatus(" . peak_id($_) . ',100,1)' } @WHEEL),
         map { my $m = mood_id($_); "IF(HasStatus('$m')):RemoveStatus($m)" } @WHEEL;
@@ -1113,12 +1136,12 @@ sub build_temper {
 # Ready: Compassion (§7.4, R34): the mod's Which One -- a Ready card (Requirements Combat, not while weaving,
 # unique while ready) applies a READY status until the combat ends, and the status unlocks the reaction. The
 # reaction is vanilla Hellish Rebuke's: OnCastHit + UseSpell(<target>,<spell>,true,true,true); only the reaction
-# is paid. Nearby + an ally within range as Trust's shoulder (Interrupt_Arcana_TrustShoulder).
-our $KIND_TRUST = 'Target_Arcana_Created_CompassionTrust';   # R57: the Trust Ready: Compassion casts
+# is paid. Nearby + an ally within range as Trust's shoulder (Interrupt_Arcana_Inner_Reaction_TrustShoulder).
+our $KIND_TRUST = 'Target_Arcana_Created_Spell_CompassionTrust';   # R57: the Trust Ready: Compassion casts
 sub build_compassion {
     my $lvl = master('SPL_Resonant_Compassion', 'card_level')->{value};
     my $r   = master('SPL_Resonant_Compassion', 'range')->{value};
-    my $id = 'Shout_Arcana_Card_Passive_Compassion';
+    my $id = 'Shout_Arcana_Drawn_Reaction_Compassion';
     my $icon = 'Spell_Abjuration_Sanctuary';
     my $trust = sp_tag(spell_id('Trust'), at(3) ? 'Trust' : 'Weave Surge: Trust');   # R54: named by its emotion
     my $card = entry($id, 'SpellData', SpellType => 'Shout', Level => $lvl, SpellSchool => 'Enchantment',
@@ -1137,11 +1160,11 @@ sub build_compassion {
         Description => loca(key('COMPASSION_READY', 'DESC'), "When an ally within [1] takes damage, you can use your reaction to cast $trust on it."),
         DescriptionParams => "Distance($r)", Icon => $icon, StackId => 'COMPASSION_READY', StackType => 'Overwrite',
         # stage 6.4: one charge a turn (ArcanaReactCompassion, ReplenishType Turn), as Which One
-        Boosts => 'UnlockInterrupt(Interrupt_Arcana_Reaction_Compassion);ActionResource(ArcanaReactCompassion,1,0)', RemoveEvents => 'OnCombatEnded',
+        Boosts => 'UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_Compassion);ActionResource(ArcanaReactCompassion,1,0)', RemoveEvents => 'OnCombatEnded',
         StatusPropertyFlags => 'RemoveOnLongRest;ForceOverhead', StatusGroups => 'SG_RemoveOnRespec')];
-    my $interrupt = entry('Interrupt_Arcana_Reaction_Compassion', 'InterruptData',
-        DisplayName => loca(key('Interrupt_Arcana_Reaction_Compassion', 'NAME'), 'Compassion'),
-        Description => loca(key('Interrupt_Arcana_Reaction_Compassion', 'DESC'), "An ally within [1] took damage. Cast $trust on it."),
+    my $interrupt = entry('Interrupt_Arcana_Inner_Reaction_Compassion', 'InterruptData',
+        DisplayName => loca(key('Interrupt_Arcana_Inner_Reaction_Compassion', 'NAME'), 'Compassion'),
+        Description => loca(key('Interrupt_Arcana_Inner_Reaction_Compassion', 'DESC'), "An ally within [1] took damage. Cast $trust on it."),
         DescriptionParams => "Distance($r)", Icon => $icon,
         InterruptContext => 'OnCastHit', InterruptContextScope => 'Nearby', Container => 'YesNoDecision',
         Conditions => "IsAbleToReact(context.Observer) and Enemy(context.Source,context.Observer) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and HasFunctor(StatsFunctorType.DealDamage) and IsHit() and not DistanceToEntityGreaterThan($r, context.ObserverPosition, context.Target) and not AnyEntityIsItem() and HasLastAttackTriggered()",
@@ -1163,7 +1186,7 @@ sub build_compassion {
 # each turn, no save. The bearer's mood is read with HasStatus(..., context.Source) -- probe P11. Copied moods
 # replace (StackId MOOD), never react (R7).
 sub build_contagion {
-    my $id = 'Target_Arcana_Card_Spell_EmotionalContagion';
+    my $id = 'Target_Arcana_Drawn_Spell_EmotionalContagion';
     my $lvl = master('SPL_Resonant_EmotionalContagion', 'card_level')->{value};
     my $rad = master('SPL_Resonant_EmotionalContagion', 'radius')->{value};
     my $dur = master('SPL_Resonant_EmotionalContagion', 'duration')->{value};
@@ -1218,7 +1241,7 @@ sub build_aspect {
         DisplayName => loca(key($AWAKENED, 'NAME'), '14 - Temperance'),
         Description => loca(key($AWAKENED, 'DESC'), 'Awakened as the Aspect of Empathy until combat ends.'),
         Icon => $icon, StackId => $AWAKENED, StackType => 'Ignore',
-        Boosts => 'UnlockSpell(Shout_Arcana_Created_Aspect_TwoCups)', RemoveEvents => 'OnCombatEnded',
+        Boosts => 'UnlockSpell(Shout_Arcana_Created_Spell_Aspect_TwoCups)', RemoveEvents => 'OnCombatEnded',
         StatusPropertyFlags => 'IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator',
         OnRemoveFunctors => join(';', map { "RemoveStatus(${AWAKENED}_$_)" } @roman), StatusGroups => 'SG_RemoveOnRespec')];
     for my $i (0 .. 2) {
@@ -1265,7 +1288,7 @@ sub build_aspect {
         . ' reactions to also gain ' . $tt->(1) . '.<br><br>Level 12: cause ' . aspect_goal(3) . ' reactions to awaken as the ' . $tt->(2) . '.'
         . '<br><br>The Awakening status shows how much is left to the next tier.', $icon);
     # The Two Cups (§9.1): the Aspect card, as The Veil Lifts (Shout, AreaRadius, OncePerCombat, Requirements Combat)
-    my $id = 'Shout_Arcana_Created_Aspect_TwoCups';
+    my $id = 'Shout_Arcana_Created_Spell_Aspect_TwoCups';
     my $foe = 'IF(not Ally() and not Self())'; my $friend = 'IF(Ally() or Self())';
     my $spell = entry($id, 'SpellData', SpellType => 'Shout', Level => 0, SpellSchool => 'Enchantment', Cooldown => 'OncePerCombat',
         SpellProperties => join(';', "$foe:DealDamage($CATHARSIS_DICE,Psychic,Magical)", "$foe:DealDamage($TIER1_BONUS,Psychic,Magical)",
@@ -1337,7 +1360,7 @@ sub temperance_goal {
         'PROC', 'PROC_ARCANA_Aspect_OnTier((CHARACTER)_Resonant, (STRING)_Aspect, (INTEGER)_Tier)', 'AND', '_Aspect == "TEMPERANCE"', 'AND', '_Tier == 3',
         'AND', 'NOT DB_ARCANA_Resonant_OverloadFull(_Resonant)', 'THEN', 'PROC_ARCANA_Resonant_Overload_Fill(_Resonant);', '//END_REGION') : (
         "//REGION Tier III: Emotional Overload reaches every enemy within $radius m of the target that carries a feeling (first collect, then apply)",
-        'IF', 'UsingSpellOnTarget((CHARACTER)_Resonant, (CHARACTER)_Target, _Spell, _, _, _)', 'AND', 'DB_ARCANA_CardFamily(_Spell, "Target_Arcana_Created_EmotionalOverload")', 'AND', 'DB_ARCANA_AspectReached(_Resonant, 3)',
+        'IF', 'UsingSpellOnTarget((CHARACTER)_Resonant, (CHARACTER)_Target, _Spell, _, _, _)', 'AND', 'DB_ARCANA_CardFamily(_Spell, "Target_Arcana_Created_Spell_EmotionalOverload")', 'AND', 'DB_ARCANA_AspectReached(_Resonant, 3)',
         'AND', 'DB_ARCANA_Aspect_InCombat(_Resonant, _Combat)', 'THEN', 'PROC_ARCANA_Resonant_WaveCollect(_Resonant, _Target, _Combat);', 'PROC_ARCANA_Resonant_WaveApply(_Resonant);', '',
         'PROC', 'PROC_ARCANA_Resonant_WaveCollect((CHARACTER)_Resonant, (CHARACTER)_Target, (GUIDSTRING)_Combat)', 'AND', 'DB_ARCANA_Aspect_InCombat(_Cand, _Combat)',
         'AND', '_Cand != _Target', 'AND', 'IsEnemy(_Resonant, _Cand, 1)', 'AND', 'IsDead(_Cand, 0)', 'AND', 'GetDistanceTo(_Target, _Cand, _Dist)', 'AND', "_Dist <= $radius.0",
@@ -1358,7 +1381,7 @@ sub temperance_goal {
 # TARGET as the copies' source, so the Overload, Awakening and refund rules (which ask for a Resonant source) count the
 # Surge once (R19) and a copy never copies again.
 sub build_shared_heart {
-    my $id = 'Shout_Arcana_Card_Spell_SharedHeart';
+    my $id = 'Shout_Arcana_Drawn_Spell_SharedHeart';
     my $lvl = master('SPL_Resonant_SharedHeart', 'card_level')->{value};
     my $r = master('SPL_Resonant_SharedHeart', 'range')->{value};
     my $icon = 'Spell_Abjuration_WardingBond';

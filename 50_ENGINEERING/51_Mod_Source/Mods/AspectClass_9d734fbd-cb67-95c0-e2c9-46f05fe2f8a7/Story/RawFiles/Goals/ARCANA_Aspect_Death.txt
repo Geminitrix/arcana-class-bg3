@@ -30,7 +30,7 @@ PROC_ARCANA_Death_Suffer(_Eternal, _Amount);
 IF
 CastedSpell((CHARACTER)_Eternal, _Spell, _, _, _)
 AND
-DB_ARCANA_CardFamily(_Spell, "Shout_Arcana_Card_Spell_BloodOffering")
+DB_ARCANA_CardFamily(_Spell, "Shout_Arcana_Drawn_Spell_BloodOffering")
 AND
 HasPassive(_Eternal, "Arcana_Passive_Aspect_Death_I", 1)
 AND

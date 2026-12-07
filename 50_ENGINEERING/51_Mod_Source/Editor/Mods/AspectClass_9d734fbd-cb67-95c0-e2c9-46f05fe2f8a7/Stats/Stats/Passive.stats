@@ -30,7 +30,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_ArcaneFamiliar_Cat" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h6ffff10bg370dgfdddg8076ga1375e4f1c89" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h120ce142g5686gb513g61e0g3712b93a065f" version="2" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_ArcaneFamiliar_Cat);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_Spell_ArcaneFamiliar_Cat);" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Conjuration_FindFamiliar" />
       </fields>
@@ -41,7 +41,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_ArcaneFamiliar_Crab" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="ha7691790g013ag5833gf67fg17f7bec8a0d4" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb3f06b50gaf5cga941g112cg5299e8090aea" version="2" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_ArcaneFamiliar_Crab);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_Spell_ArcaneFamiliar_Crab);" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Conjuration_FindFamiliar_Crab" />
       </fields>
@@ -52,7 +52,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_ArcaneFamiliar_Dog" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h1b14a100g0498g8260ga8f9g9986ed0207f6" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf8f0eda9gd0d3g3117g4893g1d1d3d88308d" version="2" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_ArcaneFamiliar_Dog);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_Spell_ArcaneFamiliar_Dog);" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Conjuration_FindFamiliar_Dog" />
       </fields>
@@ -63,7 +63,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_ArcaneFamiliar_Frog" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9e0030b1gdf1ag8b33g2becg7d7edfad25dc" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h59b97232g4014g0df2g396agc719f72958bc" version="2" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_ArcaneFamiliar_Frog);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_Spell_ArcaneFamiliar_Frog);" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Conjuration_FindFamiliar_Frog" />
       </fields>
@@ -74,7 +74,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_ArcaneFamiliar_Rat" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h402065f4g0017gee56g42f6g7a4d806a474d" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h890d8c07ga230gc58ag227cg83362b35fa33" version="2" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_ArcaneFamiliar_Rat);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_Spell_ArcaneFamiliar_Rat);" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Conjuration_FindFamiliar_Rat" />
       </fields>
@@ -85,7 +85,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_ArcaneFamiliar_Raven" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hffc68b09g0f02g2910g4510g2c6accdce62e" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="ha451900bg3eb4g2660gd262g7b21c58b0822" version="2" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_ArcaneFamiliar_Raven);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_Spell_ArcaneFamiliar_Raven);" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Conjuration_FindFamiliar_Raven" />
       </fields>
@@ -96,7 +96,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_ArcaneFamiliar_Spider" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h47cdf24cg3ab3gcb12g6b06ge182780db6b4" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hdfa25fe3g3b7dgcaa2g2d62g9d47fffc98ab" version="2" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_ArcaneFamiliar_Spider);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_Spell_ArcaneFamiliar_Spider);" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Conjuration_FindFamiliar_Spider" />
       </fields>
@@ -104,7 +104,7 @@
     <stat_object is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="a367c38c-8b8c-4834-ad2c-9bb4dc8b4de6" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Comprehend_Art" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_ComprehendArt" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h17406e64gb638g822fg3b2bg8c14167f466c" version="1" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAbilityCheck" enumeration_type_name="StatsFunctorContext" version="1" />
@@ -300,7 +300,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_UnlockFriends" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h8709ef7ag7a77ge454g2615g595ec90f59ad" version="2" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_Friends);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_Spell_Friends);" />
         <field name="BoostContext" type="EnumerationListTableFieldDefinition" value="OnCreate" enumeration_type_name="StatsFunctorContext" version="1" />
       </fields>
     </stat_object>
@@ -358,7 +358,7 @@
     <stat_object is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="ed66fe69-8692-4fef-855e-fc82c1e814d2" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_BetheLeaf" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_BeTheLeaf" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h2a5ce6aagbeb9g21d3gabf9ge12dae34d4f4" version="4" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h80210a1ag08f6gf70fgdf96g821b0e1e8847" version="5" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
@@ -430,7 +430,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Action_KiResonation_Punch" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack;OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
-        <field name="Conditions" type="StringTableFieldDefinition" value="((IsMeleeAttack() and not IsWeaponAttack()) or IsCardSpell()) and not SpellId('Target_Arcana_Created_ZephyrStrike') and not SpellId('Rush_Arcana_Created_ZephyrRush') and not SpellId('Rush_Arcana_Created_ZephyrRush_Storm');" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="((IsMeleeAttack() and not IsWeaponAttack()) or IsCardSpell()) and not SpellId('Target_Arcana_Created_Spell_ZephyrStrike') and not SpellId('Rush_Arcana_Created_Spell_ZephyrRush') and not SpellId('Rush_Arcana_Created_Spell_ZephyrRush_Storm');" />
         <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(SELF,ZEPHYR_STRIKE,100,1);ApplyStatus(SELF,ZEPHYR_RUSH,100,1)" />
       </fields>
     </stat_object>
@@ -497,7 +497,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_RelentlessEndurance" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
-        <field name="Conditions" type="StringTableFieldDefinition" value="SpellId('Rush_Arcana_Created_ZephyrRush');" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="SpellId('Rush_Arcana_Created_Spell_ZephyrRush');" />
         <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(SELF,ZEPHYR_RUSH_STORM,100,1)" />
       </fields>
     </stat_object>
@@ -554,7 +554,7 @@
         <field name="TooltipUseCosts" type="StringTableFieldDefinition" value="ReactionActionPoint:1" />
         <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_DeflectMissiles" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="IF(not HasStatus('SG_Polymorph_BeastShape')):UnlockInterrupt(Interrupt_Arcana_Reaction_GaleDeflection);UnlockInterrupt(Interrupt_Arcana_Reaction_GaleDeflection_Return);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="IF(not HasStatus('SG_Polymorph_BeastShape')):UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_GaleDeflection);UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_GaleDeflection_Return);" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCreate;OnShortRest" enumeration_type_name="StatsFunctorContext" version="1" />
         <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="UseActionResource(ArcanaGaleDeflectReturn,1,0)" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="1" />
@@ -646,7 +646,7 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h76c1fec2g94ecg895cg1a7bgcd36acd8d85b" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hcbf080cag064eg2fcbga9dcgd502f0b7ebf0" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Created_EmotionalOverload') or SpellId('Target_Arcana_Created_EmotionalOverload_2') or SpellId('Target_Arcana_Created_EmotionalOverload_3') or SpellId('Target_Arcana_Created_EmotionalOverload_4') or SpellId('Target_Arcana_Created_EmotionalOverload_5') or SpellId('Target_Arcana_Created_EmotionalOverload_6'),ModifyUseCosts(Replace,ArcanaSpellSlot,0,-1,ArcanaSpellSlot),ModifyUseCosts(Replace,SpellSlotsGroup,0,-1,SpellSlotsGroup))" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Created_Spell_EmotionalOverload') or SpellId('Target_Arcana_Created_Spell_EmotionalOverload_2') or SpellId('Target_Arcana_Created_Spell_EmotionalOverload_3') or SpellId('Target_Arcana_Created_Spell_EmotionalOverload_4') or SpellId('Target_Arcana_Created_Spell_EmotionalOverload_5') or SpellId('Target_Arcana_Created_Spell_EmotionalOverload_6'),ModifyUseCosts(Replace,ArcanaSpellSlot,0,-1,ArcanaSpellSlot),ModifyUseCosts(Replace,SpellSlotsGroup,0,-1,SpellSlotsGroup))" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
     </stat_object>
@@ -738,9 +738,9 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_OtilukesResilientSphere" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted;OncePerTurn" enumeration_type_name="PassiveFlags" version="1" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
-        <field name="Conditions" type="StringTableFieldDefinition" value="SpellId('Target_Arcana_Card_Spell_AtroposCut') or SpellId('Target_Arcana_Card_Spell_AtroposCut_3') or SpellId('Target_Arcana_Card_Spell_AtroposCut_4') or SpellId('Target_Arcana_Card_Spell_AtroposCut_5') or SpellId('Target_Arcana_Card_Spell_AtroposCut_6')" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="SpellId('Target_Arcana_Drawn_Spell_AtroposCut') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_3') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_4') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_5') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_6')" />
         <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(SELF,KINGMAKER_SEVERANCE,100,1)" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Card_Spell_AtroposCut') or SpellId('Target_Arcana_Card_Spell_AtroposCut_3') or SpellId('Target_Arcana_Card_Spell_AtroposCut_4') or SpellId('Target_Arcana_Card_Spell_AtroposCut_5') or SpellId('Target_Arcana_Card_Spell_AtroposCut_6'),ModifyTooltipDescription());" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Drawn_Spell_AtroposCut') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_3') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_4') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_5') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_6'),ModifyTooltipDescription());" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -752,15 +752,15 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_BanishingSmite_Melee" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted;OncePerTurn" enumeration_type_name="PassiveFlags" version="1" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />
-        <field name="Conditions" type="StringTableFieldDefinition" value="SpellId('Target_Arcana_Card_Spell_TurnTheSpoke');" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="SpellId('Target_Arcana_Drawn_Spell_TurnTheSpoke');" />
         <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(SELF,KINGMAKER_SWIFT_SHEARS,100,1)" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Card_Spell_TurnTheSpoke'),ModifyTooltipDescription());" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Drawn_Spell_TurnTheSpoke'),ModifyTooltipDescription());" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="819ff001-7bdf-c5e5-a45c-db6c348e92dd" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Court_Level7" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Court_7" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hba5dc8ffg3a56g0331g4d47g5c4f7f37e359" version="2" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -779,7 +779,7 @@
     <stat_object is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="168160cf-5017-1155-2212-d467c9c7d5ba" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Court_Level9" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Court_9" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hb2d56260ge95egfd4fgedd9gafa51574398e" version="2" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -854,7 +854,7 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h77a96793gb7edg0637g7edagadeac5101250" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Necromancy_BestowCurse" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Card_Passive_WhichOne);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Drawn_Reaction_WhichOne);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -865,7 +865,7 @@
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h89d46dcag4da9g64acgc0abg49299fc78228" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_IllusorySelf" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_Reaction_WhichOne);ActionResource(ArcanaReactWhichOne,1,0)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_WhichOne);ActionResource(ArcanaReactWhichOne,1,0)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -1272,7 +1272,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Action_ChaliceForm_Heal" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnHeal" enumeration_type_name="StatsFunctorContext" version="1" />
         <field name="Conditions" type="StringTableFieldDefinition" value="not Self() and IsSpell() and HealDoneGreaterThan(0);" />
-        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(MOONSTONE_HELPER,100,1);SpawnExtraProjectiles(Projectile_Arcana_Equip_Moonstone)" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(MOONSTONE_HELPER,100,1);SpawnExtraProjectiles(Projectile_Arcana_Equip_Spell_Moonstone)" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(WisdomModifier*5);Distance(9)" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>

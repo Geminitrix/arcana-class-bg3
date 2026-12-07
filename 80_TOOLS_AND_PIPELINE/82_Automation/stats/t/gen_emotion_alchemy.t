@@ -50,7 +50,7 @@ my %lt0 = $p0 =~ /^\@loca (\S+) (.*)$/mg;
 my $p3; { local $Alchemy::STAGE = 3; $p3 = Alchemy::build_engine_patch(); }   # before R63 (Tier I lengthens moods)
 my @entries = $p =~ /^new entry "([^"]+)"/mg;
 my %defined = map { $_ => 1 } @entries;
-my $surge_re = '^Target_Arcana_Card_Spell_Emotion(?:' . join('|', @W) . ')$';
+my $surge_re = '^Target_Arcana_Created_Spell_WeaveSurge_(?:' . join('|', @W) . ')$';
 is_deeply([map { my $re = $_; scalar grep { /$re/ } @entries } qr/$surge_re/, qr/^MOOD_/, qr/^FEELING_(?!.*_TECH$|DISAPPROVED$)/, qr/^EMOTION_/],
     [8, 8, 24, 16], '8 Surges, 8 moods, 24 feelings, 16 emotions');
 my %dup; $dup{$_}++ for @entries;
@@ -99,23 +99,23 @@ none('strings: no dash, no double quotes outside LSTag, no nested LSTag, no raw 
     $t =~ /\x{2014}|\x{2013}|\xE2\x80[\x93\x94]/ || $bare =~ /"/ || $t =~ /<LSTag[^>]*>[^<]*<LSTag/ || $t =~ /\{\{|\}\}/ } sort keys %lt);
 none('status text on one line', grep { $lt{$_} =~ /<br>/ } grep { /^HW_(?:EMOTION|MOOD|FEELING)_\w+_DESC$|^HW_CATHARSIS_DESC$/ } keys %lt);
 none('Surge text: flavour, effect, then the mood; one line per reaction (the Owner format, 2026-10-12), 8 reactions', map {
-    my $id = uc Alchemy::spell_id($_); my $mood = $Alchemy::EMO{$_}{mood}{name}; my $x = $lt{"HW_${id}_EXTRA"};
+    my $id = Alchemy::key(Alchemy::spell_id($_)) =~ s/^HW_//r; my $mood = $Alchemy::EMO{$_}{mood}{name}; my $x = $lt{"HW_${id}_EXTRA"};
     ($lt{"HW_${id}_DESC"} =~ /^[^.]+\. The target\b.*<br><br>When the surge fades, it leaves the target <LSTag[^>]*>$mood<\/LSTag> for 5 turns, /
      && join(',', map { /^(\w+)/ } split /<br>/, $x) eq 'Intense,Primary,Primary,Secondary,Secondary,Tertiary,Tertiary,Catharsis' && $x =~ /<br>$/ && $x !~ /<br><br>/
      && (() = $x =~ / into /g) == 8) ? () : $_ } @W);
 
 # ---- removals() keeps the upcast variants of the current Surges (synthetic data, no game files)
-my $have = { Target_Arcana_Card_Spell_EmotionFear => 'Spell_Target', Target_Arcana_Card_Spell_EmotionFear_4 => 'Spell_Target',
+my $have = { Target_Arcana_Created_Spell_WeaveSurge_Fear => 'Spell_Target', Target_Arcana_Created_Spell_WeaveSurge_Fear_4 => 'Spell_Target',
     Target_Arcana_Card_Spell_EmotionFury_3 => 'Spell_Target', Target_Arcana_Card_Spell_FeelingLove => 'Spell_Target',
     MOOD_AFRAID => 'Status_BOOST', EMOTION_MOVED => 'Status_KNOCKED_DOWN', MOOD_SERENE => 'Status_BOOST' };
-my $new = { Target_Arcana_Card_Spell_EmotionFear => 'Spell_Target', EMOTION_MOVED => 'Status_BOOST', MOOD_SERENE => 'Status_BOOST' };
+my $new = { Target_Arcana_Created_Spell_WeaveSurge_Fear => 'Spell_Target', EMOTION_MOVED => 'Status_BOOST', MOOD_SERENE => 'Status_BOOST' };
 is_deeply([sort map { "$_->[0]|$_->[1]" } Alchemy::removals($have, $new)],
     [sort qw(Spell_Target|Target_Arcana_Card_Spell_EmotionFury_3 Spell_Target|Target_Arcana_Card_Spell_FeelingLove Status_BOOST|MOOD_AFRAID Status_KNOCKED_DOWN|EMOTION_MOVED)],
     'removals: old entries and moved statuses go; current Surges, their variants and statuses stay');
 my %all = map { my $e = $_; map { (Alchemy::spell_id($e) . "_$_" => 'Spell_Target') } 2 .. 6 } @W;
 none('removals: no current variant is ever removed', map { $_->[1] } Alchemy::removals(\%all, {}));
-is_deeply([map { $_->[1] } Alchemy::removals({ Target_Arcana_Card_Spell_EmotionalContagion => 'Spell_Target', Target_Arcana_Card_Spell_EmotionalContagion_5 => 'Spell_Target' },
-    { Target_Arcana_Card_Spell_EmotionalContagion => 'Spell_Target' })], [], 'removals: the upcast variants of a generated card stay (Emotional Contagion)');
+is_deeply([map { $_->[1] } Alchemy::removals({ Target_Arcana_Drawn_Spell_EmotionalContagion => 'Spell_Target', Target_Arcana_Drawn_Spell_EmotionalContagion_5 => 'Spell_Target' },
+    { Target_Arcana_Drawn_Spell_EmotionalContagion => 'Spell_Target' })], [], 'removals: the upcast variants of a generated card stay (Emotional Contagion)');
 
 # ---- paths after the Lumox migration
 like(Alchemy::default_out(), qr{/50_ENGINEERING/55_Implementation_Specs/_wip/Resonant$}, 'patches go to 55/_wip/Resonant');
@@ -153,13 +153,13 @@ like(join(' ', map { $lt{$_} } grep { /EMOTIONALALCHEMY_DESC$/ } keys %lt), qr/y
 my $pk = sub { block($p, 'EMOTION_' . uc shift) };
 like($pk->('Joy'), qr/data "AuraRadius" "3"\n/, 'Joy: contagious aura of 3 m');
 like(block($p, 'RESONANT_JOY_CONTAGION'), qr/Advantage\(AttackRoll\).*"RemoveEvents" "OnAttack"/s, 'contagion: next attack only');
-like($pk->('Anticipation'), qr/UnlockInterrupt\(Interrupt_Arcana_AnticipationGuard\)/, 'Anticipation: guard interrupt');
+like($pk->('Anticipation'), qr/UnlockInterrupt\(Interrupt_Arcana_Inner_Reaction_AnticipationGuard\)/, 'Anticipation: guard interrupt');
 like($pk->('Fear'), qr/"StatusGroups" "SG_Frightened;SG_Condition"/, 'Fear: Frightened group');
 like($pk->('Surprise'), qr/"Boosts" "ActionResourceBlock\(ReactionActionPoint\)".*ApplyStatus\(RESONANT_SURPRISE_OPENING,100,1\)/s, 'Surprise: no reaction, opening');
 like(block($p, 'RESONANT_SURPRISE_OPENING'), qr/Advantage\(AttackTarget\).*"RemoveEvents" "OnAttacked"/s, 'opening: first attack only');
 like($pk->('Sadness'), qr/"Boosts" "ActionResourceBlock\(BonusActionPoint\)".*BreakConcentration\(\)/s, 'Sadness: lets go');
 like(block($p, 'RESONANT_GRUDGE'), qr/"StatusGroups" "SG_Taunted"/, 'grudge: taunted group');
-like($p, qr/^new entry "Interrupt_Arcana_AnticipationGuard"\ntype "InterruptData"\n(?:.*\n)*?data "InterruptContext" "OnEnterAttackRange"/m, 'guard: enters reach');
+like($p, qr/^new entry "Interrupt_Arcana_Inner_Reaction_AnticipationGuard"\ntype "InterruptData"\n(?:.*\n)*?data "InterruptContext" "OnEnterAttackRange"/m, 'guard: enters reach');
 
 # ---- stage 1b: probe fixes (R25-R28)
 none('no Surge keeps the INT gate', grep { block($p, Alchemy::spell_id($_)) =~ /IntelligenceGreaterThan/ } @W);
@@ -168,8 +168,8 @@ like($pk->('Joy'), qr/"AuraStatuses" "IF\(Ally\(\) or Self\(\)\):ApplyStatus\(RE
 like($pk->('Anticipation'), qr/"TickType" "StartTurn".*"StatusPropertyFlags" "[^"]*TickingWithSource/s, 'Anticipation lasts until your next turn');
 none('Anger and Rage do not attack the nearest by themselves', grep { $pk->($_) =~ /AiArchetypeOverride/ } qw(Anger Rage));
 like(block($p, 'RESONANT_ANGER_FALLBACK'), qr/AiArchetypeOverride\(madness,99\)/, 'the fallback attacks the nearest');
-like($pk->('Trust'), qr/UnlockInterrupt\(Interrupt_Arcana_TrustShoulder\)/, 'Trust: shoulder to shoulder');
-like($p, qr/^new entry "Interrupt_Arcana_TrustShoulder"\ntype "InterruptData"\n(?:.*\n)*?data "InterruptContext" "OnPreDamage"/m, 'shoulder: before the damage');
+like($pk->('Trust'), qr/UnlockInterrupt\(Interrupt_Arcana_Inner_Reaction_TrustShoulder\)/, 'Trust: shoulder to shoulder');
+like($p, qr/^new entry "Interrupt_Arcana_Inner_Reaction_TrustShoulder"\ntype "InterruptData"\n(?:.*\n)*?data "InterruptContext" "OnPreDamage"/m, 'shoulder: before the damage');
 like(block($p, 'RESONANT_TRUST_SHOULDERED'), qr/Resistance\(All, Resistant\);RedirectDamage\(1\)/, 'shouldered: Warding Bond boosts');
 unlike($p, qr/^new entry "Interrupt_Arcana_TrustFollowUp"/m, 'the follow-up interrupt is no longer generated');
 is_deeply([map { "$_->[0]|$_->[1]" } Alchemy::removals({ Interrupt_Arcana_TrustFollowUp => 'Interrupt', Interrupt_Arcana_Other => 'Interrupt' }, {})],
@@ -178,7 +178,7 @@ is_deeply([map { "$_->[0]|$_->[1]" } Alchemy::removals({ Interrupt_Arcana_TrustF
 # ---- stage 1c: re-test fixes
 like($pk->('Trust'), qr/"TickType" "StartTurn".*"StatusPropertyFlags" "[^"]*TickingWithSource/s, 'Trust lasts until your next turn (P2)');
 none('Anger and Rage keep their reaction (opportunity attacks, P4)', grep { $pk->($_) =~ /ActionResourceBlock\(ReactionActionPoint\)/ } qw(Anger Rage));
-none('Surge tooltips no longer repeat the refund (Owner, 2026-10-12: Emotional Alchemy tells it)', grep { ($lt{'HW_' . uc(Alchemy::spell_id($_)) . '_EXTRA'} // '') =~ /Any reaction gives back/ } @W);
+none('Surge tooltips no longer repeat the refund (Owner, 2026-10-12: Emotional Alchemy tells it)', grep { ($lt{Alchemy::key(Alchemy::spell_id($_), 'EXTRA')} // '') =~ /Any reaction gives back/ } @W);
 
 # ---- stage 2: Overload
 my $full = block($p0, 'RESONANT_OVERLOAD_FULL');   # stage 0
@@ -189,7 +189,7 @@ like($lt{'HW_ARCANA_PASSIVE_OVERLOAD_DESC'} // '', qr/Emotional Overload/, 'the 
 # stage 7: the DEBUG scaffold is retired (everything arrives by the progression); it is archived in 90_ARCHIVE
 unlike($p, qr/^new entry "(?:Shout_Arcana_Util_DEBUG_Resonant|RESONANT_DEBUG)"/m, 'the DEBUG scaffold is no longer generated');
 none('the DEBUG scaffold is retired from the game', grep { my $n = $_; !grep { $_->[1] eq $n } Alchemy::removals({ $n => 'Spell_Shout' }, {}) } qw(Shout_Arcana_Util_DEBUG_Resonant RESONANT_DEBUG));
-my $eo = block($p0, 'Target_Arcana_Created_EmotionalOverload');   # stage 0
+my $eo = block($p0, 'Target_Arcana_Created_Spell_EmotionalOverload');   # stage 0
 like($eo, qr/"UseCosts" "BonusActionPoint:1"
 /, 'Emotional Overload: a bonus action, no slot or Thread (R22, R48)');
 like($eo, qr/^data "RequirementConditions" "HasStatus\('RESONANT_OVERLOAD_FULL'\)"$/m, 'only while Overloaded: greyed out until then (P8, vanilla HasStatus(\'SG_Rage\'))');
@@ -248,7 +248,7 @@ none('the meter also appears on level up, on joining the party and on entering a
 like($g, qr/PROC_ARCANA_Resonant_Overload_Reset\(\(CHARACTER\)_Resonant\)\r?\nTHEN\r?\nRemoveStatus\(_Resonant, "RESONANT_OVERLOAD_FULL", _Resonant\);\r?\nPROC_ARCANA_Resonant_Overload_ShowEmpty\(_Resonant\);/, 'a reset shows the empty meter instead of removing it');
 
 # ---- stage 3.1: Heartstring (cantrip, the Deceiver cantrip's pattern: Malicious Whispers)
-my $hs = block($p0, 'Target_Arcana_Card_Spell_Heartstring');
+my $hs = block($p0, 'Target_Arcana_Drawn_Spell_Heartstring');
 like($hs, qr/^data "Level" "0"$/m, 'Heartstring is a cantrip');
 like($hs, qr/^data "UseCosts" "ActionPoint:1"$/m, 'Heartstring: an action, no slot');
 like($hs, qr/^data "TargetRadius" "18"$/m, 'Heartstring range from 25');
@@ -257,7 +257,7 @@ like($hs, qr/DealDamage\(LevelMapValue\(D4Cantrip\),Psychic,Magical\)/, 'Heartst
 is(scalar(() = $hs =~ /IF\(HasStatus\('(MOOD_\w+)'\)\):SetStatusDuration\(\1,2,Add\)/g), 8, 'a mood on the target lasts 2 turns longer (vanilla SetStatusDuration ... Add)');
 
 # ---- stage 3.2 (R36): Temper pulls the mood back to its root emotion for 1 turn (Bonus Action only, R34)
-my $tp = block($p, 'Target_Arcana_Card_Spell_Temper');
+my $tp = block($p, 'Target_Arcana_Drawn_Spell_Temper');
 like($tp, qr/^data "UseCosts" "BonusActionPoint:1"$/m, 'Temper costs only the bonus action (R34)');
 unlike($tp, qr/ContainerSpells|IsLinkedSpellContainer/, 'Temper is one spell, not a container (R36)');
 like($tp, qr/^data "SpellRoll" "SpellAutoResolveOnAlly\(Ability\.Wisdom,SourceSpellDC\(\),true\)"$/m, 'Temper: non-allies roll Wisdom, allies auto-resolve (as the Surges)');
@@ -269,35 +269,35 @@ none('Temper: the emotion is applied before the mood is spent', grep { my $m = A
 unlike($tss, qr/FEELING_|CATHARSIS|EMOTION_(?:ECSTASY|ADMIRATION|TERROR|AMAZEMENT|GRIEF|LOATHING|RAGE|VIGILANCE)/, 'Temper never causes a reaction (R7)');
 ok(!defined &Alchemy::temper_goal, 'Temper needs no Osiris goal any more');
 none('the old Temper sides and their statuses are retired', grep { my $n = $_; !grep { $_->[1] eq $n } Alchemy::removals({ $n => 'Spell_Target' }, {}) }
-    qw(Target_Arcana_Card_Spell_Temper_Left Target_Arcana_Card_Spell_Temper_Right RESONANT_TEMPER_LEFT_TECH RESONANT_TEMPER_RIGHT_TECH));
+    qw(Target_Arcana_Drawn_Spell_Temper_Left Target_Arcana_Drawn_Spell_Temper_Right RESONANT_TEMPER_LEFT_TECH RESONANT_TEMPER_RIGHT_TECH));
 
 # ---- stage 3.3 (R37): Read the Room is gone -- Empathic Sight already gives Advantage on Insight
 unlike($p, qr/^new entry "(?:Shout_Arcana_Util_ReadTheRoom|RESONANT_READ_THE_ROOM)"/m, 'Read the Room is not generated');
 none('Read the Room is retired', grep { my $n = $_; !grep { $_->[1] eq $n } Alchemy::removals({ $n => 'Spell_Shout' }, {}) } qw(Shout_Arcana_Util_ReadTheRoom RESONANT_READ_THE_ROOM));
 
 # ---- stage 3.4: Ready: Compassion (the mod's Which One: card -> READY status -> interrupt; Hellish Rebuke's UseSpell)
-my $cc = block($p, 'Shout_Arcana_Card_Passive_Compassion');
+my $cc = block($p, 'Shout_Arcana_Drawn_Reaction_Compassion');
 like($cc, qr/^data "Level" "3"$/m, 'Compassion: a level 3 card (R34)');
 like($cc, qr/^data "UseCosts" "SpellSlotsGroup:1:1:3"$/m, 'Compassion: pays a level 3 slot');
 like($cc, qr/^data "Requirements" "Combat"$/m, 'Compassion: in combat');
 like($cc, qr/^data "RequirementConditions" "not HasStatus\('ARCANA_WEAVING',context\.Source\) and not HasStatus\('COMPASSION_READY',context\.Source\)"$/m, 'Compassion: unique while ready');
 like($cc, qr/ApplyStatus\(SELF,COMPASSION_READY,100,-1\)/, 'Compassion: ready until the combat ends');
 my $cr = block($p, 'COMPASSION_READY');
-like($cr, qr/"Boosts" "UnlockInterrupt\(Interrupt_Arcana_Reaction_Compassion\);ActionResource\(ArcanaReactCompassion,1,0\)"/, 'ready: unlocks the reaction and its one charge (the Which One pattern, stage 6.4)');
+like($cr, qr/"Boosts" "UnlockInterrupt\(Interrupt_Arcana_Inner_Reaction_Compassion\);ActionResource\(ArcanaReactCompassion,1,0\)"/, 'ready: unlocks the reaction and its one charge (the Which One pattern, stage 6.4)');
 like($cr, qr/"RemoveEvents" "OnCombatEnded"/, 'ready: ends with the combat');
-my $ci = block($p, 'Interrupt_Arcana_Reaction_Compassion');
+my $ci = block($p, 'Interrupt_Arcana_Inner_Reaction_Compassion');
 like($ci, qr/"InterruptContext" "OnCastHit"\n(?:.*\n)*?data "InterruptContextScope" "Nearby"/, 'Compassion: when a nearby creature is hit');
 like($ci, qr/Ally\(context\.Target,context\.Observer\) and not Self\(context\.Target,context\.Observer\).*not DistanceToEntityGreaterThan\(9, context\.ObserverPosition, context\.Target\)/, 'an ally within 9 m (25)');
 like($ci, qr/"Conditions" "[^"]*Enemy\(context\.Source,context\.Observer\)/, 'only when an ENEMY hits the ally -- your own Surge on it does not trigger it (vanilla Hellish Rebuke)');
-like($ci, qr/"Properties" "UseSpell\(OBSERVER_TARGET,Target_Arcana_Created_CompassionTrust,true,true,true\);ApplyStatus\(OBSERVER_OBSERVER,COMPASSION_USED_TECH,100,0\)"/, 'casts the kind Trust on it (R57); marks the use (the PC deck discards one copy)');
+like($ci, qr/"Properties" "UseSpell\(OBSERVER_TARGET,Target_Arcana_Created_Spell_CompassionTrust,true,true,true\);ApplyStatus\(OBSERVER_OBSERVER,COMPASSION_USED_TECH,100,0\)"/, 'casts the kind Trust on it (R57); marks the use (the PC deck discards one copy)');
 like($ci, qr/"Cost" "ReactionActionPoint:1;ArcanaReactCompassion:1"/, 'once per round: the reaction and the charge');
 like($ci, qr/"EnableCondition" "HasActionResource\('ArcanaReactCompassion', 1, 0, false, false, context\.Source\)"/, 'only with a charge (Which One)');
 like($ci, qr/"EnableContext" "OnActionResourcesChanged;OnStatusApplied;OnStatusRemoved"/, 'rechecked when charges change (Which One)');
 like(block($p, 'COMPASSION_USED_TECH'), qr/"StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"/, 'the use mark is hidden');
-like($lt{'HW_SHOUT_ARCANA_CARD_PASSIVE_COMPASSION_DESC'} // '', qr/<LSTag Type="Spell" Tooltip="Target_Arcana_Card_Spell_EmotionTrust">Trust<\/LSTag>/, 'the card links the Surge as a spell (named by its emotion, R54)');
+like($lt{'HW_SHOUT_ARCANA_CARD_PASSIVE_COMPASSION_DESC'} // '', qr/<LSTag Type="Spell" Tooltip="Target_Arcana_Created_Spell_WeaveSurge_Trust">Trust<\/LSTag>/, 'the card links the Surge as a spell (named by its emotion, R54)');
 
 # ---- stage 3.5: Emotional Contagion (R33: a mood aura)
-my $ec = block($p, 'Target_Arcana_Card_Spell_EmotionalContagion');
+my $ec = block($p, 'Target_Arcana_Drawn_Spell_EmotionalContagion');
 like($ec, qr/^data "Level" "3"$/m, 'Contagion: a level 3 card (R34)');
 like($ec, qr/^data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:3"$/m, 'Contagion: an action and a level 3 slot');
 like($ec, qr/^data "SpellFlags" "[^"]*IsConcentration/m, 'Contagion: Concentration');
@@ -309,7 +309,7 @@ is(scalar(() = $ca =~ /IF\(not Self\(\) and Ally\(\) and HasStatus\('(MOOD_\w+)'
 
 # ---- stage 3: the new cards carry the card mark; the new shown statuses show on the character
 none('new cards carry the card mark', grep { block($p, $_) !~ /not HasPassive\('ARCANA_IS_CARD', context\.Source\)/ }
-    qw(Target_Arcana_Card_Spell_Heartstring Target_Arcana_Card_Spell_Temper Target_Arcana_Card_Spell_EmotionalContagion Shout_Arcana_Card_Passive_Compassion));
+    qw(Target_Arcana_Drawn_Spell_Heartstring Target_Arcana_Drawn_Spell_Temper Target_Arcana_Drawn_Spell_EmotionalContagion Shout_Arcana_Drawn_Reaction_Compassion));
 none('new shown statuses are ForceOverhead', grep { block($p, $_) !~ /"StatusPropertyFlags" "[^"]*ForceOverhead/ } qw(COMPASSION_READY RESONANT_CONTAGION));
 
 # ---- stage 4: Aspect Awakening -- 14 · Temperance (the Empress's frame: ARCANA_Aspect_Common + tier statuses)
@@ -324,7 +324,7 @@ none('Tier I: every peak leaves its mood 2 turns longer once awakened (not after
     Alchemy::peak_id($e) } @W);
 # 4.2 tier statuses and passives
 my $awk = block($p, 'ASPECT_AWAKENED_TEMPERANCE');
-like($awk, qr/"Boosts" "UnlockSpell\(Shout_Arcana_Created_Aspect_TwoCups\)"/, 'Tier I unlocks The Two Cups');
+like($awk, qr/"Boosts" "UnlockSpell\(Shout_Arcana_Created_Spell_Aspect_TwoCups\)"/, 'Tier I unlocks The Two Cups');
 like($awk, qr/"OnRemoveFunctors" "RemoveStatus\(ASPECT_AWAKENED_TEMPERANCE_I\);RemoveStatus\(ASPECT_AWAKENED_TEMPERANCE_II\);RemoveStatus\(ASPECT_AWAKENED_TEMPERANCE_III\)"/, 'the awakening takes its tiers with it');
 like($awk, qr/"RemoveEvents" "OnCombatEnded"/, 'the awakening ends with the combat');
 none('tier statuses: one StackId, priority by tier, shown, end with the combat', grep { my ($t, $n) = @$_; my $b = block($p, "ASPECT_AWAKENED_TEMPERANCE_$t");
@@ -335,7 +335,7 @@ like(block($p, 'Arcana_Passive_Aspect_Temperance_Awakening'), qr/"Properties" "H
 like($lt{'HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_AWAKENING_DESC'} // '', qr/Level 3: cause 3 reactions.*Level 7: cause 6 reactions.*Level 12: cause 15 reactions/s, 'the Awakening passive names the goals from 25');
 like($lt{'HW_ASPECT_AWAKENED_TEMPERANCE_III_DESC'} // '', qr/Resonance:.*Harmony:.*Aspect of Empathy:/s, 'tier III lists every bonus');
 # 4.5 The Two Cups (R38: not CATHARSIS, so the Overload ignores it)
-my $tc = block($p, 'Shout_Arcana_Created_Aspect_TwoCups');
+my $tc = block($p, 'Shout_Arcana_Created_Spell_Aspect_TwoCups');
 like($tc, qr/"Cooldown" "OncePerCombat"/, 'Two Cups: once per combat');
 like($tc, qr/"AreaRadius" "18"/, 'Two Cups: 18 m from 25');
 like($tc, qr/"UseCosts" "ActionPoint:1"\n/, 'Two Cups: an action, no slot');
@@ -363,7 +363,7 @@ like($ag, qr/RemoveStatus\(_Char, "RESONANT_TIER2", _Char\);/, 'Tier II marker: 
 like($jss, qr/\QIF(HasStatus('MOOD_ACCEPTING') and not $T2):ApplyStatus(FEELING_LOVE,100,2);IF(HasStatus('MOOD_ACCEPTING') and $T2):ApplyStatus(FEELING_LOVE,100,4)\E/, 'Tier II: a feeling lasts 2 turns longer');
 none('Tier II: every feeling branch of every Surge has both durations', map { my $s = Alchemy::spell_success($_); my $n = () = $s =~ /\Q and not $T2):ApplyStatus(FEELING_\E/g; my $m = () = $s =~ /\Q and $T2):ApplyStatus(FEELING_\E/g; ($n == $m && $n > 0) ? () : $_ } @W);
 unlike($ag, qr/HarmonyMood|HarmonyBest|LastSurge|Harmonized/, 'the old Harmony (nearest creature gains a mood) is gone (R40)');
-is(scalar(() = $ag =~ /DB_ARCANA_Resonant_SurgeRoot\("Target_Arcana_Card_Spell_Emotion\w+", "[A-Z]+"\);/g), 8, 'the 8 Surges by card (variants through DB_ARCANA_CardFamily)');
+is(scalar(() = $ag =~ /DB_ARCANA_Resonant_SurgeRoot\("Target_Arcana_Created_Spell_WeaveSurge_\w+", "[A-Z]+"\);/g), 8, 'the 8 Surges by card (variants through DB_ARCANA_CardFamily)');
 like($ag, qr/PROC_ARCANA_Aspect_OnTier\(\(CHARACTER\)_Resonant, \(STRING\)_Aspect, \(INTEGER\)_Tier\)\r?\nAND\r?\n_Aspect == "TEMPERANCE"\r?\nAND\r?\n_Tier == 2\r?\nTHEN\r?\nApplyStatus\(_Resonant, "RESONANT_SURGE_FREE", 6\.0, 1, _Resonant\);/, 'Tier II: the free Surge on awakening');
 like($ag, qr/TurnStarted\(\(CHARACTER\)_Resonant\)\r?\nAND\r?\nDB_ARCANA_AspectReached\(_Resonant, 2\)\r?\nAND\r?\nHasPassive\(_Resonant, "Arcana_Passive_Aspect_Temperance_II", 1\)\r?\nTHEN\r?\nApplyStatus\(_Resonant, "RESONANT_SURGE_FREE", 6\.0, 1, _Resonant\);/, 'Tier II: a free Surge every turn (the Resonant only)');
 like($ag, qr/CastedSpell\(\(CHARACTER\)_Resonant, _Spell, _, _, _\)\r?\nAND\r?\nDB_ARCANA_CardFamily\(_Spell, _Root\)\r?\nAND\r?\nDB_ARCANA_Resonant_SurgeRoot\(_Root, _\)\r?\nAND\r?\nHasActiveStatus\(_Resonant, "RESONANT_SURGE_FREE", 1\)\r?\nTHEN\r?\nRemoveStatus\(_Resonant, "RESONANT_SURGE_FREE", _Resonant\);/, 'Tier II: spent by the first Surge');
@@ -375,7 +375,7 @@ like($sf, qr/"RemoveEvents" "OnCombatEnded"/, 'free Surge: ends with the combat'
 # the Khonsu helper: every Surge, variants included, by a marker in the conditions (the IsCardSpell pattern)
 like(Alchemy::weave_surge_khn(), qr/^function IsWeaveSurge\(\)\s+return HasStringInSpellConditions\('ARCANA_IS_SURGE'\)\s+end/m, 'IsWeaveSurge(): the marker');
 none('every Surge carries the Surge marker', grep { block($p, Alchemy::spell_id($_)) !~ /not HasPassive\('ARCANA_IS_SURGE', context\.Source\)/ } @W);
-none('nothing else carries the Surge marker', grep { !/^Target_Arcana_Card_Spell_Emotion(?:Joy|Trust|Fear|Surprise|Sadness|Disgust|Anger|Anticipation)$/ } grep { block($p, $_) =~ /ARCANA_IS_SURGE/ } @entries);
+none('nothing else carries the Surge marker', grep { !/^Target_Arcana_Created_Spell_WeaveSurge_(?:Joy|Trust|Fear|Surprise|Sadness|Disgust|Anger|Anticipation)$/ } grep { block($p, $_) =~ /ARCANA_IS_SURGE/ } @entries);
 like($lt{'HW_ASPECT_AWAKENED_TEMPERANCE_II_DESC'} // '', qr/Harmony: Feelings you braid last 2 turns longer\. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once\./, 'Tier II text (R42)');
 # R42: the free Surge leaves its mood at once, on every target (P25: a single Osiris mark covered only one of an
 # upcast Surge's targets). In the peak's own OnApplyFunctors: the free Surge is still on the caster while the spell
@@ -388,7 +388,7 @@ unlike($ag, qr/DB_ARCANA_Resonant_Echo|DB_ARCANA_Resonant_PeakMood/, 'R42: no Os
 # R41: a Surge can target any creature; the player decides
 none('Surges target any creature (R41)', grep { block($p, Alchemy::spell_id($_)) =~ /^data "TargetConditions" "[^"]*(?:Ally\(\)|HasStatus\('MOOD_)/m } @W);
 # 4.7 Tier III
-like($ag, qr/UsingSpellOnTarget\(\(CHARACTER\)_Resonant, \(CHARACTER\)_Target, _Spell, _, _, _\)\r?\nAND\r?\nDB_ARCANA_CardFamily\(_Spell, "Target_Arcana_Created_EmotionalOverload"\)\r?\nAND\r?\nDB_ARCANA_AspectReached\(_Resonant, 3\)/, 'Tier III: Emotional Overload from Tier III (by card family, the check_cards rule)');
+like($ag, qr/UsingSpellOnTarget\(\(CHARACTER\)_Resonant, \(CHARACTER\)_Target, _Spell, _, _, _\)\r?\nAND\r?\nDB_ARCANA_CardFamily\(_Spell, "Target_Arcana_Created_Spell_EmotionalOverload"\)\r?\nAND\r?\nDB_ARCANA_AspectReached\(_Resonant, 3\)/, 'Tier III: Emotional Overload from Tier III (by card family, the check_cards rule)');
 unlike($ag, qr/UsingSpellOnTarget\([^\r\n]*"Target_/, 'no card name compared in an event (check_cards)');
 like($ag, qr/IsEnemy\(_Resonant, _Cand, 1\)/, 'Tier III: enemies only');
 like($ag, qr/ApplyStatus\(_Cand, "PARALYZED", 6\.0, 1, _Resonant\);/, 'Tier III: the others are Paralysed 1 turn');
@@ -397,7 +397,7 @@ unlike($ag, qr/[^\x00-\x7F]/, 'Temperance goal: ASCII only');
 like($ag, qr/\r\n/, 'Temperance goal: CRLF');
 
 # ---- stage 5: Shared Heart, the capstone (R18, R19, R24, R43, R44)
-my $sh = block($p, 'Shout_Arcana_Card_Spell_SharedHeart');
+my $sh = block($p, 'Shout_Arcana_Drawn_Spell_SharedHeart');
 like($sh, qr/^data "Level" "5"$/m, 'Shared Heart: a level 5 card (R43)');
 like($sh, qr/^data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:5"$/m, 'Shared Heart: an action and a level 5 slot');
 like($sh, qr/^data "Cooldown" "OncePerRest"$/m, 'Shared Heart: once per long rest (Grand Deception)');
@@ -435,7 +435,7 @@ like($hg, qr/\r\n/, 'Shared Heart goal: CRLF');
 none('R49: an intense emotion leaves nothing when it ends', grep { block($p, Alchemy::intense_id($_)) =~ /^data "OnRemoveFunctors"/m } @W);
 none("R49: a peak's fade skips the mood after a Temper replay, then clears the marker", grep {
     block($p, Alchemy::peak_id($_)) !~ /^data "OnRemoveFunctors" "IF\(RemoveCause\(StatusRemoveCause\.TimeOut\) and not HasStatus\('RESONANT_REPLAY'\)[^"]*ApplyStatus\(MOOD_[^"]*;RemoveStatus\(RESONANT_REPLAY\)"$/m } @W);
-my $t17 = block($p, 'Target_Arcana_Card_Spell_Temper');
+my $t17 = block($p, 'Target_Arcana_Drawn_Spell_Temper');
 like($t17, qr/^data "SpellSuccess" "ApplyStatus\(RESONANT_REPLAY,100,2\);/m, 'R49: Temper marks the replay before the emotion');
 like(block($p, 'RESONANT_REPLAY'), qr/DisableOverhead/, 'R49: the replay marker is hidden');
 like($lt{HW_TARGET_ARCANA_CARD_SPELL_TEMPER_DESC} // '', qr/^Spend a creature's mood .*leaves nothing/, "R49: Temper's text says the mood is spent");
@@ -447,9 +447,9 @@ none('R50: Intensify only on a creature that has not felt its excess', grep { my
 # R57: automatic effects never braid a hindering feeling on an ally
 my @hind = grep { my $r = Alchemy::reaction('Trust', $_); $r->{kind} eq 'feeling' && Alchemy::feeling_of('Trust', $_)->{kind} eq 'I' } @W;
 is_deeply(\@hind, ['Fear'], 'R57: Trust braids one hindering feeling (on Apprehensive: Submission)');
-like(block($p, 'Interrupt_Arcana_Reaction_Compassion'), qr/UseSpell\(OBSERVER_TARGET,Target_Arcana_Created_CompassionTrust,true,true,true\)/, 'R57: Compassion casts its kind Trust');
-my $ct = block($p, 'Target_Arcana_Created_CompassionTrust');
-like($ct, qr/^using "Target_Arcana_Card_Spell_EmotionTrust"$/m, "R57: the kind Trust inherits the Surge");
+like(block($p, 'Interrupt_Arcana_Inner_Reaction_Compassion'), qr/UseSpell\(OBSERVER_TARGET,Target_Arcana_Created_Spell_CompassionTrust,true,true,true\)/, 'R57: Compassion casts its kind Trust');
+my $ct = block($p, 'Target_Arcana_Created_Spell_CompassionTrust');
+like($ct, qr/^using "Target_Arcana_Created_Spell_WeaveSurge_Trust"$/m, "R57: the kind Trust inherits the Surge");
 unlike($ct, qr/FEELING_SUBMISSION|'MOOD_APPREHENSIVE'/, 'R57: the kind Trust never braids Submission; on Apprehensive it lands as a peak');
 like($ct, qr/ApplyStatus\(FEELING_LOVE,/, 'R57: the kind Trust still braids Love');
 my $hg17 = Alchemy::shared_heart_goal();
@@ -483,7 +483,7 @@ my $ag17 = Alchemy::temperance_goal();
 like($ag17, qr/_Tier == 3\r?\nAND\r?\nNOT DB_ARCANA_Resonant_OverloadFull\(_Resonant\)\r?\nTHEN\r?\nPROC_ARCANA_Resonant_Overload_Fill\(_Resonant\);/, 'R56: waking Tier III fills the meter');
 like($og17, qr/PROC_ARCANA_Resonant_Overload_Fill\(\(CHARACTER\)_Resonant\)\r?\nAND\r?\nGetLevel\(_Resonant, _Lvl\)\r?\nAND\r?\nDB_ARCANA_Resonant_OverloadMax\(_Lvl, _Max\)\r?\nTHEN\r?\nPROC_ARCANA_Resonant_Overload_Add\(_Resonant, _Max\);/, 'R56: through the usual path');
 unlike($ag17, qr/PARALYZED|WaveCollect/, 'R68/R67: no Osiris paralysis wave any more (the area is rank III)');
-my $eo17 = block($p, 'Target_Arcana_Created_EmotionalOverload');
+my $eo17 = block($p, 'Target_Arcana_Created_Spell_EmotionalOverload');
 like($eo17, qr/^data "Level" "1"$/m, 'R66: a level-1 slot spell');
 like($eo17, qr/^data "UseCosts" "BonusActionPoint:1;SpellSlotsGroup:1:1:1"$/m, 'R66: pays a slot (made free by the passive)');
 like($eo17, qr/^data "SpellRoll" "not SavingThrow\(Ability\.Wisdom, SourceSpellDC\(\)\)"$/m, 'R51: a Wisdom save');
@@ -498,27 +498,27 @@ like($eo17, qr/^data "Icon" "Spell_IntellectDevourer_SynapticDischarge"$/m, 'R51
 like($og17, qr/StatusApplied\(\(CHARACTER\)_Target, "RESONANT_FATIGUE_TECH", \(CHARACTER\)_Resonant, _\)\r?\nAND\r?\nGetLevel\(_Resonant, _Lvl\)/, 'R51: Osiris applies Mental Fatigue for the level');
 like($og17, qr/ApplyStatus\(_Target, "MAG_PSYCHIC_MENTAL_FATIGUE", _Dur, 1, _Resonant\);\r?\nApplyStatus\(_Target, "MAG_PSYCHIC_MENTAL_FATIGUE_DURATION_TECHNICAL", 6\.0, 1, _Resonant\);/, 'R51: the vanilla status and its duration cap');
 my $free = block($p, 'Arcana_Passive_Overload');   # the free cast rides on the Overload passive: no new progression row
-like($free, qr/"Boosts" "UnlockSpellVariant\(SpellId\('Target_Arcana_Created_EmotionalOverload'\) or SpellId\('Target_Arcana_Created_EmotionalOverload_2'\) or SpellId\('Target_Arcana_Created_EmotionalOverload_3'\) or SpellId\('Target_Arcana_Created_EmotionalOverload_4'\) or SpellId\('Target_Arcana_Created_EmotionalOverload_5'\) or SpellId\('Target_Arcana_Created_EmotionalOverload_6'\),ModifyUseCosts\(Replace,ArcanaSpellSlot,0,-1,ArcanaSpellSlot\),ModifyUseCosts\(Replace,SpellSlotsGroup,0,-1,SpellSlotsGroup\)\)"/, 'R66: the free cast (DEBUG_INFINITE_SPELLS pattern)');
+like($free, qr/"Boosts" "UnlockSpellVariant\(SpellId\('Target_Arcana_Created_Spell_EmotionalOverload'\) or SpellId\('Target_Arcana_Created_Spell_EmotionalOverload_2'\) or SpellId\('Target_Arcana_Created_Spell_EmotionalOverload_3'\) or SpellId\('Target_Arcana_Created_Spell_EmotionalOverload_4'\) or SpellId\('Target_Arcana_Created_Spell_EmotionalOverload_5'\) or SpellId\('Target_Arcana_Created_Spell_EmotionalOverload_6'\),ModifyUseCosts\(Replace,ArcanaSpellSlot,0,-1,ArcanaSpellSlot\),ModifyUseCosts\(Replace,SpellSlotsGroup,0,-1,SpellSlotsGroup\)\)"/, 'R66: the free cast (DEBUG_INFINITE_SPELLS pattern)');
 unlike($free, qr/ModifyTooltipDescription/, 'R66: no tooltip change');
 like($free, qr/"Properties" "Highlighted"/, 'R66: the Overload passive stays visible');
-my ($up17) = Alchemy::build_upcast_patch({ map { ("Target_Arcana_Created_EmotionalOverload_$_" => 'Spell_Target') } 2 .. 6 });
-like($up17, qr/\@set Target_Arcana_Created_EmotionalOverload_2 AmountOfTargets 1\n\@set Target_Arcana_Created_EmotionalOverload_3 AmountOfTargets 2\n\@set Target_Arcana_Created_EmotionalOverload_4 AmountOfTargets 2\n/, 'R67: ranks I (slots 1-2) and II (3-4)');
-like($up17, qr/\@set Target_Arcana_Created_EmotionalOverload_5 AreaRadius 9\n/, 'R51/R67: rank III, the area from slot 5 (probe B5)');
+my ($up17) = Alchemy::build_upcast_patch({ map { ("Target_Arcana_Created_Spell_EmotionalOverload_$_" => 'Spell_Target') } 2 .. 6 });
+like($up17, qr/\@set Target_Arcana_Created_Spell_EmotionalOverload_2 AmountOfTargets 1\n\@set Target_Arcana_Created_Spell_EmotionalOverload_3 AmountOfTargets 2\n\@set Target_Arcana_Created_Spell_EmotionalOverload_4 AmountOfTargets 2\n/, 'R67: ranks I (slots 1-2) and II (3-4)');
+like($up17, qr/\@set Target_Arcana_Created_Spell_EmotionalOverload_5 AreaRadius 9\n/, 'R51/R67: rank III, the area from slot 5 (probe B5)');
 like($lt{HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_III_DESC} // $lt{HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_III_DESC} // '', qr/Overload fills at once/, 'R56/R68: the Tier III text');
 
 # ==== ARC-0017 stage 3 -- the Weave Surge container (R54; the Hemoplague pattern)
-my $ws = block($p, 'Target_Arcana_Card_Spell_WeaveSurge');
+my $ws = block($p, 'Target_Arcana_Drawn_Gen_WeaveSurge');
 like($ws, qr/^data "ContainerSpells" "\Q${\join(';', map { Alchemy::spell_id($_) } @W)}\E"$/m, 'R54: the container holds the eight emotions, in wheel order');
 like($ws, qr/^data "SpellFlags" "[^"]*IsLinkedSpellContainer/m, 'R54: a linked spell container (Hemoplague)');
 like($ws, qr/^data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:1"$/m, 'R54: the container costs what an emotion costs');
 is($lt{HW_TARGET_ARCANA_CARD_SPELL_WEAVESURGE_NAME}, 'Weave Surge', 'R54: named Weave Surge');
 none('R54: each emotion points to the container and holds none', grep { my $b = block($p, Alchemy::spell_id($_));
-    $b !~ /^data "SpellContainerID" "Target_Arcana_Card_Spell_WeaveSurge"$/m || $b !~ /^data "ContainerSpells" ""$/m } @W);
+    $b !~ /^data "SpellContainerID" "Target_Arcana_Drawn_Gen_WeaveSurge"$/m || $b !~ /^data "ContainerSpells" ""$/m } @W);
 none('R54: each emotion is named by its emotion alone', grep { ($lt{ Alchemy::key(Alchemy::spell_id($_), 'NAME') } // '') ne $_ } @W);
 my %unlock = (Joy => 1, Trust => 1, Fear => 1, Anticipation => 2, Surprise => 3, Sadness => 3, Disgust => 5, Anger => 5);
 none('R54/R59: an emotion opens at the level the Resonant learns it (probe B6)', grep { my $b = block($p, Alchemy::spell_id($_)); my $l = $unlock{$_};
     $l == 1 ? $b =~ /RequirementConditions/ : $b !~ /^data "RequirementConditions" "ClassLevelHigherOrEqualThan\($l,'Arcana'\)"$/m } @W);
-{ local $Alchemy::STAGE = 2; unlike(Alchemy::build_engine_patch(), qr/Target_Arcana_Card_Spell_WeaveSurge/, 'stage 2 has no container yet'); }
+{ local $Alchemy::STAGE = 2; unlike(Alchemy::build_engine_patch(), qr/Target_Arcana_Drawn_Gen_WeaveSurge/, 'stage 2 has no container yet'); }
 
 # ==== ARC-0017 stage 4 -- growth, cantrip, capstone, passives, texts (R58-R65, R67)
 # R62/R67: the dice states grow at 5 and 9 through level maps (vanilla RollBonus(Attack,LevelMapValue(SuperiorityDie)); probe B7)
@@ -536,7 +536,7 @@ like($dl, qr/id="Level9" type="LSString" value="1d10".*value="Resonant_Die6"/s, 
 like($dl, qr/id="Level1" type="LSString" value="-1d4".*value="Resonant_Die4Neg"/s, 'R67: the negative d4 map');
 like(Alchemy::catharsis_levelmap(), qr/id="Level8" type="LSString" value="3d8".*id="Level9" type="LSString" value="4d8"/s, 'R67: Catharsis grows at 9, not 10');
 # R61 Heartstring
-my $hs17 = block($p, 'Target_Arcana_Card_Spell_Heartstring');
+my $hs17 = block($p, 'Target_Arcana_Drawn_Spell_Heartstring');
 like($hs17, qr/IF\(HasStatus\('FEELING_LOVE'\)\):DealDamage\(1d4,Psychic,Magical\)/, 'R61: +1d4 per feeling the target carries');
 unlike($hs17, qr/SetStatusDuration/, 'R61: the mood extension is gone');
 # R63 Tier I
@@ -544,7 +544,7 @@ none('R63: a peak fades into its mood for the normal length, Tier I or not', gre
     block($p, Alchemy::peak_id($_)) !~ /^data "OnRemoveFunctors" "IF\(RemoveCause\(StatusRemoveCause\.TimeOut\) and not HasStatus\('RESONANT_REPLAY'\)\):ApplyStatus\($m,100,5\);RemoveStatus\(RESONANT_REPLAY\)"$/m } @W);
 is($lt{HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_I_DESC}, 'Catharsis deals or restores an extra 1d8.', 'R63: Resonance text');
 # R58 Shared Heart
-like(block($p, 'Shout_Arcana_Card_Spell_SharedHeart'), qr/ApplyStatus\(RESONANT_SHARED_JOY,100,1\)/, 'R58: Joy on cast');
+like(block($p, 'Shout_Arcana_Drawn_Spell_SharedHeart'), qr/ApplyStatus\(RESONANT_SHARED_JOY,100,1\)/, 'R58: Joy on cast');
 like(block($p, 'RESONANT_SHARED_JOY'), qr/^using "EMOTION_JOY"$/m, 'R58: the Joy peak (it fades into Serene)');
 unlike(Alchemy::overload_goal(), qr/RESONANT_SHARED_JOY/, 'R58: it fills no Overload');
 # R60 / R49 / R57 texts

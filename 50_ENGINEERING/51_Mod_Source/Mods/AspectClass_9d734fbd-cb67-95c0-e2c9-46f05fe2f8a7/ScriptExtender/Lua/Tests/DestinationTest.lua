@@ -9,10 +9,10 @@ Req("Server/Keywords/Unique.lua")
 
 -- The rule these cases pin down: a card that names its pile (`destination`) goes there, whatever
 -- moved it. Keywords and mechanics only decide for cards that say nothing.
-local PLAIN = "Shout_Arcana_Card_Spell_DestA"
-local STAYS = "Shout_Arcana_Card_Spell_DestB"         -- names the discard
-local GOES = "Shout_Arcana_Card_Spell_DestC"          -- names the exile
-local FLEETING_STAYS = "Shout_Arcana_Card_Spell_DestD" -- Fleeting, but names the discard
+local PLAIN = "Shout_Arcana_Drawn_Spell_DestA"
+local STAYS = "Shout_Arcana_Drawn_Spell_DestB"         -- names the discard
+local GOES = "Shout_Arcana_Drawn_Spell_DestC"          -- names the exile
+local FLEETING_STAYS = "Shout_Arcana_Drawn_Spell_DestD" -- Fleeting, but names the discard
 
 local function combatState()
     local st = S.New()
@@ -60,35 +60,35 @@ return {
             T.eq(#st.unraveled, 0)
         end,
         ["Mirrored Spell: Unique, and played straight to the exile"] = function()
-            local id = "Shout_Arcana_Card_Passive_MirroredSpell"
+            local id = "Shout_Arcana_Drawn_Passive_MirroredSpell"
             T.eq(L.MaxCopies(id), 1)
             T.eq(D.PlayedTo(id, false), D.PILE_UNRAVEL, "its status lasts until the long rest")
         end,
         ["Cards with a cooldown of their own are Unique"] = function()
             for _, id in ipairs({
-                "Target_Arcana_Card_Spell_VeiledPrison", "Target_Arcana_Card_Spell_Marionette",
-                "Shout_Arcana_Card_Spell_GrandDeception",
-                "Target_Arcana_Card_Spell_SolarPurge", "Teleportation_Arcana_Card_Spell_Starbreath",
-                "Shout_Arcana_Card_Spell_StellarGrace", "Shout_Arcana_Card_Spell_Wish",
+                "Target_Arcana_Drawn_Spell_VeiledPrison", "Target_Arcana_Drawn_Spell_Marionette",
+                "Shout_Arcana_Drawn_Spell_GrandDeception",
+                "Target_Arcana_Drawn_Spell_SolarPurge", "Teleportation_Arcana_Drawn_Spell_Starbreath",
+                "Shout_Arcana_Drawn_Spell_StellarGrace", "Shout_Arcana_Drawn_Spell_Wish",
             }) do T.eq(L.MaxCopies(id), 1, id) end
         end,
         ["Solar Flare and Final Spark, with no cooldown, can run three copies"] = function()
-            T.eq(L.MaxCopies("Target_Arcana_Card_Spell_SolarFlare"), 3)
-            T.eq(L.MaxCopies("Zone_Arcana_Card_Spell_FinalSpark"), 3)
+            T.eq(L.MaxCopies("Target_Arcana_Drawn_Spell_SolarFlare"), 3)
+            T.eq(L.MaxCopies("Zone_Arcana_Drawn_Spell_FinalSpark"), 3)
         end,
         ["Passive cards whose status lasts past the fight: Unique, and straight to the exile"] = function()
             for _, id in ipairs({
-                "Shout_Arcana_Card_Passive_LunarWisp", "Shout_Arcana_Card_Passive_MirroredSpell",
-                "Shout_Arcana_Card_Passive_ImmortalBlood", "Shout_Arcana_Card_Passive_InescapableDestruction",
-                "Shout_Arcana_Card_Passive_Unbroken",
-                "Shout_Arcana_Card_Passive_InuredToUndeath",
+                "Shout_Arcana_Drawn_Passive_LunarWisp", "Shout_Arcana_Drawn_Passive_MirroredSpell",
+                "Shout_Arcana_Drawn_Passive_ImmortalBlood", "Shout_Arcana_Drawn_Passive_InescapableDestruction",
+                "Shout_Arcana_Drawn_Passive_Unbroken",
+                "Shout_Arcana_Drawn_Passive_InuredToUndeath",
             }) do
                 T.eq(L.MaxCopies(id), 1, id)
                 T.eq(D.PlayedTo(id, false), D.PILE_UNRAVEL, id)
             end
         end,
         ["Death Ward is Unique"] = function()
-            T.eq(L.MaxCopies("Target_Arcana_Card_Spell_DeathWard"), 1)
+            T.eq(L.MaxCopies("Target_Arcana_Drawn_Spell_DeathWard"), 1)
         end,
         ["A conjured card running out: the card's pile beats the default"] = function()
             local st = combatState()

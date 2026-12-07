@@ -598,7 +598,7 @@ and the English strings. Change the table, never the patches; then `gen_upcast_v
 
 | What | Ids |
 |---|---|
-| Emotions | `Target_Arcana_Card_Spell_Emotion{Joy,Trust,Fear,Surprise,Sadness,Disgust,Anger,Anticipation}` — children of the new container (id per `33.03`) |
+| Emotions | `Target_Arcana_Created_Spell_WeaveSurge_{Joy,Trust,Fear,Surprise,Sadness,Disgust,Anger,Anticipation}` — children of the card `Target_Arcana_Drawn_Gen_WeaveSurge` (ids per OR-59 v2, ARC-0037) |
 | Passives | `Arcana_Passive_{EmotionalAlchemy,EmpathicSight,ComplexFeelings,Overwhelm,MixedFeelings}`, the Overload passive, and new: *Opposites*, Emotional Overload's free cast |
 | Spells | Heartstring, Temper, Emotional Contagion, Ready: Compassion, Shared Heart, Emotional Overload, The Two Cups — ids follow `33.03` and ADR-0002 |
 | Legacy names to rename in the Toolkit | Tag `THEHEARTWEAVER`, ClassDescription Name, ProgressionDescription Type/Name `Heartweaver` |

@@ -5,7 +5,7 @@ subclass: Starchild
 ticket: ARC-0023
 design: "21.04/Starchild/DESIGN.md §5.1, §13"
 balance_report: "22.05/Starchild.md"
-game_ids: [Target_Arcana_Card_Spell_LucentSingularity]
+game_ids: [Target_Arcana_Drawn_Spell_LucentSingularity]
 values:
   range:    { value: 18, unit: metres }
   radius:   { value: 15, unit: metres, note: "Daylight surface; dispels magical darkness; Difficult Terrain and Faerie Fire on enemies" }

@@ -5,7 +5,7 @@ subclass: Deceiver
 ticket: ARC-0019
 design: "21.04/Deceiver/DESIGN.md §5, §4.2"
 balance_report: "22.05/Deceiver.md"
-game_ids: [Target_Arcana_Card_Spell_Eidolon, Target_Arcana_Card_Spell_Eidolon_2, Target_Arcana_Card_Spell_Eidolon_3, Target_Arcana_Card_Spell_Eidolon_4, Target_Arcana_Card_Spell_Eidolon_5, Target_Arcana_Card_Spell_Eidolon_6]
+game_ids: [Target_Arcana_Drawn_Spell_Eidolon, Target_Arcana_Drawn_Spell_Eidolon_2, Target_Arcana_Drawn_Spell_Eidolon_3, Target_Arcana_Drawn_Spell_Eidolon_4, Target_Arcana_Drawn_Spell_Eidolon_5, Target_Arcana_Drawn_Spell_Eidolon_6]
 values:
   range:   { value: 9, unit: metres }
   doubles: { value: 1, unit: count, by_level: { 1: 1, 3: 2, 5: 3 }, note: "keys are slot levels, not character levels" }

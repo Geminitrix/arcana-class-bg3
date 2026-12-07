@@ -4,7 +4,7 @@ title: "Id taxonomy v2: every Arcana id says its origin (Drawn / Created / Util 
 type: chore
 epic: EPIC_Rework_Subclasses
 subclass: class
-status: ready
+status: in_qa
 owner: Mod Engineer
 implementation: claude
 priority: should
@@ -122,14 +122,14 @@ The `.txt` and `.stats` copies hold the same entries (1186; checked 2026-12-07).
 ## Acceptance criteria
 
 - [x] The rename table (appendix) approved by the Owner; OR-59 spell rows replaced by the v2 standard
-- [ ] Backup, then a script renames in place in one `[fechado] ARC-0037` message
-- [ ] **Order kept:** each Stats `.txt` / `.stats` keeps its entry count and sequence
+- [x] Backup, then a script renames in place in one `[fechado] ARC-0037` message
+- [x] **Order kept:** each Stats `.txt` / `.stats` keeps its entry count and sequence
 - [ ] `grep -rlaP` over the mod tree finds none of the old ids; `check_castable.pl`, `check_osiris.pl` 0/0; Lua tests pass;
       the Owner compiles the Story with `0 error(s)`
 - [ ] Untethered: cannot be cast in combat (PC and console); the effect lasts into the fight and ends with it
 - [ ] Smoke test: one character per subclass loads, the deck draws, every Gen opens its options, Ready cards arm,
       the Weave Surge glows its emotions, Faceless and the Court still open out of combat
-- [ ] Documents: OR-59, `33.03`, `05` catalogs regenerated, the open SPEC/TOOLKIT/QA files; ARC-0009 (Lionheart) uses v2
+- [x] Documents: OR-59, `33.03`, `05` catalogs regenerated, the open SPEC/TOOLKIT/QA files; ARC-0009 (Lionheart) uses v2
 
 ## Gates
 
@@ -143,6 +143,16 @@ The `.txt` and `.stats` copies hold the same entries (1186; checked 2026-12-07).
   approval of the table.
 - 2026-12-07 — **Approved by the Owner**, debug tools changed to `<Type>_DEBUG_<Name>` (7 rows; 13 debug ids already fit).
   OR-59 rows replaced by v2. 218 roots change. → `ready` (dry run and apply under `[fechado] ARC-0037`).
+- 2026-12-07 — **Applied** under `[fechado] ARC-0037`. Backup in `94_Safety_Backups/ARC-0037_2026-12-07` (323 files). 66 files
+  renamed in place (Stats .txt/.stats, lists, progressions, Shapeshift rulebook, 15 loca, Lua, Khonsu, 12 goals) + the Splinter
+  root template (Divine round trip). Every Stats file keeps its entry count and order; XML parses; the dry run over the
+  live files finds 0 old ids left (only the compiled Story, rebuilt by the Story Editor). Lua: category from origin + kind
+  (`C.DRAWN_KIND`, `C.ORIGIN_CATEGORY`, `C.DEBUG_CATEGORY`), tests moved to v2 (run `!arcanatest` in game). Untethered:
+  `Requirements !Combat`. Generators (`gen_upcast_variants`, `sort_stats`, `check_cards`, `gen_emotion_alchemy` with its
+  loca keys kept at v1 so no handle changes) follow v2; `t/gen_emotion_alchemy.t` 340/340. `check_osiris` 0 errors;
+  `check_castable` 90 before = 90 after. 51 synced, 05 and 25.05 regenerated, 896 ids renamed in 131 live documents
+  (closed SPEC/TOOLKIT, tickets, logs and `_wip` snapshots stay as history). Unbound WB68. → `in_qa`: the Owner compiles
+  the Story, opens the Toolkit, runs `!arcanatest` and the smoke test. Open: Untethered vs `ARCANA_PreCombatBuffs`.
 
 ## Appendix — rename table (roots; `_2`…`_6` variants follow)
 

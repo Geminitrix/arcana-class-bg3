@@ -7,7 +7,7 @@ NOT DB_ARCANA_GDBefore((CHARACTER)00000000-0000-0000-0000-000000000000, (CHARACT
 KBSECTION
 // Grand Deception reads the Veil (DV22): each enemy that fails gains one Doubt per Double of hers that stood within
 // 3 m of it before the cast.
-// Shout_Arcana_Card_Spell_GrandDeception summons its Doubles through the usual Summon functor (each one registers in
+// Shout_Arcana_Drawn_Spell_GrandDeception summons its Doubles through the usual Summon functor (each one registers in
 // ARCANA_Deceiver_TheVeil.txt like an Eidolon Double; the spell only summons the ones she is missing) and, on each
 // enemy that fails its Wisdom save, applies GRAND_DECEPTION_TECH once. Before the spell resolves (UsingSpell, earlier
 // than its Summon functors) her Doubles are written down; each failed enemy gains one Doubt for each of those Doubles
@@ -24,7 +24,7 @@ KBSECTION
 IF
 UsingSpell((CHARACTER)_Owner, _Spell, _, _, _)
 AND
-DB_ARCANA_CardFamily(_Spell, "Shout_Arcana_Card_Spell_GrandDeception")
+DB_ARCANA_CardFamily(_Spell, "Shout_Arcana_Drawn_Spell_GrandDeception")
 AND
 DB_ARCANA_Double(_Double, _Owner, _)
 AND
@@ -52,7 +52,7 @@ PROC_ARCANA_Doubt_Add(_Foe, _Owner);
 IF
 CastedSpell((CHARACTER)_Owner, _Spell, _, _, _)
 AND
-DB_ARCANA_CardFamily(_Spell, "Shout_Arcana_Card_Spell_GrandDeception")
+DB_ARCANA_CardFamily(_Spell, "Shout_Arcana_Drawn_Spell_GrandDeception")
 THEN
 RealtimeObjectTimerCancel(_Owner, "ARCANA_GDBefore");
 RealtimeObjectTimerLaunch(_Owner, "ARCANA_GDBefore", 1500);

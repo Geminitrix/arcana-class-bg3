@@ -12,7 +12,7 @@ Req("Server/Keywords/Unique.lua")
 local SLASH = "Target_Slash_New"
 local SHOT = "Projectile_PiercingShot"
 local HASTE = "Target_MAG_Haste"          -- an item spell: no flag, not a weapon action
-local CARD = "Target_Arcana_Card_Spell_A"
+local CARD = "Target_Arcana_Drawn_Spell_A"
 
 local savedIo, savedIds
 local FLAGS = {

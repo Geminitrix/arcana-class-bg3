@@ -5,7 +5,7 @@ INITSECTION
 KBSECTION
 // Splinter (the Doubles' burst): the Double that casts its Splinter is gone a moment later,
 // and nobody is blamed for it.
-// Shout_Arcana_Double_Splinter (in game: Splinter) does the burst and nothing else: a CAST: functor is its own
+// Shout_Arcana_Inner_Spell_Double_Splinter (in game: Splinter) does the burst and nothing else: a CAST: functor is its own
 // context and cannot be ordered against the area hits, so the spell does not kill its caster. The death is made
 // deterministic here. A Splinter cast on the Double's turn, by Splinter on Command and by The Veil Lifts all come
 // through the same CastSpell event (UseSpell raises it too). At Tier III the burst itself is the Aspect's
@@ -17,7 +17,7 @@ KBSECTION
 //REGION The Double that splinters is nobody's doing
 // Its Doubt comes from the spell itself, not from the purge.
 IF
-CastSpell((CHARACTER)_Double, "Shout_Arcana_Double_Splinter", _, _, _)
+CastSpell((CHARACTER)_Double, "Shout_Arcana_Inner_Spell_Double_Splinter", _, _, _)
 AND
 DB_ARCANA_DoubleOf(_Double, _)
 THEN
@@ -31,7 +31,7 @@ DB_ARCANA_DoubleNoBlame(_Double);
 // registry update as usual (the purge keeps the registry row ~1 s after the retire, so a Doubt that lands late still
 // finds her).
 IF
-CastSpell((CHARACTER)_Double, "Shout_Arcana_Double_Splinter", _, _, _)
+CastSpell((CHARACTER)_Double, "Shout_Arcana_Inner_Spell_Double_Splinter", _, _, _)
 AND
 DB_ARCANA_DoubleOf(_Double, _)
 THEN

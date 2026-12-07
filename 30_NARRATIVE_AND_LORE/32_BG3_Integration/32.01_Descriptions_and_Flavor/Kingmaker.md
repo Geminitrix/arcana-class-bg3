@@ -28,18 +28,18 @@ not have these strings yet (Localization). Polishing the English waits for the e
 
 | Internal id | Name | Description |
 |---|---|---|
-| `Projectile_Arcana_Card_Spell_SpokeOfTheWheel` | Spoke of the Wheel | Hurl a spoke of Fortune's wheel at a foe.Deals an additional [1] to a creature that is Falling or Fallen. |
-| `Shout_Arcana_Card_Spell_Peripeteia` | Peripeteia | Reverse the fortunes of every creature on the Wheel within [1]. |
-| `Shout_Arcana_Card_Spell_TheWheelStops` | The Wheel Stops | Stop Fortune's wheel. It doesn't turn at the start of your next [1] turns. |
-| `Shout_Arcana_Created_Aspect_RotaFortunae` | Rota Fortunae | Turn Fortune's wheel once more. Every creature on it moves one position onward. |
-| `Shout_Arcana_Created_Aspect_ReadyForeseen` | Ready: Foreseen | Watch the Wheel. Until combat ends you can react with Foreseen. |
-| `Target_Arcana_Card_Spell_TurnTheSpoke` | Turn the Spoke | Turn a creature on the Wheel one position onward. |
-| `Target_Arcana_Util_ConveneTheCourt` | Convene the Court | Name your Court. Each ally you appoint holds an office until your next Long Rest. An office holder can never be the King or a Regent. |
-| `Target_Arcana_Card_Spell_Coronation` | Coronation | Crown anyone and set them Rising on Fortune's wheel. |
-| `Target_Arcana_Card_Spell_Dethrone` | Dethrone | Cast anyone down and set it Falling on Fortune's wheel.<br><br>Only enemies take the damage. |
-| `Target_Arcana_Card_Spell_AtroposCut` | Atropos' Cut | Cut a creature's thread from Fortune's wheel.An enemy takes damage that grows the higher it stands:- [4] if Fallen;- [3] if Falling;- [2] if Rising;- [1] if Reigning.If an ally is chosen, they leave the Wheel. If they were Reigning, they remain Reigning until the end of their next turn. |
-| `Target_Arcana_Card_Spell_Usurp` | Usurp | An ally and an enemy on the Wheel trade places on it. |
-| `Zone_Arcana_Card_Spell_WheelOfIxion` | Wheel of Ixion | Send a burning wheel rolling through your foes and bind them to Fortune's wheel, Falling. |
+| `Projectile_Arcana_Drawn_Spell_SpokeOfTheWheel` | Spoke of the Wheel | Hurl a spoke of Fortune's wheel at a foe.Deals an additional [1] to a creature that is Falling or Fallen. |
+| `Shout_Arcana_Drawn_Spell_Peripeteia` | Peripeteia | Reverse the fortunes of every creature on the Wheel within [1]. |
+| `Shout_Arcana_Drawn_Spell_TheWheelStops` | The Wheel Stops | Stop Fortune's wheel. It doesn't turn at the start of your next [1] turns. |
+| `Shout_Arcana_Created_Spell_RotaFortunae` | Rota Fortunae | Turn Fortune's wheel once more. Every creature on it moves one position onward. |
+| `Shout_Arcana_Created_Spell_Foreseen` | Ready: Foreseen | Watch the Wheel. Until combat ends you can react with Foreseen. |
+| `Target_Arcana_Drawn_Spell_TurnTheSpoke` | Turn the Spoke | Turn a creature on the Wheel one position onward. |
+| `Target_Arcana_Util_Group_ConveneTheCourt` | Convene the Court | Name your Court. Each ally you appoint holds an office until your next Long Rest. An office holder can never be the King or a Regent. |
+| `Target_Arcana_Drawn_Spell_Coronation` | Coronation | Crown anyone and set them Rising on Fortune's wheel. |
+| `Target_Arcana_Drawn_Spell_Dethrone` | Dethrone | Cast anyone down and set it Falling on Fortune's wheel.<br><br>Only enemies take the damage. |
+| `Target_Arcana_Drawn_Spell_AtroposCut` | Atropos' Cut | Cut a creature's thread from Fortune's wheel.An enemy takes damage that grows the higher it stands:- [4] if Fallen;- [3] if Falling;- [2] if Rising;- [1] if Reigning.If an ally is chosen, they leave the Wheel. If they were Reigning, they remain Reigning until the end of their next turn. |
+| `Target_Arcana_Drawn_Spell_Usurp` | Usurp | An ally and an enemy on the Wheel trade places on it. |
+| `Zone_Arcana_Drawn_Spell_WheelOfIxion` | Wheel of Ixion | Send a burning wheel rolling through your foes and bind them to Fortune's wheel, Falling. |
 
 ## Passives
 
@@ -92,16 +92,16 @@ not have these strings yet (Localization). Polishing the English waits for the e
 
 | Internal id | Name | Description |
 |---|---|---|
-| `Interrupt_Arcana_Aspect_Foreseen` | Foreseen | When an enemy on the Wheel attacks you or an ally, push it one position onward before the blow lands, if it is Reigning or Falling. A Reigning attacker also takes a 1d4 penalty to that attack roll. |
+| `Interrupt_Arcana_Inner_Reaction_Foreseen` | Foreseen | When an enemy on the Wheel attacks you or an ally, push it one position onward before the blow lands, if it is Reigning or Falling. A Reigning attacker also takes a 1d4 penalty to that attack roll. |
 
 ## Convene the Court — the seven options
 
 | Internal id | Name | Description |
 |---|---|---|
-| `Target_Arcana_Util_Court_KingsHand` | King's Hand | Appoint an ally as the King's Hand. It never wears the crown, but while there is no King, or the King is not Reigning, it lands a Critical Hit on a roll of 19 or 20. |
-| `Target_Arcana_Util_Court_LordCommander` | Lord Commander | Appoint an ally as Lord Commander. While the King is within [1] of it, Attack Rolls against the King have Disadvantage. |
-| `Target_Arcana_Util_Court_MasterOfCoin` | Master of Coin | Appoint an ally as Master of Coin. Once per turn, when it hits a Fallen enemy, you regain a spell slot. |
-| `Target_Arcana_Util_Court_MasterOfHealing` | Master of Healing | Appoint an ally as Master of Healing. When it heals an ally on the Wheel that is Fallen or Rising, that ally moves one position closer to Reigning. |
-| `Target_Arcana_Util_Court_MasterOfLaws` | Master of Laws | Appoint an ally as Master of Laws. An enemy that attacks the King falls one position further when the Wheel next turns, but never past Fallen and never up to Reigning. |
-| `Target_Arcana_Util_Court_MasterOfSecrets` | Master of Secrets | Appoint an ally as Master of Secrets. Enemies on the Wheel within [1] of it can't be Invisible or hide, and it has Advantage on Attack Rolls against Falling enemies. |
-| `Target_Arcana_Util_Court_MasterOfShips` | Master of Ships | Appoint an ally as Master of Ships. An enemy within [1] of it that becomes Fallen suffers one more Crossing, as if a Reigning ally stood beside it. |
+| `Target_Arcana_Util_Spell_Court_KingsHand` | King's Hand | Appoint an ally as the King's Hand. It never wears the crown, but while there is no King, or the King is not Reigning, it lands a Critical Hit on a roll of 19 or 20. |
+| `Target_Arcana_Util_Spell_Court_LordCommander` | Lord Commander | Appoint an ally as Lord Commander. While the King is within [1] of it, Attack Rolls against the King have Disadvantage. |
+| `Target_Arcana_Util_Spell_Court_MasterOfCoin` | Master of Coin | Appoint an ally as Master of Coin. Once per turn, when it hits a Fallen enemy, you regain a spell slot. |
+| `Target_Arcana_Util_Spell_Court_MasterOfHealing` | Master of Healing | Appoint an ally as Master of Healing. When it heals an ally on the Wheel that is Fallen or Rising, that ally moves one position closer to Reigning. |
+| `Target_Arcana_Util_Spell_Court_MasterOfLaws` | Master of Laws | Appoint an ally as Master of Laws. An enemy that attacks the King falls one position further when the Wheel next turns, but never past Fallen and never up to Reigning. |
+| `Target_Arcana_Util_Spell_Court_MasterOfSecrets` | Master of Secrets | Appoint an ally as Master of Secrets. Enemies on the Wheel within [1] of it can't be Invisible or hide, and it has Advantage on Attack Rolls against Falling enemies. |
+| `Target_Arcana_Util_Spell_Court_MasterOfShips` | Master of Ships | Appoint an ally as Master of Ships. An enemy within [1] of it that becomes Fallen suffers one more Crossing, as if a Reigning ally stood beside it. |

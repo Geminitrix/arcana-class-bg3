@@ -96,8 +96,8 @@ The mod ships **16 languages**; changing an English string puts the other 15 out
 
 ## 6. Mod conventions
 
-- **Id prefixes decide what a spell is to the deck:** `<Type>_Arcana_Card_Spell_`, `_Card_Ability_`,
-  `_Card_Passive_`, `_Created_`, `_Util_`, `_Reaction_`; passives `Arcana_Passive_`; Osiris and item stats
+- **Id prefixes decide what a spell is to the deck:** `<Type>_Arcana_<Origin>_<Kind>_<Name>` (OR-59 v2:
+  origins `Drawn`, `Created`, `Util`, `Inner`; kinds `Spell`, `Gen`, `Group`, `Passive`, `Reaction`); passives `Arcana_Passive_`; Osiris and item stats
   `ARCANA_`. The literal prefix is in the id, so a rename touches the game files.
 - **A card is marked, not listed:** `ARCANA_IS_CARD` in `TargetConditions` (`IsCardSpell()`); non-card
   class spells that must count carry `ARCANA_IS_SPELL`. Osiris triggers ask `DB_ARCANA_CardFamily`

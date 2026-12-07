@@ -5,7 +5,7 @@ subclass: Deceiver
 ticket: ARC-0019
 design: "21.04/Deceiver/DESIGN.md §5"
 balance_report: "22.05/Deceiver.md"
-game_ids: [Shout_Arcana_Card_Passive_MirroredSpell, Shout_Arcana_Card_Passive_MirroredSpell_6, MIRRORED_SPELL_ON]
+game_ids: [Shout_Arcana_Drawn_Passive_MirroredSpell, Shout_Arcana_Drawn_Passive_MirroredSpell_6, MIRRORED_SPELL_ON]
 values:
   range: { value: 18, unit: metres, note: "a spell cast within this range that she does not know" }
 

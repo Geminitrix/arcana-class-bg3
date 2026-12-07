@@ -19,7 +19,7 @@ author: Mod Engineer
 > level by level, are in `61.02/Deceiver/QA_ARC-0020.md`.
 >
 > **Ids follow the in-game names** (DV37, ARC-0036, renamed in place after this kit was typed): `…_SeedOfDoubt`,
-> `…_Eidolon`, `…_Veilstep`, `…_BindingFalsehood`, `Target_Arcana_Created_TwiceTold`, `Shout_Arcana_Double_Splinter`,
+> `…_Eidolon`, `…_Veilstep`, `…_BindingFalsehood`, `Target_Arcana_Created_Gen_TwiceTold`, `Shout_Arcana_Inner_Spell_Double_Splinter`,
 > `…_MirroredSelf`; the Doubles' spells are `<Type>_Arcana_Double_X`.
 >
 > **Not in this file — Mirrored Self from a Double (DV25).** Its engine support is unknown (probe B4 of the SPEC). It
@@ -63,12 +63,12 @@ Keep this section in every guide; it is how the Owner reads the rest (full text:
 | # | Feature | Area | File | Entry | Action | Needs | ☐ |
 |---|---|---|---|---|---|---|---|
 | 01 | A · Splinter on Command | Stats Editor | StatusData / Status_BOOST | `SPLINTER_COMMAND_TECH` | new | — | ☐ |
-| 02 | A · Splinter on Command | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_SplinterOnCommand` | new | 01 | ☐ |
-| 03 | B · Tier III, the lie explodes | Stats Editor | SpellData / Projectile | `Projectile_Arcana_Splinter_Explosion` | new | — | ☐ |
-| 04 | B · Tier III, the lie explodes | Stats Editor | SpellData / Shout | `Shout_Arcana_Double_Splinter` | change | — | ☐ |
+| 02 | A · Splinter on Command | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_SplinterOnCommand` | new | 01 | ☐ |
+| 03 | B · Tier III, the lie explodes | Stats Editor | SpellData / Projectile | `Projectile_Arcana_Inner_Spell_Splinter_Explosion` | new | — | ☐ |
+| 04 | B · Tier III, the lie explodes | Stats Editor | SpellData / Shout | `Shout_Arcana_Inner_Spell_Double_Splinter` | change | — | ☐ |
 | 05 | B · Tier III, the lie explodes | Stats Editor | Stats / Passive | `Arcana_Passive_Aspect_HighPriestess_Awakened_III`, `Arcana_Passive_Aspect_HighPriestess_III` | change (2) | — | ☐ |
 | 06 | B · Tier III, the lie explodes | Stats Editor | StatusData / Status_BOOST | `ASPECT_AWAKENED_HIGHPRIESTESS_III` | change | 05 | ☐ |
-| 07 | C · Grand Deception reads the Veil | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_GrandDeception` | change | — | ☐ |
+| 07 | C · Grand Deception reads the Veil | Stats Editor | SpellData / Shout | `Shout_Arcana_Drawn_Spell_GrandDeception` | change | — | ☐ |
 | 08 | D · The Veil (cap 4 at level 8) | Stats Editor | Stats / Passive | `Arcana_Passive_TheVeil` | change (text) | — | ☐ |
 | 09 | E · The map | UUID Object Editor | Lists / SpellLists | `Deceiver Level 1` | change | — | ☐ |
 | 10 | E · The map | UUID Object Editor | Lists / SpellLists | `Deceiver Level 2` | new | — | ☐ |
@@ -139,14 +139,14 @@ the level-6 list and `Deceiver Level 12` the level-10 list, so only two lists ar
 
 | Field | Before | After |
 |---|---|---|
-| Spells | `Projectile_Arcana_Card_Spell_SeedOfDoubt;Shout_Arcana_Util_Faceless;Target_Arcana_Card_Spell_MaliciousWhispers;Target_Arcana_Card_Spell_Eidolon;Target_Arcana_Util_Friends` | `Target_Arcana_Card_Spell_MaliciousWhispers;Target_Arcana_Card_Spell_Eidolon;Target_Arcana_Util_Friends` |
+| Spells | `Projectile_Arcana_Drawn_Spell_SeedOfDoubt;Shout_Arcana_Util_Group_Faceless;Target_Arcana_Drawn_Spell_MaliciousWhispers;Target_Arcana_Drawn_Spell_Eidolon;Target_Arcana_Util_Spell_Friends` | `Target_Arcana_Drawn_Spell_MaliciousWhispers;Target_Arcana_Drawn_Spell_Eidolon;Target_Arcana_Util_Spell_Friends` |
 
 ### 10 · NEW · Lists / SpellLists · `Deceiver Level 2`
 
 | Field | Value |
 |---|---|
 | Name | `Deceiver Level 2` |
-| Spells | `Projectile_Arcana_Card_Spell_SeedOfDoubt;Shout_Arcana_Util_Faceless` |
+| Spells | `Projectile_Arcana_Drawn_Spell_SeedOfDoubt;Shout_Arcana_Util_Group_Faceless` |
 
 UUID: ________ (used in step 17)
 
@@ -154,14 +154,14 @@ UUID: ________ (used in step 17)
 
 | Field | Before | After |
 |---|---|---|
-| Spells | `Target_Arcana_Card_Spell_BindingFalsehood;Target_Arcana_Card_Spell_VeiledPrison` | `Target_Arcana_Card_Spell_VeiledPrison` |
+| Spells | `Target_Arcana_Drawn_Spell_BindingFalsehood;Target_Arcana_Drawn_Spell_VeiledPrison` | `Target_Arcana_Drawn_Spell_VeiledPrison` |
 
 ### 12 · NEW · Lists / SpellLists · `Deceiver Level 4`
 
 | Field | Value |
 |---|---|
 | Name | `Deceiver Level 4` |
-| Spells | `Target_Arcana_Card_Spell_SplinterOnCommand` |
+| Spells | `Target_Arcana_Drawn_Spell_SplinterOnCommand` |
 
 UUID: ________ (used in step 18)
 
@@ -169,14 +169,14 @@ UUID: ________ (used in step 18)
 
 | Field | Before | After |
 |---|---|---|
-| Spells | `Target_Arcana_Card_Spell_Veilstep` | `Target_Arcana_Card_Spell_BindingFalsehood` |
+| Spells | `Target_Arcana_Drawn_Spell_Veilstep` | `Target_Arcana_Drawn_Spell_BindingFalsehood` |
 
 ### 14 · CHANGED · Lists / SpellLists · `Deceiver Level 7` → `Deceiver Level 6` (`8163075e-1c66-4173-a15c-2c78a9524021`)
 
 | Field | Before | After |
 |---|---|---|
 | Name | `Deceiver Level 7` | `Deceiver Level 6` |
-| Spells | `Target_Arcana_Created_TwiceTold` | `Target_Arcana_Card_Spell_Veilstep;Target_Arcana_Created_TwiceTold` |
+| Spells | `Target_Arcana_Created_Gen_TwiceTold` | `Target_Arcana_Drawn_Spell_Veilstep;Target_Arcana_Created_Gen_TwiceTold` |
 
 ### 15 · CHANGED · Lists / SpellLists · `Deceiver Level 12` → `Deceiver Level 10` (`292cab8b-27ad-467c-9a99-2f0b7bddd406`)
 
@@ -184,7 +184,7 @@ UUID: ________ (used in step 18)
 |---|---|---|
 | Name | `Deceiver Level 12` | `Deceiver Level 10` |
 
-(Spells unchanged: `Shout_Arcana_Card_Passive_MirroredSelf;Shout_Arcana_Card_Passive_MirroredSpell`.)
+(Spells unchanged: `Shout_Arcana_Drawn_Passive_MirroredSelf;Shout_Arcana_Drawn_Passive_MirroredSpell`.)
 
 ### 16 · CHANGED · Progressions / Progressions · `Deceiver` level 1 — both rows
 
@@ -263,12 +263,12 @@ A deck card of level 0 (no slot, no upcast variants), a Bonus Action, 18 m. It o
 Notes: hidden technical status (the `_TECH` pattern of `DOUBT_ADD_TECH`, `GRAND_DECEPTION_TECH`). Duration comes from the
 spell (`100,0`: applied and read at once by the goal).
 
-#### 02 · NEW · SpellData / Target · `Target_Arcana_Card_Spell_SplinterOnCommand`
+#### 02 · NEW · SpellData / Target · `Target_Arcana_Drawn_Spell_SplinterOnCommand`
 
-| Field | `Target_Arcana_Card_Spell_SplinterOnCommand` |
+| Field | `Target_Arcana_Drawn_Spell_SplinterOnCommand` |
 |---|---|
-| Name | `Arcana_Card_Spell_SplinterOnCommand` |
-| Using | `Arcana_Card_Spell_MaliciousWhispers` |
+| Name | `Arcana_Drawn_Spell_SplinterOnCommand` |
+| Using | `Arcana_Drawn_Spell_MaliciousWhispers` |
 | Level | `0` |
 | SpellSchool | `Illusion` |
 | SpellProperties | `ApplyStatus(SPLINTER_COMMAND_TECH,100,0)` |
@@ -280,7 +280,7 @@ spell (`100,0`: applied and read at once by the goal).
 | AmountOfTargets | `1` |
 | Icon | `Spell_Evocation_Shatter` |
 | DisplayName | `Splinter on Command` |
-| Description | `Command one of your Doubles to <LSTag Type="Spell" Tooltip="Shout_Arcana_Double_Splinter">Splinter</LSTag> at once.` |
+| Description | `Command one of your Doubles to <LSTag Type="Spell" Tooltip="Shout_Arcana_Inner_Spell_Double_Splinter">Splinter</LSTag> at once.` |
 | ExtraDescription | `The Double bursts where it stands, without spending its own turn.` |
 | TooltipDamageList | — |
 | TooltipAttackSave | — |
@@ -299,8 +299,8 @@ spell (`100,0`: applied and read at once by the goal).
 | DamageType | — |
 | Sheathing | `Sheathed` |
 
-Notes (`Using` = `Target_Arcana_Card_Spell_MaliciousWhispers`, the Veilwalker's own cantrip card; search
-`Arcana_Card_Spell_MaliciousWhispers` in the picker):
+Notes (`Using` = `Target_Arcana_Drawn_Spell_MaliciousWhispers`, the Veilwalker's own cantrip card; search
+`Arcana_Drawn_Spell_MaliciousWhispers` in the picker):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation, PrepareEffect, CastEffect, TargetEffect,
   BeamEffect.
 - **From the parent:** Level, TargetRadius, AmountOfTargets, PrepareSound, CastSound, TargetSound, VocalComponentSound,
@@ -320,16 +320,16 @@ Numbers: `18` (TargetRadius) = `SPL_Deceiver_SplinterOnCommand#range_next`; `0` 
 
 ### Feature B · Tier III, the lie explodes (DV21 — level 12)
 
-From Tier III every Splinter is one burst of 4 m made by the goal with `Projectile_Arcana_Splinter_Explosion` (the vanilla Death
+From Tier III every Splinter is one burst of 4 m made by the goal with `Projectile_Arcana_Inner_Spell_Splinter_Explosion` (the vanilla Death
 Burst pattern), and a Double an enemy destroys bursts by itself. At Tier III the Splinter shout itself deals nothing, so a
 Splinter is never two bursts. The Charisma bonus and Charisma to damage leave the tier.
 
-#### 03 · NEW · SpellData / Projectile · `Projectile_Arcana_Splinter_Explosion`
+#### 03 · NEW · SpellData / Projectile · `Projectile_Arcana_Inner_Spell_Splinter_Explosion`
 
-| Field | `Projectile_Arcana_Splinter_Explosion` |
+| Field | `Projectile_Arcana_Inner_Spell_Splinter_Explosion` |
 |---|---|
-| Name | `Arcana_Splinter_Explosion` |
-| Using | `Arcana_Veilstep_Explosion` |
+| Name | `Arcana_Inner_Spell_Splinter_Explosion` |
+| Using | `Arcana_Inner_Spell_Veilstep_Explosion` |
 | Level | — |
 | SpellSchool | `Illusion` |
 | SpellProperties | `DealDamage(1d6,Psychic,Magical);ApplyStatus(DOUBT_ADD_TECH,100,0)` |
@@ -343,8 +343,8 @@ Splinter is never two bursts. The Charisma bonus and Charisma to damage leave th
 | SpellFlags | `IsHarmful;IsSpell` |
 | DamageType | `Psychic` |
 
-Notes (`Using` = `Projectile_Arcana_Veilstep_Explosion`, Veilstep's own landing burst, proven in the game; search
-`Arcana_Veilstep_Explosion`):
+Notes (`Using` = `Projectile_Arcana_Inner_Spell_Veilstep_Explosion`, Veilstep's own landing burst, proven in the game; search
+`Arcana_Inner_Spell_Veilstep_Explosion`):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Trajectories, Spell Animation.
 - **From the parent:** ProjectileCount, Intent, SpellFlags.
 - **Ours:** SpellSchool (parent `Evocation`), SpellProperties (parent `DealDamage(3d8,Force,Magical);`), AreaRadius and
@@ -353,12 +353,12 @@ Notes (`Using` = `Projectile_Arcana_Veilstep_Explosion`, Veilstep's own landing 
   `PassiveFeature_Generic_Explosion`), DisplayName (the Splinter's own name, so the combat log reads "Splinter"),
   DamageType (parent `Force`).
 - **Clears the parent:** Level (parent `3`).
-- The goal casts it with `CreateExplosionAtPosition(…, "Projectile_Arcana_Splinter_Explosion", 1, <her>)`: she is the caster, so
+- The goal casts it with `CreateExplosionAtPosition(…, "Projectile_Arcana_Inner_Spell_Splinter_Explosion", 1, <her>)`: she is the caster, so
   the damage and the Doubt are hers (probe B2 in the QA).
 
 Numbers: `1d6` = `SPL_Deceiver_Splinter#damage`; `4` (AreaRadius, ExplodeRadius) = `SPL_Deceiver_Splinter#tier3_radius_next`.
 
-#### 04 · CHANGED · SpellData / Shout · `Shout_Arcana_Double_Splinter` (the Splinter)
+#### 04 · CHANGED · SpellData / Shout · `Shout_Arcana_Inner_Spell_Double_Splinter` (the Splinter)
 
 | Field | Before | After |
 |---|---|---|
@@ -374,8 +374,8 @@ Numbers: `1d6` = `SPL_Deceiver_Splinter#damage`.
 
 | Entry | Field | Before | After |
 |---|---|---|---|
-| `Arcana_Passive_Aspect_HighPriestess_Awakened_III` | Boosts | `Ability(Charisma,3);UnlockSpell(Shout_Arcana_Card_Passive_WhichOne);` | `UnlockSpell(Shout_Arcana_Card_Passive_WhichOne);` |
-| `Arcana_Passive_Aspect_HighPriestess_III` | Description | *existing handle `hc6233dddg7b75g1f90g74acgcae8cb86d424` — edit its text* | `A Double destroyed by an enemy splinters by itself, and your <LSTag Type="Spell" Tooltip="Shout_Arcana_Double_Splinter">Splinters</LSTag> reach [1]. You can use <LSTag Type="Spell" Tooltip="Shout_Arcana_Card_Passive_WhichOne">Ready: Which One?</LSTag> until combat ends.` |
+| `Arcana_Passive_Aspect_HighPriestess_Awakened_III` | Boosts | `Ability(Charisma,3);UnlockSpell(Shout_Arcana_Drawn_Reaction_WhichOne);` | `UnlockSpell(Shout_Arcana_Drawn_Reaction_WhichOne);` |
+| `Arcana_Passive_Aspect_HighPriestess_III` | Description | *existing handle `hc6233dddg7b75g1f90g74acgcae8cb86d424` — edit its text* | `A Double destroyed by an enemy splinters by itself, and your <LSTag Type="Spell" Tooltip="Shout_Arcana_Inner_Spell_Double_Splinter">Splinters</LSTag> reach [1]. You can use <LSTag Type="Spell" Tooltip="Shout_Arcana_Drawn_Reaction_WhichOne">Ready: Which One?</LSTag> until combat ends.` |
 | `Arcana_Passive_Aspect_HighPriestess_III` | DescriptionParams | `3` | `Distance(4)` |
 
 Notes: DV21 — no tier gives an ability bonus. Texts approved (`32.04/ARC-0020_Deceiver.md`, stage 3 addendum).
@@ -386,7 +386,7 @@ Numbers: `4` = `SPL_Deceiver_Splinter#tier3_radius_next`.
 
 | Field | Before | After |
 |---|---|---|
-| Description | *existing handle `hb4946910g6b9agab74g91b3g4fd86b62a6b0` — edit its text* | `Veiled: Enemies with <LSTag Type="Status" Tooltip="DOUBT_1">Doubt</LSTag> have <LSTag Tooltip="Disadvantage">Disadvantage</LSTag> on <LSTag Tooltip="AttackRoll">Attack Rolls</LSTag> against you and your Doubles.<br><br>Two Pillars: Once per turn, when an enemy becomes <LSTag Type="Status" Tooltip="DELUDED">Deluded</LSTag>, the nearest enemy within [1] of it that carries no <LSTag Type="Status" Tooltip="SEED">Seed</LSTag> gains yours.<br><br>Aspect of Doubt: A Double destroyed by an enemy splinters by itself, your <LSTag Type="Spell" Tooltip="Shout_Arcana_Double_Splinter">Splinters</LSTag> reach [2], and you can use <LSTag Type="Spell" Tooltip="Shout_Arcana_Card_Passive_WhichOne">Ready: Which One?</LSTag>.` |
+| Description | *existing handle `hb4946910g6b9agab74g91b3g4fd86b62a6b0` — edit its text* | `Veiled: Enemies with <LSTag Type="Status" Tooltip="DOUBT_1">Doubt</LSTag> have <LSTag Tooltip="Disadvantage">Disadvantage</LSTag> on <LSTag Tooltip="AttackRoll">Attack Rolls</LSTag> against you and your Doubles.<br><br>Two Pillars: Once per turn, when an enemy becomes <LSTag Type="Status" Tooltip="DELUDED">Deluded</LSTag>, the nearest enemy within [1] of it that carries no <LSTag Type="Status" Tooltip="SEED">Seed</LSTag> gains yours.<br><br>Aspect of Doubt: A Double destroyed by an enemy splinters by itself, your <LSTag Type="Spell" Tooltip="Shout_Arcana_Inner_Spell_Double_Splinter">Splinters</LSTag> reach [2], and you can use <LSTag Type="Spell" Tooltip="Shout_Arcana_Drawn_Reaction_WhichOne">Ready: Which One?</LSTag>.` |
 | DescriptionParams | `Distance(6);3` | `Distance(6);Distance(4)` |
 | Passives | `Arcana_Passive_Aspect_HighPriestess_Awakened_III;Arcana_Passive_Aspect_HighPriestess_Awakened_III_Damage` | `Arcana_Passive_Aspect_HighPriestess_Awakened_III` |
 
@@ -400,7 +400,7 @@ Numbers: `6` = `FEAT_Deceiver_AspectAwakening#two_pillars_range`; `4` = `SPL_Dec
 The flat two Doubt leave: each enemy that fails the save gains one Doubt per Double of hers that stood within 3 m of it
 before the cast (the goal, step 22). The upcast variant `_6` inherits everything below through `using`.
 
-#### 07 · CHANGED · SpellData / Shout · `Shout_Arcana_Card_Spell_GrandDeception`
+#### 07 · CHANGED · SpellData / Shout · `Shout_Arcana_Drawn_Spell_GrandDeception`
 
 | Field | Before | After |
 |---|---|---|
@@ -431,7 +431,7 @@ Numbers: 3 / 4 / 5 and their levels = `FEAT_Deceiver_TheVeil#cap_next`; `1` per 
 
 | # | What | Built by | When |
 |---|---|---|---|
-| 23 | `ARCANA_CardFamilies`: the row of `Target_Arcana_Card_Spell_SplinterOnCommand` (no upcast variants: level 0) | `82_Automation/stats/gen_upcast_variants.pl --apply`, `sort_stats.pl --apply`, `check_cards.pl` | after you save |
+| 23 | `ARCANA_CardFamilies`: the row of `Target_Arcana_Drawn_Spell_SplinterOnCommand` (no upcast variants: level 0) | `82_Automation/stats/gen_upcast_variants.pl --apply`, `sort_stats.pl --apply`, `check_cards.pl` | after you save |
 | 23 | The PC deck (`CardDB.lua`): Splinter on Command, 1 Thread | Claude (`_wip/Deceiver/arc0020/lua/`, refreshed against today's Lua) | after you save |
 
 ---
@@ -441,13 +441,13 @@ Numbers: 3 / 4 / 5 and their levels = `FEAT_Deceiver_TheVeil#cap_next`; `1` per 
 | Entry | Field | English text |
 |---|---|---|
 | `SPLINTER_COMMAND_TECH` | DisplayName (new) | `Splinter on Command Tech` |
-| `Target_Arcana_Card_Spell_SplinterOnCommand` | DisplayName (new) | `Splinter on Command` |
-| `Target_Arcana_Card_Spell_SplinterOnCommand` | Description (new) | `Command one of your Doubles to <LSTag Type="Spell" Tooltip="Shout_Arcana_Double_Splinter">Splinter</LSTag> at once.` |
-| `Target_Arcana_Card_Spell_SplinterOnCommand` | ExtraDescription (new) | `The Double bursts where it stands, without spending its own turn.` |
-| `Projectile_Arcana_Splinter_Explosion` | DisplayName | existing handle `h122c76db…` ("Splinter") — no new text |
+| `Target_Arcana_Drawn_Spell_SplinterOnCommand` | DisplayName (new) | `Splinter on Command` |
+| `Target_Arcana_Drawn_Spell_SplinterOnCommand` | Description (new) | `Command one of your Doubles to <LSTag Type="Spell" Tooltip="Shout_Arcana_Inner_Spell_Double_Splinter">Splinter</LSTag> at once.` |
+| `Target_Arcana_Drawn_Spell_SplinterOnCommand` | ExtraDescription (new) | `The Double bursts where it stands, without spending its own turn.` |
+| `Projectile_Arcana_Inner_Spell_Splinter_Explosion` | DisplayName | existing handle `h122c76db…` ("Splinter") — no new text |
 | `Arcana_Passive_Aspect_HighPriestess_III` | Description (edit `hc6233ddd…`) | see step 05 |
 | `ASPECT_AWAKENED_HIGHPRIESTESS_III` | Description (edit `hb4946910…`) | see step 06 |
-| `Shout_Arcana_Card_Spell_GrandDeception` | Description (edit `h0a59f46d…`), ExtraDescription (edit `hb38d003b…`) | see step 07 |
+| `Shout_Arcana_Drawn_Spell_GrandDeception` | Description (edit `h0a59f46d…`), ExtraDescription (edit `hb38d003b…`) | see step 07 |
 | `Arcana_Passive_TheVeil` | ExtraDescription (edit `h475554fe…`) | see step 08 |
 
 The other 14 languages follow in the translation round (as for the Kingmaker and the Windborn).

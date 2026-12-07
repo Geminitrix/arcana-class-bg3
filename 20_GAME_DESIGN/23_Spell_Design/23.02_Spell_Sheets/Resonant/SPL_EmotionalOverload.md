@@ -1,7 +1,7 @@
 ---
 id: 23.02/Resonant/SPL_EmotionalOverload
 owner: Spell Designer
-game_id: Target_Arcana_Created_EmotionalOverload
+game_id: Target_Arcana_Created_Spell_EmotionalOverload
 design: 21.04/Resonant/DESIGN.md §6.2, §9
 reviewed: 2026-10-16 ARC-0014 — R49–R68 (design approved, build pending); 2026-10-16 ARC-0021 — display name checked, no change
 ---

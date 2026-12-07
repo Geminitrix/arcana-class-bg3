@@ -4,10 +4,10 @@ local L = Req("Server/Deck/List.lua")
 Req("Server/Keywords/Unique.lua")
 
 local POOL = {
-    "Shout_Arcana_Card_Spell_A", "Shout_Arcana_Card_Spell_B", "Shout_Arcana_Card_Spell_C",
-    "Shout_Arcana_Card_Spell_D", "Shout_Arcana_Card_Spell_E", "Shout_Arcana_Card_Spell_F",
+    "Shout_Arcana_Drawn_Spell_A", "Shout_Arcana_Drawn_Spell_B", "Shout_Arcana_Drawn_Spell_C",
+    "Shout_Arcana_Drawn_Spell_D", "Shout_Arcana_Drawn_Spell_E", "Shout_Arcana_Drawn_Spell_F",
 }
-local UNIQUE = "Shout_Arcana_Card_Spell_DEBUG_Unique"
+local UNIQUE = "Shout_DEBUG_Unique"
 
 -- 4 titles x 3 copies = 12 cards
 local function fullDeck()
@@ -23,7 +23,7 @@ return {
     cases = {
         -- ARC-0017 R55: Weave Surge holds 3 copies per emotion the Resonant knows (an exception, this card only)
         ["Weave Surge: 3 copies per emotion known, by level"] = function()
-            local WS = "Target_Arcana_Card_Spell_WeaveSurge"
+            local WS = "Target_Arcana_Drawn_Gen_WeaveSurge"
             T.eq(L.MaxCopies(WS, 1), 9)
             T.eq(L.MaxCopies(WS, 2), 12)
             T.eq(L.MaxCopies(WS, 4), 18)
@@ -33,7 +33,7 @@ return {
             T.eq(L.MaxCopies(POOL[1], 12), 3, "every other card keeps 3")
         end,
         ["Weave Surge grows with the level unless the player lowered it"] = function()
-            local WS = "Target_Arcana_Card_Spell_WeaveSurge"
+            local WS = "Target_Arcana_Drawn_Gen_WeaveSurge"
             local st = S.New()
             L.Refresh(st, { WS }, 1)
             T.eq(st.list[WS], 9)
@@ -50,7 +50,7 @@ return {
             T.eq(L.MaxCopies(UNIQUE), 1)
         end,
         ["Fated cards are always Unique"] = function()
-            T.eq(L.MaxCopies("Shout_Arcana_Card_Spell_DEBUG_Fated"), 1)
+            T.eq(L.MaxCopies("Shout_DEBUG_Fated"), 1)
         end,
         ["Default gives every card its maximum"] = function()
             local list = L.Default({ POOL[1], UNIQUE })
@@ -91,7 +91,7 @@ return {
             T.eq((L.SetCount(st, POOL, POOL[5], 2, 9)), false, "14 is refused at level 9")
         end,
         ["SetCount refuses cards outside the pool"] = function()
-            T.eq((L.SetCount(fullDeck(), POOL, "Shout_Arcana_Card_Spell_Z", 1)), false)
+            T.eq((L.SetCount(fullDeck(), POOL, "Shout_Arcana_Drawn_Spell_Z", 1)), false)
         end,
         ["SetCount refuses during combat"] = function()
             local st = fullDeck()

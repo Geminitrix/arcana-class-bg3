@@ -8,14 +8,14 @@ for _, kw in ipairs({ "Fated", "Fleeting", "Unique", "Conjured", "Reweave", "Tan
     Req("Server/Keywords/" .. kw .. ".lua")
 end
 
-local FATED = "Shout_Arcana_Card_Spell_DEBUG_Fated"
-local FLEETING = "Shout_Arcana_Card_Spell_DEBUG_Fleeting"
-local TANGLER = "Shout_Arcana_Card_Spell_DEBUG_Tangler"
-local TANGLE = "Shout_Arcana_Created_Tangle_DEBUG"
-local VEILSTEP = "Target_Arcana_Card_Spell_Veilstep"
-local WITHDRAW = "Shout_Arcana_Created_Withdraw"
-local TWICE_TOLD_VEILSTEP = "Target_Arcana_Created_TwiceTold_Veilstep"
-local ZEPHYR = "Target_Arcana_Created_ZephyrStrike"
+local FATED = "Shout_DEBUG_Fated"
+local FLEETING = "Shout_DEBUG_Fleeting"
+local TANGLER = "Shout_DEBUG_Tangler"
+local TANGLE = "Shout_DEBUG_Tangle"
+local VEILSTEP = "Target_Arcana_Drawn_Spell_Veilstep"
+local WITHDRAW = "Shout_Arcana_Created_Spell_Withdraw"
+local TWICE_TOLD_VEILSTEP = "Target_Arcana_Created_Spell_TwiceTold_Veilstep"
+local ZEPHYR = "Target_Arcana_Created_Spell_ZephyrStrike"
 
 local savedIo
 
@@ -24,8 +24,8 @@ local function yes() return true end
 local function begin(extra)
     local st = S.New()
     st.list = {
-        Shout_Arcana_Card_Spell_A = 3, Shout_Arcana_Card_Spell_B = 3, Shout_Arcana_Card_Spell_C = 3,
-        Shout_Arcana_Card_Spell_D = 3, Shout_Arcana_Card_Spell_E = 3,
+        Shout_Arcana_Drawn_Spell_A = 3, Shout_Arcana_Drawn_Spell_B = 3, Shout_Arcana_Drawn_Spell_C = 3,
+        Shout_Arcana_Drawn_Spell_D = 3, Shout_Arcana_Drawn_Spell_E = 3,
     }
     for id, n in pairs(extra or {}) do st.list[id] = n end
     F.BeginCombat("c", st, "combat-1")
@@ -104,11 +104,11 @@ return {
         end,
         ["Awakening an Aspect puts its card in hand"] = function()
             local cards = {
-                ASPECT_AWAKENED_FOOL = "Shout_Arcana_Created_TheCalm",
-                ASPECT_AWAKENED_HIGHPRIESTESS = "Shout_Arcana_Created_Aspect_VeilLifts",
-                ASPECT_AWAKENED_HIGHPRIESTESS_III = "Shout_Arcana_Card_Passive_WhichOne",
-                ASPECT_AWAKENED_STAR = "Shout_Arcana_Created_Aspect_WishUponAStar",
-                ASPECT_AWAKENED_DEATH = "Target_Arcana_Created_Aspect_FinalToll",
+                ASPECT_AWAKENED_FOOL = "Shout_Arcana_Created_Spell_TheCalm",
+                ASPECT_AWAKENED_HIGHPRIESTESS = "Shout_Arcana_Created_Spell_Aspect_VeilLifts",
+                ASPECT_AWAKENED_HIGHPRIESTESS_III = "Shout_Arcana_Drawn_Reaction_WhichOne",
+                ASPECT_AWAKENED_STAR = "Shout_Arcana_Created_Spell_Aspect_WishUponAStar",
+                ASPECT_AWAKENED_DEATH = "Target_Arcana_Created_Spell_Aspect_FinalToll",
             }
             for status, card in pairs(cards) do
                 local st = begin()
@@ -124,7 +124,7 @@ return {
             nextTurn(st)
             nextTurn(st)
             nextTurn(st)
-            T.eq(count(st.hand, "Target_Arcana_Created_Aspect_FinalToll"), 1)
+            T.eq(count(st.hand, "Target_Arcana_Created_Spell_Aspect_FinalToll"), 1)
         end,
         ["Reweave is offered on turn 1 only"] = function()
             local st = begin()

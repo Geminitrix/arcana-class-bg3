@@ -5,7 +5,7 @@ subclass: Starchild
 ticket: ARC-0023
 design: "21.04/Starchild/DESIGN.md §5, §4.3"
 balance_report: "22.05/Starchild.md"
-game_ids: [Shout_Arcana_Card_Spell_Wish]
+game_ids: [Shout_Arcana_Drawn_Spell_Wish]
 values:
   radius:  { value: 18, unit: metres }
   healing: { value: "4d4 to 6d4", unit: healing, by_level: { 4: 4d4, 5: 5d4, 6: 6d4 }, note: "keys are slot levels; her and allies (Wish today)" }

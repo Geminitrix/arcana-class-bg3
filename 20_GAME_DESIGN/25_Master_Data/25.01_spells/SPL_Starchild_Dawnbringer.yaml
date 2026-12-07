@@ -5,7 +5,7 @@ subclass: Starchild
 ticket: ARC-0023
 design: "21.04/Starchild/DESIGN.md §5"
 balance_report: "22.05/Starchild.md"
-game_ids: [Shout_Arcana_Card_Spell_StellarGrace]
+game_ids: [Shout_Arcana_Drawn_Spell_StellarGrace]
 values:
   radius:  { value: 18, unit: metres }
   effects: { value: "healing on allies maximised; Advantage on Wisdom and death saves", note: "Concentration, long-rest cooldown, Unique (Stellar Grace today)" }

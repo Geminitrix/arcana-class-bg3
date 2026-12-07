@@ -5,7 +5,7 @@ subclass: Deceiver
 ticket: ARC-0019
 design: "21.04/Deceiver/DESIGN.md §5"
 balance_report: "22.05/Deceiver.md"
-game_ids: [Shout_Arcana_Card_Passive_MirroredSelf, MIRRORED_SELF]
+game_ids: [Shout_Arcana_Drawn_Passive_MirroredSelf, MIRRORED_SELF]
 values:
   extra_targets: { value: 1, unit: count, note: "her next single-target spell" }
 

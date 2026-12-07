@@ -51,21 +51,21 @@ NOT DB_ARCANA_Headwind(_Wind, _Headwind);
 PROC
 PROC_ARCANA_Unbound_AeolusBag_Init()
 THEN
-DB_ARCANA_BagSpell("Shout_Arcana_Created_AeolusBag_Boreas");
-DB_ARCANA_BagSpell("Shout_Arcana_Created_AeolusBag_Notus");
-DB_ARCANA_BagSpell("Shout_Arcana_Created_AeolusBag_Eurus");
-DB_ARCANA_BagSpell("Shout_Arcana_Created_AeolusBag_BoreasNotus");
-DB_ARCANA_BagSpell("Shout_Arcana_Created_AeolusBag_NotusEurus");
-DB_ARCANA_BagSpell("Shout_Arcana_Created_AeolusBag_EurusBoreas");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_Boreas", "WIND_BOREAS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_Notus", "WIND_NOTUS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_Eurus", "WIND_EURUS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_BoreasNotus", "WIND_BOREAS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_BoreasNotus", "WIND_NOTUS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_NotusEurus", "WIND_NOTUS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_NotusEurus", "WIND_EURUS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_EurusBoreas", "WIND_EURUS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_EurusBoreas", "WIND_BOREAS");
+DB_ARCANA_BagSpell("Shout_Arcana_Created_Spell_AeolusBag_Boreas");
+DB_ARCANA_BagSpell("Shout_Arcana_Created_Spell_AeolusBag_Notus");
+DB_ARCANA_BagSpell("Shout_Arcana_Created_Spell_AeolusBag_Eurus");
+DB_ARCANA_BagSpell("Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus");
+DB_ARCANA_BagSpell("Shout_Arcana_Created_Spell_AeolusBag_NotusEurus");
+DB_ARCANA_BagSpell("Shout_Arcana_Created_Spell_AeolusBag_EurusBoreas");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_Boreas", "WIND_BOREAS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_Notus", "WIND_NOTUS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_Eurus", "WIND_EURUS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus", "WIND_BOREAS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus", "WIND_NOTUS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_NotusEurus", "WIND_NOTUS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_NotusEurus", "WIND_EURUS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_EurusBoreas", "WIND_EURUS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_EurusBoreas", "WIND_BOREAS");
 DB_ARCANA_Headwind("WIND_BOREAS", "HEADWIND_BOREAS");
 DB_ARCANA_Headwind("WIND_NOTUS", "HEADWIND_NOTUS");
 DB_ARCANA_Headwind("WIND_EURUS", "HEADWIND_EURUS");

@@ -1,7 +1,7 @@
 ---
 id: 23.02/Kingmaker/SPL_ConveneTheCourt
 owner: Spell Designer
-game_id: Target_Arcana_Util_ConveneTheCourt
+game_id: Target_Arcana_Util_Group_ConveneTheCourt
 design: 21.04/Kingmaker/DESIGN.md §6
 reviewed: 2026-11-16 ARC-0008 — Owner adjustments (SP115–SP120)
 ---

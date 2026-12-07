@@ -36,12 +36,12 @@ each level grants is written once, in items 09–21.
 | # | Type | Subtype | Internal entry | Where in the Toolkit | Depends on | Done |
 |---|---|---|---|---|---|---|
 | 01 | Status | `BOOST` | `SPLINTER_COMMAND_TECH` (new) | Stats → StatusData | — | ☐ |
-| 02 | Spell | `Target` | `Target_Arcana_Card_Spell_SplinterOnCommand` (new) | Stats → SpellData | 01 | ☐ |
-| 03 | Spell | `Projectile` | `Projectile_Arcana_Splinter_Explosion` (new) | Stats → SpellData | — | ☐ |
-| 04 | Spell | `Shout` | `Shout_Arcana_Double_Splinter` (change) | Stats → SpellData | — | ☐ |
+| 02 | Spell | `Target` | `Target_Arcana_Drawn_Spell_SplinterOnCommand` (new) | Stats → SpellData | 01 | ☐ |
+| 03 | Spell | `Projectile` | `Projectile_Arcana_Inner_Spell_Splinter_Explosion` (new) | Stats → SpellData | — | ☐ |
+| 04 | Spell | `Shout` | `Shout_Arcana_Inner_Spell_Double_Splinter` (change) | Stats → SpellData | — | ☐ |
 | 05 | Passive | — | `Arcana_Passive_Aspect_HighPriestess_Awakened_III`, `Arcana_Passive_Aspect_HighPriestess_III` (change) | Stats → PassiveData | — | ☐ |
 | 06 | Status | `BOOST` | `ASPECT_AWAKENED_HIGHPRIESTESS_III` (change) | Stats → StatusData | 05 | ☐ |
-| 07 | Spell | `Shout` | `Shout_Arcana_Card_Spell_GrandDeception` (change) | Stats → SpellData | — | ☐ |
+| 07 | Spell | `Shout` | `Shout_Arcana_Drawn_Spell_GrandDeception` (change) | Stats → SpellData | — | ☐ |
 | 08 | Passive | — | `Arcana_Passive_TheVeil` (change: text) | Stats → PassiveData | — | ☐ |
 | 09–15 | Spell lists | — | "Veilwalker Level 1/2/3/4/5/6/10" (2 new, 5 changed) | UUID Object Editor → Lists | 02 | ☐ |
 | 16–21 | Progression | levels 1, 2, 4, 6, 7, 8, 10, 12 | table `8fe1f693-d8ff-4b02-a655-efd4acbc04cb` | UUID Object Editor → Progressions | 09–15 | ☐ |
@@ -52,16 +52,16 @@ each level grants is written once, in items 09–21.
 
 ## Feature A · Splinter on Command (items 01, 02, 12, 18, 22, 23)
 
-- **Card:** `Target_Arcana_Card_Spell_SplinterOnCommand`, level 0 (no slot), `BonusActionPoint:1`, 18 m
+- **Card:** `Target_Arcana_Drawn_Spell_SplinterOnCommand`, level 0 (no slot), `BonusActionPoint:1`, 18 m
   (`SPL_Deceiver_SplinterOnCommand#range_next`), one target: `HasStatus('DOUBLE_OF_THE_VEIL') and not Dead()` + the card
   marker `not HasPassive('ARCANA_IS_CARD', context.Source)` (as every card, e.g. Malicious Whispers). Effect: only
   `ApplyStatus(SPLINTER_COMMAND_TECH,100,0)`.
 - **Goal:** `StatusApplied(_Double, "SPLINTER_COMMAND_TECH", _Owner, _)` on one of her live Doubles →
-  `UseSpell(_Double, "Shout_Arcana_Double_Splinter", _Double, _Double, 1)` — the path The Veil Lifts already uses
+  `UseSpell(_Double, "Shout_Arcana_Inner_Spell_Double_Splinter", _Double, _Double, 1)` — the path The Veil Lifts already uses
   (`ARCANA_Aspect_Empress.txt`). The goal's `CastSpell` rules then mark the Double blameless and retire it 800 ms later,
   exactly as a Splinter cast on its own turn. Ownership is checked in the goal (`DB_ARCANA_Double(_Double, _Owner, _)`).
 - **PC:** a deck card (DV32), 1 Thread (`#threads_next`) — `CardDB.lua` row + `CardDBTest.lua` (item 23).
-- **Look parent:** `Target_Arcana_Card_Spell_MaliciousWhispers` (the mod's cantrip card: castable, `CastTextEvent`,
+- **Look parent:** `Target_Arcana_Drawn_Spell_MaliciousWhispers` (the mod's cantrip card: castable, `CastTextEvent`,
   `SpellAnimation`; memory *bg3-new-spell-castable*).
 - **Verify:** QA_ARC-0020 L4.1–L4.5 (probe B1 = L4.3: the Splinter fires off the Double's turn).
 
@@ -70,18 +70,18 @@ each level grants is written once, in items 09–21.
 - **One burst path at Tier III** (review focus: never two bursts). The Splinter shout's `SpellProperties` deal its damage
   and Doubt only `IF(not HasStatus('ASPECT_AWAKENED_HIGHPRIESTESS_III',GetSummoner(context.Source)))` — `GetSummoner` is the
   mod's own pattern (the Doubles' `VEIL_LAYER_N` conditions). At Tier III the goal makes the burst:
-  `CreateExplosionAtPosition(_X, _Y, _Z, "Projectile_Arcana_Splinter_Explosion", 1, _Owner)`.
+  `CreateExplosionAtPosition(_X, _Y, _Z, "Projectile_Arcana_Inner_Spell_Splinter_Explosion", 1, _Owner)`.
 - **Vanilla anchor:** Death Burst — `GLO_CombatNPCs.txt` explodes a dying creature with
   `CreateExplosionAtPosition(…, "Projectile_DeathBurst_*", 1, _Char)`; the projectile's `ExplodeRadius` sets the area
   (`Projectile_DeathBurst_Died_IceMephit`, `Spell_Projectile.txt`). Signature checked in `Story/RawFiles/story_header.div`.
-- **`Projectile_Arcana_Splinter_Explosion`:** `using Projectile_Arcana_Veilstep_Explosion` (the mod's proven explosion), 1d6
+- **`Projectile_Arcana_Inner_Spell_Splinter_Explosion`:** `using Projectile_Arcana_Inner_Spell_Veilstep_Explosion` (the mod's proven explosion), 1d6
   Psychic + `DOUBT_ADD_TECH`, `AreaRadius` = `ExplodeRadius` = 4 (`SPL_Deceiver_Splinter#tier3_radius_next`), enemies only,
   no Arcana marker (a burst never bursts a Seed, like today's Splinter).
 - **When it fires:** (a) every Splinter cast at Tier III (`CastSpell` of the shout: its own turn, Splinter on Command, The
   Veil Lifts), at the Double's position; (b) a Double an enemy destroyed, from the purge, at the spot where it was struck
   (`DB_ARCANA_DoubleStruckAt`, written on `AttackedBy`, or on `Died` if nothing struck it). Never on the blameless paths
   (`DB_ARCANA_DoubleNoBlame`: cap, Dismiss, cleanups, her death, Which One?, a Splinter's own vanishing).
-- **Tier III status:** `Arcana_Passive_Aspect_HighPriestess_Awakened_III` keeps only `UnlockSpell(Shout_Arcana_Card_Passive_WhichOne)`;
+- **Tier III status:** `Arcana_Passive_Aspect_HighPriestess_Awakened_III` keeps only `UnlockSpell(Shout_Arcana_Drawn_Reaction_WhichOne)`;
   `…_III_Damage` leaves `ASPECT_AWAKENED_HIGHPRIESTESS_III` (retired). Texts: 32.04 stage 3 addendum.
 - **Verify:** QA_ARC-0020 L12.2–L12.10 (probe B2 = L12.4: the burst's Doubt is hers; B3 = L12.5: a destroyed Double's position; B6 = L12.3: the shout deals nothing at Tier III; V3 = L12.10).
 

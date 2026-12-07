@@ -63,7 +63,7 @@
   <content contentuid="hb680e413ga782gddaag9097gbeaa9b35c6a9" version="2">撤退</content>
   <content contentuid="h62eccccagdbe3g230bg3715g97e90882e0c1" version="4">直前の位置へ瞬間移動する。</content>
   <content contentuid="h2bfb3759ga241g9495g65ddg9e2d6f843aab" version="1">歪曲</content>
-  <content contentuid="ha600849fgd60bg0304g0ae8gd0576ef7fa29" version="8">空間を突き抜けて疾走し、到達した場所にダメージを与える。2ターンの間、&lt;LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Withdraw"&gt;撤退&lt;/LSTag&gt;を詠唱して元の位置へ瞬間移動できる。</content>
+  <content contentuid="ha600849fgd60bg0304g0ae8gd0576ef7fa29" version="8">空間を突き抜けて疾走し、到達した場所にダメージを与える。2ターンの間、&lt;LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Withdraw"&gt;撤退&lt;/LSTag&gt;を詠唱して元の位置へ瞬間移動できる。</content>
   <content contentuid="hb619d7e4g5900gda93ge912g6a66824f4016" version="1">模倣：歪曲</content>
   <content contentuid="h87105db1gb18ag4156gf9abgd43725d9eb27" version="1">テレパシー</content>
   <content contentuid="h7842e27dg8735g34a2g4b1eg277ee1e249ea" version="3">心を読み、&lt;LSTag Type="Status" Tooltip="DETECT_THOUGHTS"&gt;思考感知&lt;/LSTag&gt;を行える。</content>
@@ -180,9 +180,9 @@
   <content contentuid="hf4767ceag7e98g7466g81cdg572e1744f0aa" version="2">縛られぬ者</content>
   <content contentuid="h65e864dfg6fabg0d32gef8bgf8558787ab9c" version="2">我らは彷徨う風と共に動き、いかなる道にも縛られず、開けた空の下で自由に生きる。</content>
   <content contentuid="hdb9aca65g1d8ag0b4fg4907g7797d5506932" version="2">紋章術</content>
-  <content contentuid="he624619ag7ba5gd55fge4dfgc5905104b8f4" version="3">クリーチャーに強力な&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Card_Spell_SeedOfDoubt"&gt;悪意の紋章&lt;/LSTag&gt;を放ち、[1]を与え、&lt;LSTag Type="Status" Tooltip="SEED"&gt;紋章&lt;/LSTag&gt;を刻む。</content>
+  <content contentuid="he624619ag7ba5gd55fge4dfgc5905104b8f4" version="3">クリーチャーに強力な&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Drawn_Spell_SeedOfDoubt"&gt;悪意の紋章&lt;/LSTag&gt;を放ち、[1]を与え、&lt;LSTag Type="Status" Tooltip="SEED"&gt;紋章&lt;/LSTag&gt;を刻む。</content>
   <content contentuid="h200724afg96c5gcdcegbc15g5d898fa0a99e" version="4">影響を受けた対象は弱めた幽体の鎖に縛られ、[1]を2回受け、ターンの終了時に&lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;拘束&lt;/LSTag&gt;状態になる。</content>
-  <content contentuid="h98433cefgd6dfg3e06g3791g33bdfcb25951" version="4">クリーチャーを強力な&lt;LSTag Type="Spell" Tooltip="Target_Arcana_Card_Spell_BindingFalsehood"&gt;幽体の鎖&lt;/LSTag&gt;で縛る。そのターンの終了時に&lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;拘束&lt;/LSTag&gt;状態になる。</content>
+  <content contentuid="h98433cefgd6dfg3e06g3791g33bdfcb25951" version="4">クリーチャーを強力な&lt;LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_BindingFalsehood"&gt;幽体の鎖&lt;/LSTag&gt;で縛る。そのターンの終了時に&lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;拘束&lt;/LSTag&gt;状態になる。</content>
   <content contentuid="ha88ea3afg2012g59e5g8455gb13b526c3109" version="1">模倣：撤退</content>
   <content contentuid="ha9ab263dg2d5ag59d8ge6ebg41fd212787aa" version="3">星の恩寵</content>
   <content contentuid="h9c380e04gfe24g4f57gbb0fg8e317ec95eae" version="3">仲間の運命を宇宙の絶えざる光に結びつける。味方は回復を受けた際、可能な限り最大の&lt;LSTag Tooltip="HitPoints"&gt;ヒット・ポイント&lt;/LSTag&gt;を取り戻す。また、判断力&lt;LSTag Tooltip="SavingThrow"&gt;セーヴィング・スロー&lt;/LSTag&gt;および死亡セーヴィング・スローに&lt;LSTag Tooltip="Advantage"&gt;有利&lt;/LSTag&gt;を得る。</content>
@@ -228,21 +228,21 @@
   <content contentuid="h2a0b5783gffb9gab5cge25fg40567d09d2ab" version="2">疾風の逸らし：反射</content>
   <content contentuid="hc7a1320ag001bg324fg456fg54638e396870" version="1">反射神経を活かして遠隔武器攻撃の飛び道具を受け止め、攻撃者へ撃ち返す。</content>
   <content contentuid="h6d997ff6g83a9g9559g93e2g130982ccf79b" version="2">疾風の逸らし</content>
-  <content contentuid="h402ace5bgf1e8g2fe1gf6e4g220b7505458b" version="5">遠隔武器攻撃のダメージを1d10 + 敏捷力&lt;LSTag Tooltip="AbilityModifier"&gt;修正値&lt;/LSTag&gt; + アルカナレベル分軽減する。&lt;br&gt;&lt;br&gt;ダメージが0まで軽減された場合、秘術のカードを1枚使って&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Reaction_GaleDeflection"&gt;飛び道具を逸らす&lt;/LSTag&gt;。</content>
+  <content contentuid="h402ace5bgf1e8g2fe1gf6e4g220b7505458b" version="5">遠隔武器攻撃のダメージを1d10 + 敏捷力&lt;LSTag Tooltip="AbilityModifier"&gt;修正値&lt;/LSTag&gt; + アルカナレベル分軽減する。&lt;br&gt;&lt;br&gt;ダメージが0まで軽減された場合、秘術のカードを1枚使って&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Inner_Spell_GaleDeflection"&gt;飛び道具を逸らす&lt;/LSTag&gt;。</content>
   <content contentuid="h2837f023g0194gbdcbga128g045992bece74" version="1">この攻撃のダメージを軽減できるのみで、追加の効果を無効化することはできない。</content>
   <content contentuid="h897a14fdg9fe4g57c0gf872g62928fc7b142" version="1">疾風の逸らし</content>
-  <content contentuid="hcfea4405g7556g969dg0f13gdb93207a863d" version="8">リアクションを使い、遠隔武器攻撃のダメージを1d10 + 敏捷力&lt;LSTag Tooltip="AbilityModifier"&gt;修正値&lt;/LSTag&gt; + アルカナレベル分軽減する。ダメージが0まで軽減された場合、&lt;LSTag Type="ActionResource" Tooltip="ArcaneEssence"&gt;秘術のカード&lt;/LSTag&gt;を[1]枚消費して&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Reaction_GaleDeflection"&gt;飛び道具を逸らす&lt;/LSTag&gt;。</content>
+  <content contentuid="hcfea4405g7556g969dg0f13gdb93207a863d" version="8">リアクションを使い、遠隔武器攻撃のダメージを1d10 + 敏捷力&lt;LSTag Tooltip="AbilityModifier"&gt;修正値&lt;/LSTag&gt; + アルカナレベル分軽減する。ダメージが0まで軽減された場合、&lt;LSTag Type="ActionResource" Tooltip="ArcaneEssence"&gt;秘術のカード&lt;/LSTag&gt;を[1]枚消費して&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Inner_Spell_GaleDeflection"&gt;飛び道具を逸らす&lt;/LSTag&gt;。</content>
   <content contentuid="hf3063b7ag3bb9ga30cgc8eagde1503cab63f" version="5">この攻撃のダメージを軽減できるのみで、追加の効果を無効化することはできない。鎧または盾を装備していない間のみ有効。</content>
   <content contentuid="h505342d8g9905g2f9cg6775g4562b770bc96" version="2">疾風の逸らし：反射</content>
   <content contentuid="hac5f848fg4cc0g9eb9gf88eg9cf5e9a17da8" version="1">風の力で遠隔武器攻撃の飛び道具を捻じ曲げ、攻撃者へ撃ち返す。</content>
   <content contentuid="hc00e61ffgd138g2aebg1ae3gb2ebd101cfe7" version="1">疾風の飛び道具逸らし</content>
   <content contentuid="h8b8eeebagfe2cg497bg39ffgac01155dafec" version="1">リアクションを使い、遠隔武器攻撃の飛び道具を逸らすことができる。そうした場合、ダメージは1d10 + [1] + アルカナクラスレベル分軽減される。</content>
   <content contentuid="h9ea9a38eg055fg1436g4aa5g9f803436c957" version="1">疾風の飛び道具逸らしの切り替え</content>
-  <content contentuid="hc4bdf824ge0f9gd52fg2db7g310ec3b8489e" version="3">対象の位置へ&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Card_Ability_Fly_Untethered"&gt;飛行&lt;/LSTag&gt;できる。&lt;br&gt;&lt;br&gt;鎧や盾を装備すると、この効果は終了する。</content>
+  <content contentuid="hc4bdf824ge0f9gd52fg2db7g310ec3b8489e" version="3">対象の位置へ&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Inner_Spell_Untethered_Fly"&gt;飛行&lt;/LSTag&gt;できる。&lt;br&gt;&lt;br&gt;鎧や盾を装備すると、この効果は終了する。</content>
   <content contentuid="h7afe5150gfa19g346agcf0cge62a82e32513" version="1">飛行</content>
   <content contentuid="h0e663f8bg9fdcgca3cg0a62g0046a8609552" version="1">対象の位置へ飛行する。</content>
   <content contentuid="ha4615c56gf178gd9b4g85ffgb044857109de" version="2">繋がれぬ</content>
-  <content contentuid="hc722a395gc58egeaa3g741ag3ed8de7bb01f" version="3">地上の縛りから解き放たれ、&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Card_Ability_Fly_Untethered"&gt;飛行&lt;/LSTag&gt;する能力を得る。</content>
+  <content contentuid="hc722a395gc58egeaa3g741ag3ed8de7bb01f" version="3">地上の縛りから解き放たれ、&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Inner_Spell_Untethered_Fly"&gt;飛行&lt;/LSTag&gt;する能力を得る。</content>
   <content contentuid="h862291ffg0dcagc01agff59g3707148c1f0c" version="1">鎧または盾を装備していない場合のみ使用できる。鎧や盾を装備すると、この効果は終了する。</content>
   <content contentuid="h82844638g0047g3b7cg19d4g22048d1b74e0" version="1">鎧または盾を装備していない場合のみ使用できる。鎧や盾を装備すると、この効果は終了する。</content>
   <content contentuid="he1334bc7g6336gf33fg3a0bg9b16c790118a" version="1">鎧または盾を装備していない場合のみ使用できる。鎧や盾を装備すると、この効果は終了する。</content>
@@ -297,10 +297,10 @@
   <content contentuid="h2af540ceg3270g135dgfac9gb0872364a141" version="2">判断力&lt;LSTag Tooltip="SavingThrow"&gt;セーヴィング・スロー&lt;/LSTag&gt;および死亡セーヴィング・スローに&lt;LSTag Tooltip="Advantage"&gt;有利&lt;/LSTag&gt;を得て、回復を受けた際は可能な限り最大の&lt;LSTag Tooltip="HitPoints"&gt;ヒット・ポイント&lt;/LSTag&gt;を取り戻す。</content>
   <content contentuid="h5296a561g6657gcebfg01c3gec467e5b2184" version="3">影響を受けた対象は&lt;LSTag Tooltip="AttackRoll"&gt;攻撃ロール&lt;/LSTag&gt;に&lt;LSTag Tooltip="Disadvantage"&gt;不利&lt;/LSTag&gt;を受ける。攻撃と呪文の射程は[1]に短縮される。&lt;br&gt;&lt;br&gt;盲目状態のクリーチャーへの攻撃ロールは&lt;LSTag Tooltip="Advantage"&gt;有利&lt;/LSTag&gt;になる。</content>
   <content contentuid="hdbb31595g0281g9e7bg1712g83c20871fd72" version="1">最後の閃光</content>
-  <content contentuid="h16b813eegcb5agd60bg8e29gae9496f7d05c" version="1">&lt;LSTag Type="Spell" Tooltip="Zone_Arcana_Created_FinalSpark_Recreate"&gt;最後の閃光の再詠唱&lt;/LSTag&gt;ができる。</content>
+  <content contentuid="h16b813eegcb5agd60bg8e29gae9496f7d05c" version="1">&lt;LSTag Type="Spell" Tooltip="Zone_Arcana_Created_Spell_FinalSpark_Recreate"&gt;最後の閃光の再詠唱&lt;/LSTag&gt;ができる。</content>
   <content contentuid="h3e550559g7fedg8941g3cdfg7fde0c29c41b" version="1">秘術の回復</content>
   <content contentuid="h73964a1ag6fb8gf74cg4e8bg869c1c2ead5f" version="8">静寂の中、あなたの本質が流れ戻る。&lt;LSTag Type="ActionResource" Tooltip="ArcaneEssence"&gt;秘術のカード&lt;/LSTag&gt;を[1]枚補充する。</content>
-  <content contentuid="h09199a5cgad67gfd29gefbeg8d703eeece16" version="3">この呪文が終了するまで、&lt;LSTag Type="ActionResource" Tooltip="ArcaneEssence"&gt;秘術のカード&lt;/LSTag&gt;を消費せずに&lt;LSTag Type="Spell" Tooltip="Zone_Arcana_Created_FinalSpark_Recreate"&gt;最後の閃光を再詠唱&lt;/LSTag&gt;できる。</content>
+  <content contentuid="h09199a5cgad67gfd29gefbeg8d703eeece16" version="3">この呪文が終了するまで、&lt;LSTag Type="ActionResource" Tooltip="ArcaneEssence"&gt;秘術のカード&lt;/LSTag&gt;を消費せずに&lt;LSTag Type="Spell" Tooltip="Zone_Arcana_Created_Spell_FinalSpark_Recreate"&gt;最後の閃光を再詠唱&lt;/LSTag&gt;できる。</content>
   <content contentuid="hd726110ega7a4g12edgd5fcgd40ea4f34da9" version="1">最後の閃光の再詠唱</content>
   <content contentuid="h5f437c8cgbae1g20dag761bg9934569dad1d" version="1">純粋な光のエネルギーを凝縮したビームを再び放つ。その軌道上にいる全てのクリーチャーは&lt;LSTag Type="Status" Tooltip="FINAL_SPARK"&gt;盲目&lt;/LSTag&gt;状態になり、&lt;LSTag Type="Status" Tooltip="FAERIE_FIRE"&gt;妖精の火&lt;/LSTag&gt;に包まれる。この秘術の力によってクリーチャーが死亡した場合、あなたの全てのアビリティのクールダウンがリセットされる。</content>
   <content contentuid="h75d3c039g8f97g2447gebeeg60b248ba98bf" version="3">第三の目</content>
@@ -521,7 +521,7 @@
   <content contentuid="h8db03496gc1e4g2343g6f20gf951a4afda58" version="1">鎧または盾を装備していない間のみ有効。</content>
   <content contentuid="h6507b6e7g5e30g5a89g923dg11f8b4e5735e" version="1">鎧または盾を装備していない間のみ有効。</content>
   <content contentuid="h795d3f9bg4693g7095gaeeeg14daa8dec939" version="1">鎧または盾を装備していない間のみ有効。</content>
-  <content contentuid="h19148393g43edg142eg8af8gc41f2c6b60f9" version="2">クリーチャーを弱めた&lt;LSTag Type="Spell" Tooltip="Target_Arcana_Card_Spell_BindingFalsehood"&gt;幽体の鎖&lt;/LSTag&gt;で縛る。そのターンの終了時に&lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;拘束&lt;/LSTag&gt;状態になる。</content>
+  <content contentuid="h19148393g43edg142eg8af8gc41f2c6b60f9" version="2">クリーチャーを弱めた&lt;LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_BindingFalsehood"&gt;幽体の鎖&lt;/LSTag&gt;で縛る。そのターンの終了時に&lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;拘束&lt;/LSTag&gt;状態になる。</content>
   <content contentuid="he3d63e7ege30bg4ab2gb047ga84261db272b" version="2">縛られぬ者のローブ</content>
   <content contentuid="h8e552a9cgcf9bg0600g43bbg028d56c53aa7" version="4">不滅の者のプレート</content>
   <content contentuid="h5579f51ega301g3a6dgd1e8g6ef02575405c" version="4">黒ずんだ鋼は、とうに忘れ去られた戦の傷跡を静かに刻み、無用な磨き上げに触れられることもなくその表面を保っている。この鎧は真昼の陽の下でさえ冷たく感じられ、まるで自らが目撃してきたものを手放すことを拒むかのようだ。生者が忘れても、死はあらゆる名を覚えている。</content>
@@ -558,12 +558,12 @@
   <content contentuid="h74931156g68e6g78c3g675fgcd9196f71a0c" version="1">模倣：歪曲ヘルパー</content>
   <content contentuid="hfed34aaeg7703g6c7dga63fg744706fe3e37" version="1">撤退タイマー</content>
   <content contentuid="h57eca00agcff4g213egb196ge7559da316b7" version="1">変装を解除し、元の姿に戻る。</content>
-  <content contentuid="hf22a0eedgbc8dgc316g2434g51c6f4982dc4" version="1">クリーチャーに弱めた&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Card_Spell_SeedOfDoubt"&gt;悪意の紋章&lt;/LSTag&gt;を放ち、[1]を与え、&lt;LSTag Type="Status" Tooltip="SEED"&gt;紋章&lt;/LSTag&gt;を刻む。</content>
+  <content contentuid="hf22a0eedgbc8dgc316g2434g51c6f4982dc4" version="1">クリーチャーに弱めた&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Drawn_Spell_SeedOfDoubt"&gt;悪意の紋章&lt;/LSTag&gt;を放ち、[1]を与え、&lt;LSTag Type="Status" Tooltip="SEED"&gt;紋章&lt;/LSTag&gt;を刻む。</content>
   <content contentuid="h34f46efbg619ag290ag7eddg2383b122a86a" version="1">鏡像呪文ヘルパー</content>
   <content contentuid="hcf63cdf5g1419g1ed1g7f0egbe02ac50a35f" version="1">直前の詠唱：幽体の鎖</content>
   <content contentuid="hbbe87a54g9882ga869g13a3g51d491fb409e" version="1">歪曲ヘルパー</content>
   <content contentuid="h2a283036g31f4ga58bgc5d4g83b36478a82e" version="1">直前の詠唱：悪意の紋章</content>
-  <content contentuid="hea3258c7g78a8g47c1g40cbg1263fd6d0156" version="1">強力な&lt;LSTag Type="Spell" Tooltip="Target_Arcana_Card_Spell_Veilstep"&gt;歪曲&lt;/LSTag&gt;で空間を突き抜けて疾走し、到達した場所にダメージを与える。2ターンの間、&lt;LSTag Type="Spell" Tooltip="Shout_Arcana_Created_TwiceTold_Withdraw"&gt;撤退&lt;/LSTag&gt;を詠唱して元の位置へ瞬間移動できる。</content>
+  <content contentuid="hea3258c7g78a8g47c1g40cbg1263fd6d0156" version="1">強力な&lt;LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_Veilstep"&gt;歪曲&lt;/LSTag&gt;で空間を突き抜けて疾走し、到達した場所にダメージを与える。2ターンの間、&lt;LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_TwiceTold_Withdraw"&gt;撤退&lt;/LSTag&gt;を詠唱して元の位置へ瞬間移動できる。</content>
   <content contentuid="h3c4edb12g2741g4fd0g7808g1b880efe0603" version="1">直前の詠唱：歪曲</content>
   <content contentuid="h75b888d9gfb47g2bc1ge9b9gb7555ade89f3" version="2">秘術の欠片</content>
   <content contentuid="hf2380d02g4523g5595ge459g914a7fc4f4f0" version="4">戦闘中、アルカナ呪文を詠唱するたびに、その呪文のレベルに等しい秘術の欠片を得る。</content>

@@ -31,9 +31,13 @@ my $DRY     = (grep { $_ eq '--apply' } @ARGV) ? 0 : 1;
 # Card_Passive de fora porque "so existem em combate, onde o ARCANA_WEAVING zera o custo do espaco" --
 # mas o ARCANA_WEAVING so existe na edicao com SE. No console o custo vale como esta, e como o
 # personagem so tem espaco de UM nivel por vez, do 11 em diante nada abaixo de 6 seria conjuravel.
-my $KINDS          = qr/Card_Spell|Card_Ability|Card_Passive|Created/;
-my $WANTS_VARIANTS = qr/_Arcana_(?:$KINDS)_/;
-my $IS_VARIANT     = qr/_Arcana_(?:$KINDS)_.*_[1-9]$/;
+# Taxonomy v2 (ARC-0037): deck cards, Ready cards, created cards and Untethered (the v1 flex card, a utility since
+# ARC-0037 that still pays a slot). Other utilities stay out, as before the rename.
+my $KINDS          = qr/Drawn_(?:Spell|Gen|Passive|Reaction)|Created_(?:Spell|Gen)|Util_Spell(?=_Untethered(?:_|$))/;
+# The deck-test debug cards sit outside the grid (`<Type>_DEBUG_<Name>`) but pay a slot like any card.
+my $DEBUG_CARDS    = qr/(?:^|_)DEBUG_(?:Fated|Fleeting|Unique|Tangler|Tangle)(?=_|$)/;
+my $WANTS_VARIANTS = qr/_Arcana_(?:$KINDS)_|$DEBUG_CARDS/;
+my $IS_VARIANT     = qr/(?:_Arcana_(?:$KINDS)_|$DEBUG_CARDS).*_[1-9]$/;
 
 # Derivado do nome da variante: a mesma variante ganha o mesmo UUID em toda execucao. Com UUID
 # aleatorio, cada rodada do gerador reescrevia os 190 UUIDs e o diff do .stats virava ruido.

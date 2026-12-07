@@ -5,7 +5,7 @@ subclass: Starchild
 ticket: ARC-0023
 design: "21.04/Starchild/DESIGN.md §5"
 balance_report: "22.05/Starchild.md"
-game_ids: [Target_Arcana_Card_Spell_SolarPurge]
+game_ids: [Target_Arcana_Drawn_Spell_SolarPurge]
 values:
   range:      { value: 6, unit: metres }
   conditions: { value: 21, unit: count, note: "Charm, Domination, Confusion, Madness, Fear, Sleep, Paralysis, Stun, Petrification, Burning, Poison, Chill, Frozen, Shock, Bleeding, Blindness, Restraint, Polymorph, Daze, Disease, Curse (Solar Purge today)" }

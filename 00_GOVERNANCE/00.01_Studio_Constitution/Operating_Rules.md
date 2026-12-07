@@ -129,8 +129,8 @@ is the ticket's `status:` field; the board (`/sync-board`) shows it.
 - **OR-57** No spaces or accents in any file that ships with the mod.
 - **OR-59** **Every id written in a SPEC, TOOLKIT_ARC or QA_ARC follows the mod's patterns** (taxonomy **v2** of 2026-12-07,
   ARC-0037, after ADR-0002; the code side reads origin and kind from the name, so a wrong word breaks the deck export).
-  Spells read **`<Type>_Arcana_<Origin>_<Kind>_<Name>[_N]`**: every spell carries both words. Until ARC-0037 is applied the
-  game still holds the v1 names (`Card_Spell`, `Card_Passive`, `Card_Ability`…); its table maps each one:
+  Spells read **`<Type>_Arcana_<Origin>_<Kind>_<Name>[_N]`**: every spell carries both words. The game holds the v2 names
+  since 2026-12-07 (ARC-0037; its table maps each old v1 name, `Card_Spell`, `Card_Passive`, `Card_Ability`…):
 
   | What | Pattern | Example |
   |---|---|---|

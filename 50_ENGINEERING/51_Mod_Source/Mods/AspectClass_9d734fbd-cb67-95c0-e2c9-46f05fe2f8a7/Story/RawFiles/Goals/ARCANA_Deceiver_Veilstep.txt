@@ -7,7 +7,7 @@ DB_ARCANA_Withdraw_Link((CHARACTER)00000000-0000-0000-0000-000000000000, (CHARAC
 NOT DB_ARCANA_Withdraw_Link((CHARACTER)00000000-0000-0000-0000-000000000000, (CHARACTER)00000000-0000-0000-0000-000000000000);
 
 KBSECTION
-// Veilstep (Deceiver; internal id Target_Arcana_Card_Spell_Veilstep): Veilstep leaves a Double where she stood;
+// Veilstep (Deceiver; internal id Target_Arcana_Drawn_Spell_Veilstep): Veilstep leaves a Double where she stood;
 // Withdraw swaps places with THAT Double. The Double is the marker: no marker item is summoned.
 //
 // Flow:
@@ -39,7 +39,7 @@ PROC_ARCANA_Withdraw_Reset((CHARACTER)_Caster)
 THEN
 ObjectTimerCancel(_Caster, "ARCANA_Withdraw_Timer");
 RealtimeObjectTimerCancel(_Caster, "ARCANA_Withdraw_Await");
-RemoveSpell(_Caster, "Shout_Arcana_Created_Withdraw", 0);
+RemoveSpell(_Caster, "Shout_Arcana_Created_Spell_Withdraw", 0);
 
 PROC
 PROC_ARCANA_Withdraw_Reset((CHARACTER)_Caster)
@@ -67,7 +67,7 @@ RemoveStatus(_Caster, "VEILSTEP_HELPER", _Caster);
 IF
 UsingSpell((CHARACTER)_Caster, _ArcanaSpell, _, _, _)
 AND
-DB_ARCANA_CardFamily(_ArcanaSpell, "Target_Arcana_Card_Spell_Veilstep")
+DB_ARCANA_CardFamily(_ArcanaSpell, "Target_Arcana_Drawn_Spell_Veilstep")
 AND
 GetPosition(_Caster, _X, _Y, _Z)
 THEN
@@ -95,7 +95,7 @@ NOT DB_ARCANA_Withdraw_Awaiting(_Owner, _X, _Y, _Z);
 RealtimeObjectTimerCancel(_Owner, "ARCANA_Withdraw_Await");
 DB_ARCANA_Withdraw_Link(_Owner, _Double);
 DB_ARCANA_DoubleHome(_Double, _X, _Y, _Z);
-AddSpell(_Owner, "Shout_Arcana_Created_Withdraw", 1, 0);
+AddSpell(_Owner, "Shout_Arcana_Created_Spell_Withdraw", 1, 0);
 ApplyStatus(_Owner, "VEILSTEP_HELPER", 12.0, 1, _Owner);
 ObjectTimerCancel(_Owner, "ARCANA_Withdraw_Timer");
 ObjectTimerLaunch(_Owner, "ARCANA_Withdraw_Timer", 12000, 1);
@@ -124,7 +124,7 @@ PROC_ARCANA_Withdraw_Lost(_Owner);
 IF
 CastSpell((CHARACTER)_Caster, _ArcanaSpell, _, _, _)
 AND
-DB_ARCANA_CardFamily(_ArcanaSpell, "Shout_Arcana_Created_Withdraw")
+DB_ARCANA_CardFamily(_ArcanaSpell, "Shout_Arcana_Created_Spell_Withdraw")
 AND
 DB_ARCANA_Withdraw_Link(_Caster, _Double)
 AND

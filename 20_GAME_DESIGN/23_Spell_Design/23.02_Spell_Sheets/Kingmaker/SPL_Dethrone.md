@@ -1,7 +1,7 @@
 ---
 id: 23.02/Kingmaker/SPL_Dethrone
 owner: Spell Designer
-game_id: Target_Arcana_Card_Spell_Dethrone
+game_id: Target_Arcana_Drawn_Spell_Dethrone
 design: 21.04/Kingmaker/DESIGN.md §7.3
 reviewed: 2026-11-25 ARC-0033 — SP128 (Dethrone damages only enemies; any creature still joins the Wheel)
 ---

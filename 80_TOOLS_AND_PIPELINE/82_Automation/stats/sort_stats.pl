@@ -53,10 +53,11 @@ my %FILES = (
 );
 my $SPELLPFX = qr/^(?:Target|Shout|Projectile|Zone|Teleportation|Rush)_/;
 # Despertar: entradas que existem por causa dele
-my $AWAKEN_ROOT = qr/^(?:Arcana_Passive_Aspect_|ASPECT_|Interrupt_Arcana_Aspect_|(?:Target|Shout|Rush|Projectile)_Arcana_Created_Aspect_)/;
+# v2 ids (ARC-0037): the two Aspect interrupts lost the Aspect word, so they are named here.
+my $AWAKEN_ROOT = qr/^(?:Arcana_Passive_Aspect_|ASPECT_|Interrupt_Arcana_Inner_Reaction_(?:FoolsLuck|Foreseen)(?![A-Za-z0-9])|(?:Target|Shout|Rush|Projectile)_Arcana_Created_Spell_Aspect_)/;
 # Resonant (2026-10-06): the subclass has no progression yet, so its engine is recognised by name. Remove
 # this once the Resonant progression and lists exist (they become its roots like any subclass).
-my $RESONANT_ROOT = qr/^(?:Target_Arcana_Card_Spell_Emotion[A-Z]|EMOTION_|MOOD_|FEELING_|CATHARSIS$|Arcana_Passive_(?:EmotionalAlchemy|EmpathicSight|ComplexFeelings|Overwhelm|MixedFeelings|Feeling[A-Z]))/;
+my $RESONANT_ROOT = qr/^(?:Target_Arcana_Created_Spell_WeaveSurge_[A-Z]|EMOTION_|MOOD_|FEELING_|CATHARSIS$|Arcana_Passive_(?:EmotionalAlchemy|EmpathicSight|ComplexFeelings|Overwhelm|MixedFeelings|Feeling[A-Z]))/;
 # Kingmaker (2026-10-15): its statuses that only Osiris applies (the Crossing, the crown) are recognised by name.
 my $KINGMAKER_ROOT = qr/^(?:KINGMAKER_|COURT_)/;
 

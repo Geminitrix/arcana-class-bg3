@@ -47,7 +47,7 @@ Keep this section in every guide; it is how the Owner reads the rest.
    **A cell holds only what is pasted** — as `code`, no quotes, no notes, no "(suggestion)": in the preview a
    double-click selects the whole cell and the Owner pastes it straight into the Toolkit. `—` = leave the field empty.
    Where each value comes from goes in the **Notes** under the block (see rule 4). Spell `Name` is typed without the type prefix (`Arcana_Card_Spell_X` in
-   `Target.stats` → game id `Target_Arcana_Card_Spell_X`); `Using` is written as the parent's name without its type prefix
+   `Target.stats` → game id `Target_Arcana_Drawn_Spell_X`); `Using` is written as the parent's name without its type prefix
    (`ShieldOfFaith`, not `Target_ShieldOfFaith`) — shorter to search in the picker.
 4. **New entries: only the fields that matter, parent values included.** A row exists for every field with a
    value (ours or the parent's) and for every field the parent fills that must be cleared; a field that stays empty and
@@ -74,8 +74,9 @@ Keep this section in every guide; it is how the Owner reads the rest.
    any family a generator builds are listed in a *Generated* table with the command that applies them.
    Only the base entry is typed.
 10. **Osiris.** Each goal is one copy-paste block, with its name and parent goal.
-11. **Exact names (OR-59).** Every id follows the mod's patterns — `<Type>_Arcana_Card_Spell_X`, `_Card_Ability_`,
-    `_Card_Passive_`, `_Created_`, `_Util_`, `Interrupt_Arcana_Reaction_X`, `Arcana_Passive_X`; statuses in UPPER_SNAKE_CASE
+11. **Exact names (OR-59).** Every id follows `<Type>_Arcana_<Origin>_<Kind>_<Name>` — `_Drawn_Spell_`, `_Drawn_Gen_`,
+    `_Drawn_Passive_`, `_Drawn_Reaction_`, `_Created_Spell_`, `_Util_Spell_`, `_Util_Group_`, `_Inner_Spell_`,
+    `Interrupt_Arcana_Inner_Reaction_X`, `_Equip_Spell_`, debug `<Type>_DEBUG_X`, `Arcana_Passive_X`; statuses in UPPER_SNAKE_CASE
     with **no `ARCANA_` prefix** (`WINDSWEPT`; technical ones end `_TECH`). Every name and value is copied from the SPEC
     and checked against `55.00_Type_Catalog.md` and the glossary (`33.03`). If a field's syntax is uncertain, the SPEC must name a vanilla
     example (`56`) for it; this file never introduces a field the SPEC didn't ground.
@@ -98,7 +99,7 @@ Keep this section in every guide; it is how the Owner reads the rest.
 |---|---|---|---|---|---|---|
 | 01 | Stats Editor | StatusData / `Status_BOOST` | `EXAMPLE_STATUS` | new | — | ☐ |
 | 02 | Stats Editor | Stats / `Passive` | `Arcana_Passive_Example` | new | 01 | ☐ |
-| 03 | Stats Editor | SpellData / `Target` | `Target_Arcana_Card_Spell_Example` | new | 01 | ☐ |
+| 03 | Stats Editor | SpellData / `Target` | `Target_Arcana_Drawn_Spell_Example` | new | 01 | ☐ |
 | 04 | UUID Object Editor | Lists / `SpellLists` | "Example Level 1" | new | 03 | ☐ |
 | 05 | UUID Object Editor | Progressions / `Progressions` | `<Subclass>` level 1 | change | 04 | ☐ |
 | 06 | Stories | Goals | `ARCANA_Example` | new goal | 01 | ☐ |
@@ -140,7 +141,7 @@ Fields the Toolkit shows, per file, for reference. Use only the ones the entry n
 | Field | Value |
 |---|---|
 | Name | `Example Level 1` |
-| Spells | `Target_Arcana_Card_Spell_Example;…` |
+| Spells | `Target_Arcana_Drawn_Spell_Example;…` |
 
 UUID: ________ (used in step 05)
 
@@ -214,7 +215,7 @@ Numbers: `1d4` (Boosts, DescriptionParams) = `FEAT_Example#penalty`.
 
 ### 03 · NEW · SpellData / Target · Example spell (up to 3 entries per block)
 
-| Field | `Target_Arcana_Card_Spell_Example` |
+| Field | `Target_Arcana_Drawn_Spell_Example` |
 |---|---|
 | Name | `Arcana_Card_Spell_Example` |
 | Using | `Example_Vanilla` |
@@ -245,7 +246,7 @@ Numbers: `2d6` = `SPL_Example#damage`.
 
 | Family | Count | Built by | Command |
 |---|---|---|---|
-| Upcast variants of `Target_Arcana_Card_Spell_Example` | 5 (`_2`…`_6`) | `82_Automation/stats/gen_upcast_variants.pl` | `perl …/gen_upcast_variants.pl` then `sort_stats.pl --apply` and `check_cards.pl` |
+| Upcast variants of `Target_Arcana_Drawn_Spell_Example` | 5 (`_2`…`_6`) | `82_Automation/stats/gen_upcast_variants.pl` | `perl …/gen_upcast_variants.pl` then `sort_stats.pl --apply` and `check_cards.pl` |
 
 ---
 
@@ -255,7 +256,7 @@ Every new handle created above, in one table, so nothing is missed.
 
 | Entry | Field | English text |
 |---|---|---|
-| `Target_Arcana_Card_Spell_Example` | DisplayName | "Example" |
+| `Target_Arcana_Drawn_Spell_Example` | DisplayName | "Example" |
 
 ---
 

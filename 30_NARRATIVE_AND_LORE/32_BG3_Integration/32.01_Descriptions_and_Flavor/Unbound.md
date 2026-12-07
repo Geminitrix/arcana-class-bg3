@@ -19,53 +19,53 @@ record; the tables below are re-read from the game after the fix:
 
 | Text | Issue | Fix |
 |---|---|---|
-| `Rush_Arcana_Created_ZephyrRush`, `Rush_Arcana_Created_ZephyrRush_Storm`, `WINDSWEPT` (×2 handles) | "Weast Wind" | "West Wind" |
+| `Rush_Arcana_Created_Spell_ZephyrRush`, `Rush_Arcana_Created_Spell_ZephyrRush_Storm`, `WINDSWEPT` (×2 handles) | "Weast Wind" | "West Wind" |
 | Aeolus' Bag (description) | "Winswept" | "Windswept" |
 | `Arcana_Passive_WindWhispers` | Name "Whind Whispers" | "Wind Whispers" |
-| `Target_Arcana_Created_UnleashedWinds` | Name "Unleash Winds" | "Unleashed Winds" (WB56) |
-| `Target_Arcana_Created_ZephyrStrike` | Shows "Zephyr Rush": it uses the Rush's name handle | Its own handle "Zephyr Strike" (WB51) |
+| `Target_Arcana_Created_Spell_UnleashedWinds` | Name "Unleash Winds" | "Unleashed Winds" (WB56) |
+| `Target_Arcana_Created_Spell_ZephyrStrike` | Shows "Zephyr Rush": it uses the Rush's name handle | Its own handle "Zephyr Strike" (WB51) |
 | Ready: Gale Deflection, Zephyr: Tempest, Gale Deflection: Redirect | "the West wind" | "the West Wind" (WB61) |
 | Aeolus' Bag: Eurus and Boreas | "the South and North Winds" | "the East and North Winds" |
 | Aeolus' Bag: Notus and Eurus | "Your gain protection" | "Your allies gain protection" |
-| `Interrupt_Arcana_Reaction_GaleDeflection` | The old text ("a ranged weapon attack") | As the passive: "…ranged weapon attacks made by non-Windswept enemies…" (WB57) |
+| `Interrupt_Arcana_Inner_Reaction_GaleDeflection` | The old text ("a ranged weapon attack") | As the passive: "…ranged weapon attacks made by non-Windswept enemies…" (WB57) |
 | The Open Road | "Every enemy you hit, becomes Windswept." — stray comma; leaves out failed saves | "Enemies you hit, or that fail a saving throw against you, become Windswept." |
 | Zephyr | "After making an attack while unarmed…" leaves out the Arcane cards (WB3) | "After an unarmed attack or an Arcane card, …" |
 | `Arcana_Passive_WindWhispers`, `Arcana_Passive_ZephyrTempest`, `ZEPHYR_STRIKE`, `ZEPHYR_RUSH_STORM`, `BAG_READY` | Description "### EMPTY" | Empty (hidden) or one line |
 | `GALE_DEFLECTION_USED_TECH`, `INTERRUPT_GALE_DEFLECT_MISSILES_HIT` | Technical statuses with a visible name | Hide them, or give no name |
-| `Interrupt_Arcana_Aspect_FoolsLuck` (Fool's Luck) | Retired (WB24) but its entry remains | Kept unreachable (OR-10); nothing grants it |
+| `Interrupt_Arcana_Inner_Reaction_FoolsLuck` (Fool's Luck) | Retired (WB24) but its entry remains | Kept unreachable (OR-10); nothing grants it |
 | Class name | Both "The Windborn" and "The Unbound" in the loca | The Windborn (WB0); the old string stays for the old handle only |
 
 ## Spells and cards
 
 | Internal id | Name | Description |
 |---|---|---|
-| `Projectile_Arcana_Reaction_GaleDeflection` | Gale Deflection: Redirect | Use the West Wind to catch a projectile from a ranged weapon attack and shoot it back at your attacker. |
-| `Rush_Arcana_Created_ZephyrRush` | Zephyr Rush | Ride the West Wind to an enemy that isn't Windswept yet and strike it with an open hand. |
-| `Rush_Arcana_Created_ZephyrRush_Storm` | Zephyr Rush: Storm | The West Wind can carry you to any enemy this turn. |
-| `Shout_Arcana_Created_AeolusBag` | Aeolus' Bag | Untie the bag of winds and release one of them over the battle. It blows for 1 turn for each Windswept enemy, and every mark is swept away. |
-| `Shout_Arcana_Created_AeolusBag_Boreas` | Aeolus' Bag: Boreas | Release Boreas, the North Wind. Your allies move faster, and Windswept enemies are slowed. |
-| `Shout_Arcana_Created_AeolusBag_Notus` | Aeolus' Bag: Notus | Release Notus, the South Wind. Rain and fog cloak your allies from ranged attacks, and Windswept enemies falter on their Saving Throws. |
-| `Shout_Arcana_Created_AeolusBag_Eurus` | Aeolus' Bag: Eurus | Release Eurus, the East Wind. Your allies strike truer, and Windswept enemies' attacks go astray. |
-| `Shout_Arcana_Created_AeolusBag_BoreasNotus` | Aeolus' Bag: Boreas and Notus | Release both Boreas and Notus, the North and South Winds. Your allies move faster and gain protection against ranged attacks, while Windswept enemies are slowed and falter on their Saving Throws. |
-| `Shout_Arcana_Created_AeolusBag_NotusEurus` | Aeolus' Bag: Notus and Eurus | Release both Notus and Eurus, the South and East Winds. Your allies gain protection against ranged attacks and strike truer, while Windswept enemies falter on their Saving Throws and their attacks go astray. |
-| `Shout_Arcana_Created_AeolusBag_EurusBoreas` | Aeolus' Bag: Eurus and Boreas | Release both Eurus and Boreas, the East and North Winds. Your allies move faster and their attacks strike truer, while Windswept enemies are slowed and their attacks go astray. |
-| `Shout_Arcana_Created_TheCalm` | The Calm | Still the wind at once. Each turn it had left becomes a gust that strikes every Windswept enemy for [1], and the bag can be opened again. |
-| `Shout_Arcana_Card_Passive_GaleDeflection` | Ready: Gale Deflection | Pull a thread of the West Wind back into your reach. Until combat ends, you gain Gale Deflection and one use of it per turn. |
-| `Shout_Arcana_Card_Spell_FlowState` | Flow State | Enter a temporary state of flow where you gain temporary hit points, and an additional bonus action. |
-| `Shout_Arcana_Card_Spell_WindWhispers` | Wind Whispers | Attack Rolls against you from non-Windswept enemies have Disadvantage. When their attack misses, you can use your reaction to strike back with an unarmed attack. Additionally, jumping no longer requires a bonus action. |
-| `Shout_Arcana_Card_Spell_ZephyrTempest` | Zephyr: Tempest | The West Wind flows through your hands, causing your unarmed attacks against Windswept enemies to deal an additional [1] and inflict [2] turns of Reverberation. |
-| `Shout_Arcana_Card_Spell_ZephyrTempestAlly` | Zephyr: Ally Tempest | The West Wind joins the fight to help your allies, causing their melee attacks against Windswept enemies to deal an additional [1] and inflict [2] turn of Reverberation. |
-| `Shout_Arcana_Card_Ability_Untethered` | Untethered | Freed from earthly ties, gain the ability to Fly. |
-| `Target_Arcana_Created_ZephyrStrike` | Zephyr Strike | Swiftly strike an enemy as a bonus action. |
-| `Target_Arcana_Card_Spell_GaleBurst` | Gale Burst | Channel the air into your fist and release it in a focused burst, launching your target backwards [1] and knocking it Prone. |
-| `Target_Arcana_Created_UnleashedWinds` | Unleashed Winds | Unleash the four winds to possibly scatter enemies, pulling Windswept enemies [1] to its centre, and pushing back non-Windswept enemies [1], leaving all of them Off Balance. |
-| `Zone_Arcana_Card_Spell_WindBlast` | Wind Blast | Unleash a strong gust of the West Wind that clears clouds and possibly pushes enemies back [1], marking them with Windswept and leaving them Off Balance. |
+| `Projectile_Arcana_Inner_Spell_GaleDeflection` | Gale Deflection: Redirect | Use the West Wind to catch a projectile from a ranged weapon attack and shoot it back at your attacker. |
+| `Rush_Arcana_Created_Spell_ZephyrRush` | Zephyr Rush | Ride the West Wind to an enemy that isn't Windswept yet and strike it with an open hand. |
+| `Rush_Arcana_Created_Spell_ZephyrRush_Storm` | Zephyr Rush: Storm | The West Wind can carry you to any enemy this turn. |
+| `Shout_Arcana_Created_Gen_AeolusBag` | Aeolus' Bag | Untie the bag of winds and release one of them over the battle. It blows for 1 turn for each Windswept enemy, and every mark is swept away. |
+| `Shout_Arcana_Created_Spell_AeolusBag_Boreas` | Aeolus' Bag: Boreas | Release Boreas, the North Wind. Your allies move faster, and Windswept enemies are slowed. |
+| `Shout_Arcana_Created_Spell_AeolusBag_Notus` | Aeolus' Bag: Notus | Release Notus, the South Wind. Rain and fog cloak your allies from ranged attacks, and Windswept enemies falter on their Saving Throws. |
+| `Shout_Arcana_Created_Spell_AeolusBag_Eurus` | Aeolus' Bag: Eurus | Release Eurus, the East Wind. Your allies strike truer, and Windswept enemies' attacks go astray. |
+| `Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus` | Aeolus' Bag: Boreas and Notus | Release both Boreas and Notus, the North and South Winds. Your allies move faster and gain protection against ranged attacks, while Windswept enemies are slowed and falter on their Saving Throws. |
+| `Shout_Arcana_Created_Spell_AeolusBag_NotusEurus` | Aeolus' Bag: Notus and Eurus | Release both Notus and Eurus, the South and East Winds. Your allies gain protection against ranged attacks and strike truer, while Windswept enemies falter on their Saving Throws and their attacks go astray. |
+| `Shout_Arcana_Created_Spell_AeolusBag_EurusBoreas` | Aeolus' Bag: Eurus and Boreas | Release both Eurus and Boreas, the East and North Winds. Your allies move faster and their attacks strike truer, while Windswept enemies are slowed and their attacks go astray. |
+| `Shout_Arcana_Created_Spell_TheCalm` | The Calm | Still the wind at once. Each turn it had left becomes a gust that strikes every Windswept enemy for [1], and the bag can be opened again. |
+| `Shout_Arcana_Drawn_Reaction_GaleDeflection` | Ready: Gale Deflection | Pull a thread of the West Wind back into your reach. Until combat ends, you gain Gale Deflection and one use of it per turn. |
+| `Shout_Arcana_Drawn_Spell_FlowState` | Flow State | Enter a temporary state of flow where you gain temporary hit points, and an additional bonus action. |
+| `Shout_Arcana_Drawn_Spell_WindWhispers` | Wind Whispers | Attack Rolls against you from non-Windswept enemies have Disadvantage. When their attack misses, you can use your reaction to strike back with an unarmed attack. Additionally, jumping no longer requires a bonus action. |
+| `Shout_Arcana_Drawn_Spell_ZephyrTempest` | Zephyr: Tempest | The West Wind flows through your hands, causing your unarmed attacks against Windswept enemies to deal an additional [1] and inflict [2] turns of Reverberation. |
+| `Shout_Arcana_Drawn_Spell_ZephyrTempestAlly` | Zephyr: Ally Tempest | The West Wind joins the fight to help your allies, causing their melee attacks against Windswept enemies to deal an additional [1] and inflict [2] turn of Reverberation. |
+| `Shout_Arcana_Util_Spell_Untethered` | Untethered | Freed from earthly ties, gain the ability to Fly. |
+| `Target_Arcana_Created_Spell_ZephyrStrike` | Zephyr Strike | Swiftly strike an enemy as a bonus action. |
+| `Target_Arcana_Drawn_Spell_GaleBurst` | Gale Burst | Channel the air into your fist and release it in a focused burst, launching your target backwards [1] and knocking it Prone. |
+| `Target_Arcana_Created_Spell_UnleashedWinds` | Unleashed Winds | Unleash the four winds to possibly scatter enemies, pulling Windswept enemies [1] to its centre, and pushing back non-Windswept enemies [1], leaving all of them Off Balance. |
+| `Zone_Arcana_Drawn_Spell_WindBlast` | Wind Blast | Unleash a strong gust of the West Wind that clears clouds and possibly pushes enemies back [1], marking them with Windswept and leaving them Off Balance. |
 
 ## Passives
 
 | Internal id | Name | Description |
 |---|---|---|
-| `Arcana_Passive_BetheLeaf` | Be the Leaf | Your reflexes are as effective as armour. You add your Intelligence Modifier to your Armour Class. |
+| `Arcana_Passive_BeTheLeaf` | Be the Leaf | Your reflexes are as effective as armour. You add your Intelligence Modifier to your Armour Class. |
 | `Arcana_Passive_TheOpenRoad` | The Open Road | Enemies you hit, or that fail a saving throw against you, become Windswept. |
 | `Arcana_Passive_Zephyr` | Zephyr | After an unarmed attack or an Arcane card, you can make a Zephyr Strike or a Zephyr Rush as a bonus action. |
 | `Arcana_Passive_Zephyr_Gale` | Zephyr: Gale | The West Wind grows. Your Zephyr Strike pushes the target back [1], the bag's winds blow longer, and Eurus joins Aeolus' Bag. |
@@ -121,10 +121,10 @@ record; the tables below are re-read from the game after the fix:
 
 | Internal id | Name | Description |
 |---|---|---|
-| `Interrupt_Arcana_Reaction_GaleDeflection` | Gale Deflection | Reduce the damage from a ranged weapon attack made by a non-Windswept enemy by 1d10 + your Dexterity Modifier + your Arcana level.If the damage is reduced to 0, you use an Arcane Card to Deflect the Missile. |
-| `Interrupt_Arcana_Reaction_GaleDeflection_Return` | Gale Deflection: Redirect | Bend the air around a projectile from a ranged weapon attack and hurl it back to the attacker. |
-| `Interrupt_Arcana_WindWhispers_Riposte` | Wind Riposte | Swiftly strike an enemy as a reaction. |
-| `Interrupt_Arcana_Aspect_FoolsLuck` | Fool's Luck | Once per round, the first attack against you misses. |
+| `Interrupt_Arcana_Inner_Reaction_GaleDeflection` | Gale Deflection | Reduce the damage from a ranged weapon attack made by a non-Windswept enemy by 1d10 + your Dexterity Modifier + your Arcana level.If the damage is reduced to 0, you use an Arcane Card to Deflect the Missile. |
+| `Interrupt_Arcana_Inner_Reaction_GaleDeflection_Return` | Gale Deflection: Redirect | Bend the air around a projectile from a ranged weapon attack and hurl it back to the attacker. |
+| `Interrupt_Arcana_Inner_Reaction_WindWhispers_Riposte` | Wind Riposte | Swiftly strike an enemy as a reaction. |
+| `Interrupt_Arcana_Inner_Reaction_FoolsLuck` | Fool's Luck | Once per round, the first attack against you misses. |
 
 ## Names (WB44, WB61) — in the game since the Owner's build
 

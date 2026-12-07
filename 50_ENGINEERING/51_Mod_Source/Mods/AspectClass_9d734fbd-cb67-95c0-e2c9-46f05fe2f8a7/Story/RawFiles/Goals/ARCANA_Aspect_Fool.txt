@@ -75,7 +75,7 @@ ApplyStatus(_Foe, "WINDSWEPT", 12.0, 1, _Born);
 
 //REGION Aspect card: The Calm (the turns left become gusts on every enemy under a headwind, then release and reopen)
 IF
-CastedSpell((CHARACTER)_Born, "Shout_Arcana_Created_TheCalm", _, _, _)
+CastedSpell((CHARACTER)_Born, "Shout_Arcana_Created_Spell_TheCalm", _, _, _)
 AND
 DB_ARCANA_BagTurns(_Born, _R)
 AND

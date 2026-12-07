@@ -6,7 +6,7 @@ local Th = Req("Server/Economy/Threads.lua")
 local H = Req("Server/Economy/HandCards.lua")
 
 local CHAR = "char-handcards"
-local CARD = "Shout_Arcana_Card_Spell_A"
+local CARD = "Shout_Arcana_Drawn_Spell_A"
 local last, savedIo, savedThreadIo
 
 local function inCombat(list)

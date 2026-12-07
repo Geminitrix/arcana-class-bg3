@@ -17,7 +17,7 @@ Intent (one sentence, from the ticket): …
 |---|---|---|---|---|---|---|
 | 01 | Status | `BOOST` | `EXAMPLE_STATUS` | Stats → StatusData | — | ☐ |
 | 02 | Passive | — | `Arcana_Passive_Example` | Stats → PassiveData | 01 | ☐ |
-| 03 | Spell | `Target` | `Target_Arcana_Card_Spell_Example` | Stats → SpellData | 01 | ☐ |
+| 03 | Spell | `Target` | `Target_Arcana_Drawn_Spell_Example` | Stats → SpellData | 01 | ☐ |
 | 04 | Spell list | — | list "…" (UUID) | UUID Object Editor → Lists | 03 | ☐ |
 | 05 | Progression | level N | table UUID | UUID Object Editor → Progressions | 03, 04 | ☐ |
 | 06 | Localization | — | handles | Localization | — | ☐ |

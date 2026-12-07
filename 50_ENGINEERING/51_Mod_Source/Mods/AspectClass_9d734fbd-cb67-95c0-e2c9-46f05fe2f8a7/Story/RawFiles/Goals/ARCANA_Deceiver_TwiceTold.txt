@@ -7,10 +7,10 @@ DB_ARCANA_TwiceToldWithdraw_Link((CHARACTER)00000000-0000-0000-0000-000000000000
 NOT DB_ARCANA_TwiceToldWithdraw_Link((CHARACTER)00000000-0000-0000-0000-000000000000, (CHARACTER)00000000-0000-0000-0000-000000000000);
 
 KBSECTION
-// Twice-Told: Veilstep (Deceiver; internal ids Target_Arcana_Created_TwiceTold_Veilstep, Shout_Arcana_Created_TwiceTold_Withdraw):
+// Twice-Told: Veilstep (Deceiver; internal ids Target_Arcana_Created_Spell_TwiceTold_Veilstep, Shout_Arcana_Created_Spell_TwiceTold_Withdraw):
 // Twice-Told: Veilstep also leaves a Double where she stood; its Withdraw swaps places with
 // THAT Double. Same design as ARCANA_Deceiver_Veilstep.txt (read its header), with the Twice-Told ids:
-// family Target_Arcana_Created_TwiceTold_Veilstep, spell Shout_Arcana_Created_TwiceTold_Withdraw, helper
+// family Target_Arcana_Created_Spell_TwiceTold_Veilstep, spell Shout_Arcana_Created_Spell_TwiceTold_Withdraw, helper
 // TWICE_TOLD_VEILSTEP_HELPER, own DBs and timers. The Veilstep and Twice-Told windows are independent; both Doubles
 // count toward the cap.
 //
@@ -30,7 +30,7 @@ PROC_ARCANA_TwiceToldWithdraw_Reset((CHARACTER)_Caster)
 THEN
 ObjectTimerCancel(_Caster, "ARCANA_TwiceToldWithdraw_Timer");
 RealtimeObjectTimerCancel(_Caster, "ARCANA_TwiceToldWithdraw_Await");
-RemoveSpell(_Caster, "Shout_Arcana_Created_TwiceTold_Withdraw", 0);
+RemoveSpell(_Caster, "Shout_Arcana_Created_Spell_TwiceTold_Withdraw", 0);
 
 PROC
 PROC_ARCANA_TwiceToldWithdraw_Reset((CHARACTER)_Caster)
@@ -58,7 +58,7 @@ RemoveStatus(_Caster, "TWICE_TOLD_VEILSTEP_HELPER", _Caster);
 IF
 UsingSpell((CHARACTER)_Caster, _ArcanaSpell, _, _, _)
 AND
-DB_ARCANA_CardFamily(_ArcanaSpell, "Target_Arcana_Created_TwiceTold_Veilstep")
+DB_ARCANA_CardFamily(_ArcanaSpell, "Target_Arcana_Created_Spell_TwiceTold_Veilstep")
 AND
 GetPosition(_Caster, _X, _Y, _Z)
 THEN
@@ -86,7 +86,7 @@ NOT DB_ARCANA_TwiceToldWithdraw_Awaiting(_Owner, _X, _Y, _Z);
 RealtimeObjectTimerCancel(_Owner, "ARCANA_TwiceToldWithdraw_Await");
 DB_ARCANA_TwiceToldWithdraw_Link(_Owner, _Double);
 DB_ARCANA_DoubleHome(_Double, _X, _Y, _Z);
-AddSpell(_Owner, "Shout_Arcana_Created_TwiceTold_Withdraw", 1, 0);
+AddSpell(_Owner, "Shout_Arcana_Created_Spell_TwiceTold_Withdraw", 1, 0);
 ApplyStatus(_Owner, "TWICE_TOLD_VEILSTEP_HELPER", 12.0, 1, _Owner);
 ObjectTimerCancel(_Owner, "ARCANA_TwiceToldWithdraw_Timer");
 ObjectTimerLaunch(_Owner, "ARCANA_TwiceToldWithdraw_Timer", 12000, 1);
@@ -115,7 +115,7 @@ PROC_ARCANA_TwiceToldWithdraw_Lost(_Owner);
 IF
 CastSpell((CHARACTER)_Caster, _ArcanaSpell, _, _, _)
 AND
-DB_ARCANA_CardFamily(_ArcanaSpell, "Shout_Arcana_Created_TwiceTold_Withdraw")
+DB_ARCANA_CardFamily(_ArcanaSpell, "Shout_Arcana_Created_Spell_TwiceTold_Withdraw")
 AND
 DB_ARCANA_TwiceToldWithdraw_Link(_Caster, _Double)
 AND

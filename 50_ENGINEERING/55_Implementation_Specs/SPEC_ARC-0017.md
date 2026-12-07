@@ -148,7 +148,7 @@ Each task: write the test, run it RED, change the code, run GREEN, commit.
   Fatigue. Mental Fatigue = `ApplyStatus(MAG_PSYCHIC_MENTAL_FATIGUE,100,<level>);ApplyStatus(MAG_PSYCHIC_MENTAL_FATIGUE_DURATION_TECHNICAL,100,1)`.
   Icon `Spell_IntellectDevourer_SynapticDischarge`. Variants: `20_upcast_targets.patch` sets `AmountOfTargets` 1 (1–2),
   2 (3–4); variants 5–6 become the area (rank III, T2 — Task 2.5).
-- **Free cast:** new hidden passive at level 1, `Boosts UnlockSpellVariant(SpellId('Target_Arcana_Created_EmotionalOverload'),ModifyUseCosts(Replace,ArcanaSpellSlot,0,-1,ArcanaSpellSlot),ModifyUseCosts(Replace,SpellSlotsGroup,0,-1,SpellSlotsGroup))`
+- **Free cast:** new hidden passive at level 1, `Boosts UnlockSpellVariant(SpellId('Target_Arcana_Created_Spell_EmotionalOverload'),ModifyUseCosts(Replace,ArcanaSpellSlot,0,-1,ArcanaSpellSlot),ModifyUseCosts(Replace,SpellSlotsGroup,0,-1,SpellSlotsGroup))`
   — both replacements, exactly as the Owner-tested `DEBUG_INFINITE_SPELLS`; no `ModifyTooltipDescription` (R66). The variants keep their own ids: the check must match them too (`SpellId` of
   each variant, or the variant's root — choose by B3).
 - **Anchors:** `IRRESISTIBLE_DANCE` (`SharedDev/Status_BOOST.txt`); vanilla Mental Fatigue items
@@ -162,10 +162,10 @@ Each task: write the test, run it RED, change the code, run GREEN, commit.
 
 ### Task 0.10 · R54 — the *Weave Surge* container
 - **Where:** `build_spells` + a new container entry.
-- **Change:** a `Target` container `Target_Arcana_Card_Spell_WeaveSurge` (id per `33.03`) with `ContainerSpells` = the
+- **Change:** a `Target` container `Target_Arcana_Drawn_Gen_WeaveSurge` (id per `33.03`) with `ContainerSpells` = the
   eight emotion spells; each emotion gets `SpellContainerID` = the container; display names become the emotion alone.
   `gen_upcast_variants.pl` §1b already builds container variants that list the children's variants.
-- **Anchor:** `Target_Arcana_Card_Spell_Hemoplague` (mod) and vanilla `Target_EnhanceAbility`.
+- **Anchor:** `Target_Arcana_Drawn_Gen_Hemoplague` (mod) and vanilla `Target_EnhanceAbility`.
 - **Test:** the container lists eight children; each child points back; names have no "Weave Surge:" prefix.
 - **Note:** `IsWeaveSurge()` (Khonsu) reads the children's ids, which keep their names — it needs no change; the Tier II
   free Surge applies to the child cast through the container.

@@ -5,7 +5,7 @@ subclass: Starchild
 ticket: ARC-0023
 design: "21.04/Starchild/DESIGN.md §5, §4.8"
 balance_report: "22.05/Starchild.md"
-game_ids: [Shout_Arcana_Card_Passive_LunarWisp, Arcana_Passive_LunarWisp]
+game_ids: [Shout_Arcana_Drawn_Passive_LunarWisp, Arcana_Passive_LunarWisp]
 values:
   temp_hp:  { value: "Arcana level + 2 x Wisdom modifier", unit: temp_hp, note: "on each of her heals (Lunar Wisp today)" }
   duration: { value: "until a long rest or combat ends", note: "card-passive, Unique, Unravel" }

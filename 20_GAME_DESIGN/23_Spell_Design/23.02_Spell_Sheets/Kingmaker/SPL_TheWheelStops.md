@@ -1,7 +1,7 @@
 ---
 id: 23.02/Kingmaker/SPL_TheWheelStops
 owner: Spell Designer
-game_id: Shout_Arcana_Card_Spell_TheWheelStops
+game_id: Shout_Arcana_Drawn_Spell_TheWheelStops
 design: 21.04/Kingmaker/DESIGN.md §7.10
 reviewed: 2026-11-24 ARC-0032 — SP122-SP125 (Tyche frees the Spoke, Swift Shears and Severance reworked, The Wheel Stops once per combat)
 ---

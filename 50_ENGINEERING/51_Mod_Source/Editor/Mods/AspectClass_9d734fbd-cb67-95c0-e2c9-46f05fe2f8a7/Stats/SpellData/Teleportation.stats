@@ -11,7 +11,7 @@
     <stat_object is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="4f347db6-8c4d-49c3-934f-943fc08b6b27" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Util_ArcaneGate" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Util_Spell_ArcaneGate" />
         <field name="Cooldown" type="EnumerationTableFieldDefinition" value="OncePerRest" enumeration_type_name="CooldownType" version="1" />
         <field name="Level" type="IntegerTableFieldDefinition" value="6" />
         <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Conjuration" enumeration_type_name="SpellSchool" version="1" />
@@ -49,7 +49,7 @@
     <stat_object is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="7624a623-2e8b-4b10-99a6-2f1e1dd74b52" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Card_Spell_Starbreath" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Starbreath" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="1ea34bf3-ae66-4b6a-aed5-2c3154e4a24e" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h894ce09fg4c14ga414g8e3cg9e8cc21aa41f" version="3" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc794a392g942age43cg6f1cg9906a442e207" version="12" />
@@ -70,9 +70,9 @@
     <stat_object is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="68e577c5-af50-4572-b6b8-4ae8e8eb10c2" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Card_Spell_Starbreath_4" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Starbreath_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7624a623-2e8b-4b10-99a6-2f1e1dd74b52" />
-        <field name="RootSpellID" type="StringTableFieldDefinition" value="Teleportation_Arcana_Card_Spell_Starbreath" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Teleportation_Arcana_Drawn_Spell_Starbreath" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4;" />
         <field name="OriginSpellProperties" type="StringTableFieldDefinition" value="Resurrect(100,30);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING, 100, 1);" />
@@ -82,9 +82,9 @@
     <stat_object is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="c9b3db96-7762-4c17-825f-48daea27ab32" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Card_Spell_Starbreath_5" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Starbreath_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7624a623-2e8b-4b10-99a6-2f1e1dd74b52" />
-        <field name="RootSpellID" type="StringTableFieldDefinition" value="Teleportation_Arcana_Card_Spell_Starbreath" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Teleportation_Arcana_Drawn_Spell_Starbreath" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5;" />
         <field name="OriginSpellProperties" type="StringTableFieldDefinition" value="Resurrect(100,60);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING, 100, 1);" />
@@ -94,9 +94,9 @@
     <stat_object is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="75ad8562-7a06-4eee-ae7c-9a099fd66f06" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Card_Spell_Starbreath_6" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_Starbreath_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7624a623-2e8b-4b10-99a6-2f1e1dd74b52" />
-        <field name="RootSpellID" type="StringTableFieldDefinition" value="Teleportation_Arcana_Card_Spell_Starbreath" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Teleportation_Arcana_Drawn_Spell_Starbreath" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6;" />
         <field name="OriginSpellProperties" type="StringTableFieldDefinition" value="Resurrect(100,100);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING, 100, 1);" />

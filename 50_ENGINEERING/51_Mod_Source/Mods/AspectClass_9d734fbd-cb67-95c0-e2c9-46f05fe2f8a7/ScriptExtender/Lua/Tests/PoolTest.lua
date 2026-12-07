@@ -17,36 +17,36 @@ return {
     cases = {
         ["ARC-0017 R54: the emotions of Weave Surge are not cards of their own"] = function()
             spellbook({
-                "Target_Arcana_Card_Spell_WeaveSurge_3",
-                "Target_Arcana_Card_Spell_EmotionJoy_3",
-                "Target_Arcana_Card_Spell_EmotionTrust",
+                "Target_Arcana_Drawn_Gen_WeaveSurge_3",
+                "Target_Arcana_Created_Spell_WeaveSurge_Joy_3",
+                "Target_Arcana_Created_Spell_WeaveSurge_Trust",
             })
-            T.list(Po.Cards("char"), { "Target_Arcana_Card_Spell_WeaveSurge" }, "one card: the container")
+            T.list(Po.Cards("char"), { "Target_Arcana_Drawn_Gen_WeaveSurge" }, "one card: the container")
         end,
 
         ["A carta entra no baralho uma vez, mesmo vindo como variante"] = function()
             spellbook({
-                "Target_Arcana_Card_Spell_A_3",
-                "Target_Arcana_Card_Spell_A_4",
-                "Target_Arcana_Card_Spell_B",
+                "Target_Arcana_Drawn_Spell_A_3",
+                "Target_Arcana_Drawn_Spell_A_4",
+                "Target_Arcana_Drawn_Spell_B",
             })
-            T.list(Po.Cards("char"), { "Target_Arcana_Card_Spell_A", "Target_Arcana_Card_Spell_B" },
+            T.list(Po.Cards("char"), { "Target_Arcana_Drawn_Spell_A", "Target_Arcana_Drawn_Spell_B" },
                 "uma entrada por carta, nao por variante")
         end,
 
         ["RootSet reconhece a carta que so existe como variante"] = function()
-            spellbook({ "Target_Arcana_Card_Spell_A_3" })
+            spellbook({ "Target_Arcana_Drawn_Spell_A_3" })
             local roots = Po.RootSet("char")
-            T.ok(roots["Target_Arcana_Card_Spell_A"], "a raiz conta como presente")
-            T.ok(not roots["Target_Arcana_Card_Spell_A_3"], "a variante nao vira uma carta a parte")
+            T.ok(roots["Target_Arcana_Drawn_Spell_A"], "a raiz conta como presente")
+            T.ok(not roots["Target_Arcana_Drawn_Spell_A_3"], "a variante nao vira uma carta a parte")
         end,
 
         ["Variante ganha boost proprio, decidido pela carta"] = function()
-            spellbook({ "Target_Arcana_Card_Spell_A_3" })
+            spellbook({ "Target_Arcana_Drawn_Spell_A_3" })
             local rel = Po.Relevant("char")
             T.eq(#rel, 1)
-            T.eq(rel[1].id, "Target_Arcana_Card_Spell_A_3", "o boost nomeia a variante")
-            T.eq(rel[1].root, "Target_Arcana_Card_Spell_A", "mas quem decide e a carta")
+            T.eq(rel[1].id, "Target_Arcana_Drawn_Spell_A_3", "o boost nomeia a variante")
+            T.eq(rel[1].root, "Target_Arcana_Drawn_Spell_A", "mas quem decide e a carta")
         end,
 
         ["Magia vanilla concedida pela classe e tratada como utilitaria"] = function()

@@ -118,13 +118,12 @@ The prefix in the spell's id decides how the deck treats it.
 
 | Kind | Id format | In the deck? | Cost | Examples |
 |---|---|---|---|---|
-| **Spell card** | `<Type>_Arcana_Card_Spell_X` | Yes | Slot of its level / X Threads | Sigil of Malice, Starcall |
-| **Ability card** | `<Type>_Arcana_Card_Ability_X` | No (pays Threads, stays out of the deck) | Slot / Threads | Untethered |
-| **Passive card** | `<Type>_Arcana_Card_Passive_X` | Yes | Slot / Threads | Mirrored Spell, Lunar Wisp, Ready: Gale Deflection |
-| **Created card** | `<Type>_Arcana_Created_X` | Never — made during combat | Usually slot / Threads | Withdraw, Mimic, Zephyr Strike, Aspect cards, Reweave |
-| **Utility** | `<Type>_Arcana_Util_X` | Never; locked in combat | Action only (Guidance: slot + ritual, see base class) | Arcane Hand, Third Eye, Faceless, familiars |
-| **Reaction** | `Interrupt_Arcana_Reaction_X` + helper spells | Never | Its charge resource + reaction | Gale Deflection, Which One? |
-| **Helper** | `<Type>_Arcana_X` | No | — | Distortion explosion, Wind Riposte |
+| **Spell card** | `<Type>_Arcana_Drawn_Spell_X` (`_Drawn_Gen_X` when its options are child spells) | Yes | Slot of its level / X Threads | Sigil of Malice, Starcall, Weave Surge (Gen) |
+| **Ready card** | `<Type>_Arcana_Drawn_Passive_X` / `_Drawn_Reaction_X` | Yes | Slot / Threads | Mirrored Spell, Lunar Wisp, Ready: Gale Deflection |
+| **Created card** | `<Type>_Arcana_Created_Spell_X` | Never — made during combat | Usually slot / Threads | Withdraw, Mimic, Zephyr Strike, Aspect cards, Reweave |
+| **Utility** | `<Type>_Arcana_Util_Spell_X` (`_Util_Group_X` groups them on the bar) | Never; locked in combat | Action only (Guidance: slot + ritual, see base class); Untethered pays a slot | Arcane Hand, Third Eye, Faceless, familiars, Untethered |
+| **Reaction** | `Interrupt_Arcana_Inner_Reaction_X` + helper spells | Never | Its charge resource + reaction | Gale Deflection, Which One? |
+| **Helper** | `<Type>_Arcana_Inner_Spell_X` | No | — | Distortion explosion, Wind Riposte |
 | **Clone spell** | `<Type>_Deceiver_Clone_X` | No | — | Mirror: Sigil of Malice |
 | **Vanilla granted** | (vanilla id) | No; locked in combat | — | Light (Starchild), True Strike (Unbound) — listed in `CardDB.vanillaGranted` |
 

@@ -49,7 +49,7 @@
         <field name="MuteEquipmentSound" type="BoolTableFieldDefinition" value="True" />
         <field name="RemovePrevSpells" type="BoolTableFieldDefinition" value="True" />
         <field name="ApplySpellsFromTemplate" type="BoolTableFieldDefinition" value="False" />
-        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Double_Splinter;" />
+        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Inner_Spell_Double_Splinter;" />
         <field name="UnarmedAbilityFromTemplate" type="BoolTableFieldDefinition" value="False" />
         <field name="DisableEquipmentSlots" type="BoolTableFieldDefinition" value="True" />
         <field name="BlockLevelUp" type="BoolTableFieldDefinition" value="True" />
@@ -83,7 +83,7 @@
         <field name="MuteEquipmentSound" type="BoolTableFieldDefinition" value="True" />
         <field name="RemovePrevSpells" type="BoolTableFieldDefinition" value="True" />
         <field name="ApplySpellsFromTemplate" type="BoolTableFieldDefinition" value="False" />
-        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Double_Splinter;Projectile_Arcana_Double_ReflectedSeed_3;Target_Arcana_Double_ReflectedFalsehood_3;" />
+        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Inner_Spell_Double_Splinter;Projectile_Arcana_Inner_Spell_Double_ReflectedSeed_3;Target_Arcana_Inner_Spell_Double_ReflectedFalsehood_3;" />
         <field name="UnarmedAbilityFromTemplate" type="BoolTableFieldDefinition" value="False" />
         <field name="DisableEquipmentSlots" type="BoolTableFieldDefinition" value="True" />
         <field name="BlockLevelUp" type="BoolTableFieldDefinition" value="True" />
@@ -117,7 +117,7 @@
         <field name="MuteEquipmentSound" type="BoolTableFieldDefinition" value="True" />
         <field name="RemovePrevSpells" type="BoolTableFieldDefinition" value="True" />
         <field name="ApplySpellsFromTemplate" type="BoolTableFieldDefinition" value="False" />
-        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Double_Splinter;Projectile_Arcana_Double_ReflectedSeed_4;Target_Arcana_Double_ReflectedFalsehood_4;" />
+        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Inner_Spell_Double_Splinter;Projectile_Arcana_Inner_Spell_Double_ReflectedSeed_4;Target_Arcana_Inner_Spell_Double_ReflectedFalsehood_4;" />
         <field name="UnarmedAbilityFromTemplate" type="BoolTableFieldDefinition" value="False" />
         <field name="DisableEquipmentSlots" type="BoolTableFieldDefinition" value="True" />
         <field name="BlockLevelUp" type="BoolTableFieldDefinition" value="True" />
@@ -151,7 +151,7 @@
         <field name="MuteEquipmentSound" type="BoolTableFieldDefinition" value="True" />
         <field name="RemovePrevSpells" type="BoolTableFieldDefinition" value="True" />
         <field name="ApplySpellsFromTemplate" type="BoolTableFieldDefinition" value="False" />
-        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Double_Splinter;Projectile_Arcana_Double_ReflectedSeed_5;Target_Arcana_Double_ReflectedFalsehood_5;" />
+        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Inner_Spell_Double_Splinter;Projectile_Arcana_Inner_Spell_Double_ReflectedSeed_5;Target_Arcana_Inner_Spell_Double_ReflectedFalsehood_5;" />
         <field name="UnarmedAbilityFromTemplate" type="BoolTableFieldDefinition" value="False" />
         <field name="DisableEquipmentSlots" type="BoolTableFieldDefinition" value="True" />
         <field name="BlockLevelUp" type="BoolTableFieldDefinition" value="True" />
@@ -185,7 +185,7 @@
         <field name="MuteEquipmentSound" type="BoolTableFieldDefinition" value="True" />
         <field name="RemovePrevSpells" type="BoolTableFieldDefinition" value="True" />
         <field name="ApplySpellsFromTemplate" type="BoolTableFieldDefinition" value="False" />
-        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Double_Splinter;Projectile_Arcana_Double_ReflectedSeed_5;Target_Arcana_Double_ReflectedFalsehood_5;Target_Arcana_Double_Unveil;" />
+        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Inner_Spell_Double_Splinter;Projectile_Arcana_Inner_Spell_Double_ReflectedSeed_5;Target_Arcana_Inner_Spell_Double_ReflectedFalsehood_5;Target_Arcana_Inner_Spell_Double_Unveil;" />
         <field name="UnarmedAbilityFromTemplate" type="BoolTableFieldDefinition" value="False" />
         <field name="DisableEquipmentSlots" type="BoolTableFieldDefinition" value="True" />
         <field name="BlockLevelUp" type="BoolTableFieldDefinition" value="True" />
@@ -219,7 +219,7 @@
         <field name="MuteEquipmentSound" type="BoolTableFieldDefinition" value="True" />
         <field name="RemovePrevSpells" type="BoolTableFieldDefinition" value="True" />
         <field name="ApplySpellsFromTemplate" type="BoolTableFieldDefinition" value="False" />
-        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Double_Splinter;Projectile_Arcana_Double_ReflectedSeed_6;Target_Arcana_Double_ReflectedFalsehood_6;" />
+        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Inner_Spell_Double_Splinter;Projectile_Arcana_Inner_Spell_Double_ReflectedSeed_6;Target_Arcana_Inner_Spell_Double_ReflectedFalsehood_6;" />
         <field name="UnarmedAbilityFromTemplate" type="BoolTableFieldDefinition" value="False" />
         <field name="DisableEquipmentSlots" type="BoolTableFieldDefinition" value="True" />
         <field name="BlockLevelUp" type="BoolTableFieldDefinition" value="True" />
@@ -253,7 +253,7 @@
         <field name="MuteEquipmentSound" type="BoolTableFieldDefinition" value="True" />
         <field name="RemovePrevSpells" type="BoolTableFieldDefinition" value="True" />
         <field name="ApplySpellsFromTemplate" type="BoolTableFieldDefinition" value="False" />
-        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Double_Splinter;Projectile_Arcana_Double_ReflectedSeed_6;Target_Arcana_Double_ReflectedFalsehood_6;Target_Arcana_Double_Unveil;" />
+        <field name="SpellsAdd" type="StringTableFieldDefinition" value="Shout_Disengage;Shout_Dash;Shout_Dismiss_Self;Shout_Arcana_Inner_Spell_Double_Splinter;Projectile_Arcana_Inner_Spell_Double_ReflectedSeed_6;Target_Arcana_Inner_Spell_Double_ReflectedFalsehood_6;Target_Arcana_Inner_Spell_Double_Unveil;" />
         <field name="UnarmedAbilityFromTemplate" type="BoolTableFieldDefinition" value="False" />
         <field name="DisableEquipmentSlots" type="BoolTableFieldDefinition" value="True" />
         <field name="BlockLevelUp" type="BoolTableFieldDefinition" value="True" />

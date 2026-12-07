@@ -35,7 +35,7 @@ later art pass; the Owner's choice is the in-game reference until then.
 | Be the Leaf · Empty State | `PassiveFeature_PurityOfBody` · `PassiveFeature_MistyEscape` |
 | Awakening and tiers I–III (passives and statuses) | `Action_Mag_SpellSlotRestoration`, `_1`, `_2`, `_3` |
 
-**Gaps:** `ZEPHYR_TEMPEST_ALLY` — a visible status on an ally (5 turns, DESIGN §7) — has **no icon**; `Rush_Arcana_Created_ZephyrRush_Storm`
+**Gaps:** `ZEPHYR_TEMPEST_ALLY` — a visible status on an ally (5 turns, DESIGN §7) — has **no icon**; `Rush_Arcana_Created_Spell_ZephyrRush_Storm`
 and the six bag variants have none either (they show inside the bag's container, so the container icon covers them).
 Fix with the WB62 batch (`[fechado] ARC-0026`).
 

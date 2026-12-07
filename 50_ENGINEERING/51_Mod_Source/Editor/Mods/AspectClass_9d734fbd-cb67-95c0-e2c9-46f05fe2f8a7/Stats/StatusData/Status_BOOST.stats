@@ -103,7 +103,7 @@
         <field name="Boosts" type="StringTableFieldDefinition" value="Proficiency(MusicalInstrument);" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableCombatlog" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
-        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Comprehend_Art;" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_ComprehendArt;" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -127,7 +127,7 @@
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1831c0dcg137ag8680gb4c2gf2739b781c91" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Skill_Fighter_SecondWind" />
         <field name="StackId" type="StringTableFieldDefinition" value="COMPREHEND_MEDICINE" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_SealWounds);MinimumRollResult(SkillCheck,20,Medicine);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_Spell_SealWounds);MinimumRollResult(SkillCheck,20,Medicine);" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableCombatlog" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
       </fields>
@@ -320,7 +320,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_Sanctuary" />
         <field name="StackId" type="StringTableFieldDefinition" value="COMPASSION_READY" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_Reaction_Compassion);ActionResource(ArcanaReactCompassion,1,0)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_Compassion);ActionResource(ArcanaReactCompassion,1,0)" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="RemoveOnLongRest;ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
@@ -546,7 +546,7 @@
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnDamage;OnStatusApplied" enumeration_type_name="StatusEvent" version="1" />
         <field name="ApplyEffect" type="GuidObjectTableFieldDefinition" value="54d3e1a2-7513-4f46-bb46-53dec4e83b8d" />
-        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="(IsArcanaSpell() or HasAnyStatus({'BINDING_FALSEHOOD','BINDING_FALSEHOOD_3','BINDING_FALSEHOOD_4','BINDING_FALSEHOOD_5','BINDING_FALSEHOOD_6','TWICE_TOLD_BINDING_FALSEHOOD','TWICE_TOLD_BINDING_FALSEHOOD_2','TWICE_TOLD_BINDING_FALSEHOOD_3','TWICE_TOLD_BINDING_FALSEHOOD_4','TWICE_TOLD_BINDING_FALSEHOOD_5','TWICE_TOLD_BINDING_FALSEHOOD_6'})) and (HasStatus('SEED', context.Target, context.Source) or HasStatus('SEED', context.Target, GetSummoner(context.Source)))" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="(IsArcanaSpell() or HasAnyStatus({'BINDING_FALSEHOOD','BINDING_FALSEHOOD_3','BINDING_FALSEHOOD_4','BINDING_FALSEHOOD_5','BINDING_FALSEHOOD_6','TWICE_TOLD_BINDING_FALSEHOOD','TWICE_TOLD_BINDING_FALSEHOOD_3','TWICE_TOLD_BINDING_FALSEHOOD_4','TWICE_TOLD_BINDING_FALSEHOOD_5','TWICE_TOLD_BINDING_FALSEHOOD_6'})) and (HasStatus('SEED', context.Target, context.Source) or HasStatus('SEED', context.Target, GetSummoner(context.Source)))" />
         <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="IF(RemoveCause(StatusRemoveCause.Condition)):ApplyStatus(SEED_BURST_TECH,100,0);IF(RemoveCause(StatusRemoveCause.Condition) and not IsKillingBlow()):DealDamage(Cause.LevelMapValue(Seed_BurstDamage),Psychic,Magical)" />
       </fields>
     </stat_object>
@@ -638,18 +638,7 @@
         <field name="StackId" type="StringTableFieldDefinition" value="TWICE_TOLD_BINDING_FALSEHOOD" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1d6,Force,Magical)" />
         <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1d6,Force,Magical)" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h200724afg96c5gcdcegbc15g5d898fa0a99e" version="4" />
-        <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="1ad45c03-d8fd-bb3f-574a-ce3c0eb7bac0" />
-        <field name="Name" type="NameTableFieldDefinition" value="TWICE_TOLD_BINDING_FALSEHOOD_2" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="b3988a00-0aac-41c7-84e4-235e62827f2f" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1d6,Force)" />
-        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1d6,Force,Magical)" />
-        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1d6,Force,Magical)" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7cc27542ge56fg430cg8d14g6358b9863ee7" version="1" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
       </fields>
     </stat_object>
@@ -1237,7 +1226,7 @@
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h16b813eegcb5agd60bg8e29gae9496f7d05c" version="1" />
         <field name="StackId" type="StringTableFieldDefinition" value="FINAL_SPARK_OWNER" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Zone_Arcana_Created_FinalSpark_Recreate);GameplayLight(9,false,0.1,true);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Zone_Arcana_Created_Spell_FinalSpark_Recreate);GameplayLight(9,false,0.1,true);" />
         <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="BreakConcentration()" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Sunbeam" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
@@ -1375,7 +1364,7 @@
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_WindWhispers_Riposte);UnlockSpellVariant(SpellId('Projectile_Jump'),ModifyUseCosts(Replace,BonusActionPoint,0,0,BonusActionPoint));" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_WindWhispers_Riposte);UnlockSpellVariant(SpellId('Projectile_Jump'),ModifyUseCosts(Replace,BonusActionPoint,0,0,BonusActionPoint));" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_WindWhispers;" />
       </fields>
@@ -1455,7 +1444,7 @@
         <field name="Using" type="BaseClassTableFieldDefinition" value="06eba3e8-f7ba-4c95-a0ef-4f39d172ab9f" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc4bdf824ge0f9gd52fg2db7g310ec3b8489e" version="4" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_TempestuousMagic" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Projectile_Arcana_Card_Ability_Fly_Untethered);AC(2);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Projectile_Arcana_Inner_Spell_Untethered_Fly);AC(2);" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="407af258-4652-4e47-8b54-bab89678947d" />
@@ -1519,7 +1508,7 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h939a9ea3gfbabg50bbgaa8fga3efd4c6de88" version="5" />
         <field name="StackId" type="StringTableFieldDefinition" value="ZEPHYR_STRIKE" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Created_ZephyrStrike);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Created_Spell_ZephyrStrike);" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb5e3c061ge8f4gdda1g76d1gbe8b970f9fbf" version="1" />
@@ -1532,7 +1521,7 @@
         <field name="Using" type="BaseClassTableFieldDefinition" value="33de6a58-399a-4777-8606-47854bb09d17" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h28cdcb05gdc34g7152g5840g3381818106ae" version="1" />
         <field name="StackId" type="StringTableFieldDefinition" value="ZEPHYR_RUSH" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Rush_Arcana_Created_ZephyrRush);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Rush_Arcana_Created_Spell_ZephyrRush);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -1542,9 +1531,9 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9c8c3d1aga7d2ge653gd3cage67b6509ce78" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h73f0d397g8ed2gde09g1339g785e8b68d8f3" version="3" />
         <field name="StackId" type="StringTableFieldDefinition" value="ZEPHYR_RUSH_STORM" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Rush_Arcana_Created_ZephyrRush_Storm);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Rush_Arcana_Created_Spell_ZephyrRush_Storm);" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
-        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SpellId('Rush_Arcana_Created_ZephyrRush_Storm')" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SpellId('Rush_Arcana_Created_Spell_ZephyrRush_Storm')" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnSpellCast" enumeration_type_name="StatusEvent" version="1" />
       </fields>
     </stat_object>
@@ -2389,7 +2378,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Transmutation_Longstrider" />
         <field name="StackId" type="StringTableFieldDefinition" value="EMOTION" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_AnticipationGuard)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_AnticipationGuard)" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="TickingWithSource" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="IF(HasStatus('RESONANT_SURGE_FREE', context.Source)):ApplyStatus(MOOD_INTERESTED,100,5)" />
         <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="IF(RemoveCause(StatusRemoveCause.TimeOut) and not HasStatus('RESONANT_REPLAY')):ApplyStatus(MOOD_INTERESTED,100,5);RemoveStatus(RESONANT_REPLAY)" />
@@ -2528,7 +2517,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
         <field name="StackId" type="StringTableFieldDefinition" value="EMOTION" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_TrustShoulder)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_TrustShoulder)" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="TickingWithSource" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="IF(HasStatus('RESONANT_SURGE_FREE', context.Source)):ApplyStatus(MOOD_ACCEPTING,100,5)" />
         <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="IF(RemoveCause(StatusRemoveCause.TimeOut) and not HasStatus('RESONANT_REPLAY')):ApplyStatus(MOOD_ACCEPTING,100,5);RemoveStatus(RESONANT_REPLAY)" />
@@ -3503,10 +3492,10 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Bless" />
         <field name="StackId" type="StringTableFieldDefinition" value="KINGMAKER_SEVERANCE" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Card_Spell_Dethrone') or SpellId('Target_Arcana_Card_Spell_Dethrone_2') or SpellId('Target_Arcana_Card_Spell_Dethrone_3') or SpellId('Target_Arcana_Card_Spell_Dethrone_4') or SpellId('Target_Arcana_Card_Spell_Dethrone_5') or SpellId('Target_Arcana_Card_Spell_Dethrone_6'),ModifyUseCosts(Replace,ActionPoint,0,0,ActionPoint),ModifyIconGlow(),ModifyTooltipDescription());" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Drawn_Spell_Dethrone') or SpellId('Target_Arcana_Drawn_Spell_Dethrone_2') or SpellId('Target_Arcana_Drawn_Spell_Dethrone_3') or SpellId('Target_Arcana_Drawn_Spell_Dethrone_4') or SpellId('Target_Arcana_Drawn_Spell_Dethrone_5') or SpellId('Target_Arcana_Drawn_Spell_Dethrone_6'),ModifyUseCosts(Replace,ActionPoint,0,0,ActionPoint),ModifyIconGlow(),ModifyTooltipDescription());" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
-        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SpellId('Target_Arcana_Card_Spell_Dethrone') or SpellId('Target_Arcana_Card_Spell_Dethrone_2') or SpellId('Target_Arcana_Card_Spell_Dethrone_3') or SpellId('Target_Arcana_Card_Spell_Dethrone_4') or SpellId('Target_Arcana_Card_Spell_Dethrone_5') or SpellId('Target_Arcana_Card_Spell_Dethrone_6')" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SpellId('Target_Arcana_Drawn_Spell_Dethrone') or SpellId('Target_Arcana_Drawn_Spell_Dethrone_2') or SpellId('Target_Arcana_Drawn_Spell_Dethrone_3') or SpellId('Target_Arcana_Drawn_Spell_Dethrone_4') or SpellId('Target_Arcana_Drawn_Spell_Dethrone_5') or SpellId('Target_Arcana_Drawn_Spell_Dethrone_6')" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnSpellCast;OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
       </fields>
     </stat_object>
@@ -3520,10 +3509,10 @@
         <field name="StackId" type="StringTableFieldDefinition" value="KINGMAKER_SHEARS_FREE" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Card_Spell_AtroposCut') or SpellId('Target_Arcana_Card_Spell_AtroposCut_3') or SpellId('Target_Arcana_Card_Spell_AtroposCut_4') or SpellId('Target_Arcana_Card_Spell_AtroposCut_5') or SpellId('Target_Arcana_Card_Spell_AtroposCut_6'),ModifyUseCosts(Replace,ActionPoint,0,0,ActionPoint),ModifyIconGlow(),ModifyTooltipDescription())" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Drawn_Spell_AtroposCut') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_3') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_4') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_5') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_6'),ModifyUseCosts(Replace,ActionPoint,0,0,ActionPoint),ModifyIconGlow(),ModifyTooltipDescription())" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnSpellCast;OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
-        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SpellId('Target_Arcana_Card_Spell_AtroposCut') or SpellId('Target_Arcana_Card_Spell_AtroposCut_3') or SpellId('Target_Arcana_Card_Spell_AtroposCut_4') or SpellId('Target_Arcana_Card_Spell_AtroposCut_5') or SpellId('Target_Arcana_Card_Spell_AtroposCut_6')" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SpellId('Target_Arcana_Drawn_Spell_AtroposCut') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_3') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_4') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_5') or SpellId('Target_Arcana_Drawn_Spell_AtroposCut_6')" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3631,7 +3620,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Divination_TrueStrike" />
         <field name="StackId" type="StringTableFieldDefinition" value="KINGMAKER_FORESEEN_READY" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_Aspect_Foreseen)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_Foreseen)" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
@@ -3727,8 +3716,8 @@
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7d8aeb38gcef3ga5dag1da2gab3006c2cda3" version="2" />
         <field name="StackId" type="StringTableFieldDefinition" value="KINGMAKER_TYCHE" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Card_Spell_TurnTheSpoke'),ModifyUseCosts(Replace,BonusActionPoint,0,0,BonusActionPoint),ModifyTooltipDescription());" />
-        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SpellId('Target_Arcana_Card_Spell_TurnTheSpoke')" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Drawn_Spell_TurnTheSpoke'),ModifyUseCosts(Replace,BonusActionPoint,0,0,BonusActionPoint),ModifyTooltipDescription());" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SpellId('Target_Arcana_Drawn_Spell_TurnTheSpoke')" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnSpellCast" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
@@ -3761,7 +3750,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Conjuration_ArmsOfHadar" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_DEATH" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Created_Aspect_FinalToll);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Created_Spell_Aspect_FinalToll);" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
@@ -3835,7 +3824,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Necromancy_BestowCurse" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_HIGHPRIESTESS" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_Aspect_VeilLifts);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_Spell_Aspect_VeilLifts);" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
@@ -3968,7 +3957,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_FOOL" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_TheCalm);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_Spell_TheCalm);" />
         <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(ASPECT_AWAKENED_FOOL_I);RemoveStatus(ASPECT_AWAKENED_FOOL_II);RemoveStatus(ASPECT_AWAKENED_FOOL_III)" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
@@ -4044,10 +4033,10 @@
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4b9d78b5g0ee3g2d1eg65e8g48fd9771f335" version="5" />
         <field name="StackId" type="StringTableFieldDefinition" value="THE_FIRST_STEP" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Rush_Arcana_Created_ZephyrRush'),ModifyUseCosts(Replace,BonusActionPoint,0,0,BonusActionPoint),ModifyTooltipDescription());" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Rush_Arcana_Created_Spell_ZephyrRush'),ModifyUseCosts(Replace,BonusActionPoint,0,0,BonusActionPoint),ModifyTooltipDescription());" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnSpellCast" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
-        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SpellId('Rush_Arcana_Created_ZephyrRush')" />
+        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SpellId('Rush_Arcana_Created_Spell_ZephyrRush')" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -4072,7 +4061,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_STAR" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_Aspect_WishUponAStar);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_Spell_Aspect_WishUponAStar);" />
         <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Star_Awakened_Heal" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
@@ -4213,7 +4202,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_TEMPERANCE" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_Aspect_TwoCups)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_Spell_Aspect_TwoCups)" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(ASPECT_AWAKENED_TEMPERANCE_I);RemoveStatus(ASPECT_AWAKENED_TEMPERANCE_II);RemoveStatus(ASPECT_AWAKENED_TEMPERANCE_III)" />
@@ -4309,7 +4298,7 @@
         <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_WheelOfFortune_I;" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(KINGMAKER_TYCHE,100,1)" />
         <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(KINGMAKER_TYCHE,100,1)" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_RotaFortunae);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_Spell_RotaFortunae);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -4330,7 +4319,7 @@
         <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_WheelOfFortune_I;Arcana_Passive_Aspect_WheelOfFortune_II;" />
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(KINGMAKER_TYCHE,100,1)" />
         <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(KINGMAKER_TYCHE,100,1)" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_RotaFortunae);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_Spell_RotaFortunae);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -4344,7 +4333,7 @@
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_WHEEL_TIER" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="3" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_RotaFortunae);UnlockSpell(Shout_Arcana_Created_Foreseen);" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_Spell_RotaFortunae);UnlockSpell(Shout_Arcana_Created_Spell_Foreseen);" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead;IgnoreResting" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />

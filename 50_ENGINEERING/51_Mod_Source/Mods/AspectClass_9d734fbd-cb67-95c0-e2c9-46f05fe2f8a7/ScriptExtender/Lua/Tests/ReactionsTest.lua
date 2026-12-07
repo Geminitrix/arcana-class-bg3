@@ -9,7 +9,7 @@ local CHAR = "char-reactions"
 -- Gale Deflection left the reaction cards on 2026-10-23 (WB63: one use a turn, a normal Unique card). No
 -- reaction card goes three times a round any more, but the stack rules stay under test: this fixture puts the old
 -- three-a-round entry back for the length of the suite.
-local GALE = "Shout_Arcana_Card_Passive_GaleDeflection"
+local GALE = "Shout_Arcana_Drawn_Reaction_GaleDeflection"
 local D = Req("Server/Cards/CardDB.lua")
 local FIXTURE = {
     ready = "GALE_DEFLECTION_READY", resource = "ArcanaReactGaleDeflection",

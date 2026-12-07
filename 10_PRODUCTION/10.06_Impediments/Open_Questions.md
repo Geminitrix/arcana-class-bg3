@@ -66,7 +66,7 @@
 |---|---|---|
 | 1 | Gale Burst, Leap of Faith, Flowing Strikes | Tooltips still use character-level LevelMaps (`GaleBurst_Damage`, `Precision_UnarmedDamage`) while Gale Burst's real damage follows the slot level |
 | 2 | Hemorrhage | `SpellSuccess` deals 2d10, `TooltipDamageList` shows 4d8 |
-| 3 | `Interrupt_Arcana_Reaction_GaleDeflection` | Description still says "you use an Arcane Card to Deflect the Missile" |
+| 3 | `Interrupt_Arcana_Inner_Reaction_GaleDeflection` | Description still says "you use an Arcane Card to Deflect the Missile" |
 | 4 | Arcane Recovery | Cooldown is `OncePerRest` (Long Rest); the patch notes say "once per Short Rest" |
 | 5 | `DefaultValues/Passives.lsx` | Default familiar is `ArcaneFamiliar_Cat`; the passive is now `Arcana_Passive_ArcaneFamiliar_Cat` |
 | 6 | Eternal L17 | `PassivesRemoved: Arcana_Passive_Unbroken` — Unbroken is now a card; the removal does nothing |
@@ -77,7 +77,7 @@
 | 12 | `AbilityDistributionPresets.lsx`, `DefaultValues/Abilities.lsx` | The class casts with **Intelligence**, but the presets give INT 15 only to the Deceiver (Unbound INT 8, Starchild 10, Eternal 13) and the recommended abilities are the old pairs (DEX+WIS, CHA+INT, WIS+CON, CON+STR). They should favour INT + the secondary ability. Windborn decided: STR 8 · DEX 15 · CON 13 · INT 15 · WIS 10 · CHA 10, INT in the AC (WB21, WB45; ARC-0022) |
 | 13 | Mod pages (`Publishing/`) | Nexus / mod.io text still says each subclass casts with its own stat ("the Eternal casts off Constitution") |
 | 15 | Per-level statuses of dropped variants | Since the variants below each card's first slot were dropped (2026-10-03), statuses such as `TWICE_TOLD_BINDING_FALSEHOOD`, `_2`, `_3` are never applied but are still listed in `HasAnyStatus` conditions (Sigil, Ethereal Chains). Harmless; clean up when convenient |
-| 16 | `Shout_Arcana_Created_TwiceTold_Withdraw` | Inherits Withdraw's `SpellSlotsGroup:1:1:1` cost but has no `Level` of its own, so the generator makes no variants for it. It appears at Deceiver 7 (slot 4); on console, with no Threads, a level-1 slot cost may be unpayable. Not tested |
+| 16 | `Shout_Arcana_Created_Spell_TwiceTold_Withdraw` | Inherits Withdraw's `SpellSlotsGroup:1:1:1` cost but has no `Level` of its own, so the generator makes no variants for it. It appears at Deceiver 7 (slot 4); on console, with no Threads, a level-1 slot cost may be unpayable. Not tested |
 | 17 | Weaver Hand strings (2026-10-04) | The ~38 new English strings (Weaver Hand names, Guidance, Command, Chill, Blind…) exist only in English; the other 15 languages need a sync |
 
 ## 3. Unverified in game
@@ -104,7 +104,7 @@
   and today grant a copy of the Resonant level-1 kit. They are **not** in the published 3.1.0.28, so no player
   sees them now. Before the 4.0 build ships: each is finished, or hidden from character creation.
 - ✅ **Starchild Cosmic Omen** is intended (Owner, 2026-10-11) and already described in `05.02_Subclasses/Starchild.md` — the earlier flag was a verifier false positive (fixed).
-- ❓ **Eternal card passives with vanilla names.** `Shout_Arcana_Card_Passive_InescapableDestruction` and
+- ❓ **Eternal card passives with vanilla names.** `Shout_Arcana_Drawn_Passive_InescapableDestruction` and
   `…_InuredToUndeath` use DisplayName handles that are not in the mod's `english.xml` (they reuse vanilla
   loca). Check the names show in game and in all 16 languages.
 - ❓ **Experience pillars (`21.01_Vision_and_Pillars.md`) — for the Owner** (ARC-0016, decision D5). *What 3–5

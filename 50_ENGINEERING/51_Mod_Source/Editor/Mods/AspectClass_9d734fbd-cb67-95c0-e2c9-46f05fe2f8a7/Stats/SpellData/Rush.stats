@@ -10,7 +10,7 @@
     <stat_object is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="05f029df-0d00-c6c6-76ec-86265f4658b3" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_ZephyrRush" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_ZephyrRush" />
         <field name="Level" type="IntegerTableFieldDefinition" value="1" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="9" />
         <field name="MovementSpeed" type="IntegerTableFieldDefinition" value="60000" />
@@ -50,7 +50,7 @@
     <stat_object is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="8dc4d607-5833-47ce-9a2c-81afd5e51a4a" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_ZephyrRush_Storm" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_ZephyrRush_Storm" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="05f029df-0d00-c6c6-76ec-86265f4658b3" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="12" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h41064b24g0296g9c24gcc25g8332a94519f7" version="1" />

@@ -70,10 +70,10 @@ author: Mod Engineer
 | 06 | Stats Editor | StatusData / Status_BOOST | `KINGMAKER_REGENT` | new | — | ☐ |
 | 07 | Stats Editor | StatusData / Status_BOOST | `KINGMAKER_BIND_ALLY_TECH`, `KINGMAKER_BIND_ENEMY_TECH`, `KINGMAKER_STEP_TECH` | new (3) | — | ☐ |
 | 08 | Stats Editor | Stats / Passive | `Arcana_Passive_TheRota` | new | — | ☐ |
-| 09 | Stats Editor | SpellData / Projectile | `Projectile_Arcana_Card_Spell_SpokeOfTheWheel` | new | 03, 04 | ☐ |
-| 10 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_Coronation` | new | 07 | ☐ |
-| 11 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_Dethrone` | new | 07 | ☐ |
-| 12 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_TurnTheSpoke` | new | 01–04, 07 | ☐ |
+| 09 | Stats Editor | SpellData / Projectile | `Projectile_Arcana_Drawn_Spell_SpokeOfTheWheel` | new | 03, 04 | ☐ |
+| 10 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_Coronation` | new | 07 | ☐ |
+| 11 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_Dethrone` | new | 07 | ☐ |
+| 12 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_TurnTheSpoke` | new | 01–04, 07 | ☐ |
 | 13 | — | Generated | upcast variants of 10, 11 | run script | 10, 11 | ☐ |
 | 14 | Stories | Goals | `ARCANA_Kingmaker_Wheel` | new goal | 01–07 | ☐ |
 | 15 | UUID Object Editor | Lists / SkillLists | "The Courtier" | new | — | ☐ |
@@ -344,7 +344,7 @@ UUID: ________ (used in 19)
 | Field | Value |
 |---|---|
 | Name | `Kingmaker Level 1` |
-| Spells | `Projectile_Arcana_Card_Spell_SpokeOfTheWheel;Target_Arcana_Card_Spell_Coronation;Target_Arcana_Card_Spell_Dethrone;Target_Arcana_Card_Spell_TurnTheSpoke` |
+| Spells | `Projectile_Arcana_Drawn_Spell_SpokeOfTheWheel;Target_Arcana_Drawn_Spell_Coronation;Target_Arcana_Drawn_Spell_Dethrone;Target_Arcana_Drawn_Spell_TurnTheSpoke` |
 
 UUID: ________ (used in 19)
 
@@ -417,7 +417,7 @@ Under each block, **Notes** say, per entry, where each value comes from:
 | **Clears the parent** | The cell is `—`, but the parent has a value: while `Using` is set, clear it in the Toolkit |
 
 **Spell names** are typed **without** the type prefix: in `Projectile.stats` the Name is
-`Arcana_Card_Spell_SpokeOfTheWheel` and the game id becomes `Projectile_Arcana_Card_Spell_SpokeOfTheWheel` (the mod's
+`Arcana_Drawn_Spell_SpokeOfTheWheel` and the game id becomes `Projectile_Arcana_Drawn_Spell_SpokeOfTheWheel` (the mod's
 existing cards work the same way). Statuses and passives keep their full name. **`Using`** is given by the parent's name **without** its type prefix (the picker shows `Target_ShieldOfFaith`; search `ShieldOfFaith`).
 Rows follow the Toolkit's field order and labels, and only the fields to fill, confirm or clear have a row. The numbers of each block, with their origin in `25` (ADR-0008), are listed under it.
 
@@ -484,9 +484,9 @@ No numbers.
 
 #### 09 · NEW · SpellData / Projectile · Spoke of the Wheel (cantrip)
 
-| Field | `Projectile_Arcana_Card_Spell_SpokeOfTheWheel` |
+| Field | `Projectile_Arcana_Drawn_Spell_SpokeOfTheWheel` |
 |---|---|
-| Name | `Arcana_Card_Spell_SpokeOfTheWheel` |
+| Name | `Arcana_Drawn_Spell_SpokeOfTheWheel` |
 | Using | `FireBolt` |
 | Level | `0` |
 | SpellSchool | `Evocation` |
@@ -535,10 +535,10 @@ The fire look (sounds, effects) comes from Fire Bolt; swap them later if you fin
 
 #### 10–12 · NEW · SpellData / Target · Coronation, Dethrone, Turn the Spoke
 
-| Field | `Target_Arcana_Card_Spell_Coronation` | `Target_Arcana_Card_Spell_Dethrone` | `Target_Arcana_Card_Spell_TurnTheSpoke` |
+| Field | `Target_Arcana_Drawn_Spell_Coronation` | `Target_Arcana_Drawn_Spell_Dethrone` | `Target_Arcana_Drawn_Spell_TurnTheSpoke` |
 |---|---|---|---|
-| Name | `Arcana_Card_Spell_Coronation` | `Arcana_Card_Spell_Dethrone` | `Arcana_Card_Spell_TurnTheSpoke` |
-| Using | `ShieldOfFaith` | `DissonantWhispers` | `Arcana_Card_Spell_Temper` |
+| Name | `Arcana_Drawn_Spell_Coronation` | `Arcana_Drawn_Spell_Dethrone` | `Arcana_Drawn_Spell_TurnTheSpoke` |
+| Using | `ShieldOfFaith` | `DissonantWhispers` | `Arcana_Drawn_Spell_Temper` |
 | Level | `1` | `1` | `0` |
 | SpellSchool | `Enchantment` | `Enchantment` | `Enchantment` |
 | SpellProperties | `ApplyStatus(KINGMAKER_BIND_ALLY_TECH,100,0)` | — | `ApplyStatus(KINGMAKER_STEP_TECH,100,0)` |
@@ -593,7 +593,7 @@ Notes — **Dethrone** (`Using` = `DissonantWhispers`; search `DissonantWhispers
   TooltipDamageList, TooltipAttackSave, TooltipStatusApply, TooltipUpcastDescriptionParams (the parent has `Psychic`),
   DamageType (the parent has `Psychic`). Icon is a suggestion.
 
-Notes — **Turn the Spoke** (`Using` = `Arcana_Card_Spell_Temper`; search `Arcana_Card_Spell_Temper` in the picker):
+Notes — **Turn the Spoke** (`Using` = `Arcana_Drawn_Spell_Temper`; search `Arcana_Drawn_Spell_Temper` in the picker):
 - **From the parent:** Level, SpellSchool, TargetRadius, AmountOfTargets, Icon (also a suggestion), PrepareSound,
   PrepareLoopSound, CastSound, TargetSound, VocalComponentSound, PreviewCursor, CastTextEvent, UseCosts, Spell
   Animation, Intent, Spell Style Group, SpellFlags, HitAnimationType, PrepareEffect, CastEffect, TargetEffect.
@@ -686,7 +686,7 @@ entry, `18` = `…#range` · Turn the Spoke `18` = `SPL_Kingmaker_TurnTheSpoke#r
 | 05 | Stats Editor | StatusData / Status_BOOST | `ASPECT_AWAKENED_WHEEL`, `ASPECT_AWAKENED_WHEEL_I` | new (2) | 09 | ☐ |
 | 06 | Stats Editor | Stats / Passive | `Arcana_Passive_TheCrossing` | new | 01 | ☐ |
 | 07 | Stats Editor | Stats / Passive | `Arcana_Passive_Aspect_WheelOfFortune_Awakening`, `Arcana_Passive_Aspect_WheelOfFortune_I` | new (2) | — | ☐ |
-| 08 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_AtroposCut` | new | 03 | ☐ |
+| 08 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_AtroposCut` | new | 03 | ☐ |
 | 09 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Aspect_RotaFortunae` | new | 03 | ☐ |
 | 10 | Stories | Goals | `ARCANA_Kingmaker_Wheel` | **replace the whole text** | 02–04 | ☐ |
 | 11 | Stories | Goals | `ARCANA_Aspect_Common` | add 6 lines | 05, 07 | ☐ |
@@ -1200,7 +1200,7 @@ status).
 | Field | Value |
 |---|---|
 | Name | `Kingmaker Level 3` |
-| Spells | `Target_Arcana_Card_Spell_AtroposCut` |
+| Spells | `Target_Arcana_Drawn_Spell_AtroposCut` |
 
 UUID: ________ (used in 13)
 
@@ -1220,7 +1220,7 @@ Same shape as the Resonant's level 3 (its Tier I passive, its Awakening passive,
 **How to read the tables below.** Each column is one entry; each row is one field. **Every cell is exactly what you
 paste** — double-click it in the preview, copy, paste into the Toolkit. `—` = leave the field empty. `DisplayName`,
 `Description` and `ExtraDescription` cells are new localisation handles with that English text (tags included).
-**Spell names** are typed without the type prefix (`Arcana_Card_Spell_AtroposCut` in `Target.stats`; in stage 1 two
+**Spell names** are typed without the type prefix (`Arcana_Drawn_Spell_AtroposCut` in `Target.stats`; in stage 1 two
 cards got the prefix twice — check the Name before saving). Rows follow the Toolkit's field order and labels; the
 numbers of each block, with their origin in `25` (ADR-0008), are listed under it.
 
@@ -1309,9 +1309,9 @@ Numbers: `Distance(9)` = `FEAT_Kingmaker_Crossing#range`; the die = `#damage` (b
 
 #### 08 · NEW · SpellData / Target · Atropos' Cut
 
-| Field | `Target_Arcana_Card_Spell_AtroposCut` |
+| Field | `Target_Arcana_Drawn_Spell_AtroposCut` |
 |---|---|
-| Name | `Arcana_Card_Spell_AtroposCut` |
+| Name | `Arcana_Drawn_Spell_AtroposCut` |
 | Using | `CloudOfDaggers` |
 | Level | `2` |
 | SpellSchool | `Enchantment` |
@@ -1358,7 +1358,7 @@ Numbers: `3d8` / `2d8` / `1d8` = `SPL_Kingmaker_AtroposCut#damage_fallen` / `#da
 | Field | `Shout_Arcana_Created_Aspect_RotaFortunae` |
 |---|---|
 | Name | `Arcana_Created_Aspect_RotaFortunae` |
-| Using | `Arcana_Created_Aspect_TwoCups` |
+| Using | `Arcana_Created_Spell_Aspect_TwoCups` |
 | Level | `0` |
 | SpellSchool | `Enchantment` |
 | Cooldown | `OncePerCombat` |
@@ -1376,7 +1376,7 @@ Numbers: `3d8` / `2d8` / `1d8` = `SPL_Kingmaker_AtroposCut#damage_fallen` / `#da
 | HitAnimationType | `MagicalNonDamage` |
 | Requirements | `Combat` |
 
-Notes (`Using` = `Arcana_Created_Aspect_TwoCups`; search `Arcana_Created_Aspect_TwoCups` in the picker — the Resonant's
+Notes (`Using` = `Arcana_Created_Spell_Aspect_TwoCups`; search `Arcana_Created_Spell_Aspect_TwoCups` in the picker — the Resonant's
 Aspect card *The Two Cups*):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation. Leave its AreaRadius, TargetConditions,
   DescriptionParams, TooltipDamageList and DamageType behind: without them the Shout lands on the Kingmaker (vanilla

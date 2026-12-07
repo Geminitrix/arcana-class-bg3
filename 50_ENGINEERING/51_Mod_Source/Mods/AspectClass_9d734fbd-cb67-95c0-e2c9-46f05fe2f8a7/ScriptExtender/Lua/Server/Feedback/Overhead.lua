@@ -14,8 +14,9 @@ end
 local names = {}
 
 local function fromId(id)
-    -- last resort: Projectile_Arcana_Card_Spell_SeedOfDoubt -> "SeedOfDoubt"
-    return (id:gsub("^.-_Arcana_[A-Za-z]-_?[A-Za-z]-_", ""):gsub("^.*_", ""))
+    -- last resort, the last word of the id: Projectile_Arcana_Drawn_Spell_SeedOfDoubt -> "SeedOfDoubt",
+    -- Target_Arcana_Created_Spell_WeaveSurge_Joy -> "Joy"
+    return (id:gsub("^%a*_?Arcana_%a+_%a+_", ""):gsub("^.*_", ""))
 end
 
 function O.NameOf(id)

@@ -1,7 +1,7 @@
 ---
 id: 23.02/Resonant/SPL_TheTwoCups
 owner: Spell Designer
-game_id: Shout_Arcana_Created_Aspect_TwoCups
+game_id: Shout_Arcana_Created_Spell_Aspect_TwoCups
 design: 21.04/Resonant/DESIGN.md §9.1
 reviewed: 2026-10-16 ARC-0014 — no change (R49–R68 checked); 2026-10-16 ARC-0021 — display name checked, no change
 ---

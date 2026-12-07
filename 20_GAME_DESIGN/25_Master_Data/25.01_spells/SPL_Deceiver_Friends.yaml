@@ -5,7 +5,7 @@ subclass: Deceiver
 ticket: ARC-0019
 design: "21.04/Deceiver/DESIGN.md §5"
 balance_report: "22.05/Deceiver.md"
-game_ids: [Target_Arcana_Util_Friends, Target_Arcana_Util_Friends_6, FRIENDS, FRIENDS_EX]
+game_ids: [Target_Arcana_Util_Spell_Friends, Target_Arcana_Util_Spell_Friends_6, FRIENDS, FRIENDS_EX]
 values:
   range:    { value: 9, unit: metres }
   duration: { value: 10, unit: turns, note: "slots 1–5, Concentration; slot 6: until removed, no Concentration, unnoticed (DV14)" }

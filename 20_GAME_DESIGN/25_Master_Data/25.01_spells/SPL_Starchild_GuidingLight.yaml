@@ -5,7 +5,7 @@ subclass: Starchild
 ticket: ARC-0023
 design: "21.04/Starchild/DESIGN.md §5"
 balance_report: "22.05/Starchild.md"
-game_ids: [Shout_Arcana_Card_Spell_StarRadiance, STAR_RADIANCE, STAR_RADIANCE_AURA]
+game_ids: [Shout_Arcana_Drawn_Spell_StarRadiance, STAR_RADIANCE, STAR_RADIANCE_AURA]
 values:
   aura_radius:   { value: 9, unit: metres }
   duration:      { value: 10, unit: turns, note: "Concentration (Star Radiance today)" }

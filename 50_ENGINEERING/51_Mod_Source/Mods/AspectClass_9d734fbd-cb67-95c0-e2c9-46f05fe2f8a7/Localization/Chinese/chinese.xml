@@ -63,7 +63,7 @@
   <content contentuid="hb680e413ga782gddaag9097gbeaa9b35c6a9" version="2">撤回</content>
   <content contentuid="h62eccccagdbe3g230bg3715g97e90882e0c1" version="4">传送回你之前的位置。</content>
   <content contentuid="h2bfb3759ga241g9495g65ddg9e2d6f843aab" version="1">魔影迷踪</content>
-  <content contentuid="ha600849fgd60bg0304g0ae8gd0576ef7fa29" version="8">穿梭空间，在落点造成伤害。在2回合内，你可以施展&lt;LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Withdraw"&gt;撤回&lt;/LSTag&gt;传送回原位。</content>
+  <content contentuid="ha600849fgd60bg0304g0ae8gd0576ef7fa29" version="8">穿梭空间，在落点造成伤害。在2回合内，你可以施展&lt;LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Withdraw"&gt;撤回&lt;/LSTag&gt;传送回原位。</content>
   <content contentuid="hb619d7e4g5900gda93ge912g6a66824f4016" version="1">故技重施：魔影迷踪</content>
   <content contentuid="h87105db1gb18ag4156gf9abgd43725d9eb27" version="1">心灵感应</content>
   <content contentuid="h7842e27dg8735g34a2g4b1eg277ee1e249ea" version="3">你可以读取思维并&lt;LSTag Type="Status" Tooltip="DETECT_THOUGHTS"&gt;侦测思想&lt;/LSTag&gt;。</content>
@@ -180,9 +180,9 @@
   <content contentuid="hf4767ceag7e98g7466g81cdg572e1744f0aa" version="2">无缚者</content>
   <content contentuid="h65e864dfg6fabg0d32gef8bgf8558787ab9c" version="2">我们随流浪之风而动，从不被任何道路束缚，在开阔天空下自由自在。</content>
   <content contentuid="hdb9aca65g1d8ag0b4fg4907g7797d5506932" version="2">印记技术</content>
-  <content contentuid="he624619ag7ba5gd55fge4dfgc5905104b8f4" version="3">向一个生物投掷强化版&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Card_Spell_SeedOfDoubt"&gt;恶意魔印&lt;/LSTag&gt;，造成[1]点伤害并标记其&lt;LSTag Type="Status" Tooltip="SEED"&gt;印记&lt;/LSTag&gt;。</content>
+  <content contentuid="he624619ag7ba5gd55fge4dfgc5905104b8f4" version="3">向一个生物投掷强化版&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Drawn_Spell_SeedOfDoubt"&gt;恶意魔印&lt;/LSTag&gt;，造成[1]点伤害并标记其&lt;LSTag Type="Status" Tooltip="SEED"&gt;印记&lt;/LSTag&gt;。</content>
   <content contentuid="h200724afg96c5gcdcegbc15g5d898fa0a99e" version="4">目标被削弱版幻影锁链束缚，造成[1]点伤害两次，并在回合结束时&lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;束缚&lt;/LSTag&gt;。</content>
-  <content contentuid="h98433cefgd6dfg3e06g3791g33bdfcb25951" version="4">以强化版&lt;LSTag Type="Spell" Tooltip="Target_Arcana_Card_Spell_BindingFalsehood"&gt;幻影锁链&lt;/LSTag&gt;束缚一个生物。在其回合结束时，该生物陷入&lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;束缚&lt;/LSTag&gt;。</content>
+  <content contentuid="h98433cefgd6dfg3e06g3791g33bdfcb25951" version="4">以强化版&lt;LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_BindingFalsehood"&gt;幻影锁链&lt;/LSTag&gt;束缚一个生物。在其回合结束时，该生物陷入&lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;束缚&lt;/LSTag&gt;。</content>
   <content contentuid="ha88ea3afg2012g59e5g8455gb13b526c3109" version="1">故技重施：撤回</content>
   <content contentuid="ha9ab263dg2d5ag59d8ge6ebg41fd212787aa" version="3">星辉恩典</content>
   <content contentuid="h9c380e04gfe24g4f57gbb0fg8e317ec95eae" version="3">将同伴的命运与不朽的宇宙光芒相连。你的盟友受到治疗时将恢复最大可能的&lt;LSTag Tooltip="HitPoints"&gt;生命值&lt;/LSTag&gt;。同时，他们在感知&lt;LSTag Tooltip="SavingThrow"&gt;豁免检定&lt;/LSTag&gt;和死亡豁免上具有&lt;LSTag Tooltip="Advantage"&gt;优势&lt;/LSTag&gt;。</content>
@@ -228,21 +228,21 @@
   <content contentuid="h2a0b5783gffb9gab5cge25fg40567d09d2ab" version="2">风之偏转：回射</content>
   <content contentuid="hc7a1320ag001bg324fg456fg54638e396870" version="1">以反应接住远程武器攻击的抛射物，并将其射回攻击者。</content>
   <content contentuid="h6d997ff6g83a9g9559g93e2g130982ccf79b" version="2">风之偏转</content>
-  <content contentuid="h402ace5bgf1e8g2fe1gf6e4g220b7505458b" version="5">减少远程武器攻击的伤害，数值为1d10 + 敏捷&lt;LSTag Tooltip="AbilityModifier"&gt;调整值&lt;/LSTag&gt; + 奥术等级。&lt;br&gt;&lt;br&gt;若伤害减至0，你消耗1点奥术精髓以&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Reaction_GaleDeflection"&gt;偏转飞弹&lt;/LSTag&gt;。</content>
+  <content contentuid="h402ace5bgf1e8g2fe1gf6e4g220b7505458b" version="5">减少远程武器攻击的伤害，数值为1d10 + 敏捷&lt;LSTag Tooltip="AbilityModifier"&gt;调整值&lt;/LSTag&gt; + 奥术等级。&lt;br&gt;&lt;br&gt;若伤害减至0，你消耗1点奥术精髓以&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Inner_Spell_GaleDeflection"&gt;偏转飞弹&lt;/LSTag&gt;。</content>
   <content contentuid="h2837f023g0194gbdcbga128g045992bece74" version="1">你只能减少攻击的伤害，任何额外效果无法被抵消。</content>
   <content contentuid="h897a14fdg9fe4g57c0gf872g62928fc7b142" version="1">风之偏转</content>
-  <content contentuid="hcfea4405g7556g969dg0f13gdb93207a863d" version="8">以反应减少远程武器攻击的伤害，数值为1d10 + 敏捷&lt;LSTag Tooltip="AbilityModifier"&gt;调整值&lt;/LSTag&gt; + 奥术等级。若伤害减至0，你可消耗[1]点&lt;LSTag Type="ActionResource" Tooltip="ArcaneEssence"&gt;奥术精髓&lt;/LSTag&gt;以&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Reaction_GaleDeflection"&gt;偏转飞弹&lt;/LSTag&gt;。</content>
+  <content contentuid="hcfea4405g7556g969dg0f13gdb93207a863d" version="8">以反应减少远程武器攻击的伤害，数值为1d10 + 敏捷&lt;LSTag Tooltip="AbilityModifier"&gt;调整值&lt;/LSTag&gt; + 奥术等级。若伤害减至0，你可消耗[1]点&lt;LSTag Type="ActionResource" Tooltip="ArcaneEssence"&gt;奥术精髓&lt;/LSTag&gt;以&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Inner_Spell_GaleDeflection"&gt;偏转飞弹&lt;/LSTag&gt;。</content>
   <content contentuid="hf3063b7ag3bb9ga30cgc8eagde1503cab63f" version="5">你只能减少攻击的伤害，任何额外效果无法被抵消。仅能在未穿戴护甲或使用盾牌时生效。</content>
   <content contentuid="h505342d8g9905g2f9cg6775g4562b770bc96" version="2">风之偏转：回射</content>
   <content contentuid="hac5f848fg4cc0g9eb9gf88eg9cf5e9a17da8" version="1">弯曲空气，将远程武器攻击的抛射物射回攻击者。</content>
   <content contentuid="hc00e61ffgd138g2aebg1ae3gb2ebd101cfe7" version="1">风之拨挡飞弹</content>
   <content contentuid="h8b8eeebagfe2cg497bg39ffgac01155dafec" version="1">你可以用反应拨挡远程武器攻击的飞弹。如此做时，伤害减少1d10 + [1] + 你的奥术职业等级。</content>
   <content contentuid="h9ea9a38eg055fg1436g4aa5g9f803436c957" version="1">切换风之拨挡飞弹</content>
-  <content contentuid="hc4bdf824ge0f9gd52fg2db7g310ec3b8489e" version="3">可以&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Card_Ability_Fly_Untethered"&gt;飞行&lt;/LSTag&gt;至目标位置。&lt;br&gt;&lt;br&gt;穿戴护甲或盾牌会使此效果结束。</content>
+  <content contentuid="hc4bdf824ge0f9gd52fg2db7g310ec3b8489e" version="3">可以&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Inner_Spell_Untethered_Fly"&gt;飞行&lt;/LSTag&gt;至目标位置。&lt;br&gt;&lt;br&gt;穿戴护甲或盾牌会使此效果结束。</content>
   <content contentuid="h7afe5150gfa19g346agcf0cge62a82e32513" version="1">飞行</content>
   <content contentuid="h0e663f8bg9fdcgca3cg0a62g0046a8609552" version="1">飞至目标位置。</content>
   <content contentuid="ha4615c56gf178gd9b4g85ffgb044857109de" version="2">无拘</content>
-  <content contentuid="hc722a395gc58egeaa3g741ag3ed8de7bb01f" version="3">摆脱尘世束缚，获得&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Card_Ability_Fly_Untethered"&gt;飞行&lt;/LSTag&gt;能力。</content>
+  <content contentuid="hc722a395gc58egeaa3g741ag3ed8de7bb01f" version="3">摆脱尘世束缚，获得&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Inner_Spell_Untethered_Fly"&gt;飞行&lt;/LSTag&gt;能力。</content>
   <content contentuid="h862291ffg0dcagc01agff59g3707148c1f0c" version="1">仅能在未穿戴护甲或使用盾牌时使用。穿戴护甲或盾牌会使此效果结束。</content>
   <content contentuid="h82844638g0047g3b7cg19d4g22048d1b74e0" version="1">仅能在未穿戴护甲或使用盾牌时使用。穿戴护甲或盾牌会使此效果结束。</content>
   <content contentuid="he1334bc7g6336gf33fg3a0bg9b16c790118a" version="1">仅能在未穿戴护甲或使用盾牌时使用。穿戴护甲或盾牌会使此效果结束。</content>
@@ -297,10 +297,10 @@
   <content contentuid="h2af540ceg3270g135dgfac9gb0872364a141" version="2">你在感知&lt;LSTag Tooltip="SavingThrow"&gt;豁免检定&lt;/LSTag&gt;和死亡豁免上具有&lt;LSTag Tooltip="Advantage"&gt;优势&lt;/LSTag&gt;，且受到治疗时恢复最大可能的&lt;LSTag Tooltip="HitPoints"&gt;生命值&lt;/LSTag&gt;。</content>
   <content contentuid="h5296a561g6657gcebfg01c3gec467e5b2184" version="3">目标在&lt;LSTag Tooltip="AttackRoll"&gt;攻击检定&lt;/LSTag&gt;上具有&lt;LSTag Tooltip="Disadvantage"&gt;劣势&lt;/LSTag&gt;。攻击和法术的范围缩短至[1]。&lt;br&gt;&lt;br&gt;对目盲生物的攻击检定具有&lt;LSTag Tooltip="Advantage"&gt;优势&lt;/LSTag&gt;。</content>
   <content contentuid="hdbb31595g0281g9e7bg1712g83c20871fd72" version="1">终极闪光</content>
-  <content contentuid="h16b813eegcb5agd60bg8e29gae9496f7d05c" version="1">可以&lt;LSTag Type="Spell" Tooltip="Zone_Arcana_Created_FinalSpark_Recreate"&gt;重新施放终极闪光&lt;/LSTag&gt;。</content>
+  <content contentuid="h16b813eegcb5agd60bg8e29gae9496f7d05c" version="1">可以&lt;LSTag Type="Spell" Tooltip="Zone_Arcana_Created_Spell_FinalSpark_Recreate"&gt;重新施放终极闪光&lt;/LSTag&gt;。</content>
   <content contentuid="h3e550559g7fedg8941g3cdfg7fde0c29c41b" version="1">奥术恢复</content>
   <content contentuid="h73964a1ag6fb8gf74cg4e8bg869c1c2ead5f" version="8">在静默中，你的本质回流。恢复&lt;LSTag Type="ActionResource" Tooltip="ArcaneEssence"&gt;[1]点奥术精髓&lt;/LSTag&gt;。</content>
-  <content contentuid="h09199a5cgad67gfd29gefbeg8d703eeece16" version="3">在法术持续期间，你可以不消耗&lt;LSTag Type="ActionResource" Tooltip="ArcaneEssence"&gt;奥术精髓&lt;/LSTag&gt;&lt;LSTag Type="Spell" Tooltip="Zone_Arcana_Created_FinalSpark_Recreate"&gt;重新施放终极闪光&lt;/LSTag&gt;。</content>
+  <content contentuid="h09199a5cgad67gfd29gefbeg8d703eeece16" version="3">在法术持续期间，你可以不消耗&lt;LSTag Type="ActionResource" Tooltip="ArcaneEssence"&gt;奥术精髓&lt;/LSTag&gt;&lt;LSTag Type="Spell" Tooltip="Zone_Arcana_Created_Spell_FinalSpark_Recreate"&gt;重新施放终极闪光&lt;/LSTag&gt;。</content>
   <content contentuid="hd726110ega7a4g12edgd5fcgd40ea4f34da9" version="1">重新施放终极闪光</content>
   <content contentuid="h5f437c8cgbae1g20dag761bg9934569dad1d" version="1">再次释放浓缩的光耀能量束。路径上所有生物&lt;LSTag Type="Status" Tooltip="FINAL_SPARK"&gt;被致盲&lt;/LSTag&gt;并笼罩在&lt;LSTag Type="Status" Tooltip="FAERIE_FIRE"&gt;妖火&lt;/LSTag&gt;之中。若此奥术力量杀死一个生物，你所有能力的冷却时间重置。</content>
   <content contentuid="h75d3c039g8f97g2447gebeeg60b248ba98bf" version="3">天眼</content>
@@ -521,7 +521,7 @@
   <content contentuid="h8db03496gc1e4g2343g6f20gf951a4afda58" version="1">仅在未穿戴护甲或使用盾牌时生效。</content>
   <content contentuid="h6507b6e7g5e30g5a89g923dg11f8b4e5735e" version="1">仅在未穿戴护甲或使用盾牌时生效。</content>
   <content contentuid="h795d3f9bg4693g7095gaeeeg14daa8dec939" version="1">仅在未穿戴护甲或使用盾牌时生效。</content>
-  <content contentuid="h19148393g43edg142eg8af8gc41f2c6b60f9" version="2">以削弱版&lt;LSTag Type="Spell" Tooltip="Target_Arcana_Card_Spell_BindingFalsehood"&gt;幻影锁链&lt;/LSTag&gt;束缚一个生物。在其回合结束时，该生物陷入&lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;束缚&lt;/LSTag&gt;。</content>
+  <content contentuid="h19148393g43edg142eg8af8gc41f2c6b60f9" version="2">以削弱版&lt;LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_BindingFalsehood"&gt;幻影锁链&lt;/LSTag&gt;束缚一个生物。在其回合结束时，该生物陷入&lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;束缚&lt;/LSTag&gt;。</content>
   <content contentuid="he3d63e7ege30bg4ab2gb047ga84261db272b" version="2">无缚者长袍</content>
   <content contentuid="h8e552a9cgcf9bg0600g43bbg028d56c53aa7" version="4">永恒者的板甲</content>
   <content contentuid="h5579f51ega301g3a6dgd1e8g6ef02575405c" version="4">暗沉的钢铁承载着早已被遗忘的战争留下的斑驳痕迹，其表面未经多余的打磨。即便在正午的阳光下，这副护甲依旧透着寒意，仿佛不愿交出它所见证过的一切。纵使生者早已遗忘，死亡仍铭记每一个名字。</content>
@@ -558,12 +558,12 @@
   <content contentuid="h74931156g68e6g78c3g675fgcd9196f71a0c" version="1">故技重施魔影迷踪助手</content>
   <content contentuid="hfed34aaeg7703g6c7dga63fg744706fe3e37" version="1">撤回计时器</content>
   <content contentuid="h57eca00agcff4g213egb196ge7559da316b7" version="1">解除你的伪装，恢复本来的容貌。</content>
-  <content contentuid="hf22a0eedgbc8dgc316g2434g51c6f4982dc4" version="1">向一个生物投掷削弱版&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Card_Spell_SeedOfDoubt"&gt;恶意魔印&lt;/LSTag&gt;，造成[1]点伤害并标记其&lt;LSTag Type="Status" Tooltip="SEED"&gt;印记&lt;/LSTag&gt;。</content>
+  <content contentuid="hf22a0eedgbc8dgc316g2434g51c6f4982dc4" version="1">向一个生物投掷削弱版&lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Drawn_Spell_SeedOfDoubt"&gt;恶意魔印&lt;/LSTag&gt;，造成[1]点伤害并标记其&lt;LSTag Type="Status" Tooltip="SEED"&gt;印记&lt;/LSTag&gt;。</content>
   <content contentuid="h34f46efbg619ag290ag7eddg2383b122a86a" version="1">镜像法术助手</content>
   <content contentuid="hcf63cdf5g1419g1ed1g7f0egbe02ac50a35f" version="1">上次施展：幻影锁链</content>
   <content contentuid="hbbe87a54g9882ga869g13a3g51d491fb409e" version="1">魔影迷踪助手</content>
   <content contentuid="h2a283036g31f4ga58bgc5d4g83b36478a82e" version="1">上次施展：恶意魔印</content>
-  <content contentuid="hea3258c7g78a8g47c1g40cbg1263fd6d0156" version="1">以强化版&lt;LSTag Type="Spell" Tooltip="Target_Arcana_Card_Spell_Veilstep"&gt;魔影迷踪&lt;/LSTag&gt;穿梭空间，在落点造成伤害。在2回合内，你可以施展&lt;LSTag Type="Spell" Tooltip="Shout_Arcana_Created_TwiceTold_Withdraw"&gt;撤回&lt;/LSTag&gt;传送回原位。</content>
+  <content contentuid="hea3258c7g78a8g47c1g40cbg1263fd6d0156" version="1">以强化版&lt;LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_Veilstep"&gt;魔影迷踪&lt;/LSTag&gt;穿梭空间，在落点造成伤害。在2回合内，你可以施展&lt;LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_TwiceTold_Withdraw"&gt;撤回&lt;/LSTag&gt;传送回原位。</content>
   <content contentuid="h3c4edb12g2741g4fd0g7808g1b880efe0603" version="1">上次施展：魔影迷踪</content>
   <content contentuid="h75b888d9gfb47g2bc1ge9b9gb7555ade89f3" version="2">奥术碎片</content>
   <content contentuid="hf2380d02g4523g5595ge459g914a7fc4f4f0" version="4">在战斗中，每当你施展一个奥术法术时，获得等同于该法术等级的奥术碎片。</content>

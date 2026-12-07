@@ -116,9 +116,9 @@ Keep this section in every guide; it is how the Owner reads the rest.
 | 08 | Stats Editor | Stats / Passive | `Arcana_Passive_Zephyr_Gale` | new | — | ☐ |
 | 09 | Stats Editor | Stats / Passive | `Arcana_Passive_Zephyr_Storm` | new | 06 | ☐ |
 | 10 | Stats Editor | Stats / Passive | `Arcana_Passive_Zephyr_Hurricane` | new | — | ☐ |
-| 11 | Stats Editor | SpellData / Target | `Target_Arcana_Created_ZephyrStrike` | new | 08 | ☐ |
-| 12 | Stats Editor | SpellData / Rush | `Rush_Arcana_Created_ZephyrRush` | new | 01, 08 | ☐ |
-| 13 | Stats Editor | SpellData / Rush | `Rush_Arcana_Created_ZephyrRush_Storm` | new | 01, 06, 12 | ☐ |
+| 11 | Stats Editor | SpellData / Target | `Target_Arcana_Created_Spell_ZephyrStrike` | new | 08 | ☐ |
+| 12 | Stats Editor | SpellData / Rush | `Rush_Arcana_Created_Spell_ZephyrRush` | new | 01, 08 | ☐ |
+| 13 | Stats Editor | SpellData / Rush | `Rush_Arcana_Created_Spell_ZephyrRush_Storm` | new | 01, 06, 12 | ☐ |
 | 14 | Stats Editor | StatusData / Status_BOOST | `BAG_READY` | new | — | ☐ |
 | 15 | Stats Editor | StatusData / Status_BOOST | `BAG_OPEN` | new | — | ☐ |
 | 16 | Stats Editor | StatusData / Status_BOOST | `TAILWIND_BOREAS` | new | — | ☐ |
@@ -131,19 +131,19 @@ Keep this section in every guide; it is how the Owner reads the rest.
 | 23 | Stats Editor | StatusData / Status_BOOST | `WIND_NOTUS` | new | 01, 18, 19 | ☐ |
 | 24 | Stats Editor | StatusData / Status_BOOST | `WIND_EURUS` | new | 01, 20, 21 | ☐ |
 | 25 | Stats Editor | Stats / Passive | `Arcana_Passive_AeolusBag` | new | — | ☐ |
-| 26 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag` | new | 14, 15 | ☐ |
-| 27 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag_Boreas` | new | 10, 14, 15, 26 | ☐ |
-| 28 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag_Notus` | new | 10, 14, 15, 26 | ☐ |
-| 29 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag_Eurus` | new | 08, 10, 14, 15, 27 | ☐ |
-| 30 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag_BoreasNotus` | new | 10, 14, 15, 27 | ☐ |
-| 31 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag_BoreasEurus` | new | 30 | ☐ |
-| 32 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag_NotusEurus` | new | 30 | ☐ |
+| 26 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Gen_AeolusBag` | new | 14, 15 | ☐ |
+| 27 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Spell_AeolusBag_Boreas` | new | 10, 14, 15, 26 | ☐ |
+| 28 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Spell_AeolusBag_Notus` | new | 10, 14, 15, 26 | ☐ |
+| 29 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Spell_AeolusBag_Eurus` | new | 08, 10, 14, 15, 27 | ☐ |
+| 30 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus` | new | 10, 14, 15, 27 | ☐ |
+| 31 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Gen_AeolusBag_BoreasEurus` | new | 30 | ☐ |
+| 32 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Spell_AeolusBag_NotusEurus` | new | 30 | ☐ |
 | 33 | Stats Editor | StatusData / Status_BOOST | `CALM_GUST_1` | new | — | ☐ |
 | 34 | Stats Editor | StatusData / Status_BOOST | `CALM_GUST_2` | new | 33 | ☐ |
 | 35 | Stats Editor | StatusData / Status_BOOST | `CALM_GUST_3` | new | 33 | ☐ |
 | 36 | Stats Editor | StatusData / Status_BOOST | `CALM_GUST_4` | new | 33 | ☐ |
 | 37 | Stats Editor | StatusData / Status_BOOST | `CALM_GUST_5` | new | 33 | ☐ |
-| 38 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_TheCalm` | new | 15 | ☐ |
+| 38 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Spell_TheCalm` | new | 15 | ☐ |
 | 39 | Stats Editor | StatusData / Status_BOOST | `INTO_THE_STORM` | new | — | ☐ |
 | 40 | Stats Editor | StatusData / Status_BOOST | `FOOL_ZEPHYR_FREE` | new | 12 | ☐ |
 | 41 | Stats Editor | StatusData / Status_BOOST | `ASPECT_PROGRESS_FOOL` | new | — | ☐ |
@@ -165,35 +165,35 @@ Keep this section in every guide; it is how the Owner reads the rest.
 | 57 | Stats Editor | Stats / Passive | `Arcana_Passive_Weightless_4` | new | 56 | ☐ |
 | 58 | Stats Editor | Stats / Passive | `Arcana_Passive_Weightless_8` | new | 56 | ☐ |
 | 59 | Stats Editor | Stats / Passive | `Arcana_Passive_Weightless_12` | new | 56 | ☐ |
-| 60 | Stats Editor | Stats / Passive | `Arcana_Passive_BetheLeaf` | new | — | ☐ |
+| 60 | Stats Editor | Stats / Passive | `Arcana_Passive_BeTheLeaf` | new | — | ☐ |
 | 61 | Stats Editor | Stats / Passive | `Arcana_Passive_FlowingStrikesAgility` | new | — | ☐ |
 | 62 | Stats Editor | Stats / Passive | `Arcana_Passive_FlowingStrikesPrecision` | new | — | ☐ |
 | 63 | Stats Editor | Stats / Passive | `Arcana_Passive_MagicStrikes` | new | — | ☐ |
 | 64 | Stats Editor | Stats / Passive | `Arcana_Passive_FlowingAssault` | new | — | ☐ |
 | 65 | Stats Editor | Stats / Passive | `Arcana_Passive_EmptyState` | new | — | ☐ |
-| 66 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_GaleBurst` | new | 01 | ☐ |
-| 67 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_GaleBurst_3` | new | 01, 66 | ☐ |
-| 68 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_GaleBurst_4` | new | 01, 66 | ☐ |
-| 69 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_GaleBurst_5` | new | 01, 66 | ☐ |
-| 70 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_GaleBurst_6` | new | 01, 66 | ☐ |
-| 71 | Stats Editor | SpellData / Zone | `Zone_Arcana_Card_Spell_WindBlast` | new | 01 | ☐ |
+| 66 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_GaleBurst` | new | 01 | ☐ |
+| 67 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_GaleBurst_3` | new | 01, 66 | ☐ |
+| 68 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_GaleBurst_4` | new | 01, 66 | ☐ |
+| 69 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_GaleBurst_5` | new | 01, 66 | ☐ |
+| 70 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_GaleBurst_6` | new | 01, 66 | ☐ |
+| 71 | Stats Editor | SpellData / Zone | `Zone_Arcana_Drawn_Spell_WindBlast` | new | 01 | ☐ |
 | 72 | Stats Editor | StatusData / Status_BOOST | `EVASIVE_FLOW_OPENING` | new | — | ☐ |
 | 73 | Stats Editor | StatusData / Status_BOOST | `WIND_WHISPERS` | new | — | ☐ |
-| 74 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_WindWhispers` | new | 72, 73 | ☐ |
-| 75 | Stats Editor | SpellData / Target | `Target_Arcana_WindRiposte` | new | 11 | ☐ |
-| 76 | Stats Editor | Stats / Interrupt | `Interrupt_Arcana_WindWhispers_Riposte` | new | 75 | ☐ |
+| 74 | Stats Editor | SpellData / Shout | `Shout_Arcana_Drawn_Spell_WindWhispers` | new | 72, 73 | ☐ |
+| 75 | Stats Editor | SpellData / Target | `Target_Arcana_Inner_Spell_WindRiposte` | new | 11 | ☐ |
+| 76 | Stats Editor | Stats / Interrupt | `Interrupt_Arcana_Inner_Reaction_WindWhispers_Riposte` | new | 75 | ☐ |
 | 77 | Stats Editor | StatusData / Status_BOOST | `FLOW_STATE` | new | — | ☐ |
-| 78 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_FlowState` | new | 77 | ☐ |
-| 79 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_FlowState_5` | new | 77, 78 | ☐ |
-| 80 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_FlowState_6` | new | 77, 78 | ☐ |
+| 78 | Stats Editor | SpellData / Shout | `Shout_Arcana_Drawn_Spell_FlowState` | new | 77 | ☐ |
+| 79 | Stats Editor | SpellData / Shout | `Shout_Arcana_Drawn_Spell_FlowState_5` | new | 77, 78 | ☐ |
+| 80 | Stats Editor | SpellData / Shout | `Shout_Arcana_Drawn_Spell_FlowState_6` | new | 77, 78 | ☐ |
 | 81 | Stats Editor | StatusData / Status_BOOST | `GALE_DEFLECTION_READY` | new | — | ☐ |
 | 82 | Stats Editor | StatusData / Status_BOOST | `GALE_DEFLECTION_USED_TECH` | new | — | ☐ |
 | 83 | Stats Editor | StatusData / Status_EFFECT | `INTERRUPT_GALE_DEFLECT_MISSILES_HIT` | new | — | ☐ |
 | 84 | Stats Editor | Stats / Passive | `Arcana_Passive_GaleDeflection` | new | — | ☐ |
-| 85 | Stats Editor | SpellData / Projectile | `Projectile_Arcana_Reaction_GaleDeflection` | new | — | ☐ |
-| 86 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Passive_GaleDeflection` | new | 81 | ☐ |
-| 87 | Stats Editor | Stats / Interrupt | `Interrupt_Arcana_Reaction_GaleDeflection` | new | 82, 83 | ☐ |
-| 88 | Stats Editor | Stats / Interrupt | `Interrupt_Arcana_Reaction_GaleDeflection_Return` | new | 85 | ☐ |
+| 85 | Stats Editor | SpellData / Projectile | `Projectile_Arcana_Inner_Spell_GaleDeflection` | new | — | ☐ |
+| 86 | Stats Editor | SpellData / Shout | `Shout_Arcana_Drawn_Reaction_GaleDeflection` | new | 81 | ☐ |
+| 87 | Stats Editor | Stats / Interrupt | `Interrupt_Arcana_Inner_Reaction_GaleDeflection` | new | 82, 83 | ☐ |
+| 88 | Stats Editor | Stats / Interrupt | `Interrupt_Arcana_Inner_Reaction_GaleDeflection_Return` | new | 85 | ☐ |
 | 89 | Stats Editor | StatusData / Status_BOOST | `STORM_FISTS` | new | 01 | ☐ |
 | 90 | Stats Editor | StatusData / Status_BOOST | `STORM_FISTS_5` | new | 01, 89 | ☐ |
 | 91 | Stats Editor | StatusData / Status_BOOST | `STORM_FISTS_6` | new | 01, 89 | ☐ |
@@ -201,8 +201,8 @@ Keep this section in every guide; it is how the Owner reads the rest.
 | 93 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_StormFists_5` | new | 90, 92 | ☐ |
 | 94 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_StormFists_6` | new | 91, 92 | ☐ |
 | 95 | Stats Editor | StatusData / Status_BOOST | `FLY_UNTETHERED` | new | — | ☐ |
-| 96 | Stats Editor | SpellData / Projectile | `Projectile_Arcana_Card_Ability_Fly_Untethered` | new | — | ☐ |
-| 97 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Ability_Untethered` | new | 04, 95 | ☐ |
+| 96 | Stats Editor | SpellData / Projectile | `Projectile_Arcana_Inner_Spell_Untethered_Fly` | new | — | ☐ |
+| 97 | Stats Editor | SpellData / Shout | `Shout_Arcana_Util_Spell_Untethered` | new | 04, 95 | ☐ |
 | 98 | Stats Editor | SpellData / Rush | `Rush_Arcana_Created_Aspect_LeapOfFaith` | new | — | ☐ |
 | 99 | Stats Editor | SpellData / Target | `Target_Arcana_Created_WhereTheWindsMeet` | new | 01, 15 | ☐ |
 | 100 | Stats Editor | Stats / Armor | `ARCANA_CC_ARM_Robe_Unbound` | new | — | ☐ |
@@ -376,21 +376,21 @@ NOT DB_ARCANA_Headwind(_Wind, _Headwind);
 PROC
 PROC_ARCANA_Unbound_AeolusBag_Init()
 THEN
-DB_ARCANA_BagSpell("Shout_Arcana_Created_AeolusBag_Boreas");
-DB_ARCANA_BagSpell("Shout_Arcana_Created_AeolusBag_Notus");
-DB_ARCANA_BagSpell("Shout_Arcana_Created_AeolusBag_Eurus");
-DB_ARCANA_BagSpell("Shout_Arcana_Created_AeolusBag_BoreasNotus");
-DB_ARCANA_BagSpell("Shout_Arcana_Created_AeolusBag_NotusEurus");
-DB_ARCANA_BagSpell("Shout_Arcana_Created_AeolusBag_EurusBoreas");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_Boreas", "WIND_BOREAS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_Notus", "WIND_NOTUS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_Eurus", "WIND_EURUS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_BoreasNotus", "WIND_BOREAS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_BoreasNotus", "WIND_NOTUS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_NotusEurus", "WIND_NOTUS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_NotusEurus", "WIND_EURUS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_EurusBoreas", "WIND_EURUS");
-DB_ARCANA_BagWind("Shout_Arcana_Created_AeolusBag_EurusBoreas", "WIND_BOREAS");
+DB_ARCANA_BagSpell("Shout_Arcana_Created_Spell_AeolusBag_Boreas");
+DB_ARCANA_BagSpell("Shout_Arcana_Created_Spell_AeolusBag_Notus");
+DB_ARCANA_BagSpell("Shout_Arcana_Created_Spell_AeolusBag_Eurus");
+DB_ARCANA_BagSpell("Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus");
+DB_ARCANA_BagSpell("Shout_Arcana_Created_Spell_AeolusBag_NotusEurus");
+DB_ARCANA_BagSpell("Shout_Arcana_Created_Spell_AeolusBag_EurusBoreas");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_Boreas", "WIND_BOREAS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_Notus", "WIND_NOTUS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_Eurus", "WIND_EURUS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus", "WIND_BOREAS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus", "WIND_NOTUS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_NotusEurus", "WIND_NOTUS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_NotusEurus", "WIND_EURUS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_EurusBoreas", "WIND_EURUS");
+DB_ARCANA_BagWind("Shout_Arcana_Created_Spell_AeolusBag_EurusBoreas", "WIND_BOREAS");
 DB_ARCANA_Headwind("WIND_BOREAS", "HEADWIND_BOREAS");
 DB_ARCANA_Headwind("WIND_NOTUS", "HEADWIND_NOTUS");
 DB_ARCANA_Headwind("WIND_EURUS", "HEADWIND_EURUS");
@@ -749,7 +749,7 @@ ApplyStatus(_Foe, "WINDSWEPT", 12.0, 1, _Born);
 
 //REGION Aspect card: The Calm (the turns left become gusts on every enemy under a headwind, then release and reopen)
 IF
-CastedSpell((CHARACTER)_Born, "Shout_Arcana_Created_TheCalm", _, _, _)
+CastedSpell((CHARACTER)_Born, "Shout_Arcana_Created_Spell_TheCalm", _, _, _)
 AND
 DB_ARCANA_BagTurns(_Born, _R)
 AND
@@ -890,7 +890,7 @@ Used by Leap of Faith's Thunder damage.
 | Field | Value |
 |---|---|
 | Name | `Unbound Level 1` |
-| Spells | `Target_Arcana_Card_Spell_GaleBurst` |
+| Spells | `Target_Arcana_Drawn_Spell_GaleBurst` |
 
 UUID: ________
 
@@ -899,7 +899,7 @@ UUID: ________
 | Field | Value |
 |---|---|
 | Name | `Unbound Level 2` |
-| Spells | `Shout_Arcana_Created_AeolusBag` |
+| Spells | `Shout_Arcana_Created_Gen_AeolusBag` |
 
 UUID: ________
 
@@ -908,7 +908,7 @@ UUID: ________
 | Field | Value |
 |---|---|
 | Name | `Unbound Level 3` |
-| Spells | `Zone_Arcana_Card_Spell_WindBlast` |
+| Spells | `Zone_Arcana_Drawn_Spell_WindBlast` |
 
 UUID: ________
 
@@ -917,7 +917,7 @@ UUID: ________
 | Field | Value |
 |---|---|
 | Name | `Unbound Level 5` |
-| Spells | `Shout_Arcana_Card_Spell_WindWhispers` |
+| Spells | `Shout_Arcana_Drawn_Spell_WindWhispers` |
 
 UUID: ________
 
@@ -926,7 +926,7 @@ UUID: ________
 | Field | Value |
 |---|---|
 | Name | `Unbound Level 6` |
-| Spells | `Shout_Arcana_Card_Spell_FlowState;Shout_Arcana_Card_Passive_GaleDeflection` |
+| Spells | `Shout_Arcana_Drawn_Spell_FlowState;Shout_Arcana_Drawn_Reaction_GaleDeflection` |
 
 UUID: ________
 
@@ -944,7 +944,7 @@ UUID: ________
 | Field | Value |
 |---|---|
 | Name | `Unbound Level 9` |
-| Spells | `Shout_Arcana_Card_Ability_Untethered` |
+| Spells | `Shout_Arcana_Util_Spell_Untethered` |
 
 UUID: ________
 
@@ -972,8 +972,8 @@ Every row: `Name` `Unbound`, `ProgressionType` `1` (subclass), `TableUUID` = one
 
 | Level | PassivesAdded | PassivesRemoved | Boosts | Selectors | AllowImprovement |
 |---|---|---|---|---|---|
-| 1 (multiclass) | `Arcana_Passive_BetheLeaf;Arcana_Passive_FlowingStrikesAgility;Arcana_Passive_FlowingStrikesPrecision;Monk_SoundSwitch;UnlockedSpellSlotLevel1;Arcana_Passive_Weightless_1;Arcana_Passive_TheOpenRoad;Arcana_Passive_Zephyr` | — | — | `AddSpells(<UUID from step 105>,,,,AlwaysPrepared)` | — |
-| 1 | `Arcana_Passive_BetheLeaf;Arcana_Passive_FlowingStrikesAgility;Arcana_Passive_FlowingStrikesPrecision;Monk_SoundSwitch;UnlockedSpellSlotLevel1;Arcana_Passive_Weightless_1;Arcana_Passive_TheOpenRoad;Arcana_Passive_Zephyr` | — | `ProficiencyBonus(SavingThrow,Dexterity);ProficiencyBonus(SavingThrow,Wisdom)` | `SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(46830276-a1ea-46dd-909e-ad4bf0059235,4);SelectSkillsExpertise(f974ebd6-3725-4b90-bb5c-2b647d41615d,2);AddSpells(<UUID from step 105>,,,,AlwaysPrepared)` | — |
+| 1 (multiclass) | `Arcana_Passive_BeTheLeaf;Arcana_Passive_FlowingStrikesAgility;Arcana_Passive_FlowingStrikesPrecision;Monk_SoundSwitch;UnlockedSpellSlotLevel1;Arcana_Passive_Weightless_1;Arcana_Passive_TheOpenRoad;Arcana_Passive_Zephyr` | — | — | `AddSpells(<UUID from step 105>,,,,AlwaysPrepared)` | — |
+| 1 | `Arcana_Passive_BeTheLeaf;Arcana_Passive_FlowingStrikesAgility;Arcana_Passive_FlowingStrikesPrecision;Monk_SoundSwitch;UnlockedSpellSlotLevel1;Arcana_Passive_Weightless_1;Arcana_Passive_TheOpenRoad;Arcana_Passive_Zephyr` | — | `ProficiencyBonus(SavingThrow,Dexterity);ProficiencyBonus(SavingThrow,Wisdom)` | `SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(46830276-a1ea-46dd-909e-ad4bf0059235,4);SelectSkillsExpertise(f974ebd6-3725-4b90-bb5c-2b647d41615d,2);AddSpells(<UUID from step 105>,,,,AlwaysPrepared)` | — |
 | 2 | `Arcana_Passive_AeolusBag` | — | — | `AddSpells(<UUID from step 106>,,,,AlwaysPrepared)` | — |
 | 3 | `Arcana_Passive_Aspect_Fool_I;Arcana_Passive_Aspect_Fool_Awakening` | — | — | `AddSpells(<UUID from step 107>,,,,AlwaysPrepared)` | — |
 | 4 | `Arcana_Passive_Zephyr_Gale;Arcana_Passive_Weightless_4` | `Arcana_Passive_Weightless_1` | — | — | — |
@@ -1132,12 +1132,12 @@ After an unarmed attack or an Arcane spell: Zephyr Strike, or Zephyr Rush to an 
 |---|---|---|---|
 | Name | `ZEPHYR_STRIKE` | `ZEPHYR_RUSH` | `STORM_RUSH` |
 | DisplayName | `Zephyr Strike` | `Zephyr Rush` | `Storm: The Wind Doesn't Stop` |
-| Description | `You can make a <LSTag Type="Spell" Tooltip="Target_Arcana_Created_ZephyrStrike">Zephyr Strike</LSTag> as a <LSTag Type="ActionResource" Tooltip="BonusActionPoint">bonus action</LSTag> this turn.` | `You can make a <LSTag Type="Spell" Tooltip="Rush_Arcana_Created_ZephyrRush">Zephyr Rush</LSTag> as a <LSTag Type="ActionResource" Tooltip="BonusActionPoint">bonus action</LSTag> this turn.<br><br>Equipping armour or a shield ends this effect.` | `The wind can carry you to one more enemy that isn't <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> this turn.` |
+| Description | `You can make a <LSTag Type="Spell" Tooltip="Target_Arcana_Created_Spell_ZephyrStrike">Zephyr Strike</LSTag> as a <LSTag Type="ActionResource" Tooltip="BonusActionPoint">bonus action</LSTag> this turn.` | `You can make a <LSTag Type="Spell" Tooltip="Rush_Arcana_Created_Spell_ZephyrRush">Zephyr Rush</LSTag> as a <LSTag Type="ActionResource" Tooltip="BonusActionPoint">bonus action</LSTag> this turn.<br><br>Equipping armour or a shield ends this effect.` | `The wind can carry you to one more enemy that isn't <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> this turn.` |
 | Icon | `PassiveFeature_MartialArts_UnarmedDamage` | `Action_Monk_StepOfTheWind_Dash` | `Action_Monk_StepOfTheWind_Dash` |
 | StackId | `ZEPHYR_STRIKE` | `ZEPHYR_RUSH` | `STORM_RUSH` |
 | StackType | `Overwrite` | `Overwrite` | — |
 | TickType | `StartTurn` | `StartTurn` | `EndTurn` |
-| Boosts | `UnlockSpell(Target_Arcana_Created_ZephyrStrike);` | `UnlockSpell(Rush_Arcana_Created_ZephyrRush);` | `UnlockSpell(Rush_Arcana_Created_ZephyrRush_Storm);` |
+| Boosts | `UnlockSpell(Target_Arcana_Created_Spell_ZephyrStrike);` | `UnlockSpell(Rush_Arcana_Created_Spell_ZephyrRush);` | `UnlockSpell(Rush_Arcana_Created_Spell_ZephyrRush_Storm);` |
 | RemoveConditions | `WearingArmor(context.Source) or HasShieldEquipped(context.Source)` | `WearingArmor(context.Source) or HasShieldEquipped(context.Source)` | `WearingArmor(context.Source) or HasShieldEquipped(context.Source)` |
 | RemoveEvents | `OnEquip` | `OnEquip` | `OnEquip;OnCombatEnded` |
 | StatusPropertyFlags | `DisableOverhead;DisableCombatlog;DisablePortraitIndicator` | `DisableOverhead;DisableCombatlog;DisablePortraitIndicator` | `ForceOverhead` |
@@ -1148,12 +1148,12 @@ After an unarmed attack or an Arcane spell: Zephyr Strike, or Zephyr Rush to an 
 |---|---|---|---|
 | Name | `Arcana_Passive_Zephyr` | `Arcana_Passive_Zephyr_Gale` | `Arcana_Passive_Zephyr_Storm` |
 | DisplayName | `Zephyr` | `Zephyr Strike: Gale` | `Zephyr Strike: Storm` |
-| Description | `After making an attack while unarmed or casting an Arcane spell, you can make a <LSTag Type="Spell" Tooltip="Target_Arcana_Created_ZephyrStrike">Zephyr Strike</LSTag> or a <LSTag Type="Spell" Tooltip="Rush_Arcana_Created_ZephyrRush">Zephyr Rush</LSTag> as a bonus action.` | `The wind grows. Your Zephyr Strike pushes the target back [1] and carries you farther, the bag's winds blow longer, and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_AeolusBag_Eurus">Eurus</LSTag> joins <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_AeolusBag">Aeolus' Bag</LSTag>.` | `The wind doesn't stop. After a Zephyr Strike carries you to an enemy, the wind can carry you to one more, and the bag's winds blow longer.` |
+| Description | `After making an attack while unarmed or casting an Arcane spell, you can make a <LSTag Type="Spell" Tooltip="Target_Arcana_Created_Spell_ZephyrStrike">Zephyr Strike</LSTag> or a <LSTag Type="Spell" Tooltip="Rush_Arcana_Created_Spell_ZephyrRush">Zephyr Rush</LSTag> as a bonus action.` | `The wind grows. Your Zephyr Strike pushes the target back [1] and carries you farther, the bag's winds blow longer, and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_AeolusBag_Eurus">Eurus</LSTag> joins <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Gen_AeolusBag">Aeolus' Bag</LSTag>.` | `The wind doesn't stop. After a Zephyr Strike carries you to an enemy, the wind can carry you to one more, and the bag's winds blow longer.` |
 | DescriptionParams | `DealDamage(LevelMapValue(MartialArts), Bludgeoning)` | `Distance(3)` | — |
 | Icon | `PassiveFeature_MartialArts_BonusUnarmedStrike` | `Action_Monk_FreeUnarmedStrike` | `Action_Monk_StepOfTheWind_Dash` |
 | Properties | `Highlighted` | `Highlighted` | `Highlighted` |
 | StatsFunctorContext | `OnAttack;OnCast` | — | `OnDamage` |
-| StatsFunctorConditions | `((IsMeleeAttack() and not IsWeaponAttack()) or IsCardSpell()) and not SpellId('Target_Arcana_Created_ZephyrStrike') and not SpellId('Rush_Arcana_Created_ZephyrRush') and not (WearingArmor(context.Source) or HasShieldEquipped(context.Source));` | — | `SpellId('Rush_Arcana_Created_ZephyrRush') and TotalDamageDoneGreaterThan(0) and not (WearingArmor(context.Source) or HasShieldEquipped(context.Source))` |
+| StatsFunctorConditions | `((IsMeleeAttack() and not IsWeaponAttack()) or IsCardSpell()) and not SpellId('Target_Arcana_Created_Spell_ZephyrStrike') and not SpellId('Rush_Arcana_Created_Spell_ZephyrRush') and not (WearingArmor(context.Source) or HasShieldEquipped(context.Source));` | — | `SpellId('Rush_Arcana_Created_Spell_ZephyrRush') and TotalDamageDoneGreaterThan(0) and not (WearingArmor(context.Source) or HasShieldEquipped(context.Source))` |
 | StatsFunctors | `ApplyStatus(SELF,ZEPHYR_STRIKE,100,1);ApplyStatus(SELF,ZEPHYR_RUSH,100,1)` | — | `ApplyStatus(SELF,STORM_RUSH,100,1)` |
 
 Numbers (`Arcana_Passive_Zephyr_Gale`): `3` = `FEAT_Unbound_TheOpenRoad#gale_push_next`.
@@ -1172,9 +1172,9 @@ Numbers (`Arcana_Passive_Zephyr_Hurricane`): `2` winds = `FEAT_Unbound_AeolusBag
 
 ### 11 · NEW · SpellData / Target · Zephyr Strike
 
-| Field | `Target_Arcana_Created_ZephyrStrike` |
+| Field | `Target_Arcana_Created_Spell_ZephyrStrike` |
 |---|---|
-| Name | `Arcana_Created_ZephyrStrike` |
+| Name | `Arcana_Created_Spell_ZephyrStrike` |
 | Using | `UnarmedStrike_Monk` |
 | Level | `1` |
 | SpellProperties | `IF(not Player(context.Source)):ApplyStatus(SELF,AI_HELPER_EXTRAATTACK,100,1);` |
@@ -1208,7 +1208,7 @@ Numbers (`Arcana_Passive_Zephyr_Hurricane`): `2` winds = `FEAT_Unbound_AeolusBag
 | SpellSoundMagnitude | — |
 | Sheathing | `DontChange` |
 
-Notes — `Target_Arcana_Created_ZephyrStrike` (`Using` = `UnarmedStrike_Monk`; search `UnarmedStrike_Monk` in the picker — only to copy its look):
+Notes — `Target_Arcana_Created_Spell_ZephyrStrike` (`Using` = `UnarmedStrike_Monk`; search `UnarmedStrike_Monk` in the picker — only to copy its look):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Dual Wielding Spell Animation, Spell Animation.
 - **From the parent:** TargetCeiling, TargetFloor, TargetRadius, SpellRoll, Icon, TooltipAttackSave, PrepareSound,
   CastSound, TargetSound, PreviewCursor, CastTextEvent, Intent, Spell Style Group, SpellFlags, HitAnimationType,
@@ -1223,14 +1223,14 @@ Notes — `Target_Arcana_Created_ZephyrStrike` (`Using` = `UnarmedStrike_Monk`; 
 - **Clears the parent:** SpellSoundMagnitude (the parent has `None`).
 - **Picked by name in the field's list** (an effect): CastEffect.
 
-Numbers (`Target_Arcana_Created_ZephyrStrike`): `3` = `FEAT_Unbound_TheOpenRoad#gale_push_next`.
+Numbers (`Target_Arcana_Created_Spell_ZephyrStrike`): `3` = `FEAT_Unbound_TheOpenRoad#gale_push_next`.
 
 ### 12–13 · NEW · SpellData / Rush · Zephyr Rush, Storm: The Wind Doesn't Stop
 
-| Field | `Rush_Arcana_Created_ZephyrRush` | `Rush_Arcana_Created_ZephyrRush_Storm` |
+| Field | `Rush_Arcana_Created_Spell_ZephyrRush` | `Rush_Arcana_Created_Spell_ZephyrRush_Storm` |
 |---|---|---|
-| Name | `Arcana_Created_ZephyrRush` | `Arcana_Created_ZephyrRush_Storm` |
-| Using | `SpringAttack` | `Arcana_Created_ZephyrRush` |
+| Name | `Arcana_Created_Spell_ZephyrRush` | `Arcana_Created_Spell_ZephyrRush_Storm` |
+| Using | `SpringAttack` | `Arcana_Created_Spell_ZephyrRush` |
 | Level | `1` | `1` |
 | SpellSchool | `Evocation` | `Evocation` |
 | Cooldown | — | — |
@@ -1271,7 +1271,7 @@ Numbers (`Target_Arcana_Created_ZephyrStrike`): `3` = `FEAT_Unbound_TheOpenRoad#
 | DamageType | `Bludgeoning` | `Bludgeoning` |
 | Sheathing | `Sheathed` | `Sheathed` |
 
-Notes — `Rush_Arcana_Created_ZephyrRush` (`Using` = `SpringAttack`; search `SpringAttack` in the picker):
+Notes — `Rush_Arcana_Created_Spell_ZephyrRush` (`Using` = `SpringAttack`; search `SpringAttack` in the picker):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation.
 - **From the parent:** HitRadius, TooltipPermanentWarnings, CastSound, PreviewCursor, CastTextEvent, Requirements,
   CycleConditions, AnimationIntentType, Intent, StopAtFirstContact, HitExtension, OnlyHit1Target.
@@ -1291,9 +1291,9 @@ Notes — `Rush_Arcana_Created_ZephyrRush` (`Using` = `SpringAttack`; search `Sp
   `4-6`).
 - **Picked by name in the field's list** (an effect): CastEffect, HitEffect, PrepareEffect, PreviewEffect.
 
-Numbers (`Rush_Arcana_Created_ZephyrRush`): `12` = `FEAT_Unbound_TheOpenRoad#rush_range_next`; `9` = `#rush_range_breeze_next`; `3` = `#gale_push_next`.
+Numbers (`Rush_Arcana_Created_Spell_ZephyrRush`): `12` = `FEAT_Unbound_TheOpenRoad#rush_range_next`; `9` = `#rush_range_breeze_next`; `3` = `#gale_push_next`.
 
-Notes — `Rush_Arcana_Created_ZephyrRush_Storm` (`Using` = `Arcana_Created_ZephyrRush`, typed above; it stays):
+Notes — `Rush_Arcana_Created_Spell_ZephyrRush_Storm` (`Using` = `Arcana_Created_Spell_ZephyrRush`, typed above; it stays):
 - **From the parent:** Level, SpellSchool, HitRadius, Movement Speed, SpellRoll, SpellSuccess, Icon, ExtraDescription,
   TooltipDamageList, TooltipAttackSave, TooltipPermanentWarnings, CastSound, PreviewCursor, CastTextEvent,
   Requirements, CycleConditions, SpellFlags, AnimationIntentType, Intent, RequirementConditions, StopAtFirstContact,
@@ -1304,7 +1304,7 @@ Notes — `Rush_Arcana_Created_ZephyrRush_Storm` (`Using` = `Arcana_Created_Zeph
   Description.
 - **Clears the parent:** UseCosts (the parent has `BonusActionPoint:1;`).
 
-Numbers (`Rush_Arcana_Created_ZephyrRush_Storm`): `9` = `FEAT_Unbound_TheOpenRoad#storm_rush_range_next`.
+Numbers (`Rush_Arcana_Created_Spell_ZephyrRush_Storm`): `9` = `FEAT_Unbound_TheOpenRoad#storm_rush_range_next`.
 
 ## 3.3 · Aeolus' Bag and the winds
 
@@ -1385,14 +1385,14 @@ Numbers (`HEADWIND_EURUS`): `1` = `FEAT_Unbound_AeolusBag#eurus_enemy_next`.
 
 ### 26–28 · NEW · SpellData / Shout · Aeolus' Bag, Aeolus' Bag: Boreas, Aeolus' Bag: Notus
 
-| Field | `Shout_Arcana_Created_AeolusBag` | `Shout_Arcana_Created_AeolusBag_Boreas` | `Shout_Arcana_Created_AeolusBag_Notus` |
+| Field | `Shout_Arcana_Created_Gen_AeolusBag` | `Shout_Arcana_Created_Spell_AeolusBag_Boreas` | `Shout_Arcana_Created_Spell_AeolusBag_Notus` |
 |---|---|---|---|
-| Name | `Arcana_Created_AeolusBag` | `Arcana_Created_AeolusBag_Boreas` | `Arcana_Created_AeolusBag_Notus` |
-| Using | `WholenessOfBody` | `Arcana_Created_AeolusBag` | `Arcana_Created_AeolusBag` |
+| Name | `Arcana_Created_Gen_AeolusBag` | `Arcana_Created_Spell_AeolusBag_Boreas` | `Arcana_Created_Spell_AeolusBag_Notus` |
+| Using | `WholenessOfBody` | `Arcana_Created_Gen_AeolusBag` | `Arcana_Created_Gen_AeolusBag` |
 | Level | `0` | `0` | `0` |
 | SpellSchool | `Evocation` | `Evocation` | `Evocation` |
-| SpellContainerID | — | `Shout_Arcana_Created_AeolusBag` | `Shout_Arcana_Created_AeolusBag` |
-| ContainerSpells | `Shout_Arcana_Created_AeolusBag_Boreas;Shout_Arcana_Created_AeolusBag_Notus;Shout_Arcana_Created_AeolusBag_Eurus;Shout_Arcana_Created_AeolusBag_BoreasNotus;Shout_Arcana_Created_AeolusBag_BoreasEurus;Shout_Arcana_Created_AeolusBag_NotusEurus` | — | — |
+| SpellContainerID | — | `Shout_Arcana_Created_Gen_AeolusBag` | `Shout_Arcana_Created_Gen_AeolusBag` |
+| ContainerSpells | `Shout_Arcana_Created_Spell_AeolusBag_Boreas;Shout_Arcana_Created_Spell_AeolusBag_Notus;Shout_Arcana_Created_Spell_AeolusBag_Eurus;Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus;Shout_Arcana_Created_Gen_AeolusBag_BoreasEurus;Shout_Arcana_Created_Spell_AeolusBag_NotusEurus` | — | — |
 | Cooldown | — | — | — |
 | SpellProperties | — | — | — |
 | TargetConditions | `Self();` | `Self();` | `Self();` |
@@ -1419,7 +1419,7 @@ Numbers (`HEADWIND_EURUS`): `1` = `FEAT_Unbound_AeolusBag#eurus_enemy_next`.
 | CastEffect | `WholenessOfBody_CastEffect` | — | — |
 | Sheathing | `Sheathed` | `Sheathed` | `Sheathed` |
 
-Notes — `Shout_Arcana_Created_AeolusBag` (`Using` = `WholenessOfBody`; search `WholenessOfBody` in the picker — only to copy its look):
+Notes — `Shout_Arcana_Created_Gen_AeolusBag` (`Using` = `WholenessOfBody`; search `WholenessOfBody` in the picker — only to copy its look):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation.
 - **From the parent:** CastSound, TargetSound, VocalComponentSound, PreviewCursor, CastTextEvent, Spell Style Group.
 - **Ours:** Level, SpellSchool, ContainerSpells, TargetConditions (the parent has `Self()`), Icon (the parent has
@@ -1432,33 +1432,33 @@ Notes — `Shout_Arcana_Created_AeolusBag` (`Using` = `WholenessOfBody`; search 
   `ApplyStatus(WHOLENESS_OF_BODY, 100, 3)`), HitAnimationType (the parent has `None`).
 - **Picked by name in the field's list** (an effect): CastEffect, PrepareEffect.
 
-Notes — `Shout_Arcana_Created_AeolusBag_Boreas` (`Using` = `Arcana_Created_AeolusBag`, typed above; it stays):
+Notes — `Shout_Arcana_Created_Spell_AeolusBag_Boreas` (`Using` = `Arcana_Created_Gen_AeolusBag`, typed above; it stays):
 - **From the parent:** Level, SpellSchool, TargetConditions, Icon, CastSound, TargetSound, VocalComponentSound,
   PreviewCursor, CastTextEvent, UseCosts, Intent, Spell Style Group, Requirements, Sheathing.
 - **Ours:** SpellContainerID, DisplayName, Description, ExtraDescription, SpellFlags (the parent has
   `IsSpell;HasSomaticComponent;IsLinkedSpellContainer`), RequirementConditions (the parent has `HasStatus('BAG_READY')
   and not HasStatus('BAG_OPEN') and not (WearingArmor(context.Source) or HasShieldEquipped(context.Source))`).
 - **Clears the parent:** ContainerSpells (the parent has
-  `Shout_Arcana_Created_AeolusBag_Boreas;Shout_Arcana_Created_AeolusBag_Notus;Shout_Arcana_Created_AeolusBag_Eurus;Shout_Arcana_Created_AeolusBag_BoreasNotus;Shout_Arcana_Created_AeolusBag_BoreasEurus;Shout_Arcana_Created_AeolusBag_NotusEurus`).
+  `Shout_Arcana_Created_Spell_AeolusBag_Boreas;Shout_Arcana_Created_Spell_AeolusBag_Notus;Shout_Arcana_Created_Spell_AeolusBag_Eurus;Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus;Shout_Arcana_Created_Gen_AeolusBag_BoreasEurus;Shout_Arcana_Created_Spell_AeolusBag_NotusEurus`).
 
-Notes — `Shout_Arcana_Created_AeolusBag_Notus` (`Using` = `Arcana_Created_AeolusBag`, typed above; it stays):
+Notes — `Shout_Arcana_Created_Spell_AeolusBag_Notus` (`Using` = `Arcana_Created_Gen_AeolusBag`, typed above; it stays):
 - **From the parent:** Level, SpellSchool, TargetConditions, Icon, CastSound, TargetSound, VocalComponentSound,
   PreviewCursor, CastTextEvent, UseCosts, Intent, Spell Style Group, Requirements, Sheathing.
 - **Ours:** SpellContainerID, DisplayName, Description, ExtraDescription, SpellFlags (the parent has
   `IsSpell;HasSomaticComponent;IsLinkedSpellContainer`), RequirementConditions (the parent has `HasStatus('BAG_READY')
   and not HasStatus('BAG_OPEN') and not (WearingArmor(context.Source) or HasShieldEquipped(context.Source))`).
 - **Clears the parent:** ContainerSpells (the parent has
-  `Shout_Arcana_Created_AeolusBag_Boreas;Shout_Arcana_Created_AeolusBag_Notus;Shout_Arcana_Created_AeolusBag_Eurus;Shout_Arcana_Created_AeolusBag_BoreasNotus;Shout_Arcana_Created_AeolusBag_BoreasEurus;Shout_Arcana_Created_AeolusBag_NotusEurus`).
+  `Shout_Arcana_Created_Spell_AeolusBag_Boreas;Shout_Arcana_Created_Spell_AeolusBag_Notus;Shout_Arcana_Created_Spell_AeolusBag_Eurus;Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus;Shout_Arcana_Created_Gen_AeolusBag_BoreasEurus;Shout_Arcana_Created_Spell_AeolusBag_NotusEurus`).
 
 ### 29–31 · NEW · SpellData / Shout · Aeolus' Bag: Eurus, Aeolus' Bag: Boreas and Notus, Aeolus' Bag: Boreas and Eurus
 
-| Field | `Shout_Arcana_Created_AeolusBag_Eurus` | `Shout_Arcana_Created_AeolusBag_BoreasNotus` | `Shout_Arcana_Created_AeolusBag_BoreasEurus` |
+| Field | `Shout_Arcana_Created_Spell_AeolusBag_Eurus` | `Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus` | `Shout_Arcana_Created_Gen_AeolusBag_BoreasEurus` |
 |---|---|---|---|
-| Name | `Arcana_Created_AeolusBag_Eurus` | `Arcana_Created_AeolusBag_BoreasNotus` | `Arcana_Created_AeolusBag_BoreasEurus` |
-| Using | `Arcana_Created_AeolusBag_Boreas` | `Arcana_Created_AeolusBag_Boreas` | `Arcana_Created_AeolusBag_BoreasNotus` |
+| Name | `Arcana_Created_Spell_AeolusBag_Eurus` | `Arcana_Created_Spell_AeolusBag_BoreasNotus` | `Arcana_Created_Gen_AeolusBag_BoreasEurus` |
+| Using | `Arcana_Created_Spell_AeolusBag_Boreas` | `Arcana_Created_Spell_AeolusBag_Boreas` | `Arcana_Created_Spell_AeolusBag_BoreasNotus` |
 | Level | `0` | `0` | `0` |
 | SpellSchool | `Evocation` | `Evocation` | `Evocation` |
-| SpellContainerID | `Shout_Arcana_Created_AeolusBag` | `Shout_Arcana_Created_AeolusBag` | `Shout_Arcana_Created_AeolusBag` |
+| SpellContainerID | `Shout_Arcana_Created_Gen_AeolusBag` | `Shout_Arcana_Created_Gen_AeolusBag` | `Shout_Arcana_Created_Gen_AeolusBag` |
 | TargetConditions | `Self();` | `Self();` | `Self();` |
 | Icon | `Spell_Evocation_GustOfWind` | `Spell_Evocation_GustOfWind` | `Spell_Evocation_GustOfWind` |
 | DisplayName | `Aeolus' Bag: Eurus` | `Aeolus' Bag: Boreas and Notus` | `Aeolus' Bag: Boreas and Eurus` |
@@ -1477,7 +1477,7 @@ Notes — `Shout_Arcana_Created_AeolusBag_Notus` (`Using` = `Arcana_Created_Aeol
 | RequirementConditions | `HasStatus('BAG_READY') and not HasStatus('BAG_OPEN') and HasPassive('Arcana_Passive_Zephyr_Gale') and not HasPassive('Arcana_Passive_Zephyr_Hurricane') and not (WearingArmor(context.Source) or HasShieldEquipped(context.Source))` | `HasStatus('BAG_READY') and not HasStatus('BAG_OPEN') and HasPassive('Arcana_Passive_Zephyr_Hurricane') and not (WearingArmor(context.Source) or HasShieldEquipped(context.Source))` | `HasStatus('BAG_READY') and not HasStatus('BAG_OPEN') and HasPassive('Arcana_Passive_Zephyr_Hurricane') and not (WearingArmor(context.Source) or HasShieldEquipped(context.Source))` |
 | Sheathing | `Sheathed` | `Sheathed` | `Sheathed` |
 
-Notes — `Shout_Arcana_Created_AeolusBag_Eurus` (`Using` = `Arcana_Created_AeolusBag_Boreas`, typed above; it stays):
+Notes — `Shout_Arcana_Created_Spell_AeolusBag_Eurus` (`Using` = `Arcana_Created_Spell_AeolusBag_Boreas`, typed above; it stays):
 - **From the parent:** Level, SpellSchool, SpellContainerID, TargetConditions, Icon, ExtraDescription, CastSound,
   TargetSound, VocalComponentSound, PreviewCursor, CastTextEvent, UseCosts, Intent, Spell Style Group, SpellFlags,
   Requirements, Sheathing.
@@ -1485,7 +1485,7 @@ Notes — `Shout_Arcana_Created_AeolusBag_Eurus` (`Using` = `Arcana_Created_Aeol
   HasStatus('BAG_OPEN') and not HasPassive('Arcana_Passive_Zephyr_Hurricane') and not (WearingArmor(context.Source) or
   HasShieldEquipped(context.Source))`).
 
-Notes — `Shout_Arcana_Created_AeolusBag_BoreasNotus` (`Using` = `Arcana_Created_AeolusBag_Boreas`, typed above; it stays):
+Notes — `Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus` (`Using` = `Arcana_Created_Spell_AeolusBag_Boreas`, typed above; it stays):
 - **From the parent:** Level, SpellSchool, SpellContainerID, TargetConditions, Icon, ExtraDescription, CastSound,
   TargetSound, VocalComponentSound, PreviewCursor, CastTextEvent, UseCosts, Intent, Spell Style Group, SpellFlags,
   Requirements, Sheathing.
@@ -1493,7 +1493,7 @@ Notes — `Shout_Arcana_Created_AeolusBag_BoreasNotus` (`Using` = `Arcana_Create
   HasStatus('BAG_OPEN') and not HasPassive('Arcana_Passive_Zephyr_Hurricane') and not (WearingArmor(context.Source) or
   HasShieldEquipped(context.Source))`).
 
-Notes — `Shout_Arcana_Created_AeolusBag_BoreasEurus` (`Using` = `Arcana_Created_AeolusBag_BoreasNotus`, typed above; it stays):
+Notes — `Shout_Arcana_Created_Gen_AeolusBag_BoreasEurus` (`Using` = `Arcana_Created_Spell_AeolusBag_BoreasNotus`, typed above; it stays):
 - **From the parent:** Level, SpellSchool, SpellContainerID, TargetConditions, Icon, Description, ExtraDescription,
   CastSound, TargetSound, VocalComponentSound, PreviewCursor, CastTextEvent, UseCosts, Intent, Spell Style Group,
   SpellFlags, Requirements, RequirementConditions, Sheathing.
@@ -1501,13 +1501,13 @@ Notes — `Shout_Arcana_Created_AeolusBag_BoreasEurus` (`Using` = `Arcana_Create
 
 ### 32 · NEW · SpellData / Shout · Aeolus' Bag: Notus and Eurus
 
-| Field | `Shout_Arcana_Created_AeolusBag_NotusEurus` |
+| Field | `Shout_Arcana_Created_Spell_AeolusBag_NotusEurus` |
 |---|---|
-| Name | `Arcana_Created_AeolusBag_NotusEurus` |
-| Using | `Arcana_Created_AeolusBag_BoreasNotus` |
+| Name | `Arcana_Created_Spell_AeolusBag_NotusEurus` |
+| Using | `Arcana_Created_Spell_AeolusBag_BoreasNotus` |
 | Level | `0` |
 | SpellSchool | `Evocation` |
-| SpellContainerID | `Shout_Arcana_Created_AeolusBag` |
+| SpellContainerID | `Shout_Arcana_Created_Gen_AeolusBag` |
 | TargetConditions | `Self();` |
 | Icon | `Spell_Evocation_GustOfWind` |
 | DisplayName | `Aeolus' Bag: Notus and Eurus` |
@@ -1526,7 +1526,7 @@ Notes — `Shout_Arcana_Created_AeolusBag_BoreasEurus` (`Using` = `Arcana_Create
 | RequirementConditions | `HasStatus('BAG_READY') and not HasStatus('BAG_OPEN') and HasPassive('Arcana_Passive_Zephyr_Hurricane') and not (WearingArmor(context.Source) or HasShieldEquipped(context.Source))` |
 | Sheathing | `Sheathed` |
 
-Notes — `Shout_Arcana_Created_AeolusBag_NotusEurus` (`Using` = `Arcana_Created_AeolusBag_BoreasNotus`, typed above; it stays):
+Notes — `Shout_Arcana_Created_Spell_AeolusBag_NotusEurus` (`Using` = `Arcana_Created_Spell_AeolusBag_BoreasNotus`, typed above; it stays):
 - **From the parent:** Level, SpellSchool, SpellContainerID, TargetConditions, Icon, Description, ExtraDescription,
   CastSound, TargetSound, VocalComponentSound, PreviewCursor, CastTextEvent, UseCosts, Intent, Spell Style Group,
   SpellFlags, Requirements, RequirementConditions, Sheathing.
@@ -1582,9 +1582,9 @@ Notes — `CALM_GUST_5` (`Using` = `CALM_GUST_1`, typed above; it stays):
 
 ### 38 · NEW · SpellData / Shout · The Calm
 
-| Field | `Shout_Arcana_Created_TheCalm` |
+| Field | `Shout_Arcana_Created_Spell_TheCalm` |
 |---|---|
-| Name | `Arcana_Created_TheCalm` |
+| Name | `Arcana_Created_Spell_TheCalm` |
 | Using | `WholenessOfBody` |
 | Level | `0` |
 | SpellSchool | `Evocation` |
@@ -1613,7 +1613,7 @@ Notes — `CALM_GUST_5` (`Using` = `CALM_GUST_1`, typed above; it stays):
 | PrepareEffect | `WholenessOfBody_PrepareEffect` |
 | CastEffect | `WholenessOfBody_CastEffect` |
 
-Notes — `Shout_Arcana_Created_TheCalm` (`Using` = `WholenessOfBody`; search `WholenessOfBody` in the picker — only to copy its look):
+Notes — `Shout_Arcana_Created_Spell_TheCalm` (`Using` = `WholenessOfBody`; search `WholenessOfBody` in the picker — only to copy its look):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation.
 - **From the parent:** CastSound, TargetSound, PreviewCursor, CastTextEvent, Spell Style Group.
 - **Ours:** Level, SpellSchool, Cooldown (the parent has `OncePerRest`), Icon (the parent has
@@ -1627,7 +1627,7 @@ Notes — `Shout_Arcana_Created_TheCalm` (`Using` = `WholenessOfBody`; search `W
   3)`), VocalComponentSound (the parent has `Vocal_Component_Stop`), HitAnimationType (the parent has `None`).
 - **Picked by name in the field's list** (an effect): CastEffect, PrepareEffect.
 
-Numbers (`Shout_Arcana_Created_TheCalm`): `1d8` = `SPL_Unbound_TheCalm#gust_damage_next`.
+Numbers (`Shout_Arcana_Created_Spell_TheCalm`): `1d8` = `SPL_Unbound_TheCalm#gust_damage_next`.
 
 ## 3.5 · The Awakening — 0 · The Fool
 
@@ -1644,7 +1644,7 @@ Released marks wake the tiers at 3 / 5 / 8 (WB22–WB24): The First Step (the fi
 | StackId | `INTO_THE_STORM` | `FOOL_ZEPHYR_FREE` | `ASPECT_PROGRESS_FOOL` |
 | StackType | — | `Overwrite` | `Overwrite` |
 | TickType | — | `EndTurn` | — |
-| Boosts | — | `UnlockSpellVariant(SpellId('Rush_Arcana_Created_ZephyrRush'),ModifyUseCosts(Replace,BonusActionPoint,0,0,BonusActionPoint));` | — |
+| Boosts | — | `UnlockSpellVariant(SpellId('Rush_Arcana_Created_Spell_ZephyrRush'),ModifyUseCosts(Replace,BonusActionPoint,0,0,BonusActionPoint));` | — |
 | RemoveEvents | — | `OnCombatEnded` | `OnCombatEnded` |
 | StatusPropertyFlags | `DisableOverhead;DisablePortraitIndicator` | — | `FreezeDuration;IgnoreResting` |
 | OnApplyFunctors | `Force(3);ApplyStatus(OFF_BALANCED,100,1)` | — | — |
@@ -1678,7 +1678,7 @@ Numbers (`INTO_THE_STORM`): `3` = `FEAT_Unbound_AspectAwakening#tier3_push_next`
 | StackId | `ASPECT_AWAKENED_FOOL` | `ASPECT_AWAKENED_FOOL_TIER` | `ASPECT_AWAKENED_FOOL_TIER` |
 | StackPriority | — | `1` | `2` |
 | StackType | `Ignore` | `Overwrite` | `Overwrite` |
-| Boosts | `UnlockSpell(Shout_Arcana_Created_TheCalm);` | — | — |
+| Boosts | `UnlockSpell(Shout_Arcana_Created_Spell_TheCalm);` | — | — |
 | Passives | — | `Arcana_Passive_Aspect_Fool_Awakened_I` | `Arcana_Passive_Aspect_Fool_Awakened_I;Arcana_Passive_Aspect_Fool_Awakened_II` |
 | RemoveEvents | `OnCombatEnded` | `OnCombatEnded` | `OnCombatEnded` |
 | StatusPropertyFlags | `IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator` | `ForceOverhead;IgnoreResting` | `ForceOverhead;IgnoreResting` |
@@ -1722,7 +1722,7 @@ Notes — `ASPECT_AWAKENED_FOOL`:
 |---|---|---|---|
 | Name | `Arcana_Passive_Aspect_Fool_Awakening` | `Arcana_Passive_Aspect_Fool_I` | `Arcana_Passive_Aspect_Fool_II` |
 | DisplayName | `0 - The Fool: Awakening` | `The First Step` | `Fellow Travellers` |
-| Description | `Release <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> marks with the wind to awaken the Aspect of Curiosity until combat ends. Every mark the wind sweeps away counts - when you open the bag, at the start of each turn it blows, and with The Calm. Each goal you reach awakens one more tier.<br><br>Level 3: release 3 marks to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_I">The First Step</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_TheCalm">The Calm</LSTag>.<br><br>Level 7: release 5 marks to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_II">Fellow Travellers</LSTag>.<br><br>Level 12: release 8 marks to awaken <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_III">Into the Storm</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.` | `Once per turn, a Zephyr Strike that carries you to an enemy doesn't cost a bonus action.` | `Your allies' hits also make enemies Windswept.` |
+| Description | `Release <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> marks with the wind to awaken the Aspect of Curiosity until combat ends. Every mark the wind sweeps away counts - when you open the bag, at the start of each turn it blows, and with The Calm. Each goal you reach awakens one more tier.<br><br>Level 3: release 3 marks to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_I">The First Step</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_TheCalm">The Calm</LSTag>.<br><br>Level 7: release 5 marks to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_II">Fellow Travellers</LSTag>.<br><br>Level 12: release 8 marks to awaken <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_III">Into the Storm</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.` | `Once per turn, a Zephyr Strike that carries you to an enemy doesn't cost a bonus action.` | `Your allies' hits also make enemies Windswept.` |
 | DescriptionParams | — | `Distance(3);DealDamage(1d4,Thunder)` | — |
 | ExtraDescription | — | `Only active while not wearing armour or using a shield.` | `Only active while not wearing armour or using a shield.` |
 | Icon | `Action_Monk_StepOfTheWind_Dash` | `Action_Monk_StepOfTheWind_Dash` | `Action_Monk_StepOfTheWind_Dash` |
@@ -1780,9 +1780,9 @@ Numbers (`Arcana_Passive_Weightless_8`): `6` / `3` / `0.5` = `FEAT_Unbound_Weigh
 
 ### 59–61 · NEW · Stats / Passive · `Arcana_Passive_Weightless_12`, Be the Leaf, Flowing Strikes: Agility
 
-| Field | `Arcana_Passive_Weightless_12` | `Arcana_Passive_BetheLeaf` | `Arcana_Passive_FlowingStrikesAgility` |
+| Field | `Arcana_Passive_Weightless_12` | `Arcana_Passive_BeTheLeaf` | `Arcana_Passive_FlowingStrikesAgility` |
 |---|---|---|---|
-| Name | `Arcana_Passive_Weightless_12` | `Arcana_Passive_BetheLeaf` | `Arcana_Passive_FlowingStrikesAgility` |
+| Name | `Arcana_Passive_Weightless_12` | `Arcana_Passive_BeTheLeaf` | `Arcana_Passive_FlowingStrikesAgility` |
 | Using | `Arcana_Passive_Weightless_1` | — | — |
 | DisplayName | `Weightless` | `Be the Leaf` | `Flowing Strikes: Agility` |
 | Description | `You move as if the air carried you. Your movement speed increases by [1], your jumps reach [2] times as far, and you are <LSTag Tooltip="Immune">Immune</LSTag> to Falling damage.` | `Your reflexes are as effective as armour. You add your Intelligence <LSTag Tooltip="AbilityModifier">Modifier</LSTag> to your Armour Class.` | `Your unarmed attacks scale with <LSTag Tooltip="Dexterity">Dexterity</LSTag> instead of <LSTag Tooltip="Strength">Strength</LSTag> if your Dexterity is higher.` |
@@ -1836,12 +1836,12 @@ Numbers (`Arcana_Passive_Weightless_12`): `9` / `4` / `0` = `FEAT_Unbound_Weight
 
 Marks a target that fails its save; no free strike any more (WB8, WB28).
 
-### 66–68 · NEW · SpellData / Target · Gale Burst, `Target_Arcana_Card_Spell_GaleBurst_3`, `Target_Arcana_Card_Spell_GaleBurst_4`
+### 66–68 · NEW · SpellData / Target · Gale Burst, `Target_Arcana_Drawn_Spell_GaleBurst_3`, `Target_Arcana_Drawn_Spell_GaleBurst_4`
 
-| Field | `Target_Arcana_Card_Spell_GaleBurst` | `Target_Arcana_Card_Spell_GaleBurst_3` | `Target_Arcana_Card_Spell_GaleBurst_4` |
+| Field | `Target_Arcana_Drawn_Spell_GaleBurst` | `Target_Arcana_Drawn_Spell_GaleBurst_3` | `Target_Arcana_Drawn_Spell_GaleBurst_4` |
 |---|---|---|---|
-| Name | `Arcana_Card_Spell_GaleBurst` | `Arcana_Card_Spell_GaleBurst_3` | `Arcana_Card_Spell_GaleBurst_4` |
-| Using | `FistOfUnbrokenAir` | `Arcana_Card_Spell_GaleBurst` | `Arcana_Card_Spell_GaleBurst` |
+| Name | `Arcana_Drawn_Spell_GaleBurst` | `Arcana_Drawn_Spell_GaleBurst_3` | `Arcana_Drawn_Spell_GaleBurst_4` |
+| Using | `FistOfUnbrokenAir` | `Arcana_Drawn_Spell_GaleBurst` | `Arcana_Drawn_Spell_GaleBurst` |
 | Level | `1` | — | — |
 | SpellSchool | `Evocation` | — | — |
 | SpellProperties | — | — | — |
@@ -1872,7 +1872,7 @@ Marks a target that fails its save; no free strike any more (WB8, WB28).
 | BeamEffect | `FistOfUnbrokenAir_BeamEffect` | — | — |
 | DamageType | `Thunder` | — | — |
 
-Notes — `Target_Arcana_Card_Spell_GaleBurst` (`Using` = `FistOfUnbrokenAir`; search `FistOfUnbrokenAir` in the picker — only to copy its look):
+Notes — `Target_Arcana_Drawn_Spell_GaleBurst` (`Using` = `FistOfUnbrokenAir`; search `FistOfUnbrokenAir` in the picker — only to copy its look):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation.
 - **From the parent:** TargetRadius, SpellRoll, DescriptionParams, TooltipAttackSave, TooltipStatusApply,
   TooltipOnSave, PrepareSound, CastSound, CastTextEvent, Spell Style Group.
@@ -1886,21 +1886,21 @@ Notes — `Target_Arcana_Card_Spell_GaleBurst` (`Using` = `FistOfUnbrokenAir`; s
 - **Clears the parent:** SpellProperties (the parent has `ApplyStatus(SELF,MARTIAL_ARTS_BONUS_UNARMED_STRIKE,100,1)`).
 - **Picked by name in the field's list** (an effect): BeamEffect, CastEffect, PrepareEffect, TargetEffect.
 
-Notes — `Target_Arcana_Card_Spell_GaleBurst_3`, `Target_Arcana_Card_Spell_GaleBurst_4`: upcasts of `Arcana_Card_Spell_GaleBurst` (its `Using`); type only the rows above — `gen_upcast_variants.pl` writes their RootSpellID, PowerLevel and UseCosts after you save.
+Notes — `Target_Arcana_Drawn_Spell_GaleBurst_3`, `Target_Arcana_Drawn_Spell_GaleBurst_4`: upcasts of `Arcana_Drawn_Spell_GaleBurst` (its `Using`); type only the rows above — `gen_upcast_variants.pl` writes their RootSpellID, PowerLevel and UseCosts after you save.
 
-### 69–70 · NEW · SpellData / Target · `Target_Arcana_Card_Spell_GaleBurst_5`, `Target_Arcana_Card_Spell_GaleBurst_6`
+### 69–70 · NEW · SpellData / Target · `Target_Arcana_Drawn_Spell_GaleBurst_5`, `Target_Arcana_Drawn_Spell_GaleBurst_6`
 
-| Field | `Target_Arcana_Card_Spell_GaleBurst_5` | `Target_Arcana_Card_Spell_GaleBurst_6` |
+| Field | `Target_Arcana_Drawn_Spell_GaleBurst_5` | `Target_Arcana_Drawn_Spell_GaleBurst_6` |
 |---|---|---|
-| Name | `Arcana_Card_Spell_GaleBurst_5` | `Arcana_Card_Spell_GaleBurst_6` |
-| Using | `Arcana_Card_Spell_GaleBurst` | `Arcana_Card_Spell_GaleBurst` |
+| Name | `Arcana_Drawn_Spell_GaleBurst_5` | `Arcana_Drawn_Spell_GaleBurst_6` |
+| Using | `Arcana_Drawn_Spell_GaleBurst` | `Arcana_Drawn_Spell_GaleBurst` |
 | SpellSuccess | `DealDamage(3d10,Thunder);Force(8);ApplyStatus(PRONE,100,1);ApplyStatus(WINDSWEPT,100,2);` | `DealDamage(3d10,Thunder);Force(8);ApplyStatus(PRONE,100,1);ApplyStatus(WINDSWEPT,100,2);` |
 | SpellFail | `DealDamage((3d10)/2,Thunder);` | `DealDamage((3d10)/2,Thunder);` |
 | TooltipDamageList | `DealDamage(3d10,Thunder)` | `DealDamage(3d10,Thunder)` |
 
-Notes — `Target_Arcana_Card_Spell_GaleBurst_5`, `Target_Arcana_Card_Spell_GaleBurst_6`: upcasts of `Arcana_Card_Spell_GaleBurst` (its `Using`); type only the rows above — `gen_upcast_variants.pl` writes their RootSpellID, PowerLevel and UseCosts after you save.
+Notes — `Target_Arcana_Drawn_Spell_GaleBurst_5`, `Target_Arcana_Drawn_Spell_GaleBurst_6`: upcasts of `Arcana_Drawn_Spell_GaleBurst` (its `Using`); type only the rows above — `gen_upcast_variants.pl` writes their RootSpellID, PowerLevel and UseCosts after you save.
 
-Generated after you save (do not type): `Target_Arcana_Card_Spell_GaleBurst_2` — `gen_upcast_variants.pl` makes them from the card above.
+Generated after you save (do not type): `Target_Arcana_Drawn_Spell_GaleBurst_2` — `gen_upcast_variants.pl` makes them from the card above.
 
 ## 3.8 · Card · Wind Blast
 
@@ -1908,9 +1908,9 @@ Marks every enemy that fails its save; allies are not hit (WB8).
 
 ### 71 · NEW · SpellData / Zone · Wind Blast
 
-| Field | `Zone_Arcana_Card_Spell_WindBlast` |
+| Field | `Zone_Arcana_Drawn_Spell_WindBlast` |
 |---|---|
-| Name | `Arcana_Card_Spell_WindBlast` |
+| Name | `Arcana_Drawn_Spell_WindBlast` |
 | Using | `GustOfWind` |
 | Level | `2` |
 | SpellSchool | `Evocation` |
@@ -1949,7 +1949,7 @@ Marks every enemy that fails its save; allies are not hit (WB8).
 | CastEffect | `GustOfWind_CastEffect` |
 | TargetEffect | `GustOfWind_TargetEffect` |
 
-Notes — `Zone_Arcana_Card_Spell_WindBlast` (`Using` = `GustOfWind`; search `GustOfWind` in the picker — only to copy its look):
+Notes — `Zone_Arcana_Drawn_Spell_WindBlast` (`Using` = `GustOfWind`; search `GustOfWind` in the picker — only to copy its look):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation.
 - **From the parent:** Level, SpellSchool, SurfaceType, SurfaceLifetime, SurfaceGrowStep, SurfaceGrowInterval, Icon,
   DescriptionParams, TooltipAttackSave, TooltipStatusApply, PrepareSound, PrepareLoopSound, CastSound,
@@ -1964,7 +1964,7 @@ Notes — `Zone_Arcana_Card_Spell_WindBlast` (`Using` = `GustOfWind`; search `Gu
 - **Clears the parent:** TooltipUpcastDescription (the parent has `6ff1780a-855a-414c-a8bf-811251537206`).
 - **Picked by name in the field's list** (an effect): CastEffect, PrepareEffect, TargetEffect.
 
-Generated after you save (do not type): `Zone_Arcana_Card_Spell_WindBlast_3`, `Zone_Arcana_Card_Spell_WindBlast_4`, `Zone_Arcana_Card_Spell_WindBlast_5`, `Zone_Arcana_Card_Spell_WindBlast_6` — `gen_upcast_variants.pl` makes them from the card above.
+Generated after you save (do not type): `Zone_Arcana_Drawn_Spell_WindBlast_3`, `Zone_Arcana_Drawn_Spell_WindBlast_4`, `Zone_Arcana_Drawn_Spell_WindBlast_5`, `Zone_Arcana_Drawn_Spell_WindBlast_6` — `gen_upcast_variants.pl` makes them from the card above.
 
 ## 3.9 · Card · Wind Whispers
 
@@ -1981,7 +1981,7 @@ With Evasive Flow's opening Advantage folded in (WB33), and its riposte.
 | StackId | `EVASIVE_FLOW_OPENING` | `WIND_WHISPERS` |
 | StackType | `Overwrite` | — |
 | TickType | `EndTurn` | `StartTurn` |
-| Boosts | `IF(IsMeleeUnarmedAttack()):Advantage(AttackRoll);` | `Disadvantage(AttackTarget);UnlockInterrupt(Interrupt_Arcana_WindWhispers_Riposte);` |
+| Boosts | `IF(IsMeleeUnarmedAttack()):Advantage(AttackRoll);` | `Disadvantage(AttackTarget);UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_WindWhispers_Riposte);` |
 | RemoveConditions | `IsMeleeUnarmedAttack()` | `HasStatus('SG_Incapacitated') or WearingArmor(context.Source) or HasShieldEquipped(context.Source)` |
 | RemoveEvents | `OnAttack;OnCombatEnded` | `OnStatusApplied;OnEquip;OnCombatEnded` |
 | StatusPropertyFlags | — | `ForceOverhead` |
@@ -1989,9 +1989,9 @@ With Evasive Flow's opening Advantage folded in (WB33), and its riposte.
 
 ### 74 · NEW · SpellData / Shout · Wind Whispers
 
-| Field | `Shout_Arcana_Card_Spell_WindWhispers` |
+| Field | `Shout_Arcana_Drawn_Spell_WindWhispers` |
 |---|---|
-| Name | `Arcana_Card_Spell_WindWhispers` |
+| Name | `Arcana_Drawn_Spell_WindWhispers` |
 | Using | `PatientDefense` |
 | Level | `3` |
 | SpellSchool | `Evocation` |
@@ -2021,7 +2021,7 @@ With Evasive Flow's opening Advantage folded in (WB33), and its riposte.
 | SpellSoundMagnitude | `Small` |
 | Sheathing | `Sheathed` |
 
-Notes — `Shout_Arcana_Card_Spell_WindWhispers` (`Using` = `PatientDefense`; search `PatientDefense` in the picker — only to copy its look):
+Notes — `Shout_Arcana_Drawn_Spell_WindWhispers` (`Using` = `PatientDefense`; search `PatientDefense` in the picker — only to copy its look):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation.
 - **From the parent:** PrepareSound, PrepareLoopSound, CastSound, TargetSound, PreviewCursor, CastTextEvent, Intent,
   Spell Style Group, AnimationIntentType, CinematicArenaFlags, SpellSoundMagnitude, Sheathing.
@@ -2034,10 +2034,10 @@ Notes — `Shout_Arcana_Card_Spell_WindWhispers` (`Using` = `PatientDefense`; se
 
 ### 75 · NEW · SpellData / Target · Wind Riposte
 
-| Field | `Target_Arcana_WindRiposte` |
+| Field | `Target_Arcana_Inner_Spell_WindRiposte` |
 |---|---|
-| Name | `Arcana_WindRiposte` |
-| Using | `Arcana_Created_ZephyrStrike` |
+| Name | `Arcana_Inner_Spell_WindRiposte` |
+| Using | `Arcana_Created_Spell_ZephyrStrike` |
 | Level | `1` |
 | SpellProperties | `IF(not Player(context.Source)):ApplyStatus(SELF,AI_HELPER_EXTRAATTACK,100,1);` |
 | TargetCeiling | `0` |
@@ -2068,7 +2068,7 @@ Notes — `Shout_Arcana_Card_Spell_WindWhispers` (`Using` = `PatientDefense`; se
 | DamageType | `Bludgeoning` |
 | Sheathing | `DontChange` |
 
-Notes — `Target_Arcana_WindRiposte` (`Using` = `Arcana_Created_ZephyrStrike`, typed above; it stays):
+Notes — `Target_Arcana_Inner_Spell_WindRiposte` (`Using` = `Arcana_Created_Spell_ZephyrStrike`, typed above; it stays):
 - **From the parent:** Level, SpellProperties, TargetCeiling, TargetFloor, TargetRadius, RequirementConditions,
   SpellRoll, SpellSuccess, ExtraDescription, TooltipDamageList, TooltipAttackSave, PrepareSound, CastSound,
   TargetSound, PreviewCursor, CastTextEvent, CycleConditions, Intent, Spell Style Group, SpellFlags, HitAnimationType,
@@ -2079,9 +2079,9 @@ Notes — `Target_Arcana_WindRiposte` (`Using` = `Arcana_Created_ZephyrStrike`, 
 
 ### 76 · NEW · Stats / Interrupt · Wind Riposte
 
-| Field | `Interrupt_Arcana_WindWhispers_Riposte` |
+| Field | `Interrupt_Arcana_Inner_Reaction_WindWhispers_Riposte` |
 |---|---|
-| Name | `Interrupt_Arcana_WindWhispers_Riposte` |
+| Name | `Interrupt_Arcana_Inner_Reaction_WindWhispers_Riposte` |
 | DisplayName | `Wind Riposte` |
 | Description | `When an enemy's melee attack misses you while Wind Whispers is active, use your <LSTag Type="ActionResource" Tooltip="ReactionActionPoint">reaction</LSTag> to strike back with an unarmed attack.` |
 | Icon | `PassiveFeature_DangerSense` |
@@ -2089,11 +2089,11 @@ Notes — `Target_Arcana_WindRiposte` (`Using` = `Arcana_Created_ZephyrStrike`, 
 | InterruptContextScope | `Self` |
 | Container | `YesNoDecision` |
 | Conditions | `IsAbleToReact(context.Observer) and Enemy(context.Source,context.Observer) and IsMeleeAttack() and IsMiss() and not HasStatus('INVISIBILITY') and not AnyEntityIsItem() and not DistanceToEntityGreaterThan(2, context.ObserverPosition, context.Source) and HasLastAttackTriggered() and not WearingArmor(context.Observer) and not HasShieldEquipped(context.Observer)` |
-| Properties | `UseSpell(SWAP,Target_Arcana_WindRiposte,true,true,true)` |
+| Properties | `UseSpell(SWAP,Target_Arcana_Inner_Spell_WindRiposte,true,true,true)` |
 | Cost | `ReactionActionPoint:1` |
 | DefaultValue | `Enabled` |
 
-Generated after you save (do not type): `Shout_Arcana_Card_Spell_WindWhispers_4`, `Shout_Arcana_Card_Spell_WindWhispers_5`, `Shout_Arcana_Card_Spell_WindWhispers_6` — `gen_upcast_variants.pl` makes them from the card above.
+Generated after you save (do not type): `Shout_Arcana_Drawn_Spell_WindWhispers_4`, `Shout_Arcana_Drawn_Spell_WindWhispers_5`, `Shout_Arcana_Drawn_Spell_WindWhispers_6` — `gen_upcast_variants.pl` makes them from the card above.
 
 ## 3.10 · Card · Flow State
 
@@ -2118,12 +2118,12 @@ Generated after you save (do not type): `Shout_Arcana_Card_Spell_WindWhispers_4`
 | StatusPropertyFlags | `ForceOverhead` |
 | StatusGroups | `SG_RemoveOnRespec` |
 
-### 78–80 · NEW · SpellData / Shout · Flow State, `Shout_Arcana_Card_Spell_FlowState_5`, `Shout_Arcana_Card_Spell_FlowState_6`
+### 78–80 · NEW · SpellData / Shout · Flow State, `Shout_Arcana_Drawn_Spell_FlowState_5`, `Shout_Arcana_Drawn_Spell_FlowState_6`
 
-| Field | `Shout_Arcana_Card_Spell_FlowState` | `Shout_Arcana_Card_Spell_FlowState_5` | `Shout_Arcana_Card_Spell_FlowState_6` |
+| Field | `Shout_Arcana_Drawn_Spell_FlowState` | `Shout_Arcana_Drawn_Spell_FlowState_5` | `Shout_Arcana_Drawn_Spell_FlowState_6` |
 |---|---|---|---|
-| Name | `Arcana_Card_Spell_FlowState` | `Arcana_Card_Spell_FlowState_5` | `Arcana_Card_Spell_FlowState_6` |
-| Using | `WholenessOfBody` | `Arcana_Card_Spell_FlowState` | `Arcana_Card_Spell_FlowState` |
+| Name | `Arcana_Drawn_Spell_FlowState` | `Arcana_Drawn_Spell_FlowState_5` | `Arcana_Drawn_Spell_FlowState_6` |
+| Using | `WholenessOfBody` | `Arcana_Drawn_Spell_FlowState` | `Arcana_Drawn_Spell_FlowState` |
 | Level | `2` | — | — |
 | SpellSchool | `Evocation` | — | — |
 | Cooldown | — | — | — |
@@ -2152,7 +2152,7 @@ Generated after you save (do not type): `Shout_Arcana_Card_Spell_WindWhispers_4`
 | CastEffect | `WholenessOfBody_CastEffect` | — | — |
 | Sheathing | `Sheathed` | — | — |
 
-Notes — `Shout_Arcana_Card_Spell_FlowState` (`Using` = `WholenessOfBody`; search `WholenessOfBody` in the picker — only to copy its look):
+Notes — `Shout_Arcana_Drawn_Spell_FlowState` (`Using` = `WholenessOfBody`; search `WholenessOfBody` in the picker — only to copy its look):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation.
 - **From the parent:** CastSound, TargetSound, VocalComponentSound, PreviewCursor, CastTextEvent, Spell Style Group.
 - **Ours:** Level, SpellSchool, SpellProperties (the parent has
@@ -2166,11 +2166,11 @@ Notes — `Shout_Arcana_Card_Spell_FlowState` (`Using` = `WholenessOfBody`; sear
   `Level;RegainHitPoints(1d8+ConstitutionModifier)`), HitAnimationType (the parent has `None`).
 - **Picked by name in the field's list** (an effect): CastEffect, PrepareEffect.
 
-Numbers (`Shout_Arcana_Card_Spell_FlowState`): `3` turns = `SPL_Unbound_FlowState#duration_next`.
+Numbers (`Shout_Arcana_Drawn_Spell_FlowState`): `3` turns = `SPL_Unbound_FlowState#duration_next`.
 
-Notes — `Shout_Arcana_Card_Spell_FlowState_5`, `Shout_Arcana_Card_Spell_FlowState_6`: upcasts of `Arcana_Card_Spell_FlowState` (its `Using`); type only the rows above — `gen_upcast_variants.pl` writes their RootSpellID, PowerLevel and UseCosts after you save.
+Notes — `Shout_Arcana_Drawn_Spell_FlowState_5`, `Shout_Arcana_Drawn_Spell_FlowState_6`: upcasts of `Arcana_Drawn_Spell_FlowState` (its `Using`); type only the rows above — `gen_upcast_variants.pl` writes their RootSpellID, PowerLevel and UseCosts after you save.
 
-Generated after you save (do not type): `Shout_Arcana_Card_Spell_FlowState_3`, `Shout_Arcana_Card_Spell_FlowState_4` — `gen_upcast_variants.pl` makes them from the card above.
+Generated after you save (do not type): `Shout_Arcana_Drawn_Spell_FlowState_3`, `Shout_Arcana_Drawn_Spell_FlowState_4` — `gen_upcast_variants.pl` makes them from the card above.
 
 ## 3.11 · Card · Ready: Gale Deflection
 
@@ -2221,14 +2221,14 @@ Notes — `INTERRUPT_GALE_DEFLECT_MISSILES_HIT` (`Using` = `_PASSIVES`; search `
 | Properties | `IsHidden` |
 | BoostContext | `OnEquip;OnCreate` |
 | BoostConditions | `not (WearingArmor(context.Source) or HasShieldEquipped(context.Source))` |
-| Boosts | `IF(not HasStatus('SG_Polymorph_BeastShape')):UnlockInterrupt(Interrupt_Arcana_Reaction_GaleDeflection);UnlockInterrupt(Interrupt_Arcana_Reaction_GaleDeflection_Return);` |
+| Boosts | `IF(not HasStatus('SG_Polymorph_BeastShape')):UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_GaleDeflection);UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_GaleDeflection_Return);` |
 | StatsFunctorContext | `OnCreate;OnEquip;OnShortRest` |
 | StatsFunctorConditions | `not (WearingArmor(context.Source) or HasShieldEquipped(context.Source));` |
 | StatsFunctors | `UseActionResource(ArcanaGaleDeflectReturn,1,0)` |
 
 ### 85 · NEW · SpellData / Projectile · Gale Deflection: Redirect
 
-| Field | `Projectile_Arcana_Reaction_GaleDeflection` |
+| Field | `Projectile_Arcana_Inner_Spell_GaleDeflection` |
 |---|---|
 | Name | `Arcana_Reaction_GaleDeflection` |
 | Using | `Deflect_Missiles` |
@@ -2252,7 +2252,7 @@ Notes — `INTERRUPT_GALE_DEFLECT_MISSILES_HIT` (`Using` = `_PASSIVES`; search `
 | PrepareEffect | `DeflectMissiles_PrepareEffect` |
 | CastEffect | `DeflectMissiles_CastEffect` |
 
-Notes — `Projectile_Arcana_Reaction_GaleDeflection` (`Using` = `Deflect_Missiles`; search `Deflect_Missiles` in the picker — only to copy its look):
+Notes — `Projectile_Arcana_Inner_Spell_GaleDeflection` (`Using` = `Deflect_Missiles`; search `Deflect_Missiles` in the picker — only to copy its look):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation, Trajectories.
 - **From the parent:** SpellProperties, TargetFloor, TargetRadius, SpellRoll, ProjectileCount, Icon, CastSound,
   CastTextEvent, Intent.
@@ -2263,9 +2263,9 @@ Notes — `Projectile_Arcana_Reaction_GaleDeflection` (`Using` = `Deflect_Missil
 
 ### 86 · NEW · SpellData / Shout · Ready: Gale Deflection
 
-| Field | `Shout_Arcana_Card_Passive_GaleDeflection` |
+| Field | `Shout_Arcana_Drawn_Reaction_GaleDeflection` |
 |---|---|
-| Name | `Arcana_Card_Passive_GaleDeflection` |
+| Name | `Arcana_Drawn_Reaction_GaleDeflection` |
 | Using | `StillnessOfMind` |
 | Level | `2` |
 | SpellSchool | `Evocation` |
@@ -2288,7 +2288,7 @@ Notes — `Projectile_Arcana_Reaction_GaleDeflection` (`Using` = `Deflect_Missil
 | PrepareEffect | `StillnessOfMind_PrepareEffect` |
 | CastEffect | `StillnessOfMind_ShoutEffect` |
 
-Notes — `Shout_Arcana_Card_Passive_GaleDeflection` (`Using` = `StillnessOfMind`; search `StillnessOfMind` in the picker — only to copy its look):
+Notes — `Shout_Arcana_Drawn_Reaction_GaleDeflection` (`Using` = `StillnessOfMind`; search `StillnessOfMind` in the picker — only to copy its look):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation.
 - **From the parent:** CastTextEvent.
 - **Ours:** Level, SpellSchool, SpellProperties (the parent has
@@ -2300,9 +2300,9 @@ Notes — `Shout_Arcana_Card_Passive_GaleDeflection` (`Using` = `StillnessOfMind
 
 ### 87–88 · NEW · Stats / Interrupt · Gale Deflection, Gale Deflection: Redirect
 
-| Field | `Interrupt_Arcana_Reaction_GaleDeflection` | `Interrupt_Arcana_Reaction_GaleDeflection_Return` |
+| Field | `Interrupt_Arcana_Inner_Reaction_GaleDeflection` | `Interrupt_Arcana_Inner_Reaction_GaleDeflection_Return` |
 |---|---|---|
-| Name | `Interrupt_Arcana_Reaction_GaleDeflection` | `Interrupt_Arcana_Reaction_GaleDeflection_Return` |
+| Name | `Interrupt_Arcana_Inner_Reaction_GaleDeflection` | `Interrupt_Arcana_Inner_Reaction_GaleDeflection_Return` |
 | DisplayName | `Gale Deflection` | `Gale Deflection: Redirect` |
 | Description | `Reduce the damage of a ranged weapon attack against you or an ally within [1] by 1d10 + your Dexterity <LSTag Tooltip="AbilityModifier">Modifier</LSTag> + your Arcana level. If the damage is reduced to 0, you can hurl the missile back at your attacker.` | `Bend the air around a projectile from a ranged weapon attack and hurl it back at your attacker.` |
 | DescriptionParams | `Distance(3)` | — |
@@ -2312,15 +2312,15 @@ Notes — `Shout_Arcana_Card_Passive_GaleDeflection` (`Using` = `StillnessOfMind
 | InterruptContextScope | `Nearby` | `Self` |
 | Container | `YesNoDecision` | `YesNoDecision` |
 | Conditions | `IsAbleToReact(context.Observer) and IsRangedWeaponAttack() and (Self(context.Target,context.Observer) or (Ally(context.Target,context.Observer) and not DistanceToEntityGreaterThan(3, context.ObserverPosition, context.Target))) and not HasStatus('SG_Polymorph_BeastShape') and not AnyEntityIsItem()` | `IsAbleToReact(context.Observer) and Self(context.Target,context.Observer) and IsAttackType(AttackType.RangedWeaponAttack) and not (IsCriticalMiss() or IsMiss()) and HasActionResource('ArcanaGaleDeflectReturn', 1, 0, false, false, context.Observer) and not AnyEntityIsItem();` |
-| Properties | `AdjustRoll(OBSERVER_OBSERVER,-(1d10+DexterityModifier+ClassLevel(Arcana)));ApplyStatus(OBSERVER_TARGET,INTERRUPT_GALE_DEFLECT_MISSILES_HIT,100,1);RestoreResource(ArcanaGaleDeflectReturn,1,0);ApplyStatus(OBSERVER_OBSERVER,GALE_DEFLECTION_USED_TECH,100,0);` | `UseSpell(SWAP,Projectile_Arcana_Reaction_GaleDeflection,true,true,true,c4598bdb-fc07-40dd-a62c-90cc138bd76f);` |
+| Properties | `AdjustRoll(OBSERVER_OBSERVER,-(1d10+DexterityModifier+ClassLevel(Arcana)));ApplyStatus(OBSERVER_TARGET,INTERRUPT_GALE_DEFLECT_MISSILES_HIT,100,1);RestoreResource(ArcanaGaleDeflectReturn,1,0);ApplyStatus(OBSERVER_OBSERVER,GALE_DEFLECTION_USED_TECH,100,0);` | `UseSpell(SWAP,Projectile_Arcana_Inner_Spell_GaleDeflection,true,true,true,c4598bdb-fc07-40dd-a62c-90cc138bd76f);` |
 | Cost | `ReactionActionPoint:1;ArcanaReactGaleDeflection:1` | `ArcanaGaleDeflectReturn:1` |
 | DefaultValue | `Ask;Enabled` | `Ask;Enabled` |
 | EnableCondition | `not HasStatus('SG_Polymorph') or HasAnyStatus({'SG_Disguise','WILDSHAPE_STARRY_ARCHER_PLAYER','WILDSHAPE_STARRY_CHALICE_PLAYER','WILDSHAPE_STARRY_DRAGON_PLAYER'});` | `not HasAnyStatus({'SG_Polymorph','SG_Blinded'}) or HasAnyStatus({'SG_Disguise','WILDSHAPE_STARRY_ARCHER_PLAYER','WILDSHAPE_STARRY_CHALICE_PLAYER','WILDSHAPE_STARRY_DRAGON_PLAYER'});` |
 | EnableContext | `OnStatusApplied;OnStatusRemoved` | `OnStatusApplied;OnStatusRemoved` |
 
-Numbers (`Interrupt_Arcana_Reaction_GaleDeflection`): `3` = `SPL_Unbound_GaleDeflection#ally_range_next`.
+Numbers (`Interrupt_Arcana_Inner_Reaction_GaleDeflection`): `3` = `SPL_Unbound_GaleDeflection#ally_range_next`.
 
-Generated after you save (do not type): `Shout_Arcana_Card_Passive_GaleDeflection_3`, `Shout_Arcana_Card_Passive_GaleDeflection_4`, `Shout_Arcana_Card_Passive_GaleDeflection_5`, `Shout_Arcana_Card_Passive_GaleDeflection_6` — `gen_upcast_variants.pl` makes them from the card above.
+Generated after you save (do not type): `Shout_Arcana_Drawn_Reaction_GaleDeflection_3`, `Shout_Arcana_Drawn_Reaction_GaleDeflection_4`, `Shout_Arcana_Drawn_Reaction_GaleDeflection_5`, `Shout_Arcana_Drawn_Reaction_GaleDeflection_6` — `gen_upcast_variants.pl` makes them from the card above.
 
 ## 3.12 · Card · Storm Fists
 
@@ -2416,13 +2416,13 @@ Flight with +2 Armour Class (Eye of the Storm folded in, WB35).
 | Name | `FLY_UNTETHERED` |
 | Using | `FLY` |
 | DisplayName | `Flight` |
-| Description | `Can <LSTag Type="Spell" Tooltip="Projectile_Arcana_Card_Ability_Fly_Untethered">Fly</LSTag> to a target position.<br><br>Equipping armour or a shield ends this effect.` |
+| Description | `Can <LSTag Type="Spell" Tooltip="Projectile_Arcana_Inner_Spell_Untethered_Fly">Fly</LSTag> to a target position.<br><br>Equipping armour or a shield ends this effect.` |
 | Icon | `Action_TempestuousMagic` |
 | SoundLoop | `Spell_Status_Fly_MO` |
 | SoundStop | `Spell_Status_Fly_MO_Stop` |
 | StackId | `FLY` |
 | TickType | `EndTurn` |
-| Boosts | `UnlockSpell(Projectile_Arcana_Card_Ability_Fly_Untethered);AC(2);` |
+| Boosts | `UnlockSpell(Projectile_Arcana_Inner_Spell_Untethered_Fly);AC(2);` |
 | RemoveConditions | `WearingArmor(context.Source) or HasShieldEquipped(context.Source)` |
 | RemoveEvents | `OnEquip;OnCombatEnded` |
 | StatusPropertyFlags | `ForceOverhead` |
@@ -2437,11 +2437,11 @@ Notes — `FLY_UNTETHERED` (`Using` = `FLY`; search `FLY` in the picker):
 
 Numbers (`FLY_UNTETHERED`): `2` = `SPL_Unbound_Untethered#flying_ac_next`.
 
-### 96 · NEW · SpellData / Projectile · `Projectile_Arcana_Card_Ability_Fly_Untethered`
+### 96 · NEW · SpellData / Projectile · `Projectile_Arcana_Inner_Spell_Untethered_Fly`
 
-| Field | `Projectile_Arcana_Card_Ability_Fly_Untethered` |
+| Field | `Projectile_Arcana_Inner_Spell_Untethered_Fly` |
 |---|---|
-| Name | `Arcana_Card_Ability_Fly_Untethered` |
+| Name | `Arcana_Inner_Spell_Untethered_Fly` |
 | Using | `Fly` |
 | SpellSchool | `Evocation` |
 | TargetCeiling | `0.8` |
@@ -2472,7 +2472,7 @@ Numbers (`FLY_UNTETHERED`): `2` = `SPL_Unbound_Untethered#flying_ac_next`.
 | SpellSoundMagnitude | `Small` |
 | Sheathing | `DontChange` |
 
-Notes — `Projectile_Arcana_Card_Ability_Fly_Untethered` (`Using` = `Fly`; search `Fly` in the picker):
+Notes — `Projectile_Arcana_Inner_Spell_Untethered_Fly` (`Using` = `Fly`; search `Fly` in the picker):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation, Trajectories.
 - **From the parent:** TargetCeiling, TargetFloor, TargetConditions, ProjectileCount, DisplayName, Description,
   PrepareSound, PrepareLoopSound, CastSound, CastTextEvent, ProjectileTerrainOffset, UseCosts, Intent, SpellFlags,
@@ -2484,9 +2484,9 @@ Notes — `Projectile_Arcana_Card_Ability_Fly_Untethered` (`Using` = `Fly`; sear
 
 ### 97 · NEW · SpellData / Shout · Untethered
 
-| Field | `Shout_Arcana_Card_Ability_Untethered` |
+| Field | `Shout_Arcana_Util_Spell_Untethered` |
 |---|---|
-| Name | `Arcana_Card_Ability_Untethered` |
+| Name | `Arcana_Util_Spell_Untethered` |
 | Using | `Fly_Monk` |
 | Level | `5` |
 | SpellSchool | `Evocation` |
@@ -2511,7 +2511,7 @@ Notes — `Projectile_Arcana_Card_Ability_Fly_Untethered` (`Using` = `Fly`; sear
 | CastEffect | `RideTheWind_ShoutEffect` |
 | Sheathing | `Sheathed` |
 
-Notes — `Shout_Arcana_Card_Ability_Untethered` (`Using` = `Fly_Monk`; search `Fly_Monk` in the picker — only to copy its look):
+Notes — `Shout_Arcana_Util_Spell_Untethered` (`Using` = `Fly_Monk`; search `Fly_Monk` in the picker — only to copy its look):
 - **Copy from the parent in the Toolkit, then remove `Using`:** Spell Animation.
 - **From the parent:** PrepareSound, CastSound, VocalComponentSound, PreviewCursor, Intent, Spell Style Group.
 - **Ours:** Level, SpellSchool (the parent has `Transmutation`), SpellProperties (the parent has
@@ -2522,7 +2522,7 @@ Notes — `Shout_Arcana_Card_Ability_Untethered` (`Using` = `Fly_Monk`; search `
   `HasSomaticComponent;IsConcentration`), RequirementConditions, Sheathing.
 - **Picked by name in the field's list** (an effect): CastEffect, PrepareEffect.
 
-Generated after you save (do not type): `Shout_Arcana_Card_Ability_Untethered_6` — `gen_upcast_variants.pl` makes them from the card above.
+Generated after you save (do not type): `Shout_Arcana_Util_Spell_Untethered_6` — `gen_upcast_variants.pl` makes them from the card above.
 
 ## 3.14 · Card · Leap of Faith
 
@@ -2724,29 +2724,29 @@ Every text typed above, in one table, so nothing is missed.
 | `Arcana_Passive_TheOpenRoad` | ExtraDescription | `Windswept lasts until the end of your next turn, and the marked enemies can't make <LSTag Tooltip="OpportunityAttack">Opportunity Attacks</LSTag>.` |
 | `Interrupt_AttackOfOpportunity` | Description | `Attack an enemy moving out of your reach.` |
 | `Interrupt_AttackOfOpportunity` | DisplayName | `Opportunity Attack` |
-| `ZEPHYR_STRIKE` | Description | `You can make a <LSTag Type="Spell" Tooltip="Target_Arcana_Created_ZephyrStrike">Zephyr Strike</LSTag> as a <LSTag Type="ActionResource" Tooltip="BonusActionPoint">bonus action</LSTag> this turn.` |
+| `ZEPHYR_STRIKE` | Description | `You can make a <LSTag Type="Spell" Tooltip="Target_Arcana_Created_Spell_ZephyrStrike">Zephyr Strike</LSTag> as a <LSTag Type="ActionResource" Tooltip="BonusActionPoint">bonus action</LSTag> this turn.` |
 | `ZEPHYR_STRIKE` | DisplayName | `Zephyr Strike` |
-| `ZEPHYR_RUSH` | Description | `You can make a <LSTag Type="Spell" Tooltip="Rush_Arcana_Created_ZephyrRush">Zephyr Rush</LSTag> as a <LSTag Type="ActionResource" Tooltip="BonusActionPoint">bonus action</LSTag> this turn.<br><br>Equipping armour or a shield ends this effect.` |
+| `ZEPHYR_RUSH` | Description | `You can make a <LSTag Type="Spell" Tooltip="Rush_Arcana_Created_Spell_ZephyrRush">Zephyr Rush</LSTag> as a <LSTag Type="ActionResource" Tooltip="BonusActionPoint">bonus action</LSTag> this turn.<br><br>Equipping armour or a shield ends this effect.` |
 | `ZEPHYR_RUSH` | DisplayName | `Zephyr Rush` |
 | `STORM_RUSH` | Description | `The wind can carry you to one more enemy that isn't <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> this turn.` |
 | `STORM_RUSH` | DisplayName | `Storm: The Wind Doesn't Stop` |
-| `Arcana_Passive_Zephyr` | Description | `After making an attack while unarmed or casting an Arcane spell, you can make a <LSTag Type="Spell" Tooltip="Target_Arcana_Created_ZephyrStrike">Zephyr Strike</LSTag> or a <LSTag Type="Spell" Tooltip="Rush_Arcana_Created_ZephyrRush">Zephyr Rush</LSTag> as a bonus action.` |
+| `Arcana_Passive_Zephyr` | Description | `After making an attack while unarmed or casting an Arcane spell, you can make a <LSTag Type="Spell" Tooltip="Target_Arcana_Created_Spell_ZephyrStrike">Zephyr Strike</LSTag> or a <LSTag Type="Spell" Tooltip="Rush_Arcana_Created_Spell_ZephyrRush">Zephyr Rush</LSTag> as a bonus action.` |
 | `Arcana_Passive_Zephyr` | DisplayName | `Zephyr` |
-| `Arcana_Passive_Zephyr_Gale` | Description | `The wind grows. Your Zephyr Strike pushes the target back [1] and carries you farther, the bag's winds blow longer, and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_AeolusBag_Eurus">Eurus</LSTag> joins <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_AeolusBag">Aeolus' Bag</LSTag>.` |
+| `Arcana_Passive_Zephyr_Gale` | Description | `The wind grows. Your Zephyr Strike pushes the target back [1] and carries you farther, the bag's winds blow longer, and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_AeolusBag_Eurus">Eurus</LSTag> joins <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Gen_AeolusBag">Aeolus' Bag</LSTag>.` |
 | `Arcana_Passive_Zephyr_Gale` | DisplayName | `Zephyr Strike: Gale` |
 | `Arcana_Passive_Zephyr_Storm` | Description | `The wind doesn't stop. After a Zephyr Strike carries you to an enemy, the wind can carry you to one more, and the bag's winds blow longer.` |
 | `Arcana_Passive_Zephyr_Storm` | DisplayName | `Zephyr Strike: Storm` |
 | `Arcana_Passive_Zephyr_Hurricane` | Description | `When you open Aeolus' Bag, you release two winds at once.` |
 | `Arcana_Passive_Zephyr_Hurricane` | DisplayName | `Hurricane` |
-| `Target_Arcana_Created_ZephyrStrike` | Description | `Swiftly strike an enemy as a bonus action.` |
-| `Target_Arcana_Created_ZephyrStrike` | DisplayName | `Zephyr Strike` |
-| `Target_Arcana_Created_ZephyrStrike` | ExtraDescription | `Can only be used while not wearing armour or using a shield.` |
-| `Rush_Arcana_Created_ZephyrRush` | Description | `Ride the wind to an enemy it hasn't touched yet and strike it with an open hand.` |
-| `Rush_Arcana_Created_ZephyrRush` | DisplayName | `Zephyr Rush` |
-| `Rush_Arcana_Created_ZephyrRush` | ExtraDescription | `Only an enemy that isn't <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag>.<br><br>Gale: the strike pushes the target back.<br>Storm: after this strike, the wind can carry you to one more.<br><br>Can only be used while not wearing armour or using a shield.` |
-| `Rush_Arcana_Created_ZephyrRush_Storm` | Description | `The wind can carry you to one more enemy that isn't <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> this turn.` |
-| `Rush_Arcana_Created_ZephyrRush_Storm` | DisplayName | `Storm: The Wind Doesn't Stop` |
-| `Rush_Arcana_Created_ZephyrRush_Storm` | ExtraDescription | `Only an enemy that isn't <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag>.<br><br>Gale: the strike pushes the target back.<br>Storm: after this strike, the wind can carry you to one more.<br><br>Can only be used while not wearing armour or using a shield.` |
+| `Target_Arcana_Created_Spell_ZephyrStrike` | Description | `Swiftly strike an enemy as a bonus action.` |
+| `Target_Arcana_Created_Spell_ZephyrStrike` | DisplayName | `Zephyr Strike` |
+| `Target_Arcana_Created_Spell_ZephyrStrike` | ExtraDescription | `Can only be used while not wearing armour or using a shield.` |
+| `Rush_Arcana_Created_Spell_ZephyrRush` | Description | `Ride the wind to an enemy it hasn't touched yet and strike it with an open hand.` |
+| `Rush_Arcana_Created_Spell_ZephyrRush` | DisplayName | `Zephyr Rush` |
+| `Rush_Arcana_Created_Spell_ZephyrRush` | ExtraDescription | `Only an enemy that isn't <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag>.<br><br>Gale: the strike pushes the target back.<br>Storm: after this strike, the wind can carry you to one more.<br><br>Can only be used while not wearing armour or using a shield.` |
+| `Rush_Arcana_Created_Spell_ZephyrRush_Storm` | Description | `The wind can carry you to one more enemy that isn't <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> this turn.` |
+| `Rush_Arcana_Created_Spell_ZephyrRush_Storm` | DisplayName | `Storm: The Wind Doesn't Stop` |
+| `Rush_Arcana_Created_Spell_ZephyrRush_Storm` | ExtraDescription | `Only an enemy that isn't <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag>.<br><br>Gale: the strike pushes the target back.<br>Storm: after this strike, the wind can carry you to one more.<br><br>Can only be used while not wearing armour or using a shield.` |
 | `BAG_READY` | DisplayName | `Aeolus' Bag` |
 | `BAG_OPEN` | Description | `A wind blows over the battle. The bag can't be opened again until it stops.` |
 | `BAG_OPEN` | DisplayName | `Aeolus' Bag: Untied` |
@@ -2766,35 +2766,35 @@ Every text typed above, in one table, so nothing is missed.
 | `WIND_NOTUS` | DisplayName | `Aeolus' Bag: Notus` |
 | `WIND_EURUS` | DisplayName | `Aeolus' Bag: Eurus` |
 | `Arcana_Passive_AeolusBag` | DisplayName | `Aeolus' Bag` |
-| `Shout_Arcana_Created_AeolusBag` | Description | `Untie the bag of winds and release one of them over the battle. It blows for 1 turn for each <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> enemy, and every mark is swept away.` |
-| `Shout_Arcana_Created_AeolusBag` | DisplayName | `Aeolus' Bag` |
-| `Shout_Arcana_Created_AeolusBag` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
-| `Shout_Arcana_Created_AeolusBag_Boreas` | Description | `Release Boreas, the North Wind. Your allies move faster, and enemies are slowed.` |
-| `Shout_Arcana_Created_AeolusBag_Boreas` | DisplayName | `Aeolus' Bag: Boreas` |
-| `Shout_Arcana_Created_AeolusBag_Boreas` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
-| `Shout_Arcana_Created_AeolusBag_Notus` | Description | `Release Notus, the South Wind. Rain and fog cloak your allies from ranged attacks, and enemies falter on their Saving Throws.` |
-| `Shout_Arcana_Created_AeolusBag_Notus` | DisplayName | `Aeolus' Bag: Notus` |
-| `Shout_Arcana_Created_AeolusBag_Notus` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
-| `Shout_Arcana_Created_AeolusBag_Eurus` | Description | `Release Eurus, the East Wind. Your allies strike truer, and Windswept enemies' attacks go astray.` |
-| `Shout_Arcana_Created_AeolusBag_Eurus` | DisplayName | `Aeolus' Bag: Eurus` |
-| `Shout_Arcana_Created_AeolusBag_Eurus` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
-| `Shout_Arcana_Created_AeolusBag_BoreasNotus` | Description | `Release two winds at once. Both blow for the same turns.` |
-| `Shout_Arcana_Created_AeolusBag_BoreasNotus` | DisplayName | `Aeolus' Bag: Boreas and Notus` |
-| `Shout_Arcana_Created_AeolusBag_BoreasNotus` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
-| `Shout_Arcana_Created_AeolusBag_BoreasEurus` | Description | `Release two winds at once. Both blow for the same turns.` |
-| `Shout_Arcana_Created_AeolusBag_BoreasEurus` | DisplayName | `Aeolus' Bag: Boreas and Eurus` |
-| `Shout_Arcana_Created_AeolusBag_BoreasEurus` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
-| `Shout_Arcana_Created_AeolusBag_NotusEurus` | Description | `Release two winds at once. Both blow for the same turns.` |
-| `Shout_Arcana_Created_AeolusBag_NotusEurus` | DisplayName | `Aeolus' Bag: Notus and Eurus` |
-| `Shout_Arcana_Created_AeolusBag_NotusEurus` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
+| `Shout_Arcana_Created_Gen_AeolusBag` | Description | `Untie the bag of winds and release one of them over the battle. It blows for 1 turn for each <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> enemy, and every mark is swept away.` |
+| `Shout_Arcana_Created_Gen_AeolusBag` | DisplayName | `Aeolus' Bag` |
+| `Shout_Arcana_Created_Gen_AeolusBag` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
+| `Shout_Arcana_Created_Spell_AeolusBag_Boreas` | Description | `Release Boreas, the North Wind. Your allies move faster, and enemies are slowed.` |
+| `Shout_Arcana_Created_Spell_AeolusBag_Boreas` | DisplayName | `Aeolus' Bag: Boreas` |
+| `Shout_Arcana_Created_Spell_AeolusBag_Boreas` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
+| `Shout_Arcana_Created_Spell_AeolusBag_Notus` | Description | `Release Notus, the South Wind. Rain and fog cloak your allies from ranged attacks, and enemies falter on their Saving Throws.` |
+| `Shout_Arcana_Created_Spell_AeolusBag_Notus` | DisplayName | `Aeolus' Bag: Notus` |
+| `Shout_Arcana_Created_Spell_AeolusBag_Notus` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
+| `Shout_Arcana_Created_Spell_AeolusBag_Eurus` | Description | `Release Eurus, the East Wind. Your allies strike truer, and Windswept enemies' attacks go astray.` |
+| `Shout_Arcana_Created_Spell_AeolusBag_Eurus` | DisplayName | `Aeolus' Bag: Eurus` |
+| `Shout_Arcana_Created_Spell_AeolusBag_Eurus` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
+| `Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus` | Description | `Release two winds at once. Both blow for the same turns.` |
+| `Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus` | DisplayName | `Aeolus' Bag: Boreas and Notus` |
+| `Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
+| `Shout_Arcana_Created_Gen_AeolusBag_BoreasEurus` | Description | `Release two winds at once. Both blow for the same turns.` |
+| `Shout_Arcana_Created_Gen_AeolusBag_BoreasEurus` | DisplayName | `Aeolus' Bag: Boreas and Eurus` |
+| `Shout_Arcana_Created_Gen_AeolusBag_BoreasEurus` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
+| `Shout_Arcana_Created_Spell_AeolusBag_NotusEurus` | Description | `Release two winds at once. Both blow for the same turns.` |
+| `Shout_Arcana_Created_Spell_AeolusBag_NotusEurus` | DisplayName | `Aeolus' Bag: Notus and Eurus` |
+| `Shout_Arcana_Created_Spell_AeolusBag_NotusEurus` | ExtraDescription | `While a wind blows, the bag stays shut, and at the start of your turn the wind sweeps every Windswept mark away. Your allies ride its tailwind, and enemies face its headwind.` |
 | `CALM_GUST_1` | DisplayName | `The Calm` |
 | `CALM_GUST_2` | DisplayName | `The Calm` |
 | `CALM_GUST_3` | DisplayName | `The Calm` |
 | `CALM_GUST_4` | DisplayName | `The Calm` |
 | `CALM_GUST_5` | DisplayName | `The Calm` |
-| `Shout_Arcana_Created_TheCalm` | Description | `Still the wind at once. Each turn it had left becomes a gust that strikes every <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> enemy for [1], and the bag can be opened again.` |
-| `Shout_Arcana_Created_TheCalm` | DisplayName | `The Calm` |
-| `Shout_Arcana_Created_TheCalm` | ExtraDescription | `Can only be used while a wind blows. Every Windswept mark is swept away.` |
+| `Shout_Arcana_Created_Spell_TheCalm` | Description | `Still the wind at once. Each turn it had left becomes a gust that strikes every <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> enemy for [1], and the bag can be opened again.` |
+| `Shout_Arcana_Created_Spell_TheCalm` | DisplayName | `The Calm` |
+| `Shout_Arcana_Created_Spell_TheCalm` | ExtraDescription | `Can only be used while a wind blows. Every Windswept mark is swept away.` |
 | `INTO_THE_STORM` | DisplayName | `Windswept` |
 | `FOOL_ZEPHYR_FREE` | Description | `Your next Zephyr Strike that carries you to an enemy this turn doesn't cost a bonus action.` |
 | `FOOL_ZEPHYR_FREE` | DisplayName | `The First Step` |
@@ -2817,7 +2817,7 @@ Every text typed above, in one table, so nothing is missed.
 | `Arcana_Passive_Aspect_Fool_Awakened_I` | DisplayName | `The First Step` |
 | `Arcana_Passive_Aspect_Fool_Awakened_II` | DisplayName | `Fellow Travellers` |
 | `Arcana_Passive_Aspect_Fool_Awakened_III` | DisplayName | `Into the Storm` |
-| `Arcana_Passive_Aspect_Fool_Awakening` | Description | `Release <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> marks with the wind to awaken the Aspect of Curiosity until combat ends. Every mark the wind sweeps away counts - when you open the bag, at the start of each turn it blows, and with The Calm. Each goal you reach awakens one more tier.<br><br>Level 3: release 3 marks to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_I">The First Step</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_TheCalm">The Calm</LSTag>.<br><br>Level 7: release 5 marks to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_II">Fellow Travellers</LSTag>.<br><br>Level 12: release 8 marks to awaken <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_III">Into the Storm</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.` |
+| `Arcana_Passive_Aspect_Fool_Awakening` | Description | `Release <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> marks with the wind to awaken the Aspect of Curiosity until combat ends. Every mark the wind sweeps away counts - when you open the bag, at the start of each turn it blows, and with The Calm. Each goal you reach awakens one more tier.<br><br>Level 3: release 3 marks to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_I">The First Step</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_TheCalm">The Calm</LSTag>.<br><br>Level 7: release 5 marks to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_II">Fellow Travellers</LSTag>.<br><br>Level 12: release 8 marks to awaken <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Fool_III">Into the Storm</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.` |
 | `Arcana_Passive_Aspect_Fool_Awakening` | DisplayName | `0 - The Fool: Awakening` |
 | `Arcana_Passive_Aspect_Fool_I` | Description | `Once per turn, a Zephyr Strike that carries you to an enemy doesn't cost a bonus action.` |
 | `Arcana_Passive_Aspect_Fool_I` | DisplayName | `The First Step` |
@@ -2840,9 +2840,9 @@ Every text typed above, in one table, so nothing is missed.
 | `Arcana_Passive_Weightless_12` | Description | `You move as if the air carried you. Your movement speed increases by [1], your jumps reach [2] times as far, and you are <LSTag Tooltip="Immune">Immune</LSTag> to Falling damage.` |
 | `Arcana_Passive_Weightless_12` | DisplayName | `Weightless` |
 | `Arcana_Passive_Weightless_12` | ExtraDescription | `Only active while not wearing armour or using a shield.` |
-| `Arcana_Passive_BetheLeaf` | Description | `Your reflexes are as effective as armour. You add your Intelligence <LSTag Tooltip="AbilityModifier">Modifier</LSTag> to your Armour Class.` |
-| `Arcana_Passive_BetheLeaf` | DisplayName | `Be the Leaf` |
-| `Arcana_Passive_BetheLeaf` | ExtraDescription | `This effect does not stack with Mage Armour. Only active while not wearing armour or using a shield.` |
+| `Arcana_Passive_BeTheLeaf` | Description | `Your reflexes are as effective as armour. You add your Intelligence <LSTag Tooltip="AbilityModifier">Modifier</LSTag> to your Armour Class.` |
+| `Arcana_Passive_BeTheLeaf` | DisplayName | `Be the Leaf` |
+| `Arcana_Passive_BeTheLeaf` | ExtraDescription | `This effect does not stack with Mage Armour. Only active while not wearing armour or using a shield.` |
 | `Arcana_Passive_FlowingStrikesAgility` | Description | `Your unarmed attacks scale with <LSTag Tooltip="Dexterity">Dexterity</LSTag> instead of <LSTag Tooltip="Strength">Strength</LSTag> if your Dexterity is higher.` |
 | `Arcana_Passive_FlowingStrikesAgility` | DisplayName | `Flowing Strikes: Agility` |
 | `Arcana_Passive_FlowingStrikesAgility` | ExtraDescription | `Only active while not wearing armour or using a shield.` |
@@ -2857,30 +2857,30 @@ Every text typed above, in one table, so nothing is missed.
 | `Arcana_Passive_FlowingAssault` | ExtraDescription | `Only active while not wearing armour or using a shield.` |
 | `Arcana_Passive_EmptyState` | Description | `Your agility lets you dodge incoming attacks and certain spells. When an attack hits you, you take only half damage.<br><br>When a spell or effect allows a Dexterity <LSTag Tooltip="SavingThrow">Saving Throw</LSTag> for half damage, you take no damage on a success, and only half damage on a failure.` |
 | `Arcana_Passive_EmptyState` | DisplayName | `Empty State` |
-| `Target_Arcana_Card_Spell_GaleBurst` | Description | `Channel the air into your fist and release it in a focused burst, launching your target backwards [1] and knocking it <LSTag Type="Status" Tooltip="PRONE">Prone</LSTag>.` |
-| `Target_Arcana_Card_Spell_GaleBurst` | DisplayName | `Gale Burst` |
-| `Zone_Arcana_Card_Spell_WindBlast` | Description | `Bend the air to unleash a strong gust of wind that clears clouds and pushes creatures back [1], leaving them <LSTag Type="Status" Tooltip="OFF_BALANCED">Off Balance</LSTag>.` |
-| `Zone_Arcana_Card_Spell_WindBlast` | DisplayName | `Wind Blast` |
-| `Zone_Arcana_Card_Spell_WindBlast` | ExtraDescription | `Can only be used while not wearing armour or using a shield.` |
+| `Target_Arcana_Drawn_Spell_GaleBurst` | Description | `Channel the air into your fist and release it in a focused burst, launching your target backwards [1] and knocking it <LSTag Type="Status" Tooltip="PRONE">Prone</LSTag>.` |
+| `Target_Arcana_Drawn_Spell_GaleBurst` | DisplayName | `Gale Burst` |
+| `Zone_Arcana_Drawn_Spell_WindBlast` | Description | `Bend the air to unleash a strong gust of wind that clears clouds and pushes creatures back [1], leaving them <LSTag Type="Status" Tooltip="OFF_BALANCED">Off Balance</LSTag>.` |
+| `Zone_Arcana_Drawn_Spell_WindBlast` | DisplayName | `Wind Blast` |
+| `Zone_Arcana_Drawn_Spell_WindBlast` | ExtraDescription | `Can only be used while not wearing armour or using a shield.` |
 | `EVASIVE_FLOW_OPENING` | Description | `Has <LSTag Tooltip="Advantage">Advantage</LSTag> on the next unarmed <LSTag Tooltip="AttackRoll">Attack Roll</LSTag> this turn.` |
 | `EVASIVE_FLOW_OPENING` | DisplayName | `Opening` |
 | `WIND_WHISPERS` | Description | `Focusing on avoiding attacks. <LSTag Tooltip="AttackRoll">Attack Rolls</LSTag> against you have <LSTag Tooltip="Disadvantage">Disadvantage</LSTag>. When a melee attack misses, strikes back with an unarmed attack as a <LSTag Type="ActionResource" Tooltip="ReactionActionPoint">reaction</LSTag>.<br><br>Equipping armour or a shield ends this effect.` |
 | `WIND_WHISPERS` | DisplayName | `Wind Whispers` |
-| `Shout_Arcana_Card_Spell_WindWhispers` | Description | `You can sense movement in the air. Attack Rolls against you have Disadvantage, your next unarmed attack has Advantage, and when an enemy's melee attack misses you, you strike back with an unarmed attack.` |
-| `Shout_Arcana_Card_Spell_WindWhispers` | DisplayName | `Wind Whispers` |
-| `Shout_Arcana_Card_Spell_WindWhispers` | ExtraDescription | `Can only be used while not wearing armour or using a shield. Equipping armour or a shield ends this effect.` |
-| `Target_Arcana_WindRiposte` | Description | `When an enemy's melee attack misses you while Wind Whispers is active, use your <LSTag Type="ActionResource" Tooltip="ReactionActionPoint">reaction</LSTag> to strike back with an unarmed attack.` |
-| `Target_Arcana_WindRiposte` | DisplayName | `Wind Riposte` |
-| `Target_Arcana_WindRiposte` | ExtraDescription | `Can only be used while not wearing armour or using a shield.` |
-| `Interrupt_Arcana_WindWhispers_Riposte` | Description | `When an enemy's melee attack misses you while Wind Whispers is active, use your <LSTag Type="ActionResource" Tooltip="ReactionActionPoint">reaction</LSTag> to strike back with an unarmed attack.` |
-| `Interrupt_Arcana_WindWhispers_Riposte` | DisplayName | `Wind Riposte` |
+| `Shout_Arcana_Drawn_Spell_WindWhispers` | Description | `You can sense movement in the air. Attack Rolls against you have Disadvantage, your next unarmed attack has Advantage, and when an enemy's melee attack misses you, you strike back with an unarmed attack.` |
+| `Shout_Arcana_Drawn_Spell_WindWhispers` | DisplayName | `Wind Whispers` |
+| `Shout_Arcana_Drawn_Spell_WindWhispers` | ExtraDescription | `Can only be used while not wearing armour or using a shield. Equipping armour or a shield ends this effect.` |
+| `Target_Arcana_Inner_Spell_WindRiposte` | Description | `When an enemy's melee attack misses you while Wind Whispers is active, use your <LSTag Type="ActionResource" Tooltip="ReactionActionPoint">reaction</LSTag> to strike back with an unarmed attack.` |
+| `Target_Arcana_Inner_Spell_WindRiposte` | DisplayName | `Wind Riposte` |
+| `Target_Arcana_Inner_Spell_WindRiposte` | ExtraDescription | `Can only be used while not wearing armour or using a shield.` |
+| `Interrupt_Arcana_Inner_Reaction_WindWhispers_Riposte` | Description | `When an enemy's melee attack misses you while Wind Whispers is active, use your <LSTag Type="ActionResource" Tooltip="ReactionActionPoint">reaction</LSTag> to strike back with an unarmed attack.` |
+| `Interrupt_Arcana_Inner_Reaction_WindWhispers_Riposte` | DisplayName | `Wind Riposte` |
 | `FLOW_STATE` | Description | `You gained [1] and an additional <LSTag Type="ActionResource" Tooltip="BonusActionPoint">bonus action</LSTag>.<br><br>Equipping armour or a shield ends this effect.` |
 | `FLOW_STATE` | DisplayName | `Flow State` |
-| `Shout_Arcana_Card_Spell_FlowState` | Description | `Enter a temporary state of flow where you gain temporary hit points and an additional bonus action.` |
-| `Shout_Arcana_Card_Spell_FlowState` | DisplayName | `Flow State` |
-| `Shout_Arcana_Card_Spell_FlowState` | ExtraDescription | `Can only be used while not wearing armour or using a shield. Equipping armour or a shield ends this effect.` |
-| `Shout_Arcana_Card_Spell_FlowState_5` | Description | `Enter a temporary state of flow where you gain temporary hit points and an additional bonus action.` |
-| `Shout_Arcana_Card_Spell_FlowState_6` | Description | `Enter a temporary state of flow where you gain temporary hit points and an additional bonus action.` |
+| `Shout_Arcana_Drawn_Spell_FlowState` | Description | `Enter a temporary state of flow where you gain temporary hit points and an additional bonus action.` |
+| `Shout_Arcana_Drawn_Spell_FlowState` | DisplayName | `Flow State` |
+| `Shout_Arcana_Drawn_Spell_FlowState` | ExtraDescription | `Can only be used while not wearing armour or using a shield. Equipping armour or a shield ends this effect.` |
+| `Shout_Arcana_Drawn_Spell_FlowState_5` | Description | `Enter a temporary state of flow where you gain temporary hit points and an additional bonus action.` |
+| `Shout_Arcana_Drawn_Spell_FlowState_6` | Description | `Enter a temporary state of flow where you gain temporary hit points and an additional bonus action.` |
 | `GALE_DEFLECTION_READY` | Description | `Use your reaction to reduce the damage of a ranged weapon attack against you or an ally within [1] by 1d10 + your Dexterity <LSTag Tooltip="AbilityModifier">Modifier</LSTag> + your Arcana level. If the damage is reduced to 0, you can hurl the missile back at your attacker, who becomes <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag>.` |
 | `GALE_DEFLECTION_READY` | DisplayName | `Gale Deflection` |
 | `GALE_DEFLECTION_USED_TECH` | DisplayName | `Aspect` |
@@ -2888,15 +2888,15 @@ Every text typed above, in one table, so nothing is missed.
 | `Arcana_Passive_GaleDeflection` | Description | `Use your reaction to reduce the damage of a ranged weapon attack against you or an ally within [1] by 1d10 + your Dexterity <LSTag Tooltip="AbilityModifier">Modifier</LSTag> + your Arcana level. If the damage is reduced to 0, you can hurl the missile back at your attacker, who becomes <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag>.` |
 | `Arcana_Passive_GaleDeflection` | DisplayName | `Gale Deflection` |
 | `Arcana_Passive_GaleDeflection` | ExtraDescription | `You can only reduce damage from the attack. Any additional effects can't be negated. Only active while not wearing armour or using a shield.` |
-| `Projectile_Arcana_Reaction_GaleDeflection` | Description | `Use your reflexes to catch a projectile from a ranged weapon attack and shoot it back at your attacker.` |
-| `Projectile_Arcana_Reaction_GaleDeflection` | DisplayName | `Gale Deflection: Redirect` |
-| `Shout_Arcana_Card_Passive_GaleDeflection` | Description | `Pull a thread of wind back into your reach. Until combat ends, you gain <LSTag Type="Status" Tooltip="GALE_DEFLECTION_READY">Gale Deflection</LSTag> and one use of it. You can hold up to 3 uses.` |
-| `Shout_Arcana_Card_Passive_GaleDeflection` | DisplayName | `Ready: Gale Deflection` |
-| `Interrupt_Arcana_Reaction_GaleDeflection` | Description | `Reduce the damage of a ranged weapon attack against you or an ally within [1] by 1d10 + your Dexterity <LSTag Tooltip="AbilityModifier">Modifier</LSTag> + your Arcana level. If the damage is reduced to 0, you can hurl the missile back at your attacker.` |
-| `Interrupt_Arcana_Reaction_GaleDeflection` | DisplayName | `Gale Deflection` |
-| `Interrupt_Arcana_Reaction_GaleDeflection` | ExtraDescription | `You can only reduce damage from the attack. Any additional effects can't be negated.` |
-| `Interrupt_Arcana_Reaction_GaleDeflection_Return` | Description | `Bend the air around a projectile from a ranged weapon attack and hurl it back at your attacker.` |
-| `Interrupt_Arcana_Reaction_GaleDeflection_Return` | DisplayName | `Gale Deflection: Redirect` |
+| `Projectile_Arcana_Inner_Spell_GaleDeflection` | Description | `Use your reflexes to catch a projectile from a ranged weapon attack and shoot it back at your attacker.` |
+| `Projectile_Arcana_Inner_Spell_GaleDeflection` | DisplayName | `Gale Deflection: Redirect` |
+| `Shout_Arcana_Drawn_Reaction_GaleDeflection` | Description | `Pull a thread of wind back into your reach. Until combat ends, you gain <LSTag Type="Status" Tooltip="GALE_DEFLECTION_READY">Gale Deflection</LSTag> and one use of it. You can hold up to 3 uses.` |
+| `Shout_Arcana_Drawn_Reaction_GaleDeflection` | DisplayName | `Ready: Gale Deflection` |
+| `Interrupt_Arcana_Inner_Reaction_GaleDeflection` | Description | `Reduce the damage of a ranged weapon attack against you or an ally within [1] by 1d10 + your Dexterity <LSTag Tooltip="AbilityModifier">Modifier</LSTag> + your Arcana level. If the damage is reduced to 0, you can hurl the missile back at your attacker.` |
+| `Interrupt_Arcana_Inner_Reaction_GaleDeflection` | DisplayName | `Gale Deflection` |
+| `Interrupt_Arcana_Inner_Reaction_GaleDeflection` | ExtraDescription | `You can only reduce damage from the attack. Any additional effects can't be negated.` |
+| `Interrupt_Arcana_Inner_Reaction_GaleDeflection_Return` | Description | `Bend the air around a projectile from a ranged weapon attack and hurl it back at your attacker.` |
+| `Interrupt_Arcana_Inner_Reaction_GaleDeflection_Return` | DisplayName | `Gale Deflection: Redirect` |
 | `STORM_FISTS` | Description | `The wind flows through your hands. Unarmed attacks deal an additional [1] against enemies that aren't Windswept.` |
 | `STORM_FISTS` | DisplayName | `Storm Fists` |
 | `STORM_FISTS_5` | Description | `The wind flows through your hands. Unarmed attacks deal an additional [1] against enemies that aren't Windswept.` |
@@ -2906,13 +2906,13 @@ Every text typed above, in one table, so nothing is missed.
 | `Shout_Arcana_Card_Spell_StormFists` | Description | `The wind flows through your hands. Your unarmed attacks deal an additional [1] against enemies that aren't <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag>.` |
 | `Shout_Arcana_Card_Spell_StormFists` | DisplayName | `Storm Fists` |
 | `Shout_Arcana_Card_Spell_StormFists` | ExtraDescription | `Can only be used while not wearing armour or using a shield. Equipping armour or a shield ends this effect.` |
-| `FLY_UNTETHERED` | Description | `Can <LSTag Type="Spell" Tooltip="Projectile_Arcana_Card_Ability_Fly_Untethered">Fly</LSTag> to a target position.<br><br>Equipping armour or a shield ends this effect.` |
+| `FLY_UNTETHERED` | Description | `Can <LSTag Type="Spell" Tooltip="Projectile_Arcana_Inner_Spell_Untethered_Fly">Fly</LSTag> to a target position.<br><br>Equipping armour or a shield ends this effect.` |
 | `FLY_UNTETHERED` | DisplayName | `Flight` |
-| `Projectile_Arcana_Card_Ability_Fly_Untethered` | Description | `Fly to a target position.` |
-| `Projectile_Arcana_Card_Ability_Fly_Untethered` | DisplayName | `Fly` |
-| `Shout_Arcana_Card_Ability_Untethered` | Description | `Freed from earthly ties, gain the ability to Fly. While you fly, the air wraps around you and protects you.` |
-| `Shout_Arcana_Card_Ability_Untethered` | DisplayName | `Untethered` |
-| `Shout_Arcana_Card_Ability_Untethered` | ExtraDescription | `Can only be used while not wearing armour or using a shield. Equipping armour or a shield ends this effect.` |
+| `Projectile_Arcana_Inner_Spell_Untethered_Fly` | Description | `Fly to a target position.` |
+| `Projectile_Arcana_Inner_Spell_Untethered_Fly` | DisplayName | `Fly` |
+| `Shout_Arcana_Util_Spell_Untethered` | Description | `Freed from earthly ties, gain the ability to Fly. While you fly, the air wraps around you and protects you.` |
+| `Shout_Arcana_Util_Spell_Untethered` | DisplayName | `Untethered` |
+| `Shout_Arcana_Util_Spell_Untethered` | ExtraDescription | `Can only be used while not wearing armour or using a shield. Equipping armour or a shield ends this effect.` |
 | `Rush_Arcana_Created_Aspect_LeapOfFaith` | Description | `Dash through the fray, striking every creature in your path with an unarmed attack that also deals [1]. Every enemy you strike becomes <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag>.` |
 | `Rush_Arcana_Created_Aspect_LeapOfFaith` | DisplayName | `Leap of Faith` |
 | `Target_Arcana_Created_WhereTheWindsMeet` | Description | `Call the four winds to a single point. Enemies around it are pulled to its centre, take [1] and become <LSTag Type="Status" Tooltip="WINDSWEPT">Windswept</LSTag> and <LSTag Type="Status" Tooltip="OFF_BALANCED">Off Balance</LSTag>.` |

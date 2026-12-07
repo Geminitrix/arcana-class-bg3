@@ -355,7 +355,7 @@ Magic at 6, Third Eye at 10, Arcane Gate and a feat at 12.
 
 | Need | Pattern |
 |---|---|
-| Tier III burst on death | Vanilla **Death Burst**: `GLO_CombatNPCs.txt` explodes a dying creature with `CreateExplosionAtPosition(…, "Projectile_DeathBurst_*", 1, _Char)`; the projectile's `ExplodeRadius` sets the area (`Projectile_DeathBurst_Died_IceMephit`). Run from the Doubles goal with `Projectile_Arcana_Splinter_Explosion` (4 m), caster = her: on every Splinter cast at Tier III (the shout itself then deals nothing) and, from the purge, where a Double an enemy destroyed was struck — never on the blameless paths. **T2** until QA_ARC-0020 L12.3–L12.6 pass |
+| Tier III burst on death | Vanilla **Death Burst**: `GLO_CombatNPCs.txt` explodes a dying creature with `CreateExplosionAtPosition(…, "Projectile_DeathBurst_*", 1, _Char)`; the projectile's `ExplodeRadius` sets the area (`Projectile_DeathBurst_Died_IceMephit`). Run from the Doubles goal with `Projectile_Arcana_Inner_Spell_Splinter_Explosion` (4 m), caster = her: on every Splinter cast at Tier III (the shout itself then deals nothing) and, from the purge, where a Double an enemy destroyed was struck — never on the blameless paths. **T2** until QA_ARC-0020 L12.3–L12.6 pass |
 | A Double casting off its turn | `UseSpell(_Double, …)` from Osiris, as The Veil Lifts does |
 | Mirrored Self from a Double's position | Unknown — **T2**, test before the spec; plan B: the second target must be within a short range *(25)* of a Double |
 
@@ -366,7 +366,7 @@ today's game values.
 
 ### 13.4 Ids
 
-Internal ids follow the in-game names (DV37, ARC-0036): `Projectile_Arcana_Card_Spell_SeedOfDoubt` is *Seed of Doubt*,
+Internal ids follow the in-game names (DV37, ARC-0036): `Projectile_Arcana_Drawn_Spell_SeedOfDoubt` is *Seed of Doubt*,
 status `SEED` is *Seed*; the Doubles' own spells are `<Type>_Arcana_Double_X` with `_N` variants (OR-59).
 
 ---

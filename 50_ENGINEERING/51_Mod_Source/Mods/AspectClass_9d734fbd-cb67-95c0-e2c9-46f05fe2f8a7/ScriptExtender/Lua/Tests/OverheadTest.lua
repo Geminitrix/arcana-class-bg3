@@ -4,7 +4,7 @@ local P = Req("Server/Core/Piles.lua")
 local O = Req("Server/Feedback/Overhead.lua")
 
 local CHAR = "char-overhead"
-local CARD = "Projectile_Arcana_Card_Spell_SeedOfDoubt"
+local CARD = "Projectile_Arcana_Drawn_Spell_SeedOfDoubt"
 local said, savedIo, savedOn
 
 local function inCombat(list)
@@ -57,7 +57,7 @@ return {
         end,
         ["Without a localised name it still says something readable"] = function()
             T.ok(#O.NameOf(CARD) > 0, "never empty")
-            T.ok(not O.NameOf(CARD):find("Arcana_Card_Spell"), "never the raw prefix")
+            T.ok(not O.NameOf(CARD):find("_Arcana_"), "never the raw id")
         end,
     },
 }

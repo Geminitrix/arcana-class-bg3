@@ -5,7 +5,7 @@ subclass: Deceiver
 ticket: ARC-0019
 design: "21.04/Deceiver/DESIGN.md §5, §8"
 balance_report: "22.05/Deceiver.md"
-game_ids: [Shout_Arcana_Created_Aspect_VeilLifts, VEIL_LIFTS_TECH]
+game_ids: [Shout_Arcana_Created_Spell_Aspect_VeilLifts, VEIL_LIFTS_TECH]
 values:
   radius:      { value: 18, unit: metres }
   seed_damage: { value: 1d4, unit: damage, type: Psychic, by_level: { 1: 1d4, 5: 2d4, 10: 3d4 }, note: "LevelMapValue(D4Cantrip) on each Seeded enemy" }

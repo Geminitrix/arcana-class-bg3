@@ -551,9 +551,9 @@ per-level form statuses (dice and reduction steps at 1 / 3 / 7) come from a gene
 
 ### 12.5 Ids
 
-Final ids are fixed in `SPEC_ARC-0009` against `33.03` (glossary) and ADR-0002: cards
-`<Type>_Arcana_Card_Spell_*` (containers and their two children), the Aspect card `<Type>_Arcana_Created_Infinity`,
-the reaction `Interrupt_Arcana_Reaction_TurnTheBlow`, passives `Arcana_Passive_*`, statuses in
+Final ids are fixed in `SPEC_ARC-0009` against `33.03` (glossary) and OR-59 (taxonomy v2, ARC-0037): cards
+`<Type>_Arcana_Drawn_Spell_*`, containers `<Type>_Arcana_Drawn_Gen_*` with their two children `<Type>_Arcana_Created_Spell_<Parent>_<Option>`, the Aspect card `<Type>_Arcana_Created_Spell_Infinity`,
+the reaction `Interrupt_Arcana_Inner_Reaction_TurnTheBlow`, passives `Arcana_Passive_*`, statuses in
 `SCREAMING_SNAKE_CASE` with the `LIONHEART_` prefix (vanilla already has courage-named statuses for the Paladin's
 aura), technical ones ending in `_TECH`.
 

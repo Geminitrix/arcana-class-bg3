@@ -535,9 +535,9 @@ Everything is Stats, Osiris and Khonsu; nothing needs Script Extender. Signature
 
 ### 13.4 Ids
 
-Ids as built (`SPEC_ARC-0008`, ADR-0002): cards `<Type>_Arcana_Card_Spell_*`; the Aspect cards
-`Shout_Arcana_Created_RotaFortunae` and `Shout_Arcana_Created_Foreseen`; the reaction
-`Interrupt_Arcana_Aspect_Foreseen`; the utility `Target_Arcana_Util_ConveneTheCourt` (a *Choose* container);
+Ids as built (`SPEC_ARC-0008`, renamed to taxonomy v2 by ARC-0037, OR-59): cards `<Type>_Arcana_Drawn_Spell_*`; the Aspect cards
+`Shout_Arcana_Created_Spell_RotaFortunae` and `Shout_Arcana_Created_Spell_Foreseen`; the reaction
+`Interrupt_Arcana_Inner_Reaction_Foreseen`; the utility `Target_Arcana_Util_Group_ConveneTheCourt` (a *Choose* container);
 passives `Arcana_Passive_*` (level 12: `Arcana_Passive_FortunesReach`); statuses `KINGMAKER_*` and `COURT_*`,
 technical ones ending in `_TECH`; Osiris goals `ARCANA_Kingmaker_*` (one per feature; the Wheel in `ARCANA_Kingmaker_Wheel`) and `ARCANA_Aspect_WheelOfFortune`. Full catalogue: `23.02/Kingmaker/`, `05.03`, `05.04`.
 

@@ -29,23 +29,23 @@ Polishing the English waits for the end of the rework (ARC-0006); voice and styl
 
 | Internal id | Name | Description |
 |---|---|---|
-| `Projectile_Arcana_Card_Spell_Starcall` | Starcall | Hurl a radiant star at a target. The target's movement speed is reduced by 30% for 1 turn. You gain Rejuvenation. |
-| `Shout_Arcana_Card_Passive_LunarWisp` | Lunar Wisp | Call a sliver of moonlight to follow your healing. Until your next Long Rest or until combat ends, you gain Lunar Wisp. |
-| `Shout_Arcana_Card_Spell_StarRadiance` | Star Radiance | Emit a brilliant aura of starlight that empowers you and nearby allies. Your weapon attacks and those of your allies deal an additional [1]. |
-| `Shout_Arcana_Card_Spell_Wish` | Wish | Call upon the stars to heal yourself and nearby allies. |
-| `Shout_Arcana_Card_Spell_AstralFortitude` | Astral Fortitude | Bolster your allies within [1] with celestial energy to increase their hit point maximum by an amount equal to your Arcana level. |
-| `Shout_Arcana_Card_Spell_StellarGrace` | Stellar Grace | Bind your companions' fates to the enduring light of the cosmos. Your allies will regain the maximum hit points possible when healed. They also gain Advantage on Wisdom Saving Throws and Death Saving Throws. |
-| `Shout_Arcana_Created_Aspect_WishUponAStar` | Wish Upon a Star | Grant your allies within [1] Advantage on their next Attack Roll. |
-| `Target_Arcana_Card_Spell_AstralInfusion` | Astral Infusion | Transfuse a portion of your own life force through an astral bond. If you don't have Rejuvenation, sacrifice 10% of your own maximum hit points to heal an ally. |
-| `Target_Arcana_Card_Spell_LunarAegis` | Lunar Aegis | Manifest a resilient lunar aura around an ally, increasing their Armour Class by 2. |
-| `Target_Arcana_Card_Spell_SolarPurge` | Solar Purge | Channel the purifying heat of the sun to purge negative effects and conditions including Charm, Fear, Fright, Sleep, Confusion, Petrification, Paralysis, Stun, Burn, Poison, Chill, Frozen, Shock, Bleeding, Blindness, Restraint, Polymorph, Daze, Disease or Curse. |
-| `Target_Arcana_Card_Spell_LucentSingularity` | Lucent Singularity | Condense radiant light into a gravitational point that dispels magical darkness. The singularity's pull creates Difficult Terrain, while its brilliance encases enemies in Faerie Fire. |
-| `Target_Arcana_Card_Spell_MoonGravity` | Moon Gravity | Manipulate gravity to grant an ally total freedom of movement. Instantly remove Stun. The target is unaffected by Difficult Terrain and cannot be magically Paralysed or Restrained. |
-| `Target_Arcana_Card_Spell_Equinox` | Equinox | Manifest a zone of celestial equilibrium. Enemies within the area are Silenced. When the field dissipates after 1 turn, any enemies still inside become Restrained. |
-| `Target_Arcana_Card_Spell_SolarFlare` | Solar Flare | Call down a pillar of solar fire that may Stun and Burn enemies in the area. |
-| `Teleportation_Arcana_Card_Spell_Starbreath` | Starbreath | Channel a spark of stellar power into a fallen ally. They return to life with [1]% of their maximum hit points. |
-| `Zone_Arcana_Card_Spell_FinalSpark` | Final Spark | Release a concentrated beam of pure radiant energy. All creatures caught in its path are Blinded and encased in Faerie Fire. |
-| `Zone_Arcana_Created_FinalSpark_Recreate` | Recast Final Spark | Release another concentrated beam of pure radiant energy. All creatures caught in its path are Blinded and encased in Faerie Fire. If a creature is killed by this arcane power, all your ability cooldowns are reset. |
+| `Projectile_Arcana_Drawn_Spell_Starcall` | Starcall | Hurl a radiant star at a target. The target's movement speed is reduced by 30% for 1 turn. You gain Rejuvenation. |
+| `Shout_Arcana_Drawn_Passive_LunarWisp` | Lunar Wisp | Call a sliver of moonlight to follow your healing. Until your next Long Rest or until combat ends, you gain Lunar Wisp. |
+| `Shout_Arcana_Drawn_Spell_StarRadiance` | Star Radiance | Emit a brilliant aura of starlight that empowers you and nearby allies. Your weapon attacks and those of your allies deal an additional [1]. |
+| `Shout_Arcana_Drawn_Spell_Wish` | Wish | Call upon the stars to heal yourself and nearby allies. |
+| `Shout_Arcana_Drawn_Spell_AstralFortitude` | Astral Fortitude | Bolster your allies within [1] with celestial energy to increase their hit point maximum by an amount equal to your Arcana level. |
+| `Shout_Arcana_Drawn_Spell_StellarGrace` | Stellar Grace | Bind your companions' fates to the enduring light of the cosmos. Your allies will regain the maximum hit points possible when healed. They also gain Advantage on Wisdom Saving Throws and Death Saving Throws. |
+| `Shout_Arcana_Created_Spell_Aspect_WishUponAStar` | Wish Upon a Star | Grant your allies within [1] Advantage on their next Attack Roll. |
+| `Target_Arcana_Drawn_Spell_AstralInfusion` | Astral Infusion | Transfuse a portion of your own life force through an astral bond. If you don't have Rejuvenation, sacrifice 10% of your own maximum hit points to heal an ally. |
+| `Target_Arcana_Drawn_Spell_LunarAegis` | Lunar Aegis | Manifest a resilient lunar aura around an ally, increasing their Armour Class by 2. |
+| `Target_Arcana_Drawn_Spell_SolarPurge` | Solar Purge | Channel the purifying heat of the sun to purge negative effects and conditions including Charm, Fear, Fright, Sleep, Confusion, Petrification, Paralysis, Stun, Burn, Poison, Chill, Frozen, Shock, Bleeding, Blindness, Restraint, Polymorph, Daze, Disease or Curse. |
+| `Target_Arcana_Drawn_Spell_LucentSingularity` | Lucent Singularity | Condense radiant light into a gravitational point that dispels magical darkness. The singularity's pull creates Difficult Terrain, while its brilliance encases enemies in Faerie Fire. |
+| `Target_Arcana_Drawn_Spell_MoonGravity` | Moon Gravity | Manipulate gravity to grant an ally total freedom of movement. Instantly remove Stun. The target is unaffected by Difficult Terrain and cannot be magically Paralysed or Restrained. |
+| `Target_Arcana_Drawn_Spell_Equinox` | Equinox | Manifest a zone of celestial equilibrium. Enemies within the area are Silenced. When the field dissipates after 1 turn, any enemies still inside become Restrained. |
+| `Target_Arcana_Drawn_Spell_SolarFlare` | Solar Flare | Call down a pillar of solar fire that may Stun and Burn enemies in the area. |
+| `Teleportation_Arcana_Drawn_Spell_Starbreath` | Starbreath | Channel a spark of stellar power into a fallen ally. They return to life with [1]% of their maximum hit points. |
+| `Zone_Arcana_Drawn_Spell_FinalSpark` | Final Spark | Release a concentrated beam of pure radiant energy. All creatures caught in its path are Blinded and encased in Faerie Fire. |
+| `Zone_Arcana_Created_Spell_FinalSpark_Recreate` | Recast Final Spark | Release another concentrated beam of pure radiant energy. All creatures caught in its path are Blinded and encased in Faerie Fire. If a creature is killed by this arcane power, all your ability cooldowns are reset. |
 
 ## Passives
 
@@ -95,26 +95,26 @@ Narrative gate (`bg3_english_writing_style`).
 
 | Internal id today | Name today | Container after the build | Stars · Sun · Moon children |
 |---|---|---|---|
-| `Projectile_Arcana_Card_Spell_Starcall` | Starcall | **Comet** | Shooting Star · Sunspark · Crescent Dart |
+| `Projectile_Arcana_Drawn_Spell_Starcall` | Starcall | **Comet** | Shooting Star · Sunspark · Crescent Dart |
 | `REJUVENATION` | Rejuvenation | **Afterglow** (status) | — |
-| `Target_Arcana_Card_Spell_AstralInfusion` | Astral Infusion | **Outpouring** | Lodestar Balm · Noonday Pour · Rising Tide |
-| `Shout_Arcana_Card_Passive_LunarWisp` | Lunar Wisp | **Hesperus** | Hesperus · Last Ray · Moonrise |
-| `Target_Arcana_Card_Spell_SolarPurge` | Solar Purge | **Cleansing Rain** | Starwater · Sunshower · Moondew |
-| `Teleportation_Arcana_Card_Spell_Starbreath` | Starbreath | **Rekindle** | Nova · Phoenix Light · New Moon |
-| `Target_Arcana_Card_Spell_LunarAegis` | Lunar Aegis | **Halo** | Starshield · Corona · Moon Ring |
-| `Shout_Arcana_Card_Spell_StarRadiance` | Star Radiance | **Guiding Light** | Polaris · Sun Dog · Moonpath |
-| `Shout_Arcana_Card_Spell_Wish` | Wish | **Elpis' Jar** | Wishing Star · Midsummer · Harvest Moon |
-| `Target_Arcana_Card_Spell_MoonGravity` | Moon Gravity | **Tether** | Starline · Solar Wake · Undertow |
-| `Target_Arcana_Card_Spell_Equinox` | Equinox | **Stillness** | Fixed Stars · High Noon · Midnight |
-| `Shout_Arcana_Card_Spell_AstralFortitude` | Astral Fortitude | **Long Twilight** | Blue Hour · Golden Hour · Long Night |
-| `Target_Arcana_Card_Spell_SolarFlare` | Solar Flare | **Flare** | Supernova · Solar Flare · Moonburn |
-| `Shout_Arcana_Card_Spell_StellarGrace` | Stellar Grace | **Dawnbringer** | Daystar · Sunrise · Moonset |
-| `Target_Arcana_Card_Spell_LucentSingularity` (+ vanilla Light) | Lucent Singularity | **Lantern** (cantrip) | Wayfinder · Noonlight · Moonshadow |
-| `Shout_Arcana_Created_Aspect_WishUponAStar` | Wish Upon a Star | **The Great Star** (Aspect card, no children) | — |
+| `Target_Arcana_Drawn_Spell_AstralInfusion` | Astral Infusion | **Outpouring** | Lodestar Balm · Noonday Pour · Rising Tide |
+| `Shout_Arcana_Drawn_Passive_LunarWisp` | Lunar Wisp | **Hesperus** | Hesperus · Last Ray · Moonrise |
+| `Target_Arcana_Drawn_Spell_SolarPurge` | Solar Purge | **Cleansing Rain** | Starwater · Sunshower · Moondew |
+| `Teleportation_Arcana_Drawn_Spell_Starbreath` | Starbreath | **Rekindle** | Nova · Phoenix Light · New Moon |
+| `Target_Arcana_Drawn_Spell_LunarAegis` | Lunar Aegis | **Halo** | Starshield · Corona · Moon Ring |
+| `Shout_Arcana_Drawn_Spell_StarRadiance` | Star Radiance | **Guiding Light** | Polaris · Sun Dog · Moonpath |
+| `Shout_Arcana_Drawn_Spell_Wish` | Wish | **Elpis' Jar** | Wishing Star · Midsummer · Harvest Moon |
+| `Target_Arcana_Drawn_Spell_MoonGravity` | Moon Gravity | **Tether** | Starline · Solar Wake · Undertow |
+| `Target_Arcana_Drawn_Spell_Equinox` | Equinox | **Stillness** | Fixed Stars · High Noon · Midnight |
+| `Shout_Arcana_Drawn_Spell_AstralFortitude` | Astral Fortitude | **Long Twilight** | Blue Hour · Golden Hour · Long Night |
+| `Target_Arcana_Drawn_Spell_SolarFlare` | Solar Flare | **Flare** | Supernova · Solar Flare · Moonburn |
+| `Shout_Arcana_Drawn_Spell_StellarGrace` | Stellar Grace | **Dawnbringer** | Daystar · Sunrise · Moonset |
+| `Target_Arcana_Drawn_Spell_LucentSingularity` (+ vanilla Light) | Lucent Singularity | **Lantern** (cantrip) | Wayfinder · Noonlight · Moonshadow |
+| `Shout_Arcana_Created_Spell_Aspect_WishUponAStar` | Wish Upon a Star | **The Great Star** (Aspect card, no children) | — |
 | `Arcana_Passive_StellarAnchor` | Stellar Anchor | **Light in the Dark** (passive, level 10) | — |
 | — (new) | — | **Sing a Hymn** | Hymn of the Stars · Hymn of the Sun · Hymn of the Moon |
 | — (new) | — | **Unsung**, **Dusk**, **Nightfall**, **Dawn**, **Dazzled**, **Tide**, **Eclipse** (Tier III), **Undying Hope** (Tier I) | — |
-| `Zone_Arcana_Card_Spell_FinalSpark` · `…_FinalSpark_Recreate` | Final Spark · Recast Final Spark | leave (SC26) | — |
+| `Zone_Arcana_Drawn_Spell_FinalSpark` · `…_FinalSpark_Recreate` | Final Spark · Recast Final Spark | leave (SC26) | — |
 | Cosmic Omen (vanilla) | Cosmic Omen | leaves; Sing a Hymn takes level 1 (SC26) | — |
 | Beacon · Sunrise · Aspect of Hope · Moonlit · Sunlit | — | leave (SC16–SC19) | — |
 

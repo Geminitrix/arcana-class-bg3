@@ -1,7 +1,7 @@
 ---
 id: 23.02/Kingmaker/SPL_Coronation
 owner: Spell Designer
-game_id: Target_Arcana_Card_Spell_Coronation
+game_id: Target_Arcana_Drawn_Spell_Coronation
 design: 21.04/Kingmaker/DESIGN.md §7.2
 reviewed: 2026-11-24 ARC-0032 — SP122-SP125 (Tyche frees the Spoke, Swift Shears and Severance reworked, The Wheel Stops once per combat)
 ---

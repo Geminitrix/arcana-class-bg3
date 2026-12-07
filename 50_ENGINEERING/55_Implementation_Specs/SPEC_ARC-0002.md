@@ -248,13 +248,13 @@ my $pk = sub { block($p, 'EMOTION_' . uc shift) };
 like($pk->('Joy'), qr/data "AuraRadius" "3"\n.*data "AuraStatuses" "IF\(Ally\(\) and not Self\(\)\):ApplyStatus\(RESONANT_JOY_CONTAGION,100,1\)"/s, 'Joy: contagious aura');
 like(block($p, 'RESONANT_JOY_CONTAGION'), qr/Advantage\(AttackRoll\).*"RemoveEvents" "OnAttack"/s, 'contagion: next attack only');
 like($pk->('Trust'), qr/UnlockInterrupt\(Interrupt_Arcana_TrustFollowUp\)/, 'Trust: follow-up interrupt');
-like($pk->('Anticipation'), qr/UnlockInterrupt\(Interrupt_Arcana_AnticipationGuard\)/, 'Anticipation: guard interrupt');
+like($pk->('Anticipation'), qr/UnlockInterrupt\(Interrupt_Arcana_Inner_Reaction_AnticipationGuard\)/, 'Anticipation: guard interrupt');
 like($pk->('Fear'), qr/"StatusGroups" "SG_Frightened;SG_Condition"/, 'Fear: Frightened group');
 like($pk->('Surprise'), qr/"Boosts" "ActionResourceBlock\(ReactionActionPoint\)".*ApplyStatus\(RESONANT_SURPRISE_OPENING,100,1\)/s, 'Surprise: no reaction, opening');
 like(block($p, 'RESONANT_SURPRISE_OPENING'), qr/Advantage\(AttackTarget\).*"RemoveEvents" "OnAttacked"/s, 'opening: first attack only');
 like($pk->('Sadness'), qr/"Boosts" "ActionResourceBlock\(BonusActionPoint\)".*BreakConcentration\(\)/s, 'Sadness: lets go');
 like(block($p, 'RESONANT_GRUDGE'), qr/"StatusGroups" "SG_Taunted"/, 'grudge: taunted group');
-like($p, qr/^new entry "Interrupt_Arcana_AnticipationGuard"\ntype "InterruptData"\n(?:.*\n)*?data "InterruptContext" "OnEnterAttackRange"/m, 'guard: enters reach');
+like($p, qr/^new entry "Interrupt_Arcana_Inner_Reaction_AnticipationGuard"\ntype "InterruptData"\n(?:.*\n)*?data "InterruptContext" "OnEnterAttackRange"/m, 'guard: enters reach');
 like($p, qr/^new entry "Interrupt_Arcana_TrustFollowUp"\ntype "InterruptData"\n(?:.*\n)*?data "InterruptContextScope" "Nearby"/m, 'follow-up: watches allies');
 ```
 
@@ -273,7 +273,7 @@ peak => { boosts => 'UnlockInterrupt(Interrupt_Arcana_TrustFollowUp)',
           text => 'Follows your lead: when you or an ally hits an enemy, it can use its reaction to attack the same target.' },
 effect => "It follows your lead, attacking the enemies you and its allies hit.",
 # Anticipation
-peak => { boosts => 'UnlockInterrupt(Interrupt_Arcana_AnticipationGuard)',
+peak => { boosts => 'UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_AnticipationGuard)',
           text => 'On guard: when an enemy enters its reach, it can use its reaction to attack first.' },
 effect => "It stands on guard and strikes the first enemy that comes within reach.",
 # Fear
@@ -315,9 +315,9 @@ sub build_interrupts {
         Icon => $EMO{Trust}{icon}, InterruptContext => 'OnCastHit', InterruptContextScope => 'Nearby', Container => 'YesNoDecision',
         Conditions => 'IsAbleToReact(context.Observer) and Ally(context.Source,context.Observer) and not Self(context.Source,context.Observer) and Enemy(context.Target,context.Observer) and IsHit() and not AnyEntityIsItem()',
         Properties => 'UseAttack()', Cost => 'ReactionActionPoint:1', InterruptDefaultValue => 'Ask;Enabled')
-  . entry('Interrupt_Arcana_AnticipationGuard', 'InterruptData',
-        DisplayName => loca(key('Interrupt_Arcana_AnticipationGuard', 'NAME'), 'On Guard'),
-        Description => loca(key('Interrupt_Arcana_AnticipationGuard', 'DESC'), 'When an enemy enters your reach, attack it first.'),
+  . entry('Interrupt_Arcana_Inner_Reaction_AnticipationGuard', 'InterruptData',
+        DisplayName => loca(key('Interrupt_Arcana_Inner_Reaction_AnticipationGuard', 'NAME'), 'On Guard'),
+        Description => loca(key('Interrupt_Arcana_Inner_Reaction_AnticipationGuard', 'DESC'), 'When an enemy enters your reach, attack it first.'),
         Icon => $EMO{Anticipation}{icon}, InterruptContext => 'OnEnterAttackRange', InterruptContextScope => 'Self', Container => 'YesNoDecision',
         Conditions => 'Self(context.Source,context.Observer) and IsAbleToReact(context.Observer) and Enemy() and not AnyEntityIsItem()',
         Properties => 'UseAttack()', Cost => 'ReactionActionPoint:1', Stack => 'AttackOfOpportunity', InterruptDefaultValue => 'Ask;Enabled');
@@ -342,7 +342,7 @@ sub build_interrupts {
 |---|---|---|---|---|---|---|
 | 01 | Level map | — | `Catharsis_Damage` (`11006542-a7b5-4599-938a-2840982c4bb1`) | Level Maps | — | ☑ |
 | 02 | Statuses | `BOOST` | peaks changed; `RESONANT_*` helpers | Stats → StatusData | 01 | ☑ |
-| 03 | Interrupts | — | `Interrupt_Arcana_TrustFollowUp`, `Interrupt_Arcana_AnticipationGuard` | Stats → InterruptData | 02 | ☑ |
+| 03 | Interrupts | — | `Interrupt_Arcana_TrustFollowUp`, `Interrupt_Arcana_Inner_Reaction_AnticipationGuard` | Stats → InterruptData | 02 | ☑ |
 | 04 | Spells | `Target` | the 8 Surges + upcast variants | Stats → SpellData | 01–03 | ☑ |
 | 05 | Osiris | goal | `ARCANA_Resonant_Grudge` | Story Editor | 02 | ☑ |
 | 06 | Localization | — | `@loca` lines of the patch | Localization | 02–04 | ☑ |
@@ -438,7 +438,7 @@ From the stage-1 probes (P0 ✅, P1 ✅, P2 ❌, P3 ❌, P4 ❌, P5 not run): de
 |---|---|---|
 | R25 — Surges skip constructs, no INT gate | `target_conditions` | 0 `IntelligenceGreaterThan` left in `Spell_Target.txt` |
 | R26 — Anger/Rage: grudge or fallback, never both | peaks lose the madness boosts; `RESONANT_ANGER_FALLBACK`; goal `ARCANA_Resonant_Grudge` rewritten (last attacker remembered during the fight, cleared on `CombatEnded`) | patch dry run; Story compile pending |
-| R27 — Trust shoulder to shoulder (shares the blow: Warding Bond boosts on the ally, `OnPreDamage` interrupt) | `Interrupt_Arcana_TrustShoulder`, `RESONANT_TRUST_SHOULDERED`; `Interrupt_Arcana_TrustFollowUp` removed (never published) | 1 removal in the patch |
+| R27 — Trust shoulder to shoulder (shares the blow: Warding Bond boosts on the ally, `OnPreDamage` interrupt) | `Interrupt_Arcana_Inner_Reaction_TrustShoulder`, `RESONANT_TRUST_SHOULDERED`; `Interrupt_Arcana_TrustFollowUp` removed (never published) | 1 removal in the patch |
 | R28 — Joy shares its contagion; Anticipation lasts until the Resonant's next turn | aura `IF(Ally() or Self())`; `TickingWithSource` + `StartTurn` | in game files |
 
 Generator tests 68/68; `check_cards` OK; `stats_add --selftest` 970/0.
@@ -459,7 +459,7 @@ in `ARCANA_Aspect_Common.txt`; counter in Osiris — `PROC_ARCANA_Aspect_Step` (
 (`story_header.div`); flat damage per turn — `TickFunctors "DealDamage(N,Type)"` (vanilla `ORI_GALE_AURANECROSIS`);
 paralysis without a save — vanilla `PARALYZED` (INCAPACITATED, no `RemoveConditions`); class-level brackets —
 `Arcana_Passive_ArcaneOverflow`. Naming: the ultimate never enters the deck and appears only when the meter is
-full → `Target_Arcana_Created_EmotionalOverload` (Created, `arcana-naming-convention`); Osiris internals use
+full → `Target_Arcana_Created_Spell_EmotionalOverload` (Created, `arcana-naming-convention`); Osiris internals use
 `ARCANA_` (`DB_ARCANA_…`, `PROC_ARCANA_…`).
 
 ### Task 2.0 · Osiris names follow the convention (T4)
@@ -515,7 +515,7 @@ Add it to the DEBUG passives list (`build_debug`) so it can be tested before sta
 - [ ] **Failing tests:**
 
 ```perl
-my $eo = block($p, 'Target_Arcana_Created_EmotionalOverload');
+my $eo = block($p, 'Target_Arcana_Created_Spell_EmotionalOverload');
 like($eo, qr/"UseCosts" "ActionPoint:1"\n/, 'Emotional Overload: an action, no slot or Thread (R22)');
 like($eo, qr/HasStatus\('RESONANT_OVERLOAD_FULL', ?context\.Source\)/, 'only with the meter full');
 unlike($eo, qr/"SpellRoll"/, 'no saving throw');
@@ -567,7 +567,7 @@ unlike($g, /[^\x00-\x7F]/, 'ASCII only');
 |---|---|---|---|---|
 | 01 | Statuses | `RESONANT_OVERLOAD`, `RESONANT_OVERLOAD_FULL`, `RESONANT_OVERLOAD_SPENT_TECH` | — | ☑ |
 | 02 | Passive | `Arcana_Passive_Overload` (also on the DEBUG list) | 01 | ☑ |
-| 03 | Spell | `Target_Arcana_Created_EmotionalOverload` (Resonant level 5, list "Resonant Level 5"; passive in level 5 PassivesAdded) | 01 | ☑ |
+| 03 | Spell | `Target_Arcana_Created_Spell_EmotionalOverload` (Resonant level 5, list "Resonant Level 5"; passive in level 5 PassivesAdded) | 01 | ☑ |
 | 04 | Osiris | `ARCANA_Resonant_Overload.txt` (from `40_overload_goal.txt`); grudge goal renamed (Task 2.0) | 01–03 | ☑ |
 | 05 | Localization | the patch's `@loca` lines | 01–03 | ☑ |
 
@@ -620,7 +620,7 @@ for Contagion, 9 m for Compassion — design values already in the spec).
 | **3.1** | **Heartstring** — cantrip, Action, 18 m, Wisdom save: `DealDamage(LevelMapValue(D4Cantrip),Psychic,Magical)`; a mood on the target lasts 2 turns longer | `D4Cantrip` (mod uses it); +2 turns: Osiris `GetStatusTurns` → re-apply with `(turns + 2) × 6.0` | Hand-off: `HEARTSTRING_TECH` on the target, Osiris finds its mood |
 | **3.2** | **Temper** — Bonus Action, container with **Temper: Left** / **Temper: Right**; turns the target's mood one step on the wheel, keeping its remaining turns; non-allies roll Wisdom | `ContainerSpells` / `SpellContainerID` (vanilla `Shout_MAG_Harpers_SingingSword`); Osiris `GetStatusTurns` | Generated: 8 moods × 2 directions; replaces, never reacts (R7) |
 | **3.3** | **Read the Room** — utility: Advantage on Insight and Persuasion, Concentration 10 turns | `Advantage(Skill, X)` (vanilla); `Shout_Arcana_Util_` family (locked in combat by the class) | Out of combat only |
-| **3.4** | **Ready: Compassion** — Unique reaction card, once per round: when an ally within 9 m takes damage, cast Weave Surge: Trust on it | The mod's **Ready: Gale Deflection** (card + READY status + `Interrupt_Arcana_Reaction_GaleDeflection`); `UseSpell(…)` in an interrupt (vanilla Riposte) | Can trigger Alchemy and the refund |
+| **3.4** | **Ready: Compassion** — Unique reaction card, once per round: when an ally within 9 m takes damage, cast Weave Surge: Trust on it | The mod's **Ready: Gale Deflection** (card + READY status + `Interrupt_Arcana_Inner_Reaction_GaleDeflection`); `UseSpell(…)` in an interrupt (vanilla Riposte) | Can trigger Alchemy and the refund |
 | **3.5** | **Emotional Contagion** (R33) — Action, Concentration, level 9: the target radiates its **mood** to every creature within 6 m, renewed each turn, no save | Aura statuses (`AuraRadius` + `AuraStatuses`, as Joy's contagion, passed P1); the aura reads the bearer's mood with `HasStatus('MOOD_X', context.Source)` — **probe P11** | Generated: 8 branches, one per mood; the copied mood replaces (R7) |
 
 Apply with `[fechado] ARC-0002`; the spells reach the progression in stage 6 (until then the DEBUG-free path: a
@@ -633,11 +633,11 @@ Costs fixed by the Owner as **R34** (Temper: Bonus Action only; Contagion and Co
 
 | # | Type | Internal entry | Done |
 |---|---|---|---|
-| 01 | Spell (P8) | `Target_Arcana_Created_EmotionalOverload`: `RequirementConditions "HasStatus('RESONANT_OVERLOAD_FULL')"` | ☑ |
+| 01 | Spell (P8) | `Target_Arcana_Created_Spell_EmotionalOverload`: `RequirementConditions "HasStatus('RESONANT_OVERLOAD_FULL')"` | ☑ |
 | 02 | Osiris (R32) | `ARCANA_Resonant_Overload`: `PROC_ARCANA_Resonant_Overload_ShowEmpty` (permanent empty meter) on reset, load (`DB_Players`), `LeveledUp`, `CharacterJoinedParty`, `EnteredCombat` | ☑ |
-| 03 | Spells | `Target_Arcana_Card_Spell_Heartstring`; `Target_Arcana_Card_Spell_Temper` (+ `_Left`, `_Right`); `Target_Arcana_Card_Spell_EmotionalContagion` (+ `_4`–`_6`); `Shout_Arcana_Util_ReadTheRoom`; `Shout_Arcana_Card_Passive_Compassion` (+ `_4`–`_6`) | ☑ |
+| 03 | Spells | `Target_Arcana_Drawn_Spell_Heartstring`; `Target_Arcana_Drawn_Spell_Temper` (+ `_Left`, `_Right`); `Target_Arcana_Drawn_Spell_EmotionalContagion` (+ `_4`–`_6`); `Shout_Arcana_Util_ReadTheRoom`; `Shout_Arcana_Drawn_Reaction_Compassion` (+ `_4`–`_6`) | ☑ |
 | 04 | Statuses | `RESONANT_READ_THE_ROOM`, `COMPASSION_READY`, `RESONANT_CONTAGION`, `RESONANT_TEMPER_LEFT_TECH`, `RESONANT_TEMPER_RIGHT_TECH` | ☑ |
-| 05 | Interrupt | `Interrupt_Arcana_Reaction_Compassion` | ☑ |
+| 05 | Interrupt | `Interrupt_Arcana_Inner_Reaction_Compassion` | ☑ |
 | 06 | Osiris | `ARCANA_Resonant_Temper.txt` (from `41_temper_goal.txt`) | ☑ |
 | 07 | Lists | `52_progression_stage3.pl`: Level 1 + Heartstring, Read the Room; Level 3 + Temper; **Level 5 + Contagion, Compassion — temporary, stage 6 moves them to the level 9 and 11 lists** | ☑ |
 
@@ -709,7 +709,7 @@ Harmony), R14 (Tier III), R38 (The Two Cups does not fill the Overload), R39 (Ha
   each lists every bonus so far, `ForceOverhead;IgnoreResting`), `ASPECT_PROGRESS_<X>` (count, `FreezeDuration`);
   hidden tier passives `Arcana_Passive_Aspect_<X>_I/II/III` and the visible `Arcana_Passive_Aspect_<X>_Awakening`
   ("14 - Temperance: Awakening", the goals per level). Progression: level 3 → `_I` + `_Awakening`, 7 → `_II`, 12 → `_III`.
-- Aspect card as `Shout_Arcana_Created_Aspect_VeilLifts`: Shout, `AreaRadius`, `Cooldown OncePerCombat`,
+- Aspect card as `Shout_Arcana_Created_Spell_Aspect_VeilLifts`: Shout, `AreaRadius`, `Cooldown OncePerCombat`,
   `Requirements Combat`, card mark, no slot.
 - Tier II as the Empress's Two Pillars: nearest candidate from `DB_ARCANA_Aspect_InCombat`, `GetDistanceTo`, best kept
   in a DB, once per turn cleared on `TurnStarted`.
@@ -722,9 +722,9 @@ Harmony), R14 (Tier III), R38 (The Two Cups does not fill the Overload), R39 (Ha
 | **4.2** | **Tier statuses and passives** | `ASPECT_AWAKENED_TEMPERANCE` (+ `_I/_II/_III`), `ASPECT_PROGRESS_TEMPERANCE`, `Arcana_Passive_Aspect_Temperance_I/II/III` (Resonance / Harmony / Aspect of Empathy, hidden), `…_Awakening` (Highlighted). Texts in the Empress's format | entries, StackId/priorities, flags; texts name the goals 3/6/15 |
 | **4.3** | **Tier I — Resonance: Catharsis +1d8** | Surge `SpellSuccess`, Catharsis branch: two more functors gated on `HasStatus('ASPECT_AWAKENED_TEMPERANCE', context.Source)` — `DealDamage(1d8,Psychic,Magical)` on a non-ally, `RegainHitPoints(1d8)` on an ally | 14 functors per Surge; gate |
 | **4.4** | **Tier I — moods last 2 turns longer** | Each peak's `OnRemoveFunctors` splits: `IF(RemoveCause(TimeOut) and not HasStatus('ASPECT_AWAKENED_TEMPERANCE', context.Source))` → mood 5 turns; `… and HasStatus(…)` → 7. **Probe P17**: `context.Source` in a remove functor is the status's source (the Resonant). Plan B: Osiris on `StatusApplied(MOOD_*)` by a Resonant with tier 1 → re-apply for (turns + 2) × 6 s | both branches on 16 peaks/intense |
-| **4.5** | **The Two Cups** (Tier I card) | `Shout_Arcana_Created_Aspect_TwoCups`: Action, 18 m, once per combat; every creature with a mood: non-ally `DealDamage(LevelMapValue(Catharsis_Damage))` + 1d8 Psychic, ally `RegainHitPoints` same; then `RESONANT_TWO_CUPS_CATHARSIS` (shown as Catharsis, spends the moods). **Not** `CATHARSIS`, so the Overload ignores it (R38) and the Awakening counts each one | card fields; not in the Overload table; in the Awakening table |
+| **4.5** | **The Two Cups** (Tier I card) | `Shout_Arcana_Created_Spell_Aspect_TwoCups`: Action, 18 m, once per combat; every creature with a mood: non-ally `DealDamage(LevelMapValue(Catharsis_Damage))` + 1d8 Psychic, ally `RegainHitPoints` same; then `RESONANT_TWO_CUPS_CATHARSIS` (shown as Catharsis, spends the moods). **Not** `CATHARSIS`, so the Overload ignores it (R38) and the Awakening counts each one | card fields; not in the Overload table; in the Awakening table |
 | **4.6** | **Tier II — Harmony** | Goal: `StatusApplied` of a feeling by `_R` with `DB_ARCANA_AspectReached(_R, 2)`, once per turn → nearest other creature within 6 m of the feeling's bearer gets a mood for 5 turns (source `_R`; it replaces, R7). Which mood (R39): table `DB_ARCANA_Resonant_HarmonyMood(feeling, surge emotion, mood for an ally, mood for a non-ally)` — 24 × 2 rows, generated; the Surge from `DB_ARCANA_Resonant_LastSurge(_R, emotion)`, set on `UsingSpellOnTarget` | 48 rows; Love cast as Joy → ally Serene / enemy Serene; Awe (Fear+Surprise) cast as Fear → ally Apprehensive; Hope … |
-| **4.7** | **Tier III — Emotional Overload reaches an area** | Goal: `UsingSpellOnTarget(_R, _T, "Target_Arcana_Created_EmotionalOverload", …)` with `DB_ARCANA_AspectReached(_R, 3)` → every enemy of `_R` in the combat, other than `_T`, within 6 m of `_T`, carrying a feeling: its feelings removed, `PARALYZED` 6 s (1 turn). Collect first, then apply (the Temper lesson). The target keeps the spell's own 2 turns | rule present; 1 turn; feelings table reused |
+| **4.7** | **Tier III — Emotional Overload reaches an area** | Goal: `UsingSpellOnTarget(_R, _T, "Target_Arcana_Created_Spell_EmotionalOverload", …)` with `DB_ARCANA_AspectReached(_R, 3)` → every enemy of `_R` in the combat, other than `_T`, within 6 m of `_T`, carrying a feeling: its feelings removed, `PARALYZED` 6 s (1 turn). Collect first, then apply (the Temper lesson). The target keeps the spell's own 2 turns | rule present; 1 turn; feelings table reused |
 | **4.8** | **Progression** | Anchored script: Resonant L3 `PassivesAdded` += `Arcana_Passive_Aspect_Temperance_I;Arcana_Passive_Aspect_Temperance_Awakening`; L7 += `_II`; L12 += `_III` (rows a3489148…, 8935e1fd…, 3cdd83e0…) | dump shows them |
 
 **Apply** (`[fechado] ARC-0002`): generator → `stats_add 10_engine.patch --apply` → `gen_upcast_variants --apply` →
@@ -735,7 +735,7 @@ the Common + progression script `--apply` → counts and repeated-field scan →
 ### Stage 4 apply (`[fechado] ARC-0002`, 2026-10-12) — done
 
 New: `ASPECT_AWAKENED_TEMPERANCE` (+ `_I/_II/_III`), `ASPECT_PROGRESS_TEMPERANCE`, `RESONANT_TWO_CUPS_CATHARSIS`,
-`Arcana_Passive_Aspect_Temperance_I/II/III/_Awakening`, `Shout_Arcana_Created_Aspect_TwoCups`; Surges and peaks
+`Arcana_Passive_Aspect_Temperance_I/II/III/_Awakening`, `Shout_Arcana_Created_Spell_Aspect_TwoCups`; Surges and peaks
 regenerated (Catharsis +1d8, the 7-turn mood); goal `ARCANA_Aspect_Temperance.txt` (from `42_temperance_goal.txt`);
 `54_stage4_apply.pl`: progression L3 / L7 / L12 (LSX + TBL) and the TEMPERANCE rows in `ARCANA_Aspect_Common.txt`
 (from `43_common_rows.txt`). Numbers: `FEAT_Resonant_AspectAwakening` (+3 rows), new `SPL_Resonant_TwoCups`.
@@ -821,14 +821,14 @@ while the spell resolves on all its targets (Osiris removes it after `CastedSpel
 card, Unique, once per long rest), R44 (a Catharsis heals every linked ally). **Numbers:** `SPL_Resonant_SharedHeart`
 (range 18 m, until combat ends) + `card_level: 5`.
 
-**Anchors:** the card as the Deceiver's capstone `Shout_Arcana_Card_Spell_GrandDeception` (Shout, `AreaRadius`, Level 5,
+**Anchors:** the card as the Deceiver's capstone `Shout_Arcana_Drawn_Spell_GrandDeception` (Shout, `AreaRadius`, Level 5,
 `Cooldown OncePerRest`, `SpellSlotsGroup:1:1:5`; Unique in `CardDB.lua` — stage 6); copying in Osiris as the Empress
 goal walks `DB_ARCANA_Aspect_InCombat`; `GetStatusTurns` (story header) for the copy's duration; the refund status
 pattern of `RESONANT_REFUND_TECH`.
 
 | Task | What | How | Test (RED first) |
 |---|---|---|---|
-| **5.1** | **The card** `Shout_Arcana_Card_Spell_SharedHeart` | Action, 18 m, `Requirements Combat`, card mark; you and every ally in range get `SHARED_HEART` (shown, `RemoveEvents OnCombatEnded`, source = the Resonant) | card fields; status fields |
+| **5.1** | **The card** `Shout_Arcana_Drawn_Spell_SharedHeart` | Action, 18 m, `Requirements Combat`, card mark; you and every ally in range get `SHARED_HEART` (shown, `RemoveEvents OnCombatEnded`, source = the Resonant) | card fields; status fields |
 | **5.2** | **A Surge's result reaches every linked ally** | Generated goal `ARCANA_Resonant_SharedHeart.txt`: `StatusApplied(_T, _S, (CHARACTER)_R, _)` with `_R` a Resonant (Emotional Alchemy), `_S` a peak, intense emotion or feeling (table), `_T` linked → every other linked creature in the combat gets `_S` for the same turns (`GetStatusTurns` × 6 s). **The copies' source is the linked ally `_T`, not the Resonant:** the Overload, Awakening and refund rules ask for a Resonant source, so the Surge counts **once** (R19), and a copy never copies again | table; the copy rule; source `_T` |
 | **5.3** | **Catharsis heals them all (R44)** | `StatusApplied(_T, "CATHARSIS", _R)` on a linked ally → the others get `RESONANT_SHARED_CATHARSIS` (OnApply: `RegainHitPoints(LevelMapValue(Catharsis_Damage))`, + the Tier I 1d8 when the Resonant is awakened… source is the ally, so **no Tier I bonus on copies**; spends their moods) | status; rule |
 | **5.4** | **Free Surges on linked allies (R24)** | `UsingSpellOnTarget` of a Surge (`DB_ARCANA_CardFamily` → `DB_ARCANA_Resonant_SurgeRoot`) on a linked creature → `RESONANT_SHARED_REFUND_TECH` on the Resonant: the slot back by level + the Thread, **no once-per-turn guard**. The reaction refund (`ARCANA_Resonant_Overload`) skips a linked target, so nothing is refunded twice. A slot must still be in hand to cast (the game checks the cost first) | status; rule; the reaction refund's new condition |
@@ -866,7 +866,7 @@ the card, `lasts = 99`), `D.reactions` (Which One / Gale Deflection: `ready`, `r
 |---|---|---|---|
 | **6.1** | **Lists 9 and 11** | New `SpellList` "Resonant Level 9" = Emotional Contagion; "Resonant Level 11" = Ready: Compassion, Shared Heart (UUIDs generated once, written in the script); Contagion and Compassion leave "Resonant Level 5" (they were there for testing, stage 3); the Resonant L9 (`e6a3ecc3…`) and L11 (`7195b750…`) rows get `Selectors AddSpells(<list>,,,,AlwaysPrepared)` | script dry run; dump: L5 = Disgust, Anger, Emotional Overload; L9 = Contagion; L11 = Compassion, Shared Heart |
 | **6.2** | **CardDB — the cards that leave the default** (PC edition only) | `aspect = "Resonant"` on each. Heartstring `cost = 1` (cantrip card); Temper `cost = 1` (R45, the level-0 rule; nothing to add in Stats); Shared Heart `keywords = { Unique = true }` (R43, as Grand Deception); Surges, Contagion: default (cost = level) | Lua offline tests, if the project's runner covers CardDB; `!arcanahand` in game |
-| **6.3** | **The Aspect card** | `D.statusConjures.ASPECT_AWAKENED_TEMPERANCE = { id = "Shout_Arcana_Created_Aspect_TwoCups", lasts = 99 }` and a `D.cards` row `{ aspect = "Resonant" }` (as The Veil Lifts) | in game (PC): Awakened I conjures The Two Cups to the hand |
+| **6.3** | **The Aspect card** | `D.statusConjures.ASPECT_AWAKENED_TEMPERANCE = { id = "Shout_Arcana_Created_Spell_Aspect_TwoCups", lasts = 99 }` and a `D.cards` row `{ aspect = "Resonant" }` (as The Veil Lifts) | in game (PC): Awakened I conjures The Two Cups to the hand |
 | **6.4** | **Ready: Compassion as a reaction card** (PC parity) | `D.reactions` needs a resource: new ActionResource `ArcanaReactCompassion` (`ActionResourceDefinitions.lsx`, as `ArcanaReactWhichOne`), the interrupt's `Cost` += `ArcanaReactCompassion:1`, `EnableCondition HasActionResource('ArcanaReactCompassion', 1, 0, false, false, context.Source)`, and `COMPASSION_USED_TECH` in its Properties; the console card restores one charge (`RestoreResource(SELF,ArcanaReactCompassion,1,0)`, as Gale Deflection); `perRound = 1` | generator tests; console P15 still passes; PC: holding the card arms the reaction |
 | **6.5** | **Emotional Overload in the PC edition** | It is a Created ability (not a card): check how the SE layer treats a Created spell granted by a list in combat (`D.Skipped`, the lock of non-cards). If it is locked, conjure it with `D.statusConjures.RESONANT_OVERLOAD_FULL` (lasts while Overloaded) | PC probe P32 |
 | **6.6** | **Retire the testing scaffold** | `RESONANT_DEBUG`'s `UnlockSpell` list keeps only what has no progression (none after 6.1) — or the DEBUG shout goes to `90_ARCHIVE` with the other DEBUG cards: Owner's call at apply time | — |
@@ -881,7 +881,7 @@ the usual Stats chain → `dump_progression` → `sync_data` → commit. PC prob
 
 ### Stages 5 and 6 applied (`[fechado] ARC-0002`, 2026-10-12) — done
 
-- **Stage 5:** `Shout_Arcana_Card_Spell_SharedHeart` (+ `_6`), `SHARED_HEART`, `RESONANT_SHARED_CATHARSIS`,
+- **Stage 5:** `Shout_Arcana_Drawn_Spell_SharedHeart` (+ `_6`), `SHARED_HEART`, `RESONANT_SHARED_CATHARSIS`,
   `RESONANT_SHARED_REFUND_TECH`; generated goal `ARCANA_Resonant_SharedHeart.txt` (copies, Catharsis heal, free Surge once
   per cast); the reaction refund in `ARCANA_Resonant_Overload` skips a linked target. `refund_functors(0)` = the
   unguarded refund.

@@ -1,7 +1,7 @@
 ---
 id: 23.02/Kingmaker/SPL_WheelOfIxion
 owner: Spell Designer
-game_id: Zone_Arcana_Card_Spell_WheelOfIxion
+game_id: Zone_Arcana_Drawn_Spell_WheelOfIxion
 design: 21.04/Kingmaker/DESIGN.md §7.8
 reviewed: 2026-11-24 ARC-0032 — SP122-SP125 (Tyche frees the Spoke, Swift Shears and Severance reworked, The Wheel Stops once per combat)
 ---

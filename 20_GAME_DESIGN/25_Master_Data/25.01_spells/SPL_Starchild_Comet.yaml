@@ -5,7 +5,7 @@ subclass: Starchild
 ticket: ARC-0023
 design: "21.04/Starchild/DESIGN.md §5, §4.1"
 balance_report: "22.05/Starchild.md"
-game_ids: [Projectile_Arcana_Card_Spell_Starcall, STARCALL_SLOW, REJUVENATION]
+game_ids: [Projectile_Arcana_Drawn_Spell_Starcall, STARCALL_SLOW, REJUVENATION]
 values:
   range:  { value: 18, unit: metres }
   damage: { value: "1d6 per slot level", unit: damage, type: Radiant, by_level: { 1: 1d6, 2: 2d6, 3: 3d6, 4: 4d6, 5: 5d6, 6: 6d6 }, note: "keys are slot levels; spell attack (Starcall today)" }

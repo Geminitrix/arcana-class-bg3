@@ -5,7 +5,7 @@ subclass: Starchild
 ticket: ARC-0023
 design: "21.04/Starchild/DESIGN.md §5, §4.8"
 balance_report: "22.05/Starchild.md"
-game_ids: [Teleportation_Arcana_Card_Spell_Starbreath]
+game_ids: [Teleportation_Arcana_Drawn_Spell_Starbreath]
 values:
   revive_hp: { value: "a share of maximum hit points", by_level: { 3: "10%", 4: "30%", 5: "60%", 6: "100%" }, note: "keys are slot levels (Starbreath today)" }
   cooldown:  { value: "long rest", note: "Unique" }

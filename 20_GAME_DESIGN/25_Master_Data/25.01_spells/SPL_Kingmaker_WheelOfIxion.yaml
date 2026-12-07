@@ -5,7 +5,7 @@ subclass: Kingmaker
 ticket: ARC-0008
 design: "21.04/Kingmaker/DESIGN.md §7.8"
 balance_report: "22.05/2026-10-13_ARC-0008_Kingmaker_Balance.md"
-game_ids: [Zone_Arcana_Card_Spell_WheelOfIxion]
+game_ids: [Zone_Arcana_Drawn_Spell_WheelOfIxion]
 values:
   card_level:  { value: 5, note: "Action" }
   line_length: { value: 18, unit: metres }

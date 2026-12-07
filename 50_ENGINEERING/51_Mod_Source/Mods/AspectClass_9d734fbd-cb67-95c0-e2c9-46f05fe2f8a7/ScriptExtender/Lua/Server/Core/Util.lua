@@ -10,20 +10,24 @@ function U.StartsWith(s, prefix)
     return s:sub(1, #prefix) == prefix
 end
 
+-- Reads the origin and kind of a v2 id (ARC-0037): "Target_Arcana_Drawn_Spell_X" or the .stats form
+-- "Arcana_Drawn_Spell_X". Upcast variants ride along (the words sit before the name).
 function U.Category(spellId)
     if type(spellId) ~= "string" then return nil end
-    for _, cat in ipairs(C.CATEGORY_ORDER) do
-        local p = C.PREFIX[cat]
-        if U.StartsWith(spellId, p) or spellId:find("_" .. p, 1, true) then return cat end
+    local origin, kind = spellId:match("^%a*_?Arcana_(%a+)_(%a+)_")
+    if origin == "Drawn" then return C.DRAWN_KIND[kind] end
+    if origin then
+        local cat = C.ORIGIN_CATEGORY[origin]
+        if cat then return cat end
     end
-    return nil
+    return C.DEBUG_CATEGORY[U.StripUpcast(spellId)]
 end
 
 function U.StripUpcast(spellId)
     return (spellId:gsub("_%d+$", ""))
 end
 
--- Upcast variants (Card_Spell/Card_Ability with a "_N" tail) are generated copies of a card that
+-- Upcast variants (a card with a "_N" tail) are generated copies of a card that
 -- differ only in which slot level they cost. The deck must never treat one as a card of its own.
 function U.IsUpcast(spellId)
     return type(spellId) == "string" and U.StripUpcast(spellId) ~= spellId

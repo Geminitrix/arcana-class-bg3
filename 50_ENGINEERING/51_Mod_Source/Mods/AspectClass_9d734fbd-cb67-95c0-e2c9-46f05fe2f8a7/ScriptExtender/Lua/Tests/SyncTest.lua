@@ -2,9 +2,9 @@ local T = Req("Tests/T.lua")
 local S = Req("Server/Core/State.lua")
 local Sy = Req("Server/Core/Sync.lua")
 
-local CARD, TOKEN, UTIL = "Shout_Arcana_Card_Spell_A", "Shout_Arcana_Created_B", "Shout_Arcana_Util_C"
-local TWICE_TOLD, TWICE_TOLD_SUB = "Target_Arcana_Created_TwiceTold", "Target_Arcana_Created_TwiceTold_Veilstep"
-local TANGLE = "Shout_Arcana_Created_Tangle_DEBUG"
+local CARD, TOKEN, UTIL = "Shout_Arcana_Drawn_Spell_A", "Shout_Arcana_Created_Spell_B", "Shout_Arcana_Util_Spell_C"
+local TWICE_TOLD, TWICE_TOLD_SUB = "Target_Arcana_Created_Gen_TwiceTold", "Target_Arcana_Created_Spell_TwiceTold_Veilstep"
+local TANGLE = "Shout_DEBUG_Tangle"
 local RELEVANT = { { id = CARD, cat = "Card" }, { id = TOKEN, cat = "Created" }, { id = UTIL, cat = "Util" } }
 
 local savedIo, calls

@@ -28,7 +28,7 @@ enemies hit the bottom — and every fall beside a reign hurts.*
   `<Type>_Arcana_Util_*`, passives `Arcana_Passive_*`, Osiris `ARCANA_` / `DB_ARCANA_` / `PROC_ARCANA_`. New statuses
   use `KINGMAKER_` (positions, crown, techs) and `COURT_` (offices); technical ones end in `_TECH`.
 - A card carries the marker `not HasPassive('ARCANA_IS_CARD', context.Source)` in `TargetConditions` (the mod's
-  `IsCardSpell()` pattern, e.g. `Target_Arcana_Card_Spell_Heartstring`).
+  `IsCardSpell()` pattern, e.g. `Target_Arcana_Drawn_Spell_Heartstring`).
 - Numbers come from `25`; every vanilla function or field below cites its anchor. Where none exists, the item is a
   **probe** with a plan B.
 - Upcast variants (`_2`…`_6`) are **generated** (`82_Automation/stats/gen_upcast_variants.pl`), never typed.
@@ -59,10 +59,10 @@ enemies hit the bottom — and every fall beside a reign hurts.*
 | 02 | Status BOOST | `KINGMAKER_KING`, `KINGMAKER_REGENT` | Stats → StatusData / Status_BOOST | — |
 | 03 | Status BOOST | `KINGMAKER_BIND_ALLY_TECH`, `KINGMAKER_BIND_ENEMY_TECH`, `KINGMAKER_STEP_TECH` | Stats → StatusData / Status_BOOST | — |
 | 04 | Passive | `Arcana_Passive_TheRota` | Stats → Passive | — |
-| 05 | Spell Projectile | `Projectile_Arcana_Card_Spell_SpokeOfTheWheel` (cantrip) | Stats → SpellData / Projectile | 01 |
-| 06 | Spell Target | `Target_Arcana_Card_Spell_Coronation` | Stats → SpellData / Target | 03 |
-| 07 | Spell Target | `Target_Arcana_Card_Spell_Dethrone` | Stats → SpellData / Target | 03 |
-| 08 | Spell Target | `Target_Arcana_Card_Spell_TurnTheSpoke` | Stats → SpellData / Target | 01, 03 |
+| 05 | Spell Projectile | `Projectile_Arcana_Drawn_Spell_SpokeOfTheWheel` (cantrip) | Stats → SpellData / Projectile | 01 |
+| 06 | Spell Target | `Target_Arcana_Drawn_Spell_Coronation` | Stats → SpellData / Target | 03 |
+| 07 | Spell Target | `Target_Arcana_Drawn_Spell_Dethrone` | Stats → SpellData / Target | 03 |
+| 08 | Spell Target | `Target_Arcana_Drawn_Spell_TurnTheSpoke` | Stats → SpellData / Target | 01, 03 |
 | 09 | Generated | upcast variants of 06–07 | `gen_upcast_variants.pl` | 06, 07 |
 | 10 | Osiris goal | `ARCANA_Kingmaker_Wheel` | Stories | 01–03 |
 | 11 | Skill list | *The Courtier* | UUID Object Editor → Lists / SkillLists | — |
@@ -104,10 +104,10 @@ Osiris with duration `-1` (permanent until Osiris swaps or removes it). Values: 
 
 | Entry | Using (parent) | Key fields | Anchor |
 |---|---|---|---|
-| `Projectile_Arcana_Card_Spell_SpokeOfTheWheel` | `Projectile_FireBolt` | `Level 0`; `SpellRoll Attack(AttackType.RangedSpellAttack)`; `SpellSuccess DealDamage(LevelMapValue(D6Cantrip),Bludgeoning,Magical);IF(HasStatus('KINGMAKER_FALLING') or HasStatus('KINGMAKER_FALLEN')):DealDamage(1d4,Bludgeoning,Magical)`; `SpellProperties ""` (no ignite); card marker | `Projectile_FireBolt`; `D6Cantrip` (6 vanilla uses) |
-| `Target_Arcana_Card_Spell_Coronation` | `Target_ShieldOfFaith` | `Level 1`; `UseCosts BonusActionPoint:1;SpellSlotsGroup:1:1:1`; `SpellProperties ApplyStatus(KINGMAKER_BIND_ALLY_TECH,100,0)`; `TargetConditions (Ally() or Self()) and not Dead() and` not on the Wheel and the card marker; `SpellFlags IsSpell;HasVerbalComponent;HasSomaticComponent` (**drops the parent's `IsConcentration`**) | `Target_ShieldOfFaith` (bonus action, ally) |
-| `Target_Arcana_Card_Spell_Dethrone` | `Target_DissonantWhispers` | `Level 1`; `UseCosts ActionPoint:1;SpellSlotsGroup:1:1:1`; `SpellRoll not SavingThrow(Ability.Charisma, SourceSpellDC())`; `SpellSuccess DealDamage(3d6,Bludgeoning,Magical);ApplyStatus(KINGMAKER_BIND_ENEMY_TECH,100,0)`; `SpellFail DealDamage((3d6)/2,Bludgeoning,Magical);ApplyStatus(KINGMAKER_BIND_ENEMY_TECH,100,0)`; `TargetConditions Enemy() and not Dead()` + marker; `TooltipAttackSave Charisma` | `Target_DissonantWhispers` (3d6, half on a save) |
-| `Target_Arcana_Card_Spell_TurnTheSpoke` | `Target_Arcana_Card_Spell_Temper` (visuals) | `Level 0`; `UseCosts BonusActionPoint:1`; `SpellRoll ""`; `SpellSuccess ""`; `SpellProperties ApplyStatus(KINGMAKER_STEP_TECH,100,0)`; `TargetConditions` on the Wheel + marker | Temper: level-0 bonus-action card (R34, R45) |
+| `Projectile_Arcana_Drawn_Spell_SpokeOfTheWheel` | `Projectile_FireBolt` | `Level 0`; `SpellRoll Attack(AttackType.RangedSpellAttack)`; `SpellSuccess DealDamage(LevelMapValue(D6Cantrip),Bludgeoning,Magical);IF(HasStatus('KINGMAKER_FALLING') or HasStatus('KINGMAKER_FALLEN')):DealDamage(1d4,Bludgeoning,Magical)`; `SpellProperties ""` (no ignite); card marker | `Projectile_FireBolt`; `D6Cantrip` (6 vanilla uses) |
+| `Target_Arcana_Drawn_Spell_Coronation` | `Target_ShieldOfFaith` | `Level 1`; `UseCosts BonusActionPoint:1;SpellSlotsGroup:1:1:1`; `SpellProperties ApplyStatus(KINGMAKER_BIND_ALLY_TECH,100,0)`; `TargetConditions (Ally() or Self()) and not Dead() and` not on the Wheel and the card marker; `SpellFlags IsSpell;HasVerbalComponent;HasSomaticComponent` (**drops the parent's `IsConcentration`**) | `Target_ShieldOfFaith` (bonus action, ally) |
+| `Target_Arcana_Drawn_Spell_Dethrone` | `Target_DissonantWhispers` | `Level 1`; `UseCosts ActionPoint:1;SpellSlotsGroup:1:1:1`; `SpellRoll not SavingThrow(Ability.Charisma, SourceSpellDC())`; `SpellSuccess DealDamage(3d6,Bludgeoning,Magical);ApplyStatus(KINGMAKER_BIND_ENEMY_TECH,100,0)`; `SpellFail DealDamage((3d6)/2,Bludgeoning,Magical);ApplyStatus(KINGMAKER_BIND_ENEMY_TECH,100,0)`; `TargetConditions Enemy() and not Dead()` + marker; `TooltipAttackSave Charisma` | `Target_DissonantWhispers` (3d6, half on a save) |
+| `Target_Arcana_Drawn_Spell_TurnTheSpoke` | `Target_Arcana_Drawn_Spell_Temper` (visuals) | `Level 0`; `UseCosts BonusActionPoint:1`; `SpellRoll ""`; `SpellSuccess ""`; `SpellProperties ApplyStatus(KINGMAKER_STEP_TECH,100,0)`; `TargetConditions` on the Wheel + marker | Temper: level-0 bonus-action card (R34, R45) |
 
 "Not on the Wheel" = `not HasStatus('KINGMAKER_RISING') and not HasStatus('KINGMAKER_REIGNING') and not
 HasStatus('KINGMAKER_FALLING') and not HasStatus('KINGMAKER_FALLEN')`; "on the Wheel" = the same four joined by `or`.
@@ -178,7 +178,7 @@ into the stage-2 goal before the Owner types it. Typing view: **`TOOLKIT_ARC-000
 | 05 | Status BOOST | `ASPECT_AWAKENED_WHEEL`, `ASPECT_AWAKENED_WHEEL_I` | Stats → StatusData / Status_BOOST | 09 |
 | 06 | Passive | `Arcana_Passive_TheCrossing` | Stats → Passive | 01 |
 | 07 | Passive | `Arcana_Passive_Aspect_WheelOfFortune_Awakening`, `…_I` (Tyche) | Stats → Passive | — |
-| 08 | Spell Target | `Target_Arcana_Card_Spell_AtroposCut` (level-2 card) | Stats → SpellData / Target | 03 |
+| 08 | Spell Target | `Target_Arcana_Drawn_Spell_AtroposCut` (level-2 card) | Stats → SpellData / Target | 03 |
 | 09 | Spell Shout | `Shout_Arcana_Created_Aspect_RotaFortunae` (Aspect card) | Stats → SpellData / Shout | 03 |
 | 10 | Osiris goal | `ARCANA_Kingmaker_Wheel` — the whole text replaced | Stories | 02–04 |
 | 11 | Osiris goal | `ARCANA_Aspect_Common` — 6 table rows for `WHEEL` | Stories | 05, 07 |
@@ -194,7 +194,7 @@ into the stage-2 goal before the Owner types it. Typing view: **`TOOLKIT_ARC-000
 | Crossing tooltip by level | `DescriptionParams Distance(9);DealDamage(LevelMapValue(Kingmaker_Crossing),Force)` | Battle Master manoeuvres (`LevelMapValue(SuperiorityDie)`) |
 | **Awakening** (§9.1): +1 per Crossing, +2 with a lone enemy; goals 3/5/8 | `PROC_ARCANA_Aspect_Step(_Owner, "WHEEL")` once, twice when `DB_ARCANA_Kingmaker_Enemies(_Owner, 1)`; the count of enemies on the Wheel is rebuilt before each step. The rows of `ARCANA_Aspect_Common` (aspect `WHEEL`, COUNT) make the tiers; `gen_awakening_progress.pl` builds the countdown statuses | ARC-0007; `ARCANA_Aspect_Temperance` (the Resonant) |
 | **Tyche** (§9.2, SP122): the first Turn the Spoke of each turn costs no Bonus Action | `KINGMAKER_TYCHE` (`UnlockSpellVariant` on Turn the Spoke, `ModifyUseCosts(Replace,BonusActionPoint,0,0,BonusActionPoint)`, removed `OnSpellCast` by that spell), given by `ASPECT_AWAKENED_WHEEL_I/II/III` `OnApplyFunctors` and every `StartTurn` tick. The binds ignore the tier | the `RESONANT_SURGE_FREE` recipe |
-| **Rota Fortunae** (§7.11) | Created Shout, level 0, Action, `Cooldown OncePerCombat`, `Requirements Combat`; lands on the Kingmaker (`KINGMAKER_TURN_TECH`), and Osiris turns the whole Wheel as at a turn start (without clearing the round's Crossings: an enemy that crossed this round doesn't cross again). Unlocked by `ASPECT_AWAKENED_WHEEL` | `Shout_Arcana_Created_Aspect_TwoCups`; `Shout_Dash` (self Shout) |
+| **Rota Fortunae** (§7.11) | Created Shout, level 0, Action, `Cooldown OncePerCombat`, `Requirements Combat`; lands on the Kingmaker (`KINGMAKER_TURN_TECH`), and Osiris turns the whole Wheel as at a turn start (without clearing the round's Crossings: an enemy that crossed this round doesn't cross again). Unlocked by `ASPECT_AWAKENED_WHEEL` | `Shout_Arcana_Created_Spell_Aspect_TwoCups`; `Shout_Dash` (self Shout) |
 | **Atropos' Cut** (§7.5) | Level-2 card, Action, 18 m, any creature on the Wheel. Damage by position in `SpellProperties` (first), then `KINGMAKER_CUT_TECH`; Osiris removes the creature and its statuses. An ally cut while Reigning gets `KINGMAKER_REIGNING_LINGER` (Reigning's boosts, `TickType EndTurn`, 1 turn): off the Wheel, no crown, no Crossing source | `Target_CloudOfDaggers` (look); `ETHEREAL_CHAINS` (`TickType EndTurn`) |
 | **Upcast damage** (Dethrone +1d6, Atropos' Cut +1d8 per slot level) | `gen_upcast_variants.pl` reads `game_ids` + `upcast_die` in `25.01` and adds the dice to every matching term of the variant's damage fields (Owner's choice, 2026-10-14). Fixes Dethrone, whose variants had only the cost | vanilla variants (`Projectile_MagicMissile_2`…) |
 
@@ -234,8 +234,8 @@ short of play: patch dry-run, scripts on a copy of the mod, goal built from the 
 | 01 | Status BOOST | `KINGMAKER_INVERT_TECH`, `KINGMAKER_HEAL_STEP_TECH`, `KINGMAKER_HAND_CROWN`, `COURT_HOLDER`, `COURT_FULL` (technical) | `30_stage3.patch` (`stats_add.pl`, both sides) |
 | 02 | Status BOOST | `COURT_KINGS_HAND`, `COURT_LORD_COMMANDER` (aura), `COURT_MASTER_OF_HEALING`, `KINGMAKER_GUARDED` | same |
 | 03 | Passive | `Arcana_Passive_Court_MasterOfHealing` (hidden, given by the office status) | same |
-| 04 | Spell Shout | `Shout_Arcana_Card_Spell_Peripeteia` (level-3 card) | same; variants `_4`–`_6` by `gen_upcast_variants.pl` |
-| 05 | Spell Target | `Target_Arcana_Util_ConveneTheCourt` (container) + `Target_Arcana_Util_Court_KingsHand` / `_LordCommander` / `_MasterOfHealing` | same |
+| 04 | Spell Shout | `Shout_Arcana_Drawn_Spell_Peripeteia` (level-3 card) | same; variants `_4`–`_6` by `gen_upcast_variants.pl` |
+| 05 | Spell Target | `Target_Arcana_Util_Group_ConveneTheCourt` (container) + `Target_Arcana_Util_Spell_Court_KingsHand` / `_LordCommander` / `_MasterOfHealing` | same |
 | 06 | Spell list | *Kingmaker Level 5* = Peripeteia, Convene the Court (UUID `293ae797-c86c-41fd-a0e0-dff628b1ea57`, deterministic) | `31_uuid.pl` (`.lsx` and `.tbl`) |
 | 07 | Progression | `856b4cd7…` (level 5): `Selectors AddSpells(<06>,,,,AlwaysPrepared)` | `31_uuid.pl` |
 | 08 | Osiris | `ARCANA_Kingmaker_Wheel`: + the Court, Peripeteia, Master of Healing, the Hand's crown (228 lines added, none changed) | `32_goal.pl` builds it from the live goal |
@@ -244,8 +244,8 @@ short of play: patch dry-run, scripts on a copy of the mod, goal built from the 
 
 | Rule (design) | Build | Anchor |
 |---|---|---|
-| **Peripeteia** (§7.6): every creature on the Wheel within 18 m to the opposite position, Crossings at once; level-3 card, once per combat | Shout on the Kingmaker (`AreaRadius 18` for the preview, `TargetConditions Self()`), `KINGMAKER_INVERT_TECH`; Osiris collects every ledger row within 18 m (`GetDistanceTo`), then swaps each to `DB_ARCANA_Kingmaker_Opposite` (staged, like the turn), notes enemies entering Fallen, crowns and settles the Crossings. `Cooldown OncePerCombat` on the base card; the variants inherit it | `Shout_SpiritGuardians` (self Shout with a radius; its look); `Shout_Arcana_Card_Spell_Wish` (once-per-combat card with variants) |
-| **Convene the Court** (§6.1): out of combat; one office per ally; never the Kingmaker; offices until the next Long Rest; seats = CHA modifier (min 1); each office once per Long Rest | Container `IsLinkedSpellContainer`, `Requirements !Combat`; each option: `Cooldown OncePerRest`, `TargetConditions Ally() and not Self() … not HasStatus('COURT_HOLDER') and not HasStatus('COURT_FULL', context.Source)`, applies its office status with duration −1 (no `IgnoreResting`, so the Long Rest ends it). Osiris registers `DB_ARCANA_Kingmaker_Court(owner, holder, office)`, marks the holder `COURT_HOLDER`, counts the seats and sets `COURT_FULL` on the Kingmaker when they reach `max(1, (Charisma − 10) / 2)` (`GetAbility`). An office that ends (death, Long Rest) leaves the Court; its seat stays taken until `LongRestFinished` | `Shout_Arcana_Util_Faceless` (the mod's container); `story_header.div` `GetAbility` :154, `StatusRemoved` :1170, `LongRestFinished` :1250 |
+| **Peripeteia** (§7.6): every creature on the Wheel within 18 m to the opposite position, Crossings at once; level-3 card, once per combat | Shout on the Kingmaker (`AreaRadius 18` for the preview, `TargetConditions Self()`), `KINGMAKER_INVERT_TECH`; Osiris collects every ledger row within 18 m (`GetDistanceTo`), then swaps each to `DB_ARCANA_Kingmaker_Opposite` (staged, like the turn), notes enemies entering Fallen, crowns and settles the Crossings. `Cooldown OncePerCombat` on the base card; the variants inherit it | `Shout_SpiritGuardians` (self Shout with a radius; its look); `Shout_Arcana_Drawn_Spell_Wish` (once-per-combat card with variants) |
+| **Convene the Court** (§6.1): out of combat; one office per ally; never the Kingmaker; offices until the next Long Rest; seats = CHA modifier (min 1); each office once per Long Rest | Container `IsLinkedSpellContainer`, `Requirements !Combat`; each option: `Cooldown OncePerRest`, `TargetConditions Ally() and not Self() … not HasStatus('COURT_HOLDER') and not HasStatus('COURT_FULL', context.Source)`, applies its office status with duration −1 (no `IgnoreResting`, so the Long Rest ends it). Osiris registers `DB_ARCANA_Kingmaker_Court(owner, holder, office)`, marks the holder `COURT_HOLDER`, counts the seats and sets `COURT_FULL` on the Kingmaker when they reach `max(1, (Charisma − 10) / 2)` (`GetAbility`). An office that ends (death, Long Rest) leaves the Court; its seat stays taken until `LongRestFinished` | `Shout_Arcana_Util_Group_Faceless` (the mod's container); `story_header.div` `GetAbility` :154, `StatusRemoved` :1170, `LongRestFinished` :1250 |
 | **King's Hand** (§6.2): while no ally Reigns, the Hand wears the crown and crits on 19–20 | The crown proc takes `KINGMAKER_KING` and `KINGMAKER_HAND_CROWN` (`ReduceCriticalAttackThreshold(1)`) off the Hand first; when no ally is chosen King, the Hand (alive, in combat) gets both. The crown is also checked at the Kingmaker's turn start when nobody is on the Wheel yet | `KINGMAKER_REIGNING` (the crit boost) |
 | **Lord Commander** (§6.2): attack rolls against the King within 3 m have Disadvantage | Office status with `AuraRadius 3`, `AuraStatuses TARGET:IF(HasStatus('KINGMAKER_KING')):ApplyStatus(KINGMAKER_GUARDED,100,1)`; `KINGMAKER_GUARDED` = `Disadvantage(AttackTarget)` | vanilla aura statuses (`AuraStatuses "TARGET:IF(…)"`); `Disadvantage(AttackTarget)` (11 vanilla statuses) |
 | **Master of Healing** (§6.2, SP104): healing an ally on the Wheel that is Fallen or Rising moves it one step | The office status gives a hidden passive, `StatsFunctorContext OnHeal`, which applies `KINGMAKER_HEAL_STEP_TECH` to a healed creature that is Fallen or Rising; Osiris checks the healer holds this Kingmaker's office and the creature is an ally on the Wheel, then moves it one step, crowns and settles | `DiscipleOfLife`, `DEN_HellridersPride_Passive` (`OnHeal` functors on the healed creature) |
@@ -280,9 +280,9 @@ of the mod first. Probes at the end of the subclass.
 |---|---|---|---|
 | 01 | Status BOOST | `KINGMAKER_HUBRIS` (visible), `KINGMAKER_CROSSING_HUBRIS_TECH`, `KINGMAKER_USURP_TECH`, `KINGMAKER_EXPOSED` | `40_stage4.patch` |
 | 02 | Status BOOST | `COURT_MASTER_OF_LAWS`, `COURT_MASTER_OF_SECRETS` (aura 9 m), `ASPECT_AWAKENED_WHEEL_II` | same |
-| 03 | Passive | `Arcana_Passive_Hubris`, `Arcana_Passive_Aspect_WheelOfFortune_II` (Nemesis), `Arcana_Passive_Court_Level7` (hidden: opens the level-7 offices) | same |
-| 04 | Spell Target | `Target_Arcana_Card_Spell_Usurp` (level-4 card, two targets) | same; variants `_5`, `_6` |
-| 05 | Spell Target | `Target_Arcana_Util_Court_MasterOfLaws`, `_MasterOfSecrets`; Convene the Court's `ContainerSpells` gets them | same (`@set`) |
+| 03 | Passive | `Arcana_Passive_Hubris`, `Arcana_Passive_Aspect_WheelOfFortune_II` (Nemesis), `Arcana_Passive_Court_7` (hidden: opens the level-7 offices) | same |
+| 04 | Spell Target | `Target_Arcana_Drawn_Spell_Usurp` (level-4 card, two targets) | same; variants `_5`, `_6` |
+| 05 | Spell Target | `Target_Arcana_Util_Spell_Court_MasterOfLaws`, `_MasterOfSecrets`; Convene the Court's `ContainerSpells` gets them | same (`@set`) |
 | 06 | LevelMap | `Kingmaker_CrossingHubris` (2d4 / 2d6 at 5 / 2d8 at 9) | `41_uuid.pl` (copy of `Kingmaker_Crossing` with one more die) |
 | 07 | Spell list, progression | *Kingmaker Level 7* = Usurp; row `743d27d7…` (level 7): `PassivesAdded` Hubris, Tier II, Court level 7; `AddSpells` | `41_uuid.pl` |
 | 08 | Osiris | `ARCANA_Kingmaker_Wheel`: + Hubris, Nemesis, Usurp, the Master of Laws (insertions only) | `42_goal.pl` |
@@ -296,7 +296,7 @@ of the mod first. Probes at the end of the subclass.
 | **Usurp** (§7.7): one ally and one enemy on the Wheel trade positions; level-4 card, once per combat | `AmountOfTargets 2`; the first target waits in `DB_ARCANA_Kingmaker_UsurpFirst`, the second closes the pair; an ally + an enemy trade through a staging row (the ledger is never read while it changes); two of the same side don't trade | `Target_EnhanceAbility_3` (`AmountOfTargets 2`) |
 | **Master of Laws** (§6.2, SP105): an enemy that attacks the King falls one step further at the next turn — never past Fallen, never up to Reigning | `AttackedBy(King, enemy)` with the King's status and a Master of Laws in this Kingmaker's Court sentences the enemy (`DB_ARCANA_Kingmaker_Condemned`); at the next turn start, after every move, a sentenced enemy now Reigning (came from Rising) or Falling (came from Reigning) takes one more step; the sentence is cleared | `story_header.div` `AttackedBy` :1184; vanilla goals `AttackedBy((CHARACTER)…)` |
 | **Master of Secrets** (§6.2): enemies on the Wheel within 9 m can't be invisible or hide; Advantage against Falling enemies | Aura 9 m → `KINGMAKER_EXPOSED` on enemies on the Wheel: `StatusImmunity(SG_Invisible);StatusImmunity(SNEAKING)` and it removes both on apply; the office status has `IF(HasStatus('KINGMAKER_FALLING',context.Target)):Advantage(AttackRoll)` | `FAERIE_FIRE` (`StatusImmunity(SG_Invisible)`); a vanilla boost `IF(HasStatus('BLEEDING',context.Target)):Advantage(AttackRoll)` |
-| **Level-7 offices** | Their options need `HasPassive('Arcana_Passive_Court_Level7', context.Source)` (the card-marker pattern): vanilla uses `ClassLevelHigherOrEqualThan` only in functors, never in a target condition | the mod's `ARCANA_IS_CARD` marker |
+| **Level-7 offices** | Their options need `HasPassive('Arcana_Passive_Court_7', context.Source)` (the card-marker pattern): vanilla uses `ClassLevelHigherOrEqualThan` only in functors, never in a target condition | the mod's `ARCANA_IS_CARD` marker |
 
 Interpretations accepted by the Owner with the `[fechado]` that applied the stage (2026-10-15): Hubris only for an enemy
 that still Reigns after every step; Usurp on two of the same side moves nothing and spends the card; the Master of Laws
@@ -328,9 +328,9 @@ of the mod first. Probes at the end of the subclass.
 | # | Kind | Entry | How |
 |---|---|---|---|
 | 01 | Status BOOST | `KINGMAKER_COIN_TECH`, `KINGMAKER_COIN_RESTORE`, `KINGMAKER_COIN_SPENT` (technical); `COURT_MASTER_OF_COIN`, `COURT_MASTER_OF_SHIPS` | `50_stage5.patch` |
-| 02 | Passive | `Arcana_Passive_Succession`, `Arcana_Passive_Court_MasterOfCoin` (hidden, given by the office), `Arcana_Passive_Court_Level9` (hidden: opens the level-9 offices) | same |
-| 03 | Spell Zone | `Zone_Arcana_Card_Spell_WheelOfIxion` (level-5 card) | same; variant `_6` with 6d6 (`upcast_die` in `25.01`) |
-| 04 | Spell Target | `Target_Arcana_Util_Court_MasterOfCoin`, `_MasterOfShips`; Convene the Court holds all seven offices | same (`@set`) |
+| 02 | Passive | `Arcana_Passive_Succession`, `Arcana_Passive_Court_MasterOfCoin` (hidden, given by the office), `Arcana_Passive_Court_9` (hidden: opens the level-9 offices) | same |
+| 03 | Spell Zone | `Zone_Arcana_Drawn_Spell_WheelOfIxion` (level-5 card) | same; variant `_6` with 6d6 (`upcast_die` in `25.01`) |
+| 04 | Spell Target | `Target_Arcana_Util_Spell_Court_MasterOfCoin`, `_MasterOfShips`; Convene the Court holds all seven offices | same (`@set`) |
 | 05 | Spell list, progression | *Kingmaker Level 9* = Wheel of Ixion; row `ac94328c…` (level 9): `PassivesAdded` Succession, Court level 9; `AddSpells` | `51_uuid.pl` |
 | 06 | Osiris | `ARCANA_Kingmaker_Wheel`: + Succession, the Master of Ships' Crossing, the Master of Coin (insertions only) | `52_goal.pl` |
 
@@ -342,7 +342,7 @@ of the mod first. Probes at the end of the subclass.
 | **Wheel of Ixion** (§7.8): line 18 × 2 m, Fire 5d6, CHA save half, enemies only, binds at Falling, fire trail 2 turns that burns allies too | Zone `Shape Square`, `Range 18`, `Base 2`, `FrontOffset -2` (Lightning Bolt's line); `TargetConditions Enemy()` for the damage and the binding (`KINGMAKER_BIND_ENEMY_TECH`); `SurfaceType Fire`, `SurfaceLifetime 2` for the trail, which ignores the target conditions | `Zone_LightningBolt` (line), `Zone_Mephit_FireBreath` (fire surface), `Zone_BurningHands` (look) |
 | **Master of Coin** (§6.2): once per round (SP121), when it hits a Fallen enemy, the Kingmaker regains a spell slot | The office gives a hidden passive, `StatsFunctorContext OnAttack`, `HasDamageEffectFlag(DamageFlags.Hit) and HasStatus('KINGMAKER_FALLEN')` → `KINGMAKER_COIN_TECH` on the enemy; Osiris checks the holder holds this Kingmaker's office and the Kingmaker hasn't `KINGMAKER_COIN_SPENT`, then applies it and `KINGMAKER_COIN_RESTORE` (`RestoreResource` of a Thread and of an `ArcanaSpellSlot` of the Kingmaker's slot level, the chain of `Arcana_Passive_ArcaneOverflow`). The spent mark (`KINGMAKER_COIN_SPENT`, applied for 6.0 s) ends after one round | `AgonizingBlast` (`OnAttack` + `HasDamageEffectFlag(DamageFlags.Hit)`); `RestoreResource(SpellSlot,…)` in vanilla status functors |
 | **Master of Ships** (§6.2): a Crossing also pays within 9 m of the Ships | A second rule in `Settle` puts an enemy entering Fallen in the Crossing queue when it is within 9 m of a living Master of Ships of this Kingmaker's Court (once per round still holds) | — |
-| **Level-9 offices** | Their options need `HasPassive('Arcana_Passive_Court_Level9', context.Source)` | stage 4 |
+| **Level-9 offices** | Their options need `HasPassive('Arcana_Passive_Court_9', context.Source)` | stage 4 |
 
 ### Probes — after the whole subclass (one rule each)
 
@@ -371,8 +371,8 @@ Kingmakers keep separate Wheels — amends SP93), **SP114** (Ready: Foreseen cos
 |---|---|---|---|
 | 01 | Status BOOST | `KINGMAKER_STOP_TECH`, `KINGMAKER_FORESEEN_TECH` (technical); `KINGMAKER_WHEEL_STOPPED`, `KINGMAKER_FORESEEN_READY` (visible); `ASPECT_AWAKENED_WHEEL_III` (unlocks *Ready: Foreseen*) | `60_stage6.patch` |
 | 02 | Passive | `Arcana_Passive_FortunesReach`, `Arcana_Passive_Aspect_WheelOfFortune_III` | same |
-| 03 | Interrupt | `Interrupt_Arcana_Aspect_Foreseen` (the mod's Aspect-reaction prefix; texts.md's working id was `Interrupt_Arcana_Reaction_Foreseen`) | same |
-| 04 | Spell Shout | `Shout_Arcana_Card_Spell_TheWheelStops` (level-6 card, once per Long Rest), `Shout_Arcana_Created_Aspect_ReadyForeseen` (Bonus Action, once per combat) | same |
+| 03 | Interrupt | `Interrupt_Arcana_Inner_Reaction_Foreseen` (the mod's Aspect-reaction prefix; texts.md's working id was `Interrupt_Arcana_Reaction_Foreseen`) | same |
+| 04 | Spell Shout | `Shout_Arcana_Drawn_Spell_TheWheelStops` (level-6 card, once per Long Rest), `Shout_Arcana_Created_Aspect_ReadyForeseen` (Bonus Action, once per combat) | same |
 | 05 | Spell list, progression | *Kingmaker Level 11* = The Wheel Stops (row `10cd57aa…`); row `599e1b1a…` (level 12): `PassivesAdded` Fortune's Reach, Tier III | `61_uuid.pl` |
 | 06 | Osiris | `ARCANA_Kingmaker_Wheel`: + the stop, the pressing, Tier III's hold, Foreseen, Fortune's Reach; **two rules changed** (the turn and the Master of Laws' step wait while the Wheel is stopped) | `62_goal.pl` |
 

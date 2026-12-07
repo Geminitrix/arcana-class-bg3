@@ -16,3 +16,14 @@ sweep of where the ids live and the full table.
 always `<Type>_DEBUG_<Name>` (7 rows changed; 13 debug ids already fit; the Lua keeps the five deck-test ones drawable
 through a small `C.DEBUG_CATEGORY` table). OR-59 now holds the v2 rows; 218 roots change. ARC-0037 → `ready`; the
 apply waits for a `[fechado] ARC-0037` message.
+
+**Applied (later, 2026-12-07, `[fechado] ARC-0037`):** backup first (323 files), then 66 game files renamed in place plus the
+Splinter root template. Entry count and order kept in every Stats file, XML parses, 0 old ids left outside the compiled
+Story. Lua reads origin + kind; Untethered has `Requirements !Combat` (Unbound WB68). Generators follow v2;
+`gen_emotion_alchemy` keeps its loca keys at v1 so no text handle changes (340/340 tests). `check_osiris` 0 errors,
+`check_castable` 90 = 90 before. 51 synced, catalogs regenerated, 896 ids renamed in 131 live documents; the glossary,
+templates and workflow docs teach v2. `QA_ARC-0037` written; ARC-0037 → `in_qa`.
+Found on the way: `ARCANA_PreCombatBuffs` removes `FLY_UNTETHERED` when combat starts, so Untethered does not carry
+into the fight as the Owner described: question to the Owner. Two generator tests failed before this change too
+(`gen_awakening_progress.t` Fool goals 3/4/5 vs the game's, `order_toolkit_guide.t` with the new Interrupt type).
+**Next:** the Owner compiles the Story, opens the Toolkit, runs `!arcanatest` and `QA_ARC-0037`.

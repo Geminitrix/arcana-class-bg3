@@ -5,7 +5,7 @@ subclass: Deceiver
 ticket: ARC-0019
 design: "21.04/Deceiver/DESIGN.md §5"
 balance_report: "22.05/Deceiver.md"
-game_ids: [Target_Arcana_Card_Spell_Veilstep, Target_Arcana_Card_Spell_Veilstep_4, Target_Arcana_Card_Spell_Veilstep_5, Target_Arcana_Card_Spell_Veilstep_6, Projectile_Arcana_Veilstep_Explosion, Shout_Arcana_Created_Withdraw]
+game_ids: [Target_Arcana_Drawn_Spell_Veilstep, Target_Arcana_Drawn_Spell_Veilstep_4, Target_Arcana_Drawn_Spell_Veilstep_5, Target_Arcana_Drawn_Spell_Veilstep_6, Projectile_Arcana_Inner_Spell_Veilstep_Explosion, Shout_Arcana_Created_Spell_Withdraw]
 values:
   range:         { value: 18, unit: metres }
   burst_radius:  { value: 3, unit: metres }

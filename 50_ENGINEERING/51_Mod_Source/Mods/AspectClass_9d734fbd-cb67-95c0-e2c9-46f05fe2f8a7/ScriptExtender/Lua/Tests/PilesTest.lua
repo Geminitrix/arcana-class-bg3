@@ -4,7 +4,7 @@ local E = Req("Server/Core/Events.lua")
 local S = Req("Server/Core/State.lua")
 local P = Req("Server/Core/Piles.lua")
 
-local function ID(x) return "Shout_Arcana_Card_Spell_" .. x end
+local function ID(x) return "Shout_Arcana_Drawn_Spell_" .. x end
 local A, B, X, Y = ID("A"), ID("B"), ID("X"), ID("Y")
 
 -- The suite is loaded at bootstrap now, so this must not listen until the suite actually runs --

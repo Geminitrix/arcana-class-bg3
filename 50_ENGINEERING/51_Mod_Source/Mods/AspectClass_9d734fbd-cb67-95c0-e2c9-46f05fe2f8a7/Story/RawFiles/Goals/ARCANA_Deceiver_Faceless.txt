@@ -28,7 +28,7 @@ RemoveTransforms(_Caster);
 
 //REGION Copy: take the target's look
 IF
-UsingSpellOnTarget((CHARACTER)_Caster, _Target, "Target_Arcana_Util_Faceless_Copy", _, _, _)
+UsingSpellOnTarget((CHARACTER)_Caster, _Target, "Target_Arcana_Util_Spell_Faceless_Copy", _, _, _)
 AND
 IsCharacter(_Target, 1)
 AND

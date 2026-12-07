@@ -74,19 +74,19 @@ Every enemy the Windborn damages becomes Windswept until the end of her next tur
 
 After an unarmed attack or an Arcane spell: Zephyr Strike, or Zephyr Rush to an enemy that isn't Windswept (WB3, WB5). Ranks: Gale at 4 (push, 12 m), Storm at 8 (a second Rush), Hurricane at 12 (two winds) (WB16–WB18).
 
-`ZEPHYR_STRIKE`, `ZEPHYR_RUSH`, `STORM_RUSH`, `Arcana_Passive_Zephyr`, `Arcana_Passive_Zephyr_Gale`, `Arcana_Passive_Zephyr_Storm`, `Arcana_Passive_Zephyr_Hurricane`, `Target_Arcana_Created_ZephyrStrike`, `Rush_Arcana_Created_ZephyrRush`, `Rush_Arcana_Created_ZephyrRush_Storm`
+`ZEPHYR_STRIKE`, `ZEPHYR_RUSH`, `STORM_RUSH`, `Arcana_Passive_Zephyr`, `Arcana_Passive_Zephyr_Gale`, `Arcana_Passive_Zephyr_Storm`, `Arcana_Passive_Zephyr_Hurricane`, `Target_Arcana_Created_Spell_ZephyrStrike`, `Rush_Arcana_Created_Spell_ZephyrRush`, `Rush_Arcana_Created_Spell_ZephyrRush_Storm`
 
 ### 3 · Aeolus' Bag and the winds
 
 A bonus action with at least one Windswept enemy: every mark is released and one wind blows for X of her turns (X = the marks, capped 2 / 3 / 4 / 5 by rank); boon on allies, bane on Windswept enemies (WB11–WB15). The goal (Osiris) moves these statuses.
 
-`BAG_READY`, `BAG_OPEN`, `TAILWIND_BOREAS`, `HEADWIND_BOREAS`, `TAILWIND_NOTUS`, `HEADWIND_NOTUS`, `TAILWIND_EURUS`, `HEADWIND_EURUS`, `WIND_BOREAS`, `WIND_NOTUS`, `WIND_EURUS`, `Arcana_Passive_AeolusBag`, `Shout_Arcana_Created_AeolusBag`, `Shout_Arcana_Created_AeolusBag_Boreas`, `Shout_Arcana_Created_AeolusBag_Notus`, `Shout_Arcana_Created_AeolusBag_Eurus`, `Shout_Arcana_Created_AeolusBag_BoreasNotus`, `Shout_Arcana_Created_AeolusBag_BoreasEurus`, `Shout_Arcana_Created_AeolusBag_NotusEurus`
+`BAG_READY`, `BAG_OPEN`, `TAILWIND_BOREAS`, `HEADWIND_BOREAS`, `TAILWIND_NOTUS`, `HEADWIND_NOTUS`, `TAILWIND_EURUS`, `HEADWIND_EURUS`, `WIND_BOREAS`, `WIND_NOTUS`, `WIND_EURUS`, `Arcana_Passive_AeolusBag`, `Shout_Arcana_Created_Gen_AeolusBag`, `Shout_Arcana_Created_Spell_AeolusBag_Boreas`, `Shout_Arcana_Created_Spell_AeolusBag_Notus`, `Shout_Arcana_Created_Spell_AeolusBag_Eurus`, `Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus`, `Shout_Arcana_Created_Gen_AeolusBag_BoreasEurus`, `Shout_Arcana_Created_Spell_AeolusBag_NotusEurus`
 
 ### 4 · The Calm
 
 The Aspect card of Tier I: only while a wind blows; the turns left become Thunder gusts on every Windswept enemy and the bag can open again (WB25, WB48).
 
-`CALM_GUST_1`, `CALM_GUST_2`, `CALM_GUST_3`, `CALM_GUST_4`, `CALM_GUST_5`, `Shout_Arcana_Created_TheCalm`
+`CALM_GUST_1`, `CALM_GUST_2`, `CALM_GUST_3`, `CALM_GUST_4`, `CALM_GUST_5`, `Shout_Arcana_Created_Spell_TheCalm`
 
 ### 5 · The Awakening — 0 · The Fool
 
@@ -98,37 +98,37 @@ Released marks wake the tiers at 3 / 5 / 8 (WB22–WB24): The First Step (the fi
 
 Weightless at 1 / 4 / 8 / 12 (WB39, WB47), Be the Leaf with Intelligence (WB21), the Flowing Strikes, Magic Strikes, Flowing Assault and Empty State.
 
-`Arcana_Passive_Weightless_1`, `Arcana_Passive_Weightless_4`, `Arcana_Passive_Weightless_8`, `Arcana_Passive_Weightless_12`, `Arcana_Passive_BetheLeaf`, `Arcana_Passive_FlowingStrikesAgility`, `Arcana_Passive_FlowingStrikesPrecision`, `Arcana_Passive_MagicStrikes`, `Arcana_Passive_FlowingAssault`, `Arcana_Passive_EmptyState`
+`Arcana_Passive_Weightless_1`, `Arcana_Passive_Weightless_4`, `Arcana_Passive_Weightless_8`, `Arcana_Passive_Weightless_12`, `Arcana_Passive_BeTheLeaf`, `Arcana_Passive_FlowingStrikesAgility`, `Arcana_Passive_FlowingStrikesPrecision`, `Arcana_Passive_MagicStrikes`, `Arcana_Passive_FlowingAssault`, `Arcana_Passive_EmptyState`
 
 ### 7 · Card · Gale Burst
 
 Marks a target that fails its save; no free strike any more (WB8, WB28).
 
-`Target_Arcana_Card_Spell_GaleBurst` (+ _2, _3, _4, _5, _6)
+`Target_Arcana_Drawn_Spell_GaleBurst` (+ _2, _3, _4, _5, _6)
 
 ### 8 · Card · Wind Blast
 
 Marks every enemy that fails its save; allies are not hit (WB8).
 
-`Zone_Arcana_Card_Spell_WindBlast` (+ _3, _4, _5, _6)
+`Zone_Arcana_Drawn_Spell_WindBlast` (+ _3, _4, _5, _6)
 
 ### 9 · Card · Wind Whispers
 
 With Evasive Flow's opening Advantage folded in (WB33), and its riposte.
 
-`EVASIVE_FLOW_OPENING`, `WIND_WHISPERS`, `Shout_Arcana_Card_Spell_WindWhispers` (+ _4, _5, _6), `Target_Arcana_WindRiposte`, `Interrupt_Arcana_WindWhispers_Riposte`
+`EVASIVE_FLOW_OPENING`, `WIND_WHISPERS`, `Shout_Arcana_Drawn_Spell_WindWhispers` (+ _4, _5, _6), `Target_Arcana_Inner_Spell_WindRiposte`, `Interrupt_Arcana_Inner_Reaction_WindWhispers_Riposte`
 
 ### 10 · Card · Flow State
 
 3 turns and one extra bonus action at every slot (WB31).
 
-`FLOW_STATE`, `Shout_Arcana_Card_Spell_FlowState` (+ _3, _4, _5, _6)
+`FLOW_STATE`, `Shout_Arcana_Drawn_Spell_FlowState` (+ _3, _4, _5, _6)
 
 ### 11 · Card · Ready: Gale Deflection
 
 Also protects an ally within 3 m (WB32).
 
-`GALE_DEFLECTION_READY`, `GALE_DEFLECTION_USED_TECH`, `INTERRUPT_GALE_DEFLECT_MISSILES_HIT`, `Arcana_Passive_GaleDeflection`, `Projectile_Arcana_Reaction_GaleDeflection`, `Shout_Arcana_Card_Passive_GaleDeflection` (+ _3, _4, _5, _6), `Interrupt_Arcana_Reaction_GaleDeflection`, `Interrupt_Arcana_Reaction_GaleDeflection_Return`
+`GALE_DEFLECTION_READY`, `GALE_DEFLECTION_USED_TECH`, `INTERRUPT_GALE_DEFLECT_MISSILES_HIT`, `Arcana_Passive_GaleDeflection`, `Projectile_Arcana_Inner_Spell_GaleDeflection`, `Shout_Arcana_Drawn_Reaction_GaleDeflection` (+ _3, _4, _5, _6), `Interrupt_Arcana_Inner_Reaction_GaleDeflection`, `Interrupt_Arcana_Inner_Reaction_GaleDeflection_Return`
 
 ### 12 · Card · Storm Fists
 
@@ -140,7 +140,7 @@ Extra damage only against enemies that aren't Windswept; 3 turns at every slot (
 
 Flight with +2 Armour Class (Eye of the Storm folded in, WB35).
 
-`FLY_UNTETHERED`, `Projectile_Arcana_Card_Ability_Fly_Untethered`, `Shout_Arcana_Card_Ability_Untethered` (+ _6)
+`FLY_UNTETHERED`, `Projectile_Arcana_Inner_Spell_Untethered_Fly`, `Shout_Arcana_Util_Spell_Untethered` (+ _6)
 
 ### 14 · Card · Leap of Faith
 
@@ -164,15 +164,15 @@ The Windborn's robe and the character-creation kit.
 
 | Level | Passives added | Passives removed | Spells (list) | Other |
 |---|---|---|---|---|
-| 1 | `Arcana_Passive_BetheLeaf;Arcana_Passive_FlowingStrikesAgility;Arcana_Passive_FlowingStrikesPrecision;Monk_SoundSwitch;UnlockedSpellSlotLevel1;Arcana_Passive_Weightless_1;Arcana_Passive_TheOpenRoad;Arcana_Passive_Zephyr` | — | `Target_Arcana_Card_Spell_GaleBurst` | `the multiclass row grants the same passives` |
-| 2 | `Arcana_Passive_AeolusBag` | — | `Shout_Arcana_Created_AeolusBag` | — |
-| 3 | `Arcana_Passive_Aspect_Fool_I;Arcana_Passive_Aspect_Fool_Awakening` | — | `Zone_Arcana_Card_Spell_WindBlast` | — |
+| 1 | `Arcana_Passive_BeTheLeaf;Arcana_Passive_FlowingStrikesAgility;Arcana_Passive_FlowingStrikesPrecision;Monk_SoundSwitch;UnlockedSpellSlotLevel1;Arcana_Passive_Weightless_1;Arcana_Passive_TheOpenRoad;Arcana_Passive_Zephyr` | — | `Target_Arcana_Drawn_Spell_GaleBurst` | `the multiclass row grants the same passives` |
+| 2 | `Arcana_Passive_AeolusBag` | — | `Shout_Arcana_Created_Gen_AeolusBag` | — |
+| 3 | `Arcana_Passive_Aspect_Fool_I;Arcana_Passive_Aspect_Fool_Awakening` | — | `Zone_Arcana_Drawn_Spell_WindBlast` | — |
 | 4 | `Arcana_Passive_Zephyr_Gale;Arcana_Passive_Weightless_4` | `Arcana_Passive_Weightless_1` | — | — |
-| 5 | `Arcana_Passive_FlowingAssault` | — | `Shout_Arcana_Card_Spell_WindWhispers` | — |
-| 6 | — | — | `Shout_Arcana_Card_Spell_FlowState;Shout_Arcana_Card_Passive_GaleDeflection` | `ActionResource(ArcanaGaleDeflectReturn,1,0);ActionResource(ArcanaReactGaleDeflection,3,0)` |
+| 5 | `Arcana_Passive_FlowingAssault` | — | `Shout_Arcana_Drawn_Spell_WindWhispers` | — |
+| 6 | — | — | `Shout_Arcana_Drawn_Spell_FlowState;Shout_Arcana_Drawn_Reaction_GaleDeflection` | `ActionResource(ArcanaGaleDeflectReturn,1,0);ActionResource(ArcanaReactGaleDeflection,3,0)` |
 | 7 | `Arcana_Passive_MagicStrikes;Arcana_Passive_Aspect_Fool_II` | — | `Shout_Arcana_Card_Spell_StormFists` | — |
 | 8 | `Arcana_Passive_Zephyr_Storm;Arcana_Passive_Weightless_8` | `Arcana_Passive_Weightless_4` | — | — |
-| 9 | `Arcana_Passive_EmptyState` | — | `Shout_Arcana_Card_Ability_Untethered` | — |
+| 9 | `Arcana_Passive_EmptyState` | — | `Shout_Arcana_Util_Spell_Untethered` | — |
 | 10 | — | — | `Rush_Arcana_Created_Aspect_LeapOfFaith` | — |
 | 11 | — | — | `Target_Arcana_Created_WhereTheWindsMeet` | — |
 | 12 | `Arcana_Passive_Weightless_12;Arcana_Passive_Aspect_Fool_III;Arcana_Passive_Zephyr_Hurricane` | `Arcana_Passive_Weightless_8` | — | — |
@@ -187,7 +187,7 @@ The Windborn's robe and the character-creation kit.
 
 ## Not in the Windborn any more (not typed)
 
-`Arcana_Passive_EyeOfTheStorm`, `Arcana_Passive_EyeOfTheStorm_UI`, `Arcana_Passive_FlowingStrikeZephyr`, `Arcana_Passive_Momentum`, `Arcana_Passive_Momentum_UI`, `Arcana_Passive_Thunderclap`, `Arcana_Passive_TwinkleToes_1`, `Arcana_Passive_TwinkleToes_11`, `Arcana_Passive_TwinkleToes_12`, `Arcana_Passive_TwinkleToes_13`, `Arcana_Passive_TwinkleToes_15`, `Arcana_Passive_TwinkleToes_17`, `Arcana_Passive_TwinkleToes_19`, `Arcana_Passive_TwinkleToes_20`, `Arcana_Passive_TwinkleToes_3`, `Arcana_Passive_TwinkleToes_5`, `Arcana_Passive_TwinkleToes_7`, `Arcana_Passive_TwinkleToes_9`, `Arcana_Passive_Weightless_11`, `Arcana_Passive_Weightless_5`, `Arcana_Passive_Weightless_7`, `Arcana_Passive_Weightless_9`, `Arcana_Passive_Windswept_Touch`, `EVASIVE_FLOW`, `FLOW_STATE_3`, `FLOW_STATE_4`, `FLOW_STATE_5`, `FLOW_STATE_6`, `Interrupt_Arcana_Aspect_FoolsLuck`, `Shout_Arcana_Card_Spell_EvasiveFlow`, `Shout_Arcana_Card_Spell_EvasiveFlow_5`, `Shout_Arcana_Card_Spell_EvasiveFlow_6`, `Shout_Arcana_Card_Spell_Thunderclap`, `Shout_Arcana_Card_Spell_Thunderclap_6`, `THUNDERCLAP`, `WANDERLUST_HIT_TECH`.
+`Arcana_Passive_EyeOfTheStorm`, `Arcana_Passive_EyeOfTheStorm_UI`, `Arcana_Passive_FlowingStrikeZephyr`, `Arcana_Passive_Momentum`, `Arcana_Passive_Momentum_UI`, `Arcana_Passive_Thunderclap`, `Arcana_Passive_TwinkleToes_1`, `Arcana_Passive_TwinkleToes_11`, `Arcana_Passive_TwinkleToes_12`, `Arcana_Passive_TwinkleToes_13`, `Arcana_Passive_TwinkleToes_15`, `Arcana_Passive_TwinkleToes_17`, `Arcana_Passive_TwinkleToes_19`, `Arcana_Passive_TwinkleToes_20`, `Arcana_Passive_TwinkleToes_3`, `Arcana_Passive_TwinkleToes_5`, `Arcana_Passive_TwinkleToes_7`, `Arcana_Passive_TwinkleToes_9`, `Arcana_Passive_Weightless_11`, `Arcana_Passive_Weightless_5`, `Arcana_Passive_Weightless_7`, `Arcana_Passive_Weightless_9`, `Arcana_Passive_Windswept_Touch`, `EVASIVE_FLOW`, `FLOW_STATE_3`, `FLOW_STATE_4`, `FLOW_STATE_5`, `FLOW_STATE_6`, `Interrupt_Arcana_Inner_Reaction_FoolsLuck`, `Shout_Arcana_Card_Spell_EvasiveFlow`, `Shout_Arcana_Card_Spell_EvasiveFlow_5`, `Shout_Arcana_Card_Spell_EvasiveFlow_6`, `Shout_Arcana_Card_Spell_Thunderclap`, `Shout_Arcana_Card_Spell_Thunderclap_6`, `THUNDERCLAP`, `WANDERLUST_HIT_TECH`.
 Also gone: Twinkle Toes and the old Weightless chain (Weightless 1/4/8/12 replace them), Target_TrueStrike from the level-1 list.
 
 ## Fixes owed (WB62) — applied 2026-10-23 (`[fechado] ARC-0026`, commit `dbc714b`)
@@ -200,9 +200,9 @@ Found in the propagation of 2026-10-23; none is a design change. The Owner may t
 
 | # | Entry (file) | Field | Today | Fix |
 |---|---|---|---|---|
-| F1 | `Target_Arcana_Created_ZephyrStrike` (`SpellData/Target.stats`) | `DisplayName` | handle `h56bc27caga588g2b1agc487ge918b523cedf` ("Zephyr Rush", shared with the Rush) | handle `h939a9ea3gfbabg50bbgaa8fga3efd4c6de88` ("Zephyr Strike", already in the loca for `ZEPHYR_STRIKE`) |
-| F2 | `Target_Arcana_Created_UnleashedWinds` (`SpellData/Target.stats`) | `TargetConditions` | `Enemy() not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source);` | `Enemy() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)` |
-| F3 | `Shout_Arcana_Card_Passive_GaleDeflection` (`SpellData/Shout.stats`) | `Level` | `2` | `3` (it costs a level-3 slot since WB57) |
+| F1 | `Target_Arcana_Created_Spell_ZephyrStrike` (`SpellData/Target.stats`) | `DisplayName` | handle `h56bc27caga588g2b1agc487ge918b523cedf` ("Zephyr Rush", shared with the Rush) | handle `h939a9ea3gfbabg50bbgaa8fga3efd4c6de88` ("Zephyr Strike", already in the loca for `ZEPHYR_STRIKE`) |
+| F2 | `Target_Arcana_Created_Spell_UnleashedWinds` (`SpellData/Target.stats`) | `TargetConditions` | `Enemy() not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source);` | `Enemy() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)` |
+| F3 | `Shout_Arcana_Drawn_Reaction_GaleDeflection` (`SpellData/Shout.stats`) | `Level` | `2` | `3` (it costs a level-3 slot since WB57) |
 | F4 | `ZEPHYR_TEMPEST_ALLY` (`StatusData/Status_BOOST.stats`) | `Icon` | none (a visible status on an ally) | `PassiveFeature_HeartOfTheStorm_Resistance` (the card's icon) or the Owner's choice |
 
 **English loca** (`Localization/English/english.xml`; the other languages follow Localization)
@@ -218,7 +218,7 @@ Found in the propagation of 2026-10-23; none is a design change. The Owner may t
 | F11 | `h456b6976gfa1cg7d54geb90g1660c0e4606b`, `hc7a1320ag001bg324fg456fg54638e396870`, `hf77f8e6egab61g4904gb290gb7bc67941ee7` | Zephyr: Tempest, Gale Deflection: Redirect, Ready: Gale Deflection | "the West wind" | "the West Wind" (WB61) |
 | F12 | `h9a99082cgad37ga1deg8c8ag4e88ffbcce58` | Aeolus' Bag: Eurus and Boreas | "the South and North Winds" | "the East and North Winds" |
 | F13 | `h78ff60d5g9c31g530dgf804g554f995ec4d7` | Aeolus' Bag: Notus and Eurus | "Your gain protection" | "Your allies gain protection" |
-| F14 | `h402ace5bgf1e8g2fe1gf6e4g220b7505458b` | `Interrupt_Arcana_Reaction_GaleDeflection` | "Reduce the damage from a ranged weapon attack by…" | "Reduce the damage from a ranged weapon attack made by a non-Windswept enemy by…" (WB57) |
+| F14 | `h402ace5bgf1e8g2fe1gf6e4g220b7505458b` | `Interrupt_Arcana_Inner_Reaction_GaleDeflection` | "Reduce the damage from a ranged weapon attack by…" | "Reduce the damage from a ranged weapon attack made by a non-Windswept enemy by…" (WB57) |
 | F15 | `h04212dafge9bcgc6d2g82d7gf9dd7540b5d0` | The Open Road | "Every enemy you hit, becomes Windswept." | "Enemies you hit, or that fail a saving throw against you, become Windswept." |
 | F16 | `ha5a822f1g6c30g657cg2335gd1a7e2288437` | Zephyr | "After making an attack while unarmed, …" | "After an unarmed attack or an Arcane card, …" (WB3) |
 | F17 | `h6e8df9f1g98f4gc696g0586g988b14114aa3`, `hdefa8084g831cg23b3ga2adg71c342e61c0c`, `hb5e3c061ge8f4gdda1g76d1gbe8b970f9fbf`, `h73f0d397g8ed2gde09g1339g785e8b68d8f3`, `he8f928aag9dadg34dcgd4f0g4de0daeac346` | Descriptions of `Arcana_Passive_WindWhispers`, `Arcana_Passive_ZephyrTempest`, `ZEPHYR_STRIKE`, `ZEPHYR_RUSH_STORM`, `BAG_READY` | "### EMPTY" | Empty, or one line (they are hidden) |
@@ -227,9 +227,9 @@ Found in the propagation of 2026-10-23; none is a design change. The Owner may t
 
 | # | Where | Today | Fix |
 |---|---|---|---|
-| F18 | Card table, the Aspect card | `["Rush_Arcana_Created_Aspect_LeapOfFaith"] = { aspect = "Unbound" },` | `["Shout_Arcana_Created_TheCalm"] = { aspect = "Unbound" },` |
-| F19 | `D.statusConjures` | `ASPECT_AWAKENED_FOOL = { id = "Rush_Arcana_Created_Aspect_LeapOfFaith", lasts = 99 },` | `ASPECT_AWAKENED_FOOL = { id = "Shout_Arcana_Created_TheCalm", lasts = 99 },` |
-| F20 | `D.statusConjures` | `ARCANA_ZEPHYR_RUSH = { id = "Rush_Arcana_Created_ZephyrRush", lasts = 1 },` (the status is `ZEPHYR_RUSH` since WB51) | `ZEPHYR_RUSH = { … }`, plus `ZEPHYR_RUSH_STORM = { id = "Rush_Arcana_Created_ZephyrRush_Storm", lasts = 1 },` (WB53) |
+| F18 | Card table, the Aspect card | `["Rush_Arcana_Created_Aspect_LeapOfFaith"] = { aspect = "Unbound" },` | `["Shout_Arcana_Created_Spell_TheCalm"] = { aspect = "Unbound" },` |
+| F19 | `D.statusConjures` | `ASPECT_AWAKENED_FOOL = { id = "Rush_Arcana_Created_Aspect_LeapOfFaith", lasts = 99 },` | `ASPECT_AWAKENED_FOOL = { id = "Shout_Arcana_Created_Spell_TheCalm", lasts = 99 },` |
+| F20 | `D.statusConjures` | `ARCANA_ZEPHYR_RUSH = { id = "Rush_Arcana_Created_Spell_ZephyrRush", lasts = 1 },` (the status is `ZEPHYR_RUSH` since WB51) | `ZEPHYR_RUSH = { … }`, plus `ZEPHYR_RUSH_STORM = { id = "Rush_Arcana_Created_Spell_ZephyrRush_Storm", lasts = 1 },` (WB53) |
 | F21 | Card table and `D.reactions` | Ready: Gale Deflection `cost = 2`, `perRound = 3` | `cost = 3` (WB57); `perRound` follows Q4 |
 | F22 | To check in a PC run | Aeolus' Bag and Unleashed Winds are created, not cards: the lock of non-cards may keep them out of combat | A conjure on `BAG_READY` and on the level-11 grant, or the exception the Resonant's ultimate uses |
 
@@ -243,7 +243,7 @@ Found in the propagation of 2026-10-23; none is a design change. The Owner may t
 | Q4 | Ready: Gale Deflection gives one use per cast (up to 3; `ArcanaReactGaleDeflection` never refills) | The text and WB57 say one use per turn — `QA_ARC-0026` L6.3 decides which is meant |
 
 **Story — done in the tools, nothing to type:** `check_cards.pl` flagged `ARCANA_Aspect_Fool.txt` comparing
-`Shout_Arcana_Created_TheCalm` by name. The Calm pays no slot, so it has no upcast variant and its name is exact; the
+`Shout_Arcana_Created_Spell_TheCalm` by name. The Calm pays no slot, so it has no upcast variant and its name is exact; the
 check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 
 ## Tests
@@ -324,16 +324,16 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 | 02 | Stats Editor | StatusData / Status_BOOST | `ARCANA_ZEPHYR_RUSH` | new | — |
 | 03 | Stats Editor | Stats / Passive | `Arcana_Passive_Weightless_1` | new | — |
 | 04 | Stats Editor | Stats / Passive | `Arcana_Passive_Windswept_Touch` | new | — |
-| 05 | Stats Editor | SpellData / Rush | `Rush_Arcana_Created_ZephyrRush` | new | — |
+| 05 | Stats Editor | SpellData / Rush | `Rush_Arcana_Created_Spell_ZephyrRush` | new | — |
 | 06 | Stats Editor | Stats / Interrupt | `Interrupt_AttackOfOpportunity` | new | — |
-| 07 | Stats Editor | Stats / Passive | `Arcana_Passive_BetheLeaf` | change | — |
+| 07 | Stats Editor | Stats / Passive | `Arcana_Passive_BeTheLeaf` | change | — |
 | 08 | Stats Editor | Stats / Passive | `Arcana_Passive_FlowingStrikeZephyr` | change | — |
-| 09 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_GaleBurst` | change | — |
-| 10 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_GaleBurst_3` | change | — |
-| 11 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_GaleBurst_4` | change | — |
-| 12 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_GaleBurst_5` | change | — |
-| 13 | Stats Editor | SpellData / Target | `Target_Arcana_Card_Spell_GaleBurst_6` | change | — |
-| 14 | Stats Editor | SpellData / Target | `Target_Arcana_Created_ZephyrStrike` | change | — |
+| 09 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_GaleBurst` | change | — |
+| 10 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_GaleBurst_3` | change | — |
+| 11 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_GaleBurst_4` | change | — |
+| 12 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_GaleBurst_5` | change | — |
+| 13 | Stats Editor | SpellData / Target | `Target_Arcana_Drawn_Spell_GaleBurst_6` | change | — |
+| 14 | Stats Editor | SpellData / Target | `Target_Arcana_Created_Spell_ZephyrStrike` | change | — |
 | 15 | UUID Object Editor | Lists / SpellLists | "Unbound Level 1" | change | — |
 | 16 | UUID Object Editor | Progressions / Progressions | table `d75cb44d…` level 1 (multiclass row) | change | — |
 | 17 | UUID Object Editor | Progressions / Progressions | table `d75cb44d…` level 1 | change | — |
@@ -347,13 +347,13 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 - `ARCANA_ZEPHYR_RUSH`: Unlocks Zephyr Rush for the turn, the twin of the existing `ZEPHYR_STRIKE` (The Open Road applies both after an unarmed attack or a card).
 - `Arcana_Passive_Weightless_1`: Weightless rank 1 (WB39, WB47) replaces Twinkle Toes. Ranks 4, 8 and 12 inherit from it.
 - `Arcana_Passive_Windswept_Touch`: Hidden; The Open Road explains it. P7 (`QA_ARC-0026` (probes)): `OnAttack` caught only weapon attacks; `OnDamage` with `TotalDamageDoneGreaterThan(0)` marks on any damage she deals, and a miss marks nothing.
-- `Rush_Arcana_Created_ZephyrRush`: Zephyr's Rush (WB5): only to an enemy that isn't Windswept; 9 m at Breeze, 12 m from Gale (the `DistanceToTargetLessThan(9) or HasPassive(Gale)` term). `Rush_SpringAttack` is a weapon action: its Cooldown, RechargeValues, Required Weapon Type and weapon requirement are cleared (the ARC-0026 probe P1). Unlocked for the turn by `ARCANA_ZEPHYR_RUSH`.
+- `Rush_Arcana_Created_Spell_ZephyrRush`: Zephyr's Rush (WB5): only to an enemy that isn't Windswept; 9 m at Breeze, 12 m from Gale (the `DistanceToTargetLessThan(9) or HasPassive(Gale)` term). `Rush_SpringAttack` is a weapon action: its Cooldown, RechargeValues, Required Weapon Type and weapon requirement are cleared (the ARC-0026 probe P1). Unlocked for the turn by `ARCANA_ZEPHYR_RUSH`.
 - `Interrupt_AttackOfOpportunity`: The Open Path (WB10, P6 plan B, WB49): a mod copy of the vanilla opportunity attack with the same name, so it replaces it. Every field is vanilla except `EnableCondition`: a Windswept reactor makes no opportunity attack, the way `SG_Blinded` already does. No `Using` (it would point at itself): copy the vanilla entry into the mod the way you did for probe P6 (its texts come along). shortcut: another mod that edits this interrupt wins or loses by load order.
-- `Arcana_Passive_BetheLeaf`: Be the Leaf (WB21): Intelligence instead of Wisdom in the Armour Class.
+- `Arcana_Passive_BeTheLeaf`: Be the Leaf (WB21): Intelligence instead of Wisdom in the Armour Class.
 - `Arcana_Passive_FlowingStrikeZephyr`: **ExtraDescription: make a new handle.** The old one (`h73613d54g9e1dg231dg03c1gcb8d2ba41166`) is also used by `Arcana_Passive_Aspect_Fool_II.ExtraDescription`, `Arcana_Passive_Aspect_Fool_III.ExtraDescription`, `Arcana_Passive_Aspect_Fool_I.ExtraDescription`: type the new text into a new handle, don't edit the old text.
 - `Arcana_Passive_FlowingStrikeZephyr`: The Open Road (WB3, WB27): the core passive keeps its id (ADR-0002). True Strike leaves its condition (WB29); after an unarmed attack or a card it now grants Zephyr Strike **and** Zephyr Rush for the turn.
-- `Target_Arcana_Card_Spell_GaleBurst`: Gale Burst marks on a failed save (WB8) and loses its free unarmed strike (WB28: its `SpellProperties` go).
-- `Target_Arcana_Created_ZephyrStrike`: The plain strike against a Windswept enemy; from Gale (level 4) it also pushes 3 m. The `IF(HasPassive)` reads the rank, so nothing changes here at level 4.
+- `Target_Arcana_Drawn_Spell_GaleBurst`: Gale Burst marks on a failed save (WB8) and loses its free unarmed strike (WB28: its `SpellProperties` go).
+- `Target_Arcana_Created_Spell_ZephyrStrike`: The plain strike against a Windswept enemy; from Gale (level 4) it also pushes 3 m. The `IF(HasPassive)` reads the rank, so nothing changes here at level 4.
 
 ### Tests — the Owner plays these after level 1 (session L1 of `QA_ARC-0026.md`)
 
@@ -390,9 +390,9 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 | 07 | Stats Editor | StatusData / Status_BOOST | `ARCANA_WIND_BOREAS` | new | — |
 | 08 | Stats Editor | StatusData / Status_BOOST | `ARCANA_WIND_NOTUS` | new | — |
 | 09 | Stats Editor | Stats / Passive | `Arcana_Passive_AeolusBag` | new | — |
-| 10 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag` | new | — |
-| 11 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag_Boreas` | new | — |
-| 12 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag_Notus` | new | — |
+| 10 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Gen_AeolusBag` | new | — |
+| 11 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Spell_AeolusBag_Boreas` | new | — |
+| 12 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Spell_AeolusBag_Notus` | new | — |
 | 13 | UUID Object Editor | Lists / SpellLists | "Unbound Level 2" | new | — |
 | 14 | UUID Object Editor | Progressions / Progressions | table `d75cb44d…` level 2 | change | — |
 | 15 | Stories | Goals | `ARCANA_Aspect_Fool` | **replace the whole text** | 02, 01 |
@@ -404,8 +404,8 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 - `ARCANA_BAG_READY`: Technical: Osiris keeps it on her while she has a Windswept enemy; the bag needs it.
 - `ARCANA_WIND_BOREAS`: One aura per wind on her, the whole field (30 m). Osiris applies and removes it. Boon on allies, bane on Windswept enemies.
 - `Arcana_Passive_AeolusBag`: Hidden marker of level 2 (the goal and the bag read it).
-- `Shout_Arcana_Created_AeolusBag`: Aeolus' Bag (WB11–WB14): a container, one child per wind. Osiris puts `ARCANA_BAG_READY` on her while she has a Windswept enemy and `ARCANA_BAG_OPEN` while a wind blows. At level 2 it lists Boreas and Notus; Eurus joins at 4, the pairs at 12.
-- `Shout_Arcana_Created_AeolusBag_Boreas`: A child of the bag. Its own `RequirementConditions` add "not Hurricane" (at 12 the pairs replace the single winds). Notus inherits everything from Boreas; the goal reads which child was cast.
+- `Shout_Arcana_Created_Gen_AeolusBag`: Aeolus' Bag (WB11–WB14): a container, one child per wind. Osiris puts `ARCANA_BAG_READY` on her while she has a Windswept enemy and `ARCANA_BAG_OPEN` while a wind blows. At level 2 it lists Boreas and Notus; Eurus joins at 4, the pairs at 12.
+- `Shout_Arcana_Created_Spell_AeolusBag_Boreas`: A child of the bag. Its own `RequirementConditions` add "not Hurricane" (at 12 the pairs replace the single winds). Notus inherits everything from Boreas; the goal reads which child was cast.
 
 ### Tests — the Owner plays these after level 2 (session L2 of `QA_ARC-0026.md`)
 
@@ -433,12 +433,12 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 | 03 | Stats Editor | StatusData / Status_BOOST | `ARCANA_CALM_GUST_3` | new | — |
 | 04 | Stats Editor | StatusData / Status_BOOST | `ARCANA_CALM_GUST_4` | new | — |
 | 05 | Stats Editor | StatusData / Status_BOOST | `ARCANA_CALM_GUST_5` | new | — |
-| 06 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_TheCalm` | new | — |
+| 06 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Spell_TheCalm` | new | — |
 | 07 | Stats Editor | StatusData / Status_BOOST | `ASPECT_AWAKENED_FOOL` | change | — |
 | 08 | Stats Editor | StatusData / Status_BOOST | `FOOL_ZEPHYR_FREE` | change | — |
 | 09 | Stats Editor | Stats / Passive | `Arcana_Passive_Aspect_Fool_Awakened_I` | change | — |
 | 10 | Stats Editor | Stats / Passive | `Arcana_Passive_Aspect_Fool_I` | change | — |
-| 11 | Stats Editor | SpellData / Zone | `Zone_Arcana_Card_Spell_WindBlast` | change | — |
+| 11 | Stats Editor | SpellData / Zone | `Zone_Arcana_Drawn_Spell_WindBlast` | change | — |
 | 12 | UUID Object Editor | Lists / SpellLists | "Unbound Level 3" | change | — |
 | 13 | UUID Object Editor | Progressions / Progressions | table `d75cb44d…` level 3 | change | — |
 | 14 | Stories | Goals | `ARCANA_Aspect_Common` | change 3 lines | — |
@@ -448,12 +448,12 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 ### How each rule is built
 
 - `ARCANA_CALM_GUST_1`: One gust status per number of turns left (1–5); the goal applies the one that matches. 1d8 per gust to level 6, 2d6 from 7 (WB48).
-- `Shout_Arcana_Created_TheCalm`: The Calm (WB25), the Aspect card of Tier I: only while a wind blows. The spell only spends the action; Osiris turns the turns left into gusts (`ARCANA_CALM_GUST_1`–`_5`) and reopens the bag.
+- `Shout_Arcana_Created_Spell_TheCalm`: The Calm (WB25), the Aspect card of Tier I: only while a wind blows. The spell only spends the action; Osiris turns the turns left into gusts (`ARCANA_CALM_GUST_1`–`_5`) and reopens the bag.
 - `ASPECT_AWAKENED_FOOL`: The Aspect card is The Calm now (WB25); Leap of Faith becomes a level-10 card.
 - `FOOL_ZEPHYR_FREE`: Tier I: once per turn the Rush to an enemy costs no bonus action — the free variant of Zephyr Rush (the old Leap of Faith discount goes).
 - `Arcana_Passive_Aspect_Fool_Awakened_I`: The old tier bonus goes (WB24: no ability bonus).
 - `Arcana_Passive_Aspect_Fool_I`: Tier I *The First Step* (WB22): the old Wanderlust round count (`WANDERLUST_HIT_TECH`) leaves; Osiris counts the marks released now.
-- `Zone_Arcana_Card_Spell_WindBlast`: Wind Blast marks every creature that fails its save (WB8); its variants inherit this field.
+- `Zone_Arcana_Drawn_Spell_WindBlast`: Wind Blast marks every creature that fails its save (WB8); its variants inherit this field.
 
 ### Tests — the Owner plays these after level 3 (session L3 of `QA_ARC-0026.md`)
 
@@ -480,15 +480,15 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 | 03 | Stats Editor | StatusData / Status_BOOST | `ARCANA_WIND_EURUS` | new | — |
 | 04 | Stats Editor | Stats / Passive | `Arcana_Passive_Weightless_4` | new | — |
 | 05 | Stats Editor | Stats / Passive | `Arcana_Passive_Zephyr_Gale` | new | — |
-| 06 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag_Eurus` | new | — |
-| 07 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag` | change | — |
+| 06 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Spell_AeolusBag_Eurus` | new | — |
+| 07 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Gen_AeolusBag` | change | — |
 | 08 | UUID Object Editor | Progressions / Progressions | table `d75cb44d…` level 4 | change | — |
 | 09 | — | PC edition | `CardDB.lua` | Claude adds the lines | all above |
 
 ### How each rule is built
 
 - `Arcana_Passive_Zephyr_Gale`: Rank 2 of Zephyr (level 4): the push and 12 m Rush read this passive; Eurus needs it.
-- `Shout_Arcana_Created_AeolusBag`: Aeolus' Bag (WB11–WB14): a container, one child per wind. Osiris puts `ARCANA_BAG_READY` on her while she has a Windswept enemy and `ARCANA_BAG_OPEN` while a wind blows. At level 2 it lists Boreas and Notus; Eurus joins at 4, the pairs at 12.
+- `Shout_Arcana_Created_Gen_AeolusBag`: Aeolus' Bag (WB11–WB14): a container, one child per wind. Osiris puts `ARCANA_BAG_READY` on her while she has a Windswept enemy and `ARCANA_BAG_OPEN` while a wind blows. At level 2 it lists Boreas and Notus; Eurus joins at 4, the pairs at 12.
 
 ### Tests — the Owner plays these after level 4 (session L4 of `QA_ARC-0026.md`)
 
@@ -508,12 +508,12 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 
 | # | Area | File | Entry | Action | Needs |
 |---|---|---|---|---|---|
-| 01 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_WindWhispers` | change | — |
+| 01 | Stats Editor | SpellData / Shout | `Shout_Arcana_Drawn_Spell_WindWhispers` | change | — |
 | 02 | UUID Object Editor | Progressions / Progressions | table `d75cb44d…` level 5 | change | — |
 
 ### How each rule is built
 
-- `Shout_Arcana_Card_Spell_WindWhispers`: Wind Whispers absorbs Evasive Flow's Advantage (WB33): it applies `EVASIVE_FLOW_OPENING` (kept) too.
+- `Shout_Arcana_Drawn_Spell_WindWhispers`: Wind Whispers absorbs Evasive Flow's Advantage (WB33): it applies `EVASIVE_FLOW_OPENING` (kept) too.
 
 ### Tests — the Owner plays these after level 5 (session L5 of `QA_ARC-0026.md`)
 
@@ -535,12 +535,12 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 | 01 | Stats Editor | StatusData / Status_BOOST | `GALE_DEFLECTION_READY` | change | — |
 | 02 | Stats Editor | StatusData / Status_BOOST | `INTERRUPT_GALE_DEFLECT_MISSILES_HIT` | change | — |
 | 03 | Stats Editor | Stats / Passive | `Arcana_Passive_GaleDeflection` | change | — |
-| 04 | Stats Editor | Stats / Interrupt | `Interrupt_Arcana_Reaction_GaleDeflection` | change | — |
-| 05 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_FlowState` | change | — |
-| 06 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_FlowState_3` | change | — |
-| 07 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_FlowState_4` | change | — |
-| 08 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_FlowState_5` | change | — |
-| 09 | Stats Editor | SpellData / Shout | `Shout_Arcana_Card_Spell_FlowState_6` | change | — |
+| 04 | Stats Editor | Stats / Interrupt | `Interrupt_Arcana_Inner_Reaction_GaleDeflection` | change | — |
+| 05 | Stats Editor | SpellData / Shout | `Shout_Arcana_Drawn_Spell_FlowState` | change | — |
+| 06 | Stats Editor | SpellData / Shout | `Shout_Arcana_Drawn_Spell_FlowState_3` | change | — |
+| 07 | Stats Editor | SpellData / Shout | `Shout_Arcana_Drawn_Spell_FlowState_4` | change | — |
+| 08 | Stats Editor | SpellData / Shout | `Shout_Arcana_Drawn_Spell_FlowState_5` | change | — |
+| 09 | Stats Editor | SpellData / Shout | `Shout_Arcana_Drawn_Spell_FlowState_6` | change | — |
 | 10 | UUID Object Editor | Lists / SpellLists | "Unbound Level 6" | new | — |
 | 11 | UUID Object Editor | Progressions / Progressions | table `d75cb44d…` level 6 | change | — |
 | 12 | — | Generated | Flow State `_2` (inherits the base) | Claude runs scripts | all above |
@@ -548,8 +548,8 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 ### How each rule is built
 
 - `INTERRUPT_GALE_DEFLECT_MISSILES_HIT`: Its id showed in the combat log (32.01 review): hidden.
-- `Interrupt_Arcana_Reaction_GaleDeflection`: Ready: Gale Deflection (WB32) also protects an ally within 3 m. Anchor: vanilla `Interrupt_FightingStyle_Protection` (scope `Nearby`, `DistanceToEntityGreaterThan(_, context.ObserverPosition, context.Target)`).
-- `Shout_Arcana_Card_Spell_FlowState`: Flow State (WB31): 3 turns and one extra bonus action at every slot; the per-slot statuses `FLOW_STATE_3`–`_6` go (removed at this level).
+- `Interrupt_Arcana_Inner_Reaction_GaleDeflection`: Ready: Gale Deflection (WB32) also protects an ally within 3 m. Anchor: vanilla `Interrupt_FightingStyle_Protection` (scope `Nearby`, `DistanceToEntityGreaterThan(_, context.ObserverPosition, context.Target)`).
+- `Shout_Arcana_Drawn_Spell_FlowState`: Flow State (WB31): 3 turns and one extra bonus action at every slot; the per-slot statuses `FLOW_STATE_3`–`_6` go (removed at this level).
 
 ### Tests — the Owner plays these after level 6 (session L6 of `QA_ARC-0026.md`)
 
@@ -604,7 +604,7 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 | 01 | Stats Editor | StatusData / Status_BOOST | `ARCANA_STORM_RUSH` | new | — |
 | 02 | Stats Editor | Stats / Passive | `Arcana_Passive_Weightless_8` | new | — |
 | 03 | Stats Editor | Stats / Passive | `Arcana_Passive_Zephyr_Storm` | new | — |
-| 04 | Stats Editor | SpellData / Rush | `Rush_Arcana_Created_ZephyrRush_Storm` | new | — |
+| 04 | Stats Editor | SpellData / Rush | `Rush_Arcana_Created_Spell_ZephyrRush_Storm` | new | — |
 | 05 | UUID Object Editor | Progressions / Progressions | table `d75cb44d…` level 8 | change | — |
 | 06 | — | PC edition | `CardDB.lua` | Claude adds the lines | all above |
 
@@ -612,7 +612,7 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 
 - `ARCANA_STORM_RUSH`: Unlocks the free second Rush until the end of the turn; casting it removes the status.
 - `Arcana_Passive_Zephyr_Storm`: Rank 3 (level 8): after a Rush that deals damage, one more free Rush this turn (`ARCANA_STORM_RUSH`).
-- `Rush_Arcana_Created_ZephyrRush_Storm`: Storm's second Rush: free, 9 m, only to another enemy that isn't Windswept.
+- `Rush_Arcana_Created_Spell_ZephyrRush_Storm`: Storm's second Rush: free, 9 m, only to another enemy that isn't Windswept.
 
 ### Tests — the Owner plays these after level 8 (session L8 of `QA_ARC-0026.md`)
 
@@ -713,13 +713,13 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 |---|---|---|---|---|---|
 | 01 | Stats Editor | StatusData / Status_BOOST | `ARCANA_INTO_THE_STORM` | new | — |
 | 02 | Stats Editor | Stats / Passive | `Arcana_Passive_Zephyr_Hurricane` | new | — |
-| 03 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag_BoreasEurus` | new | — |
-| 04 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag_BoreasNotus` | new | — |
-| 05 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag_NotusEurus` | new | — |
+| 03 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Gen_AeolusBag_BoreasEurus` | new | — |
+| 04 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus` | new | — |
+| 05 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Spell_AeolusBag_NotusEurus` | new | — |
 | 06 | Stats Editor | Stats / Passive | `Arcana_Passive_Weightless_12` | change (rewritten) | — |
 | 07 | Stats Editor | Stats / Passive | `Arcana_Passive_Aspect_Fool_Awakened_III` | change | — |
 | 08 | Stats Editor | Stats / Passive | `Arcana_Passive_Aspect_Fool_III` | change | — |
-| 09 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_AeolusBag` | change | — |
+| 09 | Stats Editor | SpellData / Shout | `Shout_Arcana_Created_Gen_AeolusBag` | change | — |
 | 10 | UUID Object Editor | Progressions / Progressions | table `d75cb44d…` level 12 | change | — |
 | 11 | UUID Object Editor | Progressions / Progressions | table `d75cb44d…` level 13 | change | — |
 | 12 | UUID Object Editor | Progressions / Progressions | table `d75cb44d…` level 15 | change | — |
@@ -734,7 +734,7 @@ check now skips cards without a slot cost (2026-10-23). `check_cards.pl`: OK.
 - `Arcana_Passive_Zephyr_Hurricane`: Rank 4 (level 12): the bag offers the pairs of winds instead of single ones.
 - `Arcana_Passive_Aspect_Fool_Awakened_III`: The old tier bonus goes (WB24), Fool's Luck with it (its interrupt and resource are removed at this level).
 - `Arcana_Passive_Aspect_Fool_III`: Tier III *Into the Storm*: the push in its text.
-- `Shout_Arcana_Created_AeolusBag`: Aeolus' Bag (WB11–WB14): a container, one child per wind. Osiris puts `ARCANA_BAG_READY` on her while she has a Windswept enemy and `ARCANA_BAG_OPEN` while a wind blows. At level 2 it lists Boreas and Notus; Eurus joins at 4, the pairs at 12.
+- `Shout_Arcana_Created_Gen_AeolusBag`: Aeolus' Bag (WB11–WB14): a container, one child per wind. Osiris puts `ARCANA_BAG_READY` on her while she has a Windswept enemy and `ARCANA_BAG_OPEN` while a wind blows. At level 2 it lists Boreas and Notus; Eurus joins at 4, the pairs at 12.
 
 ### Tests — the Owner plays these after level 12 (session L12 of `QA_ARC-0026.md`)
 
@@ -782,7 +782,7 @@ keeps the armour rule (`not WearingArmor() and not HasShieldEquipped()`).
 | P# | Question | Anchor | Plan B |
 |---|---|---|---|
 | P1 | A Rush (`Rush_SpringAttack`) carries her to the target without provoking opportunity attacks, and paths around obstacles (TC A1) | Today's Leap of Faith (`Rush_Arcana_Created_Aspect_LeapOfFaith`, mod `Spell_Rush.txt`); vanilla `Rush_MAG_ZephyrFlash` | A teleport next to the target, then the strike |
-| P2 | Two created cards (Task 0.3): the strike stays `Target_Arcana_Created_ZephyrStrike` (Wind Riposte inherits it; `stats_add` needs the `Rush_` prefix for a Rush) and the new `Rush_Arcana_Created_ZephyrRush` targets only unmarked enemies; both cost the bonus action and come with each unarmed attack or card (TC A2) | Today's `ZEPHYR_STRIKE`; vanilla `Rush_SpringAttack` | One Rush with a melee-or-unmarked target condition (needs a new parent for Wind Riposte) |
+| P2 | Two created cards (Task 0.3): the strike stays `Target_Arcana_Created_Spell_ZephyrStrike` (Wind Riposte inherits it; `stats_add` needs the `Rush_` prefix for a Rush) and the new `Rush_Arcana_Created_Spell_ZephyrRush` targets only unmarked enemies; both cost the bonus action and come with each unarmed attack or card (TC A2) | Today's `ZEPHYR_STRIKE`; vanilla `Rush_SpringAttack` | One Rush with a melee-or-unmarked target condition (needs a new parent for Wind Riposte) |
 | P3 | The turn-start hook for the sweep while the wind status is on her (TC A3) | The per-round reset of `ARCANA_Aspect_Fool.txt` (ARC-0007) | The wind status ticks on her turn (`TickType StartTurn`, `TickingWithSource`) and Osiris sweeps on that tick |
 | P4 | A pull of every enemy to a point (TC A4) | Vanilla `Projectile_VacuumBulb` / `Projectile_MAG_PullingShout_Explosion` (`Force(-6, TargetToEntity)`, radius 9) | Two explosions (6 m every enemy, 9 m Windswept only) |
 | P5 | Leap of Faith on the `Rush_ForceTunnel` animation with wind VFX (TC A5) | Vanilla `Rush_ForceTunnel` (`Shared/.../Spell_Rush.txt`, `SpellAnimation`) | Keep `Rush_SpringAttack` |
@@ -804,9 +804,9 @@ only; texts from `00_texts.md` once the Narrative gate passes.
 
 | Fate | Entries | Where |
 |---|---|---|
-| **Kept, text only** | Gale Burst (+ `_2`–`_6`), Wind Blast (+ `_3`–`_6`), `Projectile_Arcana_Reaction_GaleDeflection`, `Interrupt_Arcana_Reaction_GaleDeflection(_Return)`, `GALE_DEFLECT_MISSILES`, `GALE_DEFLECTION_READY`, `Arcana_Passive_GaleDeflection`, Flowing Strikes: Agility / Precision, Flowing Assault, Magic Strikes | 10, 30 |
-| **Kept, changed** | `Arcana_Passive_FlowingStrikeZephyr` → The Open Road; `ZEPHYR_STRIKE` + `Target_Arcana_Created_ZephyrStrike` (plain strike) — Gale Burst loses its free strike; Be the Leaf (INT); Flow State (+ variants, `FLOW_STATE*`: 3 turns, level 6); Ready: Gale Deflection (level 6, ally); Wind Whispers + `WIND_WHISPERS` (Advantage absorbed); `Interrupt_Arcana_WindWhispers_Riposte`; Storm Fists (+ variants, `STORM_FISTS*`: vs unmarked, 3 turns); Untethered (+ `_6`, `FLY_UNTETHERED`, `Projectile_Arcana_Card_Ability_Fly_Untethered`: AC folded in); `Rush_Arcana_Created_Aspect_LeapOfFaith` → a card at 10, once per Short Rest, `Rush_ForceTunnel` animation; Empty State (level 9); the Awakening: `Arcana_Passive_Aspect_Fool_Awakening`, `_I`–`_III`, `_Awakened_I`–`_III`, `ASPECT_AWAKENED_FOOL(_I–_III)`, `ASPECT_PROGRESS_FOOL_I–III` (goals 3/5/8), `FOOL_ZEPHYR_FREE` (reused by Tier I) | 10, 20, 30 |
-| **Removed** | Evasive Flow (+ `_5`, `_6`), `EVASIVE_FLOW`, `EVASIVE_FLOW_OPENING`; Thunderclap (+ `_6`), `THUNDERCLAP`, `Arcana_Passive_Thunderclap`; `Arcana_Passive_Momentum(_UI)`; `Arcana_Passive_EyeOfTheStorm(_UI)`; `Interrupt_Arcana_Aspect_FoolsLuck`; `Arcana_Passive_TwinkleToes_1`–`_20`; `Arcana_Passive_Weightless_5`–`_12` (regenerated as the four ranks); True Strike leaves the level-1 list | 30, 50 |
+| **Kept, text only** | Gale Burst (+ `_2`–`_6`), Wind Blast (+ `_3`–`_6`), `Projectile_Arcana_Inner_Spell_GaleDeflection`, `Interrupt_Arcana_Inner_Reaction_GaleDeflection(_Return)`, `GALE_DEFLECT_MISSILES`, `GALE_DEFLECTION_READY`, `Arcana_Passive_GaleDeflection`, Flowing Strikes: Agility / Precision, Flowing Assault, Magic Strikes | 10, 30 |
+| **Kept, changed** | `Arcana_Passive_FlowingStrikeZephyr` → The Open Road; `ZEPHYR_STRIKE` + `Target_Arcana_Created_Spell_ZephyrStrike` (plain strike) — Gale Burst loses its free strike; Be the Leaf (INT); Flow State (+ variants, `FLOW_STATE*`: 3 turns, level 6); Ready: Gale Deflection (level 6, ally); Wind Whispers + `WIND_WHISPERS` (Advantage absorbed); `Interrupt_Arcana_Inner_Reaction_WindWhispers_Riposte`; Storm Fists (+ variants, `STORM_FISTS*`: vs unmarked, 3 turns); Untethered (+ `_6`, `FLY_UNTETHERED`, `Projectile_Arcana_Inner_Spell_Untethered_Fly`: AC folded in); `Rush_Arcana_Created_Aspect_LeapOfFaith` → a card at 10, once per Short Rest, `Rush_ForceTunnel` animation; Empty State (level 9); the Awakening: `Arcana_Passive_Aspect_Fool_Awakening`, `_I`–`_III`, `_Awakened_I`–`_III`, `ASPECT_AWAKENED_FOOL(_I–_III)`, `ASPECT_PROGRESS_FOOL_I–III` (goals 3/5/8), `FOOL_ZEPHYR_FREE` (reused by Tier I) | 10, 20, 30 |
+| **Removed** | Evasive Flow (+ `_5`, `_6`), `EVASIVE_FLOW`, `EVASIVE_FLOW_OPENING`; Thunderclap (+ `_6`), `THUNDERCLAP`, `Arcana_Passive_Thunderclap`; `Arcana_Passive_Momentum(_UI)`; `Arcana_Passive_EyeOfTheStorm(_UI)`; `Interrupt_Arcana_Inner_Reaction_FoolsLuck`; `Arcana_Passive_TwinkleToes_1`–`_20`; `Arcana_Passive_Weightless_5`–`_12` (regenerated as the four ranks); True Strike leaves the level-1 list | 30, 50 |
 | **New** | Windswept status (+ the Open Path pair of P6); the Rush twin of Zephyr Strike (P2); Storm's second-Rush status and card; Gale / Storm / Hurricane rank passives; Aeolus' Bag (container, Boreas, Notus, Eurus; Hurricane two-wind variants); six Tailwind / Headwind statuses; the bag-open status; The Calm; Where the Winds Meet (+ its explosion); Weightless ranks 1 / 4 / 8 / 12 (generator) | 10, 20, 30, 40 |
 | **Untouched** | `MAG_THUNDER_REVERBERATION` (a vanilla-named entry; only Thunderclap used it — checked in stage 4 that nothing else does), `GALE_DEFLECTION_USED_TECH`, `INTERRUPT_GALE_DEFLECT_MISSILES_HIT` (technical; names hidden in 40) | — |
 | **Osiris** | `ARCANA_Aspect_Fool.txt` rewritten: marks from hits (hers; allies' at Tier II), the count of marks released (opening, sweeps, The Calm), the sweep at her turn start, X for the bag, The Calm's gusts, the capstone's no-wind check | 20 (`22_goal_fool.txt`) |
@@ -830,14 +830,14 @@ the capstone (D), the Awakening (E), the kept cards (F). The Owner approves them
 `ARCANA_WINDSWEPT` (2 ticks on her turn ends, `TickingWithSource`), the Open Path as an `EnableCondition` on the
 mod copy of `Interrupt_AttackOfOpportunity` (P6 plan B, WB49), `Arcana_Passive_Windswept_Touch` (marks on damage
 dealt, P7, WB49), The Open Road
-(texts, True Strike out of its condition, grants both Zephyr statuses), `Rush_Arcana_Created_ZephyrRush` +
+(texts, True Strike out of its condition, grants both Zephyr statuses), `Rush_Arcana_Created_Spell_ZephyrRush` +
 `ARCANA_ZEPHYR_RUSH`, the strike's Gale push, Gale Burst and Wind Blast marking on a failed save (Gale Burst's free
 strike out). Left for later tasks: the two hidden passives join level 1 in `50_structure.pl` (0.7); the Rush's card
 family line (`DB_ARCANA_CardFamily`) goes in the goal draft (0.4); Weaver Hand save spells don't mark (shortcut, P7).
 
 ### Task 0.4 · the bag, the winds, The Calm, the Awakening — `20_bag_awakening.patch` + `22_goal_fool.txt` + `lua/CardDB.patch` (done 2026-10-17; dry run with 10 clean: 24 new entries, 10 fields, 2 removals, 42 strings)
 
-- **Stats:** the bag as a container (`Shout_Arcana_Created_AeolusBag` + Boreas / Notus / Eurus and the three Hurricane
+- **Stats:** the bag as a container (`Shout_Arcana_Created_Gen_AeolusBag` + Boreas / Notus / Eurus and the three Hurricane
   pairs, gated by the rank passives), The Calm (action, once per combat, only with `ARCANA_BAG_OPEN`), `ARCANA_BAG_READY`
   / `ARCANA_BAG_OPEN`, three wind auras (vanilla `AURA_OF_PROTECTION` pattern, 30 m) with six Tailwind / Headwind
   statuses, five `ARCANA_CALM_GUST_<R>` (1d8 per gust to level 6, 2d6 from 7 via vanilla `CharacterLevelGreaterThan`),
@@ -861,7 +861,7 @@ family line (`DB_ARCANA_CardFamily`) goes in the goal draft (0.4); Weaver Hand s
 
 - **Ranks:** `Arcana_Passive_AeolusBag` (hidden, level 2), `Arcana_Passive_Zephyr_Gale` / `_Storm` / `_Hurricane`
   (visible, 4 / 8 / 12); Storm grants `ARCANA_STORM_RUSH` on a Rush hit, which unlocks the free 9 m
-  `Rush_Arcana_Created_ZephyrRush_Storm` (it removes the status when cast).
+  `Rush_Arcana_Created_Spell_ZephyrRush_Storm` (it removes the status when cast).
 - **Weightless:** four hand-written ranks (`Arcana_Passive_Weightless_1/4/8/12`; `_12` replaced in place); 12 Twinkle
   Toes and 4 old Weightless entries removed. No generator: four rows.
 - **Cards:** Flow State 3 turns at every slot (variants set one by one; `FLOW_STATE_3`–`_6` removed); Wind Whispers
@@ -869,9 +869,9 @@ family line (`DB_ARCANA_CardFamily`) goes in the goal draft (0.4); Weaver Hand s
   3 turns, variants set; Untethered +2 AC in `FLY_UNTETHERED` (Eye of the Storm removed); Evasive Flow, Thunderclap,
   Momentum removed; Leap of Faith once per Short Rest, no slot, Force Tunnel animation (VFX still the inherited
   ones — P5 picks wind effects); Gale Deflection reaches an ally within 3 m (vanilla Protection interrupt pattern);
-  Be the Leaf with Intelligence. `Interrupt_Arcana_Aspect_FoolsLuck` went in 20, not here.
+  Be the Leaf with Intelligence. `Interrupt_Arcana_Inner_Reaction_FoolsLuck` went in 20, not here.
 - **Patch 10 corrected:** Gale Burst `_3`–`_6` carry the mark too (the generator keeps their own `SpellSuccess`).
-- **Apply order:** each patch repeats the `@loca` keys it borrows; 30 alone needs `Rush_Arcana_Created_ZephyrRush`
+- **Apply order:** each patch repeats the `@loca` keys it borrows; 30 alone needs `Rush_Arcana_Created_Spell_ZephyrRush`
   from 10 (applied in stage 2) — dry run them in order.
 - **Texts:** `00_texts.md` §H — the rank passives' texts and two small wordings, for the Owner to check (gate addendum).
 
@@ -921,7 +921,7 @@ standalone Target spells, 76 carry `CastTextEvent` and 74 `SpellAnimation`; the 
 were the four standalone probes. The same gap was in the build: Aeolus' Bag (and its six winds by `using`), The Calm,
 and the capstone (its parent, the grenade `Projectile_VacuumBulb`, has no `CastTextEvent`). Probe: Rush passed in game
 because `Rush_SpringAttack` gives both. **Fix:** each spell copies the cast block of a working one — Target from
-`Target_Arcana_Card_Spell_Command`, Shout from `Shout_Arcana_Card_Spell_FlowState` (fields it already had are kept) —
+`Target_Arcana_Drawn_Gen_Command`, Shout from `Shout_Arcana_Drawn_Spell_FlowState` (fields it already had are kept) —
 and the two projectiles inherit vanilla `Projectile_Fireball` (a cast point projectile) instead of the grenade.
 **Guard:** new `82_Automation/stats/check_castable.pl <patch…>` resolves each new spell's `using` chain (patch, mod,
 vanilla) and fails when `SpellAnimation` or `CastTextEvent` is missing (explosions named `*Inner` / `*_Explosion` are

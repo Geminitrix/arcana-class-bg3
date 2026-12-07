@@ -49,15 +49,24 @@ C.GLOW_BOOST = "UnlockSpellVariant(SpellId('%s'),ModifyIconGlow(),ModifyTooltipD
 -- Applied while in combat; carries the slot->Thread conversion. Never granted on console.
 C.WEAVING_STATUS = "ARCANA_WEAVING"
 
-C.CATEGORY_ORDER = { "Card", "Passive", "Created", "Util", "Ability", "Reaction" }
-C.PREFIX = {
-    Card = "Arcana_Card_Spell_",
-    Passive = "Arcana_Card_Passive_",
-    Created = "Arcana_Created_",
-    Util = "Arcana_Util_",
-    Ability = "Arcana_Card_Ability_",
-    -- Reaction spells are never touched by the deck; the category exists so they can be told apart.
-    Reaction = "Arcana_Reaction_",
+-- Taxonomy v2 (ARC-0037, OR-59): <Type>_Arcana_<Origin>_<Kind>_<Name>[_N]. The category comes from the
+-- origin and, for deck cards, the kind. Inner (interrupts, helpers, summon spells) and Equip are not cards: nil.
+C.DRAWN_KIND = {
+    Spell = "Card",        -- a deck card
+    Gen = "Card",          -- a deck card whose options are its container children (Command, Weave Surge)
+    Passive = "Passive",   -- a Ready card that turns on a combat effect
+    Reaction = "Passive",  -- a Ready card that arms a reaction
+}
+C.ORIGIN_CATEGORY = { Created = "Created", Util = "Util" }
+
+-- Debug tools sit outside the grid (<Type>_DEBUG_<Name>). Only the deck-test ones need a category, so the
+-- keyword tests still draw them; every other debug tool is nil (never locked, usable in combat).
+C.DEBUG_CATEGORY = {
+    Shout_DEBUG_Fated = "Card",
+    Shout_DEBUG_Fleeting = "Card",
+    Shout_DEBUG_Unique = "Card",
+    Shout_DEBUG_Tangler = "Card",
+    Shout_DEBUG_Tangle = "Created",
 }
 
 -- Categories that live in the deck and get lock/glow boosts.
@@ -70,6 +79,6 @@ C.DECK_CATEGORIES = { Card = true, Passive = true, WeaponAction = true }
 -- multiclass or a feat.
 C.WEAPON_ACTION_FLAG = "IsDefaultWeaponAction"
 
-C.REWEAVE_TOKEN = "Shout_Arcana_Created_Reweave"
+C.REWEAVE_TOKEN = "Shout_Arcana_Created_Spell_Reweave"
 
 return C
