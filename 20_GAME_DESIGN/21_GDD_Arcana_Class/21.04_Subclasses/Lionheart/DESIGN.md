@@ -1,7 +1,7 @@
 ---
 id: 21.04/Lionheart/DESIGN
 owner: Lead Class Designer
-state: design written (work flow stage 3) — Owner review pending; balance pass pending (every *(25)* value); not built
+state: design approved by the Owner (2026-12-07, LH1–LH78); balance pass pending (every *(25)* value); not built
 reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6)
 ---
 

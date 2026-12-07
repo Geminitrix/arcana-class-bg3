@@ -6,7 +6,7 @@ epic: EPIC_Rework_Subclasses
 subclass: lionheart
 status: in_review
 owner: Lead Class Designer
-implementation: owner
+implementation: claude
 priority: must
 value: 5
 effort: 4
@@ -77,3 +77,4 @@ ProgressionDescription still reads *Titan*. They are synced to `51` and wait for
 - 2026-10-17 — ARC-0027 (Producer, phase D): stage 3 — design written and propagated; waiting for the Owner's design review, then the balance pass.
 - 2026-12-07 — Owner review started (Claude Desktop): level map v2 LH77 (option A — every level carries something, the forms' ranks at 4 and 8, The Garland I at 2), propagated to DESIGN §5.1/§6/§7.3/§9, 21.03, 23.02, 26.01, 05.02. Next: the remaining review questions, then the balance pass; the Owner wants the Stats entries in a separate file to paste while the Toolkit is unavailable.
 - 2026-12-07 — LH78: card levels (highest slot on arrival) and upcast option A (Lion +1 die, Maiden more control; a slot never pays Courage), propagated.
+- 2026-12-07 — **The Owner approved the design** (stage 3, LH1–LH78); next: the balance pass (25, 22.05), then the ids for review. **Owner: no separate file — Claude writes the Stats straight into the mod** (implementation: owner → claude; each write still needs `[fechado] ARC-0009`, OR-11; a step outside the usual Toolkit flow, logged per OR-3).
