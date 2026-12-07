@@ -504,7 +504,7 @@ Every goal follows this layout. `80_TOOLS_AND_PIPELINE/82_Automation/check_osiri
 ### 13.1 The file
 
 - Name `ARCANA_<Area>_<Feature>.txt` (E). Area: `Aspect`, `Spell`, `Status`, `Passive`, or the subclass system
-  (`Deceiver`, `Kingmaker`, `Resonant`, `CardFamilies`, `PreCombatBuffs`).
+  (`Deceiver`, `Kingmaker`, `Resonant`, `CardFamilies`).
 - ASCII only, CRLF line endings only, no tabs (E) — the Story Editor's own format.
 - The skeleton of §2, exactly (E).
 
@@ -608,4 +608,4 @@ Change the generator, then regenerate; never edit the output by hand. The genera
 | `ARCANA_Deceiver_TheVeil` · `_Doubt` · `_Splinter` · `_SplinterOnCommand` · `_SeedOfDoubt` · `_Veilstep` · `_TwiceTold` · `_GrandDeception` · `_MirroredSpell` · `_Faceless` | the Veilwalker, one goal per feature (DV36): the Doubles, the Doubt counter, the Splinter, Splinter on Command, the Seed, Veilstep and Twice-Told: Veilstep (swap with the Double), Grand Deception, Mirrored Spell, Faceless: Copy; its Aspect is `ARCANA_Aspect_HighPriestess` (the Stats ids keep *Empress*, OR-10) |
 | `ARCANA_Resonant_Overload` · `_Grudge` · `_SharedHeart` | the Resonant's Overload meter, Anger's grudge, Shared Heart |
 | `ARCANA_Status_Hemorrhage` | the Eternal's Hemorrhage bank |
-| `ARCANA_PreCombatBuffs` · `ARCANA_CardFamilies` | buffs that cannot enter a fight; the card-variant table |
+| `ARCANA_CardFamilies` | the card-variant table |

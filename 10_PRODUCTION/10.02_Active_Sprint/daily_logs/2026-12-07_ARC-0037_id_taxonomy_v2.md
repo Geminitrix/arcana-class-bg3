@@ -31,3 +31,5 @@ into the fight as the Owner described: question to the Owner. Two generator test
 **Untethered answered (later, 2026-12-07):** the Owner chose to back up and remove `ARCANA_PreCombatBuffs`. Its table held
 only `FLY_UNTETHERED`, and the status already lasts until the end of the next fight, so the flight carries into it (WB68,
 QA_ARC-0037 A.8). The removal waits for a `[fechado] ARC-0037` message (the gate blocked even the backup copy).
+Done the same day under `[fechado] ARC-0037`: backup (identical) in `94_Safety_Backups/ARC-0037_PreCombatBuffs_2026-12-07`,
+goal removed, 51 synced, `check_osiris` 33 goals with 0 errors.

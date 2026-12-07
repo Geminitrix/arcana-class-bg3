@@ -261,7 +261,8 @@ the character used the base game's **Portent** on an enemy's roll. The interrupt
 
 The `StatusEvent` enum (`Data/Editor/Config/Stats/Enumerations.xml`) has `OnCombatEnded` but no
 `OnCombatStarted`, so `RemoveEvents` cannot drop a status when a fight begins. Do it in Osiris on
-`EnteredCombat` instead, which also works on console. See `ARCANA_PreCombatBuffs.txt`.
+`EnteredCombat` instead, which also works on console (the removed `ARCANA_PreCombatBuffs` did it; backup in
+`90_ARCHIVE/94_Safety_Backups/ARC-0037_PreCombatBuffs_2026-12-07`).
 
 ### Schema-valid ≠ works
 

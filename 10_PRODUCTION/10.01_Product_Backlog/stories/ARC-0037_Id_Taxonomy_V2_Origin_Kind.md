@@ -156,6 +156,9 @@ The `.txt` and `.stats` copies hold the same entries (1186; checked 2026-12-07).
 - 2026-12-07 — **Owner: back up and remove `ARCANA_PreCombatBuffs`** (its table held only `FLY_UNTETHERED`; the status already
   ends with the fight, so the flight carries into it, WB68). Waits for a `[fechado] ARC-0037` message: backup to
   `94_Safety_Backups`, delete the goal, sync 51; `OSIRIS.md` and `KHONSU.md` drop the pointer.
+- 2026-12-07 — **Done** under `[fechado] ARC-0037`: goal backed up (identical copy in
+  `94_Safety_Backups/ARC-0037_PreCombatBuffs_2026-12-07`) and removed; 51 synced (that file only); `check_osiris` 33 goals,
+  0 errors; `OSIRIS.md` and `KHONSU.md` updated. The Story compile in A.1 covers it.
 
 ## Appendix — rename table (roots; `_2`…`_6` variants follow)
 
