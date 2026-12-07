@@ -1,0 +1,233 @@
+file	old	new	rule	flag	lists	prog	stats	osi	lua	khn
+Spell_Projectile.txt	Projectile_Arcana_Card_Spell_SeedOfDoubt	Projectile_Arcana_Drawn_Spell_SeedOfDoubt	deck card		1	0	18	12	5	0
+Spell_Projectile.txt	Projectile_Arcana_Util_DEBUG_SeedOfDoubt	Projectile_Arcana_Inner_Spell_DEBUG_SeedOfDoubt	debug tool	debug	0	0	1	0	0	0
+Spell_Projectile.txt	Projectile_Arcana_Created_TwiceTold_SeedOfDoubt	Projectile_Arcana_Created_Spell_TwiceTold_SeedOfDoubt	option of Target_Arcana_Created_TwiceTold		0	0	14	10	3	0
+Spell_Projectile.txt	Projectile_Arcana_Veilstep_Explosion	Projectile_Arcana_Inner_Spell_Veilstep_Explosion	helper / sub-spell		0	0	12	0	1	0
+Spell_Projectile.txt	Projectile_Arcana_TwiceTold_Veilstep_Explosion	Projectile_Arcana_Inner_Spell_TwiceTold_Veilstep_Explosion	helper / sub-spell		0	0	13	0	0	0
+Spell_Projectile.txt	Projectile_Arcana_Splinter_Explosion	Projectile_Arcana_Inner_Spell_Splinter_Explosion	helper / sub-spell		0	0	2	3	0	0
+Spell_Projectile.txt	Projectile_Arcana_Double_ReflectedSeed	Projectile_Arcana_Inner_Spell_Double_ReflectedSeed	summon spell		0	0	9	0	0	0
+Spell_Projectile.txt	Projectile_Arcana_Card_Spell_Starcall	Projectile_Arcana_Drawn_Spell_Starcall	deck card		1	0	17	12	0	0
+Spell_Projectile.txt	Projectile_DEBUG_Starcall	Projectile_Arcana_Inner_Spell_DEBUG_Starcall	debug tool	debug	0	0	1	0	0	0
+Spell_Projectile.txt	Projectile_Arcana_Reaction_GaleDeflection	Projectile_Arcana_Inner_Spell_GaleDeflection	reaction helper (not an interrupt)		0	0	2	0	0	0
+Spell_Projectile.txt	Projectile_Arcana_Card_Ability_Fly_Untethered	Projectile_Arcana_Inner_Spell_Untethered_Fly	flight granted by the status		0	0	2	2	1	0
+Spell_Projectile.txt	Projectile_Arcana_Card_Spell_SpokeOfTheWheel	Projectile_Arcana_Drawn_Spell_SpokeOfTheWheel	deck card		1	0	1	2	0	0
+Spell_Projectile.txt	Projectile_Arcana_Equip_Moonstone	Projectile_Arcana_Equip_Spell_Moonstone	item spell: Equip stays outside the four origins, gains the kind word		0	0	2	0	0	0
+Spell_Rush.txt	Rush_Arcana_Created_ZephyrRush	Rush_Arcana_Created_Spell_ZephyrRush	created card		0	0	11	4	3	0
+Spell_Rush.txt	Rush_Arcana_Created_ZephyrRush_Storm	Rush_Arcana_Created_Spell_ZephyrRush_Storm	created card		0	0	4	2	1	0
+Spell_Shout.txt	Shout_Arcana_Card_Passive_Compassion	Shout_Arcana_Drawn_Reaction_Compassion	Ready card arms a reaction		1	0	10	8	4	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_DEBUG_Fated	Shout_Arcana_Drawn_Spell_DEBUG_Fated	deck card		1	0	16	12	5	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_DEBUG_Fleeting	Shout_Arcana_Drawn_Spell_DEBUG_Fleeting	deck card		1	0	16	12	2	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_DEBUG_Tangler	Shout_Arcana_Drawn_Spell_DEBUG_Tangler	deck card		1	0	16	12	3	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_DEBUG_Unique	Shout_Arcana_Drawn_Spell_DEBUG_Unique	deck card		1	0	16	12	2	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_SharedHeart	Shout_Arcana_Drawn_Spell_SharedHeart	deck card		1	0	4	4	3	0
+Spell_Shout.txt	Shout_Arcana_Created_Tangle_DEBUG	Shout_Arcana_Created_Spell_DEBUG_Tangle	created card		1	0	1	2	4	0
+Spell_Shout.txt	Shout_DEBUG_LongRest	Shout_Arcana_Inner_Spell_DEBUG_LongRest	debug tool	debug	0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_ProduceFlame	Shout_Arcana_Util_Spell_ProduceFlame	utility		1	0	1	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_ArcaneRecovery	Shout_Arcana_Util_Spell_ArcaneRecovery	utility		1	0	1	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_ComprehendArt	Shout_Arcana_Util_Spell_ComprehendArt	utility		1	0	16	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_ComprehendHistory	Shout_Arcana_Util_Spell_ComprehendHistory	utility		1	0	16	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_ComprehendMedicine	Shout_Arcana_Util_Spell_ComprehendMedicine	utility		1	0	16	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_ComprehendMind	Shout_Arcana_Util_Spell_ComprehendMind	utility		1	0	16	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_ComprehendNature	Shout_Arcana_Util_Spell_ComprehendNature	utility		1	0	16	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_ComprehendSupernatural	Shout_Arcana_Util_Spell_ComprehendSupernatural	utility		1	0	16	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_ThirdEye	Shout_Arcana_Util_Spell_ThirdEye	utility		1	0	1	0	0	0
+Spell_Shout.txt	Shout_Arcana_Created_Reweave	Shout_Arcana_Created_Spell_Reweave	created card		1	0	1	2	2	0
+Spell_Shout.txt	Shout_Arcana_Util_ComprehendMistery	Shout_Arcana_Util_Spell_ComprehendMystery	utility		0	0	16	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_ComprehendRobbery	Shout_Arcana_Util_Spell_ComprehendRobbery	utility		0	0	16	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless	Shout_Arcana_Util_Group_Faceless	utility organiser = Group		1	0	133	0	4	1
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Dragonborn_Female	Shout_Arcana_Util_Spell_Faceless_Dragonborn_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Dragonborn_Male	Shout_Arcana_Util_Spell_Faceless_Dragonborn_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Drow_Female	Shout_Arcana_Util_Spell_Faceless_Drow_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Drow_Male	Shout_Arcana_Util_Spell_Faceless_Drow_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Drow_Strong_Female	Shout_Arcana_Util_Spell_Faceless_Drow_Strong_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Drow_Strong_Male	Shout_Arcana_Util_Spell_Faceless_Drow_Strong_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Dwarf_Female	Shout_Arcana_Util_Spell_Faceless_Dwarf_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Dwarf_Male	Shout_Arcana_Util_Spell_Faceless_Dwarf_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Elf_Female	Shout_Arcana_Util_Spell_Faceless_Elf_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Elf_Male	Shout_Arcana_Util_Spell_Faceless_Elf_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	1	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Elf_Strong_Female	Shout_Arcana_Util_Spell_Faceless_Elf_Strong_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Elf_Strong_Male	Shout_Arcana_Util_Spell_Faceless_Elf_Strong_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Githyanki_Female	Shout_Arcana_Util_Spell_Faceless_Githyanki_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Githyanki_Male	Shout_Arcana_Util_Spell_Faceless_Githyanki_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Gnome_Female	Shout_Arcana_Util_Spell_Faceless_Gnome_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Gnome_Male	Shout_Arcana_Util_Spell_Faceless_Gnome_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_HalfElf_Female	Shout_Arcana_Util_Spell_Faceless_HalfElf_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_HalfElf_Male	Shout_Arcana_Util_Spell_Faceless_HalfElf_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_HalfElf_Strong_Female	Shout_Arcana_Util_Spell_Faceless_HalfElf_Strong_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_HalfElf_Strong_Male	Shout_Arcana_Util_Spell_Faceless_HalfElf_Strong_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_HalfOrc_Female	Shout_Arcana_Util_Spell_Faceless_HalfOrc_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_HalfOrc_Male	Shout_Arcana_Util_Spell_Faceless_HalfOrc_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Halfling_Female	Shout_Arcana_Util_Spell_Faceless_Halfling_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Halfling_Male	Shout_Arcana_Util_Spell_Faceless_Halfling_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Human_Female	Shout_Arcana_Util_Spell_Faceless_Human_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Human_Male	Shout_Arcana_Util_Spell_Faceless_Human_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Human_Strong_Female	Shout_Arcana_Util_Spell_Faceless_Human_Strong_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Human_Strong_Male	Shout_Arcana_Util_Spell_Faceless_Human_Strong_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Tiefling_Female	Shout_Arcana_Util_Spell_Faceless_Tiefling_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Tiefling_Male	Shout_Arcana_Util_Spell_Faceless_Tiefling_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Tiefling_Strong_Female	Shout_Arcana_Util_Spell_Faceless_Tiefling_Strong_Female	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Tiefling_Strong_Male	Shout_Arcana_Util_Spell_Faceless_Tiefling_Strong_Male	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	0	0	0
+Spell_Shout.txt	Shout_Arcana_Util_Faceless_Cancel	Shout_Arcana_Util_Spell_Faceless_Cancel	utility		0	0	34	0	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Passive_MirroredSelf	Shout_Arcana_Drawn_Passive_MirroredSelf	Ready card turns on an effect		1	0	7	6	0	0
+Spell_Shout.txt	Shout_Arcana_Created_Withdraw	Shout_Arcana_Created_Spell_Withdraw	created card		0	0	14	13	6	0
+Spell_Shout.txt	Shout_Arcana_Card_Passive_MirroredSpell	Shout_Arcana_Drawn_Passive_MirroredSpell	Ready card turns on an effect		1	0	7	6	3	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_GrandDeception	Shout_Arcana_Drawn_Spell_GrandDeception	deck card		1	0	4	7	2	0
+Spell_Shout.txt	Shout_Arcana_Created_TwiceTold_Withdraw	Shout_Arcana_Created_Spell_TwiceTold_Withdraw	created card	not-learned	0	0	1	7	2	0
+Spell_Shout.txt	Shout_Arcana_Double_Splinter	Shout_Arcana_Inner_Spell_Double_Splinter	summon spell		0	0	1	6	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Passive_LunarWisp	Shout_Arcana_Drawn_Passive_LunarWisp	Ready card turns on an effect		1	0	16	12	2	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_StarRadiance	Shout_Arcana_Drawn_Spell_StarRadiance	deck card		1	0	10	8	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_Wish	Shout_Arcana_Drawn_Spell_Wish	deck card		1	0	7	6	2	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_AstralFortitude	Shout_Arcana_Drawn_Spell_AstralFortitude	deck card		1	0	4	4	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_StellarGrace	Shout_Arcana_Drawn_Spell_StellarGrace	deck card		1	0	1	2	2	0
+Spell_Shout.txt	Shout_Arcana_Created_AeolusBag	Shout_Arcana_Created_Gen_AeolusBag	created container = Gen		1	0	25	29	2	0
+Spell_Shout.txt	Shout_Arcana_Created_AeolusBag_Boreas	Shout_Arcana_Created_Spell_AeolusBag_Boreas	option of Shout_Arcana_Created_AeolusBag		0	0	2	4	0	0
+Spell_Shout.txt	Shout_Arcana_Created_AeolusBag_BoreasNotus	Shout_Arcana_Created_Spell_AeolusBag_BoreasNotus	option of Shout_Arcana_Created_AeolusBag		0	0	2	5	0	0
+Spell_Shout.txt	Shout_Arcana_Created_AeolusBag_Eurus	Shout_Arcana_Created_Spell_AeolusBag_Eurus	option of Shout_Arcana_Created_AeolusBag		0	0	2	4	0	0
+Spell_Shout.txt	Shout_Arcana_Created_AeolusBag_EurusBoreas	Shout_Arcana_Created_Spell_AeolusBag_EurusBoreas	option of Shout_Arcana_Created_AeolusBag		0	0	2	5	0	0
+Spell_Shout.txt	Shout_Arcana_Created_AeolusBag_Notus	Shout_Arcana_Created_Spell_AeolusBag_Notus	option of Shout_Arcana_Created_AeolusBag		0	0	2	4	0	0
+Spell_Shout.txt	Shout_Arcana_Created_AeolusBag_NotusEurus	Shout_Arcana_Created_Spell_AeolusBag_NotusEurus	option of Shout_Arcana_Created_AeolusBag		0	0	2	5	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_FlowState	Shout_Arcana_Drawn_Spell_FlowState	deck card		1	0	13	10	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_WindWhispers	Shout_Arcana_Drawn_Spell_WindWhispers	deck card		1	0	10	8	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Passive_GaleDeflection	Shout_Arcana_Drawn_Reaction_GaleDeflection	Ready card arms a reaction		1	0	10	8	4	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_ZephyrTempest	Shout_Arcana_Drawn_Spell_ZephyrTempest	deck card		1	0	8	6	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Ability_Untethered	Shout_Arcana_Util_Spell_Untethered	Owner 2026-12-07: out of combat only	add Requirements !Combat	1	0	4	4	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_ZephyrTempestAlly	Shout_Arcana_Drawn_Spell_ZephyrTempestAlly	deck card		1	0	4	4	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_HowlOfTheDead	Shout_Arcana_Drawn_Spell_HowlOfTheDead	deck card		1	0	1	2	2	1
+Spell_Shout.txt	Shout_Arcana_Card_Passive_ImmortalBlood	Shout_Arcana_Drawn_Passive_ImmortalBlood	Ready card turns on an effect		1	0	13	10	2	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_Indestructible	Shout_Arcana_Drawn_Spell_Indestructible	deck card		1	0	13	10	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Passive_InescapableDestruction	Shout_Arcana_Drawn_Passive_InescapableDestruction	Ready card turns on an effect		1	0	13	10	2	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_BloodOffering	Shout_Arcana_Drawn_Spell_BloodOffering	deck card		1	0	11	9	1	0
+Spell_Shout.txt	Shout_DEBUG_BloodOffering	Shout_Arcana_Inner_Spell_DEBUG_BloodOffering	debug tool	debug	0	0	1	0	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Passive_InuredToUndeath	Shout_Arcana_Drawn_Passive_InuredToUndeath	Ready card turns on an effect		1	0	4	4	2	0
+Spell_Shout.txt	Shout_Arcana_Card_Passive_Unbroken	Shout_Arcana_Drawn_Passive_Unbroken	Ready card turns on an effect		1	0	7	6	2	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_DeathsAspect	Shout_Arcana_Drawn_Spell_DeathsAspect	deck card		1	0	7	6	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_Peripeteia	Shout_Arcana_Drawn_Spell_Peripeteia	deck card		1	0	10	8	0	0
+Spell_Shout.txt	Shout_Arcana_Card_Spell_TheWheelStops	Shout_Arcana_Drawn_Spell_TheWheelStops	deck card		1	0	1	2	0	0
+Spell_Shout.txt	Shout_Arcana_Created_Aspect_VeilLifts	Shout_Arcana_Created_Spell_Aspect_VeilLifts	created card		0	0	2	3	3	0
+Spell_Shout.txt	Shout_Arcana_Card_Passive_WhichOne	Shout_Arcana_Drawn_Reaction_WhichOne	Ready card arms a reaction		0	0	11	8	4	0
+Spell_Shout.txt	Shout_Arcana_Created_TheCalm	Shout_Arcana_Created_Spell_TheCalm	created card		0	0	2	3	3	0
+Spell_Shout.txt	Shout_Arcana_Created_Aspect_WishUponAStar	Shout_Arcana_Created_Spell_Aspect_WishUponAStar	created card		0	0	2	2	3	0
+Spell_Shout.txt	Shout_Arcana_Created_Aspect_TwoCups	Shout_Arcana_Created_Spell_Aspect_TwoCups	created card		0	0	2	2	4	0
+Spell_Shout.txt	Shout_Arcana_Created_RotaFortunae	Shout_Arcana_Created_Spell_RotaFortunae	created card		0	0	4	2	0	0
+Spell_Shout.txt	Shout_Arcana_Created_Foreseen	Shout_Arcana_Created_Spell_Foreseen	created card		0	0	2	2	0	0
+Spell_Target.txt	Target_DEBUG_IncreaseHP	Target_Arcana_Inner_Spell_DEBUG_IncreaseHP	debug tool	debug	0	0	8	0	0	0
+Spell_Target.txt	Target_DEBUG_HealHP	Target_Arcana_Inner_Spell_DEBUG_HealHP	debug tool	debug	0	0	2	0	0	0
+Spell_Target.txt	Target_DEBUG_ApplyFeeling	Target_Arcana_Inner_Spell_DEBUG_ApplyFeeling	debug tool	debug	0	0	1	0	0	0
+Spell_Target.txt	Target_Arcana_Util_DEBUG_AddDoubt	Target_Arcana_Inner_Spell_DEBUG_AddDoubt	debug tool	debug	1	0	1	0	0	0
+Spell_Target.txt	Target_DEBUG_InfiniteSpells	Target_Arcana_Inner_Spell_DEBUG_InfiniteSpells	debug tool	debug	0	0	3	0	0	0
+Spell_Target.txt	Target_DEBUG_InfiniteSpells_Reverse	Target_Arcana_Inner_Spell_DEBUG_InfiniteSpells_Reverse	debug tool	debug	0	0	1	0	0	0
+Spell_Target.txt	Target_DEBUG_Invisibility	Target_Arcana_Inner_Spell_DEBUG_Invisibility	debug tool	debug	0	0	1	0	0	0
+Spell_Target.txt	Target_DEBUG_Kill	Target_Arcana_Inner_Spell_DEBUG_Kill	debug tool	debug	0	0	2	0	0	0
+Spell_Target.txt	Target_DEBUG_RemoveCourt	Target_Arcana_Inner_Spell_DEBUG_RemoveCourt	debug tool	debug	0	0	1	0	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_BladeWard	Target_Arcana_Drawn_Spell_BladeWard	deck card		1	0	1	2	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Enlarge	Target_Arcana_Drawn_Spell_Enlarge	deck card		1	0	1	2	0	0
+Spell_Target.txt	Target_Arcana_Util_MageHand	Target_Arcana_Util_Spell_MageHand	utility		1	0	1	0	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_ChillTouch	Target_Arcana_Drawn_Spell_ChillTouch	deck card		1	0	16	12	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Command	Target_Arcana_Drawn_Gen_Command	card container = Gen		1	0	43	12	0	0
+Spell_Target.txt	Target_Arcana_Created_Command_Halt	Target_Arcana_Created_Spell_Command_Halt	option of Target_Arcana_Card_Spell_Command		0	0	26	12	0	0
+Spell_Target.txt	Target_Arcana_Created_Command_Approach	Target_Arcana_Created_Spell_Command_Approach	option of Target_Arcana_Card_Spell_Command		0	0	22	12	0	0
+Spell_Target.txt	Target_Arcana_Created_Command_Drop	Target_Arcana_Created_Spell_Command_Drop	option of Target_Arcana_Card_Spell_Command		0	0	22	12	0	0
+Spell_Target.txt	Target_Arcana_Created_Command_Flee	Target_Arcana_Created_Spell_Command_Flee	option of Target_Arcana_Card_Spell_Command		0	0	22	12	0	0
+Spell_Target.txt	Target_Arcana_Created_Command_Grovel	Target_Arcana_Created_Spell_Command_Grovel	option of Target_Arcana_Card_Spell_Command		0	0	22	12	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_ShockingGrasp	Target_Arcana_Drawn_Spell_ShockingGrasp	deck card		1	0	16	12	0	0
+Spell_Target.txt	Target_Arcana_Util_Guidance	Target_Arcana_Util_Spell_Guidance	utility		1	0	16	0	0	0
+Spell_Target.txt	Target_Arcana_Util_SealWounds	Target_Arcana_Util_Spell_SealWounds	utility		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_ArcaneLock	Target_Arcana_Util_Spell_ArcaneLock	utility		1	0	1	0	0	0
+Spell_Target.txt	Target_Arcana_Util_ArcaneUnlock	Target_Arcana_Util_Spell_ArcaneUnlock	utility		1	0	1	0	0	0
+Spell_Target.txt	Target_Arcana_Util_DispelMagic	Target_Arcana_Util_Spell_DispelMagic	utility		1	0	1	0	0	0
+Spell_Target.txt	Target_Arcana_Util_ThirdEyeProjection	Target_Arcana_Util_Spell_ThirdEyeProjection	utility		1	0	1	0	0	0
+Spell_Target.txt	Target_Arcana_Util_ArcaneFamiliar_Cat	Target_Arcana_Util_Spell_ArcaneFamiliar_Cat	utility		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_ArcaneFamiliar_Crab	Target_Arcana_Util_Spell_ArcaneFamiliar_Crab	utility		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_ArcaneFamiliar_Dog	Target_Arcana_Util_Spell_ArcaneFamiliar_Dog	utility		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_ArcaneFamiliar_Frog	Target_Arcana_Util_Spell_ArcaneFamiliar_Frog	utility		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_ArcaneFamiliar_Rat	Target_Arcana_Util_Spell_ArcaneFamiliar_Rat	utility		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_ArcaneFamiliar_Raven	Target_Arcana_Util_Spell_ArcaneFamiliar_Raven	utility		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_ArcaneFamiliar_Spider	Target_Arcana_Util_Spell_ArcaneFamiliar_Spider	utility		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_EmotionalContagion	Target_Arcana_Drawn_Spell_EmotionalContagion	deck card		1	0	10	8	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Heartstring	Target_Arcana_Drawn_Spell_Heartstring	deck card		1	0	1	2	3	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Temper	Target_Arcana_Drawn_Spell_Temper	deck card		1	0	1	2	3	0
+Spell_Target.txt	Target_Arcana_Card_Spell_WeaveSurge	Target_Arcana_Drawn_Gen_WeaveSurge	card container = Gen		1	0	64	12	7	0
+Spell_Target.txt	Target_Arcana_Created_EmotionalOverload	Target_Arcana_Created_Spell_EmotionalOverload	created card		1	0	22	12	5	0
+Spell_Target.txt	Target_Arcana_Card_Spell_MaliciousWhispers	Target_Arcana_Drawn_Spell_MaliciousWhispers	deck card		1	0	1	2	2	1
+Spell_Target.txt	Target_Arcana_Util_Faceless_Copy	Target_Arcana_Util_Spell_Faceless_Copy	grouped by Shout_Arcana_Util_Faceless (keeps its name)		0	0	2	1	1	0
+Spell_Target.txt	Target_Arcana_Card_Spell_SplinterOnCommand	Target_Arcana_Drawn_Spell_SplinterOnCommand	deck card		1	0	1	3	2	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Eidolon	Target_Arcana_Drawn_Spell_Eidolon	deck card		1	0	16	12	0	0
+Spell_Target.txt	Target_Arcana_Util_Friends	Target_Arcana_Util_Spell_Friends	utility		1	0	17	0	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_VeiledPrison	Target_Arcana_Drawn_Spell_VeiledPrison	deck card		1	0	13	10	2	0
+Spell_Target.txt	Target_Arcana_Card_Spell_BindingFalsehood	Target_Arcana_Drawn_Spell_BindingFalsehood	deck card		1	0	14	10	2	0
+Spell_Target.txt	Target_Arcana_Created_TwiceTold_BindingFalsehood	Target_Arcana_Created_Spell_TwiceTold_BindingFalsehood	option of Target_Arcana_Created_TwiceTold		0	0	14	10	3	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Veilstep	Target_Arcana_Drawn_Spell_Veilstep	deck card		1	0	12	10	8	0
+Spell_Target.txt	Target_Arcana_Created_TwiceTold_Veilstep	Target_Arcana_Created_Spell_TwiceTold_Veilstep	option of Target_Arcana_Created_TwiceTold		0	0	15	13	6	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Marionette	Target_Arcana_Drawn_Spell_Marionette	deck card		1	0	4	4	2	0
+Spell_Target.txt	Target_Arcana_Created_TwiceTold	Target_Arcana_Created_Gen_TwiceTold	created container = Gen		1	0	33	25	12	0
+Spell_Target.txt	Target_Arcana_Double_ReflectedFalsehood	Target_Arcana_Inner_Spell_Double_ReflectedFalsehood	summon spell		0	0	9	0	0	0
+Spell_Target.txt	Target_Arcana_Double_Unveil	Target_Arcana_Inner_Spell_Double_Unveil	summon spell		0	0	1	0	1	0
+Spell_Target.txt	Target_Arcana_Card_Spell_AstralInfusion	Target_Arcana_Drawn_Spell_AstralInfusion	deck card		1	0	17	12	0	0
+Spell_Target.txt	Target_DEBUG_AstralInfusion	Target_Arcana_Inner_Spell_DEBUG_AstralInfusion	debug tool	debug	0	0	1	0	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_LunarAegis	Target_Arcana_Drawn_Spell_LunarAegis	deck card		1	0	13	10	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_SolarPurge	Target_Arcana_Drawn_Spell_SolarPurge	deck card		1	0	13	10	2	0
+Spell_Target.txt	Target_Arcana_Card_Spell_LucentSingularity	Target_Arcana_Drawn_Spell_LucentSingularity	deck card		1	0	10	8	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_MoonGravity	Target_Arcana_Drawn_Spell_MoonGravity	deck card		1	0	7	6	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Equinox	Target_Arcana_Drawn_Spell_Equinox	deck card		1	0	4	4	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_SolarFlare	Target_Arcana_Drawn_Spell_SolarFlare	deck card		1	0	1	2	1	0
+Spell_Target.txt	Target_Arcana_Card_Spell_GaleBurst	Target_Arcana_Drawn_Spell_GaleBurst	deck card		1	0	16	12	0	0
+Spell_Target.txt	Target_Arcana_Created_UnleashedWinds	Target_Arcana_Created_Spell_UnleashedWinds	created card		1	0	1	2	0	0
+Spell_Target.txt	Target_Arcana_Created_ZephyrStrike	Target_Arcana_Created_Spell_ZephyrStrike	created card		0	0	4	2	3	0
+Spell_Target.txt	Target_Arcana_WindRiposte	Target_Arcana_Inner_Spell_WindRiposte	helper / sub-spell		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_DeadWhispers	Target_Arcana_Util_Spell_DeadWhispers	utility		1	0	1	0	0	1
+Spell_Target.txt	Target_Arcana_Card_Spell_BloodReaper	Target_Arcana_Drawn_Spell_BloodReaper	deck card		1	0	16	12	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Obliterate	Target_Arcana_Drawn_Spell_Obliterate	deck card		1	0	17	12	0	0
+Spell_Target.txt	Target_DEBUG_Obliterate	Target_Arcana_Inner_Spell_DEBUG_Obliterate	debug tool	debug	0	0	1	0	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Transfusion	Target_Arcana_Drawn_Spell_Transfusion	deck card		1	0	16	12	1	0
+Spell_Target.txt	Target_Arcana_Card_Spell_DeathsGrasp	Target_Arcana_Drawn_Spell_DeathsGrasp	deck card		1	0	13	10	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_DeathWard	Target_Arcana_Drawn_Spell_DeathWard	deck card		1	0	10	8	2	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Hemoplague	Target_Arcana_Drawn_Gen_Hemoplague	card container = Gen		1	0	21	6	2	0
+Spell_Target.txt	Target_Arcana_Created_Hemoplague_FilthFever	Target_Arcana_Created_Spell_Hemoplague_FilthFever	option of Target_Arcana_Card_Spell_Hemoplague		0	0	15	6	1	0
+Spell_Target.txt	Target_Arcana_Created_Hemoplague_BlindingSickness	Target_Arcana_Created_Spell_Hemoplague_BlindingSickness	option of Target_Arcana_Card_Spell_Hemoplague		0	0	10	6	1	0
+Spell_Target.txt	Target_Arcana_Created_Hemoplague_FleshRot	Target_Arcana_Created_Spell_Hemoplague_FleshRot	option of Target_Arcana_Card_Spell_Hemoplague		0	0	10	6	1	0
+Spell_Target.txt	Target_Arcana_Created_Hemoplague_Mindfire	Target_Arcana_Created_Spell_Hemoplague_Mindfire	option of Target_Arcana_Card_Spell_Hemoplague		0	0	10	6	1	0
+Spell_Target.txt	Target_Arcana_Created_Hemoplague_Seizure	Target_Arcana_Created_Spell_Hemoplague_Seizure	option of Target_Arcana_Card_Spell_Hemoplague		0	0	10	6	1	0
+Spell_Target.txt	Target_Arcana_Created_Hemoplague_SlimyDoom	Target_Arcana_Created_Spell_Hemoplague_SlimyDoom	option of Target_Arcana_Card_Spell_Hemoplague		0	0	10	6	1	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Hemorrhage	Target_Arcana_Drawn_Spell_Hemorrhage	deck card		1	0	1	2	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_RealmOfDeath	Target_Arcana_Drawn_Spell_RealmOfDeath	deck card		1	0	1	2	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_EmotionAnger	Target_Arcana_Created_Spell_WeaveSurge_Anger	option of Target_Arcana_Card_Spell_WeaveSurge		1	0	22	13	1	0
+Spell_Target.txt	Target_Arcana_Card_Spell_EmotionAnticipation	Target_Arcana_Created_Spell_WeaveSurge_Anticipation	option of Target_Arcana_Card_Spell_WeaveSurge		0	0	22	13	1	0
+Spell_Target.txt	Target_Arcana_Card_Spell_EmotionDisgust	Target_Arcana_Created_Spell_WeaveSurge_Disgust	option of Target_Arcana_Card_Spell_WeaveSurge		1	0	22	13	1	0
+Spell_Target.txt	Target_Arcana_Card_Spell_EmotionFear	Target_Arcana_Created_Spell_WeaveSurge_Fear	option of Target_Arcana_Card_Spell_WeaveSurge		0	0	22	13	1	0
+Spell_Target.txt	Target_Arcana_Card_Spell_EmotionJoy	Target_Arcana_Created_Spell_WeaveSurge_Joy	option of Target_Arcana_Card_Spell_WeaveSurge		0	0	22	13	2	0
+Spell_Target.txt	Target_Arcana_Card_Spell_EmotionSadness	Target_Arcana_Created_Spell_WeaveSurge_Sadness	option of Target_Arcana_Card_Spell_WeaveSurge		0	0	22	13	1	0
+Spell_Target.txt	Target_Arcana_Card_Spell_EmotionSurprise	Target_Arcana_Created_Spell_WeaveSurge_Surprise	option of Target_Arcana_Card_Spell_WeaveSurge		0	0	22	13	1	0
+Spell_Target.txt	Target_Arcana_Card_Spell_EmotionTrust	Target_Arcana_Created_Spell_WeaveSurge_Trust	option of Target_Arcana_Card_Spell_WeaveSurge		0	0	23	13	3	0
+Spell_Target.txt	Target_Arcana_Created_CompassionTrust	Target_Arcana_Created_Spell_CompassionTrust	created card		0	0	2	2	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_TurnTheSpoke	Target_Arcana_Drawn_Spell_TurnTheSpoke	deck card		1	0	5	2	0	0
+Spell_Target.txt	Target_Arcana_Util_ConveneTheCourt	Target_Arcana_Util_Group_ConveneTheCourt	utility organiser = Group		1	0	8	0	0	0
+Spell_Target.txt	Target_Arcana_Util_Court_KingsHand	Target_Arcana_Util_Spell_Court_KingsHand	grouped by Target_Arcana_Util_ConveneTheCourt (keeps its name)		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_Court_LordCommander	Target_Arcana_Util_Spell_Court_LordCommander	grouped by Target_Arcana_Util_ConveneTheCourt (keeps its name)		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_Court_MasterOfCoin	Target_Arcana_Util_Spell_Court_MasterOfCoin	grouped by Target_Arcana_Util_ConveneTheCourt (keeps its name)		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_Court_MasterOfHealing	Target_Arcana_Util_Spell_Court_MasterOfHealing	grouped by Target_Arcana_Util_ConveneTheCourt (keeps its name)		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_Court_MasterOfLaws	Target_Arcana_Util_Spell_Court_MasterOfLaws	grouped by Target_Arcana_Util_ConveneTheCourt (keeps its name)		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_Court_MasterOfSecrets	Target_Arcana_Util_Spell_Court_MasterOfSecrets	grouped by Target_Arcana_Util_ConveneTheCourt (keeps its name)		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Util_Court_MasterOfShips	Target_Arcana_Util_Spell_Court_MasterOfShips	grouped by Target_Arcana_Util_ConveneTheCourt (keeps its name)		0	0	2	0	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Coronation	Target_Arcana_Drawn_Spell_Coronation	deck card		1	0	16	12	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Dethrone	Target_Arcana_Drawn_Spell_Dethrone	deck card		1	0	28	12	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_AtroposCut	Target_Arcana_Drawn_Spell_AtroposCut	deck card		1	0	33	10	0	0
+Spell_Target.txt	Target_Arcana_Card_Spell_Usurp	Target_Arcana_Drawn_Spell_Usurp	deck card		1	0	7	6	0	0
+Spell_Target.txt	Target_Arcana_Created_Aspect_FinalToll	Target_Arcana_Created_Spell_Aspect_FinalToll	created card		0	0	2	2	4	0
+Spell_Teleportation.txt	Teleportation_Arcana_Util_ArcaneGate	Teleportation_Arcana_Util_Spell_ArcaneGate	utility		1	0	1	0	0	0
+Spell_Teleportation.txt	Teleportation_Arcana_Card_Spell_Starbreath	Teleportation_Arcana_Drawn_Spell_Starbreath	deck card		1	0	10	8	2	0
+Spell_Zone.txt	Zone_Arcana_Card_Spell_BurningHands	Zone_Arcana_Drawn_Spell_BurningHands	deck card		1	0	16	12	0	0
+Spell_Zone.txt	Zone_Arcana_Card_Spell_ColorSpray	Zone_Arcana_Drawn_Spell_ColorSpray	deck card		1	0	16	12	0	0
+Spell_Zone.txt	Zone_Arcana_Card_Spell_FinalSpark	Zone_Arcana_Drawn_Spell_FinalSpark	deck card		1	0	2	2	3	0
+Spell_Zone.txt	Zone_Arcana_Created_FinalSpark_Recreate	Zone_Arcana_Created_Spell_FinalSpark_Recreate	created card		0	0	2	2	2	0
+Spell_Zone.txt	Zone_Arcana_Card_Spell_WindBlast	Zone_Arcana_Drawn_Spell_WindBlast	deck card		1	0	13	10	0	0
+Spell_Zone.txt	Zone_Arcana_Card_Spell_WheelOfIxion	Zone_Arcana_Drawn_Spell_WheelOfIxion	deck card		1	0	4	4	0	0
+Interrupt.txt	Interrupt_Arcana_WindWhispers_Riposte	Interrupt_Arcana_Inner_Reaction_WindWhispers_Riposte	interrupt		0	0	2	0	0	0
+Interrupt.txt	Interrupt_Arcana_Reaction_GaleDeflection	Interrupt_Arcana_Inner_Reaction_GaleDeflection	reaction machinery (interrupt)		0	0	4	0	0	0
+Interrupt.txt	Interrupt_Arcana_AnticipationGuard	Interrupt_Arcana_Inner_Reaction_AnticipationGuard	interrupt		0	0	2	0	0	0
+Interrupt.txt	Interrupt_Arcana_Reaction_Compassion	Interrupt_Arcana_Inner_Reaction_Compassion	reaction machinery (interrupt)		0	0	2	0	0	0
+Interrupt.txt	Interrupt_Arcana_TrustShoulder	Interrupt_Arcana_Inner_Reaction_TrustShoulder	interrupt		0	0	2	0	0	0
+Interrupt.txt	Interrupt_Arcana_Reaction_GaleDeflection_Return	Interrupt_Arcana_Inner_Reaction_GaleDeflection_Return	reaction machinery (interrupt)		0	0	2	0	0	0
+Interrupt.txt	Interrupt_Arcana_Reaction_WhichOne	Interrupt_Arcana_Inner_Reaction_WhichOne	reaction machinery (interrupt)		0	0	2	1	0	0
+Interrupt.txt	Interrupt_Arcana_Aspect_FoolsLuck	Interrupt_Arcana_Inner_Reaction_FoolsLuck	Aspect interrupt		0	0	1	0	0	0
+Interrupt.txt	Interrupt_Arcana_Aspect_Foreseen	Interrupt_Arcana_Inner_Reaction_Foreseen	Aspect interrupt		0	0	2	0	0	0
+Interrupt.txt	Interrupt_AttackOfOpportunity	Interrupt_AttackOfOpportunity	vanilla override - kept	vanilla	0	0	1	0	0	0
