@@ -86,9 +86,10 @@ becomes a fix (OR-1).
 ### A.8 · Untethered: out of combat only
 
 - **Rule:** WB68 (`Requirements !Combat`)
-- **Steps:** Windborn, out of combat: cast Untethered and fly. Start a fight. Later, in combat, try to cast it again. Repeat on the console edition
-- **Expected:** Castable out of combat, pays a slot; in combat it cannot be cast. Whether the flight stays into the fight is open (WB68) — note what happens
-- **Fails if:** It can be cast in combat, or not at all out of combat
+- **Rule (cont.):** `ARCANA_PreCombatBuffs` removed; `FLY_UNTETHERED` lasts until `OnCombatEnded`
+- **Steps:** Windborn, out of combat: cast Untethered and fly. Start a fight and fly in it. In combat, try to cast it again. End the fight. Repeat on the console edition
+- **Expected:** Castable out of combat, pays a slot; the flight stays when the fight starts and ends when the fight ends; in combat it cannot be cast
+- **Fails if:** It can be cast in combat, not at all out of combat, the flight drops when the fight starts, or it stays after the fight
 - **Result:** —
 
 ### A.9 · Texts and tooltip links

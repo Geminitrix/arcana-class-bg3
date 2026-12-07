@@ -153,6 +153,9 @@ The `.txt` and `.stats` copies hold the same entries (1186; checked 2026-12-07).
   `check_castable` 90 before = 90 after. 51 synced, 05 and 25.05 regenerated, 896 ids renamed in 131 live documents
   (closed SPEC/TOOLKIT, tickets, logs and `_wip` snapshots stay as history). Unbound WB68. → `in_qa`: the Owner compiles
   the Story, opens the Toolkit, runs `!arcanatest` and the smoke test. Open: Untethered vs `ARCANA_PreCombatBuffs`.
+- 2026-12-07 — **Owner: back up and remove `ARCANA_PreCombatBuffs`** (its table held only `FLY_UNTETHERED`; the status already
+  ends with the fight, so the flight carries into it, WB68). Waits for a `[fechado] ARC-0037` message: backup to
+  `94_Safety_Backups`, delete the goal, sync 51; `OSIRIS.md` and `KHONSU.md` drop the pointer.
 
 ## Appendix — rename table (roots; `_2`…`_6` variants follow)
 

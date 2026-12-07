@@ -27,3 +27,7 @@ Found on the way: `ARCANA_PreCombatBuffs` removes `FLY_UNTETHERED` when combat s
 into the fight as the Owner described: question to the Owner. Two generator tests failed before this change too
 (`gen_awakening_progress.t` Fool goals 3/4/5 vs the game's, `order_toolkit_guide.t` with the new Interrupt type).
 **Next:** the Owner compiles the Story, opens the Toolkit, runs `!arcanatest` and `QA_ARC-0037`.
+
+**Untethered answered (later, 2026-12-07):** the Owner chose to back up and remove `ARCANA_PreCombatBuffs`. Its table held
+only `FLY_UNTETHERED`, and the status already lasts until the end of the next fight, so the flight carries into it (WB68,
+QA_ARC-0037 A.8). The removal waits for a `[fechado] ARC-0037` message (the gate blocked even the backup copy).
