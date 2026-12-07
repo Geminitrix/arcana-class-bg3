@@ -2,7 +2,7 @@
 id: 22.05/Lionheart
 owner: Balance Designer
 source: 21.04/Lionheart/DECISIONS.md (LH1–LH76), DESIGN.md §4–§8, §13
-reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77 (level map v2) checked, no change
+reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77 (level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78: upcast row added
 ---
 
 # 22.05 · Balance — The Lionheart (current verdict)
@@ -21,3 +21,4 @@ the seven `SPL_Lionheart_*` entries (DESIGN §12.4), then replaces this file's v
 | Lion's Judgement (execute under 25% and an HP cap) | ⏳ pending | The HP cap so bosses take damage, not death |
 | Awakening (Courage spent) | ⏳ pending | Turn of Tier I in a normal fight and against a lone boss |
 | The Twelfth Labour (rise at full HP and Courage, once per combat) | ⚠️ watch | A full reset is strong; check it against the other Tier III effects |
+| Upcast (LH78: one Lion die or more Maiden control per slot level above the card's) | ⏳ pending | Die size per card; how much distance / duration per level; Rend at slot 6 (+5 dice) against the Fighter anchor

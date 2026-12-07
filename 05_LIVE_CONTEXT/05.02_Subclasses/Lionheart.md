@@ -1,6 +1,6 @@
 ---
-source: 51 Progressions (dump_progression.pl, 2026-10-17) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH77)
-synced_at: 2026-10-17 (ARC-0027 propagation); 2026-12-07 ARC-0009 (LH77 level map)
+source: 51 Progressions (dump_progression.pl, 2026-10-17) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH78)
+synced_at: 2026-10-17 (ARC-0027 propagation); 2026-12-07 ARC-0009 (LH77 level map), LH78 (upcast)
 state: synced
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Mod Terminology
-reviewed: 2026-12-07 ARC-0009 — LH77 (Lionheart level map v2) checked, no change
+reviewed: 2026-12-07 ARC-0009 — LH77 (Lionheart level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change
 tags:
   - arcana/localization
 ---

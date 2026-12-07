@@ -1,8 +1,8 @@
 ---
 id: 21.03/Lionheart
 owner: Lead Class Designer
-source: 21.04_Subclasses/Lionheart/DESIGN.md §9 (LH1–LH76)
-reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — level map v2 (LH77)
+source: 21.04_Subclasses/Lionheart/DESIGN.md §9 (LH1–LH78)
+reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — level map v2 (LH77); LH78 (card levels, upcast)
 ---
 
 # 21.03 · Progression — The Lionheart (levels 1–12)
@@ -26,3 +26,6 @@ sheets: `23.02_Spell_Sheets/Lionheart/`.
 | **11** | — | Lion's Judgement (capstone, execute) | Brings the beast down |
 | **12** | Courage cap 7 · Tier III Aspect of Courage (The Twelfth Labour) | — | Refuses to fall |
 | 13–20 | Reserved (expansion module, `21.07`) | | |
+
+Card levels (LH78): Pounce / Shelter 1, Rend / Throw 1, Strangle the Lion 3, Roar / Seal 3, Fang / Palm 5, Lion's Judgement 6.
+Upcast variants (generated): Pounce / Shelter, Rend / Throw _2–_6; Strangle the Lion, Roar / Seal _4–_6; Fang / Palm _6.

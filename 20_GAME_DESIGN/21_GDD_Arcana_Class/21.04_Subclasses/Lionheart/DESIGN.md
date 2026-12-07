@@ -2,7 +2,7 @@
 id: 21.04/Lionheart/DESIGN
 owner: Lead Class Designer
 state: design written (work flow stage 3) — Owner review pending; balance pass pending (every *(25)* value); not built
-reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8
+reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6)
 ---
 
 # The Lionheart — VIII · Strength · Aspect of Courage
@@ -12,7 +12,7 @@ reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-l
 > Aspect Awakening, the progression, the edge cases and the technical pattern that builds it.
 >
 > Designed 2026-10-11 → 2026-10-15 through the process in `21.04_Subclasses/_SUBCLASS_STANDARD.md` (ticket
-> ARC-0009; decisions LH1–LH77 in `DECISIONS.md`, texts in
+> ARC-0009; decisions LH1–LH78 in `DECISIONS.md`, texts in
 > `32.01/Lionheart.md`). Every gameplay effect lives in Stats, Osiris and Khonsu, so the subclass runs in
 > **both editions** (PC with the deck, console without Script Extender).
 >
@@ -252,6 +252,23 @@ The Maiden's sides follow one axis each: she closes **the legs** (Grip), **the f
 (Palm), **the jaw** (Seal) and finally **the whole beast** (Strangle). The Lion's sides strike, wound and hunt.
 Maiden saving throws use the Lionheart's spell save DC.
 
+**Card levels and upcast (LH78) — *steel grows, the hand holds longer*.** A card's level is the highest Woven Spell
+Slot on the level it arrives. Each slot level above it gives the **Lion side one more damage die** and the **Maiden side
+more control** (distance, duration) *(25)*. A slot never pays Courage. Variants `_N` come from the generator (§12.3).
+
+| Card | Arrives | Card level | Upcast | Lion side gains per level | Maiden side gains per level |
+|---|---|---|---|---|---|
+| *Claw / Grip* | 1 | cantrip | — | — | — |
+| *Pounce / Shelter* | 1 | 1 | `_2`–`_6` | Pounce's bonus damage +1 die | Shelter throws the ally farther |
+| *Rend / Throw* | 1 | 1 | `_2`–`_6` | Rend +1 die | Throw farther, +1 fall-damage die |
+| *Strangle the Lion* | 5 | 3 | `_4`–`_6` | +1 Bludgeoning die (on top of the Courage spent) | — (Restrained duration stays) |
+| *Roar / Seal* | 6 | 3 | `_4`–`_6` | Roar: Frightened lasts longer | Seal lasts longer |
+| *Fang / Palm* | 10 | 5 | `_6` | Fang +1 die | Palm: Disarmed lasts longer |
+| *Lion's Judgement* | 11 | 6 | — | — | — |
+| *Infinity* | Tier I | created | — | — | — |
+
+*Rend* at level 5 (slot 3) deals +2 dice; at level 9 (slot 5), +4.
+
 ### 6.1 *Claw / Grip* — cantrip, Action (level 1)
 
 - ***Lion's Claw*** — a weapon attack; on a hit the target is **shoved 1.5 m**.
@@ -262,7 +279,7 @@ Maiden saving throws use the Lionheart's spell save DC.
 ### 6.2 *Pounce / Shelter* — level 1, Bonus Action
 
 - ***Lion's Pounce*** — leap to an enemy within **9 m** without provoking opportunity attacks; the next weapon attack
-  this turn deals a small extra damage that grows with level like a cantrip *(25)*. Once per turn.
+  this turn deals a small extra damage that grows with the slot level (upcast, LH78) *(25)*. Once per turn.
 - ***Maiden's Shelter*** — gain **9 m** of movement and **throw an adjacent ally up to 5 m** back, out of an
   enemy's reach (no Prone, no fall damage).
 - No Courage price.
