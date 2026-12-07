@@ -36,3 +36,5 @@ deck. Checks: `check_cards` (the Landing needed `ARCANA_IS_SPELL`), `check_osiri
 
 **Next:** the Owner reloads the Toolkit, compiles the Story (Claude reads `Story/log.txt`), then `QA_ARC-0009` and the
 probes P1–P16. Open: *Maiden's Palm*'s group part (new id), *Turn the Blow*'s push syntax.
+
+**Story compiled** by the Owner: 0 errors, 0 warnings. Next: `QA_ARC-0009` in the game.

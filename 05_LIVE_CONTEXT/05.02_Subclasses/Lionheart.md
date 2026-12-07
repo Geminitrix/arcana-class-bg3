@@ -1,13 +1,13 @@
 ---
 source: 51 (Progressions, Lists, ClassDescriptions, Stats, Story goals ARCANA_Lionheart_* and ARCANA_Aspect_Strength, CardDB.lua) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH86) · SPEC_ARC-0009
-synced_at: 2026-12-07 (ARC-0009 build: Stats, tables, Story goals and the PC deck written; not yet loaded in the Toolkit, Story not compiled)
+synced_at: 2026-12-07 (ARC-0009 build written; Toolkit reloaded, Story compiled 0 errors; not yet played)
 state: synced
 ---
 
 # 🦁 The Lionheart — VIII · Strength · Aspect of Courage
 
-**Built in the game files (levels 1–12, ARC-0009, 2026-12-07), not yet loaded or played:** the Owner reloads the
-Toolkit, compiles the Story and runs `61.02/Lionheart/QA_ARC-0009.md` (probes P1–P16). Not in the published 3.1.0.28.
+**Built in the game files (levels 1–12, ARC-0009, 2026-12-07); Story compiled with 0 errors; not yet played:** the Owner
+runs `61.02/Lionheart/QA_ARC-0009.md` (probes P1–P16). Not in the published 3.1.0.28.
 Frontline duellist: the enemy with the highest maximum HP is the **Villain**; standing in its reach builds **Courage**,
 spent by cards with a price; every card has a **Lion** side (steel, damage) and a **Maiden** side (open hands, control).
 Casts with INT, secondary STR. Design: `21.04/Lionheart/DESIGN.md`; progression as designed: `21.03/Lionheart.md`.
@@ -65,7 +65,7 @@ Against `21.04/_SUBCLASS_STANDARD.md` §3.
 | D2 sources agree | ✅ | Game files match `SPEC_ARC-0009` (2026-12-07) |
 
 ## Open
-Toolkit reload and Story compile (Owner), then probes P1–P16 · *Maiden's Palm*'s group part (every enemy within 1.5 m)
+Probes P1–P16 and QA_ARC-0009 (Owner) · *Maiden's Palm*'s group part (every enemy within 1.5 m)
 is not built: it needs a new explosion spell id · *Turn the Blow* pushes with `Force(OBSERVER_SOURCE,…)`, an
 unchecked form (plan B: a push spell, new id) · icons and Aspect VFX · the Palerider's rework loses Bleeding / Gaping
 Wound / Hamstring to the Lionheart's vocabulary.
