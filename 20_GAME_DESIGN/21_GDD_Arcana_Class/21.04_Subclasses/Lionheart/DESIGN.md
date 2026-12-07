@@ -2,7 +2,7 @@
 id: 21.04/Lionheart/DESIGN
 owner: Lead Class Designer
 state: design approved by the Owner (2026-12-07, LH1–LH78); balance pass approved (2026-12-07, LH79–LH83, values in 25, report in 22.05); not built
-reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6); 2026-12-07 ARC-0009 — balance pass (LH79–LH83): Maiden damage, crowd control on Throw and Palm, saves, reduction 2/3/4; 2026-12-07 ARC-0009 — ids approved (LH84, §12.5)
+reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6); 2026-12-07 ARC-0009 — balance pass (LH79–LH83): Maiden damage, crowd control on Throw and Palm, saves, reduction 2/3/4; 2026-12-07 ARC-0009 — ids approved (LH84, §12.5); 2026-12-07 ARC-0009 — LH85 (goals per feature, ARCANA_Aspect_Strength, new ids)
 ---
 
 # The Lionheart — VIII · Strength · Aspect of Courage
@@ -12,7 +12,7 @@ reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-l
 > Aspect Awakening, the progression, the edge cases and the technical pattern that builds it.
 >
 > Designed 2026-10-11 → 2026-10-15 through the process in `21.04_Subclasses/_SUBCLASS_STANDARD.md` (ticket
-> ARC-0009; decisions LH1–LH84 in `DECISIONS.md`, texts in
+> ARC-0009; decisions LH1–LH85 in `DECISIONS.md`, texts in
 > `32.01/Lionheart.md`). Every gameplay effect lives in Stats, Osiris and Khonsu, so the subclass runs in
 > **both editions** (PC with the deck, console without Script Extender).
 >
@@ -505,22 +505,26 @@ in `32.01/Lionheart.md` (LH74).
 Everything is Stats, Osiris and Khonsu; nothing needs Script Extender. Signatures from `story_header.div`
 (line numbers in brackets); vanilla evidence from the extraction in `C:\Projetos\BG3\Base Game BG3`.
 
-### 12.1 Osiris drives the Villain and Courage (`ARCANA_Aspect_Strength.txt`)
+### 12.1 Osiris — one goal per feature (LH85)
 
-- **Candidates** — `EnteredCombat(_Object, _CombatGuid)` (:1194) records the combatants; `IsEnemy` (:1026) against the
-  Lionheart and `IsSummon` (:911) filter them.
-- **Choice** — on the Lionheart's first `TurnStarted` (:1205) in the combat, compare `GetMaxHitpoints` (:697), then
-  `GetLevel` (:599), then `GetDistanceTo` (:626); apply the Villain status with `ApplyStatus` (:850), the Lionheart as
-  `_Source`.
-- **Lifecycle** — `Died` (:312) and `LeftCombat` (:1201) of a Villain pick the next one and halve Courage (Tier I
-  checks the death); `CombatEnded` (:1199) clears everything.
-- **Approach gain** — `TurnEnded` (:1206) of the Lionheart: `GetDistanceTo` to each Villain ≤ reach *(25)* → +1.
-- **Courage count** — a ledger `DB_ARCANA_Courage(Char, N)` mirrored by the statuses `LIONHEART_COURAGE_1…7` (the
-  Doubt pattern: `DOUBT_1…N` + `DOUBT_ADD_TECH`); cards and passives apply `_TECH` statuses that Osiris turns into
-  +1 / −N / −all / fill.
-- **Awakening** — each point spent feeds `PROC_ARCANA_Aspect_Progress` (ARC-0007, COUNT).
-- **The Ordeal** — an ally downed within 9 m: who downed them is read from `AttackedBy` (:1184) when the ally's HP
-  reaches 0 (T2).
+The Kingmaker's pattern: each feature that needs Osiris has its own goal, named after it; the Awakening is
+`ARCANA_Aspect_Strength`, like every Aspect. The full table (DBs, hooks, the order on one event) is in `SPEC_ARC-0009`.
+
+- **`ARCANA_Lionheart_StandBeforeTheBeast`** — the Villain. Candidates from `EnteredCombat(_Object, _CombatGuid)` (:1194)
+  (the shared roster), `IsEnemy` (:1026) and `IsSummon` (:911); on the Lionheart's first `TurnStarted` (:1205) compare
+  `GetMaxHitpoints` (:697), then `GetLevel` (:599), then `GetDistanceTo` (:626); `ApplyStatus` (:850) with the
+  Lionheart as `_Source`. `Died` (:312) and `LeftCombat` (:1201) pick the next one; `CombatEnded` (:1199) clears.
+- **`ARCANA_Lionheart_Courage`** — the ledger `DB_ARCANA_Lionheart_Courage(Char, N)` mirrored by
+  `LIONHEART_COURAGE_1…7` (the Doubt pattern); the approach gain at `TurnEnded` (:1206) within reach *(25)*; the
+  `_TECH` statuses of cards and passives turned into +1 / −N / −all / fill; halving on a Villain change; each point
+  spent feeds `PROC_ARCANA_Aspect_Progress` (ARC-0007, COUNT).
+- **`ARCANA_Lionheart_DrawingSteel`** — the Maiden's ward on the Villain(s).
+- **`ARCANA_Lionheart_RendThrow`** — the Throw's landing (on alert, `SPEC_ARC-0009` P10): a helper status on the thrown
+  enemy; when the forced move ends (`ForceMoveEnded`, :1297) Osiris reads its position (`GetPosition`, :624) and casts
+  the landing spell there (`CreateExplosionAtPosition`, :785).
+- **`ARCANA_Lionheart_TheOrdeal`** — an ally downed within 9 m: who downed them is read from `AttackedBy` (:1184).
+- **`ARCANA_Lionheart_LionsJudgement`** — the stride after a kill.
+- **`ARCANA_Aspect_Strength`** — *Wear the Hide*, *Many Heads*, *The Twelfth Labour*.
 
 ### 12.2 Stats — vanilla patterns
 
@@ -580,7 +584,8 @@ Villain checked).
 | The forms | `LIONHEART_LION`, `_4`, `_8` · `LIONHEART_MAIDEN`, `_4`, `_8` · `LIONHEART_VILLAIN_WARDED`, `_4`, `_8` (the Maiden's penalty on the Villain) | ranks 4 and 8 |
 | Other statuses | `LIONHEART_GRIPPED`, `LIONHEART_SEALED`, `LIONHEART_GARLAND_AURA`, `LIONHEART_GARLAND`, `LIONHEART_WEAR_THE_HIDE`, `LIONHEART_INFINITY`, `LIONHEART_TWELFTH_LABOUR`, `LIONHEART_TWELFTH_LABOUR_DOWNED`, `LIONHEART_STRANGLE_2_TECH`…`LIONHEART_STRANGLE_7_TECH`, `LIONHEART_SECOND_EDGE_FREE_TECH`, `LIONHEART_JUDGEMENT_STRIDE` | — |
 | Vanilla, reused | `BLEEDING`, `GAPING_WOUND`, `HAMSTRING`, `RESTRAINED`, `FRIGHTENED`, `PRONE`, `SILENCED` | — |
-| Osiris | goals `ARCANA_Lionheart_Villain`, `ARCANA_Lionheart_Courage`, `ARCANA_Lionheart_Awakening` · `DB_ARCANA_Lionheart_Villain`, `DB_ARCANA_Lionheart_Courage` | — |
+| Osiris (LH85, one goal per feature) | goals `ARCANA_Lionheart_StandBeforeTheBeast`, `ARCANA_Lionheart_Courage`, `ARCANA_Lionheart_DrawingSteel`, `ARCANA_Lionheart_RendThrow`, `ARCANA_Lionheart_TheOrdeal`, `ARCANA_Lionheart_LionsJudgement`, `ARCANA_Aspect_Strength` · `DB_ARCANA_Lionheart_Villain`, `DB_ARCANA_Lionheart_Courage` (the other DBs are named in each goal's header) | — |
+| Added in LH85 | `LIONHEART_POUNCE`, `_2`…`_6` · `LIONHEART_SECOND_EDGE`, `LIONHEART_SECOND_EDGE_Q` · `LIONHEART_THROWN_TECH` · proposed: `Projectile_Arcana_Inner_Spell_RendThrow_Landing`, `_2`…`_6` | — |
 
 
 ---

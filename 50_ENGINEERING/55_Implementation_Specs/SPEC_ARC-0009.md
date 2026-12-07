@@ -18,7 +18,7 @@ updated: 2026-12-07
 **Intent** (ARC-0009): *the Lionheart marks the greatest beast on the field and stands before it — Courage earned by
 facing the Villain pays for the Lion's wounds and the Maiden's holds.*
 
-**Design:** `21.04/Lionheart/DESIGN.md` (LH1–LH84) · **Decisions:** `21.04/Lionheart/DECISIONS.md` · **Numbers:** `25`
+**Design:** `21.04/Lionheart/DESIGN.md` (LH1–LH85) · **Decisions:** `21.04/Lionheart/DECISIONS.md` · **Numbers:** `25`
 (`25.01/SPL_Lionheart_*`, `25.02/FEAT_Lionheart_*`) · **Texts:** `32.01/Lionheart.md` (LH74; final polish ARC-0006) ·
 **Balance:** `22.05/2026-12-07_ARC-0009_Lionheart_Balance.md`, verdicts in `22.05/Lionheart.md` · **Ids:** DESIGN §12.5.
 
@@ -46,16 +46,43 @@ facing the Villain pays for the Lion's wounds and the Maiden's holds.*
   custom Khonsu functions never in `BoostConditions`.
 - Level checks in Stats: `ClassLevelHigherOrEqualThan(N,'Arcana')` (the mod's pattern, e.g. `Arcana_Passive_ArcaneOverflow`).
   In Osiris, the level bands are read from the passives the progression grants at those levels (`HasPassive`, :866).
+- **Osiris: one goal per feature** (the Kingmaker's pattern, LH85): each goal is named after the feature it runs
+  (`ARCANA_Lionheart_<Feature>`; the Awakening `ARCANA_Aspect_Strength`, like every Aspect), opens with a header that
+  says what it runs and lists its DBs, what it reads from other goals and the PROCs it calls. A feature whole in Stats
+  says so and has no goal. Goals answer one event in **alphabetical order**, so a rule that must follow another goal's
+  work runs through a PROC hook, never through its own copy of the event.
 
-## New ids for the Owner's OK (extension of LH84)
+## Osiris goals — one per feature
 
-The approved table has no carrier for three rules. Proposed, same taxonomy:
+| Goal | Feature | What it runs | DBs (owner) | Hooks |
+|---|---|---|---|---|
+| `ARCANA_Lionheart_StandBeforeTheBeast` | *Stand Before the Beast* (§1) | The Villain: choice, *One Labour at a Time*, charmed / left, end of the fight; the second head at Tier II on request | `DB_ARCANA_Lionheart_Villain(LH, V)`; transient `DB_ARCANA_Lionheart_Best(LH, V, HP, Level, Dist)` | defines `PROC_ARCANA_Lionheart_SetVillain(LH, V)`, `PROC_ARCANA_Lionheart_PickVillain(LH)`; calls `PROC_ARCANA_Lionheart_VillainChanged(LH, Old, New, Cause)` |
+| `ARCANA_Lionheart_Courage` | Courage (§2) | The ledger and its display; the cap; approach and threat gains (Tier II cap); spends, spend-all, fill; halving on a change | `DB_ARCANA_Lionheart_Courage(LH, N)`, `DB_ARCANA_Lionheart_Gained(LH, V, Trigger)`, `DB_ARCANA_Lionheart_Spent(LH, N)` | answers `…_VillainChanged`; defines `PROC_ARCANA_Lionheart_Courage_Fill(LH)`; calls `PROC_ARCANA_Aspect_Progress` |
+| `ARCANA_Lionheart_DrawingSteel` | *Drawing Steel* (§3) | The ward on each Villain while the Lionheart is in the Maiden; forms and wards cleared at the end of the fight | none of its own; reads `DB_ARCANA_Lionheart_Villain` | answers `…_VillainChanged` (the ward moves to the new Villain) |
+| `ARCANA_Lionheart_RendThrow` | *Rend / Throw* (§7) | *Maiden's Throw*: the landing (P10, on alert) | `DB_ARCANA_Lionheart_Thrown(LH, T, Landing)`; table `DB_ARCANA_Lionheart_ThrowLanding(Throw, Landing)` | — |
+| `ARCANA_Lionheart_TheOrdeal` | *The Ordeal* (§12) | Who downed an ally; the killer becomes the Villain, Courage fills | `DB_ARCANA_Lionheart_LastHit(Ally, Attacker)` | calls `PROC_ARCANA_Lionheart_SetVillain`, `PROC_ARCANA_Lionheart_Courage_Fill` |
+| `ARCANA_Lionheart_LionsJudgement` | *Lion's Judgement* (§14) | The stride after a kill | `DB_ARCANA_Lionheart_Judging(LH, T)` | — |
+| `ARCANA_Aspect_Strength` | The Awakening — 8 · Strength (§15) | *Wear the Hide*, *Many Heads*, *The Twelfth Labour*; the Strength rows of `ARCANA_Aspect_Common` | `DB_ARCANA_Lionheart_HideWorn(LH)` (transient, read by Courage's halving), `DB_ARCANA_Lionheart_LabourDone(LH)` | answers `PROC_ARCANA_Aspect_OnTier`; calls `PROC_ARCANA_Lionheart_PickVillain` |
 
-| Rule | Proposed id | Why |
+Whole in Stats, no goal: *The Garland I* and *II*, *Second Edge*, *Claw / Grip*, *Pounce / Shelter*, *Roar / Seal*,
+*Fang / Palm*, *Strangle the Lion* (its spend goes through the Courage goal's `_TECH` statuses), *Infinity*.
+
+**Order on one event** (`ARCANA_Aspect_Strength` → `…_Courage` → `…_DrawingSteel` → `…_LionsJudgement` → `…_RendThrow` →
+`…_StandBeforeTheBeast` → `…_TheOrdeal`): on a Villain's `Died`, the Aspect goal answers first and records *Wear the
+Hide* in `DB_ARCANA_Lionheart_HideWorn`; the Villain goal then picks the next Villain and calls
+`PROC_ARCANA_Lionheart_VillainChanged`, where Courage reads the row (whole, not halved) and deletes it.
+
+## New ids (extension of LH84)
+
+The approved table had no carrier for three rules. **Approved by the Owner on 2026-12-07 (LH85)**, except the landing
+spell, which follows from the Owner's idea for the Throw landing and waits for the OK:
+
+| Rule | Id | Why |
 |---|---|---|
 | *Lion's Pounce*: the **next** weapon hit this turn deals the bonus (DESIGN §6.2) | `LIONHEART_POUNCE`, `_2`…`_6` | one status per slot level holds the dice until the hit; removed by the hit or at the end of the turn |
 | *Second Edge*: the extra attack and its queue (vanilla Extra Attack pair) | `LIONHEART_SECOND_EDGE`, `LIONHEART_SECOND_EDGE_Q` | the vanilla pair `WILDSTRIKE_EXTRA_ATTACK` / `_Q` is how a second extra-attack source is built |
-| *Maiden's Throw*: the landing check (LH80) | `LIONHEART_THROWN_TECH`, `LIONHEART_THROW_LANDING_TECH` | Osiris needs to know which creature was thrown, then applies the landing save to a creature where it lands |
+| *Maiden's Throw*: the thrown creature (LH80) | `LIONHEART_THROWN_TECH` | the helper status Osiris looks for when the forced move ends |
+| *Maiden's Throw*: the landing (LH80) — **proposed** | `Projectile_Arcana_Inner_Spell_RendThrow_Landing`, `_2`…`_6` | the spell cast at the landing point, on the pattern of `Projectile_Arcana_Inner_Spell_Splinter_Explosion` (replaces the `LIONHEART_THROW_LANDING_TECH` of the first draft) |
 
 Levels 4 and 8 add **no entry** to the level-up screen (the ranks come from `ClassLevelHigherOrEqualThan` inside the form
 statuses). If the Owner wants the rank to show at level-up, two display passives `Arcana_Passive_DrawingSteel_4` / `_8`
@@ -93,7 +120,7 @@ features up to its last arrival are in.
 The enemy with the highest maximum HP is the Villain (ties: higher level, then nearest; summons never), chosen at the
 Lionheart's first turn and kept until it dies or leaves the combat (DESIGN §4.1–§4.2, §4.5).
 
-`Arcana_Passive_StandBeforeTheBeast`, `LIONHEART_VILLAIN`, goal `ARCANA_Lionheart_Villain`, `DB_ARCANA_Lionheart_Villain`
+`Arcana_Passive_StandBeforeTheBeast`, `LIONHEART_VILLAIN`, goal `ARCANA_Lionheart_StandBeforeTheBeast`, `DB_ARCANA_Lionheart_Villain`
 
 | Rule | How it is built | Value (25) | Anchor |
 |---|---|---|---|
@@ -102,7 +129,7 @@ Lionheart's first turn and kept until it dies or leaves the combat (DESIGN §4.1
 | Choice | On the Lionheart's first `TurnStarted` (:1205) in the combat: a running best — `GetMaxHitpoints` (:697), then `GetLevel` (:599), then the smaller `GetDistanceTo` (:626); the best row wins | — | Osiris has no sort: replace-if-better loop over a temp DB |
 | Mark | `ApplyStatus(_V,"LIONHEART_VILLAIN",-1.0,1,_LH)` (:850) — the Lionheart is the source, so two Lionhearts keep separate Villains; row `DB_ARCANA_Lionheart_Villain(_LH,_V)` | — | — |
 | `LIONHEART_VILLAIN` | BOOST, `ForceOverhead`, no boosts of its own (the forms read it), `StackId "LIONHEART_VILLAIN"`; `StatusPropertyFlags` keep it off the portrait only if the Owner asks | — | — |
-| Lifecycle | `Died` (:312) or `LeftCombat` (:1201) of a Villain → remove the row and the status, choose again among the living (reinforcements count), then `PROC_ARCANA_Lionheart_VillainChanged(_LH, _Cause)` (Courage halves, §2; Tier I on a death, §15) | half, rounded down | — |
+| Lifecycle | `Died` (:312) or `LeftCombat` (:1201) of a Villain → remove the row and the status, choose again among the living (reinforcements count), then `PROC_ARCANA_Lionheart_VillainChanged(_LH, _Old, _New, _Cause)` (Courage halves, §2; Tier I on a death, §15) | half, rounded down | — |
 | Charmed / not an enemy any more | At each `TurnStarted` of the Lionheart, a Villain with `IsEnemy(_LH,_V,0)` is treated as leaving | — | DESIGN §4.5 |
 | End | `CombatEnded` (:1199) / `LeftCombat` of the Lionheart: every row and status cleared, through `PROC_ARCANA_Aspect_Reset` | — | — |
 | Passive | `Arcana_Passive_StandBeforeTheBeast`: `Properties "Highlighted"`, the rule text; it also enters the Maiden at combat start (§3) | — | — |
@@ -126,7 +153,7 @@ cards pay their price automatically; Courage halves when the Villain changes (DE
 | "Has N" | `HasAnyStatus({'LIONHEART_COURAGE_N',…,'LIONHEART_COURAGE_7'},{},{},context.Source)` (generated list per N) | — | vanilla `HasAnyStatus({'DOS2_JOIN_1','DOS2_JOIN_2','DOS2_JOIN_3'},{},{},context.Source)` |
 | Rider and spend in one cast | The rider's condition reads the display **before** the spend lands (Osiris updates it after the functors run) | — | **P2** |
 | Spend all / fill | `_SPEND_ALL_TECH` (Strangle) → 0 and reports the whole amount; `_FILL_TECH` (The Twelfth Labour) → the cap; The Ordeal fills inside Osiris | — | — |
-| Villain change | `PROC_ARCANA_Lionheart_VillainChanged`: N → floor(N/2) (Osiris integer division) unless Tier I and a death | half, rounded down | — |
+| Villain change | `PROC_ARCANA_Lionheart_VillainChanged`: N → floor(N/2) (Osiris integer division), unless `DB_ARCANA_Lionheart_HideWorn(_LH)` stands (Tier I and a death, written by `ARCANA_Aspect_Strength`), which it deletes | half, rounded down | — |
 | Reset | 0 at `EnteredCombat` (:1194), cleared by `PROC_ARCANA_Aspect_Reset` | — | — |
 
 ### 3 · The forms — *Drawing Steel*, Lion, Maiden, the Villain's ward
@@ -134,7 +161,7 @@ cards pay their price automatically; Courage halves when the Villain changes (DE
 Combat starts in the Maiden; any weapon attack puts the Lionheart in the Lion; a card's side puts them in its form
 (DESIGN §5). Ranks at 4 and 8.
 
-`Arcana_Passive_DrawingSteel`, `LIONHEART_LION`, `_4`, `_8`, `LIONHEART_MAIDEN`, `_4`, `_8`, `LIONHEART_VILLAIN_WARDED`, `_4`, `_8`
+`Arcana_Passive_DrawingSteel`, `LIONHEART_LION`, `_4`, `_8`, `LIONHEART_MAIDEN`, `_4`, `_8`, `LIONHEART_VILLAIN_WARDED`, `_4`, `_8`, goal `ARCANA_Lionheart_DrawingSteel`
 
 | Rule | How it is built | Value (25) | Anchor |
 |---|---|---|---|
@@ -183,13 +210,13 @@ Combat starts in the Maiden; any weapon attack puts the Lionheart in the Lion; a
 
 ### 7 · Card · *Rend / Throw* (level 1, Action, price 2)
 
-`Target_Arcana_Drawn_Gen_RendThrow` (+ `_2`…`_6`) → `Target_Arcana_Created_Spell_RendThrow_Rend`, `Target_Arcana_Created_Spell_RendThrow_Throw`; `LIONHEART_THROWN_TECH`, `LIONHEART_THROW_LANDING_TECH` (new ids)
+`Target_Arcana_Drawn_Gen_RendThrow` (+ `_2`…`_6`) → `Target_Arcana_Created_Spell_RendThrow_Rend`, `Target_Arcana_Created_Spell_RendThrow_Throw`; `LIONHEART_THROWN_TECH`, `Projectile_Arcana_Inner_Spell_RendThrow_Landing` (+ `_2`…`_6`, proposed); goal `ARCANA_Lionheart_RendThrow`
 
 | Side | How it is built | Value (25) | Anchor |
 |---|---|---|---|
 | *Lion's Rend* | Weapon attack (`using "Target_MainHandAttack"`); `SpellProperties "IF(<has 2>):ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_2_TECH,100,0)"` (the spend happens on the cast, hit or miss); `SpellSuccess "DealDamage(MainMeleeWeapon + <N+1>d8, MainMeleeWeaponDamageType);IF(<has 2>):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)"` | 2d8 + 1d8 per slot above 1; Bleeding 2 turns | `Target_TripAttack` (`MainMeleeWeapon + X`); `ApplyStatus(BLEEDING,100,2)` 28× |
 | *Maiden's Throw* | `TargetConditions "… and SizeEqualOrSmaller(Size.Large)"`; `SpellRoll "not SavingThrow(Ability.Strength, SourceSpellDC())"`; `SpellSuccess "DealDamage(StrengthModifier*N,Bludgeoning,Magical);Force(<d>,OriginToEntity,Aggressive);ApplyStatus(PRONE,100,1);ApplyStatus(LIONHEART_THROWN_TECH,100,1)"`; `SpellFail "DealDamage((StrengthModifier*N)/2,Bludgeoning,Magical)"`; with 2 Courage: farther and `DealDamage(2d4,Bludgeoning)`; `SpellProperties` spend 2 under `<has 2>` and `<ENTER_MAIDEN>`; `SpellFlags` add `AddFallDamageOnLand` | ×slot; 4.5 m + 1.5 m per slot above 1; +3 m and +2d4 with 2 Courage; up to Large | `Target_Shove` (`Force`, `AddFallDamageOnLand`); `SizeEqualOrSmaller(Size.Large)` 12×; half damage `(Nd6)/2` (`Dethrone`) |
-| The landing (LH80) | Osiris: `StatusApplied(_T,"LIONHEART_THROWN_TECH",_LH,_)` starts a short timer (landing time); then every combatant within 1.5 m of `_T` (`GetDistanceTo`) other than `_T` and the Lionheart gets `LIONHEART_THROW_LANDING_TECH` from the Lionheart; that status's `OnApplyFunctors "IF(not SavingThrow(Ability.Strength, SourceSpellDC())):ApplyStatus(PRONE,100,1)"` and the damage (half on a success) | the same damage as the main target | **P10** (plan B: the landing rule is dropped — an Owner decision, LH80) |
+| The landing (LH80) — **on alert** | The Owner's idea (LH85): a helper status on the thrown enemy, and Osiris casts at the point where it lies. (1) The Throw applies `LIONHEART_THROWN_TECH` (1 turn) to the enemy it throws. (2) `UsingSpellOnTarget(_LH,_T,_Spell,…)` (:1269) with a Throw variant records `DB_ARCANA_Lionheart_Thrown(_LH,_T,_Landing)`, the landing spell read from the table `DB_ARCANA_Lionheart_ThrowLanding(Throw, Landing)` (one row per slot variant). (3) `ForceMoveEnded(_LH,_T,_)` (:1297) — the forced move is over — and `_T` still has the helper: `GetPosition(_T,_X,_Y,_Z)` (:624), then `CreateExplosionAtPosition(_X,_Y,_Z,_Landing,1,_LH)` (:785); remove the helper and the row. (4) The landing spell: radius 1.5 m, `TargetConditions "not Self() and not HasStatus('LIONHEART_THROWN_TECH') and Character()"` (the thrown enemy and the Lionheart are spared), `SpellRoll "not SavingThrow(Ability.Strength, SourceSpellDC())"`, `SpellSuccess "DealDamage(StrengthModifier*N,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"`, `SpellFail` half the damage; no animation of its own. The helper is removed by its 1 turn if the move never ends (no row left behind) | the same damage as the main target; 1.5 m | `CreateExplosionAtPosition` + `GetPosition` as in `ARCANA_Aspect_HighPriestess.txt` (the Splinter explosion); `ForceMoveEnded` has no use in the mod yet — **P10** |
 
 ### 8 · *Second Edge* (level 5)
 
@@ -238,7 +265,7 @@ After a weapon attack with the Action, with 1 Courage or more, one more weapon a
 
 An ally downed within 9 m: the enemy that downed them becomes the Villain and Courage fills (DESIGN §7.5).
 
-`Arcana_Passive_TheOrdeal`
+`Arcana_Passive_TheOrdeal`, goal `ARCANA_Lionheart_TheOrdeal`
 
 | Rule | How it is built | Value (25) | Anchor |
 |---|---|---|---|
@@ -259,7 +286,7 @@ An ally downed within 9 m: the enemy that downed them becomes the Villain and Co
 
 ### 14 · Card · *Lion's Judgement* (capstone, level 11, card level 6)
 
-`Target_Arcana_Drawn_Spell_LionsJudgement`, `LIONHEART_JUDGEMENT_STRIDE`
+`Target_Arcana_Drawn_Spell_LionsJudgement`, `LIONHEART_JUDGEMENT_STRIDE`, goal `ARCANA_Lionheart_LionsJudgement`
 
 | Rule | How it is built | Value (25) | Anchor |
 |---|---|---|---|
@@ -275,7 +302,7 @@ Twelfth Labour* (III).
 `Arcana_Passive_Aspect_Strength_Awakening`, `_I`, `_II`, `_III` · `ASPECT_AWAKENED_STRENGTH`, `_I`, `_II`, `_III` ·
 `ASPECT_PROGRESS_STRENGTH` (+ `_I`/`_II`/`_III` from `gen_awakening_progress.pl`, the Fool's pattern) ·
 `Shout_Arcana_Created_Spell_Aspect_Infinity`, `LIONHEART_INFINITY`, `LIONHEART_WEAR_THE_HIDE`,
-`LIONHEART_TWELFTH_LABOUR`, `LIONHEART_TWELFTH_LABOUR_DOWNED`, goal `ARCANA_Lionheart_Awakening`
+`LIONHEART_TWELFTH_LABOUR`, `LIONHEART_TWELFTH_LABOUR_DOWNED`, goal `ARCANA_Aspect_Strength`
 
 | Rule | How it is built | Value (25) | Anchor |
 |---|---|---|---|
@@ -334,7 +361,7 @@ design goes to the Owner (OR-1).
 | P7 | The Lion can be made immune to being shoved | Prone immunity only; note in the text | L2.2 |
 | P8 | `StrengthModifier*N` parses in `DealDamage` | The sum `StrengthModifier+StrengthModifier+…` (generated) | L1.30 |
 | P9 | `LIONHEART_POUNCE_N` is removed by the first weapon attack, hit or miss | Remove at `OnDamage` and at the end of the turn | L1.33 |
-| P10 | Osiris finds the creature where a thrown enemy lands | Drop the landing rule (LH80 → Owner) | L1.42 |
+| P10 | **On alert (Owner, LH85).** `ForceMoveEnded` fires when the Throw's `Force` ends, with the Lionheart as `_Source`, and the explosion at `GetPosition` hits the creature it landed on with the Lionheart's DC | (a) `ForceMoveEnded` doesn't fire or names another source: a `TimerLaunch` (:676) of about 1.5 s after the helper lands, then the same position and explosion; (b) nothing works: the landing rule is dropped (LH80 → Owner) | L1.42 |
 | P11 | `RemoveCause(StatusRemoveCause.TimeOut)` tells a used *Second Edge* from an unused one | Spend on the extra attack's `OnCast` through the queue | L5.2 |
 | P12 | A status's `DealDamage` keeps the Lionheart as source (DC, kill credit) | The damage branches in the spell itself | L5.5 |
 | P13 | *Palm*'s group: every enemy within 1.5 m saves | — (if the Owner wants a choice: one container child per target count) | L10.4 |
