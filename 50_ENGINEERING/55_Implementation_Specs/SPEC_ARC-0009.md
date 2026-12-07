@@ -46,7 +46,7 @@ facing the Villain pays for the Lion's wounds and the Maiden's holds.*
   custom Khonsu functions never in `BoostConditions`.
 - Level checks in Stats: `ClassLevelHigherOrEqualThan(N,'Arcana')` (the mod's pattern, e.g. `Arcana_Passive_ArcaneOverflow`).
   In Osiris, the level bands are read from the passives the progression grants at those levels (`HasPassive`, :866).
-- **Osiris: one goal per feature** (the Kingmaker's pattern, LH85): each goal is named after the feature it runs
+- **Osiris: one goal per feature** (OR-16; LH85): each goal is named after the feature it runs
   (`ARCANA_Lionheart_<Feature>`; the Awakening `ARCANA_Aspect_Strength`, like every Aspect), opens with a header that
   says what it runs and lists its DBs, what it reads from other goals and the PROCs it calls. A feature whole in Stats
   says so and has no goal. Goals answer one event in **alphabetical order**, so a rule that must follow another goal's
@@ -74,15 +74,15 @@ Hide* in `DB_ARCANA_Lionheart_HideWorn`; the Villain goal then picks the next Vi
 
 ## New ids (extension of LH84)
 
-The approved table had no carrier for three rules. **Approved by the Owner on 2026-12-07 (LH85)**, except the landing
-spell, which follows from the Owner's idea for the Throw landing and waits for the OK:
+The approved table had no carrier for three rules. **Approved by the Owner on 2026-12-07** (LH85; the landing spell,
+which follows from the Owner's idea for the Throw landing, LH86):
 
 | Rule | Id | Why |
 |---|---|---|
 | *Lion's Pounce*: the **next** weapon hit this turn deals the bonus (DESIGN §6.2) | `LIONHEART_POUNCE`, `_2`…`_6` | one status per slot level holds the dice until the hit; removed by the hit or at the end of the turn |
 | *Second Edge*: the extra attack and its queue (vanilla Extra Attack pair) | `LIONHEART_SECOND_EDGE`, `LIONHEART_SECOND_EDGE_Q` | the vanilla pair `WILDSTRIKE_EXTRA_ATTACK` / `_Q` is how a second extra-attack source is built |
 | *Maiden's Throw*: the thrown creature (LH80) | `LIONHEART_THROWN_TECH` | the helper status Osiris looks for when the forced move ends |
-| *Maiden's Throw*: the landing (LH80) — **proposed** | `Projectile_Arcana_Inner_Spell_RendThrow_Landing`, `_2`…`_6` | the spell cast at the landing point, on the pattern of `Projectile_Arcana_Inner_Spell_Splinter_Explosion` (replaces the `LIONHEART_THROW_LANDING_TECH` of the first draft) |
+| *Maiden's Throw*: the landing (LH80) | `Projectile_Arcana_Inner_Spell_RendThrow_Landing`, `_2`…`_6` | the spell cast at the landing point, on the pattern of `Projectile_Arcana_Inner_Spell_Splinter_Explosion` (replaces the `LIONHEART_THROW_LANDING_TECH` of the first draft) |
 
 Levels 4 and 8 add **no entry** to the level-up screen (the ranks come from `ClassLevelHigherOrEqualThan` inside the form
 statuses). If the Owner wants the rank to show at level-up, two display passives `Arcana_Passive_DrawingSteel_4` / `_8`
@@ -210,7 +210,7 @@ Combat starts in the Maiden; any weapon attack puts the Lionheart in the Lion; a
 
 ### 7 · Card · *Rend / Throw* (level 1, Action, price 2)
 
-`Target_Arcana_Drawn_Gen_RendThrow` (+ `_2`…`_6`) → `Target_Arcana_Created_Spell_RendThrow_Rend`, `Target_Arcana_Created_Spell_RendThrow_Throw`; `LIONHEART_THROWN_TECH`, `Projectile_Arcana_Inner_Spell_RendThrow_Landing` (+ `_2`…`_6`, proposed); goal `ARCANA_Lionheart_RendThrow`
+`Target_Arcana_Drawn_Gen_RendThrow` (+ `_2`…`_6`) → `Target_Arcana_Created_Spell_RendThrow_Rend`, `Target_Arcana_Created_Spell_RendThrow_Throw`; `LIONHEART_THROWN_TECH`, `Projectile_Arcana_Inner_Spell_RendThrow_Landing` (+ `_2`…`_6`, LH86); goal `ARCANA_Lionheart_RendThrow`
 
 | Side | How it is built | Value (25) | Anchor |
 |---|---|---|---|

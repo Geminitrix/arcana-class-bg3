@@ -17,7 +17,7 @@ order (status → passive → spell → list → progression → class → loca 
 origin (`25` id) table, vanilla anchor, approved text, and how to verify in game. No code in a spec.
 
 **Rules:** every studio rule is in `00.01/Operating_Rules.md` — above all the work flow (§1), the write gate (OR-11),
-the two copies of each table (OR-12), grounding (OR-13), editions (OR-14), Osiris compiling (OR-15). Role specifics:
+the two copies of each table (OR-12), grounding (OR-13), editions (OR-14), Osiris compiling (OR-15), one Osiris goal per feature (OR-16). Role specifics:
 - **Build kit (stage 4):** `SPEC_ARC-####` (one stage per level) + **one** `TOOLKIT_ARC-####.md` per `_TEMPLATE_TOOLKIT_GUIDE.md`, both in implementation order, feature by
   feature, never level by level (OR-5), every id per OR-59;
   the QA Lead completes the one `QA_ARC-####.md` beside it (OR-4).

@@ -21,3 +21,7 @@ Owner's choice, OR-3 in the ticket log).
 
 **Next:** the Owner's OK on the new ids the SPEC proposes (Pounce, Second Edge, the Throw landing), then the
 build under `[fechado] ARC-0009`.
+
+**LH85–LH86.** The Owner corrected the build kit: one Osiris goal per feature (now the studio rule **OR-16**), the
+Awakening goal `ARCANA_Aspect_Strength`; the Throw landing on alert with the Owner's idea (helper status → `ForceMoveEnded`
+→ `GetPosition` → `CreateExplosionAtPosition`). Every id of the build approved. Next: the build under `[fechado] ARC-0009`.

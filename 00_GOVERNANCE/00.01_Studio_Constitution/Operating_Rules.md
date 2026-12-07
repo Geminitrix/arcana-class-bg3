@@ -1,7 +1,7 @@
 ---
 id: 00.01/Operating_Rules
 owner: Owner (changes need the Owner's OK)
-updated: 2026-12-07 (OR-59 v2: origin + kind, debug `<Type>_DEBUG_` — Owner, ARC-0037; OR-59 subclass words = display names — Owner, ARC-0038)
+updated: 2026-12-07 (OR-16 one Osiris goal per feature — Owner, ARC-0009; OR-59 v2: origin + kind, debug `<Type>_DEBUG_` — Owner, ARC-0037; OR-59 subclass words = display names — Owner, ARC-0038)
 replaces: Studio_Architecture_and_Agile_Flow_v0.4_PT.md (archived 2026-10-17, 93), 00.07 Implementation_Policy, the rule sections of AGENTS.md
 ---
 
@@ -68,6 +68,12 @@ is the ticket's `status:` field; the board (`/sync-board`) shows it.
 - **OR-14** Two editions: PC = Script Extender, Lua only manages the deck; console = no SE. Every gameplay effect lives in
   Stats / LSX / Khonsu / Osiris so both share it.
 - **OR-15** Osiris: the Owner compiles in the Story Editor; Claude reads `Story/log.txt` afterwards.
+- **OR-16** **One Osiris goal per feature** (Owner, 2026-12-07, ARC-0009; the Kingmaker's pattern). Each feature that needs
+  Osiris has its own goal, named after it (`ARCANA_<Subclass>_<Feature>`, e.g. `ARCANA_Kingmaker_CrownTheKing`); the
+  Awakening's goal is `ARCANA_Aspect_<Arcanum>` for every subclass. A goal opens with a header: what it runs, its DBs,
+  what it reads from other goals and the PROCs it calls. A feature whole in Stats has no goal. Goals answer one event
+  in alphabetical order, so a rule that must follow another goal's work runs through a PROC hook, never through its
+  own copy of the event.
 
 ## 3. Where each truth lives (write it once)
 

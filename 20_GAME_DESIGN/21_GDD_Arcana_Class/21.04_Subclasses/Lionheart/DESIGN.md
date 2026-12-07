@@ -12,7 +12,7 @@ reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-l
 > Aspect Awakening, the progression, the edge cases and the technical pattern that builds it.
 >
 > Designed 2026-10-11 → 2026-10-15 through the process in `21.04_Subclasses/_SUBCLASS_STANDARD.md` (ticket
-> ARC-0009; decisions LH1–LH85 in `DECISIONS.md`, texts in
+> ARC-0009; decisions LH1–LH86 in `DECISIONS.md`, texts in
 > `32.01/Lionheart.md`). Every gameplay effect lives in Stats, Osiris and Khonsu, so the subclass runs in
 > **both editions** (PC with the deck, console without Script Extender).
 >
@@ -505,7 +505,7 @@ in `32.01/Lionheart.md` (LH74).
 Everything is Stats, Osiris and Khonsu; nothing needs Script Extender. Signatures from `story_header.div`
 (line numbers in brackets); vanilla evidence from the extraction in `C:\Projetos\BG3\Base Game BG3`.
 
-### 12.1 Osiris — one goal per feature (LH85)
+### 12.1 Osiris — one goal per feature (OR-16, LH85)
 
 The Kingmaker's pattern: each feature that needs Osiris has its own goal, named after it; the Awakening is
 `ARCANA_Aspect_Strength`, like every Aspect. The full table (DBs, hooks, the order on one event) is in `SPEC_ARC-0009`.
@@ -585,7 +585,7 @@ Villain checked).
 | Other statuses | `LIONHEART_GRIPPED`, `LIONHEART_SEALED`, `LIONHEART_GARLAND_AURA`, `LIONHEART_GARLAND`, `LIONHEART_WEAR_THE_HIDE`, `LIONHEART_INFINITY`, `LIONHEART_TWELFTH_LABOUR`, `LIONHEART_TWELFTH_LABOUR_DOWNED`, `LIONHEART_STRANGLE_2_TECH`…`LIONHEART_STRANGLE_7_TECH`, `LIONHEART_SECOND_EDGE_FREE_TECH`, `LIONHEART_JUDGEMENT_STRIDE` | — |
 | Vanilla, reused | `BLEEDING`, `GAPING_WOUND`, `HAMSTRING`, `RESTRAINED`, `FRIGHTENED`, `PRONE`, `SILENCED` | — |
 | Osiris (LH85, one goal per feature) | goals `ARCANA_Lionheart_StandBeforeTheBeast`, `ARCANA_Lionheart_Courage`, `ARCANA_Lionheart_DrawingSteel`, `ARCANA_Lionheart_RendThrow`, `ARCANA_Lionheart_TheOrdeal`, `ARCANA_Lionheart_LionsJudgement`, `ARCANA_Aspect_Strength` · `DB_ARCANA_Lionheart_Villain`, `DB_ARCANA_Lionheart_Courage` (the other DBs are named in each goal's header) | — |
-| Added in LH85 | `LIONHEART_POUNCE`, `_2`…`_6` · `LIONHEART_SECOND_EDGE`, `LIONHEART_SECOND_EDGE_Q` · `LIONHEART_THROWN_TECH` · proposed: `Projectile_Arcana_Inner_Spell_RendThrow_Landing`, `_2`…`_6` | — |
+| Added in LH85 | `LIONHEART_POUNCE`, `_2`…`_6` · `LIONHEART_SECOND_EDGE`, `LIONHEART_SECOND_EDGE_Q` · `LIONHEART_THROWN_TECH` · `Projectile_Arcana_Inner_Spell_RendThrow_Landing`, `_2`…`_6` (LH86) | — |
 
 
 ---
