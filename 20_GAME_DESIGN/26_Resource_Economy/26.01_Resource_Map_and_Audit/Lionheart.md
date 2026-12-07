@@ -2,7 +2,7 @@
 id: 26.01/Lionheart
 owner: Balance Designer
 source: 21.04/Lionheart/DECISIONS.md (LH1–LH76), DESIGN.md §4, §6–§8
-reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08)
+reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77: Turn the Blow from level 2
 ---
 
 # 26.01 · Resource audit — The Lionheart
@@ -21,5 +21,5 @@ reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08)
 |---|---|---|
 | Action | Claw / Grip, Rend / Throw, Roar / Seal, Strangle the Lion, Fang / Palm, Lion's Judgement | Normal choice |
 | Bonus Action | Pounce / Shelter, Infinity (once per combat) | Pounce is the default turn-1 Bonus Action; Infinity costs one turn's choice once |
-| Reaction | Turn the Blow (Maiden, from level 3) | Free choice with opportunity attacks |
+| Reaction | Turn the Blow (Maiden, from level 2) | Free choice with opportunity attacks |
 | Concentration | None | — |

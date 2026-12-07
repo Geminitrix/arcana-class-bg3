@@ -66,3 +66,4 @@ reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08)
 ## Log
 
 - 2026-10-17 — QA_ARC created (ARC-0027, Owner: one QA file per playtest): sources TC_ARC-0009 merged; nothing removed.
+- 2026-12-07 — LH77 moved levels (The Garland I 3→2, forms' dice 3/7→4/8, Roar / Seal 5→6, Fang / Palm 9→10); the appendix stays verbatim, the level-by-level tests of stage 4 follow LH77.

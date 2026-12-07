@@ -2,7 +2,7 @@
 id: 21.04/Lionheart/DESIGN
 owner: Lead Class Designer
 state: design written (work flow stage 3) — Owner review pending; balance pass pending (every *(25)* value); not built
-reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip
+reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8
 ---
 
 # The Lionheart — VIII · Strength · Aspect of Courage
@@ -12,7 +12,7 @@ reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-l
 > Aspect Awakening, the progression, the edge cases and the technical pattern that builds it.
 >
 > Designed 2026-10-11 → 2026-10-15 through the process in `21.04_Subclasses/_SUBCLASS_STANDARD.md` (ticket
-> ARC-0009; decisions LH1–LH76 in `DECISIONS.md`, texts in
+> ARC-0009; decisions LH1–LH77 in `DECISIONS.md`, texts in
 > `32.01/Lionheart.md`). Every gameplay effect lives in Stats, Osiris and Khonsu, so the subclass runs in
 > **both editions** (PC with the deck, console without Script Extender).
 >
@@ -221,7 +221,7 @@ hand before the beast. Each form has an offence and a defence; nothing else in t
 |---|---|---|
 | **Offence** | The Lionheart's weapon attacks deal **+1d4** damage to the Villain | The Villain takes **−1d4** on attack rolls (weapon and spell attacks) against every creature that is not the Lionheart |
 | **Defence** | Damage from **weapon attacks** reduced by **2** *(25, draft)* | **Unarmoured:** AC = 10 + DEX + **Strength** (the Nemean hide; no cap) · **in light armour:** a small flat AC bonus *(25)* |
-| **Grows** | 1d4 → 1d6 (level 3) → 1d8 (level 7); reduction 2 → 3 → 5 *(25, drafts)* | −1d4 → −1d6 (level 3) → −1d8 (level 7); light-armour bonus per level band *(25)* |
+| **Grows** (the forms' ranks — the signature button) | 1d4 → 1d6 (level 4) → 1d8 (level 8); reduction 2 → 3 → 5 *(25, drafts)* | −1d4 → −1d6 (level 4) → −1d8 (level 8); light-armour bonus per level band *(25)* |
 
 ### 5.2 *Drawing Steel* (level 1)
 
@@ -274,7 +274,7 @@ Maiden saving throws use the Lionheart's spell save DC.
   save; on a failure the enemy is thrown a few metres *(25)* and lands **Prone**. Creatures larger than **Large**
   can't be thrown. **With 2 Courage:** greater distance and fall damage *(25)*.
 
-### 6.4 *Roar / Seal* — level 5, Action
+### 6.4 *Roar / Seal* — level 6, Action
 
 - ***Lion's Roar*** — enemies in an area *(25)* make a **Wisdom** save or are **Frightened** *(25 turns)*.
 - ***Maiden's Seal*** — the target makes a save *(ability: 25)*; on a failure it is **Silenced**, its
@@ -295,7 +295,7 @@ Heracles and the Nemean lion: the card's hand closing the beast's jaw.
 - It plays both hands in sequence — Maiden, then Lion — instead of offering a choice; it is not a container.
 - Bosses: Restrained works on any enemy that isn't immune to it; the rule needs no boss detection.
 
-### 6.6 *Fang / Palm* — level 9, Action, price 3
+### 6.6 *Fang / Palm* — level 10, Action, price 3
 
 - ***Lion's Fang*** — a heavy weapon strike *(25)*; if the target is **Bleeding**, the bleeding becomes a **Gaping
   Wound** (vanilla `GAPING_WOUND`). **With 3 Courage:** the target is **Hamstrung** (vanilla `HAMSTRING`, movement
@@ -339,13 +339,14 @@ The Villain and Courage — §4.1 to §4.3.
 
 The two forms and how they switch — §5.1 and §5.2.
 
-### 7.3 *The Garland I* (level 3) and *The Garland II* (level 7)
+### 7.3 *The Garland I* (level 2) and *The Garland II* (level 7)
 
-The garland that binds the woman and the lion: at each, both forms gain a new rule (and their dice grow, §5.1).
+The garland that binds the woman and the lion: at each, both forms gain a new rule. A passive of the subclass, not an
+Awakening tier; the forms' dice grow apart, at levels 4 and 8 (§5.1).
 
 | | **Lion** | **Maiden** |
 |---|---|---|
-| ***The Garland I*** (level 3) | **Unbowed:** can't be knocked Prone or shoved | **Turn the Blow** — reaction: when an enemy within 1.5 m of the Lionheart attacks an ally, shove that enemy 1.5 m (it doesn't interrupt the attack) |
+| ***The Garland I*** (level 2) | **Unbowed:** can't be knocked Prone or shoved | **Turn the Blow** — reaction: when an enemy within 1.5 m of the Lionheart attacks an ally, shove that enemy 1.5 m (it doesn't interrupt the attack) |
 | ***The Garland II*** (level 7) | The damage reduction also covers **spells** | Allies within **3 m** of the Lionheart gain a **fixed AC bonus** *(25)* |
 
 ### 7.4 *Second Edge* (level 5)
@@ -399,26 +400,31 @@ It chains into the ultimate. No ability score bonus.
 
 ## 9. Progression
 
-| Level | Rules (passives) | Spells |
-|---|---|---|
-| **1** | ***Stand Before the Beast*** (the Villain, Courage, cap 3) · ***Drawing Steel*** (the two forms) | Cantrip *Claw / Grip* · *Pounce / Shelter* (Bonus Action) · *Rend / Throw* |
-| 2 | — (base class) | — |
-| **3** | ***The Garland I*** (Unbowed / Turn the Blow; dice 1d6) · **8 - Strength: Awakening** · Tier I ***The Nemean Lion*** → *Infinity* | — |
-| 4 | — | — |
-| **5** | ***Second Edge*** | ***Strangle the Lion*** (ultimate) · *Roar / Seal* |
-| 6 | — | — |
-| **7** | ***The Garland II*** (reduction vs spells / allies' AC; dice 1d8) · Courage cap 5 · Tier II ***The Hydra*** | — |
-| 8 | — | — |
-| **9** | ***The Ordeal*** | *Fang / Palm* |
-| 10 | — | — |
-| **11** | — | ***Lion's Judgement*** (capstone) |
-| **12** | Courage cap 7 · Tier III ***Aspect of Courage*** (*The Twelfth Labour*) | — |
-| 13–20 | Reserved, like the rest of the class | |
+Level map v2 (LH77): every level 1–12 carries something. The forms are the signature button (§6.4 of the standard);
+their ranks sit on the feat levels 4 and 8 — the exception to `_SUBCLASS_STANDARD.md` §6.3 the Windborn (WB16) and the
+Veilwalker (DV35) took: a rank upgrades what the player already uses, so it adds no new concept beside the feat.
 
-**The journey:** learn the duel (1–3): find the Villain, stand in its reach, choose a hand each turn. Level 3 binds
-the forms closer and starts the Awakening. Level 5 is the turn the subclass becomes itself: the second blade paid
-with Courage, the ultimate, the roar and the seal. Level 7 fights two beasts at once. Level 9 answers a fallen ally
-by taking the killer as the Villain. Level 11 executes. Level 12 refuses to fall.
+| Level | What arrives | Headline | New concepts |
+|---|---|---|---|
+| **1** | ***Stand Before the Beast*** (the Villain, Courage, cap 3) · ***Drawing Steel*** (the two forms, rank 1) · cantrip *Claw / Grip* · *Pounce / Shelter* (Bonus Action) · *Rend / Throw* | "I face the beast and choose a hand" | ~8 |
+| **2** | ***The Garland I*** — Lion *Unbowed* · Maiden *Turn the Blow* | "Each form gains a rule of its own" | 2 |
+| **3** | **8 - Strength: Awakening** · Tier I ***The Nemean Lion*** (*Wear the Hide*) → Aspect card *Infinity* | "My Aspect wakes" | 3 |
+| **4** | **The forms, rank 2:** Lion +1d6 and reduction 3 · Maiden −1d6 *(25)* (+ feat) | "My forms grow stronger" | 0 (growth) |
+| **5** | ***Second Edge*** · ***Strangle the Lion*** (ultimate) | "The second blade and the finishing hold" | 2 |
+| **6** | *Roar / Seal* | "I frighten the pack or seal the beast's Weave" | 1 |
+| **7** | Tier II ***The Hydra*** (*Many Heads*) · ***The Garland II*** (reduction vs spells / allies' AC) · Courage cap 5 | "Two beasts at once" | 2 + growth |
+| **8** | **The forms, rank 3:** Lion +1d8 and reduction 5 · Maiden −1d8 *(25)* (+ feat) | "My forms at their height" | 0 (growth) |
+| **9** | ***The Ordeal*** | "I answer a fallen ally" | 1 |
+| **10** | *Fang / Palm* | "I hunt the prey or take its claws" | 1 |
+| **11** | ***Lion's Judgement*** (capstone) | "I bring the beast down" | 1 |
+| **12** | Tier III ***Aspect of Courage*** (*The Twelfth Labour*) · Courage cap 7 | "I refuse to fall" | 1 + growth |
+| 13–20 | Reserved, like the rest of the class | | |
+
+**The journey:** learn the duel (1–3): find the Villain, stand in its reach, choose a hand each turn; level 2 gives
+each hand a rule of its own and level 3 wakes the Aspect. Levels 4 and 8 make the forms themselves stronger. Level 5
+is the turn the subclass becomes itself: the second blade paid with Courage and the ultimate; level 6 brings the roar
+and the seal. Level 7 fights two beasts at once. Level 9 answers a fallen ally by taking the killer as the Villain;
+level 10 hunts. Level 11 executes. Level 12 refuses to fall.
 
 ---
 

@@ -2,7 +2,7 @@
 id: 42.04/Lionheart
 owner: Icon Artist
 source: 21.04/Lionheart/DESIGN.md §2, §6–§8, §11; 31.02/Lionheart.md
-reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08)
+reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77 (level map v2) checked, no change
 ---
 
 # 42.04 · Icon briefs — The Lionheart

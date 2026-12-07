@@ -2,7 +2,7 @@
 id: 31.02/Lionheart
 owner: Lore Writer
 source: 21.04/Lionheart/DESIGN.md §2, §11 · DECISIONS.md LH74 · 31.01_Lore_Bible.md
-reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08)
+reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77 (level map v2) checked, no change
 ---
 
 # 31.02 · Theme — The Lionheart (VIII · Strength · Aspect of Courage)

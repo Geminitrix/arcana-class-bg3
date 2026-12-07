@@ -1,6 +1,6 @@
 ---
-source: 51 Progressions (dump_progression.pl, 2026-10-17) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH76)
-synced_at: 2026-10-17 (ARC-0027 propagation)
+source: 51 Progressions (dump_progression.pl, 2026-10-17) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH77)
+synced_at: 2026-10-17 (ARC-0027 propagation); 2026-12-07 ARC-0009 (LH77 level map)
 state: synced
 ---
 
@@ -25,7 +25,7 @@ Against `21.04/_SUBCLASS_STANDARD.md` §3.
 | I2–I6 | ✅ | Stand before the beast; the champion archetype; Courage as approach (Rachman); axis Courage (free); names from the card and Heracles' Labours |
 | S1–S6 | ✅ | Card read literally; Heracles; Rachman; Garen, Jarvan IV, Seiya / Naruto; aikido |
 | W1–W2 | ✅ | Class sentence (LH74); Seal, Garland, Infinity, The Twelfth Labour carry the Weave |
-| M1–M6, K1–K6 | ✅ | One rule (Stand Before the Beast); a gear at 1, 3, 5, 7, 9, 11, 12; ultimate Strangle the Lion; cantrip and Bonus Action at 1 |
+| M1–M6, K1–K6 | ✅ | One rule (Stand Before the Beast); something at every level 1–12, the forms in ranks at 1, 4, 8 (LH77); ultimate Strangle the Lion; cantrip and Bonus Action at 1 |
 | B1–B4 | ❌ | No numbers yet — balance pass (`22.05/Lionheart.md`, DESIGN §12.4) |
 | T2 proven | ⚠️ | Vanilla patterns found for most rules (DECISIONS T2 findings); open: Maiden AC in light armour, a status holding `Sheathing`, Turn the Blow into Prone |
 | D1 Identity Sheet | ⚠️ | Aspect VFX open |
