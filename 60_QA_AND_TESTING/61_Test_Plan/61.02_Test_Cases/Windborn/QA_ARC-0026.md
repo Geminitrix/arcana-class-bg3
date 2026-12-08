@@ -4,7 +4,7 @@ title: Playtest — The Windborn — rework WB0–WB61 (levels 1–12)
 type: playtest
 subclass: unbound
 build: ARC-0026
-status: in_qa
+status: done
 owner: QA Lead
 sources: [QA-0004, QA-0005, GUIDE_ARC-0026_probes, GUIDE_ARC-0026, TC_ARC-0022]
 created: 2026-10-17
@@ -687,3 +687,4 @@ did you open, and why? What would you call the Windborn's signature?
 ## Log
 
 - 2026-10-17 — QA_ARC created (ARC-0027, Owner: one QA file per playtest): sources QA-0004, QA-0005, GUIDE_ARC-0026_probes, GUIDE_ARC-0026, TC_ARC-0022 merged; nothing removed.
+- 2026-12-07 — done: every test pass or skipped on Arcana Test Guides (63 pass, 2 PC skips: L1.11, L2.6), 0 failed; the build ticket ARC-0026 was closed on 2026-11-16 and this file had stayed in_qa. Off the test page.

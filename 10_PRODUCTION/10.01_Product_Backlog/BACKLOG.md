@@ -25,11 +25,10 @@
 | [QA_ARC-0017](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Heartsong/QA_ARC-0017.md) | Playtest — The Heartsong — refining R49–R68 (levels 1–12) | playtest | QA Lead |  | / | ready |  |  |
 | [QA_ARC-0020](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Veilwalker/QA_ARC-0020.md) | Playtest — The Veilwalker — rework DV1–DV35 (levels 1–12) | playtest | QA Lead |  | / | in_qa |  |  |
 | [QA_ARC-0025](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Starchild/QA_ARC-0025.md) | Playtest — The Starchild — rework SC0–SC36 (levels 1–12) | playtest | QA Lead |  | / | draft |  |  |
-| [QA_ARC-0026](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Windborn/QA_ARC-0026.md) | Playtest — The Windborn — rework WB0–WB61 (levels 1–12) | playtest | QA Lead |  | / | in_qa |  |  |
 | [QA_ARC-0030](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Class/QA_ARC-0030.md) | Playtest — The Arcana — Osiris goals: standard and preventive fixes (any level) | playtest | QA Lead |  | / | ready |  |  |
 | [QA_ARC-0035](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Class/QA_ARC-0035.md) | Playtest — The Arcana — Osiris standard: Kingmaker casts and pins (any level) | playtest | QA Lead |  | / | ready |  |  |
 | [QA_ARC-0036](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Veilwalker/QA_ARC-0036.md) | Playtest — The Veilwalker — ids renamed, the Double's rules restored (any level) | playtest | QA Lead |  | / | ready |  |  |
 | [QA_ARC-0037](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Class/QA_ARC-0037.md) | Playtest — The Arcana — ids renamed to taxonomy v2 (any level) | playtest | QA Lead |  | / | ready |  |  |
 | [QA_ARC-0038](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Class/QA_ARC-0038.md) | Playtest — The Arcana — subclass names everywhere and the Toolkit order (any level) | playtest | QA Lead |  | / | ready |  |  |
 
-Done tickets: 24.
+Done tickets: 25.
