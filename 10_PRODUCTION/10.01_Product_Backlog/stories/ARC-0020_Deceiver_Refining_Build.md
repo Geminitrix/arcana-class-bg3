@@ -67,3 +67,6 @@ created: 2026-10-16
   (`_wip/Veilwalker/arc0020/apply_part2.sh`): backup `94_Safety_Backups/ARC-0020_2026-12-08_part2`, every file
   identical to the dry run, `sync_data`, `validate` 0 errors, `check_osiris` 40 goals OK. Next: the Owner compiles the
   Story, then plays the Part 2 tests.
+- 2026-12-08 — **Bug (OR-11), QA L11.2 FAIL:** Grand Deception cast with two Doubles within 3 m of an enemy that
+  failed its save gave it 1 Doubt, not 2 (DV22: one per Double before the cast). Owner: a bug to fix. Not investigated
+  yet; the test's plan B is to snapshot the Doubles on the card's technical status instead of UsingSpell.

@@ -601,7 +601,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** That enemy gains 2 Doubt
 - **Fails if:** It gains 0, 1 or the old flat 2 regardless of the Doubles (see L11.3)
 - **Plan B:** Snapshot the Doubles on the card's technical status instead of UsingSpell
-- **Result:** note — Usei já tendo dois Doubles, usando Grand Deception criando mais 2 doubles, mas o inimigo só ganhou 1 doubt.
+- **Result:** FAIL — Usei já tendo dois Doubles, usando Grand Deception criando mais 2 doubles, mas o inimigo só ganhou 1 doubt.
 
 ### L11.3 · An enemy with no Double near it gains no Doubt
 
