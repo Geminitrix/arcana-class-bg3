@@ -126,6 +126,22 @@
                "rule" : "DV14",
                "steps" : "Cast Friends on a non-hostile creature and start a dialogue with a Charisma check",
                "title" : "Friends gives Advantage on Charisma checks"
+            },
+            {
+               "expected" : "The Veil, The Veil: Double and Telepathy are listed (supersedes L1.1's \"no Telepathy\")",
+               "fails" : "Either is missing",
+               "id" : "L1.15",
+               "rule" : "DV40, DV41",
+               "steps" : "Look at the passives of a new level-1 Veilwalker",
+               "title" : "Level 1 also grants Telepathy and The Veil: Double"
+            },
+            {
+               "expected" : "The roll against her shows −2; the roll against the Double has no Doubt penalty (supersedes L1.9's \"and her Doubles\")",
+               "fails" : "The Double's roll shows −2, or hers does not",
+               "id" : "L1.16",
+               "rule" : "DV42",
+               "steps" : "Give an enemy 2 Doubt; let it attack her, then a Double; read both rolls",
+               "title" : "Doubt's attack penalty counts against her, not against her Doubles"
             }
          ]
       },
@@ -240,6 +256,22 @@
                "rule" : "DESIGN §5",
                "steps" : "Let a Veiled Prison land; attack the target from within 3 m",
                "title" : "Veiled Prison: Incapacitated, critical hits from 3 m"
+            },
+            {
+               "expected" : "Against the Double: Advantage; against her: Disadvantage (supersedes L3.3 for the Double)",
+               "fails" : "Disadvantage against the Double, or Advantage against her",
+               "id" : "L3.7",
+               "rule" : "DV42",
+               "steps" : "At Tier I, let an enemy with Doubt attack a Double, then her",
+               "title" : "Veiled: doubting enemies attack her Doubles with Advantage"
+            },
+            {
+               "expected" : "Veiled, Two Pillars and Pomegranates open status tooltips; The Veil Lifts opens the spell; \"Awakening Progress\" opens the progress status; icons are the Windborn's (SpellSlotRestoration, _1 on Awakened I)",
+               "fails" : "A link opens a passive or nothing, or the old Bestow Curse icon",
+               "id" : "L3.8",
+               "rule" : "DV45, _SUBCLASS_STANDARD §7.1",
+               "steps" : "Hover the Awakening passive and each of its links; look at the icons of the passive, the progress status and Awakened I",
+               "title" : "The Awakening passive points to the tier statuses"
             }
          ]
       },
@@ -355,6 +387,14 @@
                "rule" : "DV16",
                "steps" : "With three Doubles, summon one more",
                "title" : "Cap 3: a fourth Double retires the oldest, quietly"
+            },
+            {
+               "expected" : "One Double appears; her AC rises by 1 (supersedes L5.6)",
+               "fails" : "Two Doubles, or the AC does not follow the count",
+               "id" : "L5.8",
+               "rule" : "DV38",
+               "steps" : "Cast Eidolon with a level-3 slot",
+               "title" : "Eidolon at slot 3 summons one Double"
             }
          ]
       },
@@ -413,7 +453,7 @@
          "setup" : "Level up to 7. A fight with five or more enemies close together.",
          "tests" : [
             {
-               "expected" : "Two Pillars is new; the cap is still 3 (the oldest Double retires)",
+               "expected" : "Two Pillars and Twice-Told: Eidolon are new; the cap is still 3 (the oldest Double retires)",
                "fails" : "Four Doubles stay at level 7",
                "id" : "L7.1",
                "rule" : "DV35",
@@ -443,6 +483,22 @@
                "rule" : "DESIGN §4.6",
                "steps" : "At Tier II, make two enemies Deluded in the same turn",
                "title" : "Two Pillars fires once per turn"
+            },
+            {
+               "expected" : "The first cast keeps her action (the icon glows before it); the second spends the action",
+               "fails" : "The first spends the action, or the second is free too",
+               "id" : "L7.5",
+               "rule" : "DV39",
+               "steps" : "At the start of her turn, cast Eidolon; then cast Eidolon again",
+               "title" : "Twice-Told: Eidolon: the first Eidolon of the turn costs no action"
+            },
+            {
+               "expected" : "Each turn one Eidolon is free; an unused free cast does not stack into two",
+               "fails" : "No free cast on a later turn, or two free casts at level 7",
+               "id" : "L7.6",
+               "rule" : "DV39",
+               "steps" : "End the turn without casting Eidolon; next turn cast it; the turn after, cast it again",
+               "title" : "The free Eidolon comes back every turn"
             }
          ]
       },
@@ -453,11 +509,11 @@
          "setup" : "Level up to 8 (take the feat). A fight.",
          "tests" : [
             {
-               "expected" : "Four Doubles stay; a fifth retires the oldest, quietly",
+               "expected" : "Four Doubles stay; a fifth retires the oldest, quietly; Twice-Told Whispers is new on the level-up screen",
                "fails" : "Only three stay, or five",
                "id" : "L8.1",
                "rule" : "DV35, DV16",
-               "steps" : "Summon four Doubles (Eidolon twice at slot 3, or Veilstep and Eidolon)",
+               "steps" : "Summon four Doubles (Eidolon over two turns, or Veilstep and Eidolon)",
                "title" : "Level 8 raises the cap to 4"
             },
             {
@@ -467,6 +523,14 @@
                "rule" : "DV7",
                "steps" : "With four Doubles, read her AC",
                "title" : "Four Doubles give her +4 AC"
+            },
+            {
+               "expected" : "The first keeps her action; the second spends it; next turn the first is free again",
+               "fails" : "The first spends the action, or the second is free too",
+               "id" : "L8.3",
+               "rule" : "DV44",
+               "steps" : "At the start of her turn, cast Malicious Whispers; then cast it again",
+               "title" : "Twice-Told Whispers: the first Malicious Whispers of the turn costs no action"
             }
          ]
       },
@@ -485,12 +549,12 @@
                "title" : "The Doubles learn Unveil: swap with her, once per round"
             },
             {
-               "expected" : "Three Doubles appear",
+               "expected" : "One Double appears (DV38)",
                "fails" : "Two, or four",
                "id" : "L9.2",
                "rule" : "DESIGN §5",
                "steps" : "Cast Eidolon with a level-5 slot (with no Double on the field)",
-               "title" : "Eidolon at slot 5 summons three Doubles"
+               "title" : "Eidolon at slot 5 still summons one Double"
             },
             {
                "expected" : "The save has Disadvantage; on a failure the enemy fights for her",
@@ -599,7 +663,7 @@
          "setup" : "Level up to 12. A long fight with five or more enemies; reach Tier III (10 Doubt).",
          "tests" : [
             {
-               "expected" : "Aspect of Doubt and cap 5; Mirrored Self and Mirrored Spell are not granted again; five Doubles stay",
+               "expected" : "Pomegranates and cap 5; Mirrored Self and Mirrored Spell are not granted again; five Doubles stay",
                "fails" : "Cap 4, or the cards arrive again",
                "id" : "L12.1",
                "rule" : "DV35, DV21",
@@ -607,7 +671,7 @@
                "title" : "Level 12 grants Tier III and cap 5, and nothing moves away from it"
             },
             {
-               "expected" : "Tier III wakes at the tenth stack; Charisma unchanged; the status reads the new Aspect of Doubt line (\"splinters by itself… reach 4m\")",
+               "expected" : "Tier III wakes at the tenth stack; Charisma unchanged; the status reads the Pomegranates line (\"it bursts in a Splinter where it was struck\"), with no radius",
                "fails" : "Charisma rises, or the old text",
                "id" : "L12.2",
                "rule" : "DV21 (A5)",
@@ -618,10 +682,9 @@
                "expected" : "Both enemies take one 1d6 Psychic hit and 1 Doubt each; one damage number per enemy",
                "fails" : "The enemy at 3.5 m is missed, or an enemy takes two hits",
                "id" : "L12.3",
-               "planb" : "A Tier III shapeshift rule with a damage-free Splinter",
-               "rule" : "DV21 (SPEC probe B6)",
+               "rule" : "DV43 (was DV21, SPEC probe B6)",
                "steps" : "At Tier III, Splinter a Double with one enemy 2 m away and another 3.5 m away",
-               "title" : "At Tier III a Splinter is one burst of 4 m"
+               "title" : "At Tier III a Splinter is still one burst of 4 m"
             },
             {
                "expected" : "Two Pillars seeds the neighbour (the Deluded counts as hers); the Doubt counted on her progress status",
@@ -682,6 +745,22 @@
                "rule" : "DV21 (V3)",
                "steps" : "Note the turn Tier III wakes and how many bursts the fight has",
                "title" : "The peak happens in a normal fight"
+            },
+            {
+               "expected" : "The first two keep her action; the third spends it",
+               "fails" : "The second spends the action (the charge given back was consumed by the same cast), or the third is free",
+               "id" : "L12.11",
+               "rule" : "DV39 (probe: OnCastResolved gives the charge back after the cast that used the first)",
+               "steps" : "At the start of her turn, cast Eidolon three times (enough slots)",
+               "title" : "From level 12 the first two Eidolons of the turn cost no action"
+            },
+            {
+               "expected" : "Both times one 1d6 Psychic hit and 1 Doubt — the same 4 m, one hit",
+               "fails" : "Two hits at Tier III, or a different radius",
+               "id" : "L12.12",
+               "rule" : "DV43",
+               "steps" : "Splinter a Double with an enemy 3.5 m away, once before Tier III and once at Tier III",
+               "title" : "Splinter at Tier III and below hits the same way"
             }
          ]
       },
@@ -691,7 +770,7 @@
          "setup" : "",
          "tests" : [
             {
-               "expected" : "The rows of DESIGN §9.1: something at every level 1–12, no Telepathy, no Doubt passive",
+               "expected" : "The rows of DESIGN §9.1: something at every level 1–12, Telepathy and The Veil: Double at level 1, Twice-Told: Eidolon at 7, Twice-Told Whispers at 8, no Doubt passive",
                "fails" : "Any level differs",
                "id" : "A.1",
                "kind" : "observe",

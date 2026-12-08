@@ -252,7 +252,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** Every Double Splinters, every Seed of hers bursts, and each surviving enemy with Doubt becomes Deluded
 - **Fails if:** A Double stays, a Seed stays, or an enemy with Doubt is not Deluded
 - **Plan B:** Explode at each Double's position from Osiris
-- **Result:** —
+- **Result:** pass
 
 ### L3.5 · Veiled Prison: Disadvantage on the save at 2 Doubt, not at 1
 
@@ -411,7 +411,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Look at the level-up screen and the hotbar
 - **Expected:** Veilstep and Twice-Told are new at level 6
 - **Fails if:** Either is missing
-- **Result:** —
+- **Result:** pass
 
 ### L6.2 · Veilstep: teleport, burst on landing, a Double where she stood
 
@@ -419,7 +419,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Veilstep to a spot within 18 m near enemies
 - **Expected:** She teleports, enemies around the landing take Force damage, a Double stands where she was
 - **Fails if:** No Double, or it appears at the landing
-- **Result:** —
+- **Result:** pass
 
 ### L6.3 · Withdraw swaps her with that Double
 
@@ -427,7 +427,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Within 2 turns of Veilstep, cast Withdraw
 - **Expected:** She and the Veilstep Double trade places
 - **Fails if:** No Withdraw, or no swap
-- **Result:** —
+- **Result:** pass
 
 ### L6.4 · Twice-Told: Veilstep appears after Veilstep
 
@@ -435,7 +435,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Veilstep, then look at the hotbar
 - **Expected:** *Twice-Told: Veilstep* is offered
 - **Fails if:** It is missing
-- **Result:** —
+- **Result:** pass
 
 ### L6.5 · Twice-Told recasts the last damaging card, once per turn
 
@@ -443,7 +443,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Seed of Doubt, then Twice-Told as a Bonus Action; try a second Twice-Told the same turn
 - **Expected:** Seed of Doubt again; the second use that turn is refused
 - **Fails if:** It recasts something else, costs an Action, or works twice in a turn
-- **Result:** —
+- **Result:** pass
 
 ## Level 7 — Tier II: every Deluded enemy seeds the next
 
@@ -455,7 +455,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Look at the level-up screen; then with three Doubles summon one more
 - **Expected:** Two Pillars and Twice-Told: Eidolon are new; the cap is still 3 (the oldest Double retires)
 - **Fails if:** Four Doubles stay at level 7
-- **Result:** —
+- **Result:** note — Passed 2026-12-08 before Part 2; the test changed (DV39) — play again.
 
 ### L7.2 · Seven Doubt wake Tier II
 
@@ -463,7 +463,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** After Tier I, keep applying Doubt and watch the progress status
 - **Expected:** Tier II *Two Pillars* wakes at the seventh stack
 - **Fails if:** It wakes at another count
-- **Result:** —
+- **Result:** pass
 
 ### L7.3 · Two Pillars: a Deluded enemy seeds its nearest un-Seeded neighbour
 
@@ -471,7 +471,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At Tier II, make an enemy Deluded with another enemy within 6 m of it that has no Seed
 - **Expected:** That nearest enemy gains her Seed
 - **Fails if:** No Seed, or it goes to an enemy farther than 6 m
-- **Result:** —
+- **Result:** pass
 
 ### L7.4 · Two Pillars fires once per turn
 
@@ -479,7 +479,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At Tier II, make two enemies Deluded in the same turn
 - **Expected:** Only the first one seeds a neighbour
 - **Fails if:** Both seed a neighbour
-- **Result:** —
+- **Result:** pass
 
 ### L7.5 · Twice-Told: Eidolon: the first Eidolon of the turn costs no action
 
@@ -507,7 +507,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Summon four Doubles (Eidolon over two turns, or Veilstep and Eidolon)
 - **Expected:** Four Doubles stay; a fifth retires the oldest, quietly; Twice-Told Whispers is new on the level-up screen
 - **Fails if:** Only three stay, or five
-- **Result:** —
+- **Result:** note — Passed 2026-12-08 before Part 2; the test changed (DV44) — play again.
 
 ### L8.2 · Four Doubles give her +4 AC
 
@@ -515,7 +515,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** With four Doubles, read her AC
 - **Expected:** Base AC + 4
 - **Fails if:** The layer stops at +3
-- **Result:** —
+- **Result:** pass
 
 ### L8.3 · Twice-Told Whispers: the first Malicious Whispers of the turn costs no action
 
@@ -535,7 +535,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** On a Double's turn, cast Unveil; then try Unveil with a second Double in the same round
 - **Expected:** She and the Double trade places; the second Unveil that round is refused
 - **Fails if:** No Unveil, no swap, or two swaps in a round
-- **Result:** —
+- **Result:** pass
 
 ### L9.2 · Eidolon at slot 5 still summons one Double
 
@@ -543,7 +543,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Eidolon with a level-5 slot (with no Double on the field)
 - **Expected:** One Double appears (DV38)
 - **Fails if:** Two, or four
-- **Result:** —
+- **Result:** note — Passed 2026-12-08 before Part 2; the test changed (DV38: one Double) — play again.
 
 ### L9.3 · Marionette: Disadvantage on the save at 2 Doubt
 
@@ -551,7 +551,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Marionette on an enemy with 2 Doubt
 - **Expected:** The save has Disadvantage; on a failure the enemy fights for her
 - **Fails if:** No Disadvantage, or no control
-- **Result:** —
+- **Result:** pass
 
 ## Level 10 — The mirror: Mirrored Self and Mirrored Spell
 
@@ -563,7 +563,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Look at the level-up screen
 - **Expected:** Both cards are new at level 10
 - **Fails if:** Either is missing
-- **Result:** —
+- **Result:** pass
 
 ### L10.2 · Mirrored Self: her next single-target spell gains a second target
 
@@ -571,7 +571,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Use Mirrored Self, then cast Binding Falsehood
 - **Expected:** The spell takes two targets
 - **Fails if:** Only one target
-- **Result:** —
+- **Result:** pass
 
 ### L10.3 · Mirrored Spell copies a spell cast near her
 
@@ -579,7 +579,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Use Mirrored Spell; let an enemy caster cast a spell within 18 m
 - **Expected:** She gains a copy of that spell she can cast
 - **Fails if:** No copy
-- **Result:** —
+- **Result:** pass
 
 ## Level 11 — Grand Deception: the whole field is a lie she placed
 
@@ -592,7 +592,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** With two Doubles on the field, cast Grand Deception
 - **Expected:** Two new Doubles appear (cap 4 at this level)
 - **Fails if:** More or fewer than the cap
-- **Result:** —
+- **Result:** pass
 
 ### L11.2 · An enemy beside two Doubles gains 2 Doubt on a failed save
 
@@ -601,7 +601,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** That enemy gains 2 Doubt
 - **Fails if:** It gains 0, 1 or the old flat 2 regardless of the Doubles (see L11.3)
 - **Plan B:** Snapshot the Doubles on the card's technical status instead of UsingSpell
-- **Result:** —
+- **Result:** note — Usei já tendo dois Doubles, usando Grand Deception criando mais 2 doubles, mas o inimigo só ganhou 1 doubt.
 
 ### L11.3 · An enemy with no Double near it gains no Doubt
 
@@ -609,7 +609,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Same cast: look at an enemy within 9 m that failed but had no Double within 3 m
 - **Expected:** No Doubt
 - **Fails if:** It gains Doubt
-- **Result:** —
+- **Result:** pass
 
 ### L11.4 · The new Doubles don't count
 
@@ -617,7 +617,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Grand Deception with no Double on the field, enemies close around her
 - **Expected:** The new Doubles appear; no enemy gains Doubt from them
 - **Fails if:** Enemies gain Doubt from the Doubles the spell just made
-- **Result:** —
+- **Result:** pass
 
 ### L11.5 · The tooltip states the rule
 
@@ -625,7 +625,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Hover Grand Deception
 - **Expected:** "…gain 1 stack of Doubt for each of your Doubles that stood within 3m of them before the cast"
 - **Fails if:** It still says 2 stacks
-- **Result:** —
+- **Result:** pass
 
 ### L11.6 · Placement changes the result
 
@@ -646,7 +646,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Look at the level-up screen; summon five Doubles
 - **Expected:** Pomegranates and cap 5; Mirrored Self and Mirrored Spell are not granted again; five Doubles stay
 - **Fails if:** Cap 4, or the cards arrive again
-- **Result:** —
+- **Result:** note — Passed 2026-12-08 before Part 2; the test changed (Pomegranates) — play again.
 
 ### L12.2 · Ten Doubt wake Tier III without a Charisma bonus
 
@@ -654,7 +654,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Note her Charisma; reach Tier III; read it again and hover the tier status
 - **Expected:** Tier III wakes at the tenth stack; Charisma unchanged; the status reads the Pomegranates line ("it bursts in a Splinter where it was struck"), with no radius
 - **Fails if:** Charisma rises, or the old text
-- **Result:** —
+- **Result:** note — Passed 2026-12-08 before Part 2; the test changed (Pomegranates text) — play again.
 
 ### L12.3 · At Tier III a Splinter is still one burst of 4 m
 
@@ -662,7 +662,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At Tier III, Splinter a Double with one enemy 2 m away and another 3.5 m away
 - **Expected:** Both enemies take one 1d6 Psychic hit and 1 Doubt each; one damage number per enemy
 - **Fails if:** The enemy at 3.5 m is missed, or an enemy takes two hits
-- **Result:** —
+- **Result:** note — Passed 2026-12-08 before the Osiris fix (Splinter burst twice at Tier III) — play again.
 
 ### L12.4 · The burst's Doubt is hers
 
@@ -671,7 +671,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** Two Pillars seeds the neighbour (the Deluded counts as hers); the Doubt counted on her progress status
 - **Fails if:** No Seed for the neighbour — the Doubt is not credited to her
 - **Plan B:** The burst applies Doubt from Osiris on each enemy within 4 m
-- **Result:** —
+- **Result:** pass
 
 ### L12.5 · A Double destroyed by an enemy bursts by itself
 
@@ -680,7 +680,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** About a second later a 4 m burst where the Double stood: 1d6 Psychic and 1 Doubt to each enemy in it; the destroyer also gains its own Doubt for believing the lie
 - **Fails if:** No burst, or it lands elsewhere
 - **Plan B:** Read the position on the hit (AttackedBy), not on the death
-- **Result:** —
+- **Result:** pass — Funcionou, mas teve um pouco de delay, mas funcionou.
 
 ### L12.6 · No burst when no enemy destroyed it
 
@@ -688,7 +688,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At Tier III: Dismiss a Double; retire one with the cap; let an ally destroy one
 - **Expected:** None of them bursts
 - **Fails if:** Any of them bursts
-- **Result:** —
+- **Result:** pass
 
 ### L12.7 · Her death ends the Doubles without bursting
 
@@ -696,7 +696,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At Tier III with Doubles next to enemies, let her go down
 - **Expected:** Every Double vanishes; no burst
 - **Fails if:** A Double stays or bursts
-- **Result:** —
+- **Result:** pass
 
 ### L12.8 · Ready: Which One? swaps her with the nearest Double
 
@@ -705,7 +705,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** The reaction asks; she swaps with the nearest Double, the attack misses, that Double is destroyed without bursting, the attacker gains Doubt in her name
 - **Fails if:** No swap, a burst, or the attacker gains no Doubt
 - **Plan B:** Raise the Doubt through the Doubt goal with her as the cause
-- **Result:** —
+- **Result:** pass
 
 ### L12.9 · Her Arcane spells no longer add Charisma to damage
 
@@ -713,7 +713,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At Tier III, cast Seed of Doubt and read the damage breakdown
 - **Expected:** No Charisma modifier added
 - **Fails if:** The Charisma bonus is still there
-- **Result:** —
+- **Result:** pass
 
 ### L12.10 · The peak happens in a normal fight
 
@@ -722,7 +722,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** Tier III wakes before the fight is decided; the bursts feel like the peak
 - **Fails if:** It wakes after the fight is decided — design feedback
 - **Kind:** observe
-- **Result:** —
+- **Result:** pass
 
 ### L12.11 · From level 12 the first two Eidolons of the turn cost no action
 
