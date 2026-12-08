@@ -174,13 +174,35 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="e68992a5-e556-4207-957d-17363492c38d" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Telepathy" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h87105db1gb18ag4156gf9abgd43725d9eb27" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7842e27dg8735g34a2g4b1eg277ee1e249ea" version="3" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_ReadThoughts" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="Tag(DETECTTHOUGHTS)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="9a567479-2eb4-15d3-736e-e4b11bf0eed8" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_TheVeil" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hb16708e1ge3edg9ce1g5712g5b26977fbc01" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h8cce4774gc43ag85c1gfbf4g7a2213dd6822" version="7" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hb16708e1ge3edg9ce1g5712g5b26977fbc01" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h8cce4774gc43ag85c1gfbf4g7a2213dd6822" version="8" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Cleric_InvokeDuplicity" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="h475554feg85f0g3262gf95agde7fb3d1ed7e" version="2" />
+        <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="h475554feg85f0g3262gf95agde7fb3d1ed7e" version="4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="bda0cf83-7563-4721-bf47-f0be054ac9f0" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_TheVeil_Double" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h5da70ae1gd220g1b1fg3de3g49c11087e248" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4b2d1cfag851bgb8a5g291ag63d19a7cceb9" version="1" />
+        <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="h3a0d68e4ge221gd0e5g85a0gb280bc28526b" version="2" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Cleric_InvokeDuplicity" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -188,7 +210,17 @@
         <field name="UUID" type="IdTableFieldDefinition" value="466acc8b-c228-e4de-fd19-43305ea03750" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_TwoTruths" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hfee555ecge359g9561g4e9eg6a29ada33029" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h044da674g7686g830dg2f87g5b39f2ff46e4" version="4" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h044da674g7686g830dg2f87g5b39f2ff46e4" version="5" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Illusion_MirrorImage" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="89763435-e3a5-4f3d-8f12-94de744279a0" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_TwiceTold_Eidolon" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3ee3c7a3g6acbg68ecg5e64g82c33ae358eb" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h9749755ag6ff0gd53egf8b9ge3d743027879" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Illusion_MirrorImage" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -239,38 +271,6 @@
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
         <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(IsMirroredSelfSpell(),ModifyNumberOfTargets(AdditiveBase,1,false),ModifyTooltipDescription());" />
         <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_SplitEnchantment" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="935b081d-0d67-6d0b-2328-21634484a56a" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Doubt" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h096fc856g5f2bg6f33ge7acg6da9b3338f67" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h982669dfg04a3ga0f4g08eegc9a58855ea02" version="2" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Illusion_PhantasmalForce" />
-        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="e68992a5-e556-4207-957d-17363492c38d" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Telepathy" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h87105db1gb18ag4156gf9abgd43725d9eb27" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7842e27dg8735g34a2g4b1eg277ee1e249ea" version="3" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Action_ReadThoughts" />
-        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="Tag(DETECTTHOUGHTS)" />
-        <field name="BoostContext" type="EnumerationListTableFieldDefinition" value="OnCreate" enumeration_type_name="StatsFunctorContext" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="cdcab308-d67c-4925-917e-dc374aebbd6c" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_UnlockFriends" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h8709ef7ag7a77ge454g2615g595ec90f59ad" version="2" />
-        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Target_Arcana_Util_Spell_Friends);" />
-        <field name="BoostContext" type="EnumerationListTableFieldDefinition" value="OnCreate" enumeration_type_name="StatsFunctorContext" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -327,6 +327,16 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="0fb316f0-5503-a407-5c89-a9573da01052" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Aspect_HighPriestess_Awakened_III_Damage" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h77a96793gb7edg0637g7edagadeac5101250" version="3" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Necromancy_BestowCurse" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="IF(IsCardSpell() or IsArcanaCantrip()):DamageBonus(max(0, CharismaModifier));" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="255bff0d-e9dc-89af-b6b0-621f2f1f7851" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_WhichOne" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h2d5f3701gd280g0d1bgced0g444f2878bf39" version="1" />
@@ -334,16 +344,6 @@
         <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_IllusorySelf" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
         <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_WhichOne);ActionResource(ArcanaReactWhichOne,1,0)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="0fb316f0-5503-a407-5c89-a9573da01052" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Aspect_HighPriestess_Awakened_III_Damage" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h77a96793gb7edg0637g7edagadeac5101250" version="3" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Necromancy_BestowCurse" />
-        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="IF(IsCardSpell() or IsArcanaCantrip()):DamageBonus(max(0, CharismaModifier));" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
@@ -1196,7 +1196,7 @@
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
     </stat_object>
-    <stat_object is_substat="false">
+    <stat_object color="#FFA52A2A" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="88932e3e-1d10-2dd5-3fe5-01cadf2501b0" />
         <field name="Name" type="NameTableFieldDefinition" value="LIONHEART PASSIVES" />
@@ -1392,5 +1392,5 @@
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
     </stat_object>
-</stat_objects>
+  </stat_objects>
 </stats>

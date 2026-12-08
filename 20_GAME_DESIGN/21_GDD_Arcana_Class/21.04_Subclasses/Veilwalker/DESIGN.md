@@ -1,8 +1,8 @@
 ---
 id: 21.04/Veilwalker/DESIGN
 owner: Lead Class Designer
-state: design (DV1–DV35); approved by the Owner 2026-11-25; build kit ready (SPEC_ARC-0020, TOOLKIT_ARC-0020, delta on the Veil build). The game still has the Veil build of 2026-10-07 with the stage-1 names and the old map (`05.02/Veilwalker.md`) until the ARC-0020 build ships
-reviewed: 2026-10-16 ARC-0019 — written from DECISIONS.md (DV1–DV32) and REFINE_Deceiver.md; replaces 2026-10-06-deceiver-veil-design.md (archived); 2026-10-16 ARC-0020 — sizes approved, now in 25 (placeholders removed); 2026-10-16 ARC-0021 — display name *Veilwalker* (DV33); 2026-10-16 ARC-0020 — Task 0.5 prepared (Splinter on Command), no change; 2026-10-16 ARC-0020 — Tasks 0.6–0.7 prepared, no change; 2026-10-16 ARC-0020 — stage 1 applied (names in game), no change; 2026-11-25 ARC-0020 — level map v2 (DV35): §4.2, §5, §6, §9; 2026-11-25 ARC-0020 — build kit: §13.2 burst path, §14 ids kept and DV25 deferred; 2026-11-25 ARC-0020 — DV36 Osiris goals (§13.1)
+state: design (DV1–DV45); approved by the Owner 2026-11-25; build kit ready (SPEC_ARC-0020, TOOLKIT_ARC-0020, delta on the Veil build). The game still has the Veil build of 2026-10-07 with the stage-1 names and the old map (`05.02/Veilwalker.md`) until the ARC-0020 build ships
+reviewed: 2026-10-16 ARC-0019 — written from DECISIONS.md (DV1–DV32) and REFINE_Deceiver.md; replaces 2026-10-06-deceiver-veil-design.md (archived); 2026-10-16 ARC-0020 — sizes approved, now in 25 (placeholders removed); 2026-10-16 ARC-0021 — display name *Veilwalker* (DV33); 2026-10-16 ARC-0020 — Task 0.5 prepared (Splinter on Command), no change; 2026-10-16 ARC-0020 — Tasks 0.6–0.7 prepared, no change; 2026-10-16 ARC-0020 — stage 1 applied (names in game), no change; 2026-11-25 ARC-0020 — level map v2 (DV35): §4.2, §5, §6, §9; 2026-11-25 ARC-0020 — build kit: §13.2 burst path, §14 ids kept and DV25 deferred; 2026-11-25 ARC-0020 — DV36 Osiris goals (§13.1); 2026-12-08 ARC-0020 — DV38–DV45 (one Double per Eidolon, Twice-Told: Eidolon and Whispers, Telepathy back, The Veil in two, Veiled vs Doubles, Splinter 4 m, Pomegranates): §4–§9, §11–§14
 ---
 
 # The Veilwalker — II · The High Priestess · Aspect of Doubt
@@ -115,7 +115,7 @@ no one watching can follow.* Her Doubles are the Weave bent into her shape; *Bin
 
 > **Every lie an enemy believes plants Doubt; at the third, it is Deluded.**
 
-Taught once, on the visible passive **The Veil**, which also explains the Doubles (DV19). A *lie believed* is: a
+Taught once, on the visible passive **The Veil**; the visible passive **The Veil: Double** explains the Doubles (DV19, DV41). A *lie believed* is: a
 Double destroyed by an enemy (the destroyer believed it), an enemy caught in a *Splinter*, her Seed bursting on it,
 and *Malicious Whispers* on a Seeded target. No card carries its own exception.
 
@@ -124,7 +124,7 @@ and *Malicious Whispers* on a Seeded target. No card carries its own exception.
 | Rule | Value |
 |---|---|
 | Body | 1 HP, fixed AC, no level scaling (DV4); her look, the Duplicity shimmer |
-| Summoned by | *Eidolon* (1, then 2, then 3 by slot), *Veilstep* (one where she stood), *Grand Deception* (up to the cap) |
+| Summoned by | *Eidolon* (one, at any slot, DV38), *Veilstep* (one where she stood), *Grand Deception* (up to the cap) |
 | Cap | 3 · 4 at level 8 · 5 at level 12 (DV16, DV35). Past the cap the oldest goes without a Splinter and without Doubt |
 | For her | +1 AC per Double (DV7) |
 | Turn | Its own turn, player-controlled: movement + one action; Dash, Disengage; *Dismiss* is free; no attacks, no bonus action, no reaction (DV5) |
@@ -133,7 +133,7 @@ and *Malicious Whispers* on a Seeded target. No card carries its own exception.
 
 | Double's spell | From | Effect |
 |---|---|---|
-| **Splinter** | 1 | 3 m burst, Psychic *(25)*, 1 Doubt per enemy hit; the Double is gone. From Tier III the area is a wider radius *(25)* (DV21) |
+| **Splinter** | 1 | 4 m burst, Psychic *(25)*, 1 Doubt per enemy hit; the Double is gone. The radius never changes (DV43) |
 | **Reflected Seed** | 5 (*Two Truths*) | Half of her *Seed of Doubt* at her highest slot, and lays her Seed (DV17) |
 | **Reflected Falsehood** | 5 | Half of her *Binding Falsehood*'s damage; WIS save or Restrained 1 turn |
 | **Unveil** | 9 | Swap places with her; once per round across all Doubles |
@@ -144,9 +144,9 @@ and *Malicious Whispers* on a Seeded target. No card carries its own exception.
 | Rule | Value |
 |---|---|
 | Stacks | 1 and 2, lasting 3 turns, refreshed by each new stack; the **third** makes the enemy **Deluded** (Confused, 1 turn) and the stacks reset |
-| Per stack | −1 to Wisdom saves and −1 to attack rolls against her and her Doubles *(25)* |
+| Per stack | −1 to Wisdom saves and −1 to attack rolls against her *(25)*; not against her Doubles (DV42) |
 | Sources | §4.1 (every lie believed); *Grand Deception*; *Ready: Which One?*; the Tier II spread |
-| Payoffs | *Veiled Prison* and *Marionette*: Disadvantage on the save at 2+ Doubt; *Veiled* (Tier I) |
+| Payoffs | *Veiled Prison* and *Marionette*: Disadvantage on the save at 2+ Doubt; *Veiled* (Tier I): Disadvantage against her, Advantage against her Doubles |
 
 ### 4.4 The Seed
 
@@ -162,7 +162,7 @@ ally by rule. Allies gain from the Doubles' bodies (decoys, blocked lines) and f
 ### 4.6 Resolution order
 
 1. A Double is destroyed by an enemy → the destroyer gains 1 Doubt → (Tier III) the Double bursts: its Splinter
-   resolves at its last position, credited to her.
+   (4 m) resolves where it was struck, credited to her.
 2. A Splinter or a burst Seed resolves its damage, then its Doubt, enemy by enemy.
 3. An enemy whose Doubt reaches the third stack becomes Deluded at once and its stacks reset; Doubt from the same
    event beyond the third is lost.
@@ -173,10 +173,10 @@ Every chain ends: Doubles are finite, Deluded resets the stacks, Two Pillars is 
 
 | Turn | Action | State after |
 |---|---|---|
-| 1 | *Eidolon* (2 Doubles) ahead of the party; *Seed of Doubt* on the ogre | 2 Doubles (her AC +2) · ogre: Seed |
-| Ogre | Smashes a Double | 1 Double · ogre: 1 Doubt (it believed the lie) |
-| Double | Walks beside the ogre and the goblin; casts *Reflected Seed* on the ogre | Ogre: Seed bursts → 2 Doubt · goblin untouched |
-| 2 | *Splinter on Command* (bonus action): the Double splinters | 0 Doubles · ogre: 3rd Doubt → **Deluded** · goblin: 1 Doubt |
+| 1 | *Eidolon* ahead of the party; *Seed of Doubt* on the ogre | 1 Double (her AC +1) · ogre: Seed |
+| Double | Walks beside the ogre and the goblin; casts *Reflected Seed* on the ogre | Ogre: Seed bursts → 1 Doubt · goblin untouched |
+| Ogre | Strikes her and misses (her AC +1, −1 per Doubt) | Ogre: 1 Doubt |
+| 2 | *Eidolon* again; *Splinter on Command* (bonus action): the first Double splinters | 1 Double · ogre: 2 Doubt · goblin: 1 Doubt |
 | 2 | *Veiled Prison* on the goblin | Goblin saves at −1; Disadvantage only at 2+ Doubt |
 
 ### 4.8 Edge cases
@@ -195,8 +195,8 @@ Every chain ends: Doubles are finite, Deluded resets the stacks, Two Pillars is 
 
 | Card | Level | Card level | Effect | Limiter |
 |---|---|---|---|---|
-| **Malicious Whispers** *(cantrip)* | 1 | 0 | 18 m, WIS save: Psychic *(25)*, Disadvantage on its next attack; Seeded target: Paranoia + 1 Doubt | — |
-| **Eidolon** | 1 | 1 | Summon 1 Double within 9 m; 2 from slot 3, 3 from slot 5 | — |
+| **Malicious Whispers** *(cantrip)* | 1 | 0 | 18 m, WIS save: Psychic *(25)*, Disadvantage on its next attack; Seeded target: Paranoia + 1 Doubt; from level 8 the first each turn costs no action (*Twice-Told Whispers*) | — |
+| **Eidolon** | 1 | 1 | Summon 1 Double within 9 m, at any slot (DV38); from level 7 the first each turn costs no action, from level 12 the first two (*Twice-Told: Eidolon*) | — |
 | **Friends** *(utility)* | 1 | 1 | Advantage on Charisma checks; at slot 6 no Concentration and the target never notices (DV14) | Concentration (below slot 6) |
 | **Seed of Doubt** | 2 | 1 | 18 m, never misses: Force *(25)* and a Seed (§4.4) | — |
 | **Faceless** *(utility)* | 2 | 0 | Assume the identity of another person, altering her appearance | — |
@@ -220,8 +220,12 @@ The ultimate **builds and reads** (where she placed her Doubles); the Aspect car
 
 | Passive | Level | Effect |
 |---|---|---|
-| **The Veil** | 1 | The core rule (§4.1) and the Doubles (§4.2) |
+| **The Veil** | 1 | The core rule (§4.1) |
+| **The Veil: Double** | 1 | The Doubles (§4.2): what they are, her AC, the cap (DV41) |
+| **Telepathy** *(utility)* | 1 | She reads minds: Detect Thoughts (DV40) |
 | **Two Truths** | 5 | Doubles learn *Reflected Seed* and *Reflected Falsehood* |
+| **Twice-Told: Eidolon** | 7 | The first *Eidolon* each turn costs no action; from level 12, the first two (DV39) |
+| **Twice-Told Whispers** | 8 | The first *Malicious Whispers* each turn costs no action (DV44) |
 | **Unveil** | 9 | Doubles learn *Unveil* |
 | Cap 4 / cap 5 *(hidden)* | 8 / 12 | The Doubles' cap; the level-up text announces each (J2) |
 
@@ -237,7 +241,9 @@ The ultimate **builds and reads** (where she placed her Doubles); the Aspect car
 | Deluded | Enemies | Confused for 1 turn (vanilla behaviour) |
 | Seed | Enemies | 6 turns; bursts on her Arcane damage |
 | Paranoia | Enemies | No reactions |
-| Veiled / Two Pillars / Aspect of Doubt | Her | Awakening tiers (§8), each carrying the bonuses of the tiers below |
+| Awakened I / II / III | Her | Awakening tiers (§8), each carrying the bonuses of the tiers below |
+| Veiled / Two Pillars / Pomegranates | — | The tiers' named statuses: what each tier does, shown by the *Awakening* passive (`_SUBCLASS_STANDARD` §7.1) |
+| Twice-Told: Eidolon / Twice-Told Whispers | Her | Hidden: the free Eidolon / Whispers of this turn |
 
 ---
 
@@ -248,9 +254,9 @@ progress status.
 
 | Tier | Level | Name | Bonus (until combat ends) |
 |---|---|---|---|
-| I | 3 | **Veiled** | Enemies with Doubt have Disadvantage on attacks against her and her Doubles · Aspect card *The Veil Lifts* |
+| I | 3 | **Veiled** | Enemies with Doubt have Disadvantage on attacks against her and Advantage on attacks against her Doubles (DV42) · Aspect card *The Veil Lifts* |
 | II | 7 | **Two Pillars** | Once per turn, when an enemy becomes Deluded in her name, the nearest un-Seeded enemy within 6 m gains her Seed |
-| III | 12 | **Aspect of Doubt** | **The lie explodes:** a Double destroyed by an enemy splinters by itself, and every Splinter's area grows to a wider radius *(25)* · *Ready: Which One?* (DV21) |
+| III | 12 | **Pomegranates** | **The lie explodes:** a Double destroyed by an enemy splinters by itself (4 m, DV43) · *Ready: Which One?* (DV21, DV45) |
 
 No tier gives an ability bonus (DV21 replaces the old +3 Charisma and Charisma to damage).
 
@@ -262,18 +268,18 @@ No tier gives an ability bonus (DV21 replaces the old +3 Charisma and Charisma t
 
 | Level | What arrives | Headline the player feels | Kind | New concepts |
 |---|---|---|---|---|
-| 1 | The Veil · Eidolon · Malicious Whispers · Friends *(utility)* | "I fight with lies: Doubles on the field, Doubt on enemies" | rule + buttons | ~5 |
+| 1 | The Veil · The Veil: Double · Eidolon · Malicious Whispers · Friends · Telepathy *(utilities)* | "I fight with lies: Doubles on the field, Doubt on enemies" | rule + buttons | ~5 |
 | 2 | Seed of Doubt · Faceless *(utility)* | "I plant a lie that bursts later — and wear other faces" | button | 2 (+1 utility) |
 | 3 | Tier I *Veiled* · The Veil Lifts · Veiled Prison | "Doubt pays: doubting minds fail my prison" | rule + buttons | 3 |
 | 4 | Splinter on Command (+ feat) | "I burst a Double when I choose" | button (the Double's rank) | 1 |
 | 5 | Two Truths · Binding Falsehood | "My Doubles cast my spells — and bind with my lie" | rule + button | 2 |
 | 6 | Veilstep · Twice-Told | "I leave myself behind — and tell it twice" | buttons | 2 |
-| 7 | Tier II *Two Pillars* | "Every Deluded enemy seeds the next" | rule | 1 |
-| 8 | cap 4 (+ feat) | "A fourth Double on the field" | growth (the Double's rank) | 0 |
+| 7 | Tier II *Two Pillars* · Twice-Told: Eidolon | "Every Deluded enemy seeds the next — and a Double comes free each turn" | rule + rule | 2 |
+| 8 | cap 4 · Twice-Told Whispers (+ feat) | "A fourth Double on the field — and a whisper free each turn" | growth + rule | 1 |
 | 9 | Unveil · Marionette | "The Double becomes me — and the enemy becomes mine" | rule + button | 2 |
 | 10 | Mirrored Self · Mirrored Spell | "I mirror spells — mine from a Double, theirs as my own" | buttons (one idea: the mirror) | 2 |
 | 11 | Grand Deception | "The whole field is a lie I placed" | ultimate | 1 |
-| 12 | Tier III *Aspect of Doubt* · cap 5 · *Ready: Which One?* | "Strike me and the lie explodes" | rule + growth | 2 |
+| 12 | Tier III *Pomegranates* · cap 5 · *Ready: Which One?* · two free Eidolons a turn | "Strike me and the lie explodes" | rule + growth | 2 |
 
 Every level carries something (DV35). Levels 4 and 8 carry a rank of the Double beside the feat — a predictable
 concept (§6.5), the same exception the Windborn takes (WB16). Base class underneath: Portent and a choice at 2, Dispel
@@ -288,9 +294,9 @@ Magic at 6, Third Eye at 10, Arcane Gate and a feat at 12.
 | 5 | 3 | Casts her Seed and her Falsehood |
 | 8 | — | A fourth body on the field (cap 4) |
 | 9 | 4 | Trades places with her |
-| 12 | 5 | Bursts when struck, wider; a fifth body (cap 5) |
+| 12 | 5 | Bursts when struck; a fifth body (cap 5) |
 
-*Eidolon* grows by slot: 1 Double (levels 1–4), 2 (5–8), 3 (9+).
+*Eidolon* summons one Double at any slot (DV38); it grows in tempo instead: free once a turn from level 7, twice from level 12.
 
 ### 9.3 The arc
 
@@ -316,7 +322,7 @@ Magic at 6, Third Eye at 10, Arcane Gate and a feat at 12.
 ## 11. Text
 
 - Subclass name in game: **The Veilwalker** (DV33, ARC-0021); the internal names follow it since ARC-0038 (ADR-0011).
-- Aspect names in game: **2 - The High Priestess**, *Veiled*, *Two Pillars*, *Aspect of Doubt*.
+- Aspect names in game: **2 - The High Priestess**, *Veiled*, *Two Pillars*, *Pomegranates*.
 - Class line: *"Mystra keeps a veil between what is and what seems. The Veilwalker walks it - and no one watching can
   say which of her is real."*
 - Names (DV29): Eidolon, Seed of Doubt (status *Seed*), Veilstep, Binding Falsehood, Twice-Told, Splinter, Reflected
@@ -328,7 +334,10 @@ Magic at 6, Third Eye at 10, Arcane Gate and a feat at 12.
 ## 12. Balance notes (for the balance pass)
 
 - **Action economy:** up to 5 Doubles × 1 action, each a small fixed burst, paid by cards and lost to any hit (DV16).
-- **Tier III:** every Double struck bursts, wider — watch the burst count per fight at level 12 (V3).
+- **Tier III:** every Double struck bursts (4 m) — watch the burst count per fight at level 12 (V3), now with Doubles
+  struck more often (Veiled gives enemies Advantage against them, DV42) and two free Eidolons a turn (DV39).
+- **Free actions:** Twice-Told: Eidolon (one, then two a turn) and Twice-Told Whispers (one a turn) add bodies and a
+  cantrip without spending the action — watch the action economy at 7, 8 and 12.
 - **Splinter on Command** is a deck card (DV32): on PC it is in hand only some turns, the brake on "every turn".
 - **Grand Deception:** Doubt per Double near each enemy can Delude a crowd in one cast — the per-enemy count is the knob.
 - **Seed + Doubles + Twice-Told:** one burst per Seed; watch Twice-Told on *Seed of Doubt*.
@@ -349,13 +358,14 @@ Magic at 6, Third Eye at 10, Arcane Gate and a feat at 12.
 | `ARCANA_Veilwalker_Veilstep.txt`, `ARCANA_Veilwalker_TwiceTold.txt` | Veilstep's Double and Withdraw; the same for Twice-Told: Veilstep |
 | `ARCANA_Veilwalker_GrandDeception.txt` | One Doubt per Double that stood within 3 m of a failed enemy |
 | `ARCANA_Veilwalker_MirroredSpell.txt`, `ARCANA_Veilwalker_Faceless.txt` | Mirrored Spell, Faceless: Copy |
-| `ARCANA_Aspect_HighPriestess.txt` | The Awakening count; Tier I The Veil Lifts; Tier II Two Pillars; Tier III the lie explodes (Splinter burst, burst of a destroyed Double through `PROC_ARCANA_Doubles_OnPurge`) and Which One? (DV36: *HighPriestess* in Osiris; the Stats ids keep *Empress*) |
+| `ARCANA_Aspect_HighPriestess.txt` | The Awakening count; Tier I The Veil Lifts; Tier II Two Pillars; Tier III Pomegranates (the burst of a destroyed Double through `PROC_ARCANA_Doubles_OnPurge`) and Which One? (DV36, DV43) |
 
 ### 13.2 Patterns
 
 | Need | Pattern |
 |---|---|
-| Tier III burst on death | Vanilla **Death Burst**: `GLO_CombatNPCs.txt` explodes a dying creature with `CreateExplosionAtPosition(…, "Projectile_DeathBurst_*", 1, _Char)`; the projectile's `ExplodeRadius` sets the area (`Projectile_DeathBurst_Died_IceMephit`). Run from the Doubles goal with `Projectile_Arcana_Inner_Spell_Splinter_Explosion` (4 m), caster = her: on every Splinter cast at Tier III (the shout itself then deals nothing) and, from the purge, where a Double an enemy destroyed was struck — never on the blameless paths. **T2** until QA_ARC-0020 L12.3–L12.6 pass |
+| Tier III burst on death | Vanilla **Death Burst**: `GLO_CombatNPCs.txt` explodes a dying creature with `CreateExplosionAtPosition(…, "Projectile_DeathBurst_*", 1, _Char)`; the projectile's `ExplodeRadius` sets the area (`Projectile_DeathBurst_Died_IceMephit`). Run from the purge with `Projectile_Arcana_Inner_Spell_Splinter_Explosion` (4 m, the Splinter's own area), caster = her, where a Double an enemy destroyed was struck — never on the blameless paths. A Splinter cast is never a second burst (DV43). **T2** until QA_ARC-0020 L12.3–L12.6 pass |
+| A free cast once (twice) a turn | The Kingmaker's *Tyche*: a hidden status with `UnlockSpellVariant(<every id of the spell>, ModifyUseCosts(Replace,ActionPoint,0,0,ActionPoint), …)`, `RemoveEvents OnSpellCast` on that spell; given by the passive `OnTurn` (vanilla `DreadAmbusher`), and at level 12 once more `OnCastResolved` (vanilla `DestructiveWrath`) behind a TECH status (DV39, DV44) |
 | A Double casting off its turn | `UseSpell(_Double, …)` from Osiris, as The Veil Lifts does |
 | Mirrored Self from a Double's position | Unknown — **T2**, test before the spec; plan B: the second target must be within a short range *(25)* of a Double |
 
@@ -373,7 +383,6 @@ status `SEED` is *Seed*; the Doubles' own spells are `<Type>_Arcana_Double_X` wi
 
 ## 14. Open
 
-- Telepathy leaves the progression (DV26): its passive goes to the archive when ARC-0020 closes.
 - **Mirrored Self from a Double (DV25) is deferred** (`SPEC_ARC-0020`, Deferred): the engine can't move a spell's origin,
   so it needs the Double to cast a copy (probe B4) and a rule for that copy's target. Until then *Mirrored Self* keeps one
   more target and arrives at level 10.

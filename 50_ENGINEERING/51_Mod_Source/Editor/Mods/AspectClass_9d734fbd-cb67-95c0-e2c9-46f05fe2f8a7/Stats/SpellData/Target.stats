@@ -1537,7 +1537,6 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_Eidolon" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3;" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="GROUND:Summon(8807d230-d0f5-4aa5-b6e4-4b36e9da2ec8,-1,,,,DOUBLE_OF_THE_VEIL_TECH);GROUND:Summon(8807d230-d0f5-4aa5-b6e4-4b36e9da2ec8,-1,,,,DOUBLE_OF_THE_VEIL_TECH);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -1548,7 +1547,6 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_Eidolon" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4;" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="GROUND:Summon(8807d230-d0f5-4aa5-b6e4-4b36e9da2ec8,-1,,,,DOUBLE_OF_THE_VEIL_TECH);GROUND:Summon(8807d230-d0f5-4aa5-b6e4-4b36e9da2ec8,-1,,,,DOUBLE_OF_THE_VEIL_TECH);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -1559,7 +1557,6 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_Eidolon" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5;" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="GROUND:Summon(8807d230-d0f5-4aa5-b6e4-4b36e9da2ec8,-1,,,,DOUBLE_OF_THE_VEIL_TECH);GROUND:Summon(8807d230-d0f5-4aa5-b6e4-4b36e9da2ec8,-1,,,,DOUBLE_OF_THE_VEIL_TECH);GROUND:Summon(8807d230-d0f5-4aa5-b6e4-4b36e9da2ec8,-1,,,,DOUBLE_OF_THE_VEIL_TECH);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -1570,7 +1567,6 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_Eidolon" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6;" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="GROUND:Summon(8807d230-d0f5-4aa5-b6e4-4b36e9da2ec8,-1,,,,DOUBLE_OF_THE_VEIL_TECH);GROUND:Summon(8807d230-d0f5-4aa5-b6e4-4b36e9da2ec8,-1,,,,DOUBLE_OF_THE_VEIL_TECH);GROUND:Summon(8807d230-d0f5-4aa5-b6e4-4b36e9da2ec8,-1,,,,DOUBLE_OF_THE_VEIL_TECH);" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -2129,9 +2125,9 @@
         <field name="UUID" type="IdTableFieldDefinition" value="179eeba3-e164-04b6-c521-2e984321a9c7" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Double_ReflectedFalsehood_3" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="53e1423b-afe4-bafe-bcb5-4983b954e3fe" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage((3d6)/2,Force,Magical);ApplyStatus(RESTRAINED,100,1)" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage((3d6)/2,Force);Duration(1)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage((3d6)/2,Force)" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(2d4,Force,Magical);ApplyStatus(RESTRAINED,100,1);" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2d4,Force);Duration(1)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(2d4,Force)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -2139,9 +2135,9 @@
         <field name="UUID" type="IdTableFieldDefinition" value="01d447ad-acf6-7b44-6735-7c58eac39347" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Double_ReflectedFalsehood_4" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="53e1423b-afe4-bafe-bcb5-4983b954e3fe" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage((4d6)/2,Force,Magical);ApplyStatus(RESTRAINED,100,1)" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage((4d6)/2,Force);Duration(1)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage((4d6)/2,Force)" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(3d4,Force,Magical);ApplyStatus(RESTRAINED,100,1);" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(3d4,Force);Duration(1)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(3d4,Force)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -2149,9 +2145,9 @@
         <field name="UUID" type="IdTableFieldDefinition" value="c8211ba9-640a-81d9-0a19-e970a2466f6a" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Double_ReflectedFalsehood_5" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="53e1423b-afe4-bafe-bcb5-4983b954e3fe" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage((5d6)/2,Force,Magical);ApplyStatus(RESTRAINED,100,1)" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage((5d6)/2,Force);Duration(1)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage((5d6)/2,Force)" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(4d4,Force,Magical);ApplyStatus(RESTRAINED,100,1);" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(4d4,Force);Duration(1)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(4d4,Force)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -2159,9 +2155,9 @@
         <field name="UUID" type="IdTableFieldDefinition" value="6ab01d41-25fe-c154-4e83-62ab09488509" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Double_ReflectedFalsehood_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="53e1423b-afe4-bafe-bcb5-4983b954e3fe" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage((6d6)/2,Force,Magical);ApplyStatus(RESTRAINED,100,1)" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage((6d6)/2,Force);Duration(1)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage((6d6)/2,Force)" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(5d4,Force,Magical);ApplyStatus(RESTRAINED,100,1);" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(5d4,Force);Duration(1)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(5d4,Force)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -5427,7 +5423,7 @@
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
       </fields>
     </stat_object>
-    <stat_object is_substat="false">
+    <stat_object color="#FFA52A2A" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="ad9748a0-b138-bed4-50ad-014702e4acaf" />
         <field name="Name" type="NameTableFieldDefinition" value="LIONHEART SPELLS" />
@@ -6228,5 +6224,6 @@
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsAttack;IsMelee;IsHarmful;IsSpell" enumeration_type_name="SpellFlagList" version="1" />
         <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
       </fields>
-    </stat_object></stat_objects>
+    </stat_object>
+  </stat_objects>
 </stats>

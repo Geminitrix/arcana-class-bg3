@@ -3,7 +3,7 @@ id: 21.04/_SUBCLASS_STANDARD
 version: 2.1
 owner: Lead Class Designer
 status: approved v2 — Owner, 2026-10-15 (ARC-0016, decisions D1–D6); v2.1 — Owner, 2026-10-15 (D9, progression spread over every level, Appendix A.4); in force for new work. Audits made against v1 stay valid (same ids)
-updated: 2026-10-15
+updated: 2026-12-08 (§7 tier names, §7.1 the Awakening in the game — Owner, Veilwalker DV45)
 supersedes: v1 (2026-10-11) — 90_ARCHIVE/93_Old_Versions/2026-10-15_SUBCLASS_STANDARD_v1/
 companion: 21.04/_SUBCLASS_REFINING.md (how to diagnose and improve something that already exists)
 ---
@@ -688,6 +688,21 @@ gate.
   moment the player sees when it wakes (J6). **No tier gives an ability score bonus**, not even as an addition: it is
   generic and makes every subclass's peak feel the same.
 - **The Aspect card** comes with Tier I (§5.6).
+- **Every tier has a name of its own, Tier III included** — never "Aspect of <Aspect>" (the Windborn's *Into the Storm*,
+  the Kingmaker's *Anticipation*, the Veilwalker's *Pomegranates*).
+
+### 7.1 The Awakening in the game (the Windborn's model)
+
+Owner, 2026-12-08 (Veilwalker DV45). Every subclass builds its Awakening this way; the Windborn (`_FOOL`) and the
+Kingmaker (`_WHEEL`) are the reference entries in the Toolkit.
+
+| Piece | How |
+|---|---|
+| **Named tier statuses** | One hidden status per tier, named after the tier (`THE_FIRST_STEP`, `FELLOW_TRAVELLERS`, `INTO_THE_STORM`): DisplayName = the tier's name, Description = what the tier does, no icon, `DisableOverhead;DisableCombatlog;DisablePortraitIndicator`. It carries the tier's effect when Stats can (Boosts, AuraStatuses); otherwise it only describes it |
+| **The *Awakening* passive** (`Arcana_Passive_Aspect_<X>_Awakening`) | Its LSTags point to **statuses**, never to passives: one `Type="Status"` LSTag per tier to the named status, a `Type="Spell"` LSTag to the Aspect card, and the last line `The <LSTag Type="Status" Tooltip="ASPECT_PROGRESS_<X>">Awakening Progress</LSTag> status shows how much is left to the next tier.` |
+| **Tier statuses** `ASPECT_AWAKENED_<X>_I/II/III` | Description `Name: effect` per tier, cumulative; `Passives` cumulative (`_I;` · `_I;_II;` · `_I;_II;_III;`); a Tier III spell (a reaction to prepare, a second card) is an `UnlockSpell` on the Tier III status, not a separate passive |
+| **Icons** | `Action_Mag_SpellSlotRestoration` on the *Awakening* passive, the hidden `ASPECT_AWAKENED_<X>` and every `ASPECT_PROGRESS_<X>*`; `Action_Mag_SpellSlotRestoration_1/_2/_3` on the tier statuses and the tier passives `Arcana_Passive_Aspect_<X>_I/II/III` |
+| **Tier passives** `Arcana_Passive_Aspect_<X>_I/II/III` | Hidden (`IsHidden`), granted by the progression at 3, 7 and 12 |
 
 ---
 
