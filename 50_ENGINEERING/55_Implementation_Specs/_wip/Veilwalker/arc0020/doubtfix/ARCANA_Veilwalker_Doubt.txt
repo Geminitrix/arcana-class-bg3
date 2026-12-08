@@ -1,0 +1,249 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_DoubtCount((CHARACTER)00000000-0000-0000-0000-000000000000, 0);
+NOT DB_ARCANA_DoubtCount((CHARACTER)00000000-0000-0000-0000-000000000000, 0);
+DB_ARCANA_DoubtStep((CHARACTER)00000000-0000-0000-0000-000000000000, (CHARACTER)00000000-0000-0000-0000-000000000000, 0);
+NOT DB_ARCANA_DoubtStep((CHARACTER)00000000-0000-0000-0000-000000000000, (CHARACTER)00000000-0000-0000-0000-000000000000, 0);
+DB_ARCANA_DoubtShowBy((CHARACTER)00000000-0000-0000-0000-000000000000, (CHARACTER)00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_DoubtShowBy((CHARACTER)00000000-0000-0000-0000-000000000000, (CHARACTER)00000000-0000-0000-0000-000000000000);
+DB_ARCANA_DoubtDelude((CHARACTER)00000000-0000-0000-0000-000000000000, (CHARACTER)00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_DoubtDelude((CHARACTER)00000000-0000-0000-0000-000000000000, (CHARACTER)00000000-0000-0000-0000-000000000000);
+
+KBSECTION
+// Doubt (Veilwalker, The Veil): the Doubt counter.
+//
+// Every source of Doubt (a Splinter, a Double destroyed by an enemy, her Seed bursting, Malicious Whispers,
+// Grand Deception, the DEBUG spell...) applies ONE status with duration 0: ApplyStatus(DOUBT_ADD_TECH,100,0).
+// This goal turns each application into one stack: none -> 1 -> 2 -> 3. The third stack makes the creature
+// DELUDED (Confused, 1 turn) and the stacks start again from none.
+//
+// The count and the status are two steps. The count rises at once, one raise per call, so every raise counts
+// (the Awakening reads DB_ARCANA_DoubtStep). The status the foe wears (DOUBT_1 / DOUBT_2, one StackId) and DELUDED
+// come 100 ms after the last raise, once: two statuses of the same StackId applied in the same frame leave the FIRST
+// one on the creature (QA_ARC-0020 L1.4 with the Veil's layers; L11.2: Grand Deception's two raises showed Doubt (1)).
+//
+// DBs:
+//   DB_ARCANA_DoubtCount(Foe, Stack)       authoritative stack count (1 or 2) of a Foe that has Doubt.
+//                                          Absent = no Doubt. The statuses are only the display; the count
+//                                          lives here so two applications in the same instant still raise twice.
+//                                          Deleted when the stack ends or the foe dies.
+//   DB_ARCANA_DoubtStep(Owner, Foe, Stack) EVENT ROW for the Awakening, one per raise (Stack = the new stack,
+//                                          1..3; the raise that triggers Deluded is a 3). Owner is the Veilwalker
+//                                          (a Double's raise is credited to the Double's owner). The Awakening
+//                                          goal (ARCANA_Aspect_HighPriestess.txt) consumes and deletes it.
+//   DB_ARCANA_DoubtShowBy(Foe, Owner)      the status is due: whose name it carries (the last raise). Deleted by the
+//                                          timer ARCANA_DoubtShow (100 ms on the foe) or the foe's death.
+//   DB_ARCANA_DoubtDelude(Foe, Owner)      a third stack landed since the last display: Deluded is due in Owner's
+//                                          name. Deleted by the display or the foe's death.
+// Reads: DB_ARCANA_DoubleOf (ARCANA_Veilwalker_TheVeil.txt). Entry points for other goals:
+// PROC_ARCANA_Doubt_Add, PROC_ARCANA_Doubt_Raise. Hooks: PROC_ARCANA_Aspect_Reset.
+
+//REGION Entry point
+IF
+StatusApplied((CHARACTER)_Foe, "DOUBT_ADD_TECH", (CHARACTER)_Cause, _)
+THEN
+PROC_ARCANA_Doubt_Add(_Foe, _Cause);
+
+// Who gets the credit: a Double counts for its owner. First the mod's own registry (Doubles register in
+// DB_ARCANA_DoubleOf), then the engine's summon owner (in case the registry row is already gone),
+// and anything that is not a summon counts for itself.
+PROC
+PROC_ARCANA_Doubt_Add((CHARACTER)_Foe, (CHARACTER)_Cause)
+AND
+DB_ARCANA_DoubleOf((CHARACTER)_Cause, (CHARACTER)_Owner)
+THEN
+PROC_ARCANA_Doubt_Raise(_Foe, _Owner);
+
+PROC
+PROC_ARCANA_Doubt_Add((CHARACTER)_Foe, (CHARACTER)_Cause)
+AND
+NOT DB_ARCANA_DoubleOf((CHARACTER)_Cause, _)
+AND
+IsSummon(_Cause, 1)
+AND
+CharacterGetOwner(_Cause, (CHARACTER)_Owner)
+THEN
+PROC_ARCANA_Doubt_Raise(_Foe, _Owner);
+
+PROC
+PROC_ARCANA_Doubt_Add((CHARACTER)_Foe, (CHARACTER)_Cause)
+AND
+NOT DB_ARCANA_DoubleOf((CHARACTER)_Cause, _)
+AND
+IsSummon(_Cause, 0)
+THEN
+PROC_ARCANA_Doubt_Raise(_Foe, _Cause);
+//END_REGION
+
+//REGION Raise: the count
+// Rules of one PROC run in order and see each other's changes, so the first definition makes sure a row
+// exists (0 = no Doubt) and the second one reads it, deletes it and hands the OLD value to PROC_..._Go,
+// whose definitions are exclusive on that value (a parameter, not a DB, so they cannot cascade).
+PROC
+PROC_ARCANA_Doubt_Raise((CHARACTER)_Foe, (CHARACTER)_Owner)
+AND
+NOT DB_ARCANA_DoubtCount(_Foe, _)
+THEN
+DB_ARCANA_DoubtCount(_Foe, 0);
+
+PROC
+PROC_ARCANA_Doubt_Raise((CHARACTER)_Foe, (CHARACTER)_Owner)
+AND
+DB_ARCANA_DoubtCount(_Foe, _Old)
+THEN
+NOT DB_ARCANA_DoubtCount(_Foe, _Old);
+PROC_ARCANA_Doubt_Go(_Foe, _Owner, _Old);
+
+// none -> 1
+PROC
+PROC_ARCANA_Doubt_Go((CHARACTER)_Foe, (CHARACTER)_Owner, (INTEGER)_Old)
+AND
+_Old == 0
+THEN
+DB_ARCANA_DoubtCount(_Foe, 1);
+DB_ARCANA_DoubtStep(_Owner, _Foe, 1);
+PROC_ARCANA_Doubt_Show(_Foe, _Owner);
+
+// 1 -> 2
+PROC
+PROC_ARCANA_Doubt_Go((CHARACTER)_Foe, (CHARACTER)_Owner, (INTEGER)_Old)
+AND
+_Old == 1
+THEN
+DB_ARCANA_DoubtCount(_Foe, 2);
+DB_ARCANA_DoubtStep(_Owner, _Foe, 2);
+PROC_ARCANA_Doubt_Show(_Foe, _Owner);
+
+// 2 -> 3: the stacks reset at once (no row is written back) and Deluded is due
+PROC
+PROC_ARCANA_Doubt_Go((CHARACTER)_Foe, (CHARACTER)_Owner, (INTEGER)_Old)
+AND
+_Old == 2
+THEN
+DB_ARCANA_DoubtStep(_Owner, _Foe, 3);
+DB_ARCANA_DoubtDelude(_Foe, _Owner);
+PROC_ARCANA_Doubt_Show(_Foe, _Owner);
+//END_REGION
+
+//REGION Raise: the status, once, after the last raise
+// Every raise restarts the 100 ms timer, so a burst of raises in one instant (Grand Deception, The Veil Lifts)
+// shows only its result.
+PROC
+PROC_ARCANA_Doubt_Show((CHARACTER)_Foe, (CHARACTER)_Owner)
+AND
+DB_ARCANA_DoubtShowBy(_Foe, _Old)
+THEN
+NOT DB_ARCANA_DoubtShowBy(_Foe, _Old);
+
+PROC
+PROC_ARCANA_Doubt_Show((CHARACTER)_Foe, (CHARACTER)_Owner)
+THEN
+DB_ARCANA_DoubtShowBy(_Foe, _Owner);
+RealtimeObjectTimerCancel(_Foe, "ARCANA_DoubtShow");
+RealtimeObjectTimerLaunch(_Foe, "ARCANA_DoubtShow", 100);
+
+IF
+ObjectTimerFinished((CHARACTER)_Foe, "ARCANA_DoubtShow")
+AND
+DB_ARCANA_DoubtShowBy(_Foe, _Owner)
+THEN
+NOT DB_ARCANA_DoubtShowBy(_Foe, _Owner);
+PROC_ARCANA_Doubt_Display(_Foe, _Owner);
+
+// A third stack: Deluded for 1 turn (6.0 s) in the name of whoever raised it, so the Wisdom save to end it uses
+// her spell DC. Force 0: a creature immune to Confusion stays unaffected.
+PROC
+PROC_ARCANA_Doubt_Display((CHARACTER)_Foe, (CHARACTER)_Owner)
+AND
+DB_ARCANA_DoubtDelude(_Foe, _By)
+THEN
+NOT DB_ARCANA_DoubtDelude(_Foe, _By);
+PROC_ARCANA_Doubt_Delude(_Foe, _By);
+
+PROC
+PROC_ARCANA_Doubt_Delude((CHARACTER)_Foe, (CHARACTER)_By)
+AND
+IsDead(_Foe, 0)
+THEN
+ApplyStatus(_Foe, "DELUDED", 6.0, 0, _By);
+
+// Then the stack the count holds: at most one DOUBT_* is applied per display; the other one is removed first, the
+// pattern the engine takes in one frame. Applying the stack again refreshes its 3 turns (18.0 s).
+PROC
+PROC_ARCANA_Doubt_Display((CHARACTER)_Foe, (CHARACTER)_Owner)
+AND
+NOT DB_ARCANA_DoubtCount(_Foe, _)
+THEN
+RemoveStatus(_Foe, "DOUBT_1", _Owner);
+RemoveStatus(_Foe, "DOUBT_2", _Owner);
+
+PROC
+PROC_ARCANA_Doubt_Display((CHARACTER)_Foe, (CHARACTER)_Owner)
+AND
+DB_ARCANA_DoubtCount(_Foe, 1)
+THEN
+RemoveStatus(_Foe, "DOUBT_2", _Owner);
+ApplyStatus(_Foe, "DOUBT_1", 18.0, 1, _Owner);
+
+PROC
+PROC_ARCANA_Doubt_Display((CHARACTER)_Foe, (CHARACTER)_Owner)
+AND
+DB_ARCANA_DoubtCount(_Foe, 2)
+THEN
+RemoveStatus(_Foe, "DOUBT_1", _Owner);
+ApplyStatus(_Foe, "DOUBT_2", 18.0, 1, _Owner);
+//END_REGION
+
+//REGION Keeping the count honest
+// A stack that ends by itself (3 turns), is dispelled or is replaced by hand: the row only goes if it still
+// names THAT stack. When this goal replaces a stack the row already holds the new value, so it is kept.
+IF
+StatusRemoved((CHARACTER)_Foe, "DOUBT_1", _, _)
+AND
+DB_ARCANA_DoubtCount(_Foe, 1)
+THEN
+NOT DB_ARCANA_DoubtCount(_Foe, 1);
+
+IF
+StatusRemoved((CHARACTER)_Foe, "DOUBT_2", _, _)
+AND
+DB_ARCANA_DoubtCount(_Foe, 2)
+THEN
+NOT DB_ARCANA_DoubtCount(_Foe, 2);
+
+IF
+Died((CHARACTER)_Foe)
+AND
+DB_ARCANA_DoubtCount(_Foe, _N)
+THEN
+NOT DB_ARCANA_DoubtCount(_Foe, _N);
+
+IF
+Died((CHARACTER)_Foe)
+AND
+DB_ARCANA_DoubtShowBy(_Foe, _Owner)
+THEN
+NOT DB_ARCANA_DoubtShowBy(_Foe, _Owner);
+
+IF
+Died((CHARACTER)_Foe)
+AND
+DB_ARCANA_DoubtDelude(_Foe, _Owner)
+THEN
+NOT DB_ARCANA_DoubtDelude(_Foe, _Owner);
+//END_REGION
+
+//REGION Cleanup of the Awakening rows
+// Safety net: the Awakening goal deletes each DB_ARCANA_DoubtStep row when it consumes it. A row nobody
+// consumed (the Veilwalker has no Awakening, or the consumer is missing) goes when the owner leaves combat.
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_DoubtStep(_Char, _Foe, _Stack)
+THEN
+NOT DB_ARCANA_DoubtStep(_Char, _Foe, _Stack);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

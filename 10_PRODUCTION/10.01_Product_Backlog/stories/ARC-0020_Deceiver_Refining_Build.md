@@ -70,3 +70,9 @@ created: 2026-10-16
 - 2026-12-08 — **Bug (OR-11), QA L11.2 FAIL:** Grand Deception cast with two Doubles within 3 m of an enemy that
   failed its save gave it 1 Doubt, not 2 (DV22: one per Double before the cast). Owner: a bug to fix. Not investigated
   yet; the test's plan B is to snapshot the Doubles on the card's technical status instead of UsingSpell.
+- 2026-12-08 — **L11.2 root cause:** Grand Deception counts both Doubles and raises Doubt twice in one frame; the
+  Doubt goal applied `DOUBT_1` then `DOUBT_2` in that frame and the engine keeps the first status of a StackId
+  (as L1.4 showed with the AC layers): the count was 2, the foe showed Doubt (1). Same risk in The Veil Lifts from
+  1 Doubt. Fix (Owner chose option A): the Doubt goal keeps the count at once and shows the stack, or Deluded, once,
+  100 ms after the last raise (`_wip/Veilwalker/arc0020/doubtfix/`, `check_osiris` OK). Tests L3.9, L11.7 added.
+  Waiting for `[fechado] ARC-0020`.

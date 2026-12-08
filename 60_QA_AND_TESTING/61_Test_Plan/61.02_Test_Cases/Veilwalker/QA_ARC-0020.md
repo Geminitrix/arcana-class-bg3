@@ -286,6 +286,14 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Fails if:** A link opens a passive or nothing, or the old Bestow Curse icon
 - **Result:** —
 
+### L3.9 · The Veil Lifts deludes an enemy that had only 1 Doubt
+
+- **Rule:** L11.2 bug fix (two raises in one instant: 1 → 2 → 3)
+- **Steps:** At Tier I, give one enemy 1 Doubt and keep it away from every Double; cast The Veil Lifts
+- **Expected:** About a second later it becomes Deluded and wears no Doubt
+- **Fails if:** It stays with Doubt (2), or with Doubt and not Deluded
+- **Result:** —
+
 ## Level 4 — Splinter on Command: spend a body when she chooses
 
 **Setup:** Level up to 4 (take the feat). A fight with three or more enemies.
@@ -634,6 +642,14 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** Placement changes the Doubt clearly
 - **Fails if:** Same result either way — design feedback
 - **Kind:** observe
+- **Result:** —
+
+### L11.7 · Two Doubt in one instant show as Doubt (2)
+
+- **Rule:** L11.2 bug fix (the Doubt goal shows the stack once, 100 ms after the last raise)
+- **Steps:** Repeat L11.2 with both Doubles touching the enemy; read its status; then cast *[DEBUG] Add Doubt* on it once
+- **Expected:** It wears Doubt (2) (−2 to its Wisdom saves); the DEBUG Doubt makes it Deluded and its Doubt goes
+- **Fails if:** Doubt (1) after Grand Deception, or Doubt (2) after the DEBUG cast instead of Deluded
 - **Result:** —
 
 ## Level 12 — Tier III: strike her and the lie explodes
