@@ -148,6 +148,22 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Kind:** observe
 - **Result:** pass
 
+### L1.15 · Level 1 also grants Telepathy and The Veil: Double
+
+- **Rule:** DV40, DV41
+- **Steps:** Look at the passives of a new level-1 Veilwalker
+- **Expected:** The Veil, The Veil: Double and Telepathy are listed (supersedes L1.1's "no Telepathy")
+- **Fails if:** Either is missing
+- **Result:** —
+
+### L1.16 · Doubt's attack penalty counts against her, not against her Doubles
+
+- **Rule:** DV42
+- **Steps:** Give an enemy 2 Doubt; let it attack her, then a Double; read both rolls
+- **Expected:** The roll against her shows −2; the roll against the Double has no Doubt penalty (supersedes L1.9's "and her Doubles")
+- **Fails if:** The Double's roll shows −2, or hers does not
+- **Result:** —
+
 ## Level 2 — Seed of Doubt: a lie that bursts later
 
 **Setup:** Level up to 2. A fight with three or more enemies.
@@ -253,6 +269,22 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** It can't move, act or react; the hit is a Critical Hit
 - **Fails if:** It acts, or the hit is not critical
 - **Result:** pass
+
+### L3.7 · Veiled: doubting enemies attack her Doubles with Advantage
+
+- **Rule:** DV42
+- **Steps:** At Tier I, let an enemy with Doubt attack a Double, then her
+- **Expected:** Against the Double: Advantage; against her: Disadvantage (supersedes L3.3 for the Double)
+- **Fails if:** Disadvantage against the Double, or Advantage against her
+- **Result:** —
+
+### L3.8 · The Awakening passive points to the tier statuses
+
+- **Rule:** DV45, _SUBCLASS_STANDARD §7.1
+- **Steps:** Hover the Awakening passive and each of its links; look at the icons of the passive, the progress status and Awakened I
+- **Expected:** Veiled, Two Pillars and Pomegranates open status tooltips; The Veil Lifts opens the spell; "Awakening Progress" opens the progress status; icons are the Windborn's (SpellSlotRestoration, _1 on Awakened I)
+- **Fails if:** A link opens a passive or nothing, or the old Bestow Curse icon
+- **Result:** —
 
 ## Level 4 — Splinter on Command: spend a body when she chooses
 
@@ -361,6 +393,14 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Fails if:** Four stay, or the retired Double bursts
 - **Result:** pass
 
+### L5.8 · Eidolon at slot 3 summons one Double
+
+- **Rule:** DV38
+- **Steps:** Cast Eidolon with a level-3 slot
+- **Expected:** One Double appears; her AC rises by 1 (supersedes L5.6)
+- **Fails if:** Two Doubles, or the AC does not follow the count
+- **Result:** —
+
 ## Level 6 — Veilstep and Twice-Told: leave yourself behind, tell it twice
 
 **Setup:** Level up to 6. A fight with three or more enemies.
@@ -413,7 +453,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 
 - **Rule:** DV35
 - **Steps:** Look at the level-up screen; then with three Doubles summon one more
-- **Expected:** Two Pillars is new; the cap is still 3 (the oldest Double retires)
+- **Expected:** Two Pillars and Twice-Told: Eidolon are new; the cap is still 3 (the oldest Double retires)
 - **Fails if:** Four Doubles stay at level 7
 - **Result:** —
 
@@ -441,6 +481,22 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Fails if:** Both seed a neighbour
 - **Result:** —
 
+### L7.5 · Twice-Told: Eidolon: the first Eidolon of the turn costs no action
+
+- **Rule:** DV39
+- **Steps:** At the start of her turn, cast Eidolon; then cast Eidolon again
+- **Expected:** The first cast keeps her action (the icon glows before it); the second spends the action
+- **Fails if:** The first spends the action, or the second is free too
+- **Result:** —
+
+### L7.6 · The free Eidolon comes back every turn
+
+- **Rule:** DV39
+- **Steps:** End the turn without casting Eidolon; next turn cast it; the turn after, cast it again
+- **Expected:** Each turn one Eidolon is free; an unused free cast does not stack into two
+- **Fails if:** No free cast on a later turn, or two free casts at level 7
+- **Result:** —
+
 ## Level 8 — Cap 4: a fourth body on the field
 
 **Setup:** Level up to 8 (take the feat). A fight.
@@ -448,8 +504,8 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 ### L8.1 · Level 8 raises the cap to 4
 
 - **Rule:** DV35, DV16
-- **Steps:** Summon four Doubles (Eidolon twice at slot 3, or Veilstep and Eidolon)
-- **Expected:** Four Doubles stay; a fifth retires the oldest, quietly
+- **Steps:** Summon four Doubles (Eidolon over two turns, or Veilstep and Eidolon)
+- **Expected:** Four Doubles stay; a fifth retires the oldest, quietly; Twice-Told Whispers is new on the level-up screen
 - **Fails if:** Only three stay, or five
 - **Result:** —
 
@@ -459,6 +515,14 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** With four Doubles, read her AC
 - **Expected:** Base AC + 4
 - **Fails if:** The layer stops at +3
+- **Result:** —
+
+### L8.3 · Twice-Told Whispers: the first Malicious Whispers of the turn costs no action
+
+- **Rule:** DV44
+- **Steps:** At the start of her turn, cast Malicious Whispers; then cast it again
+- **Expected:** The first keeps her action; the second spends it; next turn the first is free again
+- **Fails if:** The first spends the action, or the second is free too
 - **Result:** —
 
 ## Level 9 — Unveil and Marionette
@@ -473,11 +537,11 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Fails if:** No Unveil, no swap, or two swaps in a round
 - **Result:** —
 
-### L9.2 · Eidolon at slot 5 summons three Doubles
+### L9.2 · Eidolon at slot 5 still summons one Double
 
 - **Rule:** DESIGN §5
 - **Steps:** Cast Eidolon with a level-5 slot (with no Double on the field)
-- **Expected:** Three Doubles appear
+- **Expected:** One Double appears (DV38)
 - **Fails if:** Two, or four
 - **Result:** —
 
@@ -580,7 +644,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 
 - **Rule:** DV35, DV21
 - **Steps:** Look at the level-up screen; summon five Doubles
-- **Expected:** Aspect of Doubt and cap 5; Mirrored Self and Mirrored Spell are not granted again; five Doubles stay
+- **Expected:** Pomegranates and cap 5; Mirrored Self and Mirrored Spell are not granted again; five Doubles stay
 - **Fails if:** Cap 4, or the cards arrive again
 - **Result:** —
 
@@ -588,17 +652,16 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 
 - **Rule:** DV21 (A5)
 - **Steps:** Note her Charisma; reach Tier III; read it again and hover the tier status
-- **Expected:** Tier III wakes at the tenth stack; Charisma unchanged; the status reads the new Aspect of Doubt line ("splinters by itself… reach 4m")
+- **Expected:** Tier III wakes at the tenth stack; Charisma unchanged; the status reads the Pomegranates line ("it bursts in a Splinter where it was struck"), with no radius
 - **Fails if:** Charisma rises, or the old text
 - **Result:** —
 
-### L12.3 · At Tier III a Splinter is one burst of 4 m
+### L12.3 · At Tier III a Splinter is still one burst of 4 m
 
-- **Rule:** DV21 (SPEC probe B6)
+- **Rule:** DV43 (was DV21, SPEC probe B6)
 - **Steps:** At Tier III, Splinter a Double with one enemy 2 m away and another 3.5 m away
 - **Expected:** Both enemies take one 1d6 Psychic hit and 1 Doubt each; one damage number per enemy
 - **Fails if:** The enemy at 3.5 m is missed, or an enemy takes two hits
-- **Plan B:** A Tier III shapeshift rule with a damage-free Splinter
 - **Result:** —
 
 ### L12.4 · The burst's Doubt is hers
@@ -661,13 +724,29 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Kind:** observe
 - **Result:** —
 
+### L12.11 · From level 12 the first two Eidolons of the turn cost no action
+
+- **Rule:** DV39 (probe: OnCastResolved gives the charge back after the cast that used the first)
+- **Steps:** At the start of her turn, cast Eidolon three times (enough slots)
+- **Expected:** The first two keep her action; the third spends it
+- **Fails if:** The second spends the action (the charge given back was consumed by the same cast), or the third is free
+- **Result:** —
+
+### L12.12 · Splinter at Tier III and below hits the same way
+
+- **Rule:** DV43
+- **Steps:** Splinter a Double with an enemy 3.5 m away, once before Tier III and once at Tier III
+- **Expected:** Both times one 1d6 Psychic hit and 1 Doubt — the same 4 m, one hit
+- **Fails if:** Two hits at Tier III, or a different radius
+- **Result:** —
+
 ## Any level — full run
 
 ### A.1 · The level map matches the design
 
 - **Rule:** DV35 (SPEC probe B5 of the draft)
 - **Steps:** Claude runs `dump_progression.pl` after the sync
-- **Expected:** The rows of DESIGN §9.1: something at every level 1–12, no Telepathy, no Doubt passive
+- **Expected:** The rows of DESIGN §9.1: something at every level 1–12, Telepathy and The Veil: Double at level 1, Twice-Told: Eidolon at 7, Twice-Told Whispers at 8, no Doubt passive
 - **Fails if:** Any level differs
 - **Kind:** observe
 - **Result:** —

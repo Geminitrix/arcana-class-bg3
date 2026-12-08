@@ -461,3 +461,270 @@ The other 14 languages follow in the translation round (as for the Kingmaker and
    the generators and `CardDB.lua` of step 23, then `check_cards.pl`, and commit (OR-11: I fix only divergences).
 3. Play `QA_ARC-0020` level by level (Arcana Test Guides, tab Veilwalker).
 4. Tick the steps in section 0.
+
+---
+
+# Part 2 · DV38–DV45 (2026-12-08)
+
+> What to type after the Owner's Toolkit edits of 2026-12-08 (Eidolon summons one Double, Telepathy and *The Veil:
+> Double* at level 1 — already in the game, nothing to type for them). Same rules as above; steps continue from 23.
+> Ids checked against vanilla `Shared` and `Gustav` (`Status_BOOST`, `Passive`): no clash.
+
+## P2.0 · Order of work
+
+| # | Feature | Area | File | Entry | Action | Needs | ☐ |
+|---|---|---|---|---|---|---|---|
+| 24 | G · Twice-Told: Eidolon | Stats Editor | StatusData / Status_BOOST | `TWICE_TOLD_EIDOLON` | new | — | ☐ |
+| 25 | G · Twice-Told: Eidolon | Stats Editor | StatusData / Status_BOOST | `TWICE_TOLD_EIDOLON_AGAIN_TECH` | new | — | ☐ |
+| 26 | G · Twice-Told: Eidolon | Stats Editor | Stats / Passive | `Arcana_Passive_TwiceTold_Eidolon` | change | 24, 25 | ☐ |
+| 27 | H · Twice-Told Whispers | Stats Editor | StatusData / Status_BOOST | `TWICE_TOLD_WHISPERS` | new | — | ☐ |
+| 28 | H · Twice-Told Whispers | Stats Editor | Stats / Passive | `Arcana_Passive_TwiceTold_Whispers` | new | 27 | ☐ |
+| 29 | I · Veiled against the Doubles | Stats Editor | StatusData / Status_BOOST | `DOUBT_1`, `DOUBT_2`, `DOUBT_3` | change (3) | — | ☐ |
+| 30 | I · Veiled against the Doubles | Stats Editor | Stats / Passive | `Arcana_Passive_TheVeil` | change (text) | — | ☐ |
+| 31 | J · The Awakening (Windborn's model) | Stats Editor | StatusData / Status_BOOST | `VEILED`, `TWO_PILLARS`, `POMEGRANATES` | new (3) | — | ☐ |
+| 32 | J · The Awakening | Stats Editor | StatusData / Status_BOOST | `ASPECT_AWAKENED_HIGHPRIESTESS` | change | — | ☐ |
+| 33 | J · The Awakening | Stats Editor | StatusData / Status_BOOST | `ASPECT_AWAKENED_HIGHPRIESTESS_I`, `_II`, `_III` | change (3) | 31 | ☐ |
+| 34 | J · The Awakening | Stats Editor | StatusData / Status_BOOST | `ASPECT_PROGRESS_HIGHPRIESTESS`, `_I`, `_II`, `_III` | change (4) | 31 | ☐ |
+| 35 | J · The Awakening | Stats Editor | Stats / Passive | `Arcana_Passive_Aspect_HighPriestess_I`, `_II`, `_III` | change (3) | — | ☐ |
+| 36 | J · The Awakening | Stats Editor | Stats / Passive | `Arcana_Passive_Aspect_HighPriestess_Awakening` | change | 31, 34 | ☐ |
+| 37 | J · The Awakening (Kingmaker text) | Stats Editor | StatusData / Status_BOOST | `ASPECT_AWAKENED_WHEEL_III` | change (text) | — | ☐ |
+| 38 | K · The map | UUID Object Editor | Progressions / Progressions | `Veilwalker` level 7 | change | 26 | ☐ |
+| 39 | K · The map | UUID Object Editor | Progressions / Progressions | `Veilwalker` level 8 | change | 28 | ☐ |
+| 40 | L · The goals | Stories | Goals | `ARCANA_Aspect_HighPriestess` — the Splinter-cast burst goes (DV43) | Claude, `[fechado] ARC-0020` — compile only | — | ☐ |
+
+`Arcana_Passive_Aspect_HighPriestess_Awakened_III` is no longer attached after step 33; ARC-0039 removes it (with
+`…_Awakened_III_Damage`). Don't delete it here.
+
+## P2.3 · Stats Editor
+
+### Feature G · Twice-Told: Eidolon (DV39 — level 7; twice from level 12)
+
+The Kingmaker's *Tyche* pattern. A hidden status makes every Eidolon id free of its action and leaves when Eidolon is
+cast. The passive gives it at the start of her turn (`OnTurn`, vanilla `DreadAmbusher`) and, from level 12, once more
+after the first Eidolon has resolved (`OnCastResolved`, vanilla `DestructiveWrath`), guarded by step 25.
+
+#### 24 · NEW · StatusData / Status_BOOST · `TWICE_TOLD_EIDOLON`
+
+| Field | `TWICE_TOLD_EIDOLON` |
+|---|---|
+| Name | `TWICE_TOLD_EIDOLON` |
+| StatusType | `BOOST` |
+| DisplayName | `Twice-Told: Eidolon` |
+| Description | `Your next <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_Eidolon">Eidolon</LSTag> this turn doesn't cost an <LSTag Type="ActionResource" Tooltip="ActionPoint">action</LSTag>.` |
+| StackId | `TWICE_TOLD_EIDOLON` |
+| StackType | `Overwrite` |
+| Boosts | `UnlockSpellVariant(SpellId('Target_Arcana_Drawn_Spell_Eidolon') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_2') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_3') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_4') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_5') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_6'),ModifyUseCosts(Replace,ActionPoint,0,0,ActionPoint),ModifyIconGlow(),ModifyTooltipDescription());` |
+| RemoveConditions | `SpellId('Target_Arcana_Drawn_Spell_Eidolon') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_2') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_3') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_4') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_5') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_6')` |
+| RemoveEvents | `OnSpellCast` |
+| StatusPropertyFlags | `DisableOverhead;DisableCombatlog;DisablePortraitIndicator` |
+
+Notes: copy of `KINGMAKER_SEVERANCE`'s Boosts/RemoveConditions shape (every upcast id listed, `ModifyIconGlow` shows
+the free cast on the hotbar) with `KINGMAKER_TYCHE`'s hidden flags. No icon (hidden).
+
+#### 25 · NEW · StatusData / Status_BOOST · `TWICE_TOLD_EIDOLON_AGAIN_TECH`
+
+| Field | `TWICE_TOLD_EIDOLON_AGAIN_TECH` |
+|---|---|
+| Name | `TWICE_TOLD_EIDOLON_AGAIN_TECH` |
+| StatusType | `BOOST` |
+| DisplayName | `Twice-Told: Eidolon Tech` |
+| StackId | `TWICE_TOLD_EIDOLON_AGAIN_TECH` |
+| StackType | `Overwrite` |
+| StatusPropertyFlags | `DisableOverhead;DisableCombatlog;DisablePortraitIndicator` |
+
+Notes: marks "the second free Eidolon was already given this turn". Removed at her turn start by step 26.
+
+#### 26 · CHANGED · Stats / Passive · `Arcana_Passive_TwiceTold_Eidolon`
+
+| Field | before → after |
+|---|---|
+| Description | *(existing handle h9749755a — edit its text)* → `Your first <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_Eidolon">Eidolon</LSTag> each turn doesn't cost an <LSTag Type="ActionResource" Tooltip="ActionPoint">action</LSTag>. From level 12, neither does your second.` |
+| StatsFunctorContext | — → `OnTurn;OnCastResolved` |
+| Conditions | — → `context.HasContextFlag(StatsFunctorContext.OnTurn) or (ClassLevelHigherOrEqualThan(12,'Arcana',context.Source) and not HasStatus('TWICE_TOLD_EIDOLON_AGAIN_TECH',context.Source) and (SpellId('Target_Arcana_Drawn_Spell_Eidolon') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_2') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_3') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_4') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_5') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_6')))` |
+| StatsFunctors | — → `IF(context.HasContextFlag(StatsFunctorContext.OnTurn)):RemoveStatus(SELF,TWICE_TOLD_EIDOLON_AGAIN_TECH);IF(context.HasContextFlag(StatsFunctorContext.OnCastResolved)):ApplyStatus(SELF,TWICE_TOLD_EIDOLON_AGAIN_TECH,100,1);ApplyStatus(SELF,TWICE_TOLD_EIDOLON,100,1)` |
+
+Keeps: DisplayName `Twice-Told: Eidolon`, Icon `Spell_Illusion_MirrorImage`, Properties `Highlighted`.
+Flow at level 12: turn start → free Eidolon #1 → cast → the status leaves → the cast resolves → step 25 is not on her
+→ the status comes back once → free Eidolon #2 → cast → resolves → step 25 is on her → nothing. Below 12 the
+`OnCastResolved` half never passes its condition. Probe in QA (P2 tests): the status given back is not consumed by the
+same cast.
+
+### Feature H · Twice-Told Whispers (DV44 — level 8)
+
+#### 27 · NEW · StatusData / Status_BOOST · `TWICE_TOLD_WHISPERS`
+
+| Field | `TWICE_TOLD_WHISPERS` |
+|---|---|
+| Name | `TWICE_TOLD_WHISPERS` |
+| StatusType | `BOOST` |
+| DisplayName | `Twice-Told Whispers` |
+| Description | `Your next <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_MaliciousWhispers">Malicious Whispers</LSTag> this turn doesn't cost an <LSTag Type="ActionResource" Tooltip="ActionPoint">action</LSTag>.` |
+| StackId | `TWICE_TOLD_WHISPERS` |
+| StackType | `Overwrite` |
+| Boosts | `UnlockSpellVariant(SpellId('Target_Arcana_Drawn_Spell_MaliciousWhispers'),ModifyUseCosts(Replace,ActionPoint,0,0,ActionPoint),ModifyIconGlow(),ModifyTooltipDescription());` |
+| RemoveConditions | `SpellId('Target_Arcana_Drawn_Spell_MaliciousWhispers')` |
+| RemoveEvents | `OnSpellCast` |
+| StatusPropertyFlags | `DisableOverhead;DisableCombatlog;DisablePortraitIndicator` |
+
+#### 28 · NEW · Stats / Passive · `Arcana_Passive_TwiceTold_Whispers`
+
+| Field | `Arcana_Passive_TwiceTold_Whispers` |
+|---|---|
+| Name | `Arcana_Passive_TwiceTold_Whispers` |
+| DisplayName | `Twice-Told Whispers` |
+| Description | `Your first <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_MaliciousWhispers">Malicious Whispers</LSTag> each turn doesn't cost an <LSTag Type="ActionResource" Tooltip="ActionPoint">action</LSTag>.` |
+| Icon | `Spell_Enchantment_DissonantWhispers` |
+| Properties | `Highlighted` |
+| StatsFunctorContext | `OnTurn` |
+| StatsFunctors | `ApplyStatus(SELF,TWICE_TOLD_WHISPERS,100,1)` |
+
+Notes: place it right after `Arcana_Passive_TwiceTold_Eidolon` in the Veilwalker block. Icon is a suggestion.
+
+### Feature I · Veiled against the Doubles (DV42)
+
+#### 29 · CHANGED · StatusData / Status_BOOST · `DOUBT_1`, `DOUBT_2`, `DOUBT_3` — Boosts
+
+The −1 per stack now counts against her only; *Veiled* gives Disadvantage against her and Advantage against her Doubles.
+
+| Entry | Boosts (after — paste the whole cell) |
+|---|---|
+| `DOUBT_1` | `RollBonus(SavingThrow,-1,Wisdom);IF(HasPassive('Arcana_Passive_TheVeil',context.Target)):RollBonus(Attack,-1);IF(HasStatus('ASPECT_AWAKENED_HIGHPRIESTESS',context.Target)):Disadvantage(AttackRoll);IF(HasPassive('Arcana_Passive_DoubleOfTheVeil',context.Target) and HasStatus('ASPECT_AWAKENED_HIGHPRIESTESS',GetSummoner(context.Target))):Advantage(AttackRoll);` |
+| `DOUBT_2` | `RollBonus(SavingThrow,-2,Wisdom);IF(HasPassive('Arcana_Passive_TheVeil',context.Target)):RollBonus(Attack,-2);IF(HasStatus('ASPECT_AWAKENED_HIGHPRIESTESS',context.Target)):Disadvantage(AttackRoll);IF(HasPassive('Arcana_Passive_DoubleOfTheVeil',context.Target) and HasStatus('ASPECT_AWAKENED_HIGHPRIESTESS',GetSummoner(context.Target))):Advantage(AttackRoll);` |
+| `DOUBT_3` | `RollBonus(SavingThrow,-3,Wisdom);IF(HasPassive('Arcana_Passive_TheVeil',context.Target)):RollBonus(Attack,-3);IF(HasStatus('ASPECT_AWAKENED_HIGHPRIESTESS',context.Target)):Disadvantage(AttackRoll);IF(HasPassive('Arcana_Passive_DoubleOfTheVeil',context.Target) and HasStatus('ASPECT_AWAKENED_HIGHPRIESTESS',GetSummoner(context.Target))):Advantage(AttackRoll);` |
+
+Before, each had `… or HasPassive('Arcana_Passive_DoubleOfTheVeil',context.Target)` in the RollBonus condition and one
+`Disadvantage(AttackRoll)` for her and her Doubles. `Advantage(AttackRoll)`: vanilla boost (`Shared` `Status_BOOST`).
+
+#### 30 · CHANGED · Stats / Passive · `Arcana_Passive_TheVeil` — ExtraDescription
+
+*(existing handle h475554fe — edit its text)*, last sentence only: `… its <LSTag Tooltip="AttackRoll">Attack Rolls</LSTag> against you and your Doubles by 1.` → `… its <LSTag Tooltip="AttackRoll">Attack Rolls</LSTag> against you by 1.`
+
+### Feature J · The Awakening on the Windborn's model; Tier III *Pomegranates* (DV43, DV45)
+
+`_SUBCLASS_STANDARD.md` §7.1. Reference entries in the Toolkit: `THE_FIRST_STEP`, `FELLOW_TRAVELLERS`,
+`INTO_THE_STORM`, `ASPECT_AWAKENED_FOOL*`, `ASPECT_PROGRESS_FOOL*`, `Arcana_Passive_Aspect_Fool_*`.
+
+#### 31 · NEW · StatusData / Status_BOOST · `VEILED`, `TWO_PILLARS`, `POMEGRANATES`
+
+| Field | `VEILED` | `TWO_PILLARS` | `POMEGRANATES` |
+|---|---|---|---|
+| Name | `VEILED` | `TWO_PILLARS` | `POMEGRANATES` |
+| StatusType | `BOOST` | `BOOST` | `BOOST` |
+| DisplayName | `Veiled` | `Two Pillars` | `Pomegranates` |
+| Description | `Enemies with <LSTag Type="Status" Tooltip="DOUBT_1">Doubt</LSTag> have <LSTag Tooltip="Disadvantage">Disadvantage</LSTag> on <LSTag Tooltip="AttackRoll">Attack Rolls</LSTag> against you and <LSTag Tooltip="Advantage">Advantage</LSTag> on Attack Rolls against your Doubles.` | `Once per turn, when an enemy becomes <LSTag Type="Status" Tooltip="DELUDED">Deluded</LSTag>, the nearest enemy within [1] of it that carries no <LSTag Type="Status" Tooltip="SEED">Seed</LSTag> gains yours.` | `When an enemy destroys one of your Doubles, it bursts in a <LSTag Type="Spell" Tooltip="Shout_Arcana_Inner_Spell_Double_Splinter">Splinter</LSTag> where it was struck. You can also prepare <LSTag Type="Spell" Tooltip="Shout_Arcana_Drawn_Reaction_WhichOne">Ready: Which One?</LSTag>.` |
+| DescriptionParams | — | `Distance(6)` | — |
+| StackId | `VEILED` | `TWO_PILLARS` | `POMEGRANATES` |
+| StackType | `Overwrite` | `Overwrite` | `Overwrite` |
+| StatusPropertyFlags | `DisableOverhead;DisableCombatlog;DisablePortraitIndicator` | same | same |
+
+Notes: display statuses, like `FELLOW_TRAVELLERS` — the effects live in `DOUBT_*` (Veiled) and the goal (Two Pillars,
+Pomegranates). No icon. Numbers: `6` = `FEAT_Veilwalker_AspectAwakening` Two Pillars range.
+
+#### 32 · CHANGED · StatusData / Status_BOOST · `ASPECT_AWAKENED_HIGHPRIESTESS`
+
+| Field | before → after |
+|---|---|
+| Icon | `Spell_Necromancy_BestowCurse` → `Action_Mag_SpellSlotRestoration` |
+
+#### 33 · CHANGED · StatusData / Status_BOOST · `ASPECT_AWAKENED_HIGHPRIESTESS_I`, `_II`, `_III`
+
+| Field | `_I` | `_II` | `_III` |
+|---|---|---|---|
+| Icon | → `Action_Mag_SpellSlotRestoration_1` | → `Action_Mag_SpellSlotRestoration_2` | → `Action_Mag_SpellSlotRestoration_3` |
+| Boosts | — | — | — → `UnlockSpell(Shout_Arcana_Drawn_Reaction_WhichOne);` |
+| Passives | — → `Arcana_Passive_Aspect_HighPriestess_I;` | — → `Arcana_Passive_Aspect_HighPriestess_I;Arcana_Passive_Aspect_HighPriestess_II;` | `Arcana_Passive_Aspect_HighPriestess_Awakened_III;` → `Arcana_Passive_Aspect_HighPriestess_I;Arcana_Passive_Aspect_HighPriestess_II;Arcana_Passive_Aspect_HighPriestess_III;` |
+| DescriptionParams | — | `Distance(6)` (keep) | `Distance(6);Distance(4)` → `Distance(6)` |
+| Description | *(edit h178a7e2f)* see below | *(edit h276f6c80)* see below | *(edit hb4946910)* see below |
+
+Texts (each tier lists every tier up to it, `Name: effect`):
+
+- `_I`: `Veiled: Enemies with <LSTag Type="Status" Tooltip="DOUBT_1">Doubt</LSTag> have <LSTag Tooltip="Disadvantage">Disadvantage</LSTag> on <LSTag Tooltip="AttackRoll">Attack Rolls</LSTag> against you and <LSTag Tooltip="Advantage">Advantage</LSTag> on Attack Rolls against your Doubles.`
+- `_II`: the `_I` text, then `<br><br>Two Pillars: Once per turn, when an enemy becomes <LSTag Type="Status" Tooltip="DELUDED">Deluded</LSTag>, the nearest enemy within [1] of it that carries no <LSTag Type="Status" Tooltip="SEED">Seed</LSTag> gains yours.`
+- `_III`: the `_II` text, then `<br><br>Pomegranates: When an enemy destroys one of your Doubles, it bursts in a <LSTag Type="Spell" Tooltip="Shout_Arcana_Inner_Spell_Double_Splinter">Splinter</LSTag> where it was struck. You can also prepare <LSTag Type="Spell" Tooltip="Shout_Arcana_Drawn_Reaction_WhichOne">Ready: Which One?</LSTag>.`
+
+Notes: `UnlockSpell(WhichOne)` moves here from the passive `…_Awakened_III` (the Kingmaker III's `Foreseen`).
+
+#### 34 · CHANGED · StatusData / Status_BOOST · `ASPECT_PROGRESS_HIGHPRIESTESS`, `_I`, `_II`, `_III`
+
+| Field | before → after |
+|---|---|
+| Icon (all four) | `Spell_Necromancy_BestowCurse` → `Action_Mag_SpellSlotRestoration` |
+| DisplayName `_I`, `_II`, `_III` | *(edit hb19b00b3, h35130e73, hcae072c9)* `Awakening` → `Awakening Progress` |
+| Description `_I` | *(edit hf055cdde)* → `<LSTag Type="Status" Tooltip="DOUBT_1">Doubt</LSTag> stacks left to apply to awaken <LSTag Type="Status" Tooltip="VEILED">Veiled</LSTag>.` |
+| Description `_II` | *(edit hcd68afbc)* → `<LSTag Type="Status" Tooltip="DOUBT_1">Doubt</LSTag> stacks left to apply to awaken <LSTag Type="Status" Tooltip="TWO_PILLARS">Two Pillars</LSTag>.` |
+| Description `_III` | *(edit hf5f4162b)* → `<LSTag Type="Status" Tooltip="DOUBT_1">Doubt</LSTag> stacks left to apply to awaken <LSTag Type="Status" Tooltip="POMEGRANATES">Pomegranates</LSTag>.` |
+
+Notes: the Windborn's `ASPECT_PROGRESS_FOOL_III` text (*"Windswept marks left to release to awaken Into the Storm."*)
+is the model.
+
+#### 35 · CHANGED · Stats / Passive · `Arcana_Passive_Aspect_HighPriestess_I`, `_II`, `_III`
+
+| Field | `_I` | `_II` | `_III` |
+|---|---|---|---|
+| Icon | → `Action_Mag_SpellSlotRestoration_1` | → `Action_Mag_SpellSlotRestoration_2` | → `Action_Mag_SpellSlotRestoration_3` |
+| DisplayName | `Veiled` (keep) | `Two Pillars` (keep) | *(edit h77a96793)* `Aspect of Doubt` → `Pomegranates` |
+| Description | *(edit h2378df51)* → the `VEILED` text of step 31 | keep | *(edit hc6233ddd)* → `When an enemy destroys one of your Doubles, it bursts in a <LSTag Type="Spell" Tooltip="Shout_Arcana_Inner_Spell_Double_Splinter">Splinter</LSTag> where it was struck. You can use <LSTag Type="Spell" Tooltip="Shout_Arcana_Drawn_Reaction_WhichOne">Ready: Which One?</LSTag> until combat ends.` |
+| DescriptionParams | — | `Distance(6)` (keep) | `Distance(4)` → — (clear) |
+
+#### 36 · CHANGED · Stats / Passive · `Arcana_Passive_Aspect_HighPriestess_Awakening`
+
+| Field | before → after |
+|---|---|
+| Icon | `Spell_Necromancy_BestowCurse` → `Action_Mag_SpellSlotRestoration` |
+| Description | *(edit h8881b09b)* → the text below |
+
+`Sow <LSTag Type="Status" Tooltip="DOUBT_1">Doubt</LSTag> in your enemies during a fight to awaken the Aspect of Doubt until combat ends. Every stack of Doubt you or your Doubles apply counts. Each goal you reach awakens one more tier.<br><br>Level 3: apply 4 stacks of Doubt to awaken <LSTag Type="Status" Tooltip="VEILED">Veiled</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_VeilLifts">The Veil Lifts</LSTag>.<br><br>Level 7: apply 7 stacks of Doubt to also awaken <LSTag Type="Status" Tooltip="TWO_PILLARS">Two Pillars</LSTag>.<br><br>Level 12: apply 10 stacks of Doubt to also awaken <LSTag Type="Status" Tooltip="POMEGRANATES">Pomegranates</LSTag>.<br><br>The <LSTag Type="Status" Tooltip="ASPECT_PROGRESS_HIGHPRIESTESS">Awakening Progress</LSTag> status shows how much is left to the next tier.`
+
+Numbers: 4 / 7 / 10 = `FEAT_Veilwalker_AspectAwakening` goals (unchanged).
+
+#### 37 · CHANGED · StatusData / Status_BOOST · `ASPECT_AWAKENED_WHEEL_III` — Description (Kingmaker)
+
+*(existing handle hf988d590 — edit its text)*, the last paragraph's label only: `Aspect of Anticipation: your allies never …` →
+`Anticipation: your allies never …` (the tier's name, `KINGMAKER_ANTICIPATION`; §7: never "Aspect of …").
+
+## P2.2 · UUID Object Editor
+
+#### 38 · CHANGED · Progressions / Progressions · `Veilwalker` level 7
+
+| Field | before → after |
+|---|---|
+| PassivesAdded | `Arcana_Passive_Aspect_HighPriestess_II` → `Arcana_Passive_Aspect_HighPriestess_II;Arcana_Passive_TwiceTold_Eidolon` |
+
+#### 39 · CHANGED · Progressions / Progressions · `Veilwalker` level 8
+
+| Field | before → after |
+|---|---|
+| PassivesAdded | `Arcana_Passive_VeilCap4` → `Arcana_Passive_VeilCap4;Arcana_Passive_TwiceTold_Whispers` |
+
+Level 12 needs no row: the passive of step 26 reads her level.
+
+## P2.1 · Stories
+
+#### 40 · `ARCANA_Aspect_HighPriestess` — Claude, with `[fechado] ARC-0020`
+
+The rule *"A Splinter cast at Tier III"* (`CastSpell(… "Shout_Arcana_Inner_Spell_Double_Splinter" …)` →
+`CreateExplosionAtPosition`) goes, and the header and region comments say *Pomegranates* and "4 m, the Splinter's own
+area". The burst of a Double an enemy destroys (`PROC_ARCANA_Doubles_OnPurge`) stays. You compile; I read `log.txt`.
+
+## P2.4 · Localisation summary
+
+| Entry | Field | English text |
+|---|---|---|
+| `TWICE_TOLD_EIDOLON` | DisplayName, Description (new) | step 24 |
+| `TWICE_TOLD_EIDOLON_AGAIN_TECH` | DisplayName (new) | `Twice-Told: Eidolon Tech` |
+| `Arcana_Passive_TwiceTold_Eidolon` | Description (edit `h9749755a…`) | step 26 |
+| `TWICE_TOLD_WHISPERS`, `Arcana_Passive_TwiceTold_Whispers` | DisplayName, Description (new) | steps 27, 28 |
+| `Arcana_Passive_TheVeil` | ExtraDescription (edit `h475554fe…`) | step 30 |
+| `VEILED`, `TWO_PILLARS`, `POMEGRANATES` | DisplayName, Description (new) | step 31 |
+| `ASPECT_AWAKENED_HIGHPRIESTESS_I/II/III` | Description (edit `h178a7e2f…`, `h276f6c80…`, `hb4946910…`) | step 33 |
+| `ASPECT_PROGRESS_HIGHPRIESTESS_I/II/III` | DisplayName and Description (edit) | step 34 |
+| `Arcana_Passive_Aspect_HighPriestess_I`, `_III` | Description (edit `h2378df51…`, `hc6233ddd…`), DisplayName `_III` (edit `h77a96793…`) | step 35 |
+| `Arcana_Passive_Aspect_HighPriestess_Awakening` | Description (edit `h8881b09b…`) | step 36 |
+| `ASPECT_AWAKENED_WHEEL_III` | Description (edit `hf988d590…`) | step 37 |
+
+## P2.5 · After the Toolkit
+
+1. Stats Editor → *File → Reload Stats Files*; save and close the Toolkit.
+2. Tell me `[fechado] ARC-0020`: I change the goal (step 40), check every step against this part, run `sync_data` and
+   the validators, and commit. You compile the Story; I read `log.txt`.
+3. Play the *Part 2* tests of `QA_ARC-0020` (levels 3, 7, 8, 12).
