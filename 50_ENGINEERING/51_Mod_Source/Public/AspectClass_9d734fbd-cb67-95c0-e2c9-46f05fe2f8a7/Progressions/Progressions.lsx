@@ -476,7 +476,7 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="7"/>
                     <attribute id="Name" type="LSString" value="Veilwalker"/>
-                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_HighPriestess_II"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_HighPriestess_II;Arcana_Passive_TwiceTold_Eidolon"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
                     <attribute id="UUID" type="guid" value="d355f68d-767d-42ed-81c6-b7c63e01d7f8"/>
@@ -484,7 +484,7 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="8"/>
                     <attribute id="Name" type="LSString" value="Veilwalker"/>
-                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_VeilCap4"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_VeilCap4;Arcana_Passive_TwiceTold_Whispers"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="8fe1f693-d8ff-4b02-a655-efd4acbc04cb"/>
                     <attribute id="UUID" type="guid" value="b4abe228-1b61-4f53-872d-e294d4bc9925"/>

@@ -573,7 +573,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="7" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
-        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_HighPriestess_II" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_HighPriestess_II;Arcana_Passive_TwiceTold_Eidolon" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">
@@ -584,7 +584,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Veilwalker" />
         <field name="Level" type="ByteTableFieldDefinition" value="8" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
-        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_VeilCap4" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_VeilCap4;Arcana_Passive_TwiceTold_Whispers" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">

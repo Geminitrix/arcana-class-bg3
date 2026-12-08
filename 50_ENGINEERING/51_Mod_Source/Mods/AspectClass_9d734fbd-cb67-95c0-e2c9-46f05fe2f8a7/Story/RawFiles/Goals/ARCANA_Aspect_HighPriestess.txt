@@ -19,9 +19,9 @@ KBSECTION
 //   (the key and the Stats ids ASPECT_AWAKENED_HIGHPRIESTESS_*, Arcana_Passive_Aspect_HighPriestess_* are published names, OR-10).
 //   Tier I (Veiled) lives in the DOUBT statuses; its Aspect card is The Veil Lifts (every Double splinters, survivors
 //   with Doubt become Deluded). Tier II (Two Pillars): once per turn, when an enemy becomes Deluded in her name, the
-//   nearest un-Seeded enemy within 6 m gains her Seed. Tier III (Aspect of Doubt, DV21): every Splinter is one 4 m
-//   burst (Projectile_Arcana_Inner_Spell_Splinter_Explosion, she is the caster; the Splinter shout itself deals nothing at Tier III),
-//   a Double an enemy destroys bursts where it was struck, and Ready: Which One? swaps her with her nearest Double.
+//   nearest un-Seeded enemy within 6 m gains her Seed. Tier III (Pomegranates, DV43, DV45): a Double an enemy destroys
+//   bursts in a Splinter where it was struck (Projectile_Arcana_Inner_Spell_Splinter_Explosion, 4 m, the Splinter's own
+//   area; she is the caster), and Ready: Which One? swaps her with her nearest Double.
 //
 // DBs:
 //   DB_ARCANA_HighPriestessChained(Veilwalker)       Two Pillars already chained this turn. Deleted at her turn start
@@ -178,22 +178,10 @@ THEN
 NOT DB_ARCANA_HighPriestessChained(_Veilwalker);
 //END_REGION
 
-//REGION Tier III - the lie explodes: every Splinter is one 4 m burst, a destroyed Double bursts by itself
+//REGION Tier III - Pomegranates: a Double an enemy destroys bursts in a Splinter where it was struck
 // Vanilla Death Burst pattern (GLO_CombatNPCs.txt: CreateExplosionAtPosition at the creature; the projectile's
-// ExplodeRadius sets the area, 25: SPL_Veilwalker_Splinter tier3_radius_next). She is the caster, so the damage and the
-// Doubt are hers. At Tier III the Splinter shout deals nothing (its SpellProperties read ASPECT_AWAKENED_HIGHPRIESTESS_III
-// through GetSummoner), so a Splinter is never two bursts.
-// A Splinter cast at Tier III: its own turn, Splinter on Command, The Veil Lifts.
-IF
-CastSpell((CHARACTER)_Double, "Shout_Arcana_Inner_Spell_Double_Splinter", _, _, _)
-AND
-DB_ARCANA_DoubleOf(_Double, _Owner)
-AND
-DB_ARCANA_AspectReached(_Owner, 3)
-AND
-GetPosition(_Double, _X, _Y, _Z)
-THEN
-CreateExplosionAtPosition(_X, _Y, _Z, "Projectile_Arcana_Inner_Spell_Splinter_Explosion", 1, _Owner);
+// ExplodeRadius sets the area: 4 m, the Splinter's own area). She is the caster, so the damage and the Doubt are hers.
+// A Splinter she casts is the shout's own burst at every tier (DV43): nothing here adds to it.
 
 // Where a Double was struck: the hit that damages a 1-HP Double is the one that destroys it, and its position is still
 // valid here. A Double that dies with no AttackedBy keeps the spot it died on.

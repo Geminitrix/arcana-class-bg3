@@ -63,3 +63,7 @@ created: 2026-10-16
   Awakening on the Windborn's model (`_SUBCLASS_STANDARD` §7.1). Bug found: at Tier III every Splinter burst twice (the
   goal's Splinter-cast burst + the shout's own) — the goal rule goes (DV43, step 40). `TOOLKIT_ARC-0020` Part 2 (steps
   24–40), `QA_ARC-0020` +10 tests, 25 updated. Cleanup split to ARC-0039. Game open: nothing written in `Data`.
+- 2026-12-08 — `[fechado] ARC-0020`: Part 2 (steps 24–40) applied by Claude at the Owner's request
+  (`_wip/Veilwalker/arc0020/apply_part2.sh`): backup `94_Safety_Backups/ARC-0020_2026-12-08_part2`, every file
+  identical to the dry run, `sync_data`, `validate` 0 errors, `check_osiris` 40 goals OK. Next: the Owner compiles the
+  Story, then plays the Part 2 tests.
