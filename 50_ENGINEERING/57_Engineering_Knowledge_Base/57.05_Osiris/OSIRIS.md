@@ -471,6 +471,7 @@ gate the Veilwalker's Mimic container are exactly this. ✅
 | **`AttackedBy` also fires for DoT and environment** | `_DamageCause` distinguishes them | Filter on `_DamageCause` if the effect should only count direct hits ❓ (the mod currently doesn't) |
 | **Timer name collisions** | Timer names are a flat per-entity namespace | Always prefix `ARCANA_` (§13.4) |
 | **`CombatEnded(_)` is every fight on the map** | Another fight ending (NPCs elsewhere) would clear state mid-fight | Scope it: clear only when the owner is not still fighting (`CombatGetGuidFor`, §13.6) |
+| **Two statuses of one `StackId` applied in the same frame** | The FIRST one stays and the second is lost (`Overwrite`, equal priority): seen with the Veil's AC layers (QA_ARC-0020 L1.4) and Doubt (L11.2, Doubt (1) after two raises). `RemoveStatus` of an existing one plus one `ApplyStatus` in a frame works | Apply a stacked status at most once per frame: keep the count in a DB and show it once, after a short timer (`ARCANA_Veilwalker_Doubt.txt`, 100 ms) |
 | **Type mismatch skips the rule silently** | The rule simply never fires | Read `log.txt` — the compiler does report it |
 | **Multiplayer** ❓ | Osiris runs server-side; `context`-free code is usually fine, but per-user assumptions aren't | If a rule assumes one player, revisit it before release |
 | **No debugger, no Script Extender** | You cannot log at runtime | Debug by making state **visible in game**: apply a temporary status with `ForceOverhead` and read it off the character |
