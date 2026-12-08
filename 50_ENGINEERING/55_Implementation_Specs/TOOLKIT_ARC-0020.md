@@ -469,6 +469,12 @@ The other 14 languages follow in the translation round (as for the Kingmaker and
 > What to type after the Owner's Toolkit edits of 2026-12-08 (Eidolon summons one Double, Telepathy and *The Veil:
 > Double* at level 1 — already in the game, nothing to type for them). Same rules as above; steps continue from 23.
 > Ids checked against vanilla `Shared` and `Gustav` (`Status_BOOST`, `Passive`): no clash.
+>
+> **Applied by Claude, not typed (Owner, 2026-12-08: "faça tudo pra mim").** Steps 24–37: `_wip/Veilwalker/arc0020/part2.patch`
+> (`stats_add.pl`); 38–39: `progressions.pl`; 40: `step40/ARCANA_Aspect_HighPriestess.txt`. One run:
+> `bash …/arc0020/apply_part2.sh` after `[fechado] ARC-0020` (backup, both copies, loca, `sync_data`). Dry run on a copy
+> of 51 on 2026-12-08: +6 statuses, +1 passive, both copies in step; goal `check_osiris` OK. The tables below stay as
+> the record of what changes.
 
 ## P2.0 · Order of work
 
