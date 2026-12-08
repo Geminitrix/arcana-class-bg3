@@ -76,3 +76,6 @@ created: 2026-10-16
   1 Doubt. Fix (Owner chose option A): the Doubt goal keeps the count at once and shows the stack, or Deluded, once,
   100 ms after the last raise (`_wip/Veilwalker/arc0020/doubtfix/`, `check_osiris` OK). Tests L3.9, L11.7 added.
   Waiting for `[fechado] ARC-0020`.
+- 2026-12-08 — `[fechado] ARC-0020`: the Doubt fix applied (`ARCANA_Veilwalker_Doubt.txt`, backup
+  `94_Safety_Backups/ARC-0020_2026-12-08_doubtfix`), `sync_data`, `check_osiris` 40 goals OK; L3.9 and L11.7 on the
+  test page. Next: the Owner compiles the Story and plays L11.2, L11.7, L3.9.

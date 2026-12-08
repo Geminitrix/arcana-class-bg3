@@ -272,6 +272,14 @@
                "rule" : "DV45, _SUBCLASS_STANDARD §7.1",
                "steps" : "Hover the Awakening passive and each of its links; look at the icons of the passive, the progress status and Awakened I",
                "title" : "The Awakening passive points to the tier statuses"
+            },
+            {
+               "expected" : "About a second later it becomes Deluded and wears no Doubt",
+               "fails" : "It stays with Doubt (2), or with Doubt and not Deluded",
+               "id" : "L3.9",
+               "rule" : "L11.2 bug fix (two raises in one instant: 1 → 2 → 3)",
+               "steps" : "At Tier I, give one enemy 1 Doubt and keep it away from every Double; cast The Veil Lifts",
+               "title" : "The Veil Lifts deludes an enemy that had only 1 Doubt"
             }
          ]
       },
@@ -653,6 +661,14 @@
                "rule" : "DV22 (V2)",
                "steps" : "Compare a cast with Doubles placed beside enemies and one without",
                "title" : "Placement changes the result"
+            },
+            {
+               "expected" : "It wears Doubt (2) (−2 to its Wisdom saves); the DEBUG Doubt makes it Deluded and its Doubt goes",
+               "fails" : "Doubt (1) after Grand Deception, or Doubt (2) after the DEBUG cast instead of Deluded",
+               "id" : "L11.7",
+               "rule" : "L11.2 bug fix (the Doubt goal shows the stack once, 100 ms after the last raise)",
+               "steps" : "Repeat L11.2 with both Doubles touching the enemy; read its status; then cast *[DEBUG] Add Doubt* on it once",
+               "title" : "Two Doubt in one instant show as Doubt (2)"
             }
          ]
       },
