@@ -18,6 +18,12 @@
       },
       {
          "guides" : [
+            "test_guides/data/Lionheart/QA_ARC-0009.json"
+         ],
+         "name" : "Lionheart"
+      },
+      {
+         "guides" : [
             "test_guides/data/Veilwalker/QA_ARC-0020.json",
             "test_guides/data/Veilwalker/QA_ARC-0036.json"
          ],

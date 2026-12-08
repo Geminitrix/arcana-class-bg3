@@ -21,7 +21,7 @@
 | [ARC-0038](stories/ARC-0038_Subclass_Names_And_Toolkit_Order.md) | "Subclass names everywhere (Veilwalker, Windborn, Palerider, Heartsong, Lionheart) and the Toolkit stats ordered by subclass" | chore | Mod Engineer | should | 4/4 | in_qa | claude |  |
 | [ARC-0031](stories/ARC-0031_Windborn_Localization.md) | "Windborn localization: the 14 languages catch up with the English" | chore | Lore Writer | should | 3/4 | backlog | pending |  |
 | [ARC-0011](stories/ARC-0011_Resonant_Text_Fixes.md) | Resonant: two descriptions behind the mechanic | chore | Lore Writer | could | 2/1 | backlog | pending |  |
-| [QA_ARC-0009](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Lionheart/QA_ARC-0009.md) | Playtest — The Lionheart — new subclass (levels 1–12) | playtest | QA Lead |  | / | draft |  |  |
+| [QA_ARC-0009](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Lionheart/QA_ARC-0009.md) | Playtest — The Lionheart — new subclass (levels 1–12) | playtest | QA Lead |  | / | ready |  |  |
 | [QA_ARC-0017](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Heartsong/QA_ARC-0017.md) | Playtest — The Heartsong — refining R49–R68 (levels 1–12) | playtest | QA Lead |  | / | ready |  |  |
 | [QA_ARC-0020](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Veilwalker/QA_ARC-0020.md) | Playtest — The Veilwalker — rework DV1–DV35 (levels 1–12) | playtest | QA Lead |  | / | in_qa |  |  |
 | [QA_ARC-0025](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Starchild/QA_ARC-0025.md) | Playtest — The Starchild — rework SC0–SC36 (levels 1–12) | playtest | QA Lead |  | / | draft |  |  |

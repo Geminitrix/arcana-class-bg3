@@ -1,0 +1,1119 @@
+{
+   "before" : [
+      "The Lionheart's Stats, lists, progression and goals are in the game (`[fechado] ARC-0009`), the Toolkit project was",
+      "A new character: Arcana, subclass Lionheart, preset *Heart and Hand* (STR 15, Strength modifier +2). Carry a",
+      "\"The Villain\" is the enemy with the *Villain* status over its head; \"Courage N\" is the *Courage* status on the",
+      "The reference fight: one big enemy (an ogre, or any enemy clearly above the rest in maximum HP), two or three small"
+   ],
+   "sessions" : [
+      {
+         "id" : "L1",
+         "level" : 1,
+         "name" : "Level 1 — Stand Before the Beast, Drawing Steel, Claw / Grip, Pounce / Shelter, Rend / Throw",
+         "setup" : "the Lionheart at level 1 with one ally, in the reference fight.",
+         "tests" : [
+            {
+               "expected" : "the ogre gets *Villain* at the start of that turn; no other enemy has it.",
+               "fails" : "no enemy, or a smaller one, gets *Villain*.",
+               "id" : "L1.1",
+               "rule" : "LH §4.2 (choice)",
+               "steps" : "Start the reference fight; wait for the Lionheart's first turn.",
+               "title" : "The enemy with the highest maximum HP becomes the Villain on your first turn"
+            },
+            {
+               "expected" : "*Villain* stays on a non-summoned enemy.",
+               "fails" : "a summon gets *Villain*.",
+               "id" : "L1.2",
+               "rule" : "LH §4.2 (summons never count)",
+               "steps" : "A fight where an enemy summons a creature with more maximum HP than the others (or an ally's summon turns hostile); end a few turns.",
+               "title" : "A summon is never the Villain"
+            },
+            {
+               "expected" : "the enemy with the next highest maximum HP gets *Villain* at once.",
+               "fails" : "no one gets it, or it waits for the next turn.",
+               "id" : "L1.3",
+               "rule" : "LH §4.2 (*One Labour at a Time*)",
+               "steps" : "Kill the ogre.",
+               "title" : "When the Villain dies, the next enemy by maximum HP becomes the Villain"
+            },
+            {
+               "expected" : "Courage 1 after the new Villain is chosen.",
+               "fails" : "Courage stays 3, drops to 0, or rounds up to 2.",
+               "id" : "L1.4",
+               "rule" : "LH §4.2, `FEAT_Lionheart_Courage` villain_change",
+               "steps" : "Reach Courage 3; kill the Villain (no card that spends Courage).",
+               "title" : "A new Villain halves Courage, rounding down"
+            },
+            {
+               "expected" : "*Villain* stays on the first Villain.",
+               "fails" : "the newcomer takes *Villain* while the first one lives.",
+               "id" : "L1.5",
+               "rule" : "LH §4.2",
+               "steps" : "A fight where a bigger enemy joins after the start (or summon one with a mod/debug tool as an enemy); keep the Villain alive.",
+               "title" : "A reinforcement doesn't take the title from a living Villain"
+            },
+            {
+               "expected" : "Courage goes up by 1 at the end of the turn.",
+               "fails" : "Courage doesn't change.",
+               "id" : "L1.6",
+               "rule" : "LH §4.3 approach gain",
+               "steps" : "Walk next to the Villain; end the turn.",
+               "title" : "Ending your turn next to the Villain gives 1 Courage"
+            },
+            {
+               "expected" : "+1 Courage.",
+               "fails" : "nothing is gained.",
+               "id" : "L1.7",
+               "rule" : "LH §4.3, reach 3 m (centre to centre)",
+               "steps" : "Equip the Glaive; end the turn at the Glaive's reach from the Villain, not adjacent.",
+               "title" : "Ending your turn 3 m from the Villain with a Glaive gives 1 Courage"
+            },
+            {
+               "expected" : "Courage doesn't change.",
+               "fails" : "Courage goes up.",
+               "id" : "L1.8",
+               "rule" : "LH §4.3, reach 3 m",
+               "steps" : "End the turn about 4 m from the Villain.",
+               "title" : "Ending your turn one step beyond reach gives nothing"
+            },
+            {
+               "expected" : "+1 Courage on the miss.",
+               "fails" : "a miss gives nothing.",
+               "id" : "L1.9",
+               "planb" : "SPEC P1 (Osiris on hits; misses go to the Owner).",
+               "rule" : "LH §4.3 threat gain · SPEC P1",
+               "steps" : "Let the Villain attack the Lionheart until one attack misses.",
+               "title" : "The Villain missing you gives 1 Courage"
+            },
+            {
+               "expected" : "+1 Courage per attack roll that hits.",
+               "fails" : "a hit gives nothing or gives 2.",
+               "id" : "L1.10",
+               "rule" : "LH §4.3 threat gain",
+               "steps" : "Let the Villain hit the Lionheart.",
+               "title" : "The Villain hitting you gives 1 Courage"
+            },
+            {
+               "expected" : "note whether Courage goes up; the design expects it doesn't.",
+               "fails" : "— (observe; the Owner decides)",
+               "id" : "L1.11",
+               "kind" : "observe",
+               "rule" : "LH §4.5 (decide from the result)",
+               "steps" : "A Villain with an area spell or breath that uses a saving throw; catch the Lionheart in it.",
+               "title" : "A saving-throw area from the Villain: record whether it gives Courage"
+            },
+            {
+               "expected" : "Courage stays 3.",
+               "fails" : "Courage shows 4 or a later spend acts as if it had more than 3.",
+               "id" : "L1.12",
+               "rule" : "LH §4.3 cap 3",
+               "steps" : "Reach Courage 3; end the turn next to the Villain.",
+               "title" : "A gain at the cap is lost"
+            },
+            {
+               "expected" : "no *Courage* status between fights; the new fight starts at 0.",
+               "fails" : "Courage carries over.",
+               "id" : "L1.13",
+               "rule" : "LH §4.3 reset",
+               "steps" : "End a fight with Courage 2; start another.",
+               "title" : "Courage is 0 at the start of a fight and gone after it"
+            },
+            {
+               "expected" : "the Lionheart has *Maiden* from the first moment of the fight.",
+               "fails" : "no form, or the Lion.",
+               "id" : "L1.14",
+               "rule" : "LH §5.1, `LIONHEART_MAIDEN`",
+               "steps" : "Start a fight.",
+               "title" : "The fight starts in the Maiden"
+            },
+            {
+               "expected" : "*Lion* replaces *Maiden*.",
+               "fails" : "the Maiden stays, or both show.",
+               "id" : "L1.15",
+               "rule" : "LH §5.2 *Drawing Steel*",
+               "steps" : "In the Maiden, make a basic Shortsword attack.",
+               "title" : "A basic weapon attack puts you in the Lion"
+            },
+            {
+               "expected" : "after the opportunity attack the Lionheart is in the Lion.",
+               "fails" : "the Maiden stays.",
+               "id" : "L1.16",
+               "rule" : "LH §5.2",
+               "steps" : "In the Maiden, let an enemy walk out of the Lionheart's reach.",
+               "title" : "An opportunity attack puts you in the Lion"
+            },
+            {
+               "expected" : "the Lionheart enters the Maiden and stays in it.",
+               "fails" : "the Lion stays or comes back.",
+               "id" : "L1.17",
+               "rule" : "LH §5.2",
+               "steps" : "In the Lion, play *Maiden's Grip*.",
+               "title" : "A Maiden side never draws steel"
+            },
+            {
+               "expected" : "the weapon is sheathed while still equipped.",
+               "fails" : "— (cosmetic; note what is seen)",
+               "id" : "L1.18",
+               "kind" : "observe",
+               "rule" : "LH §5.2 · SPEC P5",
+               "steps" : "Enter the Maiden with the Shortsword equipped; watch two turns.",
+               "title" : "In the Maiden the weapon is sheathed"
+            },
+            {
+               "expected" : "the log shows an extra 1d4 of the weapon's type.",
+               "fails" : "no extra damage.",
+               "id" : "L1.19",
+               "rule" : "LH §5.1, `FEAT_Lionheart_Forms` lion_damage 1d4",
+               "steps" : "In the Lion, hit the Villain with a weapon attack.",
+               "title" : "The Lion's weapon hits on the Villain deal +1d4"
+            },
+            {
+               "expected" : "no extra 1d4.",
+               "fails" : "the goblin takes the extra die.",
+               "id" : "L1.20",
+               "rule" : "LH §5.1",
+               "steps" : "In the Lion, hit a goblin.",
+               "title" : "The Lion's bonus doesn't apply to other enemies"
+            },
+            {
+               "expected" : "the damage is 2 lower (the log shows the reduction).",
+               "fails" : "no reduction.",
+               "id" : "L1.21",
+               "planb" : "SPEC P3.",
+               "rule" : "LH §5.1, lion_reduction 2 · SPEC P3",
+               "steps" : "In the Lion, take a weapon hit.",
+               "title" : "In the Lion, a weapon hit on you is reduced by 2"
+            },
+            {
+               "expected" : "full damage.",
+               "fails" : "the spell is reduced.",
+               "id" : "L1.22",
+               "rule" : "LH §5.1 (spells from *The Garland II*)",
+               "steps" : "In the Lion, take damage from an enemy spell or cantrip.",
+               "title" : "In the Lion at level 1, a spell's damage is not reduced"
+            },
+            {
+               "expected" : "the attack roll shows −1d4.",
+               "fails" : "no penalty.",
+               "id" : "L1.23",
+               "rule" : "LH §5.1, maiden_penalty 1d4",
+               "steps" : "In the Maiden, let the Villain attack the ally.",
+               "title" : "In the Maiden, the Villain attacking an ally rolls −1d4"
+            },
+            {
+               "expected" : "no −1d4 on that roll.",
+               "fails" : "the penalty applies to the Lionheart.",
+               "id" : "L1.24",
+               "rule" : "LH §5.1",
+               "steps" : "In the Maiden, let the Villain attack the Lionheart.",
+               "title" : "In the Maiden, the Villain attacking you rolls normally"
+            },
+            {
+               "expected" : "no penalty.",
+               "fails" : "the −1d4 is still there.",
+               "id" : "L1.25",
+               "rule" : "LH §5.1",
+               "steps" : "Enter the Lion; let the Villain attack the ally.",
+               "title" : "The penalty ends when you enter the Lion"
+            },
+            {
+               "expected" : "12 with the preset (10 + 0 + 2).",
+               "fails" : "another value.",
+               "id" : "L1.26",
+               "rule" : "LH §5.1, maiden_ac_unarmoured · SPEC P4",
+               "steps" : "Unarmoured, enter the Maiden; read the AC.",
+               "title" : "In the Maiden, unarmoured AC is 10 + Dexterity + Strength"
+            },
+            {
+               "expected" : "the armour's AC + 1, no Strength.",
+               "fails" : "another value.",
+               "id" : "L1.27",
+               "planb" : "SPEC P4.",
+               "rule" : "LH §5.1, maiden_ac_light_armour 1 · SPEC P4",
+               "steps" : "Equip the light armour; enter the Maiden; read the AC.",
+               "title" : "In the Maiden, light armour gives its AC + 1"
+            },
+            {
+               "expected" : "weapon damage and the target pushed 1.5 m away; the Lionheart in the Lion.",
+               "fails" : "no push.",
+               "id" : "L1.28",
+               "rule" : "LH §6.1, claw_shove 1.5 m",
+               "steps" : "Play *Lion's Claw* on an enemy and hit.",
+               "title" : "*Lion's Claw* shoves the target 1.5 m on a hit"
+            },
+            {
+               "expected" : "it can't move until the start of the Lionheart's next turn.",
+               "fails" : "it moves.",
+               "id" : "L1.29",
+               "rule" : "LH §6.1",
+               "steps" : "Play *Maiden's Grip* on an enemy until one fails the Strength save; watch its next turn.",
+               "title" : "*Maiden's Grip* on a failed save: movement 0"
+            },
+            {
+               "expected" : "2 Bludgeoning (Strength modifier +2 × 1).",
+               "fails" : "another value, or the spell doesn't load (a parse error on `StrengthModifier*1`).",
+               "id" : "L1.30",
+               "planb" : "SPEC P8 (a sum instead of the product).",
+               "rule" : "LH79, grip_damage ×1 · SPEC P8",
+               "steps" : "Same as L1.29; read the damage.",
+               "title" : "*Maiden's Grip* on a failed save deals the Strength modifier"
+            },
+            {
+               "expected" : "no damage, normal movement.",
+               "fails" : "any damage or effect.",
+               "id" : "L1.31",
+               "rule" : "LH §6.1 (damage only on a failure)",
+               "steps" : "Play *Maiden's Grip* until the target succeeds.",
+               "title" : "*Maiden's Grip* on a successful save does nothing"
+            },
+            {
+               "expected" : "the Lionheart lands by the Villain; the adjacent enemy gets no opportunity attack.",
+               "fails" : "the leap fails or provokes.",
+               "id" : "L1.32",
+               "rule" : "LH §6.2, pounce_range 9 m",
+               "steps" : "From 8 m, with an enemy next to the Lionheart, *Pounce* to the Villain.",
+               "title" : "*Lion's Pounce* leaps 9 m to an enemy without opportunity attacks"
+            },
+            {
+               "expected" : "the first hit deals +2d6; the second attack, and the next turn, deal none.",
+               "fails" : "no bonus, or it applies twice.",
+               "id" : "L1.33",
+               "planb" : "SPEC P9.",
+               "rule" : "LH §6.2, pounce_damage 2d6 · SPEC P9",
+               "steps" : "*Pounce*, then make two weapon attacks that turn (the second needs an extra action or skip it and attack next turn).",
+               "title" : "After *Lion's Pounce*, the next weapon hit deals +2d6, once"
+            },
+            {
+               "expected" : "not available.",
+               "fails" : "a second Pounce works.",
+               "id" : "L1.34",
+               "rule" : "LH §6.2",
+               "steps" : "Play *Lion's Pounce*; try to play it again the same turn.",
+               "title" : "*Pounce / Shelter* is once per turn"
+            },
+            {
+               "expected" : "the ally lands about 5 m away, not Prone, no damage; the Lionheart's movement goes up by 9 m.",
+               "fails" : "the ally falls Prone or takes damage, or no movement is gained.",
+               "id" : "L1.35",
+               "rule" : "LH §6.2, shelter_throw 5 m, shelter_movement 9 m",
+               "steps" : "Play *Maiden's Shelter* on an adjacent ally.",
+               "title" : "*Maiden's Shelter* throws an ally 5 m back and gives you 9 m"
+            },
+            {
+               "expected" : "weapon damage + 2d8, no Bleeding, Courage still 1.",
+               "fails" : "Bleeding, or Courage drops.",
+               "id" : "L1.36",
+               "rule" : "LH §4.3 prices, `SPL_Lionheart_RendThrow`",
+               "steps" : "At Courage 1, hit the Villain with *Lion's Rend*.",
+               "title" : "*Lion's Rend* with 1 Courage: no Bleeding, nothing spent"
+            },
+            {
+               "expected" : "weapon damage + 2d8, *Bleeding* for 2 turns, Courage 0.",
+               "fails" : "no Bleeding (the rider read Courage after the spend) or Courage isn't spent.",
+               "id" : "L1.37",
+               "planb" : "SPEC P2.",
+               "rule" : "LH §6.3, rend_bleeding · SPEC P2",
+               "steps" : "At Courage 2, hit with *Lion's Rend*.",
+               "title" : "*Lion's Rend* with 2 Courage: Bleeding for 2 turns and Courage 0"
+            },
+            {
+               "expected" : "Courage 0, no Bleeding.",
+               "fails" : "Courage stays 2.",
+               "id" : "L1.38",
+               "rule" : "LH §4.4 (the spend comes before the effects)",
+               "steps" : "At Courage 2, play *Lion's Rend* until it misses.",
+               "title" : "*Lion's Rend* that misses still spends its price"
+            },
+            {
+               "expected" : "2 Bludgeoning, thrown about 4.5 m away from the Lionheart, *Prone*.",
+               "fails" : "no throw, no Prone, or another damage.",
+               "id" : "L1.39",
+               "rule" : "LH §6.3, throw_distance 4.5 m, throw_damage ×1",
+               "steps" : "Play *Maiden's Throw* on a goblin until it fails the Strength save.",
+               "title" : "*Maiden's Throw* on a failure: thrown 4.5 m, Prone, 2 damage"
+            },
+            {
+               "expected" : "1 Bludgeoning; it stays in place, not Prone.",
+               "fails" : "it is thrown or knocked Prone.",
+               "id" : "L1.40",
+               "rule" : "LH §6.3",
+               "steps" : "Same, until the target succeeds.",
+               "title" : "*Maiden's Throw* on a success: half damage, no throw"
+            },
+            {
+               "expected" : "the target is not valid.",
+               "fails" : "it can be targeted.",
+               "id" : "L1.41",
+               "rule" : "LH §6.3 (up to Large)",
+               "steps" : "Try *Maiden's Throw* on a Huge enemy.",
+               "title" : "*Maiden's Throw* can't target a Huge creature"
+            },
+            {
+               "expected" : "the second goblin makes a Strength save; on a failure it takes 2 Bludgeoning and is *Prone*.",
+               "fails" : "the second goblin is untouched.",
+               "id" : "L1.42",
+               "planb" : "SPEC P10 (the landing rule goes to the Owner).",
+               "rule" : "LH80, throw_landing · SPEC P10",
+               "steps" : "Throw a goblin toward a second goblin standing about 4.5 m behind it, until the throw lands on or next to it.",
+               "title" : "A thrown enemy landing on another knocks it Prone on a failed save"
+            },
+            {
+               "expected" : "about 7.5 m, +2d4 Bludgeoning, Courage 0.",
+               "fails" : "the same distance as without Courage, or no extra damage.",
+               "id" : "L1.43",
+               "rule" : "LH §6.3, throw_courage 3 m, 2d4",
+               "steps" : "At Courage 2, *Maiden's Throw* until it fails.",
+               "title" : "*Maiden's Throw* with 2 Courage throws 3 m farther and deals +2d4"
+            }
+         ]
+      },
+      {
+         "id" : "L2",
+         "level" : 2,
+         "name" : "Level 2 — The Garland I",
+         "setup" : "the same Lionheart at level 2, in the reference fight.",
+         "tests" : [
+            {
+               "expected" : "the Lionheart is not Prone.",
+               "fails" : "Prone lands.",
+               "id" : "L2.1",
+               "rule" : "LH §7.3 *The Garland I*",
+               "steps" : "In the Lion, let an enemy try to trip or knock the Lionheart Prone (or Grease / a Prone effect).",
+               "title" : "*Unbowed*: in the Lion you can't be knocked Prone"
+            },
+            {
+               "expected" : "the shove has no effect.",
+               "fails" : "the Lionheart moves.",
+               "id" : "L2.2",
+               "planb" : "SPEC P7 (Prone immunity only).",
+               "rule" : "LH §7.3 · SPEC P7",
+               "steps" : "In the Lion, let an enemy (or the ally) shove the Lionheart.",
+               "title" : "*Unbowed*: in the Lion you can't be shoved"
+            },
+            {
+               "expected" : "the Lionheart is pushed.",
+               "fails" : "the shove fails because of *Unbowed*.",
+               "id" : "L2.3",
+               "rule" : "LH §7.3",
+               "steps" : "In the Maiden, have the ally shove the Lionheart.",
+               "title" : "*Unbowed* doesn't apply in the Maiden"
+            },
+            {
+               "expected" : "after its attack resolves, the enemy is pushed 1.5 m.",
+               "fails" : "no reaction offered, or no push.",
+               "id" : "L2.4",
+               "rule" : "LH §7.3, turn_the_blow_shove 1.5 m",
+               "steps" : "In the Maiden, stand next to an enemy that attacks the ally; take the reaction.",
+               "title" : "*Turn the Blow*: an enemy next to you that attacks an ally is shoved 1.5 m"
+            },
+            {
+               "expected" : "the attack's roll and damage are unchanged.",
+               "fails" : "the attack is cancelled or its roll changes.",
+               "id" : "L2.5",
+               "rule" : "LH §7.3 (it doesn't interrupt the attack)",
+               "steps" : "Same as L2.4.",
+               "title" : "*Turn the Blow* doesn't change the attack"
+            },
+            {
+               "expected" : "no reaction prompt.",
+               "fails" : "it is offered.",
+               "id" : "L2.6",
+               "rule" : "LH §7.3 (a Maiden rule)",
+               "steps" : "In the Lion, same situation.",
+               "title" : "*Turn the Blow* is not offered in the Lion"
+            }
+         ]
+      },
+      {
+         "id" : "L3",
+         "level" : 3,
+         "name" : "Level 3 — The Nemean Lion, Infinity, and slot 2",
+         "setup" : "the Lionheart at level 3; the reference fight; Woven Spell Slots of level 2 available.",
+         "tests" : [
+            {
+               "expected" : "the countdown shows 3 → 1 → Tier I *The Nemean Lion* awakens when the third point is spent.",
+               "fails" : "it doesn't awaken, or awakens before 3.",
+               "id" : "L3.1",
+               "rule" : "LH §8.1, goal_tier1 3",
+               "steps" : "Spend 2 Courage (*Rend* with 2), then gain and spend 2 more.",
+               "title" : "The Awakening counts Courage spent: 3 wake Tier I"
+            },
+            {
+               "expected" : "Courage stays 3 with the new Villain.",
+               "fails" : "Courage halves.",
+               "id" : "L3.2",
+               "rule" : "LH §8.2",
+               "steps" : "At Tier I with Courage 3, kill the Villain.",
+               "title" : "*Wear the Hide*: at Tier I a dead Villain doesn't halve Courage"
+            },
+            {
+               "expected" : "the damage is halved; the status ends at the next turn.",
+               "fails" : "no resistance, or it lasts longer.",
+               "id" : "L3.3",
+               "rule" : "LH §8.2, wear_the_hide 1 turn",
+               "steps" : "Same as L3.2; take damage before the Lionheart's next turn.",
+               "title" : "*Wear the Hide*: resistance to all damage for 1 turn"
+            },
+            {
+               "expected" : "a new Villain; Courage 1.",
+               "fails" : "Courage stays 3.",
+               "id" : "L3.4",
+               "rule" : "LH §8.2, §4.5",
+               "steps" : "At Tier I with Courage 3, have the ally charm the Villain (Charm Person, Command or similar that makes it non-hostile).",
+               "title" : "At Tier I a Villain that stops being an enemy still halves Courage"
+            },
+            {
+               "expected" : "it appears at Tier I, costs no slot, and can't be cast twice in the fight.",
+               "fails" : "it doesn't appear, costs a slot, or casts twice.",
+               "id" : "L3.5",
+               "rule" : "LH §6.9",
+               "steps" : "Awaken Tier I; cast *Infinity* (Bonus Action); try again.",
+               "title" : "Tier I creates *Infinity*, once per combat"
+            },
+            {
+               "expected" : "both *Lion* and *Maiden* show.",
+               "fails" : "the Maiden goes.",
+               "id" : "L3.6",
+               "rule" : "LH §6.9",
+               "steps" : "In the Maiden, cast *Infinity*; make a weapon attack.",
+               "title" : "Under *Infinity* a weapon attack doesn't end the Maiden"
+            },
+            {
+               "expected" : "+1d4 on the hit and −1d4 on the Villain's attack.",
+               "fails" : "either is missing.",
+               "id" : "L3.7",
+               "rule" : "LH §6.9, infinity 2 turns",
+               "steps" : "Under *Infinity*, hit the Villain with a weapon; then let the Villain attack the ally.",
+               "title" : "Under *Infinity* both forms' effects apply"
+            },
+            {
+               "expected" : "at its end the Lionheart is in one form only (the last one entered).",
+               "fails" : "both stay, or none.",
+               "id" : "L3.8",
+               "rule" : "LH §6.9",
+               "steps" : "Play two turns under *Infinity*.",
+               "title" : "*Infinity* ends after 2 turns, leaving one form"
+            },
+            {
+               "expected" : "+3d6 on the hit.",
+               "fails" : "+2d6.",
+               "id" : "L3.9",
+               "rule" : "LH78, pounce_damage +1d6 per slot",
+               "steps" : "Cast *Pounce / Shelter* with a level-2 slot; *Lion's Pounce*, then hit.",
+               "title" : "*Lion's Pounce* at slot 2: +3d6"
+            },
+            {
+               "expected" : "about 6.5 m.",
+               "fails" : "5 m.",
+               "id" : "L3.10",
+               "rule" : "LH78, shelter_throw +1.5 m per slot",
+               "steps" : "Cast with a level-2 slot; *Maiden's Shelter*.",
+               "title" : "*Maiden's Shelter* at slot 2 throws the ally 6.5 m"
+            },
+            {
+               "expected" : "weapon damage + 3d8.",
+               "fails" : "+ 2d8.",
+               "id" : "L3.11",
+               "rule" : "LH78, rend_damage +1d8 per slot",
+               "steps" : "Cast *Rend / Throw* with a level-2 slot; hit with *Lion's Rend*.",
+               "title" : "*Lion's Rend* at slot 2: +3d8"
+            },
+            {
+               "expected" : "about 6 m; 4 Bludgeoning (+2 × 2).",
+               "fails" : "4.5 m, or 2 damage.",
+               "id" : "L3.12",
+               "rule" : "LH78, LH79",
+               "steps" : "Cast with a level-2 slot; *Maiden's Throw* until it fails.",
+               "title" : "*Maiden's Throw* at slot 2: 6 m and twice the Strength modifier"
+            }
+         ]
+      },
+      {
+         "id" : "L4",
+         "level" : 4,
+         "name" : "Level 4 — the forms, rank 2",
+         "setup" : "the Lionheart at level 4 (feat taken), the reference fight.",
+         "tests" : [
+            {
+               "expected" : "+1d6.",
+               "fails" : "still 1d4.",
+               "id" : "L4.1",
+               "rule" : "LH §5.1, lion_damage 4: 1d6",
+               "steps" : "In the Lion, hit the Villain.",
+               "title" : "The Lion's bonus on the Villain is 1d6"
+            },
+            {
+               "expected" : "reduced by 3.",
+               "fails" : "by 2.",
+               "id" : "L4.2",
+               "rule" : "lion_reduction 4: 3",
+               "steps" : "In the Lion, take a weapon hit.",
+               "title" : "The Lion reduces weapon hits by 3"
+            },
+            {
+               "expected" : "−1d6.",
+               "fails" : "−1d4.",
+               "id" : "L4.3",
+               "rule" : "maiden_penalty 4: 1d6",
+               "steps" : "In the Maiden, the Villain attacks the ally.",
+               "title" : "The Maiden's penalty on the Villain is −1d6"
+            },
+            {
+               "expected" : "the armour's AC + 1.",
+               "fails" : "another value.",
+               "id" : "L4.4",
+               "rule" : "maiden_ac_light_armour 4: 1",
+               "steps" : "Light armour on; enter the Maiden.",
+               "title" : "The Maiden's light-armour bonus stays +1"
+            }
+         ]
+      },
+      {
+         "id" : "L5",
+         "level" : 5,
+         "name" : "Level 5 — Second Edge, Strangle the Lion",
+         "setup" : "the Lionheart at level 5; the reference fight.",
+         "tests" : [
+            {
+               "expected" : "no extra attack.",
+               "fails" : "an extra attack is offered.",
+               "id" : "L5.1",
+               "rule" : "LH §6.7",
+               "steps" : "At Courage 0, attack with a weapon using the Action.",
+               "title" : "*Second Edge*: with 0 Courage no extra attack is offered"
+            },
+            {
+               "expected" : "the extra attack is offered; after it, Courage 0.",
+               "fails" : "not offered, or nothing is spent.",
+               "id" : "L5.2",
+               "planb" : "SPEC P11.",
+               "rule" : "LH §6.7, price_second_edge 1 · SPEC P11",
+               "steps" : "At Courage 1, attack with the Action; make the extra attack.",
+               "title" : "*Second Edge*: with 1 Courage the extra attack is offered and using it spends 1"
+            },
+            {
+               "expected" : "Courage still 1 (plus any approach gain).",
+               "fails" : "Courage drops.",
+               "id" : "L5.3",
+               "rule" : "LH §6.7 · SPEC P11",
+               "steps" : "At Courage 1, attack with the Action; end the turn without the extra attack.",
+               "title" : "*Second Edge* not used spends nothing"
+            },
+            {
+               "expected" : "not castable.",
+               "fails" : "it casts.",
+               "id" : "L5.4",
+               "rule" : "LH §6.5, strangle_minimum 2",
+               "steps" : "At Courage 1, try *Strangle the Lion* on the Villain.",
+               "title" : "*Strangle the Lion* can't be cast with 1 Courage"
+            },
+            {
+               "expected" : "*Restrained* for 2 turns with no saving throw; 2d8 + 3d8 Bludgeoning (5d8 in all).",
+               "fails" : "a save is rolled, or the damage doesn't grow with Courage.",
+               "id" : "L5.5",
+               "planb" : "SPEC P12.",
+               "rule" : "LH81, `SPL_Lionheart_StrangleTheLion` · SPEC P12",
+               "steps" : "At Courage 3, cast it (level-3 slot) on the Villain.",
+               "title" : "*Strangle the Lion* with 3 Courage: Restrained without a save and 5d8 Bludgeoning"
+            },
+            {
+               "expected" : "Courage 0 after the cast.",
+               "fails" : "any Courage left.",
+               "id" : "L5.6",
+               "rule" : "LH §6.5",
+               "steps" : "Same as L5.5.",
+               "title" : "*Strangle the Lion* spends all Courage"
+            },
+            {
+               "expected" : "the extra attack is offered at Courage 0 and spends nothing; the Lionheart is in the Lion.",
+               "fails" : "not offered, or Courage goes negative / something is spent.",
+               "id" : "L5.7",
+               "rule" : "LH §6.5",
+               "steps" : "After L5.5, in the same turn, take a second Action (Haste, or an Action Surge from a Fighter level) and attack with a weapon.",
+               "title" : "After *Strangle the Lion*, *Second Edge* costs nothing that turn"
+            },
+            {
+               "expected" : "not castable a second time in the fight.",
+               "fails" : "it casts again.",
+               "id" : "L5.8",
+               "rule" : "LH §6.5",
+               "steps" : "Cast it; gain 2 Courage again; try again.",
+               "title" : "*Strangle the Lion* is once per combat"
+            },
+            {
+               "expected" : "not a valid target.",
+               "fails" : "the goblin can be targeted.",
+               "id" : "L5.9",
+               "rule" : "LH §6.5",
+               "steps" : "At Courage 2, try it on a goblin.",
+               "title" : "*Strangle the Lion* targets only the Villain"
+            },
+            {
+               "expected" : "4 Bludgeoning (with +2).",
+               "fails" : "2.",
+               "id" : "L5.10",
+               "rule" : "LH79, grip_damage 5: ×2",
+               "steps" : "*Maiden's Grip* until a failure.",
+               "title" : "*Maiden's Grip* deals twice the Strength modifier from level 5"
+            }
+         ]
+      },
+      {
+         "id" : "L6",
+         "level" : 6,
+         "name" : "Level 6 — Roar / Seal",
+         "setup" : "the Lionheart at level 6; the reference fight with the small enemies close.",
+         "tests" : [
+            {
+               "expected" : "each enemy within 6 m rolls Wisdom; on a failure 2d4 Thunder and *Frightened* for 2 turns.",
+               "fails" : "another radius, no damage, or no Frightened.",
+               "id" : "L6.1",
+               "rule" : "LH §6.4, roar_radius 6 m, roar_damage 2d4, roar_frightened 2",
+               "steps" : "Stand among the enemies; *Lion's Roar* (level-3 slot).",
+               "title" : "*Lion's Roar*: enemies within 6 m that fail take 2d4 Thunder and are Frightened 2 turns"
+            },
+            {
+               "expected" : "half the Thunder damage, no Frightened.",
+               "fails" : "full damage or Frightened.",
+               "id" : "L6.2",
+               "rule" : "LH §6.4",
+               "steps" : "Same; read an enemy that succeeds.",
+               "title" : "*Lion's Roar*: a success takes half and isn't Frightened"
+            },
+            {
+               "expected" : "*Silenced*, its Concentration ends, no reaction, for 2 turns.",
+               "fails" : "any of the three is missing.",
+               "id" : "L6.3",
+               "rule" : "LH §6.4, seal_duration 2",
+               "steps" : "*Maiden's Seal* (level-3 slot) on an enemy caster concentrating on a spell, until it fails.",
+               "title" : "*Maiden's Seal*: a failure Silences, breaks Concentration and blocks the reaction for 2 turns"
+            },
+            {
+               "expected" : "6 Bludgeoning on a failure, 3 on a success.",
+               "fails" : "other values.",
+               "id" : "L6.4",
+               "rule" : "LH79, seal_damage ×slot",
+               "steps" : "Same; read the damage on a failure and on a success.",
+               "title" : "*Maiden's Seal* deals three times the Strength modifier at slot 3"
+            }
+         ]
+      },
+      {
+         "id" : "L7",
+         "level" : 7,
+         "name" : "Level 7 — The Hydra, The Garland II, cap 5",
+         "setup" : "the Lionheart at level 7; a fight with **two** big enemies and some small ones.",
+         "tests" : [
+            {
+               "expected" : "Tier II *The Hydra* awakens and the second-highest maximum HP enemy also gets *Villain*.",
+               "fails" : "one Villain only.",
+               "id" : "L7.1",
+               "rule" : "LH §8.3 *Many Heads*, goal_tier2 5",
+               "steps" : "Spend 5 Courage in the fight.",
+               "title" : "At Tier II there are two Villains"
+            },
+            {
+               "expected" : "+1 from that Villain, not +2.",
+               "fails" : "+2.",
+               "id" : "L7.2",
+               "rule" : "LH §8.3",
+               "steps" : "With two Villains, let one Villain attack the Lionheart twice in its turn.",
+               "title" : "Each head gives at most one gain per trigger per turn"
+            },
+            {
+               "expected" : "reduced by 3.",
+               "fails" : "no reduction.",
+               "id" : "L7.3",
+               "planb" : "SPEC P3.",
+               "rule" : "LH §7.3, lion_reduction 4: 3 · SPEC P3",
+               "steps" : "In the Lion, take damage from an enemy spell.",
+               "title" : "*The Garland II*: in the Lion, a spell's damage is reduced by 3"
+            },
+            {
+               "expected" : "+1 AC within 3 m; none at 5 m.",
+               "fails" : "no bonus, or the bonus at 5 m.",
+               "id" : "L7.4",
+               "rule" : "LH §7.3, garland_ii_ally_ac 1",
+               "steps" : "In the Maiden, the ally within 3 m; read its AC; move it to 5 m.",
+               "title" : "*The Garland II*: in the Maiden, allies within 3 m gain +1 AC"
+            },
+            {
+               "expected" : "it stops at 5.",
+               "fails" : "it stops at 3 or goes past 5.",
+               "id" : "L7.5",
+               "rule" : "cap 7: 5",
+               "steps" : "Gain Courage without spending.",
+               "title" : "The Courage cap is 5"
+            },
+            {
+               "expected" : "2d8 + 1d8 (slot) + 2d8 (Courage) = 5d8.",
+               "fails" : "4d8.",
+               "id" : "L7.6",
+               "rule" : "LH78",
+               "steps" : "At Courage 2, cast it with a level-4 slot.",
+               "title" : "*Strangle the Lion* at slot 4 deals one more die"
+            },
+            {
+               "expected" : "3 turns each; *Seal* deals 8 (+2 × 4).",
+               "fails" : "2 turns.",
+               "id" : "L7.7",
+               "rule" : "LH78, roar_frightened / seal_duration +1 per slot",
+               "steps" : "Cast each side with a level-4 slot on targets that fail.",
+               "title" : "*Roar / Seal* at slot 4: Frightened and Sealed for 3 turns"
+            }
+         ]
+      },
+      {
+         "id" : "L8",
+         "level" : 8,
+         "name" : "Level 8 — the forms, rank 3",
+         "setup" : "the Lionheart at level 8 (feat taken).",
+         "tests" : [
+            {
+               "expected" : "+1d8.",
+               "fails" : "1d6.",
+               "id" : "L8.1",
+               "rule" : "lion_damage 8: 1d8",
+               "steps" : "In the Lion, hit the Villain.",
+               "title" : "The Lion's bonus on the Villain is 1d8"
+            },
+            {
+               "expected" : "−1d8.",
+               "fails" : "another value, or no penalty.",
+               "id" : "L8.2",
+               "planb" : "SPEC P6.",
+               "rule" : "maiden_penalty 8: 1d8 · SPEC P6",
+               "steps" : "In the Maiden, the Villain attacks the ally.",
+               "title" : "The Maiden's penalty on the Villain is −1d8"
+            },
+            {
+               "expected" : "reduced by 4.",
+               "fails" : "by 3.",
+               "id" : "L8.3",
+               "rule" : "lion_reduction 8: 4",
+               "steps" : "In the Lion, take a weapon hit.",
+               "title" : "The Lion reduces weapon hits by 4"
+            },
+            {
+               "expected" : "the armour's AC + 2.",
+               "fails" : "+ 1.",
+               "id" : "L8.4",
+               "rule" : "maiden_ac_light_armour 8: 2",
+               "steps" : "Light armour on; enter the Maiden.",
+               "title" : "The Maiden's light-armour bonus is +2"
+            }
+         ]
+      },
+      {
+         "id" : "L9",
+         "level" : 9,
+         "name" : "Level 9 — The Ordeal",
+         "setup" : "the Lionheart at level 9; a fight where an enemy can down the ally.",
+         "tests" : [
+            {
+               "expected" : "that goblin gets *Villain*; Courage is not halved.",
+               "fails" : "the Villain doesn't change.",
+               "id" : "L9.1",
+               "rule" : "LH §7.5 *The Ordeal*",
+               "steps" : "Let a goblin (not the Villain) down the ally within 9 m of the Lionheart.",
+               "title" : "An ally downed within 9 m: the enemy that downed them becomes the Villain"
+            },
+            {
+               "expected" : "Courage 5.",
+               "fails" : "another value.",
+               "id" : "L9.2",
+               "rule" : "LH §7.5",
+               "steps" : "Same as L9.1.",
+               "title" : "*The Ordeal* fills Courage to the cap"
+            },
+            {
+               "expected" : "no new Villain, no fill.",
+               "fails" : "either happens.",
+               "id" : "L9.3",
+               "rule" : "LH §7.5",
+               "steps" : "Same with the ally about 12 m away.",
+               "title" : "An ally downed beyond 9 m changes nothing"
+            },
+            {
+               "expected" : "weapon damage + 6d8.",
+               "fails" : "fewer dice.",
+               "id" : "L9.4",
+               "rule" : "LH78 (*Rend* at slot 5, +4 dice)",
+               "steps" : "Cast *Rend / Throw* with a level-5 slot; hit with *Lion's Rend*.",
+               "title" : "*Lion's Rend* at slot 5 deals +6d8"
+            }
+         ]
+      },
+      {
+         "id" : "L10",
+         "level" : 10,
+         "name" : "Level 10 — Fang / Palm",
+         "setup" : "the Lionheart at level 10; enemies with weapons.",
+         "tests" : [
+            {
+               "expected" : "weapon damage + 8d8.",
+               "fails" : "another value.",
+               "id" : "L10.1",
+               "rule" : "LH §6.6, fang_damage 8d8",
+               "steps" : "Cast *Fang / Palm* (level-5 slot); hit with *Lion's Fang*.",
+               "title" : "*Lion's Fang* deals +8d8 on a hit"
+            },
+            {
+               "expected" : "*Bleeding* ends and *Gaping Wound* (2 turns) takes its place.",
+               "fails" : "both stay, or no Gaping Wound.",
+               "id" : "L10.2",
+               "rule" : "LH §6.6, fang_gaping_wound 2",
+               "steps" : "Make the Villain bleed (*Rend* with 2 Courage); hit it with *Lion's Fang*.",
+               "title" : "*Lion's Fang* turns Bleeding into a Gaping Wound"
+            },
+            {
+               "expected" : "*Hamstring* (movement halved) for 2 turns; Courage 0.",
+               "fails" : "no Hamstring or no spend.",
+               "id" : "L10.3",
+               "rule" : "LH §6.6, fang_hamstring 2, price 3",
+               "steps" : "At Courage 3, hit with *Lion's Fang*.",
+               "title" : "*Lion's Fang* with 3 Courage: Hamstrung, Courage spent"
+            },
+            {
+               "expected" : "both roll Strength; each that fails drops its weapon (*Disarmed*); allies are never affected.",
+               "fails" : "only the main target rolls.",
+               "id" : "L10.4",
+               "planb" : "SPEC P13.",
+               "rule" : "LH80, LH82, palm_targets · SPEC P13",
+               "steps" : "Two armed enemies adjacent to the Lionheart; *Maiden's Palm* on one.",
+               "title" : "*Maiden's Palm*: each enemy within 1.5 m saves and is Disarmed on a failure"
+            },
+            {
+               "expected" : "it can't take its weapon back for 2 turns.",
+               "fails" : "it picks it up at once.",
+               "id" : "L10.5",
+               "planb" : "SPEC P14.",
+               "rule" : "palm_disarmed 2 · SPEC P14",
+               "steps" : "Same; watch the disarmed enemy's next turns.",
+               "title" : "Disarmed lasts 2 turns"
+            },
+            {
+               "expected" : "the main target takes 10 Bludgeoning (+2 × 5) on a failure (5 on a success); the other takes none.",
+               "fails" : "the second enemy takes damage, or another value.",
+               "id" : "L10.6",
+               "rule" : "LH80, palm_damage ×slot",
+               "steps" : "Same as L10.4; read the damage.",
+               "title" : "*Maiden's Palm* deals damage to the main target only"
+            },
+            {
+               "expected" : "4 turns; Courage 0.",
+               "fails" : "2 turns.",
+               "id" : "L10.7",
+               "rule" : "palm_disarmed (+2 turns with 3 Courage)",
+               "steps" : "At Courage 3, *Maiden's Palm* until a failure.",
+               "title" : "*Maiden's Palm* with 3 Courage: Disarmed 4 turns"
+            },
+            {
+               "expected" : "6 Bludgeoning (with +2).",
+               "fails" : "4.",
+               "id" : "L10.8",
+               "rule" : "grip_damage 10: ×3",
+               "steps" : "*Maiden's Grip* until a failure.",
+               "title" : "*Maiden's Grip* deals three times the Strength modifier from level 10"
+            }
+         ]
+      },
+      {
+         "id" : "L11",
+         "level" : 11,
+         "name" : "Level 11 — Lion's Judgement",
+         "setup" : "the Lionheart at level 11; a fight with a weak enemy and a strong one (more than 240 maximum HP, or any enemy that stays above 60 HP below 25%).",
+         "tests" : [
+            {
+               "expected" : "the attack roll shows Advantage.",
+               "fails" : "a single roll.",
+               "id" : "L11.1",
+               "planb" : "SPEC P16.",
+               "rule" : "`SPL_Lionheart_LionsJudgement` attack · SPEC P16",
+               "steps" : "At Courage 5, cast it (level-6 slot) on an enemy.",
+               "title" : "*Lion's Judgement* rolls with Advantage"
+            },
+            {
+               "expected" : "not castable.",
+               "fails" : "it casts.",
+               "id" : "L11.2",
+               "rule" : "price_lions_judgement 5",
+               "steps" : "At Courage 4, try to cast it.",
+               "title" : "*Lion's Judgement* needs 5 Courage"
+            },
+            {
+               "expected" : "it dies.",
+               "fails" : "it survives.",
+               "id" : "L11.3",
+               "rule" : "execute_hp_percent 25, execute_hp_cap 60",
+               "steps" : "Bring the weak enemy below 25% of its HP; hit it with *Lion's Judgement*.",
+               "title" : "An enemy below 25% and below 60 HP dies"
+            },
+            {
+               "expected" : "weapon damage + 12d8 Radiant; no instant death.",
+               "fails" : "it dies outright, or the 12d8 is missing.",
+               "id" : "L11.4",
+               "rule" : "damage 12d8",
+               "steps" : "Bring the strong enemy below 25% but above 60 HP; hit it.",
+               "title" : "An enemy below 25% but above 60 HP takes 12d8 Radiant instead"
+            },
+            {
+               "expected" : "*Maiden* and +12 m of movement.",
+               "fails" : "still in the Lion, or no movement.",
+               "id" : "L11.5",
+               "rule" : "after_kill 12 m",
+               "steps" : "Same as L11.3.",
+               "title" : "After a kill you enter the Maiden with 12 m of movement"
+            },
+            {
+               "expected" : "not available until a Long Rest.",
+               "fails" : "available after the Short Rest.",
+               "id" : "L11.6",
+               "rule" : "LH §6.8",
+               "steps" : "Cast it; take a Short Rest; try again.",
+               "title" : "*Lion's Judgement* is once per Long Rest"
+            },
+            {
+               "expected" : "weapon damage + 9d8.",
+               "fails" : "+ 8d8.",
+               "id" : "L11.7",
+               "rule" : "LH78",
+               "steps" : "Cast *Fang / Palm* with a level-6 slot; hit with *Lion's Fang*.",
+               "title" : "*Lion's Fang* at slot 6 deals +9d8"
+            },
+            {
+               "expected" : "3 turns; 12 damage to the main target (+2 × 6).",
+               "fails" : "2 turns.",
+               "id" : "L11.8",
+               "rule" : "LH78, palm_disarmed +1 at slot 6",
+               "steps" : "Cast *Fang / Palm* with a level-6 slot; *Maiden's Palm* until a failure.",
+               "title" : "*Maiden's Palm* at slot 6: Disarmed 3 turns"
+            }
+         ]
+      },
+      {
+         "id" : "L12",
+         "level" : 12,
+         "name" : "Level 12 — Aspect of Courage",
+         "setup" : "the Lionheart at level 12; the reference fight.",
+         "tests" : [
+            {
+               "expected" : "Tier III *Aspect of Courage* awakens.",
+               "fails" : "it doesn't.",
+               "id" : "L12.1",
+               "rule" : "goal_tier3 8",
+               "steps" : "Spend 8 Courage in one fight.",
+               "title" : "Tier III awakens at 8 Courage spent"
+            },
+            {
+               "expected" : "the Lionheart doesn't go down: HP at maximum.",
+               "fails" : "downed, or 1 HP.",
+               "id" : "L12.2",
+               "planb" : "SPEC P15.",
+               "rule" : "LH §8.4 · SPEC P15",
+               "steps" : "At Tier III with the Villain alive, let the Lionheart drop to 0 HP.",
+               "title" : "*The Twelfth Labour*: lethal damage with a Villain standing — you rise at full HP"
+            },
+            {
+               "expected" : "Courage 7.",
+               "fails" : "Courage unchanged.",
+               "id" : "L12.3",
+               "rule" : "LH §8.4, twelfth_labour",
+               "steps" : "Same as L12.2.",
+               "title" : "*The Twelfth Labour* fills Courage"
+            },
+            {
+               "expected" : "the Lionheart goes down.",
+               "fails" : "they rise again.",
+               "id" : "L12.4",
+               "rule" : "LH §8.4",
+               "steps" : "After L12.2, drop to 0 HP again in the same fight.",
+               "title" : "*The Twelfth Labour* is once per combat"
+            },
+            {
+               "expected" : "the Lionheart goes down.",
+               "fails" : "they rise.",
+               "id" : "L12.5",
+               "rule" : "LH §8.4",
+               "steps" : "At Tier III, kill every enemy but one summon (or let no Villain stand); drop to 0 HP.",
+               "title" : "With no Villain standing, *The Twelfth Labour* doesn't fire"
+            },
+            {
+               "expected" : "it stops at 7.",
+               "fails" : "it stops at 5.",
+               "id" : "L12.6",
+               "rule" : "cap 12: 7",
+               "steps" : "Gain Courage without spending.",
+               "title" : "The Courage cap is 7"
+            }
+         ]
+      },
+      {
+         "id" : "ANY",
+         "name" : "Any level — full run",
+         "setup" : "any level unless the test names one.",
+         "tests" : [
+            {
+               "expected" : "every rule above behaves the same.",
+               "fails" : "any rule needs Script Extender.",
+               "id" : "A.1",
+               "rule" : "LH §14 (console edition), SPEC global constraints",
+               "steps" : "Without Script Extender, play a fight at level 12 using every card side and the Awakening.",
+               "title" : "The console edition plays every rule the same"
+            },
+            {
+               "expected" : "each has a Villain (possibly the same enemy) and their own Courage; one's gains don't move the other's.",
+               "fails" : "Courage or Villains mix.",
+               "id" : "A.2",
+               "rule" : "LH §4.5",
+               "steps" : "Two Lionhearts in the party, one fight.",
+               "title" : "Two Lionhearts each keep their own Villain and Courage"
+            },
+            {
+               "expected" : "the same Villain, Courage 2.",
+               "fails" : "either is lost.",
+               "id" : "A.3",
+               "rule" : "LH §4.5",
+               "steps" : "Courage 2; the Lionheart goes down and is helped up.",
+               "title" : "A downed Lionheart keeps the Villain and Courage"
+            },
+            {
+               "expected" : "the same Villain and Courage 2; gains and spends keep counting from 2.",
+               "fails" : "the status shows 2 but the next gain counts from 0, or the Villain is lost.",
+               "id" : "A.4",
+               "rule" : "SPEC §1–§2 (Osiris ledger)",
+               "steps" : "Save mid-fight at Courage 2; load.",
+               "title" : "A save loaded in a fight keeps the Villain and Courage"
+            },
+            {
+               "expected" : "one extra attack only; note whether it spends Courage.",
+               "fails" : "two extra attacks.",
+               "id" : "A.5",
+               "kind" : "observe",
+               "rule" : "SPEC §8 (shared `StackId`)",
+               "steps" : "A Lionheart 5 / Fighter 5 multiclass at Courage 1; attack with the Action.",
+               "title" : "A Fighter's Extra Attack and *Second Edge* don't stack"
+            },
+            {
+               "expected" : "no *Lion*, *Maiden*, *Courage* or *Villain* left after the fight.",
+               "fails" : "any remains.",
+               "id" : "A.6",
+               "rule" : "LH §4.3 reset, SPEC §3",
+               "steps" : "End a fight in the Lion with Courage 2.",
+               "title" : "Out of combat there are no forms and no Courage"
+            },
+            {
+               "edition" : "PC",
+               "expected" : "*Claw / Grip*, *Pounce / Shelter*, *Rend / Throw*, *Roar / Seal* and *Fang / Palm* each count as one card; *Lion's Judgement* is unique.",
+               "fails" : "a side shows as its own card, or Judgement can be added twice.",
+               "id" : "A.7",
+               "rule" : "LH §5.3, SPEC §17",
+               "steps" : "PC edition; open the deck builder with the Lionheart's cards.",
+               "title" : "The deck counts each two-sided card as one card"
+            }
+         ]
+      }
+   ],
+   "ticket" : "ARC-0009",
+   "title" : "The Lionheart — new subclass (levels 1–12)"
+}
