@@ -2,9 +2,10 @@
 
 *Generated 2026-12-08 by `82_Automation/update_board.pl` — do not edit.*
 
-## To Do (1)
+## To Do (2)
 
 - **ARC-0017** "Resonant refining build — R49–R68 in the game"
+- **ARC-0040** "Lionheart fixes: the first playtest (levels 1-3), lower Rend and Pounce damage, Awakening on the Windborn model"
 
 ## In Progress (0)
 
