@@ -1022,7 +1022,7 @@ Header of the original file:
 id: 61.02/Lionheart/TC_ARC-0009
 owner: QA Lead
 source: 21.04/Lionheart/DESIGN.md §14 (To test in game), §4.5 (edge cases)
-reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08)
+reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-09 ARC-0044 — the Shelter text script in _wip (LH96, no new decision) checked, no change
 ```
 
 ### TC_ARC-0009 · The Lionheart — acceptance suite (draft, before the build)
@@ -1071,3 +1071,4 @@ reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08)
 - 2026-12-09 — /sync-test-guides: the Owner's notes (L1.42, L3.2, L3.3, L5.7 FAIL; notes on L2.4, L4.2, L5.4, L5.8, L5.10) became ARC-0042. ARC-0042 built (LH93): the Throw's landing spells restored, Wear the Hide on a hook, Turn the Blow cast by the Lionheart (P19), the Lion vs throws (P20), Grip one entry, Strangle's minimum on the button and Second Edge at once (P21). Replay notes on those nine tests (old result kept as "Before"); steps fixed in L3.2, L4.2, L5.4, L5.7, L5.10.
 - 2026-12-09 — ARC-0042 replay round built (LH94): *One Beast* (L1.45–L1.48, L7.8 added), Shelter's text says pull (L1.35), *The Garland II* on sub-statuses (L7.3), Wear the Hide on `Dying` (L3.2, L3.3), Fang 5d8 / 6d8 (L10.1, L11.7), Palm Disarmed 1 turn + *Closed Jaws* (L10.4, L10.5, L10.7, L11.8), Judgement 20 % / 10d8 / button at 5 Courage (L11.2–L11.4; L11.1 answered). Replay notes in the file and on the page (old result kept as "Before"); probe P22.
 - 2026-12-09 — After Done, the Owner moved *Maiden's Shelter*'s movement to the pulled ally (LH96, ARC-0043); L1.35's "gives you 9 m" now reads "gives the ally 9 m until the end of their next turn". The Owner made the change and checked it in game; no replay.
+- 2026-12-09 — ARC-0044 will put the new Shelter text in the game (LH96); no test changes.

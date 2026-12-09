@@ -1,6 +1,6 @@
 ---
-source: 51 (Progressions, Lists, ClassDescriptions, Stats, Story goals ARCANA_Lionheart_* and ARCANA_Aspect_Strength, CardDB.lua) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH95) · SPEC_ARC-0009
-synced_at: 2026-12-09 (ARC-0040–ARC-0042 fixes in the game files; QA_ARC-0009 passed whole, ARC-0009 and ARC-0042 done; LH95)
+source: 51 (Progressions, Lists, ClassDescriptions, Stats, Story goals ARCANA_Lionheart_* and ARCANA_Aspect_Strength, CardDB.lua) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH96) · SPEC_ARC-0009
+synced_at: 2026-12-09 (ARC-0040–ARC-0042 fixes in the game files; QA_ARC-0009 passed whole, ARC-0009 and ARC-0042 done; LH95; LH96: the Owner's Toolkit pass, ARC-0043 — the Shelter text goes in with ARC-0044)
 state: synced
 ---
 
