@@ -164,6 +164,22 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Fails if:** The Double's roll shows −2, or hers does not
 - **Result:** pass
 
+### L1.17 · Three Doubles at the end of combat leave no AC behind
+
+- **Rule:** DV7, DESIGN §4.2 (audit 2026-12-09: the layer is shown once, 100 ms after the count changes)
+- **Steps:** Summon three Doubles over three turns (AC +3); end the fight with all three on the field; read her AC
+- **Expected:** All three vanish and her AC is back to normal, with no Veil layer status on her
+- **Fails if:** Any AC bonus or Veil layer status stays after the fight
+- **Result:** —
+
+### L1.18 · One area attack that destroys two Doubles leaves the right AC
+
+- **Rule:** DV7 (audit 2026-12-09)
+- **Steps:** With three Doubles (AC +3), let an enemy's area attack destroy two of them at once
+- **Expected:** Her AC is +1, a moment after the hit
+- **Fails if:** Her AC stays +2 or +3
+- **Result:** —
+
 ## Level 2 — Seed of Doubt: a lie that bursts later
 
 **Setup:** Level up to 2. A fight with three or more enemies.
@@ -588,6 +604,14 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** She gains a copy of that spell she can cast
 - **Fails if:** No copy
 - **Result:** pass
+
+### L10.4 · Mirrored Spell ignores her Doubles' spells
+
+- **Rule:** DESIGN §5 (audit 2026-12-09: a Double's spell needs a Double to cast it)
+- **Steps:** Use Mirrored Spell; let an enemy cast a spell near her (she gains the copy); then let a Double cast Splinter or Reflected Seed near her
+- **Expected:** She keeps the enemy's spell; she never gains Splinter, Reflected Seed, Reflected Falsehood or Unveil
+- **Fails if:** A Double's spell replaces the copy she had
+- **Result:** —
 
 ## Level 11 — Grand Deception: the whole field is a lie she placed
 

@@ -92,3 +92,16 @@ created: 2026-10-16
   first, dry run again, then applied. Backup `94_Safety_Backups/ARC-0020_2026-12-08_l1211`, the four stats files
   identical to the dry run, `validate` 0 errors. L7.5, L7.6, L12.11 reopened for replay (no Story change: no
   compile needed).
+- 2026-12-09 — QA_ARC-0020 played whole: 86 done (84 pass, 2 skipped), 0 failed (L7.5, L7.6, L12.11 replayed after the
+  L12.11 fix). The Owner asked for a last audit before Done. Checks clean: `sync_data --check` (51 = Data),
+  `validate` 0 errors (its 4 warnings are the Palerider's), `check_osiris` 40 goals OK, `check_cards`,
+  `check_castable`, `check_enums`, `stats_add --selftest` 1340/1340, every `[n]` in a Veilwalker text has its
+  parameter, no old name in the English. **Two bugs found by reading the goals (OR-11), not yet seen in play:**
+  (1) `TheVeil`: several Doubles going in one frame (end of combat, a Long Rest, one area attack) apply several
+  VEIL_LAYER_N in that frame and the engine keeps the first — a wrong AC bonus can stay (permanent), the L1.4
+  class of bug; L1.13 was played with one Double only. Fix: the layer is shown once, 100 ms after the count's last
+  change. (2) `MirroredSpell`: it copies her Doubles' spells (Splinter, Reflected Seed/Falsehood, Unveil), which
+  need DOUBLE_OF_THE_VEIL to be cast, and each copy replaces the spell she had on loan. Fix: a Double's spell is
+  never copied. Prepared in `_wip/Veilwalker/arc0020/auditfix/` (`check_osiris` OK, `--compare`: only these
+  two goals). Tests L1.17, L1.18, L10.4 added. Also pending before Done: the propagation of DV38–DV45 and the
+  L12.11 fix (10 documents, `check_propagation`). Waiting for `[fechado] ARC-0020`.

@@ -142,6 +142,22 @@
                "rule" : "DV42",
                "steps" : "Give an enemy 2 Doubt; let it attack her, then a Double; read both rolls",
                "title" : "Doubt's attack penalty counts against her, not against her Doubles"
+            },
+            {
+               "expected" : "All three vanish and her AC is back to normal, with no Veil layer status on her",
+               "fails" : "Any AC bonus or Veil layer status stays after the fight",
+               "id" : "L1.17",
+               "rule" : "DV7, DESIGN §4.2 (audit 2026-12-09: the layer is shown once, 100 ms after the count changes)",
+               "steps" : "Summon three Doubles over three turns (AC +3); end the fight with all three on the field; read her AC",
+               "title" : "Three Doubles at the end of combat leave no AC behind"
+            },
+            {
+               "expected" : "Her AC is +1, a moment after the hit",
+               "fails" : "Her AC stays +2 or +3",
+               "id" : "L1.18",
+               "rule" : "DV7 (audit 2026-12-09)",
+               "steps" : "With three Doubles (AC +3), let an enemy's area attack destroy two of them at once",
+               "title" : "One area attack that destroys two Doubles leaves the right AC"
             }
          ]
       },
@@ -603,6 +619,14 @@
                "rule" : "DESIGN §5",
                "steps" : "Use Mirrored Spell; let an enemy caster cast a spell within 18 m",
                "title" : "Mirrored Spell copies a spell cast near her"
+            },
+            {
+               "expected" : "She keeps the enemy's spell; she never gains Splinter, Reflected Seed, Reflected Falsehood or Unveil",
+               "fails" : "A Double's spell replaces the copy she had",
+               "id" : "L10.4",
+               "rule" : "DESIGN §5 (audit 2026-12-09: a Double's spell needs a Double to cast it)",
+               "steps" : "Use Mirrored Spell; let an enemy cast a spell near her (she gains the copy); then let a Double cast Splinter or Reflected Seed near her",
+               "title" : "Mirrored Spell ignores her Doubles' spells"
             }
          ]
       },
