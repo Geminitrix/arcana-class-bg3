@@ -42,7 +42,9 @@ for my $x (sort keys %e) {
     }
     # magia que mira o chao: funtor sem GROUND: nao acha em quem cair. Foi assim que a Distortion
     # parou de aplicar o DISTORTION_LAST_CASTED e o Mimic travou (2026-09-26).
-    if ($b =~ /data "SpellProperties" "([^"]*)"/) {
+    # excecao: o Splinter dos Doubles (Shout, Self()) explode no chao e tira o proprio Double com
+    # ApplyStatus(SELF,UNSUMMON_ACTIVE...) -- feito pelo Owner (ARC-0020), testado no jogo (QA_ARC-0020 L1.6, L1.10)
+    if ($x ne 'Shout_Arcana_Inner_Spell_Double_Splinter' && $b =~ /data "SpellProperties" "([^"]*)"/) {
         my @f = split /;/, $1;
         if (grep { /^GROUND:/ } @f) {
             push @err, "funtor sem GROUND: numa magia de chao  $x  ($_)" for grep { /^ApplyStatus\(SELF,/ } @f;
