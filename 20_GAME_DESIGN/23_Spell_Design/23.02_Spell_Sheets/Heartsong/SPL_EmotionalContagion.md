@@ -3,7 +3,7 @@ id: 23.02/Heartsong/SPL_EmotionalContagion
 owner: Spell Designer
 game_id: Target_Arcana_Drawn_Spell_EmotionalContagion
 design: 21.04/Heartsong/DESIGN.md §7.3
-reviewed: 2026-10-16 ARC-0014 — no change (R49–R68 checked); 2026-10-16 ARC-0021 — display name checked, no change
+reviewed: 2026-10-16 ARC-0014 — no change (R49–R68 checked); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
 ---
 
 # Emotional Contagion — card (level 3)

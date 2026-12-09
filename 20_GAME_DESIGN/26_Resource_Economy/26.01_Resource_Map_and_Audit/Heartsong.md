@@ -2,7 +2,7 @@
 id: 26.01/Heartsong
 owner: Balance Designer
 source: 21.04/Heartsong/DECISIONS.md (R1–R48), DESIGN.md §4.4, §6, §7, §9
-reviewed: 2026-10-16 ARC-0014 — R49–R68 (design, build pending) added below; 2026-10-16 ARC-0021 — display name checked, no change
+reviewed: 2026-10-16 ARC-0014 — R49–R68 (design, build pending) added below; 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
 ---
 
 # 26.01 · Resource audit — The Heartsong

@@ -4,7 +4,7 @@ title: Playtest — The Arcana — Osiris standard: Kingmaker casts and pins (an
 type: playtest
 subclass: class
 build: ARC-0035
-status: ready
+status: done
 owner: QA Lead
 created: 2026-11-25
 ---
@@ -41,7 +41,7 @@ fires, or each failure becomes a fix (OR-1).
 - **Steps:** End her turn with an ally Rising and an enemy Falling on the Wheel; watch her next turn start
 - **Expected:** The ally steps to Reigning, the enemy to Fallen, before she acts (as QA_ARC-0008 L1.4)
 - **Fails if:** Nothing moves at her turn start
-- **Result:** —
+- **Result:** pass
 
 ### A.3 · A Crossing at her turn start
 
@@ -49,7 +49,7 @@ fires, or each failure becomes a fix (OR-1).
 - **Steps:** Arrange a Fallen enemy within reach of a Reigning ally at her turn start
 - **Expected:** The enemy crosses (the Crossing statuses show) as before
 - **Fails if:** No Crossing where QA_ARC-0008 had one
-- **Result:** —
+- **Result:** pass
 
 ### A.4 · Rota Fortunae moves every creature one step
 
@@ -57,7 +57,7 @@ fires, or each failure becomes a fix (OR-1).
 - **Steps:** At Tier I, cast Rota Fortunae
 - **Expected:** Every creature on the Wheel moves one step (as QA_ARC-0008 L3.6)
 - **Fails if:** Nothing moves
-- **Result:** —
+- **Result:** pass
 
 ### A.5 · Turn the Spoke drops the Falling enemy
 
@@ -65,7 +65,7 @@ fires, or each failure becomes a fix (OR-1).
 - **Steps:** Cast Turn the Spoke on a Falling enemy
 - **Expected:** It drops to Fallen at once (as QA_ARC-0008 L1.5)
 - **Fails if:** It doesn't move
-- **Result:** —
+- **Result:** pass
 
 ### A.6 · Atropos' Cut takes an enemy off the Wheel
 
@@ -73,7 +73,7 @@ fires, or each failure becomes a fix (OR-1).
 - **Steps:** Cast Atropos' Cut on a Falling enemy
 - **Expected:** The damage lands, the enemy loses its position status and the Wheel ignores it (as QA_ARC-0008 L3.7)
 - **Fails if:** It keeps its position
-- **Result:** —
+- **Result:** pass
 
 ### A.7 · Peripeteia inverts the Wheel
 
@@ -81,7 +81,7 @@ fires, or each failure becomes a fix (OR-1).
 - **Steps:** Cast Peripeteia with allies and enemies on the Wheel within 18 m
 - **Expected:** Reigning and Fallen swap, Rising and Falling swap (as QA_ARC-0008 L5.8)
 - **Fails if:** Nothing inverts
-- **Result:** —
+- **Result:** pass
 
 ### A.8 · Usurp trades two positions
 
@@ -89,7 +89,7 @@ fires, or each failure becomes a fix (OR-1).
 - **Steps:** Cast Usurp on a Reigning ally, then on a Fallen enemy
 - **Expected:** The ally becomes Fallen and the enemy Reigning (as QA_ARC-0008 L7.7)
 - **Fails if:** No trade, or the second target is never asked
-- **Result:** —
+- **Result:** pass
 
 ### A.9 · The Court's offices land
 
@@ -97,7 +97,7 @@ fires, or each failure becomes a fix (OR-1).
 - **Steps:** Convene the Court and appoint the King's Hand and the Master of Laws
 - **Expected:** Each holder shows its office and its effect works (the Hand's crits, the Master of Laws' sentence, as QA_ARC-0008 L5.1, L7.2)
 - **Fails if:** An office is shown but does nothing
-- **Result:** —
+- **Result:** pass
 
 ### A.10 · The Wheel Stops holds the Wheel for two turn starts
 
@@ -105,7 +105,7 @@ fires, or each failure becomes a fix (OR-1).
 - **Steps:** Cast The Wheel Stops with an ally Reigning and an enemy Fallen
 - **Expected:** For her next two turn starts nothing moves; at the third the Wheel turns again (as QA_ARC-0008 L11.2)
 - **Fails if:** The Wheel keeps turning, or never turns again
-- **Result:** —
+- **Result:** pass
 
 ### A.11 · Ready: Foreseen still answers
 
@@ -113,7 +113,7 @@ fires, or each failure becomes a fix (OR-1).
 - **Steps:** At Tier III, let a Reigning enemy on the Wheel attack an ally; take Foreseen
 - **Expected:** The attacker becomes Falling and the roll loses 1d4 (as QA_ARC-0008 L12.4)
 - **Fails if:** The reaction does nothing
-- **Result:** —
+- **Result:** pass
 
 ### A.12 · The Windborn's bag and The Calm still work
 
@@ -122,7 +122,7 @@ fires, or each failure becomes a fix (OR-1).
 - **Expected:** The bag releases the marks and the wind blows; The Calm turns the turns left into gusts and reopens the bag
 - **Fails if:** Either does nothing
 - **Kind:** observe
-- **Result:** —
+- **Result:** pass — Só fiz uma mudança na descrição do The Calm.
 
 ## Gates
 

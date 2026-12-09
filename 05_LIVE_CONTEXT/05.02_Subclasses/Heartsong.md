@@ -2,7 +2,7 @@
 source: 51 (Progressions, Lists, Stats, Story goals; dump_progression.pl 2026-10-15) · 21.04/Heartsong/DESIGN.md · HANDOFF ARC-0002 §9–§11
 synced_at: 2026-10-17 (progression after ARC-0017 stages 1–4, ARC-0027)
 state: synced
-reviewed: 2026-10-16 ARC-0014 — no change in the game; R49–R68 are an approved design, build pending (21.04/Heartsong/DESIGN.md); 2026-10-16 ARC-0021 — display name checked, no change
+reviewed: 2026-10-16 ARC-0014 — no change in the game; R49–R68 are an approved design, build pending (21.04/Heartsong/DESIGN.md); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
 ---
 
 # 🌈 The Heartsong — XIV · Temperance · Aspect of Empathy

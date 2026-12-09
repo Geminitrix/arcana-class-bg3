@@ -2,7 +2,7 @@
 id: 32.01/Heartsong
 owner: Lore Writer
 source: game loca (51 Mods/…/Localization/English/english.xml) + Stats ids, extracted 2026-10-15; 21.04/Heartsong/DESIGN.md §12
-reviewed: 2026-10-16 ARC-0014 — texts the R49–R68 build needs (drafts) added at the end; 2026-10-16 ARC-0021 — display name *Heartsong* (R69)
+reviewed: 2026-10-16 ARC-0014 — texts the R49–R68 build needs (drafts) added at the end; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
 ---
 
 # 32.01 · Player-facing text — The Heartsong

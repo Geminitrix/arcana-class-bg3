@@ -5,8 +5,9 @@
 ## To Do (0)
 
 
-## In Progress (0)
+## In Progress (1)
 
+- **ARC-0043** "Lionheart: the Owner's Toolkit pass after Done (icons, Shelter's movement on the ally)"
 
 ## In Review (0)
 
@@ -14,11 +15,10 @@
 ## Spec Ready (0)
 
 
-## In QA (1)
+## In QA (0)
 
-- **ARC-0030** "Osiris goals: one standard for comments and regions, and preventive fixes"
 
-## Done (13)
+## Done (14)
 
 - **ARC-0008** Raise the Kingmaker (was the Spinner) to the subclass standard (design)
 - **ARC-0009** Create the Lionheart (was the Titan) to the subclass standard (design)
@@ -27,6 +27,7 @@
 - **ARC-0026** "Windborn refining build: the game plays WB0–WB48"
 - **ARC-0027** Organisation audit — one rulebook, real roles, production and tools in order
 - **ARC-0029** "Osiris fixes from the Windborn review: the Fool goal and Harmony's leak"
+- **ARC-0030** "Osiris goals: one standard for comments and regions, and preventive fixes"
 - **ARC-0032** "Kingmaker Story split: restore the rules lost and the Master of Laws order"
 - **ARC-0033** "Kingmaker bugs: Ready: Foreseen never prompts, Anticipation lets allies fall, allies bound by Dethrone play as enemies"
 - **ARC-0034** "Windborn Riposte: restore the tested conditions (IsMiss, INVISIBILITY)"

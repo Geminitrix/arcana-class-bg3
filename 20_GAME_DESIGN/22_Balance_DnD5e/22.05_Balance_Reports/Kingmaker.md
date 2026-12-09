@@ -2,7 +2,7 @@
 id: 22.05/Kingmaker
 owner: Balance Designer
 source: 21.04/Kingmaker/DECISIONS.md (SP47–SP125), 25 (*_Kingmaker_*), 2026-10-13_ARC-0008_Kingmaker_Balance.md
-reviewed: 2026-11-24 ARC-0032 — SP121–SP125 listed (SP121 with the report's own estimate; SP122–SP125 not re-priced)
+reviewed: 2026-11-24 ARC-0032 — SP121–SP125 listed (SP121 with the report's own estimate; SP122–SP125 not re-priced); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
 ---
 
 # 22.05 · Balance — The Kingmaker (current verdict)

@@ -4,7 +4,7 @@ title: Playtest — The Arcana — subclass names everywhere and the Toolkit ord
 type: playtest
 subclass: class
 build: ARC-0038
-status: ready
+status: done
 owner: QA Lead
 created: 2026-12-07
 ---
@@ -66,7 +66,7 @@ proves a renamed name still resolves, or its failure becomes a fix (OR-1).
 - **Steps:** Veilwalker: create Doubles and apply Doubt. Windborn: touch an enemy and use Aeolus' Bag. Kingmaker: appoint a courtier
 - **Expected:** Every feature works as before; the statuses show their names and icons
 - **Fails if:** A feature does nothing, or a status shows a handle or no icon
-- **Result:** —
+- **Result:** pass
 
 ### A.6 · Texts
 
@@ -74,7 +74,7 @@ proves a renamed name still resolves, or its failure becomes a fix (OR-1).
 - **Steps:** Hover the tooltips of a card per subclass, the Aspect Awakening passive, and the subclass panel line
 - **Expected:** English texts say Veilwalker, Windborn, Palerider, Heartsong, Lionheart; no handle or blank
 - **Fails if:** An old name shows in English, or a text is blank
-- **Result:** —
+- **Result:** pass
 
 ## Log
 

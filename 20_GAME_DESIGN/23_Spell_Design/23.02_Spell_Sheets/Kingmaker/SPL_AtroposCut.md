@@ -3,7 +3,7 @@ id: 23.02/Kingmaker/SPL_AtroposCut
 owner: Spell Designer
 game_id: Target_Arcana_Drawn_Spell_AtroposCut
 design: 21.04/Kingmaker/DESIGN.md §7.5
-reviewed: 2026-11-24 ARC-0032 — SP122-SP125 (Tyche frees the Spoke, Swift Shears and Severance reworked, The Wheel Stops once per combat)
+reviewed: 2026-11-24 ARC-0032 — SP122-SP125 (Tyche frees the Spoke, Swift Shears and Severance reworked, The Wheel Stops once per combat); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
 ---
 
 # Atropos' Cut — card (level 2)

@@ -2,7 +2,7 @@
 id: 26.01/Kingmaker
 owner: Balance Designer
 source: 21.04/Kingmaker/DECISIONS.md (SP47–SP120), DESIGN.md §4–§9
-reviewed: 2026-11-24 ARC-0032 — Tyche, Swift Shears, Severance and The Wheel Stops in the action economy (SP121–SP125)
+reviewed: 2026-11-24 ARC-0032 — Tyche, Swift Shears, Severance and The Wheel Stops in the action economy (SP121–SP125); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
 ---
 
 # 26.01 · Resource audit — The Kingmaker

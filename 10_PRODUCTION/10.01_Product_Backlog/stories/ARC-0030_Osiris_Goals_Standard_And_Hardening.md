@@ -4,7 +4,7 @@ title: "Osiris goals: one standard for comments and regions, and preventive fixe
 type: chore
 epic: EPIC_Rework_Subclasses
 subclass: none
-status: in_qa
+status: done
 owner: Mod Engineer
 implementation: owner
 priority: should
@@ -61,11 +61,11 @@ never deleted, timers relaunched without a cancel, missing casts, rules that can
       block is in the new Common verbatim; `ARCANA_CardFamilies` was built from `gen_upcast_variants.pl`'s template
 - [x] Apply: `check_osiris.pl` on `51` prints OK and `--compare 51 goals/` prints "same code" for all 20
 - [x] The Story compiles with `0 error(s), 0 warning(s)` in `log.txt`
-- [ ] Play: `61.02/Class/QA_ARC-0030.md` (11 tests)
+- [x] Play: `61.02/Class/QA_ARC-0030.md` (11 tests)
 
 ## Gates
 
-- [ ] DoD (`00.03`)
+- [x] DoD (`00.03`)
 
 ## Log
 
@@ -89,3 +89,4 @@ never deleted, timers relaunched without a cancel, missing casts, rules that can
   (`QRY_ARCANA_Kingmaker_FightOver`, `DB_ARCANA_Hemorrhage_Total`, `PROC_ARCANA_Doubles_Init`) and no MirrorWithdraw.
   Waiting: QA_ARC-0030.
 - 2026-12-09 — Owner: QA_ARC-0030 A.2–A.6 skipped, covered by QA_ARC-0020 (the Veilwalker was rebuilt and fully played after this ticket); A.9 and A.11 were removed with the Heartsong and Palerider audits. Left to play: A.7, A.8 (the Kingmaker's Wheel at the end of a fight) and A.10 (death while awakened).
+- 2026-12-09 — **Done.** QA_ARC-0030 passes whole (9 tests): A.1 pass ("indifferent, the mod isn't published yet"), A.2–A.6 covered by QA_ARC-0020 (Owner), A.7, A.8, A.10 played on the Kingmaker (the Wheel clears at its own fight's end, another fight ending leaves it; death while awakened comes back clean); A.9 and A.11 left with the Heartsong and Palerider audits. `check_osiris` 40 goals 0/0; `check_propagation` OK.

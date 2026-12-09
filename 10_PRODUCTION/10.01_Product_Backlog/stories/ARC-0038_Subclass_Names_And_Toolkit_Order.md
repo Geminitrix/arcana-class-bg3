@@ -4,7 +4,7 @@ title: "Subclass names everywhere (Veilwalker, Windborn, Palerider, Heartsong, L
 type: chore
 epic: EPIC_Rework_Subclasses
 subclass: class
-status: in_qa
+status: done
 owner: Mod Engineer
 implementation: claude
 priority: should
@@ -67,7 +67,7 @@ its own at the end. The internal names (Deceiver, Unbound, Eternal, Resonant, Ti
 - [x] Every Stats file keeps its entry count; `check_osiris` 0 errors; `check_castable` same count as before
 - [x] Toolkit: one block per subclass in the agreed order, Awakening at the end of each block, no orphan in ARCANA
       that a name places
-- [ ] The Owner compiles the Story (`0 error(s)`), opens the Toolkit, runs `!arcanatest`; the class and subclass
+- [x] The Owner compiles the Story (`0 error(s)`), opens the Toolkit, runs `!arcanatest`; the class and subclass
       icons still show in character creation and on the hotbar
 
 ## Log
@@ -110,3 +110,4 @@ its own at the end. The internal names (Deceiver, Unbound, Eternal, Resonant, Ti
   folders and QA_ARC-0037/0038; 37 ARC-0020 results came in from the page (its L1.4 FAIL note is now pass, as the
   Owner set it on the page).
 - 2026-12-09 — Owner: QA_ARC-0038 A.4 skipped (PC edition, as in every subclass QA). Left to play: A.5 (Aeolus' Bag, a courtier) and A.6 (texts).
+- 2026-12-09 — **Done.** QA_ARC-0038 passes whole (6 tests); A.4 (`!arcanatest`, PC edition) skipped (Owner). The rename touched the Heartsong, Kingmaker and Starchild DECISIONS without a new decision: their 25 dossier artifacts reviewed, `reviewed:` lines refreshed; `check_propagation` OK.

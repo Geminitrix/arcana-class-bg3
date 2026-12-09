@@ -140,7 +140,8 @@ function card(g, t) {
 }
 
 function show(name) {
-  active = tabs.find(t => t.name === name) || tabs[0]; if (!active) return;
+  active = tabs.find(t => t.name === name) || tabs[0];
+  if (!active) { $('#panel').replaceChildren(el('p', 'empty', 'No tests to play right now: every guide is closed.')); $('#count').replaceChildren(el('span', null, 'nothing pending')); return; }
   tabs.forEach(t => { const b = document.getElementById('tab-' + t.name); b.setAttribute('aria-selected', String(t === active)); b.tabIndex = t === active ? 0 : -1; });
   try { localStorage.setItem('arcana-tab', active.name); } catch {}
   const panel = $('#panel'); panel.replaceChildren(); panel.setAttribute('aria-labelledby', 'tab-' + active.name);

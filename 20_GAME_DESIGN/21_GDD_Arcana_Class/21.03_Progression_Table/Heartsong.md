@@ -2,7 +2,7 @@
 id: 21.03/Heartsong
 owner: Lead Class Designer
 source: 21.04_Subclasses/Heartsong/DESIGN.md §10 (R59, R67)
-reviewed: 2026-10-16 ARC-0014 — rewritten with the spread map (R59) and the 1/5/9 growth (R67); build pending; 2026-10-16 ARC-0021 — display name *Heartsong* (R69)
+reviewed: 2026-10-16 ARC-0014 — rewritten with the spread map (R59) and the 1/5/9 growth (R67); build pending; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
 ---
 
 # 21.03 · Progression — The Heartsong (levels 1–12)

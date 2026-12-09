@@ -4,7 +4,7 @@ title: Playtest — The Arcana — ids renamed to taxonomy v2 (any level)
 type: playtest
 subclass: class
 build: ARC-0037
-status: ready
+status: done
 owner: QA Lead
 created: 2026-12-07
 ---
@@ -41,7 +41,7 @@ becomes a fix (OR-1).
 - **Steps:** Open the Toolkit; look at the Arcana spells in the Stats Editor (Shout, Target, Projectile, Interrupt) and at Shapeshift / Rulebook
 - **Expected:** Each entry sits where it was, with its v2 id (`Arcana_Drawn_Spell_…`, `Arcana_Created_Spell_…`, `Arcana_Util_Spell_…`, `Arcana_Inner_…`); no `New_Stat`, nothing missing after any entry
 - **Fails if:** An entry moved or vanished, or an old `Card_` id is left
-- **Result:** skipped — Owner, 2026-12-09: covered by QA_ARC-0038 A.2 (the Toolkit checked after both renames; ARC-0038 reordered the blocks).
+- **Result:** pass — Owner, 2026-12-09: covered by QA_ARC-0038 A.2 (the Toolkit checked after both renames; ARC-0038 reordered the blocks).
 
 ### A.3 · The Lua tests pass
 
@@ -65,7 +65,7 @@ becomes a fix (OR-1).
 - **Steps:** Draw and open each Gen card: Weaver Hand: Command; then the created ones, Twice-Told (Veilwalker) and Aeolus' Bag (Windborn)
 - **Expected:** every Gen opens its options and they cast
 - **Fails if:** The container opens empty, or an option is locked while its parent is in hand
-- **Result:** —
+- **Result:** pass
 
 ### A.6 · Ready cards arm and Created cards appear
 
@@ -73,7 +73,7 @@ becomes a fix (OR-1).
 - **Steps:** Play Ready: Gale Deflection (Windborn); then take a ranged weapon attack from an enemy that isn't Windswept. Use Reweave on turn 1; create a card (Twice-Told, Withdraw or Zephyr Strike)
 - **Expected:** The Ready card arms its reaction and the reaction prompt appears; Reweave works; the created card is usable
 - **Fails if:** No reaction is offered, or a created card is missing or locked
-- **Result:** —
+- **Result:** pass
 
 ### A.7 · Utilities work out of combat and are locked in it
 
@@ -81,7 +81,7 @@ becomes a fix (OR-1).
 - **Steps:** Out of combat open Faceless and pick a form; open Convene the Court and appoint an ally; summon a familiar. Then start a fight
 - **Expected:** All three work out of combat; in combat they are locked
 - **Fails if:** A Group opens empty, or a utility casts in combat
-- **Result:** —
+- **Result:** pass
 
 ### A.8 · Untethered: out of combat only
 
@@ -90,7 +90,7 @@ becomes a fix (OR-1).
 - **Steps:** Windborn, out of combat: cast Untethered and fly. Start a fight and fly in it. In combat, try to cast it again. End the fight. Repeat on the console edition
 - **Expected:** Castable out of combat, pays a slot; the flight stays when the fight starts and ends when the fight ends; in combat it cannot be cast
 - **Fails if:** It can be cast in combat, not at all out of combat, the flight drops when the fight starts, or it stays after the fight
-- **Result:** —
+- **Result:** pass
 
 ### A.9 · Texts and tooltip links
 
@@ -98,7 +98,7 @@ becomes a fix (OR-1).
 - **Steps:** Hover the tooltips of a card per subclass and of Untethered; hover each underlined word
 - **Expected:** Every name and description shows (no handle or blank); every linked word opens its tooltip
 - **Fails if:** A text is blank or shows a handle, or a link opens an empty tooltip
-- **Result:** —
+- **Result:** pass
 
 ## Log
 

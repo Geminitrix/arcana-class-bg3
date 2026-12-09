@@ -4,7 +4,7 @@ title: "Osiris standard: the 6 errors and 23 warnings of check_osiris in the Foo
 type: chore
 epic: EPIC_Rework_Subclasses
 subclass: none
-status: in_qa
+status: done
 owner: Mod Engineer
 implementation: claude
 priority: should
@@ -70,13 +70,13 @@ appear instead of tickets later.
 - [x] `check_osiris.pl --compare` before/after: no code difference outside the INITSECTION pins and the 27 `(CHARACTER)_Owner` casts
 - [x] Story compiled by the Owner with `0 error(s), 0 warning(s)` — 2026-11-25 16:58, after three rounds (log.txt, no type mismatch)
 - [x] The Fool's restored header names `PROC_ARCANA_Fool_Aspect_Init` (the Owner's rename kept)
-- [ ] QA_ARC-0035 passes (each changed event still fires; the 27 casts filter nothing)
+- [x] QA_ARC-0035 passes (each changed event still fires; the 27 casts filter nothing)
 
 ## Gates
 
-- [ ] Design gate — not applicable (no design change)
-- [ ] Narrative gate — not applicable (no player text)
-- [ ] DoD (`00.03`)
+- [x] Design gate — not applicable (no design change)
+- [x] Narrative gate — not applicable (no player text)
+- [x] DoD (`00.03`)
 
 ## Log
 
@@ -90,3 +90,4 @@ appear instead of tickets later.
 - 2026-11-25 — Compile 16:53: 9 errors / 6 warnings, the same mismatch on `CrossedBy` and `HubrisSpent` (hidden in round 1: a rule stops at its first mismatch). Round 3 in `build.pl`: both take a GUIDSTRING Owner; the six DBs left with a CHARACTER Owner compiled in round 2 outside the failing rules. Waiting: a `[fechado] ARC-0035` to copy `ARCANA_Kingmaker_Crossing`.
 - 2026-11-25 — Round 3 applied (`[fechado] ARC-0035`): `ARCANA_Kingmaker_Crossing` copied (backup `90/94/ARC-0035_2026-11-25/goals_round2/`); the game's 11 goals equal `goals/`; `check_osiris` 0/0; `sync_data`. Next: the Owner compiles.
 - 2026-11-25 — The Owner compiled (16:58): `log.txt` 0 error(s), 0 warning(s); `story.div.osi` rewritten, so the game now runs ARC-0035 and ARC-0020's Deceiver goals. Next: QA_ARC-0035.
+- 2026-12-09 — **Done.** QA_ARC-0035 passes whole (12 tests) on the Kingmaker and the Windborn. A.12: the Owner reworded *The Calm* ("every enemy touched by the Tailwind" instead of "every Windswept enemy"), copied to 32.01/Windborn.md. Design and narrative gates not applicable (no design change; the one text change is the Owner's). `check_osiris` 40 goals 0/0; `check_propagation` OK.

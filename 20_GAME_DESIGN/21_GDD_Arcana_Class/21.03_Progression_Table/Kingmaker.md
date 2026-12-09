@@ -2,7 +2,7 @@
 id: 21.03/Kingmaker
 owner: Lead Class Designer
 source: 21.04_Subclasses/Kingmaker/DESIGN.md §10 · checked against the game (dump_progression.pl, 2026-10-15)
-reviewed: 2026-11-24 ARC-0032 — Swift Shears and Severance reworked (SP123, SP124)
+reviewed: 2026-11-24 ARC-0032 — Swift Shears and Severance reworked (SP123, SP124); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
 ---
 
 # 21.03 · Progression — The Kingmaker (levels 1–12)

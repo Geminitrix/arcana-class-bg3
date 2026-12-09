@@ -2,7 +2,7 @@
 id: 32.01/Kingmaker
 owner: Lore Writer
 source: game loca (51 Mods/…/Localization/English/english.xml) + Stats ids, extracted 2026-10-15 with dossier_texts.pl; 21.04/Kingmaker/DESIGN.md §12; Kingmaker_texts_with_params.md
-reviewed: 2026-11-16 ARC-0008 — re-extracted after the Owner's adjustments (crown, Court, Crossing, Swift Shears, Severance, Atropos' Cut)
+reviewed: 2026-11-16 ARC-0008 — re-extracted after the Owner's adjustments (crown, Court, Crossing, Swift Shears, Severance, Atropos' Cut); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
 ---
 
 # 32.01 · Player-facing text — The Kingmaker

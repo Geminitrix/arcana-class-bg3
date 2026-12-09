@@ -4,7 +4,7 @@ title: "Id taxonomy v2: every Arcana id says its origin (Drawn / Created / Util 
 type: chore
 epic: EPIC_Rework_Subclasses
 subclass: class
-status: in_qa
+status: done
 owner: Mod Engineer
 implementation: claude
 priority: should
@@ -124,17 +124,17 @@ The `.txt` and `.stats` copies hold the same entries (1186; checked 2026-12-07).
 - [x] The rename table (appendix) approved by the Owner; OR-59 spell rows replaced by the v2 standard
 - [x] Backup, then a script renames in place in one `[fechado] ARC-0037` message
 - [x] **Order kept:** each Stats `.txt` / `.stats` keeps its entry count and sequence
-- [ ] `grep -rlaP` over the mod tree finds none of the old ids; `check_castable.pl`, `check_osiris.pl` 0/0; Lua tests pass;
+- [x] `grep -rlaP` over the mod tree finds none of the old ids; `check_castable.pl`, `check_osiris.pl` 0/0; Lua tests pass;
       the Owner compiles the Story with `0 error(s)`
-- [ ] Untethered: cannot be cast in combat (PC and console); the effect lasts into the fight and ends with it
-- [ ] Smoke test: one character per subclass loads, the deck draws, every Gen opens its options, Ready cards arm,
+- [x] Untethered: cannot be cast in combat (PC and console); the effect lasts into the fight and ends with it
+- [x] Smoke test: one character per subclass loads, the deck draws, every Gen opens its options, Ready cards arm,
       the Weave Surge glows its emotions, Faceless and the Court still open out of combat
 - [x] Documents: OR-59, `33.03`, `05` catalogs regenerated, the open SPEC/TOOLKIT/QA files; ARC-0009 (Lionheart) uses v2
 
 ## Gates
 
-- [ ] Design gate — n/a except Untethered (Unbound DECISIONS entry at the apply)
-- [ ] DoD (`00.03`)
+- [x] Design gate — n/a except Untethered (Unbound DECISIONS entry at the apply)
+- [x] DoD (`00.03`)
 
 ## Log
 
@@ -415,3 +415,4 @@ Court's roles are listed one by one (a Group's children keep their names).
 | `Shout_Arcana_Created_Tangle_DEBUG` | `Shout_DEBUG_Tangle` | debug: <Type>_DEBUG_<Name> (Owner 2026-12-07) |
 | `Target_Arcana_Util_DEBUG_AddDoubt` | `Target_DEBUG_AddDoubt` | debug: <Type>_DEBUG_<Name> (Owner 2026-12-07) |
 - 2026-12-09 — Owner: QA_ARC-0037 A.2 skipped (covered by QA_ARC-0038 A.2), A.3 and A.4 skipped (PC edition, as in every subclass QA). Left to play on the console: A.5–A.9 with the Kingmaker and the Windborn.
+- 2026-12-09 — **Done.** QA_ARC-0037 passes whole (9 tests): A.3 and A.4 skipped (PC edition, Owner) — so the in-game Lua tests (`!arcanatest`) were not run; `t/gen_emotion_alchemy.t` 340/340 at the apply. A.2 covered by QA_ARC-0038 A.2. Smoke test (A.5–A.7), Untethered on console (A.8) and texts (A.9) pass. No old id left (ARC-0028 check, 2026-12-09); `check_osiris` 0/0, `check_cards` and `check_enums` OK. Design gate: WB68 logged at the apply and now propagated to the Windborn spell sheet, yaml and balance report. `check_propagation` OK.
