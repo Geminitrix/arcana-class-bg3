@@ -382,7 +382,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** In the Maiden, stand next to an enemy that attacks the ally; take the reaction.
 - **Expected:** after its attack resolves, the Lionheart pushes the enemy 1.5 m (the Lionheart casts it, not the ally).
 - **Fails if:** no reaction offered, no push, or the ally does the push.
-- **Result:** FAIL — Agora não apareceu a reação.
+- **Result:** pass — Funcionou.
 
 ### L2.5 · *Turn the Blow* doesn't change the attack
 - **Rule:** LH §7.3 (it doesn't interrupt the attack)
@@ -783,7 +783,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** both roll Strength; each that fails drops its weapon (*Disarmed*); allies are never affected.
 - **Fails if:** only the main target rolls.
 - **Plan B:** SPEC P13.
-- **Result:** pass — Não faz sentido desarmar por mais de 1 turno, porque a pessoa pode simplesmente pegar a arma de volta. Pensar em adicionar mais algum efeito além do desarm que faça sentido com a spell e seja condizente com o nivel aprendido.
+- **Result:** pass — Não faz sentido desarmar por mais de 1 turno, porque a pessoa pode simplesmente pegar a arma de volta. Pensar em adicionar mais algum efeito além do desarm que faça sentido com a spell e seja condizente com o nivel aprendido. Pergunte o que pode ser adicionado ou alterado, dando sugestões boas.
 
 ### L10.5 · Disarmed lasts 2 turns
 - **Rule:** palm_disarmed 2 · SPEC P14
