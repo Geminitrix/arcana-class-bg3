@@ -199,7 +199,7 @@ add($P, entry('Target_Arcana_Inner_Spell_TurnTheBlow', 'SpellData', SpellType =>
     SpellProperties => 'Force(1.5,OriginToEntity,Aggressive)', Icon => 'Action_Shove',
     DisplayName => '{{LH_TTB_NAME}}', Description => '{{LH_TTB_DESC}}', DescriptionParams => 'Distance(1.5)',
     CastTextEvent => 'Cast', SpellAnimation => $ANIM{shove}, SpellAnimationIntentType => 'Aggressive',
-    SpellFlags => 'IsMelee;IsHarmful', HitAnimationType => 'PhysicalDirect'));
+    SpellFlags => 'IsMelee;IsHarmful', HitAnimationType => 'PhysicalDamage'));
 file($P, 'Status_BOOST', 'LIONHEART STATUS');
 add($P, entry('LIONHEART_UNBOWED', 'StatusData', StatusType => 'BOOST',
     DisplayName => L(LH_UNBOWED_NAME => 'Unbowed'), Description => L(LH_UNBOWED_DESC => "In the $T_LION, you can't be knocked " . tag('PRONE', 'Prone') . ' or shoved.'),

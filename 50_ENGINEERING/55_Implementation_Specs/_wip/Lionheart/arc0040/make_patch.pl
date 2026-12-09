@@ -184,7 +184,7 @@ $new .= entry('Target_Arcana_Inner_Spell_TurnTheBlow', 'SpellData', SpellType =>
     SpellProperties => 'Force(1.5,OriginToEntity,Aggressive)',
     Icon => 'Action_Shove', DisplayName => $ttb_n, Description => $ttb_d, DescriptionParams => 'Distance(1.5)',
     CastTextEvent => 'Cast', SpellAnimation => $shove, SpellAnimationIntentType => 'Aggressive',
-    SpellFlags => 'IsMelee;IsHarmful', HitAnimationType => 'PhysicalDirect');
+    SpellFlags => 'IsMelee;IsHarmful', HitAnimationType => 'PhysicalDamage');
 $new .= "\@file Status_BOOST\n\@section LIONHEART STATUS\n\n";
 $new .= entry('LIONHEART_UNBOWED', 'StatusData', StatusType => 'BOOST', DisplayName => '{{LH_UNBOWED_NAME}}',
     Description => '{{LH_UNBOWED_DESC}}', StackId => 'LIONHEART_UNBOWED', StackType => 'Overwrite',
