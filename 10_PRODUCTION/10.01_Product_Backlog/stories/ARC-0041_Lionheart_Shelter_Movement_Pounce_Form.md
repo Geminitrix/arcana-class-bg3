@@ -4,7 +4,7 @@ title: "Lionheart fixes: Maiden's Shelter gives no movement, Lion's Pounce doesn
 type: bug
 epic: EPIC_Rework_Subclasses
 subclass: lionheart
-status: in_qa
+status: done
 owner: Mod Engineer
 implementation: claude
 priority: must
@@ -76,8 +76,8 @@ Lionheart in the Lion, and every Maiden side puts them in the Maiden, *Lion's Po
 
 ## Acceptance criteria
 
-- [ ] L1.35 passes: after *Maiden's Shelter* the Lionheart shows the status and can move 9 m more that turn.
-- [ ] L1.44 passes: *Lion's Pounce* (and every Lion side) puts the Lionheart in the Lion; every Maiden side puts
+- [x] L1.35 passes: after *Maiden's Shelter* the Lionheart shows the status and can move 9 m more that turn.
+- [x] L1.44 passes: *Lion's Pounce* (and every Lion side) puts the Lionheart in the Lion; every Maiden side puts
   them in the Maiden.
 - [x] `check_cards`, `check_castable` OK; Toolkit entry counts unchanged except +1 Status_BOOST.
 - [x] Docs propagated; `check_propagation` OK.
@@ -98,3 +98,4 @@ Lionheart in the Lion, and every Maiden side puts them in the Maiden, *Lion's Po
   are. `check_cards` (only the Veilwalker's Splinter, as before), `check_castable` OK. No Osiris change. Docs:
   DECISIONS LH92, SPEC (P18), 25.01, DESIGN, 05.02; `check_propagation` 0 pending. QA: L1.35 set to replay (also on
   the page), L1.44 waits. Status `in_qa`: the Owner reloads the Toolkit and replays L1.35 and L1.44.
+- 2026-12-09 — **Done** (Owner: "fechar"). QA_ARC-0009 synced: L1.35 pass (Shelter pulls and gives 9 m) and L1.44 pass (every side enters its form). The Story compiled at 11:02 with 0 errors; `check_cards`, `check_castable` and `check_enums` OK on 51; `check_propagation`: Lionheart 0 pending.

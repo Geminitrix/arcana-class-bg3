@@ -4,7 +4,7 @@ title: "Lionheart fixes: the first playtest (levels 1-3), lower Rend and Pounce 
 type: bug
 epic: EPIC_Rework_Subclasses
 subclass: lionheart
-status: in_qa
+status: done
 owner: Mod Engineer
 implementation: claude
 priority: must
@@ -86,10 +86,10 @@ new numbers and the reason.
 
 ## Acceptance criteria
 
-- [ ] F1–F8 fixed in the game files; the replayed tests pass on Arcana Test Guides
+- [x] F1–F8 fixed in the game files; the replayed tests pass on Arcana Test Guides
 - [x] Rend and Pounce at the values the Owner approves, in the game, 25.01 and 22.05
 - [x] The Awakening matches §7.1: icons, named statuses, LSTags, the tier texts, the Tier III name
-- [ ] `check_cards`, `check_castable`, `check_osiris` OK; Story compiles with 0 errors; Toolkit entry counts unchanged except for the new entries
+- [x] `check_cards`, `check_castable`, `check_osiris` OK; Story compiles with 0 errors; Toolkit entry counts unchanged except for the new entries
 - [x] Docs propagated; `check_propagation` OK
 
 ## Log
@@ -112,3 +112,4 @@ new numbers and the reason.
   L3.13 added. Status `in_qa`: the Owner reloads the Toolkit, compiles the Story and replays.
 - 2026-12-09 — Replay: L1.32 and L1.33 pass. L1.35 FAIL: the text is right, but Shelter gives no movement (`RestoreResource` only refills up to the maximum). That bug and the Pounce form report go to ARC-0041.
 - 2026-12-09 — Fix (Owner: `[fechado] ARC-0040`): `Target_Arcana_Inner_Spell_TurnTheBlow` had `HitAnimationType "PhysicalDirect"`, which is not a value of `Editor/Config/Stats/Enumerations.xml`. The Toolkit stopped reading the Target table at the entry before it (row 324), so *Maiden's Shelter* and every later entry were missing from the Toolkit (the game loaded them). Changed to `PhysicalDamage` (vanilla Shove) in the `.txt` and the `.stats`, the generator and the patches; Target still 374 entries on both sides; every enum value in the mod checked against `Enumerations.xml`: 0 invalid. The Owner must not save the Toolkit before reloading it.
+- 2026-12-09 — **Done** (Owner: "fechar"). Every replay of QA_ARC-0009 passes (synced, the file `done`, 130/130): F1 L1.32, F2 L1.39, F3 L1.35 (text), F4 L2.1, F5 L2.4, F6 L3.13 (probe P17) with L3.2 and L3.3, F7 L3.8, F8 L11.1, L11.2, L11.6 (Lion's Judgement's goal answers the card); L1.33 the Pounce bonus. The Story compiled at 11:02 (`log.txt` 0 error(s), 0 warning(s)); now on 51: `check_osiris` 40 goals 0/0, `check_cards` OK, `check_castable` on both patches OK, `check_enums` 4072 values valid. Entry counts were checked at each apply (log above). Docs were propagated by ARC-0009 and ARC-0042 (`check_propagation`: Lionheart 0 pending). The Owner's L3.2 edit (Wear the Hide until the next turn starts) is LH95.
