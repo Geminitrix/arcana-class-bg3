@@ -763,10 +763,10 @@
                "title" : "The peak happens in a normal fight"
             },
             {
-               "expected" : "The first two keep her action; the third spends it",
-               "fails" : "The second spends the action (the charge given back was consumed by the same cast), or the third is free",
+               "expected" : "The first two keep her action (the icon still glows after the first); the third spends it",
+               "fails" : "The second spends the action (the counter did not hold the status), or the third is free (the second cast did not remove it)",
                "id" : "L12.11",
-               "rule" : "DV39 (probe: OnCastResolved gives the charge back after the cast that used the first)",
+               "rule" : "DV39 (the free status stays all turn; the passive counts the casts on OnCast and removes it on the second)",
                "steps" : "At the start of her turn, cast Eidolon three times (enough slots)",
                "title" : "From level 12 the first two Eidolons of the turn cost no action"
             },
