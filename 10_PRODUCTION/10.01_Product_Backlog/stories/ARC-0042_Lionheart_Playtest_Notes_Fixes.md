@@ -145,3 +145,15 @@ decision written down, or a test step that says what to do.
 - 2026-12-09 — Owner: `[fechado] ARC-0042`. The three dividers got their color in the Editor `.stats` (`WEAPON SPELLS`
   `#FF000000`, its color before the loss; the two Lionheart status dividers `#FFA52A2A`, as `LIONHEART SPELLS`). Object
   counts unchanged; `check_enums` OK. The Owner reloads the Toolkit and checks the three headers before any save.
+- 2026-12-09 — Owner: after the reload, WEAPON SPELLS still gone ("coisa sumindo, verificar no backup"). The color was a
+  wrong first guess. **Root cause:** the six Landings carry `AreaRadius`/`ExplodeRadius` "1.5" in Integer fields
+  (`IntegerTableFieldDefinition`); the Toolkit stops the Projectile table at the first Landing, so the Landings,
+  WEAPON SPELLS and Moonstone all vanish. The 12-07 build had the same 12 values: this, not the missing `Trajectories`,
+  is what emptied the table's tail at the 12-08 save. `check_enums.pl` now flags a non-integer in an Integer field (it
+  finds exactly these 12). Owner: the radius becomes 2 m (`gen_lionheart.pl` updated).
+  - The history scan (72 versions of the Toolkit files against today): besides renames and planned removals, only seven
+    Veilwalker entries went missing, at the Owner's Toolkit edits of 12-08 (`Arcana_Passive_Doubt`,
+    `Arcana_Passive_UnlockFriends`, `WhichOne_4–6`, `MirroredSelf_5`, `MirroredSpell_5`). Owner: deleted on purpose,
+    none restored.
+  - Pending under the gate: the 12 radius values → 2 in `Projectile.stats` and `Spell_Projectile.txt`. Until then, no
+    Toolkit save (it would drop the Landings, WEAPON SPELLS and Moonstone again).

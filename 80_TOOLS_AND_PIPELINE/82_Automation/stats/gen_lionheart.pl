@@ -339,7 +339,7 @@ for my $s (1 .. 6) {
         SpellRoll => 'not SavingThrow(Ability.Strength, SourceSpellDC())',
         SpellSuccess => "DealDamage($k,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)",
         SpellFail => "DealDamage(($k)/2,Bludgeoning,Magical)",
-        AreaRadius => '1.5', ExplodeRadius => '1.5',
+        AreaRadius => '2', ExplodeRadius => '2',   # Integer fields: '1.5' makes the Toolkit drop the table from here (ARC-0042)
         TargetConditions => "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)",
         ProjectileCount => 1,
         # ARC-0042 N1: the Splinter explosion's trajectories (a projectile without them is the one field it lacked)
