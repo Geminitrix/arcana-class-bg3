@@ -2,9 +2,8 @@
 
 *Generated 2026-12-09 by `82_Automation/update_board.pl` — do not edit.*
 
-## To Do (1)
+## To Do (0)
 
-- **ARC-0044** "Lionheart: Maiden's Shelter's new text in the game (LH96)"
 
 ## In Progress (0)
 
@@ -15,8 +14,9 @@
 ## Spec Ready (0)
 
 
-## In QA (0)
+## In QA (1)
 
+- **ARC-0044** "Lionheart: Maiden's Shelter's new text in the game (LH96)"
 
 ## Done (15)
 

@@ -1783,7 +1783,7 @@
   <content contentuid="h19f9dad5ge8b3gc43bg75b7gcfa4450018ff" version="1">Pounce / Shelter</content>
   <content contentuid="hc4c5ecfagdc0eg7c6eg8dd3gf2a448f2d64d" version="1">Leap at the beast as the Lion, or move an ally out of harm's way as the Maiden.</content>
   <content contentuid="h7fa81befgfc40g4a7age923gc2a6caf3c97a" version="1">Maiden's Shelter</content>
-  <content contentuid="hbaf3d453gadf6g7be6g0bc7g17a3c85b93a5" version="3">Pull an adjacent ally [1] behind you, out of harm's way, and gain [2] of movement.</content>
+  <content contentuid="hbaf3d453gadf6g7be6g0bc7g17a3c85b93a5" version="4">Pull an adjacent ally [1] behind you, out of harm's way. Their movement speed increases by [2] until the end of their next turn.</content>
   <content contentuid="hf8e87dbegb8a5gb2d0gefa5gdbe4a342923e" version="1">Lion's Pounce</content>
   <content contentuid="hfdccd255g2eaeg834bg898fg3708237042b6" version="2">Leap at an enemy. Your next weapon hit this turn deals an additional [1].</content>
   <content contentuid="hbb9b7cc3gb397g1613g8215g8ef0cd0145c0" version="1">The next weapon hit this turn deals an additional [1].</content>
