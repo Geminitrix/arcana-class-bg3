@@ -2,7 +2,7 @@
 id: 42.04/Starchild
 owner: Icon Artist
 source: 21.04/Starchild/DESIGN.md §2.1 (card readings), §2.5 (colour), §4.1 (containers), §5–§8; 31.02/Starchild.md; icons in game (Stats `Icon`, dossier_texts.pl --icons, 2026-10-16)
-reviewed: 2026-10-17 ARC-0023 — created (propagation, 00.08); containers (SC22, SC24), names (SC32); 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): no change; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
+reviewed: 2026-10-17 ARC-0023 — created (propagation, 00.08); containers (SC22, SC24), names (SC32); 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): no change; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-09 ARC-0025 — SC38: tiers named; the Awakening takes the standard icons (§7.1), no new art
 ---
 
 # 42.04 · Icon briefs — The Starchild
@@ -45,7 +45,7 @@ Pipeline: source `42.01` → PNG `42.02/features/the starchild/` → DDS BC7 `42
 | ICO_Starchild_TheGreatStar | The Great Star (Aspect card) | The Star card's eight-pointed star over a pool — card art style | Gold, white, blue | Spell_Evocation_DancingLights (shared) | **1** |
 | ICO_Starchild_LightInTheDark | Light in the Dark (passive) | A figure in shadow, a star shining brighter in her chest | Violet + white | PassiveFeature_TwinklingConstellations | 2 |
 | ICO_Starchild_UndyingHope | Undying Hope (Tier I) | A falling figure caught by a thread of starlight | Blue + gold | — (part of Tier III today) | 2 |
-| ICO_Starchild_Awakening | 17 - The Star: Awakening, its tiers and Eclipse | The Star card glowing, one light per tier lit; Eclipse: sun and moon overlapping with stars around | Gold + blue | Spell_Evocation_DancingLights (shared) | **1** |
+| ICO_Starchild_Awakening | 17 - The Star: Awakening and its tiers | No new art: the standard icons (`_SUBCLASS_STANDARD` §7.1) — `Action_Mag_SpellSlotRestoration` on the passive, `ASPECT_AWAKENED_STAR` and `ASPECT_PROGRESS_STAR`; `_1` / `_2` / `_3` on the tier statuses and passives; the named tier statuses First Star, Starfall and Eclipse carry no icon (hidden) | — | Action_Mag_SpellSlotRestoration | — |
 
 Statuses kept vanilla until a status-icon pass is decided: Dazzled (Bane), Burning, the Moon's slow, Tide, the hidden
 first-heal gate (no icon). Retired with the build, no brief: Final Spark and its Recast, Lucent Singularity, Stellar

@@ -1,6 +1,6 @@
 ---
 id: QA_ARC-0025
-title: Playtest — The Starchild — rework SC0–SC36 (levels 1–12)
+title: Playtest — The Starchild — rework SC0–SC44 (levels 1–12)
 type: playtest
 subclass: starchild
 build: ARC-0025
@@ -10,7 +10,7 @@ sources: [QA-0003, GUIDE_ARC-0025_probes, TC_ARC-0023]
 created: 2026-10-17
 ---
 
-# QA_ARC-0025 · The Starchild — rework SC0–SC36 (levels 1–12)
+# QA_ARC-0025 · The Starchild — rework SC0–SC44 (levels 1–12)
 
 **Goal:** play every test, level by level, and mark it on Arcana Test Guides (https://claude.ai/artifact/3us5sESX9EbPDksY6H7W1E);
 results come back here at `/sync-test-guides`. **Intent:** ARC-0025 is proven in the game, or each failure becomes a fix (bug) or
@@ -138,6 +138,24 @@ test (DESIGN §15).
 **Qualitative questions** after each session (`27.06`): *Which Hymn did you sing, and why that day? When did you wait
 for Nightfall instead of answering Dusk? Did a fallen ally ever cost you the mark? What would you call its signature?*
 
+## Draft additions — standards pass SC37–SC44 (2026-12-09)
+
+The appendix above is verbatim; where it differs from these rows, these win. All go into the level-by-level tests at
+the build kit.
+
+| # | Rule | Expected |
+|---|---|---|
+| D1 | Nightfall at level 4 (SC37) | At level 3 an ally below 25% carries Dusk; from level 4, Nightfall replaces it (replaces B13's "levels 4 and 8 empty": 4 and 8 carry Outpouring ranks II and III) |
+| D2 | Undying Hope, deepest mark (SC39; replaces A7) | At level 3 the caught ally stays at 1 HP in Dusk; from level 4, in Nightfall; once per fight |
+| D3 | Light in the Dark at 8 (SC37; replaces B10's level 10) | At level 8 she can carry Dusk; her heals are + her modifier while she does; not added to a Dawn |
+| D4 | The Great Star answers by itself (SC41) | For 2 turns, on each of her turns, the marked ally with the lowest HP is healed with Lodestar Balm at her slot level, no slot spent, whatever the Hymn; her action and bonus action stay free; it counts for the Awakening |
+| D5 | Tether an Action (SC44) | Tether (action) pulls a marked ally out and Outpouring (bonus action) heals them the same turn |
+| D6 | Dawnbringer the capstone at 11, an Action (SC40, SC44) | Cast at 11; the same turn Outpouring on a Dusk ally is a Dawn; once per long rest; no Concentration |
+| D7 | Flare a level-5 card at 10 (SC43) | Castable at level 10 with the L5 slot (5d6); at 11 it casts at slot 6 (6d6) |
+| D8 | Tier names (SC38) | The Awakening passive and the tier statuses read First Star, Starfall, Eclipse (`_SUBCLASS_STANDARD` §7.1) |
+| V5 | Level 11 | Dawnbringer's 3 turns: a strong close, not "every Dusk a Dawn" all fight (`22.05`) |
+| V6 | Level 3–6 | The Great Star saves a fight once; Tier I is not the strongest heal of the day (`22.05`) |
+
 ## Gates
 
 - [ ] DoD (`00.03`) — every test pass or skipped; each fail fixed or decided (OR-1)
@@ -145,3 +163,4 @@ for Nightfall instead of answering Dusk? Did a fallen ally ever cost you the mar
 ## Log
 
 - 2026-10-17 — QA_ARC created (ARC-0027, Owner: one QA file per playtest): sources QA-0003, GUIDE_ARC-0025_probes, TC_ARC-0023 merged; nothing removed.
+- 2026-12-09 — ARC-0025 standards pass: draft additions D1–D8, V5, V6 for SC37–SC44.

@@ -2,7 +2,7 @@
 id: 32.01/Starchild
 owner: Lore Writer
 source: game loca (51 Mods/…/Localization/English/english.xml) + Stats ids, extracted 2026-10-16 with dossier_texts.pl; 21.04/Starchild/DESIGN.md §5, §11; DECISIONS.md SC5, SC9, SC15, SC32; REFINE_Starchild.md §9
-reviewed: 2026-10-16 ARC-0023 — created (propagation, 00.08); names of the build (SC32) at the end; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): no change; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
+reviewed: 2026-10-16 ARC-0023 — created (propagation, 00.08); names of the build (SC32) at the end; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): no change; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-09 ARC-0025 — SC37–SC44: tier names First Star and Starfall added, Light in the Dark at 8
 ---
 
 # 32.01 · Player-facing text — The Starchild
@@ -111,9 +111,9 @@ Narrative gate (`bg3_english_writing_style`).
 | `Shout_Arcana_Drawn_Spell_StellarGrace` | Stellar Grace | **Dawnbringer** | Daystar · Sunrise · Moonset |
 | `Target_Arcana_Drawn_Spell_LucentSingularity` (+ vanilla Light) | Lucent Singularity | **Lantern** (cantrip) | Wayfinder · Noonlight · Moonshadow |
 | `Shout_Arcana_Created_Spell_Aspect_WishUponAStar` | Wish Upon a Star | **The Great Star** (Aspect card, no children) | — |
-| `Arcana_Passive_StellarAnchor` | Stellar Anchor | **Light in the Dark** (passive, level 10) | — |
+| `Arcana_Passive_StellarAnchor` | Stellar Anchor | **Light in the Dark** (passive, level 8) | — |
 | — (new) | — | **Sing a Hymn** | Hymn of the Stars · Hymn of the Sun · Hymn of the Moon |
-| — (new) | — | **Unsung**, **Dusk**, **Nightfall**, **Dawn**, **Dazzled**, **Tide**, **Eclipse** (Tier III), **Undying Hope** (Tier I) | — |
+| — (new) | — | **Unsung**, **Dusk**, **Nightfall**, **Dawn**, **Dazzled**, **Tide**, **First Star** (Tier I), **Starfall** (Tier II), **Eclipse** (Tier III), **Undying Hope** (Tier I) | — |
 | `Zone_Arcana_Drawn_Spell_FinalSpark` · `…_FinalSpark_Recreate` | Final Spark · Recast Final Spark | leave (SC26) | — |
 | Cosmic Omen (vanilla) | Cosmic Omen | leaves; Sing a Hymn takes level 1 (SC26) | — |
 | Beacon · Sunrise · Aspect of Hope · Moonlit · Sunlit | — | leave (SC16–SC19) | — |

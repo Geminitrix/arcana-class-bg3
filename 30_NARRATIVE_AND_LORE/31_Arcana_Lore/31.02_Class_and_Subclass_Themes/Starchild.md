@@ -2,7 +2,7 @@
 id: 31.02/Starchild
 owner: Lore Writer
 source: 21.04/Starchild/DESIGN.md §2, §11 · DECISIONS.md SC0, SC3, SC5, SC7, SC9–SC10, SC15–SC16, SC27–SC28, SC32 · REFINE_Starchild.md §9 · 31.01_Lore_Bible.md
-reviewed: 2026-10-16 ARC-0023 — created (propagation, 00.08); 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): no change; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
+reviewed: 2026-10-16 ARC-0023 — created (propagation, 00.08); 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): no change; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-09 ARC-0025 — SC38: the tier names First Star, Starfall, Eclipse from the night sky
 ---
 
 # 31.02 · Theme — The Starchild (XVII · The Star · Aspect of Hope)
@@ -33,7 +33,7 @@ it, DM-S7).
   ultimate, and pairs with the Windborn's *Aeolus' Bag*. **Hesperus**, the evening star that rises at dusk, and
   **Eosphorus**, the dawn-bringer (Hesiod, *Theogony*) — name *Hesperus*, *Dawnbringer* and *Daystar*.
 - **Ritual:** the **Orphic Hymns** to the Stars, to Helios and to Selene ground the three Hymns (to verify for DM-S7).
-- **The real sky:** blue and golden hour, the sun dog, the moon ring, the nova, and the eclipse — *in an eclipse the
+- **The real sky:** the night in order names the Awakening (SC38) — the **first star** at dusk, the one you wish on (Tier I); **falling stars** in deep night (Tier II); the **eclipse** (Tier III). Also blue and golden hour, the sun dog, the moon ring, the nova — *in an eclipse the
   stars come out by day*, the Tier III image.
 - **Fiction:** **Soraka** (*League of Legends*) lends the shape — a healer who pays with her own life, a global
   answer — but **none of her ability names** (SC15). Lux lends nothing any more.
