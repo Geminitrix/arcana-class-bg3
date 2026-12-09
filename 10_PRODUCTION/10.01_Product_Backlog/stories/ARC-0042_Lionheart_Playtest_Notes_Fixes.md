@@ -157,3 +157,7 @@ decision written down, or a test step that says what to do.
     none restored.
   - Pending under the gate: the 12 radius values → 2 in `Projectile.stats` and `Spell_Projectile.txt`. Until then, no
     Toolkit save (it would drop the Landings, WEAPON SPELLS and Moonstone again).
+- 2026-12-09 — Owner: `[fechado] ARC-0042`. Backup `94_Safety_Backups/ARC-0042_2026-12-09_radius`; the six Landings'
+  `AreaRadius` and `ExplodeRadius` set to 2 on both sides (12 + 12 values). `check_enums` OK, Projectile counts unchanged
+  (58 objects, 57 entries). The Owner reloads the Toolkit and checks the table ends with `…Landing_6`, `WEAPON SPELLS`,
+  Moonstone before any save.
