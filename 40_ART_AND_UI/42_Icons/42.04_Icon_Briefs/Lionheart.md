@@ -2,7 +2,7 @@
 id: 42.04/Lionheart
 owner: Icon Artist
 source: 21.04/Lionheart/DESIGN.md §2, §6–§8, §11; 31.02/Lionheart.md
-reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77 (level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change
+reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77 (level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change; 2026-12-09 ARC-0040 — LH88: the Awakening uses the standard Action_Mag_SpellSlotRestoration icons in the game; tier names in the Awakening row
 ---
 
 # 42.04 · Icon briefs — The Lionheart
@@ -21,7 +21,7 @@ Pipeline: source `42.01` → PNG `42.02/features/the lionheart/` → DDS BC7 `42
 | ICO_Lionheart_Villain · Courage | Statuses Villain and Courage | A crimson mark over a beast's head · a heart with a lion's mane | Crimson | **1** |
 | ICO_Lionheart_Lion · Maiden | Form statuses | A drawn blade · an open hand | Crimson / ivory | **1** |
 | ICO_Lionheart_StrangleTheLion | Ultimate | Two hands closing a lion's jaw | Crimson, gold | **1** |
-| ICO_Lionheart_Awakening | 8 - Strength: Awakening and its tiers | The Strength card glowing, one Labour per tier (lion hide, hydra heads, a gate to Hades) | Gold + crimson | 2 |
+| ICO_Lionheart_Awakening | 8 - Strength: Awakening and its tiers (Wear the Hide, Many Heads, The Twelfth Labour; in the game now: `Action_Mag_SpellSlotRestoration`, `_1`–`_3`, the Awakening standard) | The Strength card glowing, one Labour per tier (lion hide, hydra heads, a gate to Hades) | Gold + crimson | 2 |
 | ICO_Lionheart_Infinity | Aspect card | The lemniscate binding a hand and a claw — card art style | Gold | 2 |
 | ICO_Lionheart_LionsJudgement | Capstone | A blade falling like a sentence, scales behind | Crimson + steel | 2 |
 | ICO_Lionheart_ClawGrip · PounceShelter · RendThrow · RoarSeal · FangPalm | The five containers and their sides | Lion side / Maiden side on one subject: claw / gripped leg · leap / sheltering arm · rending blade / throw · roar / sealed mouth · fang / open palm on a wrist | Crimson / ivory | 3 |

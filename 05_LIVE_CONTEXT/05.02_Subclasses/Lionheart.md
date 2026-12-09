@@ -32,7 +32,7 @@ WIS 10 CHA 8 · starting gear `EQP_CC_Lionheart` · a multiclass level-1 row (no
 | 9 | The Ordeal |
 | 10 | Fang / Palm |
 | 11 | Lion's Judgement (Unique) |
-| 12 | Tier III Aspect of Courage (The Twelfth Labour) |
+| 12 | Tier III The Twelfth Labour |
 
 ## How it works in the game
 - **The Villain** (`ARCANA_Lionheart_StandBeforeTheBeast`): chosen at the Lionheart's turn start while it has none —

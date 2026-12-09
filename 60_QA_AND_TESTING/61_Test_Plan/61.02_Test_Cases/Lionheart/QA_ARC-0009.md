@@ -15,7 +15,7 @@ created: 2026-10-17
 **Goal:** play every test, level by level, and mark it on Arcana Test Guides (https://claude.ai/artifact/3us5sESX9EbPDksY6H7W1E);
 results come back here at `/sync-test-guides`. **Intent:** ARC-0009 is proven in the game, or each failure becomes a fix (bug) or
 a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-17 from TC_ARC-0009. Built from
-`SPEC_ARC-0009` (probes P1–P16 are marked in the Rule line) and the numbers of `25` (balance pass 2026-12-07).
+`SPEC_ARC-0009` (probes P1–P17 are marked in the Rule line) and the numbers of `25` (balance pass 2026-12-07).
 
 ## Before you start
 
@@ -262,15 +262,15 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** From 8 m, with an enemy next to the Lionheart, *Pounce* to the Villain.
 - **Expected:** the Lionheart lands by the Villain; the adjacent enemy gets no opportunity attack.
 - **Fails if:** the leap fails or provokes.
-- **Result:** FAIL — O teste foi assim. Tinha um inimigo do lado do Lionheart, e um inimigo distante. O lionheart usou o Pounce no inimigo distante, mas provocou ataque de oportunidade no inimigo que estava ao lado. Então não funcionou.
+- **Result:** note — Replay: fix F1 (Pounce ignores opportunity attacks, IgnoreAoO) applied 2026-12-09 (ARC-0040). Before: FAIL, O teste foi assim. Tinha um inimigo do lado do Lionheart, e um inimigo distante. O lionheart usou o Pounce no inimigo distante, mas provocou ataque de oportunidade no inimigo que estava ao lado. Então não funcionou.
 
-### L1.33 · After *Lion's Pounce*, the next weapon hit deals +2d6, once
-- **Rule:** LH §6.2, pounce_damage 2d6 · SPEC P9
+### L1.33 · After *Lion's Pounce*, the next weapon hit deals +1d6, once
+- **Rule:** LH §6.2, pounce_damage 1d6 (LH87) · SPEC P9
 - **Steps:** *Pounce*, then make two weapon attacks that turn (the second needs an extra action or skip it and attack next turn).
-- **Expected:** the first hit deals +2d6; the second attack, and the next turn, deal none.
+- **Expected:** the first hit deals +1d6; the second attack, and the next turn, deal none.
 - **Fails if:** no bonus, or it applies twice.
 - **Plan B:** SPEC P9.
-- **Result:** pass
+- **Result:** note — Replay: LH87 (+1d6) applied 2026-12-09 (ARC-0040). Before: pass
 
 ### L1.34 · *Pounce / Shelter* is once per turn
 - **Rule:** LH §6.2
@@ -279,27 +279,27 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Fails if:** a second Pounce works.
 - **Result:** pass
 
-### L1.35 · *Maiden's Shelter* throws an ally 5 m back and gives you 9 m
+### L1.35 · *Maiden's Shelter* throws an ally 5 m away from you and gives you 9 m
 - **Rule:** LH §6.2, shelter_throw 5 m, shelter_movement 9 m
 - **Steps:** Play *Maiden's Shelter* on an adjacent ally.
 - **Expected:** the ally lands about 5 m away, not Prone, no damage; the Lionheart's movement goes up by 9 m.
 - **Fails if:** the ally falls Prone or takes damage, or no movement is gained.
-- **Result:** pass — Funcionou, mas acho que não tem como jogar pra trás, pq bateria no proprio Lionheart, então funcionou pra frente, alterar a descrição da spell.
+- **Result:** note — Replay: fix F3 (the text says "away from you") applied 2026-12-09 (ARC-0040). Before: pass, Funcionou, mas acho que não tem como jogar pra trás, pq bateria no proprio Lionheart, então funcionou pra frente, alterar a descrição da spell.
 
 ### L1.36 · *Lion's Rend* with 1 Courage: no Bleeding, nothing spent
 - **Rule:** LH §4.3 prices, `SPL_Lionheart_RendThrow`
 - **Steps:** At Courage 1, hit the Villain with *Lion's Rend*.
-- **Expected:** weapon damage + 2d8, no Bleeding, Courage still 1.
+- **Expected:** weapon damage + 1d8, no Bleeding, Courage still 1.
 - **Fails if:** Bleeding, or Courage drops.
-- **Result:** pass
+- **Result:** note — Replay: LH87 (+1d8) applied 2026-12-09 (ARC-0040). Before: pass
 
 ### L1.37 · *Lion's Rend* with 2 Courage: Bleeding for 2 turns and Courage 0
 - **Rule:** LH §6.3, rend_bleeding · SPEC P2
 - **Steps:** At Courage 2, hit with *Lion's Rend*.
-- **Expected:** weapon damage + 2d8, *Bleeding* for 2 turns, Courage 0.
+- **Expected:** weapon damage + 1d8, *Bleeding* for 2 turns, Courage 0.
 - **Fails if:** no Bleeding (the rider read Courage after the spend) or Courage isn't spent.
 - **Plan B:** SPEC P2.
-- **Result:** pass
+- **Result:** note — Replay: LH87 (+1d8) applied 2026-12-09 (ARC-0040). Before: pass
 
 ### L1.38 · *Lion's Rend* that misses still spends its price
 - **Rule:** LH §4.4 (the spend comes before the effects)
@@ -313,7 +313,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Play *Maiden's Throw* on a goblin until it fails the Strength save.
 - **Expected:** 2 Bludgeoning, thrown about 4.5 m away from the Lionheart, *Prone*.
 - **Fails if:** no throw, no Prone, or another damage.
-- **Result:** FAIL — Não funcionou num inimigo comum Lobo. Na descrição tá dizendo que up to large, mas não sei, parece que vai funcionar apenas no Large, não testei isso, mas verificar porque não ta funcionando num Lobo (não tá clicácel, diz invalid target).
+- **Result:** note — Replay: fix F2 (the vanilla size test, TargetSizeEqualOrSmaller) applied 2026-12-09 (ARC-0040). Before: FAIL, Não funcionou num inimigo comum Lobo. Na descrição tá dizendo que up to large, mas não sei, parece que vai funcionar apenas no Large, não testei isso, mas verificar porque não ta funcionando num Lobo (não tá clicácel, diz invalid target).
 
 ### L1.40 · *Maiden's Throw* on a success: half damage, no throw
 - **Rule:** LH §6.3
@@ -353,7 +353,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** In the Lion, let an enemy try to trip or knock the Lionheart Prone (or Grease / a Prone effect).
 - **Expected:** the Lionheart is not Prone.
 - **Fails if:** Prone lands.
-- **Result:** FAIL — Estava com ele na forma de Lion, mas quando joguei o feitiço Grease, apareceu que ele sucedeu o teste, ai não ficou prone, mas quando ele andou, ele caiu e ficou prone, e ele estava como Lion.
+- **Result:** note — Replay: fix F4 (Unbowed is a status the Lion applies) applied 2026-12-09 (ARC-0040). Before: FAIL, Estava com ele na forma de Lion, mas quando joguei o feitiço Grease, apareceu que ele sucedeu o teste, ai não ficou prone, mas quando ele andou, ele caiu e ficou prone, e ele estava como Lion.
 
 ### L2.2 · *Unbowed*: in the Lion you can't be shoved
 - **Rule:** LH §7.3 · SPEC P7
@@ -375,7 +375,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** In the Maiden, stand next to an enemy that attacks the ally; take the reaction.
 - **Expected:** after its attack resolves, the enemy is pushed 1.5 m.
 - **Fails if:** no reaction offered, or no push.
-- **Result:** FAIL — A Reação apareceu, cliquei na reação Turn the Blow, mas nada acontece.
+- **Result:** note — Replay: fix F5 (Turn the Blow casts an inner spell that pushes) applied 2026-12-09 (ARC-0040). Before: FAIL, A Reação apareceu, cliquei na reação Turn the Blow, mas nada acontece.
 
 ### L2.5 · *Turn the Blow* doesn't change the attack
 - **Rule:** LH §7.3 (it doesn't interrupt the attack)
@@ -407,14 +407,14 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** At Tier I with Courage 3, kill the Villain.
 - **Expected:** Courage stays 3 with the new Villain.
 - **Fails if:** Courage halves.
-- **Result:** FAIL — A coragem foi dividida.
+- **Result:** note — Replay: after L3.13 (probe P17); the Awakening was redone 2026-12-09 (ARC-0040). Before: FAIL, A coragem foi dividida.
 
 ### L3.3 · *Wear the Hide*: resistance to all damage for 1 turn
 - **Rule:** LH §8.2, wear_the_hide 1 turn
 - **Steps:** Same as L3.2; take damage before the Lionheart's next turn.
 - **Expected:** the damage is halved; the status ends at the next turn.
 - **Fails if:** no resistance, or it lasts longer.
-- **Result:** FAIL — Não funcionou, acho que nem ganhei também o Awakened Tier I.
+- **Result:** note — Replay: after L3.13 (probe P17); the Awakening was redone 2026-12-09 (ARC-0040). Before: FAIL, Não funcionou, acho que nem ganhei também o Awakened Tier I.
 
 ### L3.4 · At Tier I a Villain that stops being an enemy still halves Courage
 - **Rule:** LH §8.2, §4.5
@@ -449,14 +449,14 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Play two turns under *Infinity*.
 - **Expected:** at its end the Lionheart is in one form only (the last one entered).
 - **Fails if:** both stay, or none.
-- **Result:** FAIL — As duas formas permaneceram ativadas. Só saiu uma depois que ataque um inimigo.
+- **Result:** note — Replay: fix F7 (Infinity ends in the form entered last) applied 2026-12-09 (ARC-0040). Before: FAIL, As duas formas permaneceram ativadas. Só saiu uma depois que ataque um inimigo.
 
-### L3.9 · *Lion's Pounce* at slot 2: +3d6
+### L3.9 · *Lion's Pounce* at slot 2: +2d6
 - **Rule:** LH78, pounce_damage +1d6 per slot
 - **Steps:** Cast *Pounce / Shelter* with a level-2 slot; *Lion's Pounce*, then hit.
-- **Expected:** +3d6 on the hit.
-- **Fails if:** +2d6.
-- **Result:** pass
+- **Expected:** +2d6 on the hit.
+- **Fails if:** +1d6 or +3d6.
+- **Result:** note — Replay: LH87 (+2d6 at slot 2) applied 2026-12-09 (ARC-0040). Before: pass
 
 ### L3.10 · *Maiden's Shelter* at slot 2 throws the ally 6.5 m
 - **Rule:** LH78, shelter_throw +1.5 m per slot
@@ -465,18 +465,25 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Fails if:** 5 m.
 - **Result:** pass
 
-### L3.11 · *Lion's Rend* at slot 2: +3d8
+### L3.11 · *Lion's Rend* at slot 2: +2d8
 - **Rule:** LH78, rend_damage +1d8 per slot
 - **Steps:** Cast *Rend / Throw* with a level-2 slot; hit with *Lion's Rend*.
-- **Expected:** weapon damage + 3d8.
-- **Fails if:** + 2d8.
-- **Result:** pass
+- **Expected:** weapon damage + 2d8.
+- **Fails if:** + 1d8 or + 3d8.
+- **Result:** note — Replay: LH87 (+2d8 at slot 2) applied 2026-12-09 (ARC-0040). Before: pass
 
 ### L3.12 · *Maiden's Throw* at slot 2: 6 m and twice the Strength modifier
 - **Rule:** LH78, LH79
 - **Steps:** Cast with a level-2 slot; *Maiden's Throw* until it fails.
 - **Expected:** about 6 m; 4 Bludgeoning (+2 × 2).
 - **Fails if:** 4.5 m, or 2 damage.
+- **Result:** —
+
+### L3.13 · Every paid *Rend* counts 2 towards the Awakening
+- **Rule:** LH §8.1 · SPEC P17 (ARC-0040 F6)
+- **Steps:** At level 3, with 2 Courage, hit with *Lion's Rend* (it pays 2); watch the *Awakening Progress* status. Gain 2 more and pay again.
+- **Expected:** the countdown drops by 2 at each paid *Rend*: 3 → 1 → Tier I awakens (the *8 - Strength: Awakened I* status).
+- **Fails if:** the countdown doesn't move, or moves by 1.
 - **Result:** —
 
 ## Level 4 — the forms, rank 2
@@ -731,10 +738,10 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Fails if:** either happens.
 - **Result:** —
 
-### L9.4 · *Lion's Rend* at slot 5 deals +6d8
+### L9.4 · *Lion's Rend* at slot 5 deals +5d8
 - **Rule:** LH78 (*Rend* at slot 5, +4 dice)
 - **Steps:** Cast *Rend / Throw* with a level-5 slot; hit with *Lion's Rend*.
-- **Expected:** weapon damage + 6d8.
+- **Expected:** weapon damage + 5d8.
 - **Fails if:** fewer dice.
 - **Result:** —
 
@@ -861,14 +868,14 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Fails if:** 2 turns.
 - **Result:** —
 
-## Level 12 — Aspect of Courage
+## Level 12 — The Twelfth Labour
 
 **Setup:** the Lionheart at level 12; the reference fight.
 
 ### L12.1 · Tier III awakens at 8 Courage spent
 - **Rule:** goal_tier3 8
 - **Steps:** Spend 8 Courage in one fight.
-- **Expected:** Tier III *Aspect of Courage* awakens.
+- **Expected:** Tier III *The Twelfth Labour* awakens.
 - **Fails if:** it doesn't.
 - **Result:** —
 
@@ -1014,3 +1021,4 @@ reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08)
 - 2026-12-07 — LH77 moved levels (The Garland I 3→2, forms' dice 3/7→4/8, Roar / Seal 5→6, Fang / Palm 9→10); the appendix stays verbatim, the level-by-level tests of stage 4 follow LH77.
 - 2026-12-07 — LH78 card levels and upcast (Lion +1 die, Maiden more control per slot level): stage 4 adds one upcast test per card.
 - 2026-12-07 — Stage 4 (build kit): status `ready`; 116 level tests and 7 full-run tests (123) written level by level from `SPEC_ARC-0009` and the balance numbers (LH79–LH83), probes P1–P16 marked in their Rule lines; the appendix rows are all covered.
+- 2026-12-09 — ARC-0040 built: F1–F5, F7 fixed in the game, Rend 1d8 and Pounce 1d6 (LH87), Tier III *The Twelfth Labour* (LH88). Replay notes on L1.32, L1.33, L1.35–L1.37, L1.39, L2.1, L2.4, L3.2, L3.3, L3.8, L3.9, L3.11 (old result kept as "Before"); dice updated in L1.33, L1.36, L1.37, L3.9, L3.11, L9.4; L3.13 added (probe P17, F6).

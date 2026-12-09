@@ -1,6 +1,8 @@
 Version 1
 SubGoalCombiner SGC_AND
 INITSECTION
+DB_ARCANA_Lionheart_LastForm((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "");
+NOT DB_ARCANA_Lionheart_LastForm((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "");
 PROC_ARCANA_Lionheart_DrawingSteel_Init();
 
 KBSECTION
@@ -13,8 +15,11 @@ KBSECTION
 // DBs:
 //   DB_ARCANA_Lionheart_Ward(Maiden, Ward)   table: the ward of each Maiden rank; rebuilt by the Init
 //   DB_ARCANA_Lionheart_Form(Status)   table: the six form statuses, removed when the fight ends; rebuilt by the Init
+//   DB_ARCANA_Lionheart_FormSide(Status, Side)   table: the side (LION, MAIDEN) of each form status; rebuilt by the Init
+//   DB_ARCANA_Lionheart_LastForm(Lionheart, Side)   the form entered last while Infinity stands; deleted when Infinity
+//                                                  ends and by the reset
 // Reads: DB_ARCANA_Lionheart_Villain (ARCANA_Lionheart_StandBeforeTheBeast.txt).
-// Hooks: PROC_ARCANA_Lionheart_VillainChanged, PROC_ARCANA_Aspect_Reset.
+// Hooks: PROC_ARCANA_Lionheart_VillainChanged, PROC_ARCANA_Aspect_Reset. Defines: PROC_ARCANA_Lionheart_LastForm.
 
 //REGION Tables
 PROC
@@ -33,6 +38,13 @@ NOT DB_ARCANA_Lionheart_Form(_Status);
 
 PROC
 PROC_ARCANA_Lionheart_DrawingSteel_Init()
+AND
+DB_ARCANA_Lionheart_FormSide(_Status, _Side)
+THEN
+NOT DB_ARCANA_Lionheart_FormSide(_Status, _Side);
+
+PROC
+PROC_ARCANA_Lionheart_DrawingSteel_Init()
 THEN
 DB_ARCANA_Lionheart_Ward("LIONHEART_MAIDEN", "LIONHEART_VILLAIN_WARDED");
 DB_ARCANA_Lionheart_Ward("LIONHEART_MAIDEN_4", "LIONHEART_VILLAIN_WARDED_4");
@@ -43,6 +55,12 @@ DB_ARCANA_Lionheart_Form("LIONHEART_LION_8");
 DB_ARCANA_Lionheart_Form("LIONHEART_MAIDEN");
 DB_ARCANA_Lionheart_Form("LIONHEART_MAIDEN_4");
 DB_ARCANA_Lionheart_Form("LIONHEART_MAIDEN_8");
+DB_ARCANA_Lionheart_FormSide("LIONHEART_LION", "LION");
+DB_ARCANA_Lionheart_FormSide("LIONHEART_LION_4", "LION");
+DB_ARCANA_Lionheart_FormSide("LIONHEART_LION_8", "LION");
+DB_ARCANA_Lionheart_FormSide("LIONHEART_MAIDEN", "MAIDEN");
+DB_ARCANA_Lionheart_FormSide("LIONHEART_MAIDEN_4", "MAIDEN");
+DB_ARCANA_Lionheart_FormSide("LIONHEART_MAIDEN_8", "MAIDEN");
 
 IF
 SavegameLoaded()
@@ -95,6 +113,50 @@ THEN
 ApplyStatus(_New, _Ward, -1.0, 1, _LH);
 //END_REGION
 
+//REGION Infinity ends in the form entered last
+// While Infinity stands both forms are on. The form the Lionheart enters last is remembered, and when Infinity ends
+// the other form goes, every rank (ARC-0040 F7). Infinity applies the Lion, then the Maiden: with no later entry the
+// Maiden stays.
+IF
+StatusApplied((CHARACTER)_LH, (STRING)_Status, _, _)
+AND
+DB_ARCANA_Lionheart_FormSide(_Status, _Side)
+AND
+HasActiveStatus(_LH, "LIONHEART_INFINITY", 1)
+THEN
+PROC_ARCANA_Lionheart_LastForm(_LH, _Side);
+
+PROC
+PROC_ARCANA_Lionheart_LastForm((CHARACTER)_LH, (STRING)_Side)
+AND
+DB_ARCANA_Lionheart_LastForm(_LH, _Old)
+THEN
+NOT DB_ARCANA_Lionheart_LastForm(_LH, _Old);
+
+PROC
+PROC_ARCANA_Lionheart_LastForm((CHARACTER)_LH, (STRING)_Side)
+THEN
+DB_ARCANA_Lionheart_LastForm(_LH, _Side);
+
+IF
+StatusRemoved((CHARACTER)_LH, "LIONHEART_INFINITY", _, _)
+AND
+DB_ARCANA_Lionheart_LastForm(_LH, _Side)
+AND
+DB_ARCANA_Lionheart_FormSide(_Status, _Other)
+AND
+_Other != _Side
+THEN
+RemoveStatus(_LH, _Status, _LH);
+
+IF
+StatusRemoved((CHARACTER)_LH, "LIONHEART_INFINITY", _, _)
+AND
+DB_ARCANA_Lionheart_LastForm(_LH, _Side)
+THEN
+NOT DB_ARCANA_Lionheart_LastForm(_LH, _Side);
+//END_REGION
+
 //REGION Cleanup
 // the Villains still stand here: this goal's reset runs before the Villain goal's
 PROC
@@ -114,6 +176,13 @@ AND
 DB_ARCANA_Lionheart_Form(_Status)
 THEN
 RemoveStatus(_Char, _Status, _Char);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Lionheart_LastForm(_Char, _Side)
+THEN
+NOT DB_ARCANA_Lionheart_LastForm(_Char, _Side);
 //END_REGION
 EXITSECTION
 

@@ -275,13 +275,13 @@
                "title" : "*Lion's Pounce* leaps 9 m to an enemy without opportunity attacks"
             },
             {
-               "expected" : "the first hit deals +2d6; the second attack, and the next turn, deal none.",
+               "expected" : "the first hit deals +1d6; the second attack, and the next turn, deal none.",
                "fails" : "no bonus, or it applies twice.",
                "id" : "L1.33",
                "planb" : "SPEC P9.",
-               "rule" : "LH §6.2, pounce_damage 2d6 · SPEC P9",
+               "rule" : "LH §6.2, pounce_damage 1d6 (LH87) · SPEC P9",
                "steps" : "*Pounce*, then make two weapon attacks that turn (the second needs an extra action or skip it and attack next turn).",
-               "title" : "After *Lion's Pounce*, the next weapon hit deals +2d6, once"
+               "title" : "After *Lion's Pounce*, the next weapon hit deals +1d6, once"
             },
             {
                "expected" : "not available.",
@@ -297,10 +297,10 @@
                "id" : "L1.35",
                "rule" : "LH §6.2, shelter_throw 5 m, shelter_movement 9 m",
                "steps" : "Play *Maiden's Shelter* on an adjacent ally.",
-               "title" : "*Maiden's Shelter* throws an ally 5 m back and gives you 9 m"
+               "title" : "*Maiden's Shelter* throws an ally 5 m away from you and gives you 9 m"
             },
             {
-               "expected" : "weapon damage + 2d8, no Bleeding, Courage still 1.",
+               "expected" : "weapon damage + 1d8, no Bleeding, Courage still 1.",
                "fails" : "Bleeding, or Courage drops.",
                "id" : "L1.36",
                "rule" : "LH §4.3 prices, `SPL_Lionheart_RendThrow`",
@@ -308,7 +308,7 @@
                "title" : "*Lion's Rend* with 1 Courage: no Bleeding, nothing spent"
             },
             {
-               "expected" : "weapon damage + 2d8, *Bleeding* for 2 turns, Courage 0.",
+               "expected" : "weapon damage + 1d8, *Bleeding* for 2 turns, Courage 0.",
                "fails" : "no Bleeding (the rider read Courage after the spend) or Courage isn't spent.",
                "id" : "L1.37",
                "planb" : "SPEC P2.",
@@ -495,12 +495,12 @@
                "title" : "*Infinity* ends after 2 turns, leaving one form"
             },
             {
-               "expected" : "+3d6 on the hit.",
-               "fails" : "+2d6.",
+               "expected" : "+2d6 on the hit.",
+               "fails" : "+1d6 or +3d6.",
                "id" : "L3.9",
                "rule" : "LH78, pounce_damage +1d6 per slot",
                "steps" : "Cast *Pounce / Shelter* with a level-2 slot; *Lion's Pounce*, then hit.",
-               "title" : "*Lion's Pounce* at slot 2: +3d6"
+               "title" : "*Lion's Pounce* at slot 2: +2d6"
             },
             {
                "expected" : "about 6.5 m.",
@@ -511,12 +511,12 @@
                "title" : "*Maiden's Shelter* at slot 2 throws the ally 6.5 m"
             },
             {
-               "expected" : "weapon damage + 3d8.",
-               "fails" : "+ 2d8.",
+               "expected" : "weapon damage + 2d8.",
+               "fails" : "+ 1d8 or + 3d8.",
                "id" : "L3.11",
                "rule" : "LH78, rend_damage +1d8 per slot",
                "steps" : "Cast *Rend / Throw* with a level-2 slot; hit with *Lion's Rend*.",
-               "title" : "*Lion's Rend* at slot 2: +3d8"
+               "title" : "*Lion's Rend* at slot 2: +2d8"
             },
             {
                "expected" : "about 6 m; 4 Bludgeoning (+2 × 2).",
@@ -525,6 +525,14 @@
                "rule" : "LH78, LH79",
                "steps" : "Cast with a level-2 slot; *Maiden's Throw* until it fails.",
                "title" : "*Maiden's Throw* at slot 2: 6 m and twice the Strength modifier"
+            },
+            {
+               "expected" : "the countdown drops by 2 at each paid *Rend*: 3 → 1 → Tier I awakens (the *8 - Strength: Awakened I* status).",
+               "fails" : "the countdown doesn't move, or moves by 1.",
+               "id" : "L3.13",
+               "rule" : "LH §8.1 · SPEC P17 (ARC-0040 F6)",
+               "steps" : "At level 3, with 2 Courage, hit with *Lion's Rend* (it pays 2); watch the *Awakening Progress* status. Gain 2 more and pay again.",
+               "title" : "Every paid *Rend* counts 2 towards the Awakening"
             }
          ]
       },
@@ -835,12 +843,12 @@
                "title" : "An ally downed beyond 9 m changes nothing"
             },
             {
-               "expected" : "weapon damage + 6d8.",
+               "expected" : "weapon damage + 5d8.",
                "fails" : "fewer dice.",
                "id" : "L9.4",
                "rule" : "LH78 (*Rend* at slot 5, +4 dice)",
                "steps" : "Cast *Rend / Throw* with a level-5 slot; hit with *Lion's Rend*.",
-               "title" : "*Lion's Rend* at slot 5 deals +6d8"
+               "title" : "*Lion's Rend* at slot 5 deals +5d8"
             }
          ]
       },
@@ -994,11 +1002,11 @@
       {
          "id" : "L12",
          "level" : 12,
-         "name" : "Level 12 — Aspect of Courage",
+         "name" : "Level 12 — The Twelfth Labour",
          "setup" : "the Lionheart at level 12; the reference fight.",
          "tests" : [
             {
-               "expected" : "Tier III *Aspect of Courage* awakens.",
+               "expected" : "Tier III *The Twelfth Labour* awakens.",
                "fails" : "it doesn't.",
                "id" : "L12.1",
                "rule" : "goal_tier3 8",

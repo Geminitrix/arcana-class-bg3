@@ -1,0 +1,154 @@
+# ARC-0040 (Lionheart fixes): built by make_patch.pl from the game's live entries -- do not edit by hand.
+# Apply: perl stats_add.pl arc0040.patch --apply (game and Toolkit closed), then sort_stats.pl.
+
+@loca LH_UNBOWED_NAME Unbowed
+@loca LH_UNBOWED_DESC In the <LSTag Type="Status" Tooltip="LIONHEART_LION">Lion</LSTag>, you can't be knocked <LSTag Type="Status" Tooltip="PRONE">Prone</LSTag> or shoved.
+@loca LH_MANY_HEADS_NAME Many Heads
+@loca LH_MANY_HEADS_DESC A second <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> is marked by the same rule. Each head gains you Courage on its own, once per turn for each way of gaining it.
+@loca LH_AWAKENED_I_NAME 8 - Strength: Awakened I
+@loca LH_AWAKENED_I_DESC Wear the Hide: When your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> dies, keep all your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> and gain <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> for 1 turn.<br><br>Infinity: Once per fight, stand in both forms at once for 2 turns.
+@loca LH_AWAKENED_II_NAME 8 - Strength: Awakened II
+@loca LH_AWAKENED_II_DESC Wear the Hide: When your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> dies, keep all your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> and gain <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> for 1 turn.<br><br>Infinity: Once per fight, stand in both forms at once for 2 turns.<br><br>Many Heads: A second <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> is marked by the same rule. Each head gains you Courage on its own, once per turn for each way of gaining it.
+@loca LH_AWAKENED_III_NAME 8 - Strength: Awakened III
+@loca LH_AWAKENED_III_DESC Wear the Hide: When your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> dies, keep all your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> and gain <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> for 1 turn.<br><br>Infinity: Once per fight, stand in both forms at once for 2 turns.<br><br>Many Heads: A second <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> is marked by the same rule. Each head gains you Courage on its own, once per turn for each way of gaining it.<br><br>The Twelfth Labour: The first time you would be downed while a <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> stands, you regain all your hit points and your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> fills. Once per fight.<br><br>You can hold up to 7 Courage.
+@loca hbaf3d453gadf6g7be6g0bc7g17a3c85b93a5 Push an adjacent ally [1] away from you, out of harm's way, and gain [2] of movement.
+@loca h5047538eg6e9bg555dgb75fg542ad1e9f727 Spend <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> during a fight to awaken the Aspect of Courage until combat ends. Each goal you reach awakens one more tier.<br><br>Level 3: spend 3 Courage to awaken <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_Infinity">Infinity</LSTag>.<br><br>Level 7: spend 5 Courage to also awaken <LSTag Type="Status" Tooltip="LIONHEART_MANY_HEADS">Many Heads</LSTag>.<br><br>Level 12: spend 8 Courage to also awaken <LSTag Type="Status" Tooltip="LIONHEART_TWELFTH_LABOUR">The Twelfth Labour</LSTag>.<br><br>The <LSTag Type="Status" Tooltip="ASPECT_PROGRESS_STRENGTH">Awakening Progress</LSTag> status shows how much is left to the next tier.
+@loca h839ee227g04bcg4f13g44ddg099f641f4160 Wear the Hide: When your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> dies, keep all your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> and gain <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> for 1 turn.<br><br>Infinity: Once per fight, stand in both forms at once for 2 turns.
+@loca h781fe1e9g8606g87f3g697cg97fb79081570 Many Heads: A second <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> is marked by the same rule. Each head gains you Courage on its own, once per turn for each way of gaining it.
+@loca he7823c1ega3d9g1e87g964agda58f666731b The Twelfth Labour
+@loca h408603f6g7682g8cf0g8aafg9dd56ad778ef The Twelfth Labour: The first time you would be downed while a <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> stands, you regain all your hit points and your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> fills. Once per fight.<br><br>You can hold up to 7 Courage.
+@loca hd16b6d14ge077g654cgc1a6ge36f9586cd5d 8 - Strength
+@loca ha67ea7f8g2f94g361cgf0c1g7a3bc40489ea Awakened as the Aspect of Courage until combat ends.
+@loca h2dc1528bg38bageb01gc21egd31b28efb372 Awakening Progress
+@loca h2a2a2dc1ga474g3119g0d13gfb216d558f46 Awakening Progress
+@loca hc8e10111g25b3ga84agf6ebg3d4354321d7e Awakening Progress
+@loca h719f8e85g45b2gc0c3gaa19g0e706f366782 Awakening Progress
+@loca h4ba66e16g1559gf08bg106cg2c84297ae355 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> spent towards your next Awakening tier.
+@loca ha4bc2bc7gfe28g2050g010bg459bd9b8f982 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> left to spend to awaken <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_Infinity">Infinity</LSTag>.
+@loca h39c87c46gabbbg3051g2baag47bc53300a79 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> left to spend to awaken <LSTag Type="Status" Tooltip="LIONHEART_MANY_HEADS">Many Heads</LSTag>.
+@loca h0dadc567g1cbag9137g404ag09168b198901 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> left to spend to awaken <LSTag Type="Status" Tooltip="LIONHEART_TWELFTH_LABOUR">The Twelfth Labour</LSTag>.
+
+@file Spell_Target
+@section Target_LIONHEART SPELLS
+
+new entry "Target_Arcana_Inner_Spell_TurnTheBlow"
+type "SpellData"
+data "SpellType" "Target"
+data "Level" "0"
+data "SpellSchool" "Evocation"
+data "TargetRadius" "3"
+data "TargetConditions" "Character() and not Self() and not Dead()"
+data "SpellProperties" "Force(1.5,OriginToEntity,Aggressive)"
+data "Icon" "Action_Shove"
+data "DisplayName" "h359bcba9gb88fgda39gc7c0g9d691fe80a28;1"
+data "Description" "h12411716g5ad0gd0c6g8c24gb83751e89df9;1"
+data "DescriptionParams" "Distance(1.5)"
+data "CastTextEvent" "Cast"
+data "SpellAnimation" "0319ca29-4024-4649-9278-3c1f20c5f023,,;a71e11ca-95ab-463d-a4bf-fe8094126b61,,;352c3a89-f99c-4472-8424-58c0ffb15e55,,;a57fc614-ed20-4574-936b-bdcc6cebd36a,,;b24b3f23-6d3a-43ce-ae3a-abfb44d26082,,;200ab854-a989-4a6a-8ac9-4b20aecaccda,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,,"
+data "SpellAnimationIntentType" "Aggressive"
+data "SpellFlags" "IsMelee;IsHarmful"
+data "HitAnimationType" "PhysicalDirect"
+
+@file Status_BOOST
+@section LIONHEART STATUS
+
+new entry "LIONHEART_UNBOWED"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{LH_UNBOWED_NAME}}"
+data "Description" "{{LH_UNBOWED_DESC}}"
+data "StackId" "LIONHEART_UNBOWED"
+data "StackType" "Overwrite"
+data "Boosts" "StatusImmunity(SG_Prone);Tag(CANT_SHOVE_THROW)"
+data "StatusPropertyFlags" "IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "LIONHEART_MANY_HEADS"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{LH_MANY_HEADS_NAME}}"
+data "Description" "{{LH_MANY_HEADS_DESC}}"
+data "StackId" "LIONHEART_MANY_HEADS"
+data "StackType" "Overwrite"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+
+
+# F1, damage: Lion's Pounce leaps without opportunity attacks; +1d6 (+1d6 per slot level above 1)
+@file Spell_Projectile
+@set Projectile_Arcana_Created_Spell_PounceShelter_Pounce SpellFlags IsJump;IgnoreVisionBlock;IsHarmful;IgnoreAoO
+@set Projectile_Arcana_Created_Spell_PounceShelter_Pounce DescriptionParams 1d6
+@set Projectile_Arcana_Created_Spell_PounceShelter_Pounce_2 DescriptionParams 2d6
+@set Projectile_Arcana_Created_Spell_PounceShelter_Pounce_3 DescriptionParams 3d6
+@set Projectile_Arcana_Created_Spell_PounceShelter_Pounce_4 DescriptionParams 4d6
+@set Projectile_Arcana_Created_Spell_PounceShelter_Pounce_5 DescriptionParams 5d6
+@set Projectile_Arcana_Created_Spell_PounceShelter_Pounce_6 DescriptionParams 6d6
+@file Status_BOOST
+@set LIONHEART_POUNCE Boosts IF(IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(1d6)
+@set LIONHEART_POUNCE DescriptionParams 1d6
+@set LIONHEART_POUNCE_2 Boosts IF(IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(2d6)
+@set LIONHEART_POUNCE_2 DescriptionParams 2d6
+@set LIONHEART_POUNCE_3 Boosts IF(IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(3d6)
+@set LIONHEART_POUNCE_3 DescriptionParams 3d6
+@set LIONHEART_POUNCE_4 Boosts IF(IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(4d6)
+@set LIONHEART_POUNCE_4 DescriptionParams 4d6
+@set LIONHEART_POUNCE_5 Boosts IF(IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(5d6)
+@set LIONHEART_POUNCE_5 DescriptionParams 5d6
+@set LIONHEART_POUNCE_6 Boosts IF(IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(6d6)
+@set LIONHEART_POUNCE_6 DescriptionParams 6d6
+
+# damage: Lion's Rend
+@file Spell_Target
+@set Target_Arcana_Created_Spell_RendThrow_Rend SpellSuccess DealDamage(MainMeleeWeapon+1d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)
+@set Target_Arcana_Created_Spell_RendThrow_Rend TooltipDamageList DealDamage(MainMeleeWeapon+1d8, MainMeleeWeaponDamageType)
+@set Target_Arcana_Created_Spell_RendThrow_Rend_2 SpellSuccess DealDamage(MainMeleeWeapon+2d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)
+@set Target_Arcana_Created_Spell_RendThrow_Rend_2 TooltipDamageList DealDamage(MainMeleeWeapon+2d8, MainMeleeWeaponDamageType)
+@set Target_Arcana_Created_Spell_RendThrow_Rend_3 SpellSuccess DealDamage(MainMeleeWeapon+3d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)
+@set Target_Arcana_Created_Spell_RendThrow_Rend_3 TooltipDamageList DealDamage(MainMeleeWeapon+3d8, MainMeleeWeaponDamageType)
+@set Target_Arcana_Created_Spell_RendThrow_Rend_4 SpellSuccess DealDamage(MainMeleeWeapon+4d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)
+@set Target_Arcana_Created_Spell_RendThrow_Rend_4 TooltipDamageList DealDamage(MainMeleeWeapon+4d8, MainMeleeWeaponDamageType)
+@set Target_Arcana_Created_Spell_RendThrow_Rend_5 SpellSuccess DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)
+@set Target_Arcana_Created_Spell_RendThrow_Rend_5 TooltipDamageList DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType)
+@set Target_Arcana_Created_Spell_RendThrow_Rend_6 SpellSuccess DealDamage(MainMeleeWeapon+6d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)
+@set Target_Arcana_Created_Spell_RendThrow_Rend_6 TooltipDamageList DealDamage(MainMeleeWeapon+6d8, MainMeleeWeaponDamageType)
+
+# F2: the vanilla size test
+@set Target_Arcana_Created_Spell_RendThrow_Throw TargetConditions Character() and not Self() and not Dead() and TargetSizeEqualOrSmaller(Size.Large) and CanShoveWeight() and IsMovable() and not Tagged('CANT_SHOVE_THROW') and not HasPassive('ARCANA_IS_CARD', context.Source)
+
+# F4: Unbowed is LIONHEART_UNBOWED, given by the Lion with The Garland I, taken by the Maiden
+@file Passive
+@set Arcana_Passive_TheGarland_I Boosts UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_TurnTheBlow)
+@file Status_BOOST
+@set LIONHEART_LION OnApplyFunctors IF(HasPassive('Arcana_Passive_TheGarland_I')):ApplyStatus(LIONHEART_UNBOWED,100,-1);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN_4);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN_8)
+@set LIONHEART_LION OnRemoveFunctors IF(not HasAnyStatus({'LIONHEART_LION','LIONHEART_LION_4','LIONHEART_LION_8'})):RemoveStatus(LIONHEART_UNBOWED)
+@set LIONHEART_LION_4 OnApplyFunctors IF(HasPassive('Arcana_Passive_TheGarland_I')):ApplyStatus(LIONHEART_UNBOWED,100,-1);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN_4);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN_8)
+@set LIONHEART_LION_4 OnRemoveFunctors IF(not HasAnyStatus({'LIONHEART_LION','LIONHEART_LION_4','LIONHEART_LION_8'})):RemoveStatus(LIONHEART_UNBOWED)
+@set LIONHEART_LION_8 OnApplyFunctors IF(HasPassive('Arcana_Passive_TheGarland_I')):ApplyStatus(LIONHEART_UNBOWED,100,-1);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN_4);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN_8)
+@set LIONHEART_LION_8 OnRemoveFunctors IF(not HasAnyStatus({'LIONHEART_LION','LIONHEART_LION_4','LIONHEART_LION_8'})):RemoveStatus(LIONHEART_UNBOWED)
+@set LIONHEART_MAIDEN OnApplyFunctors IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_LION);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_LION_4);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_LION_8);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_UNBOWED)
+@set LIONHEART_MAIDEN_4 OnApplyFunctors IF(HasPassive('Arcana_Passive_TheGarland_II')):ApplyStatus(LIONHEART_GARLAND_AURA,100,-1);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_LION);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_LION_4);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_LION_8);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_UNBOWED)
+@set LIONHEART_MAIDEN_8 OnApplyFunctors IF(HasPassive('Arcana_Passive_TheGarland_II')):ApplyStatus(LIONHEART_GARLAND_AURA,100,-1);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_LION);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_LION_4);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_LION_8);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_UNBOWED)
+
+# Awakening on the Windborn model: icons, tier statuses with their own texts
+@set ASPECT_AWAKENED_STRENGTH Icon Action_Mag_SpellSlotRestoration
+@set ASPECT_PROGRESS_STRENGTH Icon Action_Mag_SpellSlotRestoration
+@set ASPECT_PROGRESS_STRENGTH_I Icon Action_Mag_SpellSlotRestoration
+@set ASPECT_PROGRESS_STRENGTH_II Icon Action_Mag_SpellSlotRestoration
+@set ASPECT_PROGRESS_STRENGTH_III Icon Action_Mag_SpellSlotRestoration
+@set ASPECT_AWAKENED_STRENGTH_I Icon Action_Mag_SpellSlotRestoration_1
+@set ASPECT_AWAKENED_STRENGTH_I DisplayName {{LH_AWAKENED_I_NAME}}
+@set ASPECT_AWAKENED_STRENGTH_I Description {{LH_AWAKENED_I_DESC}}
+@set ASPECT_AWAKENED_STRENGTH_II Icon Action_Mag_SpellSlotRestoration_2
+@set ASPECT_AWAKENED_STRENGTH_II DisplayName {{LH_AWAKENED_II_NAME}}
+@set ASPECT_AWAKENED_STRENGTH_II Description {{LH_AWAKENED_II_DESC}}
+@set ASPECT_AWAKENED_STRENGTH_III Icon Action_Mag_SpellSlotRestoration_3
+@set ASPECT_AWAKENED_STRENGTH_III DisplayName {{LH_AWAKENED_III_NAME}}
+@set ASPECT_AWAKENED_STRENGTH_III Description {{LH_AWAKENED_III_DESC}}
+@file Passive
+@set Arcana_Passive_Aspect_Strength_Awakening Icon Action_Mag_SpellSlotRestoration
+@set Arcana_Passive_Aspect_Strength_I Icon Action_Mag_SpellSlotRestoration_1
+@set Arcana_Passive_Aspect_Strength_II Icon Action_Mag_SpellSlotRestoration_2
+@set Arcana_Passive_Aspect_Strength_III Icon Action_Mag_SpellSlotRestoration_3
+
+# F5: Turn the Blow casts Target_Arcana_Inner_Spell_TurnTheBlow at the attacker (vanilla Riposte's UseSpell(SWAP,...))
+@file Interrupt
+@set Interrupt_Arcana_Inner_Reaction_TurnTheBlow Properties UseSpell(SWAP,Target_Arcana_Inner_Spell_TurnTheBlow,true,true,true)

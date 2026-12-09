@@ -10,6 +10,16 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="f3a6b385-6976-43ce-89ea-5d8de09b827a" />
+        <field name="Name" type="NameTableFieldDefinition" value="DEBUG_Grease" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="54ad03cd-561c-4a54-917f-d5293a5d63d9" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h8dd83e6dg93e5g4a8ag414bgcc62b6998daa" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h037468e6ga00bg99c3g9fdag1b11023f12f0" version="1" />
+        <field name="UseCosts" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="437c34df-3066-49b8-ae10-03c8d77d3e11" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG_IncreaseHP" />
         <field name="Level" type="IntegerTableFieldDefinition" value="0" />
@@ -5463,7 +5473,7 @@
         <field name="SpellProperties" type="StringTableFieldDefinition" value="IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_HoldPerson" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h81922db1gebc8g3780g51cagd2d85402857d" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hde5a3514g754fg2f60g5578g9bdcf3382d2f" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hde5a3514g754fg2f60g5578g9bdcf3382d2f" version="2" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(StrengthModifier,Bludgeoning)" />
         <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="Strength" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(LIONHEART_GRIPPED,100,1)" />
@@ -5491,6 +5501,26 @@
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1" />
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="8b8bb757-21ce-4e02-a2f3-97d55cf2f90b,,;6606c30b-be1c-4f17-ae6b-1a591c80b18c,366693ee-d97f-4294-a4dd-a2145ddc4e6a,9f2d32b9-529a-4b75-b3df-6e1ae1395280;f4ac302b-1569-404f-bd52-1fe443e265df,479ee5da-2967-41e1-b7d1-a94e864a5f25,79323098-edb3-4993-ba50-9b5f705e9878;e8a5c57f-855b-4227-acaa-11e8ce8d7d64,b5cb923d-0c08-4c20-89a9-44b9bf98c6cb,6282d127-0c06-4365-9d53-6f32ef350127;7bb52cd4-0b1c-4926-9165-fa92b75876a3,,;2b81c18b-9698-4262-a623-932c2bb1296d,ecbf9949-3b33-432c-b735-e47aaed0924a,e71a7c08-fdc1-4a0b-9a90-1c793c58553c;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,," />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsAttack;IsMelee;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="05898c52-558c-6549-50c9-585976dd814c" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_TurnTheBlow" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="0" />
+        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Evocation" enumeration_type_name="SpellSchool" version="1" />
+        <field name="TargetRadius" type="StringTableFieldDefinition" value="3" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead()" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(1.5,OriginToEntity,Aggressive)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h359bcba9gb88fgda39gc7c0g9d691fe80a28" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h12411716g5ad0gd0c6g8c24gb83751e89df9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(1.5)" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="0319ca29-4024-4649-9278-3c1f20c5f023,,;a71e11ca-95ab-463d-a4bf-fe8094126b61,,;352c3a89-f99c-4472-8424-58c0ffb15e55,,;a57fc614-ed20-4574-936b-bdcc6cebd36a,,;b24b3f23-6d3a-43ce-ae3a-abfb44d26082,,;200ab854-a989-4a6a-8ac9-4b20aecaccda,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
+        <field name="AnimationIntentType" type="EnumerationTableFieldDefinition" value="Aggressive" enumeration_type_name="SpellAnimationIntentType" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsMelee;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="PhysicalDirect" enumeration_type_name="HitAnimationType" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -5580,7 +5610,7 @@
         <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(5,OriginToEntity,Friendly);RestoreResource(SELF,Movement,9,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7fa81befgfc40g4a7age923gc2a6caf3c97a" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hbaf3d453gadf6g7be6g0bc7g17a3c85b93a5" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hbaf3d453gadf6g7be6g0bc7g17a3c85b93a5" version="2" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(5);Distance(9)" />
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="0319ca29-4024-4649-9278-3c1f20c5f023,,;a71e11ca-95ab-463d-a4bf-fe8094126b61,,;352c3a89-f99c-4472-8424-58c0ffb15e55,,;a57fc614-ed20-4574-936b-bdcc6cebd36a,,;b24b3f23-6d3a-43ce-ae3a-abfb44d26082,,;200ab854-a989-4a6a-8ac9-4b20aecaccda,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;IsMelee" enumeration_type_name="SpellFlagList" version="1" />
@@ -5734,7 +5764,7 @@
         <field name="Using" type="BaseClassTableFieldDefinition" value="0d58c70e-e68b-564a-a8ed-e0c4034e0e6b" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_RendThrow" />
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and SizeEqualOrSmaller(Size.Large) and not Tagged('CANT_SHOVE_THROW') and not HasPassive('ARCANA_IS_CARD', context.Source)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and TargetSizeEqualOrSmaller(Size.Large) and CanShoveWeight() and IsMovable() and not Tagged('CANT_SHOVE_THROW') and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="SpellRoll" type="StringTableFieldDefinition" value="not SavingThrow(Ability.Strength, SourceSpellDC())" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(StrengthModifier,Bludgeoning,Magical);IF(not HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):Force(4.5,OriginToEntity,Aggressive);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):Force(7.5,OriginToEntity,Aggressive);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):DealDamage(2d4,Bludgeoning);ApplyStatus(PRONE,100,1);ApplyStatus(LIONHEART_THROWN_TECH,100,1)" />
         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier)/2,Bludgeoning,Magical)" />
@@ -5834,12 +5864,12 @@
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:1" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="SpellRoll" type="StringTableFieldDefinition" value="Attack(AttackType.MeleeWeaponAttack)" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+2d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+1d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_2_TECH,100,0)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_PushingAttack_Melee" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h89ae7b44gf454g468eg594ag46b302e2635a" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf0855960ge38cg92b6g4382g8d349627fc59" version="1" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+2d8, MainMeleeWeaponDamageType)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+1d8, MainMeleeWeaponDamageType)" />
         <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="MeleeWeaponAttack" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(BLEEDING,100,2)" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
@@ -5856,8 +5886,8 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_RendThrow_Rend" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="2" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:2" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+3d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+3d8, MainMeleeWeaponDamageType)" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+2d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+2d8, MainMeleeWeaponDamageType)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -5869,8 +5899,8 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_RendThrow_Rend" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+4d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+4d8, MainMeleeWeaponDamageType)" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+3d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+3d8, MainMeleeWeaponDamageType)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -5882,8 +5912,8 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_RendThrow_Rend" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType)" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+4d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+4d8, MainMeleeWeaponDamageType)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -5895,8 +5925,8 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_RendThrow_Rend" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+6d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+6d8, MainMeleeWeaponDamageType)" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -5908,8 +5938,8 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_RendThrow_Rend" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+7d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+7d8, MainMeleeWeaponDamageType)" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+6d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+6d8, MainMeleeWeaponDamageType)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -6224,6 +6254,5 @@
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsAttack;IsMelee;IsHarmful;IsSpell" enumeration_type_name="SpellFlagList" version="1" />
         <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
       </fields>
-    </stat_object>
-  </stat_objects>
+    </stat_object></stat_objects>
 </stats>

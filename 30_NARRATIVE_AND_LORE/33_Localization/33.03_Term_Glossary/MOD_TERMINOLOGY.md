@@ -1,6 +1,6 @@
 ---
 title: Mod Terminology
-reviewed: 2026-12-07 ARC-0009 — LH77 (Lionheart level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change
+reviewed: 2026-12-07 ARC-0009 — LH77 (Lionheart level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change; 2026-12-09 ARC-0040 — LH88 (Tier III The Twelfth Labour): the tier names row
 tags:
   - arcana/localization
 ---
@@ -191,7 +191,7 @@ container with three children (Stars · Sun · Moon): translate the container an
 | Lion · Maiden | The two forms; card sides are *Lion's X* / *Maiden's X* | — |
 | Claw / Grip, Pounce / Shelter, Rend / Throw, Roar / Seal, Fang / Palm, Strangle the Lion, Lion's Judgement, Infinity | The cards | — |
 | Stand Before the Beast, Drawing Steel, The Garland I / II, Second Edge, The Ordeal, Turn the Blow | Passives and the reaction | — |
-| The Nemean Lion (*Wear the Hide*) · The Hydra (*Many Heads*) · Aspect of Courage (*The Twelfth Labour*) | Awakening tiers I · II · III | — |
+| Wear the Hide · Many Heads · The Twelfth Labour | Awakening tiers I · II · III, each named after its effect (LH88, ARC-0040) | The Nemean Lion · The Hydra · Aspect of Courage (the earlier tier names; *Aspect of Courage* stays the Aspect's name) |
 | The Lionheart | The subclass | Titan (internal name until ARC-0038) |
 
 ## Known unresolved terminology issue

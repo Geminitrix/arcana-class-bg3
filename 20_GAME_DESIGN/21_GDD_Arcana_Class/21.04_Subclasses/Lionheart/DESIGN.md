@@ -399,7 +399,7 @@ Awakening; spending it on the way speeds it — the tension is deliberate.
 |---|---|---|---|
 | I | 3 | **The Nemean Lion** | Heracles' first Labour |
 | II | 7 | **The Hydra** | the many-headed beast |
-| III | 12 | **Aspect of Courage** | the twelfth Labour |
+| III | 12 | **The Twelfth Labour** | the twelfth Labour (LH88) |
 
 ### 8.2 Tier I — The Nemean Lion: *Wear the Hide*
 
@@ -414,7 +414,7 @@ head follows *One Labour at a Time* on its own (a fallen head is replaced by the
 receive the forms' effects. *Strangle the Lion* still takes one target. **Cap:** each Villain gives Courage at most
 **once per trigger** (approach, threat) **per turn**.
 
-### 8.4 Tier III — Aspect of Courage: *The Twelfth Labour*
+### 8.4 Tier III — *The Twelfth Labour*
 
 **Once per combat**, when the Lionheart would drop to **0 HP while a Villain still stands**, they rise instead —
 with **HP and Courage at their maximum**. Heracles' last Labour, down to Hades and back; the thread that doesn't end.
@@ -441,7 +441,7 @@ Veilwalker (DV35) took: a rank upgrades what the player already uses, so it adds
 | **9** | ***The Ordeal*** | "I answer a fallen ally" | 1 |
 | **10** | *Fang / Palm* | "I hunt the prey or take its claws" | 1 |
 | **11** | ***Lion's Judgement*** (capstone) | "I bring the beast down" | 1 |
-| **12** | Tier III ***Aspect of Courage*** (*The Twelfth Labour*) · Courage cap 7 | "I refuse to fall" | 1 + growth |
+| **12** | Tier III ***The Twelfth Labour*** · Courage cap 7 | "I refuse to fall" | 1 + growth |
 | 13–20 | Reserved, like the rest of the class | | |
 
 **The journey:** learn the duel (1–3): find the Villain, stand in its reach, choose a hand each turn; level 2 gives
@@ -493,7 +493,7 @@ in `32.01/Lionheart.md` (LH74).
 - **Names:** cantrip *Claw / Grip* (*Lion's Claw*, *Maiden's Grip*); *Pounce / Shelter*; *Rend / Throw*; *Roar /
   Seal*; *Fang / Palm*; *Strangle the Lion*; *Lion's Judgement*; *Infinity*; passives *Stand Before the Beast*,
   *Drawing Steel*, *The Garland I / II*, *Second Edge*, *The Ordeal*; tiers *The Nemean Lion* (*Wear the Hide*),
-  *The Hydra* (*Many Heads*), *Aspect of Courage* (*The Twelfth Labour*); statuses **Villain**, **Courage**,
+  *The Hydra* (*Many Heads*), *The Twelfth Labour*; statuses **Villain**, **Courage**,
   **Lion**, **Maiden**.
 - Card sides are written *Lion's X* / *Maiden's X*; tooltips of each side name the form it enters.
 - Final polish after every subclass's rework (ARC-0006).

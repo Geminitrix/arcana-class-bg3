@@ -21,7 +21,14 @@ none('progress statuses share the Aspect\'s StackId, so the next tier replaces t
     grep { block($p, "ASPECT_PROGRESS_${a}_$_") !~ /^data "StackId" "ASPECT_PROGRESS_$a"$/m } qw(I II III) } @Awake::ORDER);
 none('progress statuses: a frozen number, shown, gone with the combat', grep { my $b = block($p, $_);
     $b !~ /"StatusPropertyFlags" "FreezeDuration;IgnoreResting;ForceOverhead"/ || $b !~ /"RemoveEvents" "OnCombatEnded"/ || $b !~ /"StackType" "Overwrite"/ } @ids);
-none('named Awakening', grep { ($lt{"AW_${_}_NAME"} // '') ne 'Awakening' } @ids);
+my %is_model = map { $_ => 1 } grep { $Awake::A{$_}{model} } @Awake::ORDER;
+none('named Awakening (Awakening Progress on the Windborn model)', grep { my ($a) = /^ASPECT_PROGRESS_(\w+?)_I+$/;
+    ($lt{"AW_${_}_NAME"} // '') ne ($is_model{$a} ? 'Awakening Progress' : 'Awakening') } @ids);
+# ARC-0040: the Lionheart on the Windborn model
+is($Awake::A{STRENGTH}{tiers}[2], 'The Twelfth Labour', 'Strength: Tier III is The Twelfth Labour');
+is($lt{AW_ASPECT_PROGRESS_STRENGTH_III_DESC}, '<LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> left to spend to awaken <LSTag Type="Status" Tooltip="LIONHEART_TWELFTH_LABOUR">The Twelfth Labour</LSTag>.', 'Strength: the progress text opens the tier status');
+unlike($p, qr/^\@loca \S+ Spend .*Courage.* during a fight/m, 'Strength: its Awakening passive belongs to gen_lionheart (not in this patch)');
+like(block($p, 'ASPECT_PROGRESS_STRENGTH_I'), qr/^data "Icon" "Action_Mag_SpellSlotRestoration"$/m, 'Strength: the Awakening icon');
 is($lt{AW_ASPECT_PROGRESS_TEMPERANCE_I_DESC}, 'Reactions left to cause to awaken Resonance.', 'text: what is left and the next tier');
 is($lt{AW_ASPECT_PROGRESS_STAR_II_DESC}, 'Hit points left to heal to awaken Sunrise.', 'text: Star in hit points');
 is($lt{AW_ASPECT_PROGRESS_DEATH_III_DESC}, 'Hit points left to lose to awaken the Aspect of Sorrow.', 'text: Death in hit points');
@@ -30,7 +37,7 @@ none('progress texts are one line, ASCII', grep { $lt{$_} =~ /<br>|[^\x00-\x7F]/
 
 # the five Awakening passives, one shape
 my %pt = Awake::passive_texts();
-for my $a (@Awake::ORDER) {
+for my $a (grep { !$is_model{$_} } @Awake::ORDER) {
     my $t = $pt{$a};
     like($t, qr/during a fight to awaken the Aspect of \w+ until combat ends\./, "$a: what you do, then the Aspect");
     like($t, qr/Each goal you reach awakens one more tier\.<br><br>Level 3: [^<]+<LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_\w+_I">[^<]+<\/LSTag>\.<br><br>Level 7: [^<]+ to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_\w+_II">[^<]+<\/LSTag>\.<br><br>Level 12: [^<]+ to awaken as the <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_\w+_III">Aspect of \w+<\/LSTag>\./, "$a: one line per tier");

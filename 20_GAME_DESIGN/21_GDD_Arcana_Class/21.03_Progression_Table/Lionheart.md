@@ -24,7 +24,7 @@ sheets: `23.02_Spell_Sheets/Lionheart/`.
 | **9** | The Ordeal (a downed ally's killer becomes the Villain, Courage fills) | — | Answers a fallen ally |
 | **10** | — | Fang / Palm | Hunts the prey: the bleeding becomes a wound, the tendon is cut |
 | **11** | — | Lion's Judgement (capstone, execute) | Brings the beast down |
-| **12** | Courage cap 7 · Tier III Aspect of Courage (The Twelfth Labour) | — | Refuses to fall |
+| **12** | Courage cap 7 · Tier III The Twelfth Labour | — | Refuses to fall |
 | 13–20 | Reserved (expansion module, `21.07`) | | |
 
 Card levels (LH78): Pounce / Shelter 1, Rend / Throw 1, Strangle the Lion 3, Roar / Seal 3, Fang / Palm 5, Lion's Judgement 6.

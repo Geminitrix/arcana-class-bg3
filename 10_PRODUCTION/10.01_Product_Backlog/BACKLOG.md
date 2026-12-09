@@ -1,10 +1,10 @@
 # Backlog
 
-*Generated 2026-12-08 by `82_Automation/update_board.pl` — do not edit; change the tickets.*
+*Generated 2026-12-09 by `82_Automation/update_board.pl` — do not edit; change the tickets.*
 
 | Ticket | Title | Type | Owner | Priority | Value/Effort | Status | Impl. | Sprint |
 |---|---|---|---|---|---|---|---|---|
-| [ARC-0040](stories/ARC-0040_Lionheart_Playtest_Fixes.md) | "Lionheart fixes: the first playtest (levels 1-3), lower Rend and Pounce damage, Awakening on the Windborn model" | bug | Mod Engineer | must | 5/3 | ready | claude | S01 |
+| [ARC-0040](stories/ARC-0040_Lionheart_Playtest_Fixes.md) | "Lionheart fixes: the first playtest (levels 1-3), lower Rend and Pounce damage, Awakening on the Windborn model" | bug | Mod Engineer | must | 5/3 | in_qa | claude | S01 |
 | [ARC-0009](stories/ARC-0009_Lionheart_Design_Create.md) | Create the Lionheart (was the Titan) to the subclass standard (design) | design | Lead Class Designer | must | 5/4 | in_review | claude | S01 |
 | [ARC-0020](stories/ARC-0020_Deceiver_Refining_Build.md) | "Deceiver refining build: the game plays DV18–DV31" | rework | Mod Engineer | must | 5/4 | in_qa | owner |  |
 | [ARC-0025](stories/ARC-0025_Starchild_Refining_Build.md) | "Starchild refining build: the game plays SC0–SC32" | rework | Mod Engineer | must | 5/5 | ready | owner |  |

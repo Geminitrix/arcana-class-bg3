@@ -11,11 +11,14 @@ KBSECTION
 // DBs:
 //   DB_ARCANA_Lionheart_Judging(Lionheart, Target)   a Judgement cast this turn; deleted at the kill, at the
 //                                                  Lionheart's turn end, and by the reset
+// Reads: DB_ARCANA_CardFamily (ARCANA_CardFamilies.txt): every upcast variant of the card counts.
 // Hooks: PROC_ARCANA_Aspect_Reset.
 
 //REGION The stride after a kill
 IF
-UsingSpellOnTarget((CHARACTER)_LH, (CHARACTER)_Target, "Target_Arcana_Drawn_Spell_LionsJudgement", _, _, _)
+UsingSpellOnTarget((CHARACTER)_LH, (CHARACTER)_Target, _Spell, _, _, _)
+AND
+DB_ARCANA_CardFamily(_Spell, "Target_Arcana_Drawn_Spell_LionsJudgement")
 THEN
 DB_ARCANA_Lionheart_Judging(_LH, _Target);
 

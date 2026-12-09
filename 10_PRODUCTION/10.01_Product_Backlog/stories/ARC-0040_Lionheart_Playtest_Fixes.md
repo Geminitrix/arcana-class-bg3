@@ -4,7 +4,7 @@ title: "Lionheart fixes: the first playtest (levels 1-3), lower Rend and Pounce 
 type: bug
 epic: EPIC_Rework_Subclasses
 subclass: lionheart
-status: ready
+status: in_qa
 owner: Mod Engineer
 implementation: claude
 priority: must
@@ -87,13 +87,26 @@ new numbers and the reason.
 ## Acceptance criteria
 
 - [ ] F1–F8 fixed in the game files; the replayed tests pass on Arcana Test Guides
-- [ ] Rend and Pounce at the values the Owner approves, in the game, 25.01 and 22.05
-- [ ] The Awakening matches §7.1: icons, named statuses, LSTags, the tier texts, the Tier III name
+- [x] Rend and Pounce at the values the Owner approves, in the game, 25.01 and 22.05
+- [x] The Awakening matches §7.1: icons, named statuses, LSTags, the tier texts, the Tier III name
 - [ ] `check_cards`, `check_castable`, `check_osiris` OK; Story compiles with 0 errors; Toolkit entry counts unchanged except for the new entries
-- [ ] Docs propagated; `check_propagation` OK
+- [x] Docs propagated; `check_propagation` OK
 
 ## Log
 
 - 2026-12-08 — Created (Owner: "create a ticket to fix everything and other possible bugs of the subclass"). Test
   Guides synced: QA_ARC-0009 has 47 done, 7 failed, 69 left. Causes found in the game files (F1–F8), with vanilla
   Stats extracted to check them. F6 is not confirmed yet (probe P17).
+- 2026-12-09 — Built (Owner: `[fechado] ARC-0040`; the proposals approved: Rend 1d8, Pounce 1d6, Tier III
+  *The Twelfth Labour*, `Target_Arcana_Inner_Spell_TurnTheBlow`; decisions LH87–LH91). `55/_wip/Lionheart/arc0040/`
+  (`make_patch.pl` builds the patch from the live entries and stops if a value isn't the expected one) applied with
+  `stats_add.pl`, then `sort_stats.pl`: 3 new entries (the inner spell, `LIONHEART_UNBOWED`, `LIONHEART_MANY_HEADS`),
+  61 fields, 26 texts; entry counts +1 Spell_Target and +2 Status_BOOST on both sides, nothing lost. F1–F5 in Stats,
+  F7 and F8 in Osiris (`ARCANA_Lionheart_DrawingSteel`, `_LionsJudgement`); F6 waits for probe P17 (QA L3.13).
+  `gen_lionheart.pl` and `gen_awakening_progress.pl` (+ its test, 50/50) carry the same changes; the generator's output
+  matches the game except 9 differences that predate this ticket (the Throw's landing spells `_Landing`, LH86, are
+  not in the game; `AnimationIntentType` on Pounce and Roar; the Grip text). `check_cards`, `check_castable`,
+  `check_osiris` (40 goals, 0 errors) OK; the one `check_cards` problem left is the Veilwalker's Splinter. Docs:
+  DECISIONS, 25.01, 22.05, SPEC (P17 added), DESIGN, 21.03, 05.02, 23.02, 33.03; `check_propagation` 0 pending for the
+  Lionheart. QA_ARC-0009: replay notes on 13 tests (the old result kept as "Before", also on the page), dice updated,
+  L3.13 added. Status `in_qa`: the Owner reloads the Toolkit, compiles the Story and replays.

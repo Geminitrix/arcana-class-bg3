@@ -20,7 +20,7 @@ arithmetic, to confirm in playtest (report §9). Currency: `22.06/Arcana_Power_B
 | Maiden: AC 10 + DEX + STR unarmoured, +1 / +1 / +2 in light armour; −1d4 → 1d8 on the Villain | ✅ balanced | Matches the Barbarian's formula; the penalty ≈ 0.15–0.25A a turn |
 | Maiden damage (STR × slot level; *Grip* ×1 / 2 / 3) | ✅ balanced (LH79) | *Grip* 0.74–1.0A; *Seal* R 1.0; *Palm* R 1.0 (LH80) |
 | *Throw* | ⚠️ situational | R 0.4 at slot 1 → 0.8 at slot 6; its value is BG3's chasms and surfaces, and the second creature (LH80) |
-| *Pounce* +2d6, *Rend* +2d8, *Fang* +8d8 | ✅ balanced · ⚠️ *Pounce* slightly weak | R ≈ 0.7 / 0.95 / 0.88 |
+| *Pounce* +1d6, *Rend* +1d8, *Fang* +8d8 (+1 die per slot level above the card's) | ✅ lowered in ARC-0040 (LH87): the playtest found *Rend* and *Pounce* too strong early (≈ 25 damage on one target at level 1, against 11-HP enemies) | level 1: *Rend* 9 → 4.5, *Pounce* 7 → 3.5 extra; slot 6: 31.5 → 27 and 24.5 → 21; *Fang* R ≈ 0.88 |
 | *Roar* (6 m, 2d4 Thunder, Frightened 2 turns) | ✅ balanced | R 1.0 with ≈ 2.5 enemies |
 | *Second Edge* (Extra Attack for 1 Courage) | ✅ balanced | ≈ 80 % of Lion turns from turn 2 |
 | *Strangle the Lion* (no save, Restrained 2 turns, 2d8 + 1d8 per Courage) | ✅ balanced (LH81) | R 1.04; 0.95 at level 12 with 7 Courage |

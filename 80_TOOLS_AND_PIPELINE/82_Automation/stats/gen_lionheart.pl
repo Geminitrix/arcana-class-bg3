@@ -125,7 +125,9 @@ for my $r (0 .. 2) {
         DescriptionParams => "$DIE[$r];$RED[$r]", Icon => 'Action_Barbarian_Rage',
         StackId => 'LIONHEART_LION', StackType => 'Overwrite', StackPriority => $r + 1,
         Boosts => "IF(HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage($DIE[$r]);IF(IsWeaponAttack()):DamageReduction(All,Flat,$RED[$r])",
-        OnApplyFunctors => join(';', map { "${not_inf}RemoveStatus($_)" } @MAIDEN),
+        OnApplyFunctors => "IF(HasPassive('Arcana_Passive_TheGarland_I')):ApplyStatus(LIONHEART_UNBOWED,100,-1);" . join(';', map { "${not_inf}RemoveStatus($_)" } @MAIDEN),
+        # ARC-0040 F4: a rank change keeps a Lion on, so Unbowed stays; Infinity or the fight ending takes it
+        OnRemoveFunctors => 'IF(not HasAnyStatus({' . join(',', map { "'$_'" } @LION) . '})):RemoveStatus(LIONHEART_UNBOWED)',
         StatusPropertyFlags => 'ForceOverhead;IgnoreResting', StatusGroups => 'SG_RemoveOnRespec'));
 }
 for my $r (0 .. 2) {
@@ -134,7 +136,7 @@ for my $r (0 .. 2) {
         DescriptionParams => "$LAC[$r];$DIE[$r]", Icon => 'Spell_Abjuration_ShieldOfFaith',
         StackId => 'LIONHEART_MAIDEN', StackType => 'Overwrite', StackPriority => $r + 1,
         Boosts => "IF(not WearingArmor(context.Source)):ACOverrideFormula(10,true,Dexterity,Strength);IF(WearingArmor(context.Source)):AC($LAC[$r])",
-        OnApplyFunctors => $aura . join(';', map { "${not_inf}RemoveStatus($_)" } @LION),
+        OnApplyFunctors => $aura . join(';', map { "${not_inf}RemoveStatus($_)" } @LION) . ";${not_inf}RemoveStatus(LIONHEART_UNBOWED)",
         ($r ? (OnRemoveFunctors => 'RemoveStatus(LIONHEART_GARLAND_AURA)') : ()),
         Sheathing => 'Sheathed',
         StatusPropertyFlags => 'ForceOverhead;IgnoreResting', StatusGroups => 'SG_RemoveOnRespec'));
@@ -177,8 +179,8 @@ add($P, entry('Arcana_Passive_TheGarland_I', 'PassiveData',
     DisplayName => L(LH_GARLAND1_NAME => 'The Garland I'),
     Description => L(LH_GARLAND1_DESC => "Unbowed: in the $T_LION, you can't be knocked " . tag('PRONE', 'Prone') . " or shoved.<br><br>Turn the Blow: in the $T_MAIDEN, when an enemy within [1] makes an " . rule('AttackRoll', 'Attack Roll') . ' against an ally, you can use your reaction to push it away.'),
     DescriptionParams => 'Distance(1.5)', Icon => 'Spell_Abjuration_ShieldOfFaith', Properties => 'Highlighted',
-    # vanilla: StatusImmunity(SG_Prone); Tag(CANT_SHOVE_THROW), which every shove and throw tests (probe P7)
-    Boosts => "IF($inlion):StatusImmunity(SG_Prone);IF($inlion):Tag(CANT_SHOVE_THROW);UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_TurnTheBlow)",
+    # ARC-0040 F4: Unbowed is LIONHEART_UNBOWED, which the Lion applies (a Boost IF on the form did not hold, L2.1)
+    Boosts => 'UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_TurnTheBlow)',
     StatusGroups => 'SG_RemoveOnRespec'));
 file($P, 'Interrupt', 'LIONHEART INTERRUPTS');
 # the Kingmaker's Foreseen shape; the distance test is vanilla Interrupt_MageSlayer's
@@ -188,8 +190,21 @@ add($P, entry('Interrupt_Arcana_Inner_Reaction_TurnTheBlow', 'InterruptData',
     DescriptionParams => 'Distance(1.5)', Icon => 'Action_Shove',
     InterruptContext => 'OnPostRoll', InterruptContextScope => 'Nearby', Container => 'YesNoDecision',
     Conditions => 'IsAbleToReact(context.Observer) and Enemy(context.Source,context.Observer) and HasInterruptedAttack() and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not DistanceToEntityGreaterThan(1.5, context.ObserverPosition, context.Source) and ' . anyof(\@MAIDEN, 'context.Observer') . ' and not AnyEntityIsItem()',
-    Properties => 'Force(OBSERVER_SOURCE,1.5,OriginToEntity,Aggressive)',
+    # ARC-0040 F5: a Force on OBSERVER_SOURCE did not push (L2.4); the vanilla Riposte casts a spell at SWAP
+    Properties => 'UseSpell(SWAP,Target_Arcana_Inner_Spell_TurnTheBlow,true,true,true)',
     Cost => 'ReactionActionPoint:1', InterruptDefaultValue => 'Ask;Enabled'));
+file($P, 'Spell_Target', 'Target_LIONHEART SPELLS');
+add($P, entry('Target_Arcana_Inner_Spell_TurnTheBlow', 'SpellData', SpellType => 'Target', Level => 0, SpellSchool => 'Evocation',
+    TargetRadius => '3', TargetConditions => 'Character() and not Self() and not Dead()',
+    SpellProperties => 'Force(1.5,OriginToEntity,Aggressive)', Icon => 'Action_Shove',
+    DisplayName => '{{LH_TTB_NAME}}', Description => '{{LH_TTB_DESC}}', DescriptionParams => 'Distance(1.5)',
+    CastTextEvent => 'Cast', SpellAnimation => $ANIM{shove}, SpellAnimationIntentType => 'Aggressive',
+    SpellFlags => 'IsMelee;IsHarmful', HitAnimationType => 'PhysicalDirect'));
+file($P, 'Status_BOOST', 'LIONHEART STATUS');
+add($P, entry('LIONHEART_UNBOWED', 'StatusData', StatusType => 'BOOST',
+    DisplayName => L(LH_UNBOWED_NAME => 'Unbowed'), Description => L(LH_UNBOWED_DESC => "In the $T_LION, you can't be knocked " . tag('PRONE', 'Prone') . ' or shoved.'),
+    StackId => 'LIONHEART_UNBOWED', StackType => 'Overwrite', Boosts => 'StatusImmunity(SG_Prone);Tag(CANT_SHOVE_THROW)',
+    StatusPropertyFlags => "IgnoreResting;$TECH_FLAGS", StatusGroups => 'SG_RemoveOnRespec'));
 
 # 5 · Claw / Grip (cantrip)
 file($P, 'Spell_Target', 'Target_LIONHEART SPELLS');
@@ -244,7 +259,7 @@ add($P, entry('Target_Arcana_Created_Spell_PounceShelter_Shelter', 'SpellData', 
     TargetConditions => "Character() and Ally() and not Self() and not Dead() and $MARK",
     SpellProperties => "Force(5,OriginToEntity,Friendly);RestoreResource(SELF,Movement,9,0);$ENTER_MAIDEN",
     Icon => 'Spell_Abjuration_ShieldOfFaith', DisplayName => L(LH_SHELTER_NAME => "Maiden's Shelter"),
-    Description => L(LH_SHELTER_DESC => "Push an adjacent ally [1] out of harm's way and gain [2] of movement."),
+    Description => L(LH_SHELTER_DESC => "Push an adjacent ally [1] away from you, out of harm's way, and gain [2] of movement."),
     DescriptionParams => 'Distance(5);Distance(9)', SpellAnimation => $ANIM{shove}, SpellFlags => 'IsSpell;IsMelee'));
 file($P, 'Spell_Projectile', 'Projectile_LIONHEART SPELLS');
 # vanilla Projectile_Pounce_Panther_Summon: a Projectile_Jump with SpellJumpType Pounce that can land on a character
@@ -254,14 +269,14 @@ add($P, entry('Projectile_Arcana_Created_Spell_PounceShelter_Pounce', 'SpellData
     SpellProperties => 'ApplyStatus(SELF,LIONHEART_POUNCE,100,1)',
     Icon => 'Action_Jump', DisplayName => L(LH_POUNCE_NAME => "Lion's Pounce"),
     Description => L(LH_POUNCE_DESC => 'Leap at an enemy without provoking ' . rule('OpportunityAttack', 'Opportunity Attacks') . '. Your next weapon hit this turn deals an additional [1].'),
-    DescriptionParams => '2d6', CastTextEvent => 'Cast', UseCosts => 'BonusActionPoint:1;SpellSlotsGroup:1:1:1',
-    SpellAnimation => $ANIM{pounce}, SpellFlags => 'IsJump;IgnoreVisionBlock;IsHarmful', SpellJumpType => 'Pounce',
+    DescriptionParams => '1d6', CastTextEvent => 'Cast', UseCosts => 'BonusActionPoint:1;SpellSlotsGroup:1:1:1',
+    SpellAnimation => $ANIM{pounce}, SpellFlags => 'IsJump;IgnoreVisionBlock;IsHarmful;IgnoreAoO', SpellJumpType => 'Pounce',
     AnimationIntentType => 'Aggressive'));
 file($P, 'Status_BOOST', 'LIONHEART STATUS');
 my $pd = L(LH_POUNCE_STATUS_DESC => 'The next weapon hit this turn deals an additional [1].');
 my $pn = L(LH_POUNCE_STATUS_NAME => 'Pounce');
 for my $s (1 .. 6) {
-    my $d = ($s + 1) . 'd6';
+    my $d = $s . 'd6';
     add($P, entry($s == 1 ? 'LIONHEART_POUNCE' : "LIONHEART_POUNCE_$s", 'StatusData', StatusType => 'BOOST',
         DisplayName => $pn, Description => $pd, DescriptionParams => $d, Icon => 'Action_Jump',
         StackId => 'LIONHEART_POUNCE', StackType => 'Overwrite', StackPriority => $s, TickType => 'EndTurn',
@@ -284,15 +299,15 @@ add($P, entry('Target_Arcana_Created_Spell_RendThrow_Rend', 'SpellData', SpellTy
     Level => 1, SpellContainerID => $RT, UseCosts => 'ActionPoint:1;SpellSlotsGroup:1:1:1',
     TargetConditions => "Character() and not Self() and not Dead() and $MARK",
     SpellRoll => 'Attack(AttackType.MeleeWeaponAttack)',
-    SpellSuccess => rend_success('2d8'), SpellProperties => $spend2,
+    SpellSuccess => rend_success('1d8'), SpellProperties => $spend2,
     Icon => 'Action_PushingAttack_Melee', DisplayName => L(LH_REND_NAME => "Lion's Rend"),
     Description => L(LH_REND_DESC => "Tear into the target with your weapon. With 2 $T_COURAGE, it is also " . tag('BLEEDING', 'Bleeding') . '.'),
-    TooltipDamageList => 'DealDamage(MainMeleeWeapon+2d8, MainMeleeWeaponDamageType)', TooltipAttackSave => 'MeleeWeaponAttack',
+    TooltipDamageList => 'DealDamage(MainMeleeWeapon+1d8, MainMeleeWeaponDamageType)', TooltipAttackSave => 'MeleeWeaponAttack',
     TooltipStatusApply => 'ApplyStatus(BLEEDING,100,2)', CastTextEvent => 'Cast', SpellAnimation => $ANIM{melee},
     SpellFlags => 'IsAttack;IsMelee;IsHarmful;IsSpell'));
 add($P, entry('Target_Arcana_Created_Spell_RendThrow_Throw', 'SpellData', SpellType => 'Target', using => $RT,
     SpellContainerID => $RT, ContainerSpells => '',
-    TargetConditions => "Character() and not Self() and not Dead() and SizeEqualOrSmaller(Size.Large) and not Tagged('CANT_SHOVE_THROW') and $MARK",
+    TargetConditions => "Character() and not Self() and not Dead() and TargetSizeEqualOrSmaller(Size.Large) and CanShoveWeight() and IsMovable() and not Tagged('CANT_SHOVE_THROW') and $MARK",
     SpellRoll => 'not SavingThrow(Ability.Strength, SourceSpellDC())',
     SpellSuccess => throw_success(1), SpellFail => throw_fail(1), SpellProperties => "$spend2;$ENTER_MAIDEN",
     Icon => 'Action_Shove', DisplayName => L(LH_THROW_NAME => "Maiden's Throw"),
@@ -500,40 +515,52 @@ sub palm_success { my ($s, $t) = @_;
 
 # ================================================================= 40 · the Awakening (feature 15)
 $P = '40_awakening'; $loca_mark = scalar @lorder;
-my @TN = ('Wear the Hide', 'Many Heads', 'Aspect of Courage');
+# ARC-0040: the Windborn model (_SUBCLASS_STANDARD 7.1). Tier III is named after its effect, The Twelfth Labour; the
+# tier statuses carry their own cumulative texts; each tier's LSTag opens the status that carries it (Wear the Hide,
+# LIONHEART_MANY_HEADS, The Twelfth Labour); the Awakening icons are the Action_Mag_SpellSlotRestoration set.
+my @TN = ('Wear the Hide', 'Many Heads', 'The Twelfth Labour');
+my $T_INFINITY = tag('Shout_Arcana_Created_Spell_Aspect_Infinity', 'Infinity', 'Spell');
+my $HEADS = "A second $T_VILLAIN is marked by the same rule. Each head gains you Courage on its own, once per turn for each way of gaining it.";
 my @TD = (
-  "Wear the Hide: when your $T_VILLAIN dies, keep all your $T_COURAGE and gain " . tag('LIONHEART_WEAR_THE_HIDE', 'Wear the Hide') . ' for 1 turn.<br><br>Infinity: once per fight, stand in both forms at once for 2 turns.',
-  "Many Heads: a second $T_VILLAIN is marked by the same rule. Each head gains you Courage on its own, once per turn for each way of gaining it.",
-  "The Twelfth Labour: the first time you would be downed while a $T_VILLAIN stands, you regain all your hit points and your $T_COURAGE fills. Once per fight.<br><br>You can hold up to 7 Courage.");
+  "Wear the Hide: When your $T_VILLAIN dies, keep all your $T_COURAGE and gain " . tag('LIONHEART_WEAR_THE_HIDE', 'Wear the Hide') . ' for 1 turn.<br><br>Infinity: Once per fight, stand in both forms at once for 2 turns.',
+  "Many Heads: $HEADS",
+  "The Twelfth Labour: The first time you would be downed while a $T_VILLAIN stands, you regain all your hit points and your $T_COURAGE fills. Once per fight.<br><br>You can hold up to 7 Courage.");
+my @NS = qw(LIONHEART_WEAR_THE_HIDE LIONHEART_MANY_HEADS LIONHEART_TWELFTH_LABOUR);
+my $AWI = 'Action_Mag_SpellSlotRestoration';
 file($P, 'Passive', 'LIONHEART PASSIVES');
 # the Awakening passive's text is rewritten by gen_awakening_progress.pl (same handle, new version)
 add($P, entry('Arcana_Passive_Aspect_Strength_Awakening', 'PassiveData',
-    DisplayName => L(LH_AW_NAME => '8 - Strength: Awakening'), Description => L(LH_AW_DESC => 'Spend Courage during a fight to awaken the Aspect of Courage until combat ends.'),
-    Icon => 'Spell_Enchantment_Heroism', Properties => 'Highlighted'));
+    DisplayName => L(LH_AW_NAME => '8 - Strength: Awakening'), Description => L(LH_AW_DESC => "Spend $T_COURAGE during a fight to awaken the Aspect of Courage until combat ends. Each goal you reach awakens one more tier."
+        . '<br><br>Level 3: spend 3 Courage to awaken ' . tag($NS[0], $TN[0]) . " and $T_INFINITY."
+        . '<br><br>Level 7: spend 5 Courage to also awaken ' . tag($NS[1], $TN[1]) . '.'
+        . '<br><br>Level 12: spend 8 Courage to also awaken ' . tag($NS[2], $TN[2]) . '.'
+        . '<br><br>The ' . tag('ASPECT_PROGRESS_STRENGTH', 'Awakening Progress') . ' status shows how much is left to the next tier.'),
+    Icon => $AWI, Properties => 'Highlighted'));
 my @R = qw(I II III);
 for my $i (0 .. 2) {
     add($P, entry("Arcana_Passive_Aspect_Strength_$R[$i]", 'PassiveData',
         DisplayName => L("LH_AW_$R[$i]_NAME" => $TN[$i]), Description => L("LH_AW_$R[$i]_DESC" => $TD[$i]),
-        Icon => 'Spell_Enchantment_Heroism', Properties => 'IsHidden'));
+        Icon => "${AWI}_" . ($i + 1), Properties => 'IsHidden'));
 }
 file($P, 'Status_BOOST', 'LIONHEART STATUS');
 add($P, entry('ASPECT_AWAKENED_STRENGTH', 'StatusData', StatusType => 'BOOST',
-    DisplayName => L(LH_AWAKENED_NAME => 'Aspect of Courage'), Description => L(LH_AWAKENED_DESC => 'The Aspect of Courage is awake until the end of the fight.'),
-    Icon => 'Spell_Enchantment_Heroism', StackId => 'ASPECT_AWAKENED_STRENGTH', StackType => 'Ignore',
+    DisplayName => L(LH_AWAKENED_NAME => '8 - Strength'), Description => L(LH_AWAKENED_DESC => 'Awakened as the Aspect of Courage until combat ends.'),
+    Icon => $AWI, StackId => 'ASPECT_AWAKENED_STRENGTH', StackType => 'Ignore',
     Boosts => 'UnlockSpell(Shout_Arcana_Created_Spell_Aspect_Infinity);', RemoveEvents => 'OnCombatEnded',
     StatusPropertyFlags => "IgnoreResting;$TECH_FLAGS",
     OnRemoveFunctors => 'RemoveStatus(ASPECT_AWAKENED_STRENGTH_I);RemoveStatus(ASPECT_AWAKENED_STRENGTH_II);RemoveStatus(ASPECT_AWAKENED_STRENGTH_III)',
     StatusGroups => 'SG_RemoveOnRespec'));
 for my $i (0 .. 2) {
     add($P, entry("ASPECT_AWAKENED_STRENGTH_$R[$i]", 'StatusData', StatusType => 'BOOST',
-        DisplayName => "{{LH_AW_$R[$i]_NAME}}", Description => "{{LH_AW_$R[$i]_DESC}}",
-        Icon => 'Spell_Enchantment_Heroism', StackId => 'ASPECT_AWAKENED_STRENGTH_TIER', StackPriority => $i + 1, StackType => 'Overwrite',
+        DisplayName => L("LH_AWAKENED_$R[$i]_NAME" => "8 - Strength: Awakened $R[$i]"),
+        Description => L("LH_AWAKENED_$R[$i]_DESC" => join('<br><br>', @TD[0 .. $i])),
+        Icon => "${AWI}_" . ($i + 1), StackId => 'ASPECT_AWAKENED_STRENGTH_TIER', StackPriority => $i + 1, StackType => 'Overwrite',
         Passives => join('', map { "Arcana_Passive_Aspect_Strength_$R[$_];" } 0 .. $i), RemoveEvents => 'OnCombatEnded',
         StatusPropertyFlags => 'ForceOverhead;IgnoreResting', StatusGroups => 'SG_RemoveOnRespec'));
 }
 add($P, entry('ASPECT_PROGRESS_STRENGTH', 'StatusData', StatusType => 'BOOST',
-    DisplayName => L(LH_PROGRESS_NAME => 'Awakening'), Description => L(LH_PROGRESS_DESC => 'Courage spent towards the Aspect of Courage.'),
-    Icon => 'Spell_Enchantment_Heroism', StackId => 'ASPECT_PROGRESS_STRENGTH', StackType => 'Overwrite', RemoveEvents => 'OnCombatEnded',
+    DisplayName => L(LH_PROGRESS_NAME => 'Awakening Progress'), Description => L(LH_PROGRESS_DESC => "$T_COURAGE spent towards your next Awakening tier."),
+    Icon => $AWI, StackId => 'ASPECT_PROGRESS_STRENGTH', StackType => 'Overwrite', RemoveEvents => 'OnCombatEnded',
     StatusPropertyFlags => 'FreezeDuration;IgnoreResting', StatusGroups => 'SG_RemoveOnRespec'));
 add($P, entry('LIONHEART_INFINITY', 'StatusData', StatusType => 'BOOST',
     DisplayName => L(LH_INFINITY_NAME => 'Infinity'), Description => L(LH_INFINITY_DESC => "The thread loops back on itself: in the $T_LION and the $T_MAIDEN at once."),
@@ -542,6 +569,10 @@ add($P, entry('LIONHEART_WEAR_THE_HIDE', 'StatusData', StatusType => 'BOOST',
     DisplayName => L(LH_HIDE_NAME => 'Wear the Hide'), Description => L(LH_HIDE_DESC => 'Wearing the slain beast\'s hide. Has ' . rule('Resistance', 'Resistance') . ' to all damage.'),
     Icon => 'Spell_Abjuration_Stoneskin', StackId => 'LIONHEART_WEAR_THE_HIDE', TickType => 'EndTurn',
     Boosts => 'Resistance(All,Resistant)', StatusPropertyFlags => 'ForceOverhead'));
+# describes Tier II only: Osiris picks the second Villain (ARCANA_Lionheart_StandBeforeTheBeast.txt)
+add($P, entry('LIONHEART_MANY_HEADS', 'StatusData', StatusType => 'BOOST',
+    DisplayName => L(LH_MANY_HEADS_NAME => 'Many Heads'), Description => L(LH_MANY_HEADS_DESC => $HEADS),
+    StackId => 'LIONHEART_MANY_HEADS', StackType => 'Overwrite', StatusPropertyFlags => $TECH_FLAGS));
 add($P, entry('LIONHEART_TWELFTH_LABOUR', 'StatusData', StatusType => 'BOOST',
     DisplayName => L(LH_LABOUR_NAME => 'The Twelfth Labour'),
     Description => L(LH_LABOUR_DESC => "The first time this fight that you would be downed, you regain all your hit points and your $T_COURAGE fills instead."),
@@ -571,13 +602,13 @@ $body{$P} = "# Run ONLY after gen_upcast_variants.pl --apply: these \ the fields
           . "# generator keeps hand-set fields of a variant when it runs again.\n";
 my $setv = sub { my ($n, $f, $v) = @_; die "$n $f: quote\n" if $v =~ /"/; $body{$P} .= "\@set $n $f $v\n" };
 for my $s (2 .. 6) {
-    my $d = ($s + 1) . 'd6';
+    my $d = $s . 'd6';
     $setv->("Projectile_Arcana_Created_Spell_PounceShelter_Pounce_$s", 'SpellProperties', "ApplyStatus(SELF,LIONHEART_POUNCE_$s,100,1)");
     $setv->("Projectile_Arcana_Created_Spell_PounceShelter_Pounce_$s", 'DescriptionParams', $d);
     my $m = 5 + 1.5 * ($s - 1);
     $setv->("Target_Arcana_Created_Spell_PounceShelter_Shelter_$s", 'SpellProperties', "Force($m,OriginToEntity,Friendly);RestoreResource(SELF,Movement,9,0);$ENTER_MAIDEN");
     $setv->("Target_Arcana_Created_Spell_PounceShelter_Shelter_$s", 'DescriptionParams', "Distance($m);Distance(9)");
-    my $r = ($s + 1) . 'd8';
+    my $r = $s . 'd8';
     $setv->("Target_Arcana_Created_Spell_RendThrow_Rend_$s", 'SpellSuccess', rend_success($r));
     $setv->("Target_Arcana_Created_Spell_RendThrow_Rend_$s", 'TooltipDamageList', "DealDamage(MainMeleeWeapon+$r, MainMeleeWeaponDamageType)");
     $setv->("Target_Arcana_Created_Spell_RendThrow_Throw_$s", 'SpellSuccess', throw_success($s));

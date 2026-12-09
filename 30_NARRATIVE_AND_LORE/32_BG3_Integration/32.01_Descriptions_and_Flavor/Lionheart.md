@@ -2,7 +2,7 @@
 id: 32.01/Lionheart
 owner: Lore Writer
 source: 21.04/Lionheart/DECISIONS.md LH74 · DESIGN.md §11
-reviewed: 2026-10-17 ARC-0027 — moved from 55/_wip/Lionheart/texts.md (OR-21); nothing in the game yet (the Titan placeholder shows the Heartsong's level-1 kit); 2026-12-07 ARC-0009 — LH77 (level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change
+reviewed: 2026-10-17 ARC-0027 — moved from 55/_wip/Lionheart/texts.md (OR-21); nothing in the game yet (the Titan placeholder shows the Heartsong's level-1 kit); 2026-12-07 ARC-0009 — LH77 (level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change; 2026-12-09 ARC-0040 — LH87–LH91 checked, no change here (the in-game texts live in gen_lionheart.pl)
 ---
 
 # The Lionheart — voice and identity texts (ARC-0009)
