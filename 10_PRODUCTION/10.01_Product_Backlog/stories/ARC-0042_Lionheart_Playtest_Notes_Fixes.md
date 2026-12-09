@@ -161,3 +161,26 @@ decision written down, or a test step that says what to do.
   `AreaRadius` and `ExplodeRadius` set to 2 on both sides (12 + 12 values). `check_enums` OK, Projectile counts unchanged
   (58 objects, 57 entries). The Owner reloads the Toolkit and checks the table ends with `…Landing_6`, `WEAPON SPELLS`,
   Moonstone before any save.
+- 2026-12-09 — Replay synced (121 done, 3 failed, 1 left: L11.5 not played). L2.4 (*Turn the Blow*) now passes.
+  Still failing, with causes:
+  - **L3.2 / L3.3 *Wear the Hide*: bug.** The earlier cause (two Died rules) was wrong. The Toolkit's osirislog of the
+    replay shows `Dying` → `LeftCombat` → `Died` for a killed Villain: StandBeforeTheBeast's `LeftCombat` rule loses the
+    Villain first with cause "LEFT", so `PROC_ARCANA_Lionheart_VillainFalling` never sees "DIED" and Courage halves.
+    Fix: lose the Villain on `Dying` with "DIED" (the LeftCombat rule then finds no Villain).
+  - **L7.3 *The Garland II* vs spells: bug.** Fire Bolt and Witch Bolt not reduced. The passive's
+    `IF(HasStatus('LIONHEART_LION_4',context.Source) …)` is the suspect (on damage taken, context.Source is likely the
+    attacker). Fix by SPEC P3's plan B on the vanilla `MAG_CHARGED_LIGHTNING` pattern: the passive applies
+    `LIONHEART_GARLAND_LION_4/_8` when the Lion status lands and removes it when it goes; the sub-status carries
+    `IF(not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,3/4)`, with no entity check,
+    like the Lion's weapon reduction that passes.
+- 2026-12-09 — Owner's design notes and decisions (AskUserQuestion), to be planned and approved:
+  - *Maiden's Palm*: Disarmed 1 turn; a failure also gives 2 turns of Disadvantage on attack rolls and no reactions
+    ("close the lion's mouth"); +1 turn with 3 Courage, +1 at slot 6 (replaces the Disarmed turns).
+  - *Lion's Fang*: weapon + 8d8 → weapon + 5d8 (6d8 at slot 6).
+  - *Lion's Judgement*: 12d8 → 10d8; executes below 20% HP with no HP cap (was 25% and 60 HP);
+    `RequirementConditions` on 5 Courage so the button is off below it.
+  - *Shelter*: the Owner turned the throw into a pull (`Force(-5)`, behind the Lionheart): the description and the
+    generator (still `Force(5)`) follow.
+  - New negative passive: the Lionheart's damage to anyone who isn't a Villain is halved (enemies, allies, neutrals;
+    with or without a Villain; each Villain of *Many Heads* takes full damage). No vanilla boost halves outgoing damage:
+    it needs a target-side status and a probe.
