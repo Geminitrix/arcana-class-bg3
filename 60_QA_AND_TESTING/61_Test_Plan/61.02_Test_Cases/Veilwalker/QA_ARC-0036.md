@@ -4,7 +4,7 @@ title: Playtest — The Veilwalker — ids renamed, the Double's rules restored 
 type: playtest
 subclass: deceiver
 build: ARC-0036
-status: ready
+status: done
 owner: QA Lead
 created: 2026-11-25
 ---

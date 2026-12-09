@@ -1,6 +1,6 @@
 ---
 title: Mod Terminology
-reviewed: 2026-12-07 ARC-0009 — LH77 (Lionheart level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change; 2026-12-09 ARC-0040 — LH88 (Tier III The Twelfth Labour): the tier names row; 2026-12-09 ARC-0041 — LH92 (every side enters its form; Shelter's movement is a status) checked, no change; 2026-12-09 ARC-0042 — LH93 (Strangle grants Second Edge at once, the Lion reduces throws, Turn the Blow cast by the Lionheart, Grip one entry, Wear the Hide on a hook) checked, no change; 2026-12-09 ARC-0042 — LH94 (One Beast, Palm holds the jaws shut, Fang 5d8, Judgement 10d8) and LH95 (Palm single-target, Wear the Hide to the next turn; QA_ARC-0009 passed, done): One Beast added to the passives row
+reviewed: 2026-12-07 ARC-0009 — LH77 (Lionheart level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change; 2026-12-09 ARC-0040 — LH88 (Tier III The Twelfth Labour): the tier names row; 2026-12-09 ARC-0041 — LH92 (every side enters its form; Shelter's movement is a status) checked, no change; 2026-12-09 ARC-0042 — LH93 (Strangle grants Second Edge at once, the Lion reduces throws, Turn the Blow cast by the Lionheart, Grip one entry, Wear the Hide on a hook) checked, no change; 2026-12-09 ARC-0042 — LH94 (One Beast, Palm holds the jaws shut, Fang 5d8, Judgement 10d8) and LH95 (Palm single-target, Wear the Hide to the next turn; QA_ARC-0009 passed, done): One Beast added to the passives row; 2026-12-09 ARC-0020 — Veilwalker as built (DV40–DV45): The Veil: Doubt / Double, Telepathy, Twice-Told: Eidolon / Whispers, Pomegranates; ★ marks removed (in game)
 tags:
   - arcana/localization
 ---
@@ -65,9 +65,9 @@ English is final in game; the other 15 languages have no Heartsong strings yet (
 | English | Meaning | Never |
 |---|---|---|
 | Weave Surge: <Emotion> | The 8 spells that pour one emotion (Joy, Trust, Fear, Surprise, Sadness, Disgust, Anger, Anticipation) — the game today | — |
-| ★ Weave Surge | The container that holds the eight emotions, each named by its emotion alone (R54) | "Weave Surge: <Emotion>" after the build |
-| ★ Opposites *(working name)* | The level-3 passive that teaches Catharsis (R60) | — |
-| ★ Mental Fatigue · Irresistible Dance | Vanilla conditions that Emotional Overload applies; names kept as in the game (R51, R68) | — |
+| Weave Surge | The container that holds the eight emotions, each named by its emotion alone (R54) | "Weave Surge: <Emotion>" after the build |
+| Opposites *(working name)* | The level-3 passive that teaches Catharsis (R60) | — |
+| Mental Fatigue · Irresistible Dance | Vanilla conditions that Emotional Overload applies; names kept as in the game (R51, R68) | — |
 | Emotion: <Emotion> (peak) | 1-turn state a Surge applies; changes what the creature does | — |
 | Mood: <Mood> | 5-turn echo left by a peak (Serene, Accepting, Apprehensive, Distracted, Pensive, Bored, Annoyed, Interested) | — |
 | Feeling: <Feeling> | Two emotions braided (24 dyads of Plutchik's wheel) | — |
@@ -96,31 +96,31 @@ English is final in game (`32.01/Kingmaker.md`); the other 15 languages have no 
 | Tyche · Nemesis · Aspect of Anticipation | Awakening tiers I · II · III | — |
 | The Kingmaker | The subclass | Spinner (retired working name) |
 
-## The Veilwalker (reviewed 2026-10-16 ARC-0019 — DV18–DV32 terms; ARC-0020 checked, no change; rows marked ★ reach the game with the build)
+## The Veilwalker (reviewed 2026-12-09 ARC-0020 — every term below is in the game, English final)
 
-English is final in game for the unmarked rows (`32.01/Veilwalker.md`); the other 15 languages have no Veilwalker strings
+English is final in game (`32.01/Veilwalker.md`); the other 15 languages have no Veilwalker strings
 yet (Localization, pending). Internal ids follow these names since DV37 (ARC-0036: `SeedOfDoubt`, `SEED`, `Eidolon`, `Veilstep`,
 `BindingFalsehood`, `TwiceTold`, `HighPriestess`) — never translate or show them.
 
 | English | Meaning | Never |
 |---|---|---|
-| The Veil | The core rule: every lie an enemy believes plants Doubt; at the third, it is Deluded (DV19) | — |
+| The Veil: Doubt · The Veil: Double | The core rule on two passives (DV41): every lie an enemy believes plants Doubt, at the third it is Deluded · the Doubles, her AC and the cap | The Veil (alone, as a passive name) |
 | Double · Double of the Veil | A 1-HP illusion of the Veilwalker with its own turn | clone, Mirror Image (as a creature) |
 | Doubt · Deluded | The stacks on an enemy · the Confused state at the third stack | — |
-| ★ Eidolon | The card that summons Doubles (the cloud-Helen) | Mirror Image |
-| ★ Seed of Doubt · ★ Seed | The card · the status it lays, which bursts on her next Arcane damage | Sigil of Malice, Sigil, mark |
-| ★ Veilstep | The teleport that leaves a Double behind | Distortion |
-| ★ Binding Falsehood | The binding card (Restrained) | Ethereal Chains |
-| ★ Twice-Told · ★ Twice-Told: <Card> | The bonus-action recast · its per-card copies | Mimic, Mimic: <Card> |
-| ★ Splinter | A Double's burst (3 m, Doubt) | Shatter (vanilla spell name) |
-| ★ Reflected Seed · ★ Reflected Falsehood | The Doubles' half-strength copies of her cards (Two Truths) | Mirror: Sigil of Malice, Mirror: Ethereal Chains |
-| ★ Splinter on Command (DV31) | Her bonus action, a deck card: one Double splinters now (DV24, DV32) | — |
+| Eidolon | The card that summons Doubles (the cloud-Helen) | Mirror Image |
+| Seed of Doubt · Seed | The card · the status it lays, which bursts on her next Arcane damage | Sigil of Malice, Sigil, mark |
+| Veilstep | The teleport that leaves a Double behind | Distortion |
+| Binding Falsehood | The binding card (Restrained) | Ethereal Chains |
+| Twice-Told · Twice-Told: <Card> · Twice-Told: Eidolon · Twice-Told: Whispers | The bonus-action recast · its per-card copies · the passives that make the first Eidolon (two from 12) and the first Malicious Whispers each turn cost no action (DV39, DV44) | Mimic, Mimic: <Card> |
+| Splinter | A Double's burst (4 m, Doubt; DV43) | Shatter (vanilla spell name) |
+| Reflected Seed · Reflected Falsehood | The Doubles' half-strength copies of her cards (Two Truths) | Mirror: Sigil of Malice, Mirror: Ethereal Chains |
+| Splinter on Command (DV31) | Her bonus action, a deck card: one Double splinters now (DV24, DV32) | — |
 | Withdraw · Unveil · Dismiss | Swap with Veilstep's Double · a Double swaps with her · a Double ends without a burst | — |
 | Malicious Whispers · Paranoia | The cantrip · its no-reactions status on a Seeded target | — |
-| Faceless · Friends | The two utilities (DV26) | Faux Amis (retired), Telepathy (leaves, DV26) |
+| Faceless · Friends · Telepathy | The three utilities (DV26, DV40: Telepathy is back) | Faux Amis (retired) |
 | Veiled Prison · Marionette · Grand Deception · Mirrored Spell · Mirrored Self · Ready: Which One? · The Veil Lifts | Her other cards | Hostile Takeover, Mental Prison, Hypnotic Gaze (retired) |
 | Two Truths · Unveil | Passives at 5 and 9 | — |
-| 2 - The High Priestess · Veiled · Two Pillars · Aspect of Doubt | Awakening and tiers I · II · III | Empress, Aspect of Love |
+| 2 - The High Priestess · Veiled · Two Pillars · Pomegranates | Awakening and tiers I · II · III (DV45) | Empress, Aspect of Love, Aspect of Doubt (as the Tier III name) |
 | The Veilwalker | The subclass | — |
 
 ## The Windborn (reviewed 2026-10-17 ARC-0022 — WB0–WB48 terms; ARC-0026 stage 1 checked (probes castable), no change; WB49 checked, no change; P8 fix applied, no change; 2026-10-17 ARC-0026 — stage 1 complete, WB50 checked, no change; 2026-10-17 ARC-0026 — stage 2 applied, no change; 2026-10-17 ARC-0026 — Toolkit guides per level (the Owner types), no change; retired entries kept (OR-10); 2026-10-18 ARC-0026 — WB51 (rebuild from zero, OR-59 ids) checked, no change; 2026-10-23 ARC-0026 — the Owner's Toolkit build (WB52–WB61): Zephyr's ranks, the Tempests, Unleashed Winds, the West Wind; 2026-10-23 ARC-0026 — WB63 (names kept as in the game; Gale Deflection once a turn) and the WB62 fixes applied (dbc714b); rows marked ★ arrived with that build)
@@ -130,17 +130,17 @@ English is final in game for the unmarked rows (`32.01/Windborn.md`). Internal i
 
 | English | Meaning | Never |
 |---|---|---|
-| ★ The Windborn | The subclass (WB0) | The Unbound (old display name) |
-| ★ The Open Road | The core rule: the wind marks every enemy you touch and carries you to the ones it hasn't touched (WB27) | Flowing Strikes: Zephyr |
-| ★ Windswept | The mark on an enemy; it can't make opportunity attacks | marked, swept (as a status name) |
+| The Windborn | The subclass (WB0) | The Unbound (old display name) |
+| The Open Road | The core rule: the wind marks every enemy you touch and carries you to the ones it hasn't touched (WB27) | Flowing Strikes: Zephyr |
+| Windswept | The mark on an enemy; it can't make opportunity attacks | marked, swept (as a status name) |
 | Zephyr Strike · ★ Zephyr Rush · ★ Zephyr Rush: Storm | The signature bonus-action strike · its carry to an unmarked enemy · Storm's second Rush (WB53) | — |
-| ★ Breeze · Gale · Storm · Hurricane | Zephyr's ranks (Beaufort) at 1 / 4 / 8 / 12; in game the passive is **Zephyr** and its ranks **Zephyr: Gale / Storm / Hurricane** (WB61) | Force 1–12 as numbers; Zephyr Strike: Gale (old rank name) |
-| ★ the West Wind | Zephyrus, the wind the texts name (WB61) | Weast Wind |
-| ★ Aeolus' Bag · ★ Boreas · ★ Notus · ★ Eurus | The ultimate · the North, South and East Winds | Bag of Winds, Aeolus's Bag |
-| ★ The Calm | The Aspect card | Dead Calm |
-| ★ Unleashed Winds | The capstone (WB56) | Unleash Winds; Where the Winds Meet (retired); Vortex, Tornado |
+| Breeze · Gale · Storm · Hurricane | Zephyr's ranks (Beaufort) at 1 / 4 / 8 / 12; in game the passive is **Zephyr** and its ranks **Zephyr: Gale / Storm / Hurricane** (WB61) | Force 1–12 as numbers; Zephyr Strike: Gale (old rank name) |
+| the West Wind | Zephyrus, the wind the texts name (WB61) | Weast Wind |
+| Aeolus' Bag · Boreas · Notus · Eurus | The ultimate · the North, South and East Winds | Bag of Winds, Aeolus's Bag |
+| The Calm | The Aspect card | Dead Calm |
+| Unleashed Winds | The capstone (WB56) | Unleash Winds; Where the Winds Meet (retired); Vortex, Tornado |
 | Twinkle Toes | The movement passive by rank — a nod to Aang (WB63; designed as Weightless) | Weightless (as its name); Feather Fall (vanilla spell name) |
-| ★ The First Step · ★ Fellow Travellers · ★ Into the Storm | Awakening tiers I · II · III | Wanderlust, Restless Wind, Aspect of Curiosity (as a tier) |
+| The First Step · Fellow Travellers · Into the Storm | Awakening tiers I · II · III | Wanderlust, Restless Wind, Aspect of Curiosity (as a tier) |
 | 0 - The Fool | The Arcanum and its Awakening passive | — |
 | Gale Burst · Wind Blast · Wind Whispers · Flow State · Ready: Gale Deflection · ★ Zephyr: Tempest · Untethered · ★ Zephyr: Ally Tempest | Her cards (WB54, WB55) | Thunderclap, Evasive Flow, Storm Fists, Leap of Faith (retired); Whind Whispers |
 | Be the Leaf · Agility · Precision · Extra Attack (vanilla) · Magic Strikes · Empty State | Her passives (WB63) | Momentum, Eye of the Storm (retired) |
@@ -155,27 +155,27 @@ container with three children (Stars · Sun · Moon): translate the container an
 
 | English | Meaning | Never |
 |---|---|---|
-| ★ Hymn · ★ Sing a Hymn · ★ Hymn of the Stars / of the Sun / of the Moon | The daily choice of one light, once per long rest · the utility that makes it · the three lights (SC3) | path, Prayer, Oath, Vow, Invoke |
-| ★ Unsung | Her state after a long rest until she sings (SC5) | Dim Light, Silent Sky |
-| ★ Dusk · ★ Nightfall · ★ Dawn | The mark on an ally below half · below a quarter of their hit points · her heal that answers Nightfall (SC9, SC10) | Darkest Hour, Falling Star |
-| ★ answer (a mark) | Her heal consumes the mark and is stronger for it | cure, cleanse (for a mark) |
-| ★ Comet (Shooting Star · Sunspark · Crescent Dart) · ★ Afterglow | The strike · its status | Starcall, Rejuvenation |
-| ★ Outpouring (Lodestar Balm · Noonday Pour · Rising Tide) | The signature heal, ranks I–III | Astral Infusion |
-| ★ Hesperus (Hesperus · Last Ray · Moonrise) | The reaction card-passive | Lunar Wisp |
-| ★ Cleansing Rain (Starwater · Sunshower · Moondew) | The cleanse | Solar Purge |
-| ★ Rekindle (Nova · Phoenix Light · New Moon) | The revive (into Nightfall) | Starbreath |
-| ★ Halo (Starshield · Corona · Moon Ring) | The defence for the wounded | Lunar Aegis |
-| ★ Guiding Light (Polaris · Sun Dog · Moonpath) | The enemy mark | Star Radiance |
-| ★ Elpis' Jar (Wishing Star · Midsummer · Harvest Moon) | The ultimate: answers every mark at once | Wish |
-| ★ Tether (Starline · Solar Wake · Undertow) | The pull of an ally | Moon Gravity |
-| ★ Stillness (Fixed Stars · High Noon · Midnight) | The control card (Silenced, then Restrained) | Equinox |
-| ★ Long Twilight (Blue Hour · Golden Hour · Long Night) | The zone that moves Dusk to two thirds | Astral Fortitude |
-| ★ Flare (Supernova · Solar Flare · Moonburn) | The fire card | Final Spark (leaves) |
-| ★ Dawnbringer (Daystar · Sunrise · Moonset) | The capstone card | Stellar Grace |
-| ★ Lantern (Wayfinder · Noonlight · Moonshadow) | The exploration cantrip | Lucent Singularity, Point of Light (working name) |
-| ★ The Great Star | The Aspect card (Stars only) | Wish Upon a Star |
-| ★ Light in the Dark | Passive at 10: her own Dusk empowers her heals | Stellar Anchor (leaves) |
-| ★ Undying Hope · ★ Dazzled · ★ Tide · ★ Eclipse | Tier I passive · Stars condition (−1d4 attack) · the Moon's heal over time · Tier III | Moonlit, Sunlit, Beacon, Sunrise, Aspect of Hope (as Awakening words, they leave) |
+| Hymn · Sing a Hymn · Hymn of the Stars / of the Sun / of the Moon | The daily choice of one light, once per long rest · the utility that makes it · the three lights (SC3) | path, Prayer, Oath, Vow, Invoke |
+| Unsung | Her state after a long rest until she sings (SC5) | Dim Light, Silent Sky |
+| Dusk · Nightfall · Dawn | The mark on an ally below half · below a quarter of their hit points · her heal that answers Nightfall (SC9, SC10) | Darkest Hour, Falling Star |
+| answer (a mark) | Her heal consumes the mark and is stronger for it | cure, cleanse (for a mark) |
+| Comet (Shooting Star · Sunspark · Crescent Dart) · Afterglow | The strike · its status | Starcall, Rejuvenation |
+| Outpouring (Lodestar Balm · Noonday Pour · Rising Tide) | The signature heal, ranks I–III | Astral Infusion |
+| Hesperus (Hesperus · Last Ray · Moonrise) | The reaction card-passive | Lunar Wisp |
+| Cleansing Rain (Starwater · Sunshower · Moondew) | The cleanse | Solar Purge |
+| Rekindle (Nova · Phoenix Light · New Moon) | The revive (into Nightfall) | Starbreath |
+| Halo (Starshield · Corona · Moon Ring) | The defence for the wounded | Lunar Aegis |
+| Guiding Light (Polaris · Sun Dog · Moonpath) | The enemy mark | Star Radiance |
+| Elpis' Jar (Wishing Star · Midsummer · Harvest Moon) | The ultimate: answers every mark at once | Wish |
+| Tether (Starline · Solar Wake · Undertow) | The pull of an ally | Moon Gravity |
+| Stillness (Fixed Stars · High Noon · Midnight) | The control card (Silenced, then Restrained) | Equinox |
+| Long Twilight (Blue Hour · Golden Hour · Long Night) | The zone that moves Dusk to two thirds | Astral Fortitude |
+| Flare (Supernova · Solar Flare · Moonburn) | The fire card | Final Spark (leaves) |
+| Dawnbringer (Daystar · Sunrise · Moonset) | The capstone card | Stellar Grace |
+| Lantern (Wayfinder · Noonlight · Moonshadow) | The exploration cantrip | Lucent Singularity, Point of Light (working name) |
+| The Great Star | The Aspect card (Stars only) | Wish Upon a Star |
+| Light in the Dark | Passive at 10: her own Dusk empowers her heals | Stellar Anchor (leaves) |
+| Undying Hope · Dazzled · Tide · Eclipse | Tier I passive · Stars condition (−1d4 attack) · the Moon's heal over time · Tier III | Moonlit, Sunlit, Beacon, Sunrise, Aspect of Hope (as Awakening words, they leave) |
 | 17 - The Star | Awakening | — |
 | The Starchild | The subclass (display name unchanged, ARC-0021) | — |
 

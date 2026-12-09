@@ -1,18 +1,14 @@
 id: FEAT_Veilwalker_TheVeil
-reviewed: "2026-10-16 ARC-0019 — values read from the game (Veil build, 2026-10-07); DV18–DV30 approved; the block pending_build holds what the build applies (the generator still reads values: until then); 2026-10-16 ARC-0020 checked; 2026-10-16 ARC-0021 checked; 2026-11-25 ARC-0020 — level map v2 (DV35); 2026-11-25 ARC-0036 — DV37 (ids renamed), no change"
+reviewed: "2026-10-16 ARC-0019 — values read from the game (Veil build, 2026-10-07); DV18–DV30 approved; the block pending_build holds what the build applies (the generator still reads values: until then); 2026-10-16 ARC-0020 checked; 2026-10-16 ARC-0021 checked; 2026-11-25 ARC-0020 — level map v2 (DV35); 2026-11-25 ARC-0036 — DV37 (ids renamed), no change; 2026-12-09 ARC-0020 — built and played (QA_ARC-0020): pending_build moved into values, verified against the game"
 kind: feature
 subclass: Veilwalker
 ticket: ARC-0019
 design: "21.04/Veilwalker/DESIGN.md §4.1, §4.2"
 balance_report: "22.05/Veilwalker.md"
-game_ids: [Arcana_Passive_TheVeil, Arcana_Passive_Doubt, Arcana_Passive_VeilCap4, Arcana_Passive_VeilCap5]
+game_ids: [Arcana_Passive_TheVeil, Arcana_Passive_TheVeil_Double, Arcana_Passive_VeilCap4, Arcana_Passive_VeilCap5, Arcana_Passive_Telepathy]
 values:
-  cap:                 { value: 3, unit: count, by_level: { 1: 3, 7: 4, 12: 5 }, note: "DV4, DV16; past the cap the oldest goes without a Splinter" }
+  cap:                 { value: 3, unit: count, by_level: { 1: 3, 8: 4, 12: 5 }, note: "DV4, DV16, DV35 (cap 4 at level 8); past the cap the oldest goes without a Splinter" }
   doubt_per_destroyed: { value: 1, unit: count, note: "to the enemy that destroyed a Double" }
-
-# Approved in ARC-0019 (DV18–DV30), applied by the build. Keys differ from values: so the generator keeps reading the
-# current game values until the build moves them. ‹…› sizes are proposals for the balance pass (ADR-0005).
-pending_build:
-  doubt_passive_next: { value: "folded into The Veil", note: "DV19: one visible passive; Arcana_Passive_Doubt leaves" }
-  telepathy_next:     { value: retired, note: "DV26: leaves the progression, to the archive" }
-  cap_next:           { value: 3, unit: count, by_level: { 1: 3, 8: 4, 12: 5 }, note: "DV35: cap 4 moves from level 7 to 8 (the Double's rank beside the feat)" }
+  passives:            { value: 2, unit: count, note: "DV41: The Veil: Doubt and The Veil: Double" }
+  doubt_attack_penalty: { value: -1, unit: bonus, note: "per stack, to attack rolls against her only (DV42)" }
+  telepathy:           { value: "level 1", note: "DV40: back (reverses DV26)" }

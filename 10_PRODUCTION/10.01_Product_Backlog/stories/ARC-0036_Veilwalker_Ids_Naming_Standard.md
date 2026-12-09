@@ -4,7 +4,7 @@ title: "Veilwalker ids: one naming standard for the Stats, statuses and their re
 type: chore
 epic: EPIC_Rework_Subclasses
 subclass: deceiver
-status: in_qa
+status: done
 owner: Mod Engineer
 implementation: claude
 priority: should
@@ -122,16 +122,16 @@ Stats `.txt` + `.stats` (Passive, Projectile, Shout, Target, Interrupt, Status_B
       list after the rename (same count, same sequence); each file's entry count unchanged (Toolkit truncation trap)
 - [x] `grep -rlaP` over the mod tree finds none of the old ids (patterns exclude the new names); `check_castable.pl`,
       `check_osiris.pl` 0/0, the Lua tests pass; the Owner compiles the Story with `0 error(s)`
-- [ ] Every Deceiver tooltip (EN) renders its LSTag links; no dead string left; no tooltip says *Gale Deflection* on the Seed
+- [x] Every Deceiver tooltip (EN) renders its LSTag links; no dead string left; no tooltip says *Gale Deflection* on the Seed — QA_ARC-0036 A.3 pass
 - [x] Documents: `DESIGN` §13–14, `SPEC_ARC-0020`, `TOOLKIT_ARC-0020`, `QA_ARC-0020` (appendix still says Mirror: Sigil,
       Shatter), `05.02/Deceiver.md`, the code glossary — new ids, *Veilwalker* in prose
-- [ ] Smoke test in game: level 1–12 Veilwalker loads, every card casts, the Awakening counts (QA_ARC-0036, short)
+- [x] Smoke test in game: level 1–12 Veilwalker loads, every card casts, the Awakening counts (QA_ARC-0036, short) — QA_ARC-0036 7/7 pass
 
 ## Gates
 
 - [x] Design gate — n/a (no design change; DV37 records the names)
 - [x] Narrative gate (`32.04`) — only the hidden `SEED_BURST_TECH` name (*Seed Burst*); n/a otherwise
-- [ ] DoD (`00.03`)
+- [x] DoD (`00.03`)
 
 ## Log
 
@@ -155,3 +155,7 @@ Stats `.txt` + `.stats` (Passive, Projectile, Shout, Target, Interrupt, Status_B
   before its parent (an old order, kept: no entry moves). `Mods/…/GLOSSARY.md` (translation memory) is localization work.
   → `in_qa`: the Owner compiles the Story and plays `QA_ARC-0036`.
 - 2026-11-25 — The Owner compiled the Story (21:41): `log.txt` ends with `0 error(s), 0 warning(s)` — the renamed goals and the L1.4 fix are live. QA_ARC-0036 A.1 marked pass on Arcana Test Guides.
+- 2026-12-09 — **done.** QA_ARC-0036 played on Arcana Test Guides: 7 of 7 pass (Story clean, the Toolkit names in place,
+  every card casts and every tooltip link opens, the Doubles' spells by level, Splinter on Command, The Veil Lifts and
+  Tier III, the Seed and the Awakening); QA_ARC-0020 (89 tests) passed on the renamed ids. Closed with ARC-0020: the
+  Veilwalker is done in English.

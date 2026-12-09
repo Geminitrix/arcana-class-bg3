@@ -4,7 +4,7 @@ title: "Deceiver refining build: the game plays DV18–DV31"
 type: rework
 epic: EPIC_Rework_Subclasses
 subclass: deceiver
-status: in_qa
+status: done
 owner: Mod Engineer
 implementation: owner
 priority: must
@@ -25,17 +25,17 @@ created: 2026-10-16
 ## Acceptance criteria
 
 - [x] Design gate (`_SUBCLASS_STANDARD` §15) and Narrative gate (`32.04`) recorded — carried from the design ticket (Owner approved DESIGN DV1–DV35, 2026-11-25; texts in 32.04)
-- [ ] Stage 0: the open sizes of `25` (`‹…›` in `pending_build`) decided with the Owner; patches and scripts ready, dry runs clean
-- [ ] Stages 1–4 applied, one `[fechado] ARC-0020` message each; Story compiled with 0 errors after each goal change
-- [ ] Probes B1–B4 recorded, plan B applied where one failed
-- [ ] `61.02/Deceiver/QA_ARC-0020.md` rows pass in game
-- [ ] Stage 5: `25` holds no Deceiver `pending_build` block; `05.02` synced; `check_propagation` OK
+- [x] Stage 0: the open sizes of `25` (`‹…›` in `pending_build`) decided with the Owner; patches and scripts ready, dry runs clean — sizes approved 2026-10-16 (22.05 §ARC-0020), delta kit 2026-11-25
+- [x] Stages 1–4 applied, one `[fechado] ARC-0020` message each; Story compiled with 0 errors after each goal change — stage 1 2026-10-16, the delta build 2026-11-25 (the Owner), fixes through the audit 2026-12-09
+- [x] Probes B1–B4 recorded, plan B applied where one failed — B1 = L4.3, B2 = L12.4, B3 = L12.5, B6 = L12.3 pass; B4 not run: Mirrored Self from a Double deferred (DV25, SPEC §Deferred)
+- [x] `61.02/Deceiver/QA_ARC-0020.md` rows pass in game — 89 tests: 87 pass, 2 skipped (L4.4, L4.5), 0 failed
+- [x] Stage 5: `25` holds no Deceiver `pending_build` block; `05.02` synced; `check_propagation` OK — 2026-12-09
 
 ## Gates
 
 - [x] Design gate (`21.04/_SUBCLASS_STANDARD.md` §15) — Owner, 2026-11-25 (DV1–DV35)
-- [x] Narrative gate (`32.04`) — `32.04/ARC-0020_Deceiver.md` (stages 1–3 texts)
-- [ ] DoD (`00.03`)
+- [x] Narrative gate (`32.04`) — `32.04/ARC-0020_Deceiver.md` (stages 1–3 texts); final gate 2026-12-09 in the same file, pass
+- [x] DoD (`00.03`)
 
 ## Log
 
@@ -110,3 +110,11 @@ created: 2026-10-16
   `94_Safety_Backups/ARC-0020_2026-12-09_auditfix`, the game's goals identical to `_wip`, `sync_data`,
   `check_osiris` 40 goals OK. Next: the Owner compiles the Story and plays L1.17, L1.18, L10.4 and replays L1.4,
   L1.13. Then the propagation and Done.
+- 2026-12-09 — **done.** The Owner played L1.17, L1.18, L10.4 and replayed L1.4, L1.13: all pass. QA_ARC-0020 played
+  whole on Arcana Test Guides: 89 tests, 87 pass, 2 skipped (L4.4, L4.5: Splinter on Command's PC deck and use rate), 0
+  failed. The Owner declared the Veilwalker finished and ready to play in English; the Design gate is the acceptance of
+  2026-11-25 plus this one (OR-3). Propagated DV38–DV46 (DV46 recorded: Twice-Told: Eidolon counts on OnCast) and the
+  audit fixes: DESIGN, 21.03, 21.08, 22.05, 23.02 (every sheet), 25 (pending_build moved into values, checked against
+  the game), 26.01, 31.02, 32.01 (regenerated from the game), 32.04 (final Narrative gate), 33.03, 42.04, 05.02, 05.00,
+  README; SPEC_ARC-0020 done; `check_propagation` OK. QA_ARC-0020 and QA_ARC-0036 done: the Veilwalker leaves Arcana
+  Test Guides. ARC-0036 done with it. English only (other languages: ARC-0013 round); not yet published (release work).

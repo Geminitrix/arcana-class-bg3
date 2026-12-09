@@ -1,7 +1,7 @@
 ---
 id: SPEC_ARC-0020
 ticket: ARC-0020
-status: ready
+status: done
 implementation: owner
 author: Mod Engineer
 updated: 2026-11-25

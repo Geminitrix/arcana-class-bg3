@@ -1,15 +1,15 @@
 ---
 id: 21.04/Veilwalker/DESIGN
 owner: Lead Class Designer
-state: design (DV1–DV45); approved by the Owner 2026-11-25; build kit ready (SPEC_ARC-0020, TOOLKIT_ARC-0020, delta on the Veil build). The game still has the Veil build of 2026-10-07 with the stage-1 names and the old map (`05.02/Veilwalker.md`) until the ARC-0020 build ships
-reviewed: 2026-10-16 ARC-0019 — written from DECISIONS.md (DV1–DV32) and REFINE_Deceiver.md; replaces 2026-10-06-deceiver-veil-design.md (archived); 2026-10-16 ARC-0020 — sizes approved, now in 25 (placeholders removed); 2026-10-16 ARC-0021 — display name *Veilwalker* (DV33); 2026-10-16 ARC-0020 — Task 0.5 prepared (Splinter on Command), no change; 2026-10-16 ARC-0020 — Tasks 0.6–0.7 prepared, no change; 2026-10-16 ARC-0020 — stage 1 applied (names in game), no change; 2026-11-25 ARC-0020 — level map v2 (DV35): §4.2, §5, §6, §9; 2026-11-25 ARC-0020 — build kit: §13.2 burst path, §14 ids kept and DV25 deferred; 2026-11-25 ARC-0020 — DV36 Osiris goals (§13.1); 2026-12-08 ARC-0020 — DV38–DV45 (one Double per Eidolon, Twice-Told: Eidolon and Whispers, Telepathy back, The Veil in two, Veiled vs Doubles, Splinter 4 m, Pomegranates): §4–§9, §11–§14
+state: implemented — done (DV1–DV46); built in the game by ARC-0020 and ARC-0036, QA_ARC-0020 played whole 2026-12-09 (89 done: 87 pass, 2 skipped); English only
+reviewed: 2026-10-16 ARC-0019 — written from DECISIONS.md (DV1–DV32) and REFINE_Deceiver.md; replaces 2026-10-06-deceiver-veil-design.md (archived); 2026-10-16 ARC-0020 — sizes approved, now in 25 (placeholders removed); 2026-10-16 ARC-0021 — display name *Veilwalker* (DV33); 2026-10-16 ARC-0020 — Task 0.5 prepared (Splinter on Command), no change; 2026-10-16 ARC-0020 — Tasks 0.6–0.7 prepared, no change; 2026-10-16 ARC-0020 — stage 1 applied (names in game), no change; 2026-11-25 ARC-0020 — level map v2 (DV35): §4.2, §5, §6, §9; 2026-11-25 ARC-0020 — build kit: §13.2 burst path, §14 ids kept and DV25 deferred; 2026-11-25 ARC-0020 — DV36 Osiris goals (§13.1); 2026-12-08 ARC-0020 — DV38–DV45 (one Double per Eidolon, Twice-Told: Eidolon and Whispers, Telepathy back, The Veil in two, Veiled vs Doubles, Splinter 4 m, Pomegranates): §4–§9, §11–§14; 2026-12-09 ARC-0020 — DV46 (Twice-Told: Eidolon counts on OnCast), the audit fixes (AC layer timing, Mirrored Spell skips the Doubles), QA passed: state, §13.2, §15
 ---
 
 # The Veilwalker — II · The High Priestess · Aspect of Doubt
 
 > Design document for the Arcana's subclass **The Veilwalker**: identity, the Veil and every one of its rules, every
 > spell and passive, the Aspect Awakening, the progression and the technical pattern. Decisions are in
-> `DECISIONS.md` (DV1–DV35); the review behind DV18–DV30 is `REFINE_Veilwalker.md` (ARC-0019). Every gameplay effect
+> `DECISIONS.md` (DV1–DV46); the review behind DV18–DV30 is `REFINE_Veilwalker.md` (ARC-0019). Every gameplay effect
 > lives in Stats, Osiris and Khonsu, so the subclass runs in **both editions**.
 >
 > **Numbers live in `25_Master_Data`** (ADR-0005). Where a value is needed this document says *(25)*; the Veilwalker's
@@ -350,22 +350,22 @@ Magic at 6, Third Eye at 10, Arcane Gate and a feat at 12.
 
 | Goal | Role |
 |---|---|
-| `ARCANA_Veilwalker_TheVeil.txt` | The Doubles: registry, cap, AC layers, form and kit by level, who destroyed one, the purge (Doubt for the destroyer), cleanup |
+| `ARCANA_Veilwalker_TheVeil.txt` | The Doubles: registry, cap, AC layers (shown once, 100 ms after the count changes: several Doubles can go in one frame), form and kit by level, who destroyed one, the purge (Doubt for the destroyer), cleanup |
 | `ARCANA_Veilwalker_Doubt.txt` | Doubt counter, Deluded, Awakening steps |
 | `ARCANA_Veilwalker_Splinter.txt` | A Double that Splinters is gone a moment later, blameless |
 | `ARCANA_Veilwalker_SplinterOnCommand.txt` | The marked Double Splinters at once (UseSpell) |
 | `ARCANA_Veilwalker_SeedOfDoubt.txt` | The Seed laid in her name (status `SEED`) and the Doubt of its burst |
 | `ARCANA_Veilwalker_Veilstep.txt`, `ARCANA_Veilwalker_TwiceTold.txt` | Veilstep's Double and Withdraw; the same for Twice-Told: Veilstep |
 | `ARCANA_Veilwalker_GrandDeception.txt` | One Doubt per Double that stood within 3 m of a failed enemy |
-| `ARCANA_Veilwalker_MirroredSpell.txt`, `ARCANA_Veilwalker_Faceless.txt` | Mirrored Spell, Faceless: Copy |
+| `ARCANA_Veilwalker_MirroredSpell.txt`, `ARCANA_Veilwalker_Faceless.txt` | Mirrored Spell (never a Double's spell: only a Double can cast those), Faceless: Copy |
 | `ARCANA_Aspect_HighPriestess.txt` | The Awakening count; Tier I The Veil Lifts; Tier II Two Pillars; Tier III Pomegranates (the burst of a destroyed Double through `PROC_ARCANA_Doubles_OnPurge`) and Which One? (DV36, DV43) |
 
 ### 13.2 Patterns
 
 | Need | Pattern |
 |---|---|
-| Tier III burst on death | Vanilla **Death Burst**: `GLO_CombatNPCs.txt` explodes a dying creature with `CreateExplosionAtPosition(…, "Projectile_DeathBurst_*", 1, _Char)`; the projectile's `ExplodeRadius` sets the area (`Projectile_DeathBurst_Died_IceMephit`). Run from the purge with `Projectile_Arcana_Inner_Spell_Splinter_Explosion` (4 m, the Splinter's own area), caster = her, where a Double an enemy destroyed was struck — never on the blameless paths. A Splinter cast is never a second burst (DV43). **T2** until QA_ARC-0020 L12.3–L12.6 pass |
-| A free cast once (twice) a turn | The Kingmaker's *Tyche*: a hidden status with `UnlockSpellVariant(<every id of the spell>, ModifyUseCosts(Replace,ActionPoint,0,0,ActionPoint), …)`, `RemoveEvents OnSpellCast` on that spell; given by the passive `OnTurn` (vanilla `DreadAmbusher`), and at level 12 once more `OnCastResolved` (vanilla `DestructiveWrath`) behind a TECH status (DV39, DV44) |
+| Tier III burst on death | Vanilla **Death Burst**: `GLO_CombatNPCs.txt` explodes a dying creature with `CreateExplosionAtPosition(…, "Projectile_DeathBurst_*", 1, _Char)`; the projectile's `ExplodeRadius` sets the area (`Projectile_DeathBurst_Died_IceMephit`). Run from the purge with `Projectile_Arcana_Inner_Spell_Splinter_Explosion` (4 m, the Splinter's own area), caster = her, where a Double an enemy destroyed was struck — never on the blameless paths. A Splinter cast is never a second burst (DV43). confirmed by QA_ARC-0020 L12.3–L12.6 |
+| A free cast once (twice) a turn | The Kingmaker's *Tyche*: a hidden status with `UnlockSpellVariant(<every id of the spell>, ModifyUseCosts(Replace,ActionPoint,0,0,ActionPoint), …)`, given by the passive `OnTurn` (vanilla `DreadAmbusher`). *Twice-Told Whispers*: `RemoveEvents OnSpellCast` on that spell (DV44). *Twice-Told: Eidolon*: the status stays and the passive counts the casts on `OnCast` (vanilla `MAG_Consume_FreeCast_Level3_Passive`): removed on the first below level 12, on the second from level 12, the counter cleared at her turn start (DV46; `OnCastResolved` failed in L12.11) |
 | A Double casting off its turn | `UseSpell(_Double, …)` from Osiris, as The Veil Lifts does |
 | Mirrored Self from a Double's position | Unknown — **T2**, test before the spec; plan B: the second target must be within a short range *(25)* of a Double |
 
@@ -389,6 +389,5 @@ status `SEED` is *Seed*; the Doubles' own spells are `<Type>_Arcana_Double_X` wi
 
 ## 15. To test in game
 
-From the Veil build (`05.02` §8): the Doubles' spells by tier, the Mirror damage, Veiled Prison, Grand Deception,
-the Awakening. New: V1–V4 of `REFINE_Veilwalker.md` §5 (Splinter on Command use, Grand Deception placement, the Tier III
-burst, Mirrored Self from a Double).
+Played: `61.02/Veilwalker/QA_ARC-0020.md`, levels 1–12, 89 tests, 87 pass and 2 skipped (2026-12-09; Splinter on
+Command's PC deck and use rate, L4.4–L4.5). Still open: Mirrored Self from a Double (§14, DV25 deferred).

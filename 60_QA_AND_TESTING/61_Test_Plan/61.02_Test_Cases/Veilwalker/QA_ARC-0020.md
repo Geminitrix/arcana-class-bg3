@@ -4,7 +4,7 @@ title: Playtest — The Veilwalker — rework DV1–DV35 (levels 1–12)
 type: playtest
 subclass: deceiver
 build: ARC-0020
-status: in_qa
+status: done
 owner: QA Lead
 sources: [TC_ARC-0019]
 created: 2026-10-17
@@ -65,7 +65,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Note her AC with no Double, then with one Double on the field
 - **Expected:** AC rises by 1 (Veil layer status on her)
 - **Fails if:** AC doesn't change
-- **Result:** note — Replay: audit fix applied 2026-12-09 (the AC layer is shown 100 ms after the count changes). Before: pass.
+- **Result:** pass
 
 ### L1.5 · A Double has its own turn with Splinter and Dismiss only
 
@@ -137,7 +137,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** End a fight with a Double on the field
 - **Expected:** The Double is gone and her AC is back to normal
 - **Fails if:** A Double stays after combat, or the AC bonus stays
-- **Result:** note — Replay: audit fix applied 2026-12-09 (the AC layer is shown 100 ms after the count changes). Before: pass.
+- **Result:** pass
 
 ### L1.14 · Friends gives Advantage on Charisma checks
 
@@ -170,7 +170,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Summon three Doubles over three turns (AC +3); end the fight with all three on the field; read her AC
 - **Expected:** All three vanish and her AC is back to normal, with no Veil layer status on her
 - **Fails if:** Any AC bonus or Veil layer status stays after the fight
-- **Result:** —
+- **Result:** pass
 
 ### L1.18 · One area attack that destroys two Doubles leaves the right AC
 
@@ -178,7 +178,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** With three Doubles (AC +3), let an enemy's area attack destroy two of them at once
 - **Expected:** Her AC is +1, a moment after the hit
 - **Fails if:** Her AC stays +2 or +3
-- **Result:** —
+- **Result:** pass
 
 ## Level 2 — Seed of Doubt: a lie that bursts later
 
@@ -611,7 +611,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Use Mirrored Spell; let an enemy cast a spell near her (she gains the copy); then let a Double cast Splinter or Reflected Seed near her
 - **Expected:** She keeps the enemy's spell; she never gains Splinter, Reflected Seed, Reflected Falsehood or Unveil
 - **Fails if:** A Double's spell replaces the copy she had
-- **Result:** —
+- **Result:** pass
 
 ## Level 11 — Grand Deception: the whole field is a lie she placed
 

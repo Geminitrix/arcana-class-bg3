@@ -1,8 +1,8 @@
 ---
 id: 22.05/Deceiver
 owner: Balance Designer
-source: 21.04/Deceiver/DECISIONS.md (DV1–DV30), DESIGN.md §12, REFINE_Deceiver.md §5, 25 (*_Deceiver_*)
-reviewed: 2026-10-16 ARC-0019 — created (propagation, 00.08); directions only, values in the balance pass; 2026-10-16 ARC-0020 — sizes of the build approved (section ARC-0020); 2026-10-16 ARC-0020 — sizes approved (25), names patch drafted; no change; 2026-10-16 ARC-0021 — display name checked, no change; 2026-10-16 ARC-0020 — Task 0.5 prepared (Splinter on Command), no change; 2026-10-16 ARC-0020 — Tasks 0.6–0.7 prepared, no change; 2026-10-16 ARC-0020 — stage 1 applied (names in game), no change; 2026-11-25 ARC-0020 — level map v2 (DV35); 2026-11-25 ARC-0020 — build kit checked, no change (game unchanged); 2026-11-25 ARC-0020 — DV36 (Osiris goals) checked, no change; 2026-11-25 ARC-0036 — DV37 (ids renamed), no change
+source: 21.04/Veilwalker/DECISIONS.md (DV1–DV46), DESIGN.md §12, REFINE_Deceiver.md §5, 25 (*_Deceiver_*)
+reviewed: 2026-10-16 ARC-0019 — created (propagation, 00.08); directions only, values in the balance pass; 2026-10-16 ARC-0020 — sizes of the build approved (section ARC-0020); 2026-10-16 ARC-0020 — sizes approved (25), names patch drafted; no change; 2026-10-16 ARC-0021 — display name checked, no change; 2026-10-16 ARC-0020 — Task 0.5 prepared (Splinter on Command), no change; 2026-10-16 ARC-0020 — Tasks 0.6–0.7 prepared, no change; 2026-10-16 ARC-0020 — stage 1 applied (names in game), no change; 2026-11-25 ARC-0020 — level map v2 (DV35); 2026-11-25 ARC-0020 — build kit checked, no change (game unchanged); 2026-11-25 ARC-0020 — DV36 (Osiris goals) checked, no change; 2026-11-25 ARC-0036 — DV37 (ids renamed), no change; 2026-12-09 ARC-0020 — DV38–DV46 and the built game (section "ARC-0020 as built"); the V checks still open
 ---
 
 # 22.05 · Balance — The Deceiver (current verdict)
@@ -12,7 +12,7 @@ balance report and is largely untested in game (`05.02` §8). This file holds th
 (DV18–DV30) and what would prove it wrong. Values: `25` (`*_Deceiver_*`); new sizes, approved 2026-10-16 (section ARC-0020), are in the
 `pending_build` blocks until the balance pass. Currency and parameters: `22.06/Arcana_Power_Budget.md`.
 
-## Today's game (Veil build) — verdict until tested
+## The Veil build (2026-10-07) — superseded by the ARC-0020 build, kept for the record
 
 | Feature | Verdict | Why |
 |---|---|---|
@@ -53,6 +53,23 @@ Enemies caught by radius (Double placed beside them): 3 m → 1.5 · 4 m → 2 �
 | `SPL_Deceiver_GrandDeception.doubles_range_next` · `doubt_per_double_next` | 3 m · 1 | Old: 3 enemies × 0.65 × 2 Doubt × 3.3 ≈ 12.9. New: Double–enemy pairs within 3 m × 0.65 × 3.3 — placed well (≈ 6 pairs) ≈ 12.9, carelessly (≈ 3.75) ≈ 8. With 2 per Double, two Doubles would Delude every enemy that fails | Flat when placed, down when not — the ultimate reads the state (V2) |
 | `SPL_Deceiver_SplinterOnCommand.range_next` · `threads_next` | 18 m · 1 Thread | Level 1–4 (A = 4): a Splinter ≈ 1.5 × (3.5 + 1.2) ≈ 7, which the Double could cast on its own turn anyway; the gain is tempo (bursts before it dies ≈ 0.4 × 7 ≈ 2.8, plus a Seed burst the same turn ≈ 1) ≈ 3.8 vs the Bonus Action (0.6A ≈ 2.4) + 1 Thread | Slightly up, braked by the draw (DV32) (V1, V1b) |
 | `SPL_Deceiver_MirroredSelf.plan_b_range_next` | 9 m | Only if probe B4 fails; Eidolon's summon range | — |
+
+## ARC-0020 as built (DV38–DV46, played in QA_ARC-0020 2026-12-09)
+
+QA_ARC-0020 proves the rules work (89 tests, 87 pass, 2 skipped); it measured no balance metric. Directions, against the
+sizes above:
+
+| Change | Direction | Verdict until the V checks |
+|---|---|---|
+| DV38 Eidolon summons one Double at any slot | **Down** from slot 3 (was 2, then 3 bodies per cast) | Bodies now come from tempo, not from the slot |
+| DV39, DV46 Twice-Told: Eidolon (7: the first each turn costs no action; 12: the first two) | **Up** at 7 and 12: one (two) extra bodies a turn for a slot each | ⚠️ watch slots spent on Eidolon per fight; the cap (4, 5) and the slot are the brakes |
+| DV44 Twice-Told Whispers (8: the first each turn costs no action) | **Up** at 8: a free cantrip a turn (≈ 0.6A) | ✅ in band: a cantrip, Doubt only on a Seeded target |
+| DV42 Veiled: Doubt gives Disadvantage against her, Advantage against her Doubles; Doubt's −1 to attacks against her only | **Up** for her defence; the Doubles fall faster, which plants more Doubt | ⚠️ watch the loop at Tier I–II: more Doubles destroyed = more Doubt = more Advantage on the Doubles |
+| DV43 Splinter 4 m always; Tier III no wider | **Up** at 1–11 (3 → 4 m: 1.5 → 2 enemies, ≈ +33% per Splinter); **down** at 12 against the sizes above (the "wider manual Splinters" term, ≈ 7 per fight, leaves; the doubled Tier III Splinter is gone) | ✅ the Tier III burst stays the peak (≈ 27 per fight) |
+| DV40 Telepathy back · DV41 The Veil in two · DV45 Pomegranates | Flat (utility, text, names) | — |
+
+**Net reading:** power moves from bodies per cast to bodies per turn, and from the Tier III radius to the Doubles' tempo. The
+V checks below are the balance pass; L4.4–L4.5 (Splinter on Command's use rate, V1) were skipped in QA.
 
 ## What would prove it wrong (playtest — merge into the playtest ticket)
 

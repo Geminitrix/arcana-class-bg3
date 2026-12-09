@@ -1,5 +1,5 @@
 id: SPL_Veilwalker_ReadyWhichOne
-reviewed: "2026-10-16 ARC-0019 — values read from the game (Veil build, 2026-10-07); no change from DV18–DV30; 2026-10-16 ARC-0020 checked; 2026-10-16 ARC-0021 checked; 2026-11-25 ARC-0036 — DV37 (ids renamed), no change"
+reviewed: "2026-10-16 ARC-0019 — values read from the game (Veil build, 2026-10-07); no change from DV18–DV30; 2026-10-16 ARC-0020 checked; 2026-10-16 ARC-0021 checked; 2026-11-25 ARC-0036 — DV37 (ids renamed), no change; 2026-12-09 ARC-0020 — DV38–DV46 checked against the built game (QA_ARC-0020 played), no change"
 kind: spell
 subclass: Veilwalker
 ticket: ARC-0019

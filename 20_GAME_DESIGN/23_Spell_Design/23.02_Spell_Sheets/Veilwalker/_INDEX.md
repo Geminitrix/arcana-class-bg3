@@ -26,13 +26,13 @@ One sheet per card, passive and status family (00.08). Design: `21.04/Veilwalker
 | [SPL_Double_ReflectedFalsehood](SPL_Double_ReflectedFalsehood.md) | Reflected Falsehood | Double's spell | 5 |
 | [SPL_Double_Unveil](SPL_Double_Unveil.md) | Unveil | Double's spell | 9 |
 | [SPL_Double_Dismiss](SPL_Double_Dismiss.md) | Dismiss | Double's spell | 1 |
-| [FEAT_TheVeil](FEAT_TheVeil.md) | The Veil | passive (visible, the core rule) | 1 |
+| [FEAT_TheVeil](FEAT_TheVeil.md) | The Veil: Doubt · The Veil: Double | passives (visible, the core rule) | 1 |
 | [FEAT_TwoTruths](FEAT_TwoTruths.md) | Two Truths | passive | 5 |
 | [FEAT_Unveil](FEAT_Unveil.md) | Unveil | passive | 9 |
 | [FEAT_DoublesCap](FEAT_DoublesCap.md) | Cap 4 · cap 5 | hidden passives | 8 · 12 |
-| [FEAT_AspectAwakening](FEAT_AspectAwakening.md) | 2 - The High Priestess: Awakening (Veiled · Two Pillars · Aspect of Doubt) | passive + tiers | 3 (tiers at 3 / 7 / 12) |
+| [FEAT_AspectAwakening](FEAT_AspectAwakening.md) | 2 - The High Priestess: Awakening (Veiled · Two Pillars · Pomegranates) | passive + tiers | 3 (tiers at 3 / 7 / 12) |
 | [STA_DoubleOfTheVeil](STA_DoubleOfTheVeil.md) | Double of the Veil and Veil layers | status family | 1 |
 | [STA_Doubt](STA_Doubt.md) | Doubt and Deluded | status family | 1 |
 | [STA_Seed](STA_Seed.md) | Seed and Paranoia | status family | 2 |
 
-Levels are the approved map (DV28, ARC-0019); the game still has the Veil build map and names until the build. Telepathy leaves the Veilwalker (DV26): no sheet.
+Levels are the built map (DV35, ARC-0020, played 2026-12-09). Telepathy (level 1, DV40), Twice-Told: Eidolon (level 7, in SPL_Eidolon) and Twice-Told: Whispers (level 8, in SPL_MaliciousWhispers) have no sheet of their own.

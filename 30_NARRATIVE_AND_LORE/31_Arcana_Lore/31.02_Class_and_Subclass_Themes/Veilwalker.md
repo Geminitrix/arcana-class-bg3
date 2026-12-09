@@ -2,7 +2,7 @@
 id: 31.02/Veilwalker
 owner: Lore Writer
 source: 21.04/Veilwalker/DESIGN.md §2, §11 · DECISIONS.md DV1–DV2, DV13, DV18–DV20, DV29–DV30 · 31.01_Lore_Bible.md
-reviewed: 2026-10-16 ARC-0019 — created (propagation, 00.08); DV31 checked, no change; 2026-10-16 ARC-0019 — DV32 checked, no change; 2026-10-16 ARC-0020 — sizes approved (25), names patch drafted; no change; 2026-10-16 ARC-0021 — display name *Veilwalker* (DV33); 2026-10-16 ARC-0020 — Task 0.5 prepared (Splinter on Command), no change; 2026-10-16 ARC-0020 — Tasks 0.6–0.7 prepared, no change; 2026-10-16 ARC-0020 — stage 1 applied (names in game), no change; 2026-11-25 ARC-0020 — level map v2 (DV35) checked, no change; 2026-11-25 ARC-0020 — build kit checked, no change (game unchanged); 2026-11-25 ARC-0020 — DV36 (Osiris goals) checked, no change; 2026-11-25 ARC-0036 — DV37 (ids renamed), no change
+reviewed: 2026-10-16 ARC-0019 — created (propagation, 00.08); DV31 checked, no change; 2026-10-16 ARC-0019 — DV32 checked, no change; 2026-10-16 ARC-0020 — sizes approved (25), names patch drafted; no change; 2026-10-16 ARC-0021 — display name *Veilwalker* (DV33); 2026-10-16 ARC-0020 — Task 0.5 prepared (Splinter on Command), no change; 2026-10-16 ARC-0020 — Tasks 0.6–0.7 prepared, no change; 2026-10-16 ARC-0020 — stage 1 applied (names in game), no change; 2026-11-25 ARC-0020 — level map v2 (DV35) checked, no change; 2026-11-25 ARC-0020 — build kit checked, no change (game unchanged); 2026-11-25 ARC-0020 — DV36 (Osiris goals) checked, no change; 2026-11-25 ARC-0036 — DV37 (ids renamed), no change; 2026-12-09 ARC-0020 — DV40 (Telepathy: the secret knowledge) and DV45 (Tier III *Pomegranates*) in the readings
 ---
 
 # 31.02 · Theme — The Veilwalker (II · The High Priestess · Aspect of Doubt)
@@ -20,9 +20,9 @@ pomegranates**. A scroll half hidden by her mantle holds a law she does not show
 | Reading | Where the player meets it |
 |---|---|
 | The veil between what is and what seems | **The Veil** (the core rule), *Veilstep*, *Veiled Prison*, *Veiled* (Tier I) |
-| The pomegranates on the veil | **Seed of Doubt** and its **Seed** — planted now, bursting later |
+| The pomegranates on the veil | **Seed of Doubt** and its **Seed** — planted now, bursting later; *Pomegranates* (Tier III) — fruits full of seeds that burst: a Double struck down splinters by itself (DV45) |
 | The two pillars, black and white | *Two Truths* (her Doubles cast her spells), *Two Pillars* (Tier II) |
-| The half-hidden scroll | **Doubt** — the rule the enemy can't read; **Deluded** |
+| The half-hidden scroll | **Doubt** — the rule the enemy can't read; **Deluded**; *Telepathy* — the secret knowledge: she reads minds (DV40) |
 | Reversed: secrets revealed | *The Veil Lifts* (Aspect card) — every lie bursts at once |
 
 ## Ties to the lore bible

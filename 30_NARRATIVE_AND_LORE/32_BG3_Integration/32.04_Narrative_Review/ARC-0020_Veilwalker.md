@@ -2,8 +2,8 @@
 id: 32.04/ARC-0020_Deceiver
 owner: Lore Writer
 ticket: ARC-0020
-source: 55/_wip/Deceiver/arc0020/10_names.patch (drafts, 2026-10-16) · 32.01/Deceiver.md · 31.01 §5 · 31.03 · 33.03
-reviewed: 2026-10-16 ARC-0020 — Narrative gate, stage 1 texts
+source: 55/_wip/Deceiver/arc0020/10_names.patch (drafts, 2026-10-16) · 32.01/Deceiver.md · 31.01 §5 · 31.03 · 33.03 · 32.01/Veilwalker.md (regenerated 2026-12-09 from the game)
+reviewed: 2026-10-16 ARC-0020 — Narrative gate, stage 1 texts; 2026-12-09 ARC-0020 — final Narrative gate, the built Veilwalker (English)
 ---
 
 # 32.04 · Narrative gate — The Deceiver, refining build stage 1 (ARC-0020)
@@ -44,3 +44,16 @@ Owner chose; "walks" became "steps through" so the line doesn't repeat the name.
 | Awakened III status, last line | *Aspect of Doubt: A Double destroyed by an enemy splinters by itself, your Splinters reach [2], and you can use Ready: Which One?.* (its Two Pillars line now names the Seed) | Owner-approved, 2026-10-16 |
 | Grand Deception | *Surround yourself with Doubles until you reach your limit. Every nearby enemy that fails to see through the lie gains Doubt for each of your Doubles already standing beside it.* | Owner-approved, 2026-10-16 |
 | Grand Deception, extra | *…Enemies within [1] that fail a Wisdom Saving Throw gain 1 stack of Doubt for each of your Doubles that stood within [2] of them before the cast. A third stack leaves a creature Deluded.* | Owner-approved, 2026-10-16 |
+
+## Final gate — the built Veilwalker (2026-12-09)
+
+Result: **pass** — Owner, 2026-12-09: after playing QA_ARC-0020 whole (levels 1–12, every text read in the game), the
+Owner declared the Veilwalker finished and ready to play in English. The final polish of the English waits for ARC-0006.
+
+| Item | Text | Verdict |
+|---|---|---|
+| Names added after stage 3 (DV40–DV45) | *The Veil: Doubt*, *The Veil: Double*, *Telepathy*, *Twice-Told: Eidolon*, *Twice-Told: Whispers*, *Pomegranates* (replaces *Aspect of Doubt*), *The Veil: Four Doubles* / *Five Doubles* | Written by the Owner in the Toolkit; played in the game; pass |
+| Descriptions | Every spell, passive and status text of the build as `32.01/Veilwalker.md` lists it (the Owner's Toolkit edits included) | Played in the game; pass. *Pomegranates* drops "your Splinters reach [1]" (DV43) |
+| Style | Every `[n]` has its parameter; no *Deceiver* left in the English loca (audit 2026-12-09) | Pass |
+
+**Translations affected:** the 15 other languages do not carry the Veilwalker's new texts yet (localization round, ARC-0013).
