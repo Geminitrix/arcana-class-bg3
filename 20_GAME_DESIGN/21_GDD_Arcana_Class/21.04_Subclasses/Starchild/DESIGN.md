@@ -1,8 +1,8 @@
 ---
 id: 21.04/Starchild/DESIGN
 owner: Lead Class Designer
-state: design rewritten to the subclass standard v2.1 (SC0–SC42, 2026-12-09); sizes approved in 25 (SC33–SC36); Design and Narrative gates pending; not built — the game still has the 3.1 kit (`05.02/Starchild.md`)
-reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REFINE_Starchild.md; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — standards pass (SC37–SC42): level map v2 (Outpouring ranks at 4 and 8), tier names, Undying Hope's deepest mark, Dawnbringer the capstone at 11, the Great Star's technique, action types; rewritten in the Lionheart's layout with Osiris goals per feature and ids in taxonomy v2
+state: design rewritten to the subclass standard v2.1 (SC0–SC43, 2026-12-09); sizes approved in 25 (SC33–SC36); Design and Narrative gates pending; not built — the game still has the 3.1 kit (`05.02/Starchild.md`)
+reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REFINE_Starchild.md; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — standards pass (SC37–SC42): level map v2 (Outpouring ranks at 4 and 8), tier names, Undying Hope's deepest mark, Dawnbringer the capstone at 11, the Great Star's technique, action types; rewritten in the Lionheart's layout with Osiris goals per feature and ids in taxonomy v2; 2026-12-09 ARC-0025 — SC43: Flare a level-5 card at 10
 ---
 
 # The Starchild — XVII · The Star · Aspect of Hope
@@ -12,7 +12,7 @@ reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REF
 > cases and the technical pattern that builds it.
 >
 > Designed through the process in `21.04_Subclasses/_SUBCLASS_STANDARD.md` (tickets ARC-0023 and ARC-0025; decisions
-> SC0–SC42 in `DECISIONS.md`; the card review in `REFINE_Starchild.md`). Every gameplay effect lives in Stats, Osiris
+> SC0–SC43 in `DECISIONS.md`; the card review in `REFINE_Starchild.md`). Every gameplay effect lives in Stats, Osiris
 > and Khonsu, so the subclass runs in **both editions** (PC with the deck, console without Script Extender).
 >
 > **Numbers live in `25_Master_Data`** (ADR-0005). Where a value is needed this document says *(25)*; every size is
@@ -205,7 +205,7 @@ All cards are containers (§5.2). The level is the card level (slot level); *gai
 | **Tether** | 4 · 9 | **Bonus Action** (SC42) | 18 m: pull an ally 9 m toward her, no opportunity attacks; a marked ally also ends Stunned / Restrained / Paralysed | **Starline** — the ally +AC until their turn | **Solar Wake** — enemies next to the ally's start are set Burning | **Undertow** — those enemies get half movement |
 | **Stillness** | 5 · 9 | Action | 18 m, 6 m zone for 1 turn: enemies inside Silenced; still inside at the end, Restrained; an enemy inside attacking a marked ally has Disadvantage | **Fixed Stars** — Restrain save harder | **High Noon** — zone larger | **Midnight** — Silence 1 turn longer |
 | **Long Twilight** | 5 · 10 | Action | Allies within 6 m for 3 turns: Dusk begins at ⅔ | **Blue Hour** — Nightfall begins at ⅓ | **Golden Hour** — radius larger | **Long Night** — longer |
-| **Flare** | 6 · 10 | Action, no cooldown (3 copies) | 18 m, 3 m radius, DEX save: Fire and Burning; allies in the area in Dusk / Nightfall are answered | **Supernova** — more damage on the centre target | **Solar Flare** — radius larger | **Moonburn** — Burning longer, the burnt slowed |
+| **Flare** | 5 · 10 | Action, no cooldown (3 copies) | 18 m, 3 m radius, DEX save: Fire and Burning; allies in the area in Dusk / Nightfall are answered | **Supernova** — more damage on the centre target | **Solar Flare** — radius larger | **Moonburn** — Burning longer, the burnt slowed |
 | **Dawnbringer** (capstone) | 6 · 11 | **Bonus Action**, long-rest cooldown, Unique, no Concentration | For 3 turns, every heal she casts on an ally in Dusk answers as if it were Nightfall | **Daystar** — Dawn bigger | **Sunrise** — the Sun's spill wider | **Moonset** — longer |
 
 ### 6.1 *Outpouring* — the signature button in ranks (§6.4 of the standard)
@@ -440,7 +440,7 @@ check (OR-13) runs on the local extraction before the build.
 | *Tether* | `Target_Arcana_Drawn_Gen_Tether` → `Target_Arcana_Created_Spell_Tether_Starline`, `_SolarWake`, `_Undertow` | `_5`–`_6` |
 | *Stillness* | `Target_Arcana_Drawn_Gen_Stillness` → `Target_Arcana_Created_Spell_Stillness_FixedStars`, `_HighNoon`, `_Midnight` | `_6` |
 | *Long Twilight* | `Target_Arcana_Drawn_Gen_LongTwilight` → `Shout_Arcana_Created_Spell_LongTwilight_BlueHour`, `_GoldenHour`, `_LongNight` | `_6` |
-| *Flare* | `Target_Arcana_Drawn_Gen_Flare` → `Target_Arcana_Created_Spell_Flare_Supernova`, `_SolarFlare`, `_Moonburn` | — |
+| *Flare* | `Target_Arcana_Drawn_Gen_Flare` → `Target_Arcana_Created_Spell_Flare_Supernova`, `_SolarFlare`, `_Moonburn` | `_6` |
 | *Dawnbringer* | `Target_Arcana_Drawn_Gen_Dawnbringer` → `Shout_Arcana_Created_Spell_Dawnbringer_Daystar`, `_Sunrise`, `_Moonset` | — |
 | *Sing a Hymn* | `Target_Arcana_Util_Gen_SingAHymn` → `Shout_Arcana_Created_Spell_SingAHymn_Stars`, `_Sun`, `_Moon` | — |
 | *Lantern* | `Target_Arcana_Util_Gen_Lantern` → `Shout_Arcana_Created_Spell_Lantern_Wayfinder`, `_Noonlight`, `_Moonshadow` | — |
@@ -465,7 +465,6 @@ Gravity, Lunar Aegis, Solar Purge, Starbreath, Stellar Grace, Starcall (`STARCAL
 
 | Item | Decided in |
 |---|---|
-| **Flare at level 10 is a level-6 card, but the Arcana's L6 slot arrives at 11** (`05.01` §3): at 10 it can't be cast. A level-5 card at 10, or another level | Owner, next question |
 | Ids of §12.5 | Design gate (Owner) |
 | Vanilla-name check of every display name and status id | Narrative gate; the local extraction before the build |
 | Container type for a card whose children are `Shout` (Hesperus, Elpis' Jar, Long Twilight, Dawnbringer) — `Target` container as the Lionheart's | `SPEC_ARC-0025` probe |

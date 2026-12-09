@@ -1,5 +1,5 @@
 id: SPL_Starchild_Flare
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R3 sizes approved (SC35)"
+reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R3 sizes approved (SC35); 2026-12-09 ARC-0025 — SC43: a level-5 card at level 10, the approved size is its _6 variant"
 kind: spell
 subclass: Starchild
 ticket: ARC-0023
@@ -18,10 +18,11 @@ values:
 # until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
 pending_build:
   name_next:         { value: "Flare (Supernova · Solar Flare · Moonburn)", note: "SC26, SC32" }
-  damage_next:       { value: "6d6 (DEX save, half on a save); Burning 2 turns", unit: damage, type: Fire }
+  card_level_next:   { value: 5, note: "SC43: gained at level 10 (L5 slot); upcast _6 from level 11" }
+  damage_next:       { value: "5d6 (DEX save, half on a save); Burning 2 turns", unit: damage, type: Fire, by_level: { 5: 5d6, 6: 6d6 }, note: "SC43: level-5 card gained at 10; keys are slot levels" }
   retires:           { value: "stun", note: "no Stun (SC26)" }
   answers:           { value: "allies in the area in Dusk or Nightfall", note: "an area answer: never the first heal of the turn" }
-  answer_heal:       { value: "6d4 + spellcasting modifier", unit: healing }
+  answer_heal:       { value: "5d4 + spellcasting modifier", unit: healing, by_level: { 5: "5d4 + mod", 6: "6d4 + mod" } }
   stars_centre:      { value: "+3d6 on the centre target", unit: damage, note: "Supernova: the centre target" }
   sun_radius_next:   { value: "5", unit: metres, note: "Solar Flare" }
   moon_burning_next: { value: "3 turns, and half movement 1 turn", unit: turns, note: "Moonburn; the burnt are slowed" }
