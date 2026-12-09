@@ -2,7 +2,7 @@
 id: 21.03/Starchild
 owner: Lead Class Designer
 source: 21.04_Subclasses/Starchild/DESIGN.md §9 (SC29, SC32, SC37–SC42)
-reviewed: 2026-10-16 ARC-0023 — written from the approved map (SC29) and names (SC32); build pending; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): no change; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — level map v2 (SC37): Outpouring ranks at 4 and 8; tiers named (SC38); Dawnbringer the capstone at 11, Flare at 10 (SC40)
+reviewed: 2026-10-16 ARC-0023 — written from the approved map (SC29) and names (SC32); build pending; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): no change; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — level map v2 (SC37): Outpouring ranks at 4 and 8; tiers named (SC38); Dawnbringer the capstone at 11, Flare at 10 (SC40); SC43 Flare a level-5 card; SC44 Tether and Dawnbringer Actions
 ---
 
 # 21.03 · Progression — The Starchild (levels 1–12)
@@ -21,9 +21,9 @@ is a container with a child per Hymn (Stars / Sun / Moon); cards by container na
 | **6** | — | Halo · Guiding Light | Shelter for the wounded; the wounded save themselves |
 | **7** | Tier II *Starfall* | Elpis' Jar *(ultimate)* | Every fall answered at once |
 | **8** | Light in the Dark (+ feat) | Outpouring rank III | The turn: she steps into the dark herself |
-| **9** | — | Tether *(bonus action)* · Stillness | Pull the fallen out; hold the field |
+| **9** | — | Tether · Stillness | Pull the fallen out; hold the field |
 | **10** | — | Long Twilight · Flare | The dusk comes early; fire that also answers the fallen |
-| **11** | — | Dawnbringer *(capstone, bonus action)* | The dawn comes early |
+| **11** | — | Dawnbringer *(capstone)* | The dawn comes early |
 | **12** | Tier III *Eclipse* | — (Starfall +1 turn) | Sun, moon and stars as one |
 | 13–20 | Reserved (expansion module, `21.07`) | | |
 

@@ -1,8 +1,8 @@
 ---
 id: 22.05/Starchild
 owner: Balance Designer
-source: 21.04/Starchild/DECISIONS.md (SC0–SC32), DESIGN.md §12, REFINE_Starchild.md, 25 (*_Starchild_*)
-reviewed: 2026-10-16 ARC-0023 — created (propagation, 00.08); directions only, values in the balance pass; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
+source: 21.04/Starchild/DECISIONS.md (SC0–SC44), DESIGN.md §12, REFINE_Starchild.md, 25 (*_Starchild_*)
+reviewed: 2026-10-16 ARC-0023 — created (propagation, 00.08); directions only, values in the balance pass; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-09 ARC-0025 — standards pass SC37–SC44: section added
 ---
 
 # 22.05 · Balance — The Starchild (current verdict)
@@ -32,7 +32,7 @@ holds the **direction** of each change and what would prove it wrong. Values: `2
 | SC6 Hymns shape every heal: Stars focused, Sun radiant spill, Moon tidal | **Flat** in total, different shape | `SPL_Starchild_Outpouring` `stars_focus`, `sun_spill_share`, `moon_now_share`, `moon_tide_turns` | ⚠️ the Sun's spill total over several allies must stay **below** the Stars on one ally (SC6 brake, B1) |
 | SC10 Dusk / Nightfall marks; her heal answers them (Dawn on Nightfall) | **Up** on marked allies | `FEAT_Starchild_DuskAndNightfall` `dusk_answer`, `dawn_answer`, thresholds ‹½› / ‹¼› | ⚠️ waiting for Nightfall must stay a gamble: the Dawn bonus below the expected cost of an ally's exposure (B3) |
 | SC11 Downed clears the mark | **Down** for yo-yo reviving | — (rule) | ✅ stops the BG3 Downed-then-heal loop from paying Dawn |
-| SC12 Light in the Dark (level 10) | **Up** at 10 | `FEAT_Starchild_LightInTheDark` `self_bonus` | ⚠️ her bonus + the target's mark ≤ Dawn (cap in `25`) |
+| SC12 Light in the Dark (level 8, SC37) | **Up** at 8 | `FEAT_Starchild_LightInTheDark` `self_bonus` | ⚠️ her bonus + the target's mark ≤ Dawn (cap in `25`) |
 | SC13 Elpis' Jar answers every mark at once | **Up** with the field's danger | `SPL_Starchild_ElpisJar` `plain_heal`, `dusk_heal`, `dawn_heal` | ⚠️ the strongest heal of the class at level 7; once per combat is the brake |
 | SC16–SC19 Awakening: answered marks; Tier I Great Star + Undying Hope, Tier II conditions, Tier III Eclipse | **Up** at 7 and 12; +3 Wisdom and damage riders **leave** | `FEAT_Starchild_AspectAwakening` `goals_next` ‹3 / 5 / 8›, `STA_Starchild_TierConditions` `duration_next` | ⚠️ price the best case (B2); check Great Star vs Eclipse evens out across singers (B4) |
 | SC19 First heal of the turn gate | **Down** (one empowered heal per round) | `first_heal_gate` (1 turn, StartTurn) | ✅ caps Tier II / III to one trigger per round |
@@ -59,7 +59,7 @@ in danger, and a fallen ally loses the mark.
 
 | V# | Fight | Metric | Right if | Wrong if |
 |---|---|---|---|---|
-| V1 | Level 5, any | Turns she waits for Nightfall vs answers Dusk | Both happen; waiting sometimes costs an ally | Always one or the other |
+| V1 | Level 4, any | Turns she waits for Nightfall vs answers Dusk | Both happen; waiting sometimes costs an ally | Always one or the other |
 | V2 | Level 3–7 | Turn the Awakening tiers wake | Wakes in a fight with real danger | Wakes in easy fights, or never |
 | V3 | Level 7, Sun day | Total Sun healing vs a Stars day on the same fight | Each wins its own fight | One Hymn always wins |
 | V4 | Level 12, Tier III | Eclipse first heal per round | Feels like the peak, not a wipe of the fight | Decides the fight alone |
@@ -103,3 +103,23 @@ ally for 3 turns ≈ 0.7A — **watch** (weak by the formula; a level-2 bonus ac
 Lantern +1 to two skills for the group within 6 m, against Weaver Hand: Guide's +1d4 (≈2.5) on one check of one
 target with Concentration. Light in the Dark + spellcasting modifier, never on a Dawn: slot 5, Dusk +12.5 + 5 = 17.5
 < Dawn +22.5 (cap SC12).
+
+## ARC-0025 standards pass — SC37–SC44, 2026-12-09
+
+No size changes except Flare's base (SC43); the rest moves levels or action types. Slot levels from `05.01` §3
+(Warlock-like: L2 at 3–4, L4 at 7–8, L5 at 9–10, L6 at 11–12); modifier +4 to level 7, +5 from 8.
+
+| Change | Direction | Arithmetic | Verdict |
+|---|---|---|---|
+| SC37 Nightfall and Dawn at 4 (was 5) | **Up** one level earlier | Slot 2 Lodestar Balm on Nightfall: 2d10 + 4 + Dawn 2d8 = 11 + 4 + 9 = 24 (vs 15 unmarked, 20 on Dusk) | ✅ the Dawn bonus scales with the slot, so arriving earlier arrives smaller |
+| SC37 Light in the Dark at 8 (was 10) | **Up** two levels earlier | Slot 4: Dusk +10 + 5 = 15 < Dawn +18 | ✅ the SC12 cap holds at 8 |
+| SC39 Undying Hope gives Dusk at level 3 | **Down** at 3 | The rescue answers +2d4 (5) instead of +2d8 (9) at slot 2 | ✅ |
+| SC40 / SC44 Dawnbringer at 11 (was 12), an Action | **Up** one level earlier | 3 turns of Dusk answered as Nightfall: slot 6, +6d8 − 6d4 = +12 a heal; the turn it is cast still heals (Outpouring) | ⚠️ watch V5 — the capstone budget (`22.06`) |
+| SC43 Flare a level-5 card at 10 | **Down** at 10 | 5d6 (17.5, half on a save) on ~3 targets + Burning; answer 5d4 + 5 (17.5); at 11 the approved 6d6 / 6d4 + 5 via `_6` | ✅ below the slot-5 band on purpose (SC26) |
+| SC41 The Great Star answers by itself | **Up** (action economy) | 2 answers of Lodestar Balm at her slot (slot 2: 2d10 + 4 = 15, + the mark's bonus) with no action spent, once per combat | ⚠️ watch V6 — free healing at Tier I |
+| SC44 Tether an Action | — | Rescue + Outpouring the same turn; no Comet that turn | ✅ the turn's choice (Comet vs control) stays |
+
+| # | Level, Hymn | Watch | Healthy | Broken |
+|---|---|---|---|---|
+| V5 | Level 11, any | Dawnbringer's 3 turns | A strong close to a hard fight | Every Dusk a Dawn makes waiting for Nightfall pointless all fight |
+| V6 | Level 3–6, any | The Great Star's two free answers | It saves a fight once | Tier I becomes the strongest heal of the day at 3 |

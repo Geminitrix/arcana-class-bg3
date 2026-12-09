@@ -1,8 +1,8 @@
 ---
 id: 21.04/Starchild/DESIGN
 owner: Lead Class Designer
-state: design rewritten to the subclass standard v2.1 (SC0–SC43, 2026-12-09); sizes approved in 25 (SC33–SC36); Design and Narrative gates pending; not built — the game still has the 3.1 kit (`05.02/Starchild.md`)
-reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REFINE_Starchild.md; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — standards pass (SC37–SC42): level map v2 (Outpouring ranks at 4 and 8), tier names, Undying Hope's deepest mark, Dawnbringer the capstone at 11, the Great Star's technique, action types; rewritten in the Lionheart's layout with Osiris goals per feature and ids in taxonomy v2; 2026-12-09 ARC-0025 — SC43: Flare a level-5 card at 10
+state: design rewritten to the subclass standard v2.1 (SC0–SC44, 2026-12-09); sizes approved in 25 (SC33–SC36); Design and Narrative gates pending; not built — the game still has the 3.1 kit (`05.02/Starchild.md`)
+reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REFINE_Starchild.md; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — standards pass (SC37–SC42): level map v2 (Outpouring ranks at 4 and 8), tier names, Undying Hope's deepest mark, Dawnbringer the capstone at 11, the Great Star's technique, action types; rewritten in the Lionheart's layout with Osiris goals per feature and ids in taxonomy v2; 2026-12-09 ARC-0025 — SC43: Flare a level-5 card at 10; 2026-12-09 ARC-0025 — SC44: Tether and Dawnbringer Actions (they pair with Outpouring, a bonus action)
 ---
 
 # The Starchild — XVII · The Star · Aspect of Hope
@@ -12,7 +12,7 @@ reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REF
 > cases and the technical pattern that builds it.
 >
 > Designed through the process in `21.04_Subclasses/_SUBCLASS_STANDARD.md` (tickets ARC-0023 and ARC-0025; decisions
-> SC0–SC43 in `DECISIONS.md`; the card review in `REFINE_Starchild.md`). Every gameplay effect lives in Stats, Osiris
+> SC0–SC44 in `DECISIONS.md`; the card review in `REFINE_Starchild.md`). Every gameplay effect lives in Stats, Osiris
 > and Khonsu, so the subclass runs in **both editions** (PC with the deck, console without Script Extender).
 >
 > **Numbers live in `25_Master_Data`** (ADR-0005). Where a value is needed this document says *(25)*; every size is
@@ -202,11 +202,11 @@ All cards are containers (§5.2). The level is the card level (slot level); *gai
 | **Halo** | 2 · 6 | Bonus Action | 18 m, 3 turns, no Concentration: +AC to an ally **while in Dusk or Nightfall** | **Starshield** — +1 more | **Corona** — an enemy that hits the ally is set Burning | **Moon Ring** — 2 turns longer |
 | **Guiding Light** | 3 · 6 | **Action** (SC42) | Mark an enemy for 3 turns, no Concentration; allies in Dusk / Nightfall who hit it regain HP | **Polaris** — bigger | **Sun Dog** — jumps to the nearest enemy when it dies | **Moonpath** — 2 turns longer, the enemy is slowed |
 | **Elpis' Jar** (ultimate) | 4 · 7 | Bonus Action, once per combat, Unique | Heals every ally within 18 m and **answers every mark at once** (Nightfall → Dawn, Dusk → strong, unmarked → plain) | **Wishing Star** — marked allies' heals bigger | **Midsummer** — radius larger | **Harvest Moon** — every ally healed keeps a tide |
-| **Tether** | 4 · 9 | **Bonus Action** (SC42) | 18 m: pull an ally 9 m toward her, no opportunity attacks; a marked ally also ends Stunned / Restrained / Paralysed | **Starline** — the ally +AC until their turn | **Solar Wake** — enemies next to the ally's start are set Burning | **Undertow** — those enemies get half movement |
+| **Tether** | 4 · 9 | **Action** (SC44) | 18 m: pull an ally 9 m toward her, no opportunity attacks; a marked ally also ends Stunned / Restrained / Paralysed | **Starline** — the ally +AC until their turn | **Solar Wake** — enemies next to the ally's start are set Burning | **Undertow** — those enemies get half movement |
 | **Stillness** | 5 · 9 | Action | 18 m, 6 m zone for 1 turn: enemies inside Silenced; still inside at the end, Restrained; an enemy inside attacking a marked ally has Disadvantage | **Fixed Stars** — Restrain save harder | **High Noon** — zone larger | **Midnight** — Silence 1 turn longer |
 | **Long Twilight** | 5 · 10 | Action | Allies within 6 m for 3 turns: Dusk begins at ⅔ | **Blue Hour** — Nightfall begins at ⅓ | **Golden Hour** — radius larger | **Long Night** — longer |
 | **Flare** | 5 · 10 | Action, no cooldown (3 copies) | 18 m, 3 m radius, DEX save: Fire and Burning; allies in the area in Dusk / Nightfall are answered | **Supernova** — more damage on the centre target | **Solar Flare** — radius larger | **Moonburn** — Burning longer, the burnt slowed |
-| **Dawnbringer** (capstone) | 6 · 11 | **Bonus Action**, long-rest cooldown, Unique, no Concentration | For 3 turns, every heal she casts on an ally in Dusk answers as if it were Nightfall | **Daystar** — Dawn bigger | **Sunrise** — the Sun's spill wider | **Moonset** — longer |
+| **Dawnbringer** (capstone) | 6 · 11 | **Action** (SC44), long-rest cooldown, Unique, no Concentration | For 3 turns, every heal she casts on an ally in Dusk answers as if it were Nightfall | **Daystar** — Dawn bigger | **Sunrise** — the Sun's spill wider | **Moonset** — longer |
 
 ### 6.1 *Outpouring* — the signature button in ranks (§6.4 of the standard)
 
@@ -218,8 +218,8 @@ All cards are containers (§5.2). The level is the card level (slot level); *gai
 
 ### 6.2 *Dawnbringer* — the capstone (level 11)
 
-Long-rest cooldown, Unique, and it acts on the turn it is cast (§6.3 of the standard): as a **bonus action** it leaves
-her action free, so the same turn a heal on an ally in Dusk already answers as Nightfall — a Dawn (SC40).
+Long-rest cooldown, Unique, and it acts on the turn it is cast (§6.3 of the standard): it is an **Action**, so her bonus
+action stays free for Outpouring — the same turn, Outpouring on an ally in Dusk answers as Nightfall: a Dawn (SC40, SC44).
 
 ### 6.3 Utilities (outside the PC deck)
 
@@ -348,7 +348,7 @@ long dusk and the flare, the dawn, the eclipse).
 
 - **Morning:** sing the Hymn for the day ahead (seek, talk or deceive with Lantern; the light for the fights).
 - **Turn 1:** Comet for Afterglow; Outpouring if someone already bleeds. Unsung: Sing a Hymn as the bonus action.
-- **Turns 2–3:** Outpouring every turn on the marked; Tether pulls a cornered ally out and she heals them the same turn.
+- **Turns 2–3:** Outpouring every turn on the marked; Tether (action) pulls a cornered ally out and Outpouring (bonus action) heals them the same turn.
 - **The dark turn:** Elpis' Jar answers every mark at once; The Great Star keeps answering for 2 turns while she acts.
 - **Long fights:** Rekindle brings the dead back into Nightfall — her next heal is a Dawn.
 
@@ -487,6 +487,6 @@ Gravity, Lunar Aegis, Solar Purge, Starbreath, Stellar Grace, Starcall (`STARCAL
 | Starfall | The healed ally's next hit within 2 turns sets Dazzled / half movement / Burning by Hymn; from level 12 one turn longer |
 | Eclipse | The first heal joins the three shapes and passes the three conditions |
 | Light in the Dark | At level 8 she can carry Dusk; her heals are + her modifier while she does; not added to a Dawn |
-| Tether | A bonus action pulls an ally 9 m with no opportunity attacks; a marked ally loses Stunned / Restrained / Paralysed; she still heals that turn |
-| Dawnbringer | As a bonus action; the same turn a heal on a Dusk ally is a Dawn; once per long rest |
+| Tether | An action pulls an ally 9 m with no opportunity attacks; a marked ally loses Stunned / Restrained / Paralysed; she still heals that turn |
+| Dawnbringer | An action; the same turn Outpouring on a Dusk ally is a Dawn; once per long rest |
 | Lantern | The light and the skill bonus are on out of combat and off in combat |
