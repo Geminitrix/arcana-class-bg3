@@ -581,7 +581,7 @@
         <field name="Cooldown" type="EnumerationTableFieldDefinition" value="OncePerTurn" enumeration_type_name="CooldownType" version="1" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and Enemy() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(SELF,LIONHEART_POUNCE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION,100,-1)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Action_Jump" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Monster_Minotaur_Jump" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf8e87dbegb8a5gb2d0gefa5gdbe4a342923e" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hfdccd255g2eaeg834bg898fg3708237042b6" version="2" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="1d6" />
@@ -808,5 +808,6 @@
         <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Healing" enumeration_type_name="VerbalIntent" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
       </fields>
-    </stat_object></stat_objects>
+    </stat_object>
+  </stat_objects>
 </stats>

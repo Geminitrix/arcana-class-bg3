@@ -58,8 +58,249 @@ my %ANIM = (
 # ---------------------------------------------------------------- patch builder
 my (%body, %loca, @lorder);
 sub L { my ($k, $t) = @_; die "loca $k twice\n" if exists $loca{$k}; $loca{$k} = $t; push @lorder, $k; "{{$k}}" }
+# ARC-0043: the Owner's Toolkit edits of 2026-12-09 (icons, MemoryCost dropped, Infinity's VFX, the weapon attacks
+# written out instead of `using Target_MainHandAttack`). Read from the game by comparing the Toolkit save with the last
+# commit; applied on top of what the code above builds. undef removes the field.
+my %OWNER = (
+    'Arcana_Passive_DrawingSteel' => {
+        Icon                       => 'Action_WildShape_Panther',
+    },
+    'Arcana_Passive_TheGarland_I' => {
+        Icon                       => 'PassiveFeature_MagicInitiateDruid',
+    },
+    'Arcana_Passive_TheGarland_II' => {
+        Icon                       => 'PassiveFeature_MagicInitiateDruid',
+    },
+    'Arcana_Passive_OneBeast' => {
+        Icon                       => 'PassiveFeature_GiantKiller',
+    },
+    'Arcana_Passive_StandBeforeTheBeast' => {
+        Icon                       => 'PassiveFeature_Halfling_Brave',
+    },
+    'Arcana_Passive_TheOrdeal' => {
+        Icon                       => 'PassiveFeature_ColossusSlayer',
+    },
+    'Projectile_Arcana_Created_Spell_PounceShelter_Pounce' => {
+        Icon                       => 'Action_Monster_Minotaur_Jump',
+    },
+    'Shout_Arcana_Created_Spell_RoarSeal_Roar' => {
+        Sheathing                  => 'Melee',
+    },
+    'Shout_Arcana_Created_Spell_Aspect_Infinity' => {
+        CastEffect                 => 'b9f53b62-4715-4803-bb6e-0c39d8a53d07',
+        CastSound                  => 'Action_Cast_Rage',
+        Icon                       => 'Action_Barbarian_Rage_TigerTotem',
+        PrepareEffect              => 'f0ca7595-10b1-4914-bdf0-ad6d0d570d88',
+        PreviewCursor              => undef,
+        Sheathing                  => 'DontChange',
+        SpellAnimation             => '50e7cd15-5b95-47e9-b6f8-ed7900d23d9d,,;,,;289b4f53-3ca5-4dff-a1d4-e84a84a283f0,,;772a34bf-06c1-43ee-ae7b-1a1ffd3fef9e,,;03239618-40c7-47ab-a7b4-d2e0b111e5f7,,;,,;bc09e561-370b-4307-88d7-6462b6fbabec,,;,,;,,',
+        SpellAnimationIntentType   => 'Aggressive',
+        SpellFlags                 => 'IsSpell;HasVerbalComponent;HasSomaticComponent;Temporary',
+        SpellSoundMagnitude        => 'Big',
+        TargetSound                => 'Action_Impact_Rage_Tiger',
+    },
+    'Target_Arcana_Drawn_Gen_ClawGrip' => {
+        Icon                       => 'Action_Cat_Claws',
+    },
+    'Target_Arcana_Created_Spell_ClawGrip_Grip' => {
+        Icon                       => 'PassiveFeature_GiantsCarryCapacity',
+    },
+    'Target_Arcana_Created_Spell_ClawGrip_Claw' => {
+        AlternativeCastTextEvents  => 'CastOffhand',
+        CastEffect                 => '8682067a-e523-40fb-b705-3112083b6b05',
+        CycleConditions            => 'Character() and Enemy() and not Dead()',
+        DualWieldingSpellAnimation => '8b8bb757-21ce-4e02-a2f3-97d55cf2f90b,,;6606c30b-be1c-4f17-ae6b-1a591c80b18c,,;f4ac302b-1569-404f-bd52-1fe443e265df,,:722df2d7-7898-4b0b-b930-5a850b55ccf0,,;a693a7c3-e7e7-4edb-98dd-db5fd700663f,,;7bb52cd4-0b1c-4926-9165-fa92b75876a3,,;2b81c18b-9698-4262-a623-932c2bb1296d,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,,',
+        DualWieldingUseCosts       => 'BonusActionPoint:1',
+        HitAnimationType           => 'PhysicalDamage',
+        Icon                       => 'Action_Cat_Claws',
+        PreviewCursor              => 'Melee',
+        Sheathing                  => 'Melee',
+        SpellAnimationIntentType   => 'Aggressive',
+        SpellSoundMagnitude        => 'None',
+        TargetCeiling              => '0',
+        TargetFloor                => '.25',
+        TargetRadius               => '.25',
+        VerbalIntent               => 'Damage',
+        WeaponTypes                => 'Melee',
+        using                      => undef,
+    },
+    'Target_Arcana_Inner_Spell_TurnTheBlow' => {
+        Sheathing                  => 'Sheathed',
+    },
+    'Target_Arcana_Drawn_Gen_PounceShelter' => {
+        Icon                       => 'Action_Monster_Minotaur_Jump',
+        MemoryCost                 => undef,
+    },
+    'Target_Arcana_Created_Spell_PounceShelter_Shelter' => {
+        Icon                       => 'Action_MightyImpel',
+    },
+    'Target_Arcana_Drawn_Gen_RendThrow' => {
+        Icon                       => 'Action_Monster_DisplacerBeast_Displacement',
+        MemoryCost                 => undef,
+    },
+    'Target_Arcana_Created_Spell_RendThrow_Throw' => {
+        Sheathing                  => 'Sheathed',
+    },
+    'Target_Arcana_Created_Spell_RendThrow_Rend' => {
+        AlternativeCastTextEvents  => 'CastOffhand',
+        CastEffect                 => '8682067a-e523-40fb-b705-3112083b6b05',
+        CycleConditions            => 'Character() and Enemy() and not Dead()',
+        DualWieldingSpellAnimation => '8b8bb757-21ce-4e02-a2f3-97d55cf2f90b,,;6606c30b-be1c-4f17-ae6b-1a591c80b18c,,;f4ac302b-1569-404f-bd52-1fe443e265df,,:722df2d7-7898-4b0b-b930-5a850b55ccf0,,;a693a7c3-e7e7-4edb-98dd-db5fd700663f,,;7bb52cd4-0b1c-4926-9165-fa92b75876a3,,;2b81c18b-9698-4262-a623-932c2bb1296d,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,,',
+        DualWieldingUseCosts       => 'BonusActionPoint:1',
+        HitAnimationType           => 'PhysicalDamage',
+        Icon                       => 'Action_Monster_DisplacerBeast_Displacement',
+        PreviewCursor              => 'Melee',
+        Sheathing                  => 'Melee',
+        SpellAnimationIntentType   => 'Aggressive',
+        SpellSoundMagnitude        => 'None',
+        TargetCeiling              => '0',
+        TargetFloor                => '.25',
+        TargetRadius               => 'MeleeMainWeaponRange',
+        VerbalIntent               => 'Damage',
+        WeaponTypes                => 'Melee',
+        using                      => undef,
+    },
+    'Target_Arcana_Drawn_Spell_StrangleTheLion' => {
+        Icon                       => 'Spell_Enchantment_DominateBeast',
+        MemoryCost                 => undef,
+        Sheathing                  => 'Sheathed',
+    },
+    'Target_Arcana_Drawn_Gen_RoarSeal' => {
+        MemoryCost                 => undef,
+    },
+    'Target_Arcana_Created_Spell_RoarSeal_Seal' => {
+        Icon                       => 'Spell_Enchantment_AnimalFriendship',
+        Sheathing                  => 'Sheathed',
+    },
+    'Target_Arcana_Drawn_Gen_FangPalm' => {
+        Icon                       => 'Action_Wolf_Bite',
+        MemoryCost                 => undef,
+    },
+    'Target_Arcana_Created_Spell_FangPalm_Palm' => {
+        Icon                       => 'Action_Paladin_AbjureEnemy',
+        Sheathing                  => 'Sheathed',
+    },
+    'Target_Arcana_Created_Spell_FangPalm_Fang' => {
+        AlternativeCastTextEvents  => 'CastOffhand',
+        CastEffect                 => '8682067a-e523-40fb-b705-3112083b6b05',
+        CycleConditions            => 'Character() and Enemy() and not Dead()',
+        DualWieldingSpellAnimation => '8b8bb757-21ce-4e02-a2f3-97d55cf2f90b,,;6606c30b-be1c-4f17-ae6b-1a591c80b18c,,;f4ac302b-1569-404f-bd52-1fe443e265df,,:722df2d7-7898-4b0b-b930-5a850b55ccf0,,;a693a7c3-e7e7-4edb-98dd-db5fd700663f,,;7bb52cd4-0b1c-4926-9165-fa92b75876a3,,;2b81c18b-9698-4262-a623-932c2bb1296d,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,,',
+        DualWieldingUseCosts       => 'BonusActionPoint:1',
+        HitAnimationType           => 'PhysicalDamage',
+        Icon                       => 'Action_Wolf_Bite',
+        PreviewCursor              => 'Melee',
+        Sheathing                  => 'Melee',
+        SpellAnimationIntentType   => 'Aggressive',
+        SpellSoundMagnitude        => 'None',
+        TargetCeiling              => '0',
+        TargetFloor                => '.25',
+        TargetRadius               => 'MeleeMainWeaponRange',
+        VerbalIntent               => 'Damage',
+        WeaponTypes                => 'Melee',
+        using                      => undef,
+    },
+    'Target_Arcana_Drawn_Spell_LionsJudgement' => {
+        AlternativeCastTextEvents  => 'CastOffhand',
+        CastEffect                 => 'bced542c-867a-46e2-a2aa-e652db749c61',
+        CastSound                  => 'Spell_Cast_Damage_Radiant_DivineSmite_L1to3',
+        CycleConditions            => 'Character() and Enemy() and not Dead()',
+        DamageType                 => 'Radiant',
+        DualWieldingSpellAnimation => '71369b20-18f1-4d33-89ad-a99b10f0444c,,;48beee2b-7124-4fa1-b820-dab4d89198d4,,;bcecc5ce-e7c9-4391-b4b6-5f93872ba2e6,,;9add032c-e500-4e88-a2ea-ef6c905bd656,,;3b9da8d4-3eff-43bd-9eaa-1c13fba0045e,,;d9feef5a-3726-4e23-95e5-6ec295efdc96,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,,',
+        DualWieldingUseCosts       => 'BonusActionPoint:1',
+        HitAnimationType           => 'PhysicalDamage',
+        Icon                       => 'Action_Paladin_DivineSmite',
+        MemoryCost                 => undef,
+        PrepareEffect              => '3dd8cb62-d04e-449c-bd94-ed59f472ec5a',
+        PrepareSound               => 'Spell_Prepare_PaladinBuff_L1to3',
+        PreviewCursor              => 'Melee',
+        Sheathing                  => 'Melee',
+        SpellAnimation             => '71369b20-18f1-4d33-89ad-a99b10f0444c,,;48beee2b-7124-4fa1-b820-dab4d89198d4,,;bcecc5ce-e7c9-4391-b4b6-5f93872ba2e6,,;9add032c-e500-4e88-a2ea-ef6c905bd656,,;3b9da8d4-3eff-43bd-9eaa-1c13fba0045e,,;d9feef5a-3726-4e23-95e5-6ec295efdc96,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,,',
+        SpellAnimationIntentType   => 'Aggressive',
+        SpellSoundMagnitude        => 'Big',
+        TargetCeiling              => '0',
+        TargetEffect               => '3a1161a5-ecfe-40f1-ac2a-c75a5e4d147e',
+        TargetFloor                => '.25',
+        TargetRadius               => 'MeleeMainWeaponRange',
+        TargetSound                => 'Spell_Impact_Damage_Radiant_DivineSmite_L1to3',
+        VerbalIntent               => 'Damage',
+        WeaponTypes                => 'Melee',
+        using                      => undef,
+    },
+    'LIONHEART_MAIDEN' => {
+        Icon                       => 'Action_Monster_Dryad_FallenLover',
+    },
+    'LIONHEART_MAIDEN_4' => {
+        Icon                       => 'Action_Monster_Dryad_FallenLover',
+    },
+    'LIONHEART_MAIDEN_8' => {
+        Icon                       => 'Action_Monster_Dryad_FallenLover',
+    },
+    'LIONHEART_LION' => {
+        Icon                       => 'Action_Ranger_RangersCompanion_Wolf',
+    },
+    'LIONHEART_LION_4' => {
+        Icon                       => 'Action_Ranger_RangersCompanion_Wolf',
+    },
+    'LIONHEART_LION_8' => {
+        Icon                       => 'Action_Ranger_RangersCompanion_Wolf',
+    },
+    'LIONHEART_GRIPPED' => {
+        Icon                       => 'PassiveFeature_GiantsCarryCapacity',
+    },
+    'LIONHEART_VILLAIN' => {
+        Icon                       => 'Action_Fighter_KnowYourEnemy',
+    },
+    'LIONHEART_SHELTER_STRIDE' => {
+        Icon                       => 'Spell_Transmutation_Longstrider',
+    },
+    'LIONHEART_POUNCE' => {
+        Icon                       => 'Action_Monster_Minotaur_Jump',
+    },
+    'LIONHEART_POUNCE_2' => {
+        Icon                       => 'Action_Monster_Minotaur_Jump',
+    },
+    'LIONHEART_POUNCE_3' => {
+        Icon                       => 'Action_Monster_Minotaur_Jump',
+    },
+    'LIONHEART_POUNCE_4' => {
+        Icon                       => 'Action_Monster_Minotaur_Jump',
+    },
+    'LIONHEART_POUNCE_5' => {
+        Icon                       => 'Action_Monster_Minotaur_Jump',
+    },
+    'LIONHEART_POUNCE_6' => {
+        Icon                       => 'Action_Monster_Minotaur_Jump',
+    },
+    'LIONHEART_SEALED' => {
+        Icon                       => 'Spell_Enchantment_AnimalFriendship',
+    },
+    'LIONHEART_CLOSED_JAWS' => {
+        Icon                       => 'Action_Paladin_AbjureEnemy',
+    },
+    'LIONHEART_VILLAIN_WARDED' => {
+        Icon                       => 'Action_ChampionChallenge',
+    },
+    'LIONHEART_VILLAIN_WARDED_4' => {
+        Icon                       => 'Action_ChampionChallenge',
+    },
+    'LIONHEART_VILLAIN_WARDED_8' => {
+        Icon                       => 'Action_ChampionChallenge',
+    },
+    'LIONHEART_INFINITY' => {
+        Icon                       => 'Action_Barbarian_Rage_TigerTotem',
+    },
+);
+my %SAME = (SpellAnimationIntentType => 'AnimationIntentType', AnimationIntentType => 'SpellAnimationIntentType',
+            MemoryCost => 'SpellPrepareCost', WeaponTypes => 'WeaponType');
+sub owner { my ($name, @kv) = @_; my $o = $OWNER{$name} or return @kv; my (@r, %done);
+    while (my ($k, $v) = splice @kv, 0, 2) {
+        my $m = exists $o->{$k} ? $k : exists $o->{ $SAME{$k} // '' } ? $SAME{$k} : undef;
+        if (defined $m) { $done{$m} = 1; push @r, $m, $o->{$m} if defined $o->{$m} } else { push @r, $k, $v } }
+    for my $k (sort keys %$o) { push @r, $k, $o->{$k} if !$done{$k} && defined $o->{$k} }
+    @r }
 sub entry {
     my ($name, $type, @kv) = @_;
+    @kv = owner($name, @kv);
     my $s = qq{new entry "$name"\ntype "$type"\n};
     while (my ($k, $v) = splice @kv, 0, 2) {
         next unless defined $v;
@@ -281,10 +522,11 @@ add($P, entry($PS, 'SpellData', SpellType => 'Target', Level => 1, SpellSchool =
 add($P, entry('Target_Arcana_Created_Spell_PounceShelter_Shelter', 'SpellData', SpellType => 'Target', using => $PS,
     SpellContainerID => $PS, ContainerSpells => '', TargetRadius => '1.5',
     TargetConditions => "Character() and Ally() and not Self() and not Dead() and $MARK",
-    # ARC-0042: the Owner turned the push into a pull (a negative Force draws the ally past you, behind you)
-    SpellProperties => "Force(-5,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);$ENTER_MAIDEN",
+    # ARC-0042: the Owner turned the push into a pull (a negative Force draws the ally past you, behind you).
+    # ARC-0043: the movement goes to the pulled ally, not the Lionheart (Owner, 2026-12-09).
+    SpellProperties => "Force(-5,OriginToEntity,Friendly);ApplyStatus(LIONHEART_SHELTER_STRIDE,100,1);$ENTER_MAIDEN",
     Icon => 'Spell_Abjuration_ShieldOfFaith', DisplayName => L(LH_SHELTER_NAME => "Maiden's Shelter"),
-    Description => L(LH_SHELTER_DESC => "Pull an adjacent ally [1] behind you, out of harm's way, and gain [2] of movement."),
+    Description => L(LH_SHELTER_DESC => "Pull an adjacent ally [1] behind you, out of harm's way. Their movement speed increases by [2] until the end of their next turn."),
     DescriptionParams => 'Distance(5);Distance(9)', SpellAnimation => $ANIM{shove}, SpellFlags => 'IsSpell;IsMelee'));
 file($P, 'Spell_Projectile', 'Projectile_LIONHEART SPELLS');
 # vanilla Projectile_Pounce_Panther_Summon: a Projectile_Jump with SpellJumpType Pounce that can land on a character
@@ -293,7 +535,7 @@ add($P, entry('Projectile_Arcana_Created_Spell_PounceShelter_Pounce', 'SpellData
     TargetConditions => "Character() and Enemy() and not Dead() and $MARK",
     SpellProperties => "ApplyStatus(SELF,LIONHEART_POUNCE,100,1);$ENTER_LION",
     Icon => 'Action_Jump', DisplayName => L(LH_POUNCE_NAME => "Lion's Pounce"),
-    Description => L(LH_POUNCE_DESC => 'Leap at an enemy without provoking ' . rule('OpportunityAttack', 'Opportunity Attacks') . '. Your next weapon hit this turn deals an additional [1].'),
+    Description => L(LH_POUNCE_DESC => 'Leap at an enemy. Your next weapon hit this turn deals an additional [1].'),
     DescriptionParams => '1d6', CastTextEvent => 'Cast', UseCosts => 'BonusActionPoint:1;SpellSlotsGroup:1:1:1',
     SpellAnimation => $ANIM{pounce}, SpellFlags => 'IsJump;IgnoreVisionBlock;IsHarmful;IgnoreAoO', SpellJumpType => 'Pounce',
     AnimationIntentType => 'Aggressive'));
@@ -308,7 +550,7 @@ for my $s (1 .. 6) {
         Boosts => "IF(IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage($d)",
         RemoveEvents => 'OnAttack', RemoveConditions => 'IsWeaponAttack()'));
 }
-# ARC-0041: Shelter's movement. A Boost raises the movement left (vanilla DASH, Mobile); RestoreResource only refills.
+# ARC-0041: Shelter's movement (ARC-0043: on the pulled ally; EndTurn with 1 turn = until the end of the ally's next turn). A Boost raises the movement left (vanilla DASH, Mobile); RestoreResource only refills.
 add($P, entry('LIONHEART_SHELTER_STRIDE', 'StatusData', StatusType => 'BOOST',
     DisplayName => '{{LH_SHELTER_NAME}}', Description => L(LH_SHELTER_STRIDE_DESC => 'Movement speed increased by [1].'),
     DescriptionParams => 'Distance(9)', Icon => 'Spell_Abjuration_ShieldOfFaith',
@@ -371,9 +613,10 @@ own($P, @lorder[$loca_mark .. $#lorder]);
 
 sub rend_success { my $d = shift; "DealDamage(MainMeleeWeapon+$d, MainMeleeWeaponDamageType);IF(" . has(2) . '):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)' }
 sub throw_dist   { 4.5 + 1.5 * ($_[0] - 1) }
+# ARC-0042 (in the game, folded in here by ARC-0043): OriginToTarget throws away from the Lionheart.
 sub throw_success { my $s = shift; my $k = $s == 1 ? 'StrengthModifier' : "StrengthModifier*$s"; my $d = throw_dist($s);
-    join ';', "DealDamage($k,Bludgeoning,Magical)", 'IF(not ' . has(2) . "):Force($d,OriginToEntity,Aggressive)",
-        'IF(' . has(2) . '):Force(' . ($d + 3) . ',OriginToEntity,Aggressive)', 'IF(' . has(2) . '):DealDamage(2d4,Bludgeoning)',
+    join ';', "DealDamage($k,Bludgeoning,Magical)", 'IF(not ' . has(2) . "):Force($d,OriginToTarget,Aggressive)",
+        'IF(' . has(2) . '):Force(' . ($d + 3) . ',OriginToTarget,Aggressive)', 'IF(' . has(2) . '):DealDamage(2d4,Bludgeoning)',
         'ApplyStatus(PRONE,100,1)', 'ApplyStatus(LIONHEART_THROWN_TECH,100,1)' }
 sub throw_fail { my $s = shift; my $k = $s == 1 ? 'StrengthModifier' : "StrengthModifier*$s"; "DealDamage(($k)/2,Bludgeoning,Magical)" }
 
@@ -666,7 +909,7 @@ for my $s (2 .. 6) {
     $setv->("Projectile_Arcana_Created_Spell_PounceShelter_Pounce_$s", 'SpellProperties', "ApplyStatus(SELF,LIONHEART_POUNCE_$s,100,1);$ENTER_LION");
     $setv->("Projectile_Arcana_Created_Spell_PounceShelter_Pounce_$s", 'DescriptionParams', $d);
     my $m = 5 + 1.5 * ($s - 1);
-    $setv->("Target_Arcana_Created_Spell_PounceShelter_Shelter_$s", 'SpellProperties', "Force(-$m,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);$ENTER_MAIDEN");
+    $setv->("Target_Arcana_Created_Spell_PounceShelter_Shelter_$s", 'SpellProperties', "Force(-$m,OriginToEntity,Friendly);ApplyStatus(LIONHEART_SHELTER_STRIDE,100,1);$ENTER_MAIDEN");
     $setv->("Target_Arcana_Created_Spell_PounceShelter_Shelter_$s", 'DescriptionParams', "Distance($m);Distance(9)");
     my $r = $s . 'd8';
     $setv->("Target_Arcana_Created_Spell_RendThrow_Rend_$s", 'SpellSuccess', rend_success($r));

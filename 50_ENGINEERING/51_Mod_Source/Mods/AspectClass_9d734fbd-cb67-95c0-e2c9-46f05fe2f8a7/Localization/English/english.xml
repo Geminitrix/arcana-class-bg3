@@ -1646,7 +1646,7 @@
   <content contentuid="hfebb2141gfc82g5276gc905gf1bf9d0aed3f" version="3">Your allies ride &lt;LSTag Type="Status" Tooltip="TAILWIND_NOTUS"&gt;Notus tailwind&lt;/LSTag&gt; and &lt;LSTag Type="Status" Tooltip="TAILWIND_EURUS"&gt;Eurus tailwind&lt;/LSTag&gt;, while Windswept enemies face &lt;LSTag Type="Status" Tooltip="HEADWIND_NOTUS"&gt;Notus headwind&lt;/LSTag&gt; and &lt;LSTag Type="Status" Tooltip="HEADWIND_EURUS"&gt;Eurus headwind&lt;/LSTag&gt;.</content>
   <content contentuid="he096befdg2627g1af1g9ce6gb2f6e3a7a2c7" version="1">The Calm</content>
   <content contentuid="h04267968g6b08gbb66gd7f7g520813a4d5c6" version="1">The Calm</content>
-  <content contentuid="hbc68c8adg47a5g3666gfa9fg0215347115d1" version="1">Still the wind at once. Each turn it had left becomes a gust that strikes every &lt;LSTag Type="Status" Tooltip="WINDSWEPT"&gt;Windswept&lt;/LSTag&gt; enemy for [1], and the bag can be opened again.</content>
+  <content contentuid="hbc68c8adg47a5g3666gfa9fg0215347115d1" version="2">Still the wind at once. Each turn it had left becomes a gust that strikes every enemy touched by the Tailwind for [1], and the bag can be opened again.</content>
   <content contentuid="h74b7cf7eg9ed5g92b5ged6fg579520453873" version="1">Can only be used while a wind blows. Every Windswept mark is swept away.</content>
   <content contentuid="hd7fd59e1gefedg6b65ga1b1g29f3fb465f8f" version="3">Into the Storm</content>
   <content contentuid="h6f6f3370g569cg7250g1c36ga4560018ecba" version="1">You move as if the air carried you. Your &lt;LSTag Tooltip="MovementSpeed"&gt;movement speed&lt;/LSTag&gt; increases by [1], your jumps reach [2] times as far, and you take only half Falling damage.</content>

@@ -3864,7 +3864,6 @@
         <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Control" enumeration_type_name="VerbalIntent" version="1" />
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent;IsLinkedSpellContainer" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3958,7 +3957,6 @@
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="None" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_WeaveSurge" />
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="ClassLevelHigherOrEqualThan(5,'Arcana')" />
@@ -4061,7 +4059,6 @@
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_WeaveSurge" />
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="ClassLevelHigherOrEqualThan(2,'Arcana')" />
@@ -4163,7 +4160,6 @@
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="None" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_WeaveSurge" />
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="ClassLevelHigherOrEqualThan(5,'Arcana')" />
@@ -4265,7 +4261,6 @@
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="None" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_WeaveSurge" />
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
       </fields>
@@ -4366,7 +4361,6 @@
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_WeaveSurge" />
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
       </fields>
@@ -4468,7 +4462,6 @@
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="None" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_WeaveSurge" />
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="ClassLevelHigherOrEqualThan(3,'Arcana')" />
@@ -4570,7 +4563,6 @@
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="None" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_WeaveSurge" />
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="ClassLevelHigherOrEqualThan(3,'Arcana')" />
@@ -4672,7 +4664,6 @@
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_WeaveSurge" />
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
       </fields>
@@ -4768,7 +4759,6 @@
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent;IsConcentration" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -4842,7 +4832,6 @@
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="2fa6b127-6f8a-4150-8be6-6f62b7a85911" />
         <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="4ca6a918-a46b-4269-b11b-d98fb6694677" />
         <field name="TargetEffect" type="GuidObjectTableFieldDefinition" value="4b5dc428-d623-4203-a7f0-a86c47bf9aa8" />
@@ -5137,7 +5126,6 @@
         <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Buff" enumeration_type_name="VerbalIntent" version="1" />
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="60ec0a2d-1b72-4fb2-9eaf-571638aca25d" />
         <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="1c5d1c5b-d8ff-42b5-8586-99aeaf901192" />
         <field name="TargetEffect" type="GuidObjectTableFieldDefinition" value="b76f528c-3b42-4283-a10d-d0217baf3c7c" />
@@ -5226,7 +5214,6 @@
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_Psychic" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="752219e2-351d-46ea-9448-3a714b3d3acc" />
         <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="bd2fc245-5645-452f-a2cd-d158b751bbe4" />
         <field name="TargetEffect" type="GuidObjectTableFieldDefinition" value="a0aee53a-d702-4901-9bb3-7cf08e214346" />
@@ -5448,7 +5435,7 @@
         <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_ClawGrip_Claw;Target_Arcana_Created_Spell_ClawGrip_Grip" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="1.5" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Action_PushingAttack_Melee" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Cat_Claws" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hae6f5b8bg4fc2gcc19gb61eg257dee581f03" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2921484agb779ga51ag46d6gd5f0306558e0" version="1" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
@@ -5471,7 +5458,7 @@
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(not ClassLevelHigherOrEqualThan(5,'Arcana',context.Source)):DealDamage(StrengthModifier,Bludgeoning,Magical);IF(ClassLevelHigherOrEqualThan(5,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(10,'Arcana',context.Source)):DealDamage(StrengthModifier*2,Bludgeoning,Magical);IF(ClassLevelHigherOrEqualThan(10,'Arcana',context.Source)):DealDamage(StrengthModifier*3,Bludgeoning,Magical);ApplyStatus(LIONHEART_GRIPPED,100,1)" />
         <field name="SpellFail" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_HoldPerson" />
+        <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_GiantsCarryCapacity" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h81922db1gebc8g3780g51cagd2d85402857d" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hde5a3514g754fg2f60g5578g9bdcf3382d2f" version="3" />
         <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="Strength" />
@@ -5484,14 +5471,13 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="247826b5-bf3b-4001-1be7-06450d833f1f" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_ClawGrip_Claw" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="6707901c-81b4-4e77-8b0c-4eb486b44976" />
         <field name="Level" type="IntegerTableFieldDefinition" value="0" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_ClawGrip" />
         <field name="SpellRoll" type="StringTableFieldDefinition" value="Attack(AttackType.MeleeWeaponAttack)" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);Force(1.5,OriginToEntity,Aggressive);ExecuteWeaponFunctors(MainHand)" />
         <field name="SpellProperties" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Action_PushingAttack_Melee" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Cat_Claws" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h245ce6feg6e74ga621g4854gc433834e893a" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h0aa6c1c8g785bg6e96g8a93gc02718d35a84" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(1.5)" />
@@ -5501,6 +5487,21 @@
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1" />
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="8b8bb757-21ce-4e02-a2f3-97d55cf2f90b,,;6606c30b-be1c-4f17-ae6b-1a591c80b18c,366693ee-d97f-4294-a4dd-a2145ddc4e6a,9f2d32b9-529a-4b75-b3df-6e1ae1395280;f4ac302b-1569-404f-bd52-1fe443e265df,479ee5da-2967-41e1-b7d1-a94e864a5f25,79323098-edb3-4993-ba50-9b5f705e9878;e8a5c57f-855b-4227-acaa-11e8ce8d7d64,b5cb923d-0c08-4c20-89a9-44b9bf98c6cb,6282d127-0c06-4365-9d53-6f32ef350127;7bb52cd4-0b1c-4926-9165-fa92b75876a3,,;2b81c18b-9698-4262-a623-932c2bb1296d,ecbf9949-3b33-432c-b735-e47aaed0924a,e71a7c08-fdc1-4a0b-9a90-1c793c58553c;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,," />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsAttack;IsMelee;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="TargetCeiling" type="StringTableFieldDefinition" value="0" />
+        <field name="TargetFloor" type="StringTableFieldDefinition" value=".25" />
+        <field name="TargetRadius" type="StringTableFieldDefinition" value=".25" />
+        <field name="PreviewCursor" type="EnumerationTableFieldDefinition" value="Melee" enumeration_type_name="CursorMode" version="1" />
+        <field name="AlternativeCastTextEvents" type="StringTableFieldDefinition" value="CastOffhand" />
+        <field name="CycleConditions" type="StringTableFieldDefinition" value="Character() and Enemy() and not Dead()" />
+        <field name="DualWieldingUseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1" />
+        <field name="DualWieldingSpellAnimation" type="CastAnimationsTableFieldDefinition" value="8b8bb757-21ce-4e02-a2f3-97d55cf2f90b,,;6606c30b-be1c-4f17-ae6b-1a591c80b18c,,;f4ac302b-1569-404f-bd52-1fe443e265df,,:722df2d7-7898-4b0b-b930-5a850b55ccf0,,;a693a7c3-e7e7-4edb-98dd-db5fd700663f,,;7bb52cd4-0b1c-4926-9165-fa92b75876a3,,;2b81c18b-9698-4262-a623-932c2bb1296d,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,," />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Damage" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="WeaponType" type="EnumerationListTableFieldDefinition" value="Melee" enumeration_type_name="WeaponFlags" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="PhysicalDamage" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="AnimationIntentType" type="EnumerationTableFieldDefinition" value="Aggressive" enumeration_type_name="SpellAnimationIntentType" version="1" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="8682067a-e523-40fb-b705-3112083b6b05" />
+        <field name="SpellSoundMagnitude" type="EnumerationTableFieldDefinition" value="None" enumeration_type_name="SpellSoundMagnitude" version="1" />
+        <field name="Sheathing" type="EnumerationTableFieldDefinition" value="Melee" enumeration_type_name="SpellSheathing" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -5521,6 +5522,7 @@
         <field name="AnimationIntentType" type="EnumerationTableFieldDefinition" value="Aggressive" enumeration_type_name="SpellAnimationIntentType" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsMelee;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="PhysicalDamage" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="Sheathing" type="EnumerationTableFieldDefinition" value="Sheathed" enumeration_type_name="SpellSheathing" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -5532,7 +5534,7 @@
         <field name="ContainerSpells" type="StringTableFieldDefinition" value="Projectile_Arcana_Created_Spell_PounceShelter_Pounce;Target_Arcana_Created_Spell_PounceShelter_Shelter" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="9" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Action_Jump" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Monster_Minotaur_Jump" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h19f9dad5ge8b3gc43bg75b7gcfa4450018ff" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc4c5ecfagdc0eg7c6eg8dd3gf2a448f2d64d" version="1" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
@@ -5540,7 +5542,6 @@
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="958dd4d6-3ad3-4f58-a4ae-9499743a6dab,,;,,;d7741bd3-2ec9-41aa-803b-39d2be52aac5,,;78da379c-5535-4a07-b650-b695831bab9a,,;1accbc00-728f-44d4-8926-268944ce5f03,,;,,;27c7e1e3-1d72-4ff7-801d-949535e25308,,;,,;,," />
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsLinkedSpellContainer" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -5607,8 +5608,8 @@
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="1.5" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and Ally() and not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(-5,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1);" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(-5,OriginToEntity,Friendly);ApplyStatus(LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1);" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_MightyImpel" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7fa81befgfc40g4a7age923gc2a6caf3c97a" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hbaf3d453gadf6g7be6g0bc7g17a3c85b93a5" version="3" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(5);Distance(9)" />
@@ -5626,7 +5627,7 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_PounceShelter_Shelter" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="2" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:2" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(-6.5,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1);" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(-6.5,OriginToEntity,Friendly);ApplyStatus(LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1);" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(6.5);Distance(9)" />
       </fields>
     </stat_object>
@@ -5639,7 +5640,7 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_PounceShelter_Shelter" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:3" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(-8,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1);" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(-8,OriginToEntity,Friendly);ApplyStatus(LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1);" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(8);Distance(9)" />
       </fields>
     </stat_object>
@@ -5652,7 +5653,7 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_PounceShelter_Shelter" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:4" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(-9.5,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1);" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(-9.5,OriginToEntity,Friendly);ApplyStatus(LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1);" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(9.5);Distance(9)" />
       </fields>
     </stat_object>
@@ -5665,7 +5666,7 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_PounceShelter_Shelter" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:5" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(-11,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1);" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(-11,OriginToEntity,Friendly);ApplyStatus(LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1);" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(11);Distance(9)" />
       </fields>
     </stat_object>
@@ -5678,7 +5679,7 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_PounceShelter_Shelter" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:6" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(-12.5,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1);" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(-12.5,OriginToEntity,Friendly);ApplyStatus(LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1);" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(12.5);Distance(9)" />
       </fields>
     </stat_object>
@@ -5691,7 +5692,7 @@
         <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_RendThrow_Rend;Target_Arcana_Created_Spell_RendThrow_Throw" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="1.5" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Action_PushingAttack_Melee" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Monster_DisplacerBeast_Displacement" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h44ce207cg8868g4ad7ga215gb22d5d9df074" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="ha167aaa0g9bc0g258dg15b1g8d88e8d82e1e" version="1" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
@@ -5700,7 +5701,6 @@
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="0319ca29-4024-4649-9278-3c1f20c5f023,,;a71e11ca-95ab-463d-a4bf-fe8094126b61,,;352c3a89-f99c-4472-8424-58c0ffb15e55,,;a57fc614-ed20-4574-936b-bdcc6cebd36a,,;b24b3f23-6d3a-43ce-ae3a-abfb44d26082,,;200ab854-a989-4a6a-8ac9-4b20aecaccda,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsMelee;IsHarmful;IsLinkedSpellContainer" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -5778,6 +5778,7 @@
         <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="Strength" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(PRONE,100,1)" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;IsMelee;IsHarmful;AddFallDamageOnLand" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="Sheathing" type="EnumerationTableFieldDefinition" value="Sheathed" enumeration_type_name="SpellSheathing" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -5859,7 +5860,6 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="678bd62f-fa83-a616-afae-47984ba7c3af" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_RendThrow_Rend" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="6707901c-81b4-4e77-8b0c-4eb486b44976" />
         <field name="Level" type="IntegerTableFieldDefinition" value="1" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_RendThrow" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:1" />
@@ -5867,7 +5867,7 @@
         <field name="SpellRoll" type="StringTableFieldDefinition" value="Attack(AttackType.MeleeWeaponAttack)" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+1d8, MainMeleeWeaponDamageType);IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(BLEEDING,100,2);ExecuteWeaponFunctors(MainHand)" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="IF(HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_2_TECH,100,0)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Action_PushingAttack_Melee" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Monster_DisplacerBeast_Displacement" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h89ae7b44gf454g468eg594ag46b302e2635a" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf0855960ge38cg92b6g4382g8d349627fc59" version="1" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+1d8, MainMeleeWeaponDamageType)" />
@@ -5876,6 +5876,21 @@
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="8b8bb757-21ce-4e02-a2f3-97d55cf2f90b,,;6606c30b-be1c-4f17-ae6b-1a591c80b18c,366693ee-d97f-4294-a4dd-a2145ddc4e6a,9f2d32b9-529a-4b75-b3df-6e1ae1395280;f4ac302b-1569-404f-bd52-1fe443e265df,479ee5da-2967-41e1-b7d1-a94e864a5f25,79323098-edb3-4993-ba50-9b5f705e9878;e8a5c57f-855b-4227-acaa-11e8ce8d7d64,b5cb923d-0c08-4c20-89a9-44b9bf98c6cb,6282d127-0c06-4365-9d53-6f32ef350127;7bb52cd4-0b1c-4926-9165-fa92b75876a3,,;2b81c18b-9698-4262-a623-932c2bb1296d,ecbf9949-3b33-432c-b735-e47aaed0924a,e71a7c08-fdc1-4a0b-9a90-1c793c58553c;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,," />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsAttack;IsMelee;IsHarmful;IsSpell" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="TargetCeiling" type="StringTableFieldDefinition" value="0" />
+        <field name="TargetFloor" type="StringTableFieldDefinition" value=".25" />
+        <field name="TargetRadius" type="StringTableFieldDefinition" value="MeleeMainWeaponRange" />
+        <field name="PreviewCursor" type="EnumerationTableFieldDefinition" value="Melee" enumeration_type_name="CursorMode" version="1" />
+        <field name="AlternativeCastTextEvents" type="StringTableFieldDefinition" value="CastOffhand" />
+        <field name="CycleConditions" type="StringTableFieldDefinition" value="Character() and Enemy() and not Dead()" />
+        <field name="DualWieldingUseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1" />
+        <field name="DualWieldingSpellAnimation" type="CastAnimationsTableFieldDefinition" value="8b8bb757-21ce-4e02-a2f3-97d55cf2f90b,,;6606c30b-be1c-4f17-ae6b-1a591c80b18c,,;f4ac302b-1569-404f-bd52-1fe443e265df,,:722df2d7-7898-4b0b-b930-5a850b55ccf0,,;a693a7c3-e7e7-4edb-98dd-db5fd700663f,,;7bb52cd4-0b1c-4926-9165-fa92b75876a3,,;2b81c18b-9698-4262-a623-932c2bb1296d,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,," />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Damage" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="WeaponType" type="EnumerationListTableFieldDefinition" value="Melee" enumeration_type_name="WeaponFlags" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="PhysicalDamage" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="AnimationIntentType" type="EnumerationTableFieldDefinition" value="Aggressive" enumeration_type_name="SpellAnimationIntentType" version="1" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="8682067a-e523-40fb-b705-3112083b6b05" />
+        <field name="SpellSoundMagnitude" type="EnumerationTableFieldDefinition" value="None" enumeration_type_name="SpellSoundMagnitude" version="1" />
+        <field name="Sheathing" type="EnumerationTableFieldDefinition" value="Melee" enumeration_type_name="SpellSheathing" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -5953,7 +5968,7 @@
         <field name="Cooldown" type="EnumerationTableFieldDefinition" value="OncePerCombat" enumeration_type_name="CooldownType" version="1" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source) and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(RESTRAINED,100,2);DealDamage(2d8,Bludgeoning,Magical);IF(HasStatus('LIONHEART_COURAGE_2',context.Source)):ApplyStatus(LIONHEART_STRANGLE_2_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_3',context.Source)):ApplyStatus(LIONHEART_STRANGLE_3_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_4',context.Source)):ApplyStatus(LIONHEART_STRANGLE_4_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_5',context.Source)):ApplyStatus(LIONHEART_STRANGLE_5_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_6',context.Source)):ApplyStatus(LIONHEART_STRANGLE_6_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_7',context.Source)):ApplyStatus(LIONHEART_STRANGLE_7_TECH,100,0);ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_ALL_TECH,100,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION,100,-1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE_FREE_TECH,100,1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE,100,1)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_HoldMonster" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_DominateBeast" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf22e126dg26ccgdf78gee26gfcb71c84e3c5" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hec38ce48gf51fgd8e3ge9bdg1bd2ec5bf0ae" version="2" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2d8,Bludgeoning)" />
@@ -5965,8 +5980,8 @@
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="0319ca29-4024-4649-9278-3c1f20c5f023,,;a71e11ca-95ab-463d-a4bf-fe8094126b61,,;352c3a89-f99c-4472-8424-58c0ffb15e55,,;a57fc614-ed20-4574-936b-bdcc6cebd36a,,;b24b3f23-6d3a-43ce-ae3a-abfb44d26082,,;200ab854-a989-4a6a-8ac9-4b20aecaccda,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;IsMelee;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)" />
+        <field name="Sheathing" type="EnumerationTableFieldDefinition" value="Sheathed" enumeration_type_name="SpellSheathing" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -6026,7 +6041,6 @@
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="5e57443f-284e-47b2-915e-5b6417db269c,,;d8b7f668-db2b-43b0-9707-5da2ed2cf27e,,;7521e279-1bb3-4105-b32d-8206234836a3,,;d172e037-7041-4352-9a20-5f4b185f9ef1,,;5bcdefbb-2194-46c2-ac77-0b2d8472a5f7,,;,,;,,;,,;,," />
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsHarmful;IsLinkedSpellContainer" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -6073,7 +6087,7 @@
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(StrengthModifier*3,Bludgeoning,Magical);ApplyStatus(LIONHEART_SEALED,100,2)" />
         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier*3)/2,Bludgeoning,Magical)" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Illusion_Silence" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_AnimalFriendship" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="haae3b0f1g6bc4g3cefgb2fdga7620267e452" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h17fea4c1g8da3g2f4fg140fgd7b22f18a38a" version="1" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(StrengthModifier*3,Bludgeoning)" />
@@ -6081,6 +6095,7 @@
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(LIONHEART_SEALED,100,2)" />
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="0319ca29-4024-4649-9278-3c1f20c5f023,,;a71e11ca-95ab-463d-a4bf-fe8094126b61,,;352c3a89-f99c-4472-8424-58c0ffb15e55,,;a57fc614-ed20-4574-936b-bdcc6cebd36a,,;b24b3f23-6d3a-43ce-ae3a-abfb44d26082,,;200ab854-a989-4a6a-8ac9-4b20aecaccda,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;IsMelee;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="Sheathing" type="EnumerationTableFieldDefinition" value="Sheathed" enumeration_type_name="SpellSheathing" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -6137,7 +6152,7 @@
         <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_FangPalm_Fang;Target_Arcana_Created_Spell_FangPalm_Palm" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="1.5" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Action_DisarmingAttack_Melee" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Wolf_Bite" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd12d5cb0gb135g1ce0g01abg6b9f182a4772" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hebc83878g51b3gc8e9gec13ga4a1c1896869" version="1" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
@@ -6146,7 +6161,6 @@
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="0319ca29-4024-4649-9278-3c1f20c5f023,,;a71e11ca-95ab-463d-a4bf-fe8094126b61,,;352c3a89-f99c-4472-8424-58c0ffb15e55,,;a57fc614-ed20-4574-936b-bdcc6cebd36a,,;b24b3f23-6d3a-43ce-ae3a-abfb44d26082,,;200ab854-a989-4a6a-8ac9-4b20aecaccda,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
         <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsMelee;IsHarmful;IsLinkedSpellContainer" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -6172,7 +6186,7 @@
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(StrengthModifier*5,Bludgeoning,Magical);ApplyStatus(DISARM,100,0);ApplyStatus(DISARMED,100,1);IF(not HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(LIONHEART_CLOSED_JAWS,100,2);IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(LIONHEART_CLOSED_JAWS,100,3)" />
         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier*5)/2,Bludgeoning,Magical)" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_3_TECH,100,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Action_DisarmingAttack_Melee" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Paladin_AbjureEnemy" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h8f10ab5bgb1afgc5dfg295cgff098b8d71aa" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7320ee6dgde2aga128g8d5fgbad661e5fa7e" version="2" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="2;1" />
@@ -6180,6 +6194,7 @@
         <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="Strength" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(DISARMED,100,1);ApplyStatus(LIONHEART_CLOSED_JAWS,100,2)" />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;IsMelee;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="Sheathing" type="EnumerationTableFieldDefinition" value="Sheathed" enumeration_type_name="SpellSheathing" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -6202,7 +6217,6 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="609ecd54-af5f-8411-4180-03d7636b46a4" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_FangPalm_Fang" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="6707901c-81b4-4e77-8b0c-4eb486b44976" />
         <field name="Level" type="IntegerTableFieldDefinition" value="5" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_FangPalm" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
@@ -6210,7 +6224,7 @@
         <field name="SpellRoll" type="StringTableFieldDefinition" value="Attack(AttackType.MeleeWeaponAttack)" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType);IF(HasStatus('BLEEDING')):ApplyStatus(GAPING_WOUND,100,2);IF(HasStatus('BLEEDING')):RemoveStatus(BLEEDING);IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(HAMSTRING,100,2);ExecuteWeaponFunctors(MainHand)" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_3_TECH,100,0)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Action_PushingAttack_Melee" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Wolf_Bite" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3a165915g8d41g67cbgb6fcg5d47ab89f1dc" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h88501c70g357bg6817g632dg90bc1e3ab6cb" version="1" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType)" />
@@ -6218,6 +6232,21 @@
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="8b8bb757-21ce-4e02-a2f3-97d55cf2f90b,,;6606c30b-be1c-4f17-ae6b-1a591c80b18c,366693ee-d97f-4294-a4dd-a2145ddc4e6a,9f2d32b9-529a-4b75-b3df-6e1ae1395280;f4ac302b-1569-404f-bd52-1fe443e265df,479ee5da-2967-41e1-b7d1-a94e864a5f25,79323098-edb3-4993-ba50-9b5f705e9878;e8a5c57f-855b-4227-acaa-11e8ce8d7d64,b5cb923d-0c08-4c20-89a9-44b9bf98c6cb,6282d127-0c06-4365-9d53-6f32ef350127;7bb52cd4-0b1c-4926-9165-fa92b75876a3,,;2b81c18b-9698-4262-a623-932c2bb1296d,ecbf9949-3b33-432c-b735-e47aaed0924a,e71a7c08-fdc1-4a0b-9a90-1c793c58553c;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,," />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsAttack;IsMelee;IsHarmful;IsSpell" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="TargetCeiling" type="StringTableFieldDefinition" value="0" />
+        <field name="TargetFloor" type="StringTableFieldDefinition" value=".25" />
+        <field name="TargetRadius" type="StringTableFieldDefinition" value="MeleeMainWeaponRange" />
+        <field name="PreviewCursor" type="EnumerationTableFieldDefinition" value="Melee" enumeration_type_name="CursorMode" version="1" />
+        <field name="AlternativeCastTextEvents" type="StringTableFieldDefinition" value="CastOffhand" />
+        <field name="CycleConditions" type="StringTableFieldDefinition" value="Character() and Enemy() and not Dead()" />
+        <field name="DualWieldingUseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1" />
+        <field name="DualWieldingSpellAnimation" type="CastAnimationsTableFieldDefinition" value="8b8bb757-21ce-4e02-a2f3-97d55cf2f90b,,;6606c30b-be1c-4f17-ae6b-1a591c80b18c,,;f4ac302b-1569-404f-bd52-1fe443e265df,,:722df2d7-7898-4b0b-b930-5a850b55ccf0,,;a693a7c3-e7e7-4edb-98dd-db5fd700663f,,;7bb52cd4-0b1c-4926-9165-fa92b75876a3,,;2b81c18b-9698-4262-a623-932c2bb1296d,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,," />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Damage" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="WeaponType" type="EnumerationListTableFieldDefinition" value="Melee" enumeration_type_name="WeaponFlags" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="PhysicalDamage" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="AnimationIntentType" type="EnumerationTableFieldDefinition" value="Aggressive" enumeration_type_name="SpellAnimationIntentType" version="1" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="8682067a-e523-40fb-b705-3112083b6b05" />
+        <field name="SpellSoundMagnitude" type="EnumerationTableFieldDefinition" value="None" enumeration_type_name="SpellSoundMagnitude" version="1" />
+        <field name="Sheathing" type="EnumerationTableFieldDefinition" value="Melee" enumeration_type_name="SpellSheathing" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -6237,7 +6266,6 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="f21d24e6-fa06-aea7-473f-998226dc60e3" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Spell_LionsJudgement" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="6707901c-81b4-4e77-8b0c-4eb486b44976" />
         <field name="Level" type="IntegerTableFieldDefinition" value="6" />
         <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Evocation" enumeration_type_name="SpellSchool" version="1" />
         <field name="Cooldown" type="EnumerationTableFieldDefinition" value="OncePerRest" enumeration_type_name="CooldownType" version="1" />
@@ -6245,7 +6273,7 @@
         <field name="SpellRoll" type="StringTableFieldDefinition" value="Attack(AttackType.MeleeWeaponAttack)" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(HasHPPercentageLessThan(20)):Kill();IF(not HasHPPercentageLessThan(20)):DealDamage(10d8,Radiant,Magical);DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);ExecuteWeaponFunctors(MainHand)" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(TRUE_STRIKE,100,1);ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_5_TECH,100,0)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_PowerWordKill" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Paladin_DivineSmite" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="ha71d9571g9fd8g7d79g9093g2c1baeb9ca1a" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h21b195dfg278bg2258g6170gda05424f66bf" version="2" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(10d8,Radiant);Distance(12)" />
@@ -6253,10 +6281,31 @@
         <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="MeleeWeaponAttack" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
-        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="8b8bb757-21ce-4e02-a2f3-97d55cf2f90b,,;6606c30b-be1c-4f17-ae6b-1a591c80b18c,366693ee-d97f-4294-a4dd-a2145ddc4e6a,9f2d32b9-529a-4b75-b3df-6e1ae1395280;f4ac302b-1569-404f-bd52-1fe443e265df,479ee5da-2967-41e1-b7d1-a94e864a5f25,79323098-edb3-4993-ba50-9b5f705e9878;e8a5c57f-855b-4227-acaa-11e8ce8d7d64,b5cb923d-0c08-4c20-89a9-44b9bf98c6cb,6282d127-0c06-4365-9d53-6f32ef350127;7bb52cd4-0b1c-4926-9165-fa92b75876a3,,;2b81c18b-9698-4262-a623-932c2bb1296d,ecbf9949-3b33-432c-b735-e47aaed0924a,e71a7c08-fdc1-4a0b-9a90-1c793c58553c;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,," />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="71369b20-18f1-4d33-89ad-a99b10f0444c,,;48beee2b-7124-4fa1-b820-dab4d89198d4,,;bcecc5ce-e7c9-4391-b4b6-5f93872ba2e6,,;9add032c-e500-4e88-a2ea-ef6c905bd656,,;3b9da8d4-3eff-43bd-9eaa-1c13fba0045e,,;d9feef5a-3726-4e23-95e5-6ec295efdc96,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,," />
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsAttack;IsMelee;IsHarmful;IsSpell" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasAnyStatus({'LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)" />
+        <field name="TargetCeiling" type="StringTableFieldDefinition" value="0" />
+        <field name="TargetFloor" type="StringTableFieldDefinition" value=".25" />
+        <field name="TargetRadius" type="StringTableFieldDefinition" value="MeleeMainWeaponRange" />
+        <field name="PrepareSound" type="StringTableFieldDefinition" value="Spell_Prepare_PaladinBuff_L1to3" />
+        <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Damage_Radiant_DivineSmite_L1to3" />
+        <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Damage_Radiant_DivineSmite_L1to3" />
+        <field name="PreviewCursor" type="EnumerationTableFieldDefinition" value="Melee" enumeration_type_name="CursorMode" version="1" />
+        <field name="AlternativeCastTextEvents" type="StringTableFieldDefinition" value="CastOffhand" />
+        <field name="CycleConditions" type="StringTableFieldDefinition" value="Character() and Enemy() and not Dead()" />
+        <field name="DualWieldingUseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1" />
+        <field name="DualWieldingSpellAnimation" type="CastAnimationsTableFieldDefinition" value="71369b20-18f1-4d33-89ad-a99b10f0444c,,;48beee2b-7124-4fa1-b820-dab4d89198d4,,;bcecc5ce-e7c9-4391-b4b6-5f93872ba2e6,,;9add032c-e500-4e88-a2ea-ef6c905bd656,,;3b9da8d4-3eff-43bd-9eaa-1c13fba0045e,,;d9feef5a-3726-4e23-95e5-6ec295efdc96,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,," />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Damage" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="WeaponType" type="EnumerationListTableFieldDefinition" value="Melee" enumeration_type_name="WeaponFlags" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="PhysicalDamage" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="AnimationIntentType" type="EnumerationTableFieldDefinition" value="Aggressive" enumeration_type_name="SpellAnimationIntentType" version="1" />
+        <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="3dd8cb62-d04e-449c-bd94-ed59f472ec5a" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="bced542c-867a-46e2-a2aa-e652db749c61" />
+        <field name="TargetEffect" type="GuidObjectTableFieldDefinition" value="3a1161a5-ecfe-40f1-ac2a-c75a5e4d147e" />
+        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Radiant" enumeration_type_name="Damage Type" version="1" />
+        <field name="SpellSoundMagnitude" type="EnumerationTableFieldDefinition" value="Big" enumeration_type_name="SpellSoundMagnitude" version="1" />
+        <field name="Sheathing" type="EnumerationTableFieldDefinition" value="Melee" enumeration_type_name="SpellSheathing" version="1" />
       </fields>
-    </stat_object></stat_objects>
+    </stat_object>
+  </stat_objects>
 </stats>

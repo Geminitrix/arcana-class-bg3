@@ -284,7 +284,7 @@ more control** (distance, duration) *(25)* — and one more × of Strength in he
 
 - ***Lion's Pounce*** — leap to an enemy within **9 m** without provoking opportunity attacks; the next weapon attack
   this turn deals a small extra damage that grows with the slot level (upcast, LH78) *(25)*. Once per turn.
-- ***Maiden's Shelter*** — gain **9 m** of movement this turn and **pull an adjacent ally behind the Lionheart**, out of
+- ***Maiden's Shelter*** — **pull an adjacent ally behind the Lionheart** and give that ally **9 m** of movement until the end of their next turn (LH96), out of
   an enemy's reach (no Prone, no fall damage). The Owner turned the push into a pull in the Toolkit (LH94).
 - No Courage price.
 

@@ -1222,7 +1222,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_DrawingSteel" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hbf5a21a2g4df0gdb6ag872bg7775d50810d1" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2ce22efcge902gadb8g1d24g2dffc7f58b51" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Action_Barbarian_Rage" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_WildShape_Panther" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack" enumeration_type_name="StatsFunctorContext" version="1" />
         <field name="Conditions" type="StringTableFieldDefinition" value="IsWeaponAttack()" />
@@ -1236,7 +1236,7 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3db4b443g343ag8c0eg2109gc2bffd7b9a8a" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h72cd5cbbg9398g8839g6fadg746b6268f075" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(1.5)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
+        <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_MagicInitiateDruid" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="Boosts" type="StringTableFieldDefinition" value="UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_TurnTheBlow)" />
       </fields>
@@ -1248,7 +1248,7 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h43f7c0ffg50e8g112egfba7gb864e6f4f0c4" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc69906d7g0a64gfed9gb68dg4ecf62bee184" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(3)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
+        <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_MagicInitiateDruid" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnStatusApplied;OnStatusRemoved" enumeration_type_name="StatsFunctorContext" version="1" />
         <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('LIONHEART_LION_4')):ApplyStatus(LIONHEART_GARLAND_LION_4,100,-1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('LIONHEART_LION_8')):ApplyStatus(LIONHEART_GARLAND_LION_8,100,-1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and not HasStatus('LIONHEART_LION_4')):RemoveStatus(LIONHEART_GARLAND_LION_4);IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and not HasStatus('LIONHEART_LION_8')):RemoveStatus(LIONHEART_GARLAND_LION_8)" />
@@ -1260,7 +1260,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_OneBeast" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd6a90028g7909gbedcg429ag0404b7372245" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h769c9be3g3212g7c44g79e8g073f3c28bf0c" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Bane" />
+        <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_GiantKiller" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCombatStarted" enumeration_type_name="StatsFunctorContext" version="1" />
         <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(SELF,LIONHEART_ONE_BEAST_AURA,100,-1)" />
@@ -1273,7 +1273,7 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7022c1a4g275ag5223gb374g5d6f6e697147" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h52ab5492g8603g7aebg1167gfcdd1414637e" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(3)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Divination_HuntersMark" />
+        <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_Halfling_Brave" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttacked;OnCombatStarted" enumeration_type_name="StatsFunctorContext" version="1" />
         <field name="Conditions" type="StringTableFieldDefinition" value="(context.HasContextFlag(StatsFunctorContext.OnAttacked) and IsAttack() and HasStatus('LIONHEART_VILLAIN',context.Source,context.Target)) or context.HasContextFlag(StatsFunctorContext.OnCombatStarted)" />
@@ -1300,7 +1300,7 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9b6ce378gd266g5bf8g7151g51ff835300a0" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h28fb8434g66a3gf8ecg8a67g4ab35141eae1" version="1" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(9)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_RelentlessEndurance" />
+        <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_ColossusSlayer" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
     </stat_object>
@@ -1418,5 +1418,6 @@
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(WisdomModifier*5);Distance(9)" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
-    </stat_object></stat_objects>
+    </stat_object>
+  </stat_objects>
 </stats>

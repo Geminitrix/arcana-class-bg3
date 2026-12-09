@@ -2,7 +2,7 @@
 id: 22.05/Lionheart
 owner: Balance Designer
 source: 21.04/Lionheart/DECISIONS.md (LH1–LH83), DESIGN.md §4–§8
-reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77, LH78 checked; 2026-12-07 ARC-0009 — balance pass approved by the Owner (LH79–LH83); 2026-12-09 ARC-0041 — LH92 (every side enters its form; Shelter's movement is a status) checked, no change; 2026-12-09 ARC-0042 — LH93: Strangle's free Second Edge re-estimated (watch); the Lion's reduction now also covers throws (small: throws are rare); 2026-12-09 ARC-0042 — LH94: Fang 5d8, Judgement 20 % and 10d8, One Beast; 2026-12-09 ARC-0042 — LH95 (Palm single-target, Wear the Hide to the next turn's start)
+reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77, LH78 checked; 2026-12-07 ARC-0009 — balance pass approved by the Owner (LH79–LH83); 2026-12-09 ARC-0041 — LH92 (every side enters its form; Shelter's movement is a status) checked, no change; 2026-12-09 ARC-0042 — LH93: Strangle's free Second Edge re-estimated (watch); the Lion's reduction now also covers throws (small: throws are rare); 2026-12-09 ARC-0042 — LH94: Fang 5d8, Judgement 20 % and 10d8, One Beast; 2026-12-09 ARC-0042 — LH95 (Palm single-target, Wear the Hide to the next turn's start); 2026-12-09 ARC-0043 — LH96 (Shelter's movement goes to the pulled ally; the Owner's icons and VFX) checked, no change
 ---
 
 # 22.05 · Balance — The Lionheart (current verdict)

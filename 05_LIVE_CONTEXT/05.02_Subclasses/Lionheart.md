@@ -44,7 +44,7 @@ WIS 10 CHA 8 · starting gear `EQP_CC_Lionheart` · a multiclass level-1 row (no
   enters its form (*Lion's Pounce* applies the Lion itself: a jump is not a weapon attack, LH92). While in the Maiden each Villain wears the ward (`ARCANA_Lionheart_DrawingSteel`).
 - **One Beast** (level 1, LH94): damage the Lionheart deals to anyone but a Villain is halved, through an 18 m aura
   (`LIONHEART_ONE_BEAST_AURA`) that gives every other character `LIONHEART_ONE_BEAST` (`DamageReduction(All,Half)`; probe P22).
-- **Maiden's Shelter** pulls the ally behind the Lionheart (negative `Force`, LH94); its 9 m of movement is the visible status `LIONHEART_SHELTER_STRIDE` until the end of the turn
+- **Maiden's Shelter** pulls the ally behind the Lionheart (negative `Force`, LH94); the pulled ally gets 9 m of movement, the visible status `LIONHEART_SHELTER_STRIDE`, until the end of their next turn (LH96)
   (LH92; probe P18).
 - **Maiden's Throw landing** (`ARCANA_Lionheart_RendThrow`, probe P10): a burst where the thrown enemy lands. Its six
   spells were lost in a Toolkit save on 2026-12-08 and restored by ARC-0042 (with Moonstone, lost in the same save).
