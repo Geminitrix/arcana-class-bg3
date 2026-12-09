@@ -335,7 +335,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** the second goblin makes a Strength save; on a failure it takes 2 Bludgeoning and is *Prone*.
 - **Fails if:** the second goblin is untouched.
 - **Plan B:** SPEC P10 (the landing rule goes to the Owner).
-- **Result:** note — Replay: the six landing spells (lost in a Toolkit save on 2026-12-08) restored 2026-12-09 (ARC-0042). Before: FAIL, Eu acho que isso não funciona, pelo menos não funcionou comigo nos testes.
+- **Result:** pass
 
 ### L1.43 · *Maiden's Throw* with 2 Courage throws 3 m farther and deals +2d4
 - **Rule:** LH §6.3, throw_courage 3 m, 2d4
@@ -382,7 +382,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** In the Maiden, stand next to an enemy that attacks the ally; take the reaction.
 - **Expected:** after its attack resolves, the Lionheart pushes the enemy 1.5 m (the Lionheart casts it, not the ally).
 - **Fails if:** no reaction offered, no push, or the ally does the push.
-- **Result:** note — Replay: the Lionheart casts the push (OBSERVER_SOURCE, probe P19) applied 2026-12-09 (ARC-0042). Before: pass, Funcionou, mas quem fez a ação de empurrar foi o aliado que tomou o dano e não o Lionheart. Verificar se é possivel que seja o Lionheart.
+- **Result:** FAIL — Agora não apareceu a reação.
 
 ### L2.5 · *Turn the Blow* doesn't change the attack
 - **Rule:** LH §7.3 (it doesn't interrupt the attack)
@@ -414,14 +414,14 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** At Tier I (the Tier I card *Infinity* came) with Courage 3, kill the Villain with an attack that spends no Courage: *Lion's Claw* or a plain weapon attack (*Lion's Rend* pays 2).
 - **Expected:** Courage stays 3 with the new Villain.
 - **Fails if:** Courage halves.
-- **Result:** note — Replay: Wear the Hide on a hook that runs before the Villain is replaced applied 2026-12-09 (ARC-0042); kill with an attack that spends no Courage (Rend pays 2). Before: FAIL, Não funcionou, tinha 2 de Courage, usei o Rend e perdi todas matando o vilão.
+- **Result:** FAIL — Não funcionou...
 
 ### L3.3 · *Wear the Hide*: resistance to all damage for 1 turn
 - **Rule:** LH §8.2, wear_the_hide 1 turn
 - **Steps:** Same as L3.2; take damage before the Lionheart's next turn.
 - **Expected:** the damage is halved; the status ends at the next turn.
 - **Fails if:** no resistance, or it lasts longer.
-- **Result:** note — Replay: Wear the Hide on a hook that runs before the Villain is replaced applied 2026-12-09 (ARC-0042). Before: FAIL, Matei o vilão e não ganhei o status Wear the Hide. Tem um status do meu mod que dá resistência a todo o tipo de dano na classe Arcana se não me engano.
+- **Result:** FAIL — Não funcionou, matei o Vilão e nao ganhei o status Wear the Hide. Pode ter alguma coisa a ver na ordem dos goals nos Stories, ou o status que não estou recebendo.
 
 ### L3.4 · At Tier I a Villain that stops being an enemy still halves Courage
 - **Rule:** LH §8.2, §4.5
@@ -509,7 +509,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** In the Lion, take a weapon hit, then a hit from a thrown weapon or object.
 - **Expected:** both reduced by 3.
 - **Fails if:** by 2, or the throw isn't reduced.
-- **Result:** note — Replay: the Lion also reduces throws (probe P20) applied 2026-12-09 (ARC-0042). Before: pass, Funcionou para dano armado, mas não funcionou para arremesso de arma, não sei se tem como resolver isso.
+- **Result:** pass
 
 ### L4.3 · The Maiden's penalty on the Villain is −1d6
 - **Rule:** maiden_penalty 4: 1d6
@@ -556,7 +556,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** At Courage 1, try *Strangle the Lion* on the Villain; read its description.
 - **Expected:** not castable: the button is greyed out, and the description says it needs at least 2 Courage.
 - **Fails if:** it casts.
-- **Result:** note — Replay: the button greys out below 2 Courage and the text says so, applied 2026-12-09 (ARC-0042). Before: pass, Mas Strangle the Lion não diz que não pode ser usado se só tiver 1 de Courage, então colocar na descrição e colocar no RequirementsConditions que precisar ter pelo menos 1 de Courage.
+- **Result:** pass
 
 ### L5.5 · *Strangle the Lion* with 3 Courage: Restrained without a save and 5d8 Bludgeoning
 - **Rule:** LH81, `SPL_Lionheart_StrangleTheLion` · SPEC P12
@@ -578,14 +578,14 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Cast *Strangle the Lion* on the Villain (as in L5.5); then look at the weapon attacks.
 - **Expected:** a weapon attack is offered without spending an Action; making it spends no Courage (still 0); the Lionheart is in the Lion.
 - **Fails if:** no attack offered, it costs an Action, or something is spent.
-- **Result:** note — Replay: test rewritten; Strangle now grants Second Edge at once, free (LH93, probe P21), applied 2026-12-09 (ARC-0042). Before: FAIL
+- **Result:** pass
 
 ### L5.8 · *Strangle the Lion* is once per combat
 - **Rule:** LH §6.5
 - **Steps:** Cast it; gain 2 Courage again; try again.
 - **Expected:** not castable a second time in the fight.
 - **Fails if:** it casts again.
-- **Result:** note — Answered in ARC-0042 (LH93, D1 = B): Strangle grants Second Edge at once and free (see L5.7). This test (once per combat) is still to play. Before: Usar o Strangle the Lion e habilitar que o Second Edge não custe courage não faz sentido, porque ambos usam ação do personagem, então depois de usar Strangle the Lion não tem como usar Second Edge, pois o personagem não tem mais ação pra gastar. Então remover essa caracteristica do Strangle the Lion? O que acha melhor?
+- **Result:** pass
 
 ### L5.9 · *Strangle the Lion* targets only the Villain
 - **Rule:** LH §6.5
@@ -599,7 +599,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** *Maiden's Grip* until a failure; read its tooltip.
 - **Expected:** 4 Bludgeoning (with +2); the description says the damage doubles at level 5 and triples at level 10, and the tooltip shows no damage number.
 - **Fails if:** 2.
-- **Result:** note — Replay: Grip back to one entry, the damage by level in the text, no tooltip damage, applied 2026-12-09 (ARC-0042). Before: pass, Acabei mudando e me perdi nessa spell, queria colocar a descrição dela certa para cada nivel do personagem, ao invés de mostrar sempre o Strength Modifier mesmo nos niveis mais altos que o strength modifier é multiplicado por 2 ou 3. Acabou que tentei colocando de outra forma o stats mas não funcionou, tentei colocar como cantrip com upcast mas não funcionou, ai no fim passei para spell e também não funcionou. Acho que o melhor jeito mesmo é voltando para como estava antes, do jeito que você fez na descrição, e tirar o tooltipdamage e colocar apenas na descrição da spell que o dano aumenta nos determinados niveis.
+- **Result:** pass
 
 ## Level 6 — Roar / Seal
 
@@ -610,28 +610,28 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Stand among the enemies; *Lion's Roar* (level-3 slot).
 - **Expected:** each enemy within 6 m rolls Wisdom; on a failure 2d4 Thunder and *Frightened* for 2 turns.
 - **Fails if:** another radius, no damage, or no Frightened.
-- **Result:** —
+- **Result:** pass
 
 ### L6.2 · *Lion's Roar*: a success takes half and isn't Frightened
 - **Rule:** LH §6.4
 - **Steps:** Same; read an enemy that succeeds.
 - **Expected:** half the Thunder damage, no Frightened.
 - **Fails if:** full damage or Frightened.
-- **Result:** —
+- **Result:** pass
 
 ### L6.3 · *Maiden's Seal*: a failure Silences, breaks Concentration and blocks the reaction for 2 turns
 - **Rule:** LH §6.4, seal_duration 2
 - **Steps:** *Maiden's Seal* (level-3 slot) on an enemy caster concentrating on a spell, until it fails.
 - **Expected:** *Silenced*, its Concentration ends, no reaction, for 2 turns.
 - **Fails if:** any of the three is missing.
-- **Result:** —
+- **Result:** pass
 
 ### L6.4 · *Maiden's Seal* deals three times the Strength modifier at slot 3
 - **Rule:** LH79, seal_damage ×slot
 - **Steps:** Same; read the damage on a failure and on a success.
 - **Expected:** 6 Bludgeoning on a failure, 3 on a success.
 - **Fails if:** other values.
-- **Result:** —
+- **Result:** pass
 
 ## Level 7 — The Hydra, The Garland II, cap 5
 
@@ -642,14 +642,14 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Spend 5 Courage in the fight.
 - **Expected:** Tier II *The Hydra* awakens and the second-highest maximum HP enemy also gets *Villain*.
 - **Fails if:** one Villain only.
-- **Result:** —
+- **Result:** pass
 
 ### L7.2 · Each head gives at most one gain per trigger per turn
 - **Rule:** LH §8.3
 - **Steps:** With two Villains, let one Villain attack the Lionheart twice in its turn.
 - **Expected:** +1 from that Villain, not +2.
 - **Fails if:** +2.
-- **Result:** —
+- **Result:** pass
 
 ### L7.3 · *The Garland II*: in the Lion, a spell's damage is reduced by 3
 - **Rule:** LH §7.3, lion_reduction 4: 3 · SPEC P3
@@ -657,35 +657,35 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** reduced by 3.
 - **Fails if:** no reduction.
 - **Plan B:** SPEC P3.
-- **Result:** —
+- **Result:** FAIL — O Lionheart estava com Lion e tomou o cantrip FireBolt e não reduziu o dano, depois tomou o WitchBolt e também não reduziu o dano.
 
 ### L7.4 · *The Garland II*: in the Maiden, allies within 3 m gain +1 AC
 - **Rule:** LH §7.3, garland_ii_ally_ac 1
 - **Steps:** In the Maiden, the ally within 3 m; read its AC; move it to 5 m.
 - **Expected:** +1 AC within 3 m; none at 5 m.
 - **Fails if:** no bonus, or the bonus at 5 m.
-- **Result:** —
+- **Result:** pass
 
 ### L7.5 · The Courage cap is 5
 - **Rule:** cap 7: 5
 - **Steps:** Gain Courage without spending.
 - **Expected:** it stops at 5.
 - **Fails if:** it stops at 3 or goes past 5.
-- **Result:** —
+- **Result:** pass
 
 ### L7.6 · *Strangle the Lion* at slot 4 deals one more die
 - **Rule:** LH78
 - **Steps:** At Courage 2, cast it with a level-4 slot.
 - **Expected:** 2d8 + 1d8 (slot) + 2d8 (Courage) = 5d8.
 - **Fails if:** 4d8.
-- **Result:** —
+- **Result:** pass
 
 ### L7.7 · *Roar / Seal* at slot 4: Frightened and Sealed for 3 turns
 - **Rule:** LH78, roar_frightened / seal_duration +1 per slot
 - **Steps:** Cast each side with a level-4 slot on targets that fail.
 - **Expected:** 3 turns each; *Seal* deals 8 (+2 × 4).
 - **Fails if:** 2 turns.
-- **Result:** —
+- **Result:** pass
 
 ## Level 8 — the forms, rank 3
 
@@ -696,7 +696,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** In the Lion, hit the Villain.
 - **Expected:** +1d8.
 - **Fails if:** 1d6.
-- **Result:** —
+- **Result:** pass
 
 ### L8.2 · The Maiden's penalty on the Villain is −1d8
 - **Rule:** maiden_penalty 8: 1d8 · SPEC P6
@@ -704,21 +704,21 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** −1d8.
 - **Fails if:** another value, or no penalty.
 - **Plan B:** SPEC P6.
-- **Result:** —
+- **Result:** pass
 
 ### L8.3 · The Lion reduces weapon hits by 4
 - **Rule:** lion_reduction 8: 4
 - **Steps:** In the Lion, take a weapon hit.
 - **Expected:** reduced by 4.
 - **Fails if:** by 3.
-- **Result:** —
+- **Result:** pass
 
 ### L8.4 · The Maiden's light-armour bonus is +2
 - **Rule:** maiden_ac_light_armour 8: 2
 - **Steps:** Light armour on; enter the Maiden.
 - **Expected:** the armour's AC + 2.
 - **Fails if:** + 1.
-- **Result:** —
+- **Result:** pass
 
 ## Level 9 — The Ordeal
 
@@ -729,28 +729,28 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Let a goblin (not the Villain) down the ally within 9 m of the Lionheart.
 - **Expected:** that goblin gets *Villain*; Courage is not halved.
 - **Fails if:** the Villain doesn't change.
-- **Result:** —
+- **Result:** pass
 
 ### L9.2 · *The Ordeal* fills Courage to the cap
 - **Rule:** LH §7.5
 - **Steps:** Same as L9.1.
 - **Expected:** Courage 5.
 - **Fails if:** another value.
-- **Result:** —
+- **Result:** pass
 
 ### L9.3 · An ally downed beyond 9 m changes nothing
 - **Rule:** LH §7.5
 - **Steps:** Same with the ally about 12 m away.
 - **Expected:** no new Villain, no fill.
 - **Fails if:** either happens.
-- **Result:** —
+- **Result:** pass
 
 ### L9.4 · *Lion's Rend* at slot 5 deals +5d8
 - **Rule:** LH78 (*Rend* at slot 5, +4 dice)
 - **Steps:** Cast *Rend / Throw* with a level-5 slot; hit with *Lion's Rend*.
 - **Expected:** weapon damage + 5d8.
 - **Fails if:** fewer dice.
-- **Result:** —
+- **Result:** pass
 
 ## Level 10 — Fang / Palm
 
@@ -761,21 +761,21 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Cast *Fang / Palm* (level-5 slot); hit with *Lion's Fang*.
 - **Expected:** weapon damage + 8d8.
 - **Fails if:** another value.
-- **Result:** —
+- **Result:** pass
 
 ### L10.2 · *Lion's Fang* turns Bleeding into a Gaping Wound
 - **Rule:** LH §6.6, fang_gaping_wound 2
 - **Steps:** Make the Villain bleed (*Rend* with 2 Courage); hit it with *Lion's Fang*.
 - **Expected:** *Bleeding* ends and *Gaping Wound* (2 turns) takes its place.
 - **Fails if:** both stay, or no Gaping Wound.
-- **Result:** —
+- **Result:** pass
 
 ### L10.3 · *Lion's Fang* with 3 Courage: Hamstrung, Courage spent
 - **Rule:** LH §6.6, fang_hamstring 2, price 3
 - **Steps:** At Courage 3, hit with *Lion's Fang*.
 - **Expected:** *Hamstring* (movement halved) for 2 turns; Courage 0.
 - **Fails if:** no Hamstring or no spend.
-- **Result:** —
+- **Result:** pass
 
 ### L10.4 · *Maiden's Palm*: each enemy within 1.5 m saves and is Disarmed on a failure
 - **Rule:** LH80, LH82, palm_targets · SPEC P13
@@ -783,7 +783,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** both roll Strength; each that fails drops its weapon (*Disarmed*); allies are never affected.
 - **Fails if:** only the main target rolls.
 - **Plan B:** SPEC P13.
-- **Result:** —
+- **Result:** pass — Não faz sentido desarmar por mais de 1 turno, porque a pessoa pode simplesmente pegar a arma de volta. Pensar em adicionar mais algum efeito além do desarm que faça sentido com a spell e seja condizente com o nivel aprendido.
 
 ### L10.5 · Disarmed lasts 2 turns
 - **Rule:** palm_disarmed 2 · SPEC P14
@@ -791,28 +791,28 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** it can't take its weapon back for 2 turns.
 - **Fails if:** it picks it up at once.
 - **Plan B:** SPEC P14.
-- **Result:** —
+- **Result:** pass — Sim, mas como disse antes na QA L10.4, precisa mudar.
 
 ### L10.6 · *Maiden's Palm* deals damage to the main target only
 - **Rule:** LH80, palm_damage ×slot
 - **Steps:** Same as L10.4; read the damage.
 - **Expected:** the main target takes 10 Bludgeoning (+2 × 5) on a failure (5 on a success); the other takes none.
 - **Fails if:** the second enemy takes damage, or another value.
-- **Result:** —
+- **Result:** pass
 
 ### L10.7 · *Maiden's Palm* with 3 Courage: Disarmed 4 turns
 - **Rule:** palm_disarmed (+2 turns with 3 Courage)
 - **Steps:** At Courage 3, *Maiden's Palm* until a failure.
 - **Expected:** 4 turns; Courage 0.
 - **Fails if:** 2 turns.
-- **Result:** —
+- **Result:** pass — Sim, mas como disse antes na QA L10.4, precisa mudar.
 
 ### L10.8 · *Maiden's Grip* deals three times the Strength modifier from level 10
 - **Rule:** grip_damage 10: ×3
 - **Steps:** *Maiden's Grip* until a failure.
 - **Expected:** 6 Bludgeoning (with +2).
 - **Fails if:** 4.
-- **Result:** —
+- **Result:** pass
 
 ## Level 11 — Lion's Judgement
 
@@ -824,28 +824,28 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** the attack roll shows Advantage.
 - **Fails if:** a single roll.
 - **Plan B:** SPEC P16.
-- **Result:** —
+- **Result:** pass — Funcionou, mas quero mudar. Colocar no RequirementsConditions que o Lionheart tenha courage igual a 5, para que a spell não esteja habilitada se não tiver Courage igual a 5. Além disso, o Lion's Judgement executa inimigos abaixo de 20% de vida apenas, não precisa ter menos de 60 de HP, apenas estar abaixo de 20%. Além disso, o dano bruto para inimigos que não estão abaixo de 20% é um pouco menor, o 12d tá muito alto.
 
 ### L11.2 · *Lion's Judgement* needs 5 Courage
 - **Rule:** price_lions_judgement 5
 - **Steps:** At Courage 4, try to cast it.
 - **Expected:** not castable.
 - **Fails if:** it casts.
-- **Result:** —
+- **Result:** pass
 
 ### L11.3 · An enemy below 25% and below 60 HP dies
 - **Rule:** execute_hp_percent 25, execute_hp_cap 60
 - **Steps:** Bring the weak enemy below 25% of its HP; hit it with *Lion's Judgement*.
 - **Expected:** it dies.
 - **Fails if:** it survives.
-- **Result:** —
+- **Result:** pass
 
 ### L11.4 · An enemy below 25% but above 60 HP takes 12d8 Radiant instead
 - **Rule:** damage 12d8
 - **Steps:** Bring the strong enemy below 25% but above 60 HP; hit it.
 - **Expected:** weapon damage + 12d8 Radiant; no instant death.
 - **Fails if:** it dies outright, or the 12d8 is missing.
-- **Result:** —
+- **Result:** pass
 
 ### L11.5 · After a kill you enter the Maiden with 12 m of movement
 - **Rule:** after_kill 12 m
@@ -859,21 +859,21 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Cast it; take a Short Rest; try again.
 - **Expected:** not available until a Long Rest.
 - **Fails if:** available after the Short Rest.
-- **Result:** —
+- **Result:** pass
 
 ### L11.7 · *Lion's Fang* at slot 6 deals +9d8
 - **Rule:** LH78
 - **Steps:** Cast *Fang / Palm* with a level-6 slot; hit with *Lion's Fang*.
 - **Expected:** weapon damage + 9d8.
 - **Fails if:** + 8d8.
-- **Result:** —
+- **Result:** pass
 
 ### L11.8 · *Maiden's Palm* at slot 6: Disarmed 3 turns
 - **Rule:** LH78, palm_disarmed +1 at slot 6
 - **Steps:** Cast *Fang / Palm* with a level-6 slot; *Maiden's Palm* until a failure.
 - **Expected:** 3 turns; 12 damage to the main target (+2 × 6).
 - **Fails if:** 2 turns.
-- **Result:** —
+- **Result:** pass — Como disse precisa mudar.
 
 ## Level 12 — The Twelfth Labour
 
@@ -884,7 +884,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Spend 8 Courage in one fight.
 - **Expected:** Tier III *The Twelfth Labour* awakens.
 - **Fails if:** it doesn't.
-- **Result:** —
+- **Result:** pass
 
 ### L12.2 · *The Twelfth Labour*: lethal damage with a Villain standing — you rise at full HP
 - **Rule:** LH §8.4 · SPEC P15
@@ -892,35 +892,35 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** the Lionheart doesn't go down: HP at maximum.
 - **Fails if:** downed, or 1 HP.
 - **Plan B:** SPEC P15.
-- **Result:** —
+- **Result:** pass
 
 ### L12.3 · *The Twelfth Labour* fills Courage
 - **Rule:** LH §8.4, twelfth_labour
 - **Steps:** Same as L12.2.
 - **Expected:** Courage 7.
 - **Fails if:** Courage unchanged.
-- **Result:** —
+- **Result:** pass
 
 ### L12.4 · *The Twelfth Labour* is once per combat
 - **Rule:** LH §8.4
 - **Steps:** After L12.2, drop to 0 HP again in the same fight.
 - **Expected:** the Lionheart goes down.
 - **Fails if:** they rise again.
-- **Result:** —
+- **Result:** pass
 
 ### L12.5 · With no Villain standing, *The Twelfth Labour* doesn't fire
 - **Rule:** LH §8.4
 - **Steps:** At Tier III, kill every enemy but one summon (or let no Villain stand); drop to 0 HP.
 - **Expected:** the Lionheart goes down.
 - **Fails if:** they rise.
-- **Result:** —
+- **Result:** pass
 
 ### L12.6 · The Courage cap is 7
 - **Rule:** cap 12: 7
 - **Steps:** Gain Courage without spending.
 - **Expected:** it stops at 7.
 - **Fails if:** it stops at 5.
-- **Result:** —
+- **Result:** pass
 
 ## Any level — full run
 
@@ -931,28 +931,28 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Without Script Extender, play a fight at level 12 using every card side and the Awakening.
 - **Expected:** every rule above behaves the same.
 - **Fails if:** any rule needs Script Extender.
-- **Result:** —
+- **Result:** pass
 
 ### A.2 · Two Lionhearts each keep their own Villain and Courage
 - **Rule:** LH §4.5
 - **Steps:** Two Lionhearts in the party, one fight.
 - **Expected:** each has a Villain (possibly the same enemy) and their own Courage; one's gains don't move the other's.
 - **Fails if:** Courage or Villains mix.
-- **Result:** —
+- **Result:** pass
 
 ### A.3 · A downed Lionheart keeps the Villain and Courage
 - **Rule:** LH §4.5
 - **Steps:** Courage 2; the Lionheart goes down and is helped up.
 - **Expected:** the same Villain, Courage 2.
 - **Fails if:** either is lost.
-- **Result:** —
+- **Result:** pass
 
 ### A.4 · A save loaded in a fight keeps the Villain and Courage
 - **Rule:** SPEC §1–§2 (Osiris ledger)
 - **Steps:** Save mid-fight at Courage 2; load.
 - **Expected:** the same Villain and Courage 2; gains and spends keep counting from 2.
 - **Fails if:** the status shows 2 but the next gain counts from 0, or the Villain is lost.
-- **Result:** —
+- **Result:** pass
 
 ### A.5 · A Fighter's Extra Attack and *Second Edge* don't stack
 - **Rule:** SPEC §8 (shared `StackId`)
@@ -960,14 +960,14 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** one extra attack only; note whether it spends Courage.
 - **Fails if:** two extra attacks.
 - **Kind:** observe
-- **Result:** —
+- **Result:** skipped
 
 ### A.6 · Out of combat there are no forms and no Courage
 - **Rule:** LH §4.3 reset, SPEC §3
 - **Steps:** End a fight in the Lion with Courage 2.
 - **Expected:** no *Lion*, *Maiden*, *Courage* or *Villain* left after the fight.
 - **Fails if:** any remains.
-- **Result:** —
+- **Result:** pass — Fora do combate o personagem está conseguindo ficar como Lion e Maiden, mas isso não é nenhum problema, porque sempre que inicia um combate ele muda para Maiden, então dê como Pass, sem problema isso.
 
 ### A.7 · The deck counts each two-sided card as one card
 - **Rule:** LH §5.3, SPEC §17
@@ -975,7 +975,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** *Claw / Grip*, *Pounce / Shelter*, *Rend / Throw*, *Roar / Seal* and *Fang / Palm* each count as one card; *Lion's Judgement* is unique.
 - **Fails if:** a side shows as its own card, or Judgement can be added twice.
 - **Edition:** PC
-- **Result:** —
+- **Result:** skipped
 
 ## Appendix — TC_ARC-0009 (design-stage draft, verbatim)
 

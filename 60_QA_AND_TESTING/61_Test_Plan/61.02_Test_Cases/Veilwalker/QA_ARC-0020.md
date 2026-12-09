@@ -495,7 +495,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At the start of her turn, cast Eidolon; then cast Eidolon again
 - **Expected:** The first cast keeps her action (the icon glows before it); the second spends the action
 - **Fails if:** The first spends the action, or the second is free too
-- **Result:** note — Replay: L12.11 fix applied 2026-12-08 (the free Eidolon is now removed by the passive on OnCast). Before: pass.
+- **Result:** pass
 
 ### L7.6 · The free Eidolon comes back every turn
 
@@ -503,7 +503,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** End the turn without casting Eidolon; next turn cast it; the turn after, cast it again
 - **Expected:** Each turn one Eidolon is free; an unused free cast does not stack into two
 - **Fails if:** No free cast on a later turn, or two free casts at level 7
-- **Result:** note — Replay: L12.11 fix applied 2026-12-08 (the free Eidolon is now removed by the passive on OnCast). Before: pass.
+- **Result:** pass
 
 ## Level 8 — Cap 4: a fourth body on the field
 
@@ -746,7 +746,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At the start of her turn, cast Eidolon three times (enough slots)
 - **Expected:** The first two keep her action (the icon still glows after the first); the third spends it
 - **Fails if:** The second spends the action (the counter did not hold the status), or the third is free (the second cast did not remove it)
-- **Result:** note — Replay: fix applied 2026-12-08 (counter on OnCast). Before: FAIL, only the first was free.
+- **Result:** pass
 
 ### L12.12 · Splinter at Tier III and below hits the same way
 
