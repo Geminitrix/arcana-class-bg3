@@ -65,7 +65,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Note her AC with no Double, then with one Double on the field
 - **Expected:** AC rises by 1 (Veil layer status on her)
 - **Fails if:** AC doesn't change
-- **Result:** pass
+- **Result:** note — Replay: audit fix applied 2026-12-09 (the AC layer is shown 100 ms after the count changes). Before: pass.
 
 ### L1.5 · A Double has its own turn with Splinter and Dismiss only
 
@@ -137,7 +137,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** End a fight with a Double on the field
 - **Expected:** The Double is gone and her AC is back to normal
 - **Fails if:** A Double stays after combat, or the AC bonus stays
-- **Result:** pass
+- **Result:** note — Replay: audit fix applied 2026-12-09 (the AC layer is shown 100 ms after the count changes). Before: pass.
 
 ### L1.14 · Friends gives Advantage on Charisma checks
 

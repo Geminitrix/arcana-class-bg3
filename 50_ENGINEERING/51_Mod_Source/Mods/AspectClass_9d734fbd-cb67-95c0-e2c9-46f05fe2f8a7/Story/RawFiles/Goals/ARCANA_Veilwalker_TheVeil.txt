@@ -154,15 +154,29 @@ _N > 0
 THEN
 DB_ARCANA_DoubleCount(_Owner, _N);
 
-// A moment above the cap (a new Double before the oldest is retired) applies no layer: two ApplyStatus of the same
-// StackId in one frame left the higher one on her (QA_ARC-0020 L1.4: 3 Doubles, +4 AC). Enforce brings the count back
-// down and this runs again with the right number.
+// The layer is shown once, 100 ms after the last change of the count, never inside the change. Two ApplyStatus of
+// the same StackId in one frame keep the first (57.05/OSIRIS.md section 11): a moment above the cap left +4 AC with
+// 3 Doubles (QA_ARC-0020 L1.4), and several Doubles going in one frame (the end of combat, a Long Rest, one area
+// attack) would leave the layer of the first step down. The timer reads the count when it fires.
 PROC
 PROC_ARCANA_Doubles_SetCount((CHARACTER)_Owner, (INTEGER)_N)
+THEN
+RealtimeObjectTimerCancel(_Owner, "ARCANA_Doubles_Layer");
+RealtimeObjectTimerLaunch(_Owner, "ARCANA_Doubles_Layer", 100);
+
+IF
+ObjectTimerFinished((CHARACTER)_Owner, "ARCANA_Doubles_Layer")
 AND
-NOT QRY_ARCANA_Doubles_OverCap(_Owner)
+DB_ARCANA_DoubleCount(_Owner, _N)
 THEN
 PROC_ARCANA_Doubles_Layers(_Owner, _N);
+
+IF
+ObjectTimerFinished((CHARACTER)_Owner, "ARCANA_Doubles_Layer")
+AND
+NOT DB_ARCANA_DoubleCount(_Owner, _)
+THEN
+PROC_ARCANA_Doubles_Layers(_Owner, 0);
 
 // VEIL_LAYER_1..5 share one StackId: applying the right one replaces the previous one (permanent, -1.0).
 PROC
@@ -204,7 +218,7 @@ _N == 4
 THEN
 ApplyStatus(_Owner, "VEIL_LAYER_4", -1.0, 1, _Owner);
 
-// 5 or more (never above the cap: SetCount skips that moment).
+// 5 or more (never above the cap: the timer fires after Enforce has retired the oldest).
 PROC
 PROC_ARCANA_Doubles_Layers((CHARACTER)_Owner, (INTEGER)_N)
 AND

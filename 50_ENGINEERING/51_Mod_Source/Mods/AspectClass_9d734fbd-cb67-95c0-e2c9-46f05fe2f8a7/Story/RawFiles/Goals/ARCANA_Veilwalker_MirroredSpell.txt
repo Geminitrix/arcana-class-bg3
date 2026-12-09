@@ -14,14 +14,20 @@ KBSECTION
 // DBs:
 //   DB_ARCANA_MirroredSpellHolder(Holder)   the toggle is on. Deleted when MIRRORED_SPELL_ON goes.
 //   DB_ARCANA_MirroredSpell(Holder, Spell)  the spell on loan. Deleted when it is cast, returned or replaced.
+// Reads DB_ARCANA_DoubleOf (ARCANA_Veilwalker_TheVeil.txt).
 
 //REGION Shared conditions
+// Not a Double's spell (any Veilwalker's Double, DB_ARCANA_DoubleOf in ARCANA_Veilwalker_TheVeil.txt): Splinter, Reflected
+// Seed, Reflected Falsehood and Unveil need DOUBLE_OF_THE_VEIL on the caster, so the copy could never be cast, and it
+// would take the place of the spell she had on loan.
 QRY
 QRY_ARCANA_MirroredSpell_CanCopy((CHARACTER)_Caster, (STRING)_Spell, (CHARACTER)_Holder)
 AND
 SpellHasSpellFlag(_Spell, "IsSpell", 1)
 AND
 _Caster != _Holder
+AND
+NOT DB_ARCANA_DoubleOf(_Caster, _)
 AND
 HasSpell(_Holder, _Spell, 0)
 AND

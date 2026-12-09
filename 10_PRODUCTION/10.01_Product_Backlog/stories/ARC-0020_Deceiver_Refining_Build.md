@@ -105,3 +105,8 @@ created: 2026-10-16
   never copied. Prepared in `_wip/Veilwalker/arc0020/auditfix/` (`check_osiris` OK, `--compare`: only these
   two goals). Tests L1.17, L1.18, L10.4 added. Also pending before Done: the propagation of DV38–DV45 and the
   L12.11 fix (10 documents, `check_propagation`). Waiting for `[fechado] ARC-0020`.
+- 2026-12-09 — `[fechado] ARC-0020`: the audit fixes applied (`auditfix/apply_auditfix.sh`: `TheVeil` shows the
+  AC layer once, 100 ms after the count changes; `MirroredSpell` never copies a Double's spell). Backup
+  `94_Safety_Backups/ARC-0020_2026-12-09_auditfix`, the game's goals identical to `_wip`, `sync_data`,
+  `check_osiris` 40 goals OK. Next: the Owner compiles the Story and plays L1.17, L1.18, L10.4 and replays L1.4,
+  L1.13. Then the propagation and Done.
