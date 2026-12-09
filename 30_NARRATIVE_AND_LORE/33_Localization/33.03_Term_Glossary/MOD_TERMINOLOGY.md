@@ -1,66 +1,72 @@
 ---
 title: Mod Terminology
-reviewed: 2026-12-07 ARC-0009 — LH77 (Lionheart level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change; 2026-12-09 ARC-0040 — LH88 (Tier III The Twelfth Labour): the tier names row; 2026-12-09 ARC-0041 — LH92 (every side enters its form; Shelter's movement is a status) checked, no change; 2026-12-09 ARC-0042 — LH93 (Strangle grants Second Edge at once, the Lion reduces throws, Turn the Blow cast by the Lionheart, Grip one entry, Wear the Hide on a hook) checked, no change; 2026-12-09 ARC-0042 — LH94 (One Beast, Palm holds the jaws shut, Fang 5d8, Judgement 10d8) and LH95 (Palm single-target, Wear the Hide to the next turn; QA_ARC-0009 passed, done): One Beast added to the passives row; 2026-12-09 ARC-0020 — Veilwalker as built (DV40–DV45): The Veil: Doubt / Double, Telepathy, Twice-Told: Eidolon / Whispers, Pomegranates; ★ marks removed (in game)
+reviewed: 2026-12-07 ARC-0009 — LH77 (Lionheart level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change; 2026-12-09 ARC-0040 — LH88 (Tier III The Twelfth Labour): the tier names row; 2026-12-09 ARC-0041 — LH92 (every side enters its form; Shelter's movement is a status) checked, no change; 2026-12-09 ARC-0042 — LH93 (Strangle grants Second Edge at once, the Lion reduces throws, Turn the Blow cast by the Lionheart, Grip one entry, Wear the Hide on a hook) checked, no change; 2026-12-09 ARC-0042 — LH94 (One Beast, Palm holds the jaws shut, Fang 5d8, Judgement 10d8) and LH95 (Palm single-target, Wear the Hide to the next turn; QA_ARC-0009 passed, done): One Beast added to the passives row; 2026-12-09 ARC-0020 — Veilwalker as built (DV40–DV45): The Veil: Doubt / Double, Telepathy, Twice-Told: Eidolon / Whispers, Pomegranates; ★ marks removed (in game); 2026-12-09 ARC-0013 — rewritten for the rework (English only): the class section, subclass names, Palerider; the pre-rework rows retired; Windborn ★ removed (in game); Lionheart built
 tags:
   - arcana/localization
 ---
 
 # Mod Terminology and Naming Conventions
 
-This mod's own invented proper nouns — no official Larian translation exists, so **consistency across this mod's own files** is what matters. Reuse the exact same rendering every time an English term recurs. Full ~232-row table (with `PENDING` gap-tracking per language): `GLOSSARY.md` §2, see [[Vanilla Terms Glossary]]. Debug/internal-only labels (`DEBUG STATUS`, `_TECHNICAL` suffixes) are excluded — players never see them.
+This file lists the mod's own proper nouns: names with no official Larian translation, so **consistency across the mod's own files** is what matters. Reuse the same rendering every time an English term comes back. English is the canon; each subclass section says whether its terms are in the game. Vanilla D&D/BG3 terms are in [[Vanilla Terms Glossary]]; code names and id prefixes are in `Glossary_Game_and_Code_Names.md`. Debug and technical labels (`DEBUG`, `_TECH`, `_HELPER`) are left out because players never see them.
 
-## Internal IDs vs. display names — don't confuse these
+**Translations.** This file is English only (Owner, 2026-12-09, ARC-0013). The words each language uses today are in that language's loca file (`Mods/…/Localization/<Language>/*.xml`). Each subclass's localization ticket adds its own per-language columns (ARC-0031 for the Windborn), after the subclass is built and its English is final.
 
-Internal identifiers (`ArcaneEssence`, `Target_IND_MageHand`, `ARCANE_SHARDS`) are **never translated or shown to players** — only the `DisplayName` handle resolved from loca is. When adding a new term, translate the **display string**, never the code identifier. See [[Class Overview#Naming conventions (mod-wide)]] for the full identifier convention (`IND_` prefix, `SCREAMING_SNAKE_CASE` statuses, `_EX` suffix).
+## Internal ids vs. display names
 
-**Two different resources, two different names — don't merge them:**
-- `ArcaneEssence` → displayed **"Arcane Cards"**
-- `ArcaneShards` → displayed **"Arcane Shards"**
+Internal ids (`Target_Arcana_Drawn_Spell_Veilstep`, `ArcanaThread`, `SEED`, `ARCANA_Kingmaker_Wheel`) are **never translated or shown to players**. Only the text behind the `DisplayName` handle is. When you add a term, translate the display string, never the id. Ids follow OR-59 (`<Type>_Arcana_<Origin>_<Kind>_<Name>[_N]`); the prefix table is in `Glossary_Game_and_Code_Names.md` § Id prefixes. A subclass id uses its display word since ARC-0038 (`Veilwalker`, not `Deceiver`).
 
-## Core proper nouns (translated, high-frequency — reuse exactly)
+## The class (base class, every subclass)
 
-| English | PT-BR | FR | DE | RU |
-|---|---|---|---|---|
-| Arcane Cards | Cartas Arcanas | Cartes arcaniques | Arkane Karten | Тайные карты |
-| Arcane Shards | Fragmentos Arcanos | Fragments arcaniques | Arkane Scherben | Тайные осколки |
-| Arcane Familiar | Familiar Arcano | Familier arcanique | Arkaner Vertrauter | Тайный фамильяр |
-| Arcane Mastery | Maestria Arcana | Maîtrise arcanique | Arkane Meisterschaft | Тайное мастерство |
-| Arcane Overflow | Transbordamento Arcano | Débordement arcanique | Arkaner Überlauf | Тайный избыток |
-| Arcane Veil | Véu Arcano | Voile arcanique | Arkaner Schleier | Тайный покров |
-| Arcane Avatar | Avatar Arcano | Avatar arcanique | Arkaner Avatar | Тайный аватар |
-| Bastionbreaker | Quebra-Bastiões | Briseur de bastion | Bastionsbrecher | Крушитель бастионов |
-| Untethered | Livre | Libéré de toute attache | Ungebunden | Без оков |
-| Unbroken | Inquebrável | Inébranlable | Ungebrochen | Несломленный |
-| Wish | Desejo | Souhait | Wunsch | Желание |
-| Withdraw | Retirada | Retrait | Rückzug | Отступление |
+| English | Meaning | Never |
+|---|---|---|
+| Arcana | The class | Aspect Class (the mod's folder name, legacy) |
+| Mystra · the Weave | The class's patron · the fabric of magic the texts name | — |
+| Aspect · Aspect of <Virtue> | Each subclass is a tarot Arcanum that **awakens its Aspect** in combat; the base class is the Aspect of Mystra | — |
+| <N> - <Arcanum>: Awakening · Awakened I / II / III | The Awakening passive and its tier statuses (`0 - The Fool: Awakening`, `13 - Death: Awakened II`) | Aspect Awakening (design word only) |
+| Awakening Progress | The status that counts down to the next tier | — |
+| Aspect card | The Created card each Awakening unlocks at Tier I | — |
+| Woven Spell Slots | The class's slots (Long Rest); pay every card out of combat | Arcane Cards, spell slots (vanilla word, for the class's own) |
+| Threads | The per-turn combat energy of the PC edition | Arcane Shards |
+| Weaving | The combat status that turns slot costs into Threads | — |
+| Cards in Hand | The hand counter | — |
+| deck · hand · Reweave | The cards not drawn · the cards you can play · the first-turn mulligan | — |
+| Tangle | The unplayable card some strong cards shuffle in | — |
+| Unique · Fated · Fleeting | Deck keywords shown in card texts | — |
+| Ready: <Card> | A card that arms a reaction or turns on an effect until the fight ends | — |
+| Created card | Made during play, never in the deck (Aspect cards, a card's options, tokens) | — |
+| Frayed · Unravel | The discard pile · gone for the rest of the fight. Design and Lua words; no player text uses them yet | — |
+| Weaver Hand: Summon · Flame · Protect · Transmute · Guide · Command · Chill · Burn · Blind · Electrify | The base-class Hand list: vanilla spells re-themed as the Weave shaped into a hand. Keep the `Weaver Hand:` prefix | Mage Hand, Produce Flame, Blade Ward, Enlarge, Guidance, Chill Touch, Burning Hands, Color Spray, Shocking Grasp (the vanilla names, for these) |
+| Arcane Familiar | The level-1 summon (Cat, Dog, Crab, Frog, Rat, Raven, Spider) | Find Familiar (vanilla) |
+| Arcane Recovery · Detect Supernatural · Comprehend Languages · Arcane Lock · Arcane Unlock · Third Eye · Third Eye: Projection · Arcane Gate | The base-class utilities (locked in combat) | — |
 
-## Subclass display names (see [[Subclasses Comparison]] for mechanics)
+**Items:** Bastionbreaker Maul, Everheart Armour, Moonstone Amulet, Ring of Communion, Palerider's Plate. The passives and statuses they grant take the item's word (*Bastionbreaker's Vitality*, *Moonstone's Healing*).
 
-**From ARC-0021 (Owner, 2026-10-16), English:** The Windborn (internal Unbound) · The Veilwalker (Deceiver) · The
-Palerider (Eternal) · The Heartsong (Resonant); Starchild, Kingmaker and Lionheart unchanged. Since ARC-0038 the internal names are the same (ADR-0011). The table below is the
-game today; each subclass's row changes with its build, and the translations in the localization round (ARC-0013).
+**Retired (pre-rework; don't reuse them):** *Arcane Cards* and *Arcane Shards*, the old resources. They are now Woven Spell Slots and Threads; their old strings are still in the loca but no entry uses them, and ARC-0039 removes them. *Arcane Spells: The <Subclass>* and the old card resources *Immortal Card / Immortal Deck* (also unused strings). *Arcane Overflow*, *Arcane Mastery*, *Arcane Veil* and *Arcane Avatar*, the level 14–20 passives that no progression grants (ARC-0039). *3 - The Empress* (the Veilwalker's Arcanum before *2 - The High Priestess*).
 
-| English | PT-BR | FR | DE | RU |
-|---|---|---|---|---|
-| Arcane Spells: The Windborn | Magias Arcanas: O Desprendido | Sorts arcaniques : L'Affranchi | Arkane Zauber: Der Ungebundene | Заклинания Арканы: Освобождённый |
-| Arcane Spells: The Veilwalker | Magias Arcanas: O Enganador | Sorts arcaniques : Le Trompeur | Arkane Zauber: Der Täuscher | Заклинания Арканы: Обманщик |
-| Arcane Spells: The Starchild | Magias Arcanas: A Criança das Estrelas | Sorts arcaniques : L'Enfant des étoiles | Arkane Zauber: Das Sternenkind | Заклинания Арканы: Дитя звёзд |
-| Arcane Spells: The Palerider | Magias Arcanas: O Eterno | Sorts arcaniques : L'Éternel | Arkane Zauber: Der Ewige | Заклинания Арканы: Вечный |
+## Subclass display names
 
-## Numbered/tarot-style feature names
+The game today (ARC-0021, Owner 2026-10-16; the ids use the same words since ARC-0038, ADR-0011):
 
-Some capstone features use a `N - Name` tarot-card pattern — keep the number, translate the name, keep the punctuation style (the mod uses a spaced hyphen or em-dash inconsistently per language; PT-BR/RU/PL use `—`, most others use `-`):
+| Subclass | Arcanum | Aspect | Old names (never) |
+|---|---|---|---|
+| The Windborn | 0 - The Fool | Curiosity | The Unbound |
+| The Veilwalker | 2 - The High Priestess | Doubt | The Deceiver, 3 - The Empress |
+| The Lionheart | 8 - Strength | Courage | The Titan |
+| The Kingmaker | 10 - Wheel of Fortune | Anticipation | The Spinner |
+| The Palerider | 13 - Death | Sorrow | The Eternal |
+| The Heartsong | 14 - Temperance | Empathy | The Resonant, Heartweaver |
+| The Starchild | 17 - The Star | Hope | — |
 
-| English | PT-BR |
-|---|---|
-| 0 - The Fool | 0 — O Louco |
-| 3 - The Empress | 3 — A Imperatriz |
-| 13 - Death | 13 — A Morte |
-| 17 - The Star | 17 — A Estrela |
+## Numbered tarot names
 
-## The Heartsong (reviewed 2026-10-16 ARC-0014 — R49–R68 terms; rows marked ★ reach the game with the build)
+The Arcanum is written `<N> - <Name>`: keep the number, translate the name, and keep each language's dash style
+(PT-BR, RU and PL use `—`, most others `-`). The same shape names the Awakening passive and its tiers
+(`17 - The Star: Awakening`, `17 - The Star: Awakened I`).
 
-English is final in game; the other 15 languages have no Heartsong strings yet (Localization, pending).
+## The Heartsong (reviewed 2026-10-16 ARC-0014 — R49–R68 terms; 2026-12-09 ARC-0013 — an audit to the subclass standard is coming, Owner 2026-12-09)
+
+English is final in game for the unmarked rows. Rows marked ★ were designed in ARC-0014 and are not in the game; the
+Heartsong audit decides them (ARC-0017 was closed in its favour).
 
 | English | Meaning | Never |
 |---|---|---|
@@ -125,7 +131,7 @@ yet (Localization, pending). Internal ids follow these names since DV37 (ARC-003
 
 ## The Windborn (reviewed 2026-10-17 ARC-0022 — WB0–WB48 terms; ARC-0026 stage 1 checked (probes castable), no change; WB49 checked, no change; P8 fix applied, no change; 2026-10-17 ARC-0026 — stage 1 complete, WB50 checked, no change; 2026-10-17 ARC-0026 — stage 2 applied, no change; 2026-10-17 ARC-0026 — Toolkit guides per level (the Owner types), no change; retired entries kept (OR-10); 2026-10-18 ARC-0026 — WB51 (rebuild from zero, OR-59 ids) checked, no change; 2026-10-23 ARC-0026 — the Owner's Toolkit build (WB52–WB61): Zephyr's ranks, the Tempests, Unleashed Winds, the West Wind; 2026-10-23 ARC-0026 — WB63 (names kept as in the game; Gale Deflection once a turn) and the WB62 fixes applied (dbc714b); rows marked ★ arrived with that build)
 
-English is final in game for the unmarked rows (`32.01/Windborn.md`). Internal ids may use other names (`Fool`,
+English is final in game (`32.01/Windborn.md`; ARC-0026 done, every row is in the game). Internal ids may use other names (`Fool`,
 `TwinkleToes`, `Weightless`, `FlowingStrikeZephyr`) — never translate or show them.
 
 | English | Meaning | Never |
@@ -133,7 +139,7 @@ English is final in game for the unmarked rows (`32.01/Windborn.md`). Internal i
 | The Windborn | The subclass (WB0) | The Unbound (old display name) |
 | The Open Road | The core rule: the wind marks every enemy you touch and carries you to the ones it hasn't touched (WB27) | Flowing Strikes: Zephyr |
 | Windswept | The mark on an enemy; it can't make opportunity attacks | marked, swept (as a status name) |
-| Zephyr Strike · ★ Zephyr Rush · ★ Zephyr Rush: Storm | The signature bonus-action strike · its carry to an unmarked enemy · Storm's second Rush (WB53) | — |
+| Zephyr Strike · Zephyr Rush · Zephyr Rush: Storm | The signature bonus-action strike · its carry to an unmarked enemy · Storm's second Rush (WB53) | — |
 | Breeze · Gale · Storm · Hurricane | Zephyr's ranks (Beaufort) at 1 / 4 / 8 / 12; in game the passive is **Zephyr** and its ranks **Zephyr: Gale / Storm / Hurricane** (WB61) | Force 1–12 as numbers; Zephyr Strike: Gale (old rank name) |
 | the West Wind | Zephyrus, the wind the texts name (WB61) | Weast Wind |
 | Aeolus' Bag · Boreas · Notus · Eurus | The ultimate · the North, South and East Winds | Bag of Winds, Aeolus's Bag |
@@ -142,7 +148,7 @@ English is final in game for the unmarked rows (`32.01/Windborn.md`). Internal i
 | Twinkle Toes | The movement passive by rank — a nod to Aang (WB63; designed as Weightless) | Weightless (as its name); Feather Fall (vanilla spell name) |
 | The First Step · Fellow Travellers · Into the Storm | Awakening tiers I · II · III | Wanderlust, Restless Wind, Aspect of Curiosity (as a tier) |
 | 0 - The Fool | The Arcanum and its Awakening passive | — |
-| Gale Burst · Wind Blast · Wind Whispers · Flow State · Ready: Gale Deflection · ★ Zephyr: Tempest · Untethered · ★ Zephyr: Ally Tempest | Her cards (WB54, WB55) | Thunderclap, Evasive Flow, Storm Fists, Leap of Faith (retired); Whind Whispers |
+| Gale Burst · Wind Blast · Wind Whispers · Flow State · Ready: Gale Deflection · Zephyr: Tempest · Untethered · Zephyr: Ally Tempest | Her cards (WB54, WB55) | Thunderclap, Evasive Flow, Storm Fists, Leap of Faith (retired); Whind Whispers |
 | Be the Leaf · Agility · Precision · Extra Attack (vanilla) · Magic Strikes · Empty State | Her passives (WB63) | Momentum, Eye of the Storm (retired) |
 
 ## The Starchild (reviewed 2026-10-16 ARC-0023 — SC0–SC32 terms; 2026-10-17 ARC-0025 — SC33–SC36 sizes, no new term; stage 1 probes, no change; rows marked ★ reach the game with the build)
@@ -179,10 +185,7 @@ container with three children (Stars · Sun · Moon): translate the container an
 | 17 - The Star | Awakening | — |
 | The Starchild | The subclass (display name unchanged, ARC-0021) | — |
 
-> Note (Lore Writer, 2026-10-15): the sections above describe the **pre-rework** mod (Arcane Cards, Arcane Shards).
-> The whole file needs a rework pass — proposed as its own ticket.
-
-## The Lionheart (reviewed 2026-10-17 ARC-0027 — propagation of ARC-0009, LH1–LH76; designed, no strings in the game yet)
+## The Lionheart (reviewed 2026-10-17 ARC-0027 — propagation of ARC-0009, LH1–LH76; 2026-12-09 ARC-0009 done — built, English final in game)
 
 | English | Meaning | Never |
 |---|---|---|
@@ -194,13 +197,29 @@ container with three children (Stars · Sun · Moon): translate the container an
 | Wear the Hide · Many Heads · The Twelfth Labour | Awakening tiers I · II · III, each named after its effect (LH88, ARC-0040) | The Nemean Lion · The Hydra · Aspect of Courage (the earlier tier names; *Aspect of Courage* stays the Aspect's name) |
 | The Lionheart | The subclass | Titan (internal name until ARC-0038) |
 
+## The Palerider (reviewed 2026-12-09 ARC-0013 — the game today, `05.02/Palerider.md`; an audit to the subclass standard is coming, Owner 2026-12-09)
+
+English is in the game. The audit can rename any row below.
+
+| English | Meaning | Never |
+|---|---|---|
+| The Palerider | The subclass | The Eternal (old display name) |
+| Blood Reaper · Obliterate · Transfusion · Death's Grasp · Indestructible · Death Ward · Blood Offering · Death's Aspect · Hemoplague · Hemorrhage · Realm of Death · Howl of the Dead | The cards | — |
+| Hemoplague: <disease> | The six options of Hemoplague (vanilla disease names: Blinding Sickness, Filth Fever, Flesh Rot, Mindfire, Seizure, Slimy Doom) | — |
+| Immortal Blood · Inescapable Destruction · Unbroken · Inured to Undeath | The Ready cards (passive cards) | — |
+| Dead Whispers | The utility (speak with a corpse) | — |
+| Sorrow · Mourning · Aspect of Sorrow | Awakening tiers I · II · III | — |
+| Darkness Rise · Harvest | Tier I's aura · Tier III's extra action on a kill | — |
+| The Final Toll | The Aspect card | — |
+| 13 - Death | The Arcanum and its Awakening | — |
+
 ## Known unresolved terminology issue
 
-**`Crippling Pinch`** (the [[Base Class#Arcane Familiar — L1 (pick 1 of 7)|Crab familiar]]'s attack) points at the LSTag of the vanilla Crab familiar's attack, which in vanilla is actually called **`Maiming Pinch`** (`Beliscão Mutilante` in PT-BR). This mismatch propagates to all 14 non-English languages until fixed — check `GLOSSARY.md` for current status before assuming it's resolved.
+**`Crippling Pinch`** (the [[Base Class#Arcane Familiar — L1 (pick 1 of 7)|Crab familiar]]'s attack) points at the LSTag of the vanilla Crab familiar's attack, which in vanilla is actually called **`Maiming Pinch`** (`Beliscão Mutilante` in PT-BR). This mismatch reaches every non-English language until it is fixed; check the loca files before assuming it is resolved.
 
 ## How to add a new term
 
 1. Check [[Vanilla Terms Glossary]] first — is this actually a vanilla D&D/BG3 concept? If so, use Larian's official translation, not a new one.
-2. If mod-original: check whether the term (or a close variant) already exists in `GLOSSARY.md` §2 or in the target language's `.xml` file — grep for the English term's other occurrences before inventing a rendering.
-3. Once translated, the term becomes canon — every future occurrence of that English string must use the same translation. Add it to `GLOSSARY.md` (or flag it for the next regeneration pass) so it doesn't drift.
+2. If mod-original: check whether the term (or a close variant) already exists in this file or in the target language's `.xml` file — grep for the English term's other occurrences before inventing a rendering.
+3. Once translated, the term becomes canon — every future occurrence of that English string must use the same translation. Add the English term to this file; its translation goes in the subclass's localization ticket, so it doesn't drift.
 4. Check prose conventions against [[English Writing Style]] before finalizing the English source string itself.
