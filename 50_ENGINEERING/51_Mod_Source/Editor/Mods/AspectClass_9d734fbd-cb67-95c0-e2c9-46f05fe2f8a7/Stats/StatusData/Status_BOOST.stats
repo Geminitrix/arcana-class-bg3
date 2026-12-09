@@ -4860,7 +4860,7 @@
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
       </fields>
     </stat_object>
-    <stat_object is_substat="false">
+    <stat_object color="#FFA52A2A" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="82a521a4-057a-f8d8-6e62-335193481664" />
         <field name="Name" type="NameTableFieldDefinition" value="LIONHEART STATUS" />

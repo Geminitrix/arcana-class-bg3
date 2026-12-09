@@ -49,7 +49,7 @@
         <field name="HideOverheadUI" type="BoolTableFieldDefinition" value="True" />
       </fields>
     </stat_object>
-    <stat_object is_substat="false">
+    <stat_object color="#FFA52A2A" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="fb0ee4be-e75c-097f-7d66-478fd5cd4b66" />
         <field name="Name" type="NameTableFieldDefinition" value="LIONHEART DOWNED STATUS" />

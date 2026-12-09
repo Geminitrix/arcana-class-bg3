@@ -142,3 +142,6 @@ decision written down, or a test step that says what to do.
   other two without it are also ours (ARC-0009): `LIONHEART STATUS` (Status_BOOST) and `LIONHEART DOWNED STATUS`
   (Status_DOWNED). `stats_add.pl` now gives a new divider `#FF000000`. Fixing the three needs the gate (the Editor
   `.stats` only; the `.txt` carries no color).
+- 2026-12-09 — Owner: `[fechado] ARC-0042`. The three dividers got their color in the Editor `.stats` (`WEAPON SPELLS`
+  `#FF000000`, its color before the loss; the two Lionheart status dividers `#FFA52A2A`, as `LIONHEART SPELLS`). Object
+  counts unchanged; `check_enums` OK. The Owner reloads the Toolkit and checks the three headers before any save.

@@ -786,7 +786,7 @@
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsHarmful;IsSpell" enumeration_type_name="SpellFlagList" version="1" />
       </fields>
     </stat_object>
-    <stat_object is_substat="false">
+    <stat_object color="#FF000000" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="6f0f1d2d-7b51-c2f5-485c-a8210ca4d0c8" />
         <field name="Name" type="NameTableFieldDefinition" value="WEAPON SPELLS" />
