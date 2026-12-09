@@ -2,7 +2,7 @@
 id: 22.05/Starchild
 owner: Balance Designer
 source: 21.04/Starchild/DECISIONS.md (SC0–SC44), DESIGN.md §12, REFINE_Starchild.md, 25 (*_Starchild_*)
-reviewed: 2026-10-16 ARC-0023 — created (propagation, 00.08); directions only, values in the balance pass; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-09 ARC-0025 — standards pass SC37–SC44: section added
+reviewed: 2026-10-16 ARC-0023 — created (propagation, 00.08); directions only, values in the balance pass; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-09 ARC-0025 — standards pass SC37–SC44: section added; 2026-12-09 ARC-0025 — SC45 (Design and Narrative gates passed) checked, no change
 ---
 
 # 22.05 · Balance — The Starchild (current verdict)
