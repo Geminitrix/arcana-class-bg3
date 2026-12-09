@@ -1,4 +1,4 @@
-# ARC-0025 — the build's texts (draft for the Narrative gate, 2026-12-09)
+# ARC-0025 — the build's texts (approved, Narrative gate 32.04 passed 2026-12-09, SC45)
 
 Source: names SC32, SC38; rules `21.04/Starchild/DESIGN.md` §4–§8 (SC0–SC44); values `25` (`*_Starchild_*`). Style:
 `31.03` and the measured Larian corpus — British spelling, no em dash, single quotes, `[n]` as a noun phrase, the first

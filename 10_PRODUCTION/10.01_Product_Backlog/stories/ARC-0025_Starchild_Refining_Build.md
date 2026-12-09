@@ -24,7 +24,7 @@ created: 2026-10-17
 
 ## Acceptance criteria
 
-- [ ] Design gate (`_SUBCLASS_STANDARD` §15) and Narrative gate (`32.04`) recorded — carried from the design ticket
+- [x] Design gate (`_SUBCLASS_STANDARD` §15) and Narrative gate (`32.04`) recorded — Owner, 2026-12-09 (SC45)
 - [x] Stage 0: the sizes of `25` (`‹…›` in `pending_build`) decided with the Owner, round by round; arithmetic in `22.05/Starchild.md`
 - [ ] Probes P1–P6 recorded, plan B applied where one failed
 - [ ] Stages 1–5 applied, one `[fechado] ARC-0025` message each; Story compiled with 0 errors after each goal change
@@ -33,8 +33,8 @@ created: 2026-10-17
 
 ## Gates
 
-- [ ] Design gate (`21.04/_SUBCLASS_STANDARD.md` §15)
-- [ ] Narrative gate (`32.04`) — names checked against the vanilla corpus first
+- [x] Design gate (`21.04/_SUBCLASS_STANDARD.md` §15) — Owner, 2026-12-09 (SC45); answers below; ids of DESIGN §12.5 approved
+- [x] Narrative gate (`32.04`) — `32.04/ARC-0025_Starchild.md`, pass (Owner, 2026-12-09); vanilla names checked
 - [ ] DoD (`00.03`)
 
 ## Log
@@ -59,7 +59,7 @@ created: 2026-10-17
   Starchild's entries are **grouped by category and, inside each, in the order the player receives them by level**, so
   the Toolkit lists them that way.
 
-## Design gate (`_SUBCLASS_STANDARD` §15) — submitted 2026-12-09, awaiting the Owner
+## Design gate (`_SUBCLASS_STANDARD` §15) — approved by the Owner 2026-12-09 (SC45)
 
 | # | Question | Answer |
 |---|---|---|
@@ -87,3 +87,7 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   `english.xml` and the Stats of Shared / Gustav / GustavX: only Comet (a weapon action) and Lantern (items) match.
   Design gate answers above; texts draft `55/_wip/Starchild/arc0025/01_texts.md` for the Narrative gate. Both gates
   wait for the Owner.
+- 2026-12-09 — **Design gate and Narrative gate passed** (Owner: "Aprovo os dois"; SC45): ids of DESIGN §12.5
+  approved, texts `01_texts.md` approved (`32.04/ARC-0025_Starchild.md`), Comet and Lantern keep their names. Stage 3
+  closed; next: the build kit (stage 4) — `SPEC_ARC-0025` rewritten in implementation order and `QA_ARC-0025` level by
+  level (no TOOLKIT_ARC, Owner exception above).

@@ -1,8 +1,8 @@
 ---
 id: 21.04/Starchild/DESIGN
 owner: Lead Class Designer
-state: design rewritten to the subclass standard v2.1 (SC0–SC44, 2026-12-09); sizes approved in 25 (SC33–SC36); Design and Narrative gates pending; not built — the game still has the 3.1 kit (`05.02/Starchild.md`)
-reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REFINE_Starchild.md; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — standards pass (SC37–SC42): level map v2 (Outpouring ranks at 4 and 8), tier names, Undying Hope's deepest mark, Dawnbringer the capstone at 11, the Great Star's technique, action types; rewritten in the Lionheart's layout with Osiris goals per feature and ids in taxonomy v2; 2026-12-09 ARC-0025 — SC43: Flare a level-5 card at 10; 2026-12-09 ARC-0025 — SC44: Tether and Dawnbringer Actions (they pair with Outpouring, a bonus action)
+state: design approved — Design gate and Narrative gate passed (SC45, 2026-12-09), standard v2.1 (SC0–SC45); sizes in 25 (SC33–SC36, SC43); not built — the game still has the 3.1 kit (`05.02/Starchild.md`)
+reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REFINE_Starchild.md; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — standards pass (SC37–SC42): level map v2 (Outpouring ranks at 4 and 8), tier names, Undying Hope's deepest mark, Dawnbringer the capstone at 11, the Great Star's technique, action types; rewritten in the Lionheart's layout with Osiris goals per feature and ids in taxonomy v2; 2026-12-09 ARC-0025 — SC43: Flare a level-5 card at 10; 2026-12-09 ARC-0025 — SC44: Tether and Dawnbringer Actions (they pair with Outpouring, a bonus action); 2026-12-09 ARC-0025 — SC45: Design and Narrative gates passed, ids approved
 ---
 
 # The Starchild — XVII · The Star · Aspect of Hope
@@ -12,7 +12,7 @@ reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REF
 > cases and the technical pattern that builds it.
 >
 > Designed through the process in `21.04_Subclasses/_SUBCLASS_STANDARD.md` (tickets ARC-0023 and ARC-0025; decisions
-> SC0–SC44 in `DECISIONS.md`; the card review in `REFINE_Starchild.md`). Every gameplay effect lives in Stats, Osiris
+> SC0–SC45 in `DECISIONS.md`; the card review in `REFINE_Starchild.md`). Every gameplay effect lives in Stats, Osiris
 > and Khonsu, so the subclass runs in **both editions** (PC with the deck, console without Script Extender).
 >
 > **Numbers live in `25_Master_Data`** (ADR-0005). Where a value is needed this document says *(25)*; every size is
@@ -423,9 +423,9 @@ Star. Every size is set (SC33–SC36); the build moves each `pending_build` bloc
 
 ### 12.5 Ids
 
-**Proposal, approved at the Design gate** (as LH84), in taxonomy v2 (OR-59) with the subclass word as its display name
+**Approved by the Owner at the Design gate on 2026-12-09 (SC45)**, in taxonomy v2 (OR-59) with the subclass word as its display name
 (ADR-0011). Containers are `Target` (the `Gen_Command` pattern); a child takes its own spell type. The vanilla-clash
-check (OR-13) runs on the local extraction before the build.
+check (OR-13) ran on 2026-12-09 against the Stats of Shared, Gustav and GustavX: no id exists in vanilla.
 
 | Piece | Container → children | Variants |
 |---|---|---|
@@ -465,8 +465,6 @@ Gravity, Lunar Aegis, Solar Purge, Starbreath, Stellar Grace, Starcall (`STARCAL
 
 | Item | Decided in |
 |---|---|
-| Ids of §12.5 | Design gate (Owner) |
-| Vanilla-name check of every display name and status id | Narrative gate; the local extraction before the build |
 | Container type for a card whose children are `Shout` (Hesperus, Elpis' Jar, Long Twilight, Dawnbringer) — `Target` container as the Lionheart's | `SPEC_ARC-0025` probe |
 | Emoji 🌟 confirmed; Aspect VFX | Owner, Icon Artist |
 
