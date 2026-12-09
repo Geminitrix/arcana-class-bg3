@@ -87,3 +87,8 @@ created: 2026-10-16
   first cast, level 12 leaves `TWICE_TOLD_EIDOLON_AGAIN_TECH` on the first and removes it on the second; OnTurn
   clears the counter (`_wip/Veilwalker/arc0020/l1211fix/`, dry run clean). L7.5, L7.6, L12.11 to replay. Waiting
   for `[fechado] ARC-0020`.
+- 2026-12-08 — `[fechado] ARC-0020`: the L12.11 fix applied (`l1211fix/apply_l1211.sh`). It first stopped:
+  the Owner had renamed Twice-Told Whispers to **Twice-Told: Whispers** in the Toolkit (16:53), so `sync_data`
+  first, dry run again, then applied. Backup `94_Safety_Backups/ARC-0020_2026-12-08_l1211`, the four stats files
+  identical to the dry run, `validate` 0 errors. L7.5, L7.6, L12.11 reopened for replay (no Story change: no
+  compile needed).

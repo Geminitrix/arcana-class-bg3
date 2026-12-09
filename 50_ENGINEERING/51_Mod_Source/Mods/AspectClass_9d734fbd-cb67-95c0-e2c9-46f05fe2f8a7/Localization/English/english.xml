@@ -1863,7 +1863,7 @@
   <content contentuid="h221e9196gc061gb8bfg2cf6gf92645bbf65d" version="1">Twice-Told: Eidolon</content>
   <content contentuid="h0743b8e1g1044g2679g299cg9cbf12fe42bf" version="1">Your next &lt;LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_Eidolon"&gt;Eidolon&lt;/LSTag&gt; this turn doesn't cost an &lt;LSTag Type="ActionResource" Tooltip="ActionPoint"&gt;action&lt;/LSTag&gt;.</content>
   <content contentuid="hcdb25caegf9feg6271g3246g726fec80d00a" version="1">Twice-Told: Eidolon Tech</content>
-  <content contentuid="hce28ff65g5574g2fd5g4229g31748af747d1" version="1">Twice-Told Whispers</content>
+  <content contentuid="hce28ff65g5574g2fd5g4229g31748af747d1" version="2">Twice-Told: Whispers</content>
   <content contentuid="ha51273f4ge3f9g02b4g4a13g9b9f2375992f" version="1">Your next &lt;LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_MaliciousWhispers"&gt;Malicious Whispers&lt;/LSTag&gt; this turn doesn't cost an &lt;LSTag Type="ActionResource" Tooltip="ActionPoint"&gt;action&lt;/LSTag&gt;.</content>
   <content contentuid="h4d5f918fgfe97g0e18g6cd7g0e7b8693f5d3" version="1">Your first &lt;LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_MaliciousWhispers"&gt;Malicious Whispers&lt;/LSTag&gt; each turn doesn't cost an &lt;LSTag Type="ActionResource" Tooltip="ActionPoint"&gt;action&lt;/LSTag&gt;.</content>
   <content contentuid="h03fa1705g4f51g5d3fg498ag87274329a290" version="1">Veiled</content>
