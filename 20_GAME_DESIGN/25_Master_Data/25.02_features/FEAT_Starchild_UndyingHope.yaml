@@ -14,5 +14,5 @@ values:
 # until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
 pending_build:
   tier_next: { value: "I", note: "SC18: moves to Tier I (level 3)" }
-  hp_next:   { value: 1, unit: points, note: "stays at 1 hit point in Nightfall (vanilla Death Ward pattern)" }
+  hp_next:   { value: 1, unit: points, note: "stays at 1 hit point with the deepest mark she knows: Dusk at level 3, Nightfall from level 4 (SC39; vanilla Death Ward pattern)" }
   retires:   { value: "heal" }

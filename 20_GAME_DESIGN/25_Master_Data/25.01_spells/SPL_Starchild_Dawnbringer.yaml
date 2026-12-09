@@ -13,7 +13,7 @@ values:
 # Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
 # until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
 pending_build:
-  name_next:       { value: "Dawnbringer (Daystar · Sunrise · Moonset)", note: "SC25, SC32; Concentration open (DESIGN §14)" }
+  name_next:       { value: "Dawnbringer (Daystar · Sunrise · Moonset)", note: "SC25, SC32; capstone at level 11, Bonus Action, no Concentration (SC40, SC42)" }
   duration:        { value: "3 (no Concentration)", unit: turns, note: "a heal on Dusk answers as Nightfall" }
   stars_dawn_next: { value: "+1d4 per slot level", unit: healing, note: "Daystar" }
   sun_spill_next:  { value: "6", unit: metres, note: "Sunrise" }

@@ -1,19 +1,23 @@
 ---
 id: 21.04/Starchild/DESIGN
 owner: Lead Class Designer
-state: approved design (SC0–SC32, 2026-10-16). The game still has the 3.1 kit (`05.02/Starchild.md`) until the build ticket ships
-reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REFINE_Starchild.md; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): the Sun brake (SC33); sizes in 25; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
+state: design rewritten to the subclass standard v2.1 (SC0–SC42, 2026-12-09); sizes approved in 25 (SC33–SC36); Design and Narrative gates pending; not built — the game still has the 3.1 kit (`05.02/Starchild.md`)
+reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REFINE_Starchild.md; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — standards pass (SC37–SC42): level map v2 (Outpouring ranks at 4 and 8), tier names, Undying Hope's deepest mark, Dawnbringer the capstone at 11, the Great Star's technique, action types; rewritten in the Lionheart's layout with Osiris goals per feature and ids in taxonomy v2
 ---
 
 # The Starchild — XVII · The Star · Aspect of Hope
 
-> Design document for the Arcana's subclass **The Starchild**: identity, the Hymns, Dusk and Nightfall and every one
-> of their rules, every card and passive, the Aspect Awakening, the progression and the technical pattern. Decisions
-> are in `DECISIONS.md` (SC0–SC32); the review behind them is `REFINE_Starchild.md` (ARC-0023). Every gameplay effect
-> lives in Stats, Osiris and Khonsu, so the subclass runs in **both editions**.
+> Design document for the Arcana's subclass **The Starchild**. It describes everything the subclass is and does:
+> identity, the Hymns, Dusk and Nightfall, every card and passive, the Aspect Awakening, the progression, the edge
+> cases and the technical pattern that builds it.
 >
-> **Numbers live in `25_Master_Data`** (ADR-0005). Where a value is needed this document says ‹…› or *(25)*; the
-> Starchild's YAML files are written in the balance pass (§12). Thresholds, level placement and rules are design.
+> Designed through the process in `21.04_Subclasses/_SUBCLASS_STANDARD.md` (tickets ARC-0023 and ARC-0025; decisions
+> SC0–SC42 in `DECISIONS.md`; the card review in `REFINE_Starchild.md`). Every gameplay effect lives in Stats, Osiris
+> and Khonsu, so the subclass runs in **both editions** (PC with the deck, console without Script Extender).
+>
+> **Numbers live in `25_Master_Data`** (ADR-0005). Where a value is needed this document says *(25)*; every size is
+> set there (SC33–SC36, arithmetic in `22.05/Starchild.md`). Thresholds, action types, level placement and rules are
+> design.
 
 ---
 
@@ -50,6 +54,7 @@ the pool, under one great star and seven small ones. In the tarot sequence **The
 | The great star | **The Great Star**, the Aspect card |
 | The light that guides | **Guiding Light** (Polaris) |
 | Star, Moon, Sun in sequence | the three **Hymns** |
+| The night sky, dusk to day | the tiers **First Star**, **Starfall**, **Eclipse** (SC38) |
 
 ### 2.2 The Aspect — Hope
 
@@ -66,11 +71,10 @@ moment things look worst, and its cost — waiting — is the tension of a heale
 | Source | Lends |
 |---|---|
 | **Soraka** (League of Legends) | a healer who pays with her own life (Outpouring's HP cost), a global wish (the ultimate). Her ability names are not used (SC15) |
-| **Lux** (League of Legends) | nothing any more — Lucent Singularity and Final Spark left the kit (SC26, SC27) |
 | **Hesiod**, *Works and Days* | **Elpis**, Hope left in the jar → Elpis' Jar |
 | **Hesiod**, *Theogony* | **Hesperus**, the evening star, and **Eosphorus**, the dawn-bringer → Hesperus, Dawnbringer, Daystar |
 | **Orphic Hymns** to the Stars, to Helios, to Selene | the three **Hymns** (to verify for DM-S7) |
-| Real sky | eclipse (the stars come out by day), sun dog, moon ring, blue and golden hour, nova → names and Eclipse (§5, §8) |
+| Real sky | the first star at dusk, falling stars, eclipse (the stars come out by day), sun dog, moon ring, blue and golden hour, nova → tier and card names |
 
 ### 2.5 Identity Sheet
 
@@ -91,256 +95,399 @@ moment things look worst, and its cost — waiting — is the tension of a heale
 
 Unchanged from the game (`05.02/Starchild.md` §2): Intelligence spellcasting, Wisdom secondary; saves Wisdom and
 Constitution; Light and Medium armour, Shields; simple weapons of the current list; skills *The Shaman*; Druid sound
-set. Open: the ability preset still gives INT 10 (`10.06` row 12).
+set. The ability preset belongs to the class chassis (`10.06` row 12, SC42).
 
 ---
 
-## 4. The mechanic
+## 4. Dusk, Nightfall and Dawn
 
-### 4.1 The Hymns (level 1)
+### 4.1 The core rule — *Dusk* (level 1)
 
-- **Sing a Hymn** (utility, once per long rest): she chooses **Hymn of the Stars**, **Hymn of the Sun** or **Hymn of
-  the Moon** and gains its visible status until the next long rest (SC2, SC3).
-- **Unsung:** after a long rest, until she sings — *"Your light flickers, dim and waiting. Sing a Hymn to choose your
-  light."* While Unsung every card's children are locked; Sing a Hymn works in combat as a **bonus action** (SC5, SC23).
-- **Every card is a container** with three children — Stars, Sun, Moon — locked by the Hymn sung; same icon, the
-  container on a neutral base name, each child its own name (SC22, SC24, SC32).
-- **The Stars sharpen, the Sun spreads, the Moon lingers** (SC21). On heals (SC6): **Stars — focused** (the largest
-  heal on one ally); **Sun — radiant** (a share ‹…› spills to allies nearby; the light burns enemies next to the
-  target); **Moon — tidal** (part now, the rest at the start of the next ‹2› turns; whoever attacks the ally is chilled
-  and slowed). The Sun's heal on its main target stays well below the Stars' (SC33); its total over the party may be higher.
+| Ally's HP | Mark | From |
+|---|---|---|
+| above ½ | none | — |
+| ¼–½ | **Dusk** | level 1 |
+| below ¼ | **Nightfall** (replaces Dusk; one StackId) | level 4 (Outpouring II); before it, Dusk |
+| 0 (Downed) | none | — |
 
-### 4.2 Dusk, Nightfall and Dawn (Dusk at 1, Nightfall at 5)
-
-| Ally's HP | Mark |
-|---|---|
-| above ‹½› | none |
-| ‹¼›–‹½› | **Dusk** |
-| below ‹¼› | **Nightfall** (replaces Dusk; one StackId) |
-| 0 (Downed) | none |
-
-- A mark appears on each **downward crossing** of a threshold. Rising above ‹¼› turns Nightfall into Dusk; rising
-  above ‹½› removes it, whatever the healing source (SC10).
-- **Her heal answers the mark** and consumes it: a heal on Dusk is ‹stronger›; on Nightfall it brings **Dawn** — the
+- A mark appears on each **downward crossing** of a threshold. Rising above ¼ turns Nightfall into Dusk; rising above
+  ½ removes it, whatever the healing source (SC10).
+- **Her heal answers the mark** and consumes it: a heal on Dusk is stronger; on Nightfall it brings **Dawn** — the
   strongest heal and the Hymn's effect at its peak (SC8, SC10). After an answer, no new mark until the next downward
   crossing.
 - **Downed clears the mark** (SC11). Raising a Downed ally is a plain heal; reviving the dead is Rekindle's job.
-- **Only allies** carry marks until level 10. From level 10 (**Light in the Dark**) she can fall into Dusk / Nightfall
-  herself: her own mark is **not** consumed by heals, and while she carries it **the heals she gives are ‹stronger›**.
-  Her bonus plus the target's mark never exceed Dawn (SC12).
+- **Only allies** carry marks until level 8. From level 8 (**Light in the Dark**, Outpouring III) she can fall into
+  Dusk / Nightfall herself: her own mark is **not** consumed by heals, and while she carries it **the heals she gives
+  are + her spellcasting modifier**, never added to a Dawn (SC12, SC36).
 
-### 4.3 The first heal of the turn
+### 4.2 The first heal of the turn
 
 The Awakening's Tier II condition and Tier III Eclipse ride only on **the first heal she casts on a single ally** each
-turn (SC19). Area heals (Elpis' Jar, the Sun's spill, Flare) and the Moon's tide pulses never count. Gate: the
+turn (SC19). Area heals (Elpis' Jar, Flare), the Sun's spill and the Moon's tide pulses never count. Gate: the
 empowered heal gives her a hidden status for 1 turn (`TickType StartTurn`), and the effect requires its absence.
 
-### 4.4 Gears
+### 4.3 Gears
 
 | Creates marks | Changes the rule | Spends marks | Reads marks |
 |---|---|---|---|
-| damage · Undying Hope · Rekindle | Long Twilight · Dawnbringer | every heal · Hesperus · Cleansing Rain · Flare · Elpis' Jar | Halo · Tether · Guiding Light · Stillness · Comet · the Awakening |
+| damage · Undying Hope · Rekindle | Long Twilight · Dawnbringer · Light in the Dark | every heal · Hesperus · Cleansing Rain · Flare · Elpis' Jar · The Great Star | Halo · Tether · Guiding Light · Stillness · Comet · the Awakening |
 
-### 4.5 Both sides of the field
+### 4.4 Both sides of the field
 
 Allies carry the marks and receive every heal. Enemies are struck by Comet and Flare, marked by Guiding Light, held by
 Stillness, and receive the Tier II conditions through her allies' hits. No rule puts a harmful state on an ally.
 
-### 4.6 Resolution order
+### 4.5 Resolution order
 
 1. Damage lands → the ally's HP is read: Undying Hope (Tier I, once per fight) catches a blow that would bring them to
-   0 — they stay at 1 HP in Nightfall; otherwise Downed clears any mark.
+   0 — they stay at 1 HP with the deepest mark she knows (Dusk at 3, Nightfall from 4; SC39); otherwise Downed clears
+   any mark.
 2. A downward crossing applies Dusk or Nightfall.
 3. Her heal resolves: the mark's bonus → the Hymn's shape → the first-heal gate (Tier II condition / Eclipse) → the
    mark is consumed → the Awakening counts it (Dusk 1, Nightfall 2).
 4. The healed HP never re-applies a mark (marks come only from downward crossings).
+
+### 4.6 Edge cases
+
+- A heal from someone else (potion, another healer) never answers a mark; it only moves the ally across thresholds.
+- The Sun's spill and the Moon's tide pulses never answer a mark (SC42); only the main target and the area cards do.
+- Long Twilight moves the Dusk threshold to ⅔ for allies in its area; Blue Hour also moves Nightfall to ⅓.
+- Rekindle puts an ally straight into Nightfall; Undying Hope into the deepest mark she knows.
+- Hesperus answers on the enemy's turn with its reaction; it counts for the Awakening.
+- The Great Star's answer counts for the Awakening like her own heal.
 
 ### 4.7 Worked example (level 7, Hymn of the Sun, Tier II awake)
 
 The Fighter takes a hit and drops to 20% — **Nightfall**. The Rogue is at 40% — **Dusk**. On her turn the Starchild
 casts **Noonday Pour** (Outpouring, Sun) on the Fighter: Dawn, the strongest heal; a share spills to the Rogue (no
 answer — a spill doesn't consume marks); the goblins next to the Fighter burn; it is her first heal of the turn, so the
-Fighter's next hit sets **Burning** (Tier II). The Awakening counts 2. She keeps her action for Comet, or for
+Fighter's next hit sets **Burning** (Starfall). The Awakening counts 2. She keeps her action for Comet, or for
 **Cleansing Rain** on the Rogue to answer the Dusk too (+1).
-
-### 4.8 Edge cases
-
-- A heal from someone else (potion, another healer) never answers a mark; it only moves the ally across thresholds.
-- Long Twilight moves the Dusk threshold to ‹⅔› for allies in its area; Blue Hour also moves Nightfall to ‹⅓›.
-- Rekindle and Undying Hope put an ally straight into Nightfall.
-- Hesperus answers on the enemy's turn with its reaction; it counts for the Awakening.
 
 ---
 
-## 5. Cards
+## 5. The Hymns
 
-All cards are containers (§4.1). Levels are card levels (slot level). Ranges and values *(25)*.
+### 5.1 *Sing a Hymn* (level 1)
+
+- **Sing a Hymn** (utility, once per long rest): she chooses **Hymn of the Stars**, **Hymn of the Sun** or **Hymn of
+  the Moon** and gains its visible status until the next long rest (SC2, SC3).
+- **Unsung:** after a long rest, until she sings — *"Your light flickers, dim and waiting. Sing a Hymn to choose your
+  light."* While Unsung every card's children are locked; Sing a Hymn works in combat as a **bonus action** (SC5, SC23).
+
+### 5.2 One light shapes every card
+
+- **Every card is a container** with three children — Stars, Sun, Moon — locked by the Hymn sung; same icon, the
+  container on a neutral base name, each child its own name (SC22, SC24, SC32).
+- **The Stars sharpen, the Sun spreads, the Moon lingers** (SC21). On heals (SC6): **Stars — focused** (the largest
+  heal on one ally); **Sun — radiant** (a share spills to allies nearby; the light burns enemies next to the target);
+  **Moon — tidal** (part now, the rest at the start of the next 2 turns; whoever attacks the ally is chilled and
+  slowed). The Sun's heal on its main target stays well below the Stars' (SC33); its total over the party may be higher.
+- The three Hymns are equally viable, each winning its own fights (SC4): Stars a boss or focused damage, Sun spread
+  damage and grouped enemies, Moon long fights and steady pressure on the tank.
+
+---
+
+## 6. Spells
+
+All cards are containers (§5.2). The level is the card level (slot level); *gained* is the character level. Sizes *(25)*.
 
 | Card (container) | Lvl · gained | Cost | Effect | Stars | Sun | Moon |
 |---|---|---|---|---|---|---|
-| **Comet** | 1 · 1 | Action | 18 m radiant spell attack; target slowed ‹…› 1 turn; on a hit she gains **Afterglow** (regain HP each turn end; her next Outpouring is free) for ‹2› turns, ‹+1› turn if the target stands next to a marked ally | **Shooting Star** — ‹more› damage | **Sunspark** — radiant splash on enemies within ‹2› m | **Crescent Dart** — half movement for ‹2› turns |
-| **Outpouring** (signature) | 1 · 1 | Bonus Action | 9 m heal on an ally; costs ‹10%› of her max HP unless she has Afterglow; not castable at ≤ ‹11%› HP. Rank I (1) answers Dusk · rank II (5) answers Nightfall with Dawn · rank III (10) her own Dusk empowers it | **Lodestar Balm** — focused | **Noonday Pour** — radiant | **Rising Tide** — tidal |
-| **Hesperus** | 1 · 2 | card-passive, Unique, Unravel | Until long rest or combat ends: when an ally within ‹18› m falls into Dusk or Nightfall, **reaction**: a ‹small› heal that answers the mark. Reaction charge refilled by the card | **Hesperus** — ‹bigger› | **Last Ray** — also heals ‹a little› allies within ‹3› m | **Moonrise** — comes as a tide |
-| **Cleansing Rain** | 2 · 3 | Action, short-rest cooldown, Unique | Remove ‹one› condition from an ally; on a marked ally answer the mark, remove every condition of the current Solar Purge list and heal ‹a little› | **Starwater** — the heal ‹bigger› | **Sunshower** — also ‹one› condition off allies within ‹3› m | **Moondew** — the removed conditions can't return for ‹2› turns |
-| **Rekindle** | 3 · 5 | Action, long-rest cooldown, Unique | Revive a dead ally at ‹low› HP **in Nightfall** | **Nova** — ‹more› HP | **Phoenix Light** — a burst heals allies within ‹3› m ‹a little› | **New Moon** — a tide for ‹2› turns |
-| **Halo** | 2 · 6 | Bonus Action | 18 m, ‹3› turns, no Concentration: ‹+AC› to an ally **while in Dusk or Nightfall** | **Starshield** — ‹+1› more | **Corona** — an enemy that hits the ally is set Burning | **Moon Ring** — ‹2› turns longer |
-| **Guiding Light** | 3 · 6 | Action | Mark an enemy for ‹N› turns, no Concentration; allies in Dusk / Nightfall who hit it regain ‹X› HP | **Polaris** — ‹bigger› | **Sun Dog** — jumps to the nearest enemy when it dies | **Moonpath** — ‹2› turns longer, the enemy is slowed |
-| **Elpis' Jar** (ultimate) | 4 · 7 | Bonus Action, once per combat, Unique | Heals every ally within ‹18› m and **answers every mark at once** (Nightfall → Dawn, Dusk → strong, unmarked → plain) | **Wishing Star** — marked allies' heals ‹bigger› | **Midsummer** — radius ‹larger› | **Harvest Moon** — every ally healed keeps a tide |
-| **Tether** | 4 · 9 | Action | Pull an ally ‹X› m toward her, no opportunity attacks; a marked ally also ends Stun / Restrained / Paralysed | **Starline** — the ally ‹+AC› until their turn | **Solar Wake** — enemies next to the ally's start are set Burning | **Undertow** — those enemies get half movement |
-| **Stillness** | 5 · 9 | Action | 18 m, ‹6› m zone for 1 turn: enemies inside Silenced; still inside at the end, Restrained; an enemy inside attacking a marked ally has Disadvantage | **Fixed Stars** — Restrain save ‹harder› | **High Noon** — zone ‹larger› | **Midnight** — Silence ‹1› turn longer |
-| **Long Twilight** | 5 · 10 | Action | Allies within ‹6› m for ‹N› turns: Dusk begins at ‹⅔› | **Blue Hour** — Nightfall begins at ‹⅓› | **Golden Hour** — radius ‹larger› | **Long Night** — ‹longer› |
-| **Flare** | 6 · 11 | Action, no cooldown (3 copies) | 18 m, ‹3› m radius, DEX save: Fire and Burning; allies in the area in Dusk / Nightfall are answered | **Supernova** — ‹more› damage on the centre target | **Solar Flare** — radius ‹larger› | **Moonburn** — Burning ‹longer›, the burnt slowed |
-| **Dawnbringer** | 6 · 12 | Action, long-rest cooldown, Unique | For ‹N› turns, every heal she casts on an ally in Dusk answers as if it were Nightfall | **Daystar** — Dawn ‹bigger› | **Sunrise** — the Sun's spill ‹wider› | **Moonset** — ‹longer› |
+| **Comet** | 1 · 1 | Action | 18 m radiant spell attack; target slowed 1 turn; on a hit she gains **Afterglow** (regain HP each turn end; her next Outpouring costs no HP) for 2 turns, +1 turn if the target stands next to a marked ally | **Shooting Star** — more damage | **Sunspark** — radiant splash on enemies within 2 m | **Crescent Dart** — half movement for 2 turns |
+| **Outpouring** (signature) | 1 · 1 | Bonus Action | 9 m heal on an ally; costs 10% of her max HP unless she has Afterglow; not castable at ≤ 11% HP. Ranks in §6.1 | **Lodestar Balm** — focused | **Noonday Pour** — radiant | **Rising Tide** — tidal |
+| **Hesperus** | 1 · 2 | card-passive, Unique, Unravel | Until long rest or combat ends: when an ally within 18 m falls into Dusk or Nightfall, **reaction**: a small heal that answers the mark. 2 charges | **Hesperus** — bigger | **Last Ray** — also heals allies within 3 m a little | **Moonrise** — comes as a tide |
+| **Cleansing Rain** | 2 · 3 | Action, short-rest cooldown, Unique | Remove one condition from an ally; on a marked ally answer the mark, remove every condition of the Solar Purge list and heal a little | **Starwater** — the heal bigger | **Sunshower** — also one condition off allies within 3 m | **Moondew** — the removed conditions can't return for 2 turns |
+| **Rekindle** | 3 · 5 | Action, long-rest cooldown, Unique | Revive a dead ally at low HP **in Nightfall** | **Nova** — more HP | **Phoenix Light** — a burst heals allies within 3 m a little | **New Moon** — a tide for 2 turns |
+| **Halo** | 2 · 6 | Bonus Action | 18 m, 3 turns, no Concentration: +AC to an ally **while in Dusk or Nightfall** | **Starshield** — +1 more | **Corona** — an enemy that hits the ally is set Burning | **Moon Ring** — 2 turns longer |
+| **Guiding Light** | 3 · 6 | **Action** (SC42) | Mark an enemy for 3 turns, no Concentration; allies in Dusk / Nightfall who hit it regain HP | **Polaris** — bigger | **Sun Dog** — jumps to the nearest enemy when it dies | **Moonpath** — 2 turns longer, the enemy is slowed |
+| **Elpis' Jar** (ultimate) | 4 · 7 | Bonus Action, once per combat, Unique | Heals every ally within 18 m and **answers every mark at once** (Nightfall → Dawn, Dusk → strong, unmarked → plain) | **Wishing Star** — marked allies' heals bigger | **Midsummer** — radius larger | **Harvest Moon** — every ally healed keeps a tide |
+| **Tether** | 4 · 9 | **Bonus Action** (SC42) | 18 m: pull an ally 9 m toward her, no opportunity attacks; a marked ally also ends Stunned / Restrained / Paralysed | **Starline** — the ally +AC until their turn | **Solar Wake** — enemies next to the ally's start are set Burning | **Undertow** — those enemies get half movement |
+| **Stillness** | 5 · 9 | Action | 18 m, 6 m zone for 1 turn: enemies inside Silenced; still inside at the end, Restrained; an enemy inside attacking a marked ally has Disadvantage | **Fixed Stars** — Restrain save harder | **High Noon** — zone larger | **Midnight** — Silence 1 turn longer |
+| **Long Twilight** | 5 · 10 | Action | Allies within 6 m for 3 turns: Dusk begins at ⅔ | **Blue Hour** — Nightfall begins at ⅓ | **Golden Hour** — radius larger | **Long Night** — longer |
+| **Flare** | 6 · 10 | Action, no cooldown (3 copies) | 18 m, 3 m radius, DEX save: Fire and Burning; allies in the area in Dusk / Nightfall are answered | **Supernova** — more damage on the centre target | **Solar Flare** — radius larger | **Moonburn** — Burning longer, the burnt slowed |
+| **Dawnbringer** (capstone) | 6 · 11 | **Bonus Action**, long-rest cooldown, Unique, no Concentration | For 3 turns, every heal she casts on an ally in Dusk answers as if it were Nightfall | **Daystar** — Dawn bigger | **Sunrise** — the Sun's spill wider | **Moonset** — longer |
 
-### 5.1 Utilities (outside the PC deck)
+### 6.1 *Outpouring* — the signature button in ranks (§6.4 of the standard)
+
+| Rank | Level | Does |
+|---|---|---|
+| I | 1 | heals; answers Dusk |
+| II | 4 | Nightfall exists; answers it with **Dawn** (the passive *Nightfall*) |
+| III | 8 | her own Dusk / Nightfall empowers every heal she gives (the passive *Light in the Dark*) |
+
+### 6.2 *Dawnbringer* — the capstone (level 11)
+
+Long-rest cooldown, Unique, and it acts on the turn it is cast (§6.3 of the standard): as a **bonus action** it leaves
+her action free, so the same turn a heal on an ally in Dusk already answers as Nightfall — a Dawn (SC40).
+
+### 6.3 Utilities (outside the PC deck)
 
 | Utility | Lvl | Effect | Stars | Sun | Moon |
 |---|---|---|---|---|---|
-| **Sing a Hymn** | 1 | §4.1 | Hymn of the Stars | Hymn of the Sun | Hymn of the Moon |
-| **Lantern** (cantrip) | 2 | She becomes the light until a long rest; **no effect in combat**; a ‹bonus› below Weaver Hand: Guide, for her and allies within ‹6› m | **Wayfinder** — medium light; Perception, Investigation | **Noonlight** — the largest bright light; Insight, Persuasion | **Moonshadow** — dim small light; Deception, Sleight of Hand |
+| **Sing a Hymn** | 1 | §5.1 | Hymn of the Stars | Hymn of the Sun | Hymn of the Moon |
+| **Lantern** (cantrip) | 2 | She becomes the light until a long rest; **no effect in combat**; +1 to two skills for her and allies within 6 m (below Weaver Hand: Guide) | **Wayfinder** — medium light; Perception, Investigation | **Noonlight** — the largest bright light; Insight, Persuasion | **Moonshadow** — dim small light; Deception, Sleight of Hand |
 
-### 5.2 Aspect card
+### 6.4 *The Great Star* — the Aspect card (Tier I)
 
-**The Great Star** (Created at Tier I, 0 Threads, once per combat; Stars only, no children): a star over the field for
-‹N› turns answers the marks with the Stars' focused heal (SC16). It answers over time; the ultimate answers at once.
+Created at Tier I, 0 Threads, once per combat; Stars only, no children (SC16). A star rises over the field for
+**2 turns**: on each of her turns while it shines it **answers the marked ally with the lowest HP** with the Stars'
+focused heal — Lodestar Balm at the slot level she has, no slot spent — whatever Hymn was sung. It acts by itself: her
+action and bonus action stay free (SC41). The answer counts for the Awakening. It answers over time; the ultimate
+answers at once.
 
 ---
 
-## 6. Passives
+## 7. Passives
 
 | Passive | Lvl | Effect |
 |---|---|---|
+| ***Dusk*** | 1 | The core rule (§4.1): allies below ½ HP carry Dusk; her heals answer it |
+| ***Nightfall*** (Outpouring rank II) | 4 | Below ¼ HP, Nightfall replaces Dusk; her heal answers it with Dawn |
 | **17 - The Star: Awakening** | 3 | Teaches the goal (§8) |
-| **Nightfall** (taught with Outpouring rank II) | 5 | §4.2 |
-| **Light in the Dark** | 10 | Her own Dusk / Nightfall empowers the heals she gives (§4.2) |
-| **Undying Hope** | Tier I | Once per fight, the first ally who would drop to 0 stays at 1 HP in Nightfall (vanilla Death Ward pattern) |
+| ***Light in the Dark*** (Outpouring rank III) | 8 | She can carry Dusk / Nightfall herself; while she does, her heals are + her spellcasting modifier (not added to a Dawn) |
 
----
-
-## 7. Statuses
+### 7.1 Statuses
 
 | Status | On | Visible | Notes |
 |---|---|---|---|
 | Hymn of the Stars / Sun / Moon | her | yes | until long rest; locks / unlocks children |
 | Unsung | her | yes | until she sings |
-| Dusk / Nightfall | ally (her from 10) | yes, on the portrait | one StackId; Osiris applies on downward crossings |
+| Dusk / Nightfall | ally (her from 8) | yes, on the portrait | one StackId; Osiris applies on downward crossings |
 | Afterglow | her | yes | from Comet |
 | Dazzled | enemy | yes | `RollBonus(Attack,-1d4)` (vanilla Bane without the saves) |
 | First-heal gate | her | hidden | 1 turn, `TickType StartTurn` |
-| Tide (per card) | ally | yes | Moon's healing over ‹2› turns |
-| Halo, Guiding Light, Long Twilight, Hesperus ready | as the card | yes | the card-passive rule for Hesperus |
+| Tide (per card) | ally | yes | Moon's healing over 2 turns |
+| Halo, Guiding Light, Long Twilight, Dawnbringer, The Great Star, Hesperus ready | as the card | yes | the card-passive rule for Hesperus |
 | Lantern (three) | her | yes | until long rest; off in combat |
-| Awakened I / II / III, Eclipse | her | yes | `ASPECT_AWAKENED_STAR_*` family |
+| First Star, Starfall, Eclipse | her | hidden (named tier statuses, §8) | describe the tiers |
+| Awakened I / II / III, Awakening Progress | her | yes | `ASPECT_AWAKENED_STAR_*`, `ASPECT_PROGRESS_STAR` |
 
 ---
 
 ## 8. Aspect Awakening — 17 · The Star
 
-**Goal — answer the marks.** Answering Dusk counts 1, Nightfall 2 (SC17); tier goals ‹3 / 5 / 8› *(25)*. Countdown
-status COUNT type (ARC-0007). Hope wakes only when the party is in danger.
+### 8.1 The goal — marks answered
 
-| Tier | Level | Gives (until combat ends) |
+**Answering Dusk counts 1, Nightfall 2** (SC17) — her heals, Hesperus, Cleansing Rain, Flare, Elpis' Jar and The
+Great Star. Cumulative within the fight; goals **3 / 5 / 8** *(25: `FEAT_Starchild_AspectAwakening`)*. The goal shows
+as the ARC-0007 countdown (COUNT type) on the *Awakening Progress* status. Hope wakes only when the party is in
+danger; letting allies sink to raise the count is braked by Downed clearing the mark (SC11).
+
+| Tier | Level | Name | Source |
+|---|---|---|---|
+| I | 3 | **First Star** | the first star at dusk, the one you wish on (SC38) |
+| II | 7 | **Starfall** | in deep night the stars fall |
+| III | 12 | **Eclipse** | the stars come out by day |
+
+### 8.2 Tier I — First Star: *Undying Hope*
+
+Tier I creates the Aspect card ***The Great Star*** (§6.4) and gives **Undying Hope**: once per fight, the first ally
+who would drop to 0 HP stays at **1 HP** with the deepest mark she knows — **Dusk** at level 3, **Nightfall** from
+level 4 — so she can answer it (SC18, SC39). Vanilla Death Ward pattern.
+
+### 8.3 Tier II — Starfall
+
+The **first heal of the turn** (§4.2) passes the Hymn's condition to the healed ally's **next hit on an enemy within
+2 turns** — a condition, never damage (SC18, SC34):
+
+| Hymn | Condition | Turns |
 |---|---|---|
-| I | 3 | **The Great Star** card · **Undying Hope** |
-| II | 7 | The first heal of the turn passes the Hymn's condition to the ally's next hit on an enemy: **Dazzled** (Stars), **half movement** (Moon), **Burning** (Sun) — no damage; ‹1–2› turns |
-| III | 12 | **Eclipse** — the first heal of the turn joins **all three** shapes and passes **all three** conditions. In an eclipse the stars come out by day |
+| Stars | **Dazzled** — −1d4 to attack rolls | 1 |
+| Moon | **half movement** | 2 |
+| Sun | **Burning** (vanilla) | 2 |
+
+From level 12, each lasts +1 turn. Fire resistance is the Sun's weakness and a reason for the daily choice.
+
+### 8.4 Tier III — *Eclipse*
+
+The first heal of the turn joins **all three** shapes (focused, radiant, tidal) and passes **all three** conditions
+(Dazzled, half movement, Burning). In an eclipse the stars come out by day (SC16, SC19). The Great Star stays the
+Stars' alone. No ability score bonus.
 
 ---
 
 ## 9. Progression
 
-### 9.1 Level table
+Level map v2 (SC37): every level 1–12 carries something. Outpouring is the signature button (§6.4 of the standard);
+its ranks sit on the feat levels 4 and 8 — the exception to `_SUBCLASS_STANDARD.md` §6.3 the Windborn (WB16), the
+Veilwalker (DV35) and the Lionheart (LH77) took: a rank upgrades what the player already uses.
 
-`21.03/Starchild.md` (SC29).
+| Level | What arrives | Headline | New concepts |
+|---|---|---|---|
+| **1** | ***Sing a Hymn*** (the three Hymns, Unsung) · ***Dusk*** · *Comet* · *Outpouring* rank I | "I sing to a light and answer the dusk" | ~6 |
+| **2** | *Lantern* · *Hesperus* | "I become the light; I answer a fall on the enemy's turn" | 2 |
+| **3** | **17 - The Star: Awakening** · Tier I ***First Star*** (*Undying Hope*) → Aspect card *The Great Star* · *Cleansing Rain* | "Hope awakens when the party is in danger" | 4 |
+| **4** | ***Outpouring* rank II** — ***Nightfall*** and Dawn (+ feat) | "The night deepens, and I bring the dawn" | 2 |
+| **5** | *Rekindle* | "The dead come back" | 1 |
+| **6** | *Halo* · *Guiding Light* | "Shelter for the wounded; the wounded save themselves" | 2 |
+| **7** | Tier II ***Starfall*** · *Elpis' Jar* (ultimate) | "Every fall answered at once" | 2 |
+| **8** | ***Outpouring* rank III** — ***Light in the Dark*** (+ feat) | "I step into the dark myself" | 1 |
+| **9** | *Tether* · *Stillness* | "Pull the fallen out; hold the field" | 2 |
+| **10** | *Long Twilight* · *Flare* | "The dusk comes early; fire that answers the fallen" | 2 |
+| **11** | ***Dawnbringer*** (capstone) | "The dawn comes early" | 1 |
+| **12** | Tier III ***Eclipse*** · Starfall +1 turn | "Sun, moon and stars as one" | 1 + growth |
+| 13–20 | Reserved, like the rest of the class | | |
 
-| Lvl | Arrives |
-|---|---|
-| 1 | Sing a Hymn · Dusk · Comet · Outpouring I |
-| 2 | Lantern · Hesperus |
-| 3 | Awakening Tier I (The Great Star, Undying Hope) · Cleansing Rain |
-| 4 | — (feat) |
-| 5 | Outpouring II (Nightfall, Dawn) · Rekindle |
-| 6 | Halo · Guiding Light |
-| 7 | Tier II · Elpis' Jar |
-| 8 | — (feat) |
-| 9 | Tether · Stillness |
-| 10 | Outpouring III (Light in the Dark) · Long Twilight |
-| 11 | Flare |
-| 12 | Tier III Eclipse · Dawnbringer |
-
-### 9.2 The signature button in ranks — Outpouring
-
-| Rank | Level | Does |
-|---|---|---|
-| I | 1 | heals; answers Dusk |
-| II | 5 | answers Nightfall with Dawn |
-| III | 10 | her own Dusk empowers it |
-
-### 9.3 The arc
-
-Introduce 1–3 (the Hymn, Dusk, Hope awakens) · develop 5–7 (Nightfall and Dawn, shelter, the jar) · **turn 9–10**
-(she steps into the dark herself) · conclude 11–12 (Flare, Eclipse, Dawnbringer — the dawn).
+**The journey:** introduce 1–3 (the Hymn, Dusk, hope awakens) · develop 4–7 (Nightfall and Dawn, the dead rekindled,
+shelter, the jar) · **turn 8–9** (she steps into the dark herself; she pulls the fallen out) · conclude 10–12 (the
+long dusk and the flare, the dawn, the eclipse).
 
 ---
 
 ## 10. How it plays
 
-Morning: sing the Hymn for the day ahead (seek, talk or deceive with Lantern; the light for the fights). In a fight:
-Comet for Afterglow, Outpouring every turn, and the choice — answer the Dusk now, or hold for Nightfall and Dawn,
-knowing a fallen ally loses the mark. The first heal of each turn goes to the ally who will make it count.
+### 10.1 A turn
+
+1. **Read the field:** who is in Dusk, who in Nightfall, who is about to fall?
+2. **Answer or wait:** answer the Dusk now, or hold for Nightfall and Dawn — knowing a fallen ally loses the mark.
+3. **The first heal** goes to the ally who will make it count (Starfall, Eclipse).
+4. **The action:** Comet for Afterglow, Cleansing Rain on a second mark, or a card that holds the field.
+
+### 10.2 A fight
+
+- **Morning:** sing the Hymn for the day ahead (seek, talk or deceive with Lantern; the light for the fights).
+- **Turn 1:** Comet for Afterglow; Outpouring if someone already bleeds. Unsung: Sing a Hymn as the bonus action.
+- **Turns 2–3:** Outpouring every turn on the marked; Tether pulls a cornered ally out and she heals them the same turn.
+- **The dark turn:** Elpis' Jar answers every mark at once; The Great Star keeps answering for 2 turns while she acts.
+- **Long fights:** Rekindle brings the dead back into Nightfall — her next heal is a Dawn.
+
+### 10.3 Party
+
+She keeps the front line standing: a tank under steady pressure (the Moon), a duelist under a boss's focus (the
+Stars), a party caught in spread damage (the Sun). She pairs with anyone who takes hits; with a party that never drops
+below half she awakens slowly.
 
 ---
 
 ## 11. Text
 
-Names: §5 (SC32). Voice: the class description of `31.01` §5 still fits; the Narrative gate may add the Hymns. Every
-description follows the BG3 writing style (British spelling). Vanilla-name check before the gate.
+English, Larian voice (`31.03`), following the formulas of `31.01` §5. Narrative gate: `32.04`. Texts in
+`32.01/Starchild.md`. Every description follows the BG3 writing style (British spelling).
+
+- **Names (SC32, SC38):** containers on neutral base names, each child its own name (§6); the Aspect card *The Great
+  Star*; Comet's status *Afterglow*; passives *Dusk*, *Nightfall*, *Light in the Dark*; tiers *First Star* (*Undying
+  Hope*), *Starfall*, *Eclipse*; statuses **Dusk**, **Nightfall**, **Unsung**, the three **Hymns**.
+- Starfall's tooltip says plainly it is a condition, not damage (SC38).
+- Vanilla-name check of every name before the Narrative gate.
+- Final polish after every subclass's rework (ARC-0006).
 
 ---
 
-## 12. Balance notes (for the balance pass)
+## 12. Technical pattern
 
-- The three Hymns must be equally viable (SC4): situational niches — Stars one ally under focus, Sun spread damage,
-  Moon long fights.
-- Price the best case: the first heal on a Nightfall ally under Eclipse = Dawn + three shapes + three conditions (B2).
-- The Sun's heal on its main target stays well below the Stars' (SC33); its party total may be higher. Fire resistance is the Sun's weakness by design.
-- Waiting for Nightfall must stay a gamble: the Dawn bonus below the expected cost of an ally's exposure.
-- Great Star vs Eclipse: each favours different singers — check it evens out.
-- Light in the Dark: her bonus + the target's mark ≤ Dawn.
-- Lantern's bonus below Weaver Hand: Guide.
-- PC deck (DM-P12): the chance of holding Comet and Outpouring in the same hand — not computed yet.
-- Tier goals ‹3 / 5 / 8›.
+Everything is Stats, Osiris and Khonsu; nothing needs Script Extender. Osiris signatures from `story_header.div`;
+vanilla evidence from the local extraction (OR-13) — cited in `SPEC_ARC-0025`.
+
+### 12.1 Osiris — one goal per feature (OR-16)
+
+The Kingmaker's pattern: each feature that needs Osiris has its own goal, named after it; the Awakening is
+`ARCANA_Aspect_Star`. The full table (DBs, hooks, the order on one event) is in `SPEC_ARC-0025`.
+
+- **`ARCANA_Starchild_Hymns`** — Unsung on a long rest; the Hymn sung removes it.
+- **`ARCANA_Starchild_Dusk`** — the marks: on `HitpointsChanged` (the pattern of `ARCANA_Aspect_Star.txt`) a downward
+  crossing of ½ / ¼ applies Dusk / Nightfall (Nightfall only once Outpouring II is learned); rising clears or steps
+  back; Downed clears; from Light in the Dark the Starchild herself is read too. Each answer feeds
+  `PROC_ARCANA_Aspect_Progress` (Dusk 1, Nightfall 2).
+- **`ARCANA_Starchild_Lantern`** — the Lantern status is off in combat and back after it.
+- **`ARCANA_Starchild_TheGreatStar`** — while the star shines, on her cast and at her turn start: find the marked ally
+  with the lowest HP and cast the hidden heal on them (SC41).
+- **`ARCANA_Aspect_Star`** — the count (COUNT type), the tiers, *Undying Hope*'s mark (Dusk or Nightfall by level).
+
+### 12.2 Stats — vanilla patterns
+
+| Effect | Pattern |
+|---|---|
+| Child locked by Hymn | `RequirementConditions` / conditions on `HasStatus('<HYMN>', context.Source)` — the Hemoplague container (cost on the children; CardDB maps child → parent); probe in `SPEC_ARC-0025` |
+| One mark at a time | Dusk and Nightfall share one `StackId` |
+| Heal answers a mark | `IF(HasStatus('<DUSK/NIGHTFALL>'))` in the child's `SpellProperties` + `RemoveStatus` |
+| First-heal gate | a hidden status, `TickType StartTurn`, duration 1; the empowered branch requires its absence (SC19) |
+| Undying Hope | the vanilla Death Ward mechanism (the current Undying Hope) |
+| The Great Star's heal | a hidden cost-free `Target` spell, `RegainHitPoints(LevelMapValue(Starchild_GreatStar))`, cast by Osiris; the mod's custom tables (`Kingmaker_Crossing`, `Heartsong_Die4`) prove the pattern |
+| Tether | `Force(-N, OriginToEntity, …)` (vanilla Thorn Whip) on an ally — probe |
+| Dazzled | `RollBonus(Attack,-1d4)` (vanilla BANE) |
+| Hesperus | the card-passive rule and the reaction-charge pattern of Instinctive Charm / Gale Deflection |
+| Starfall / Eclipse condition on the ally's next hit | a status on the ally with an `OnAttack` passive-style functor (the old Moonlit / Sunlit pattern) |
+
+### 12.3 Generator
+
+Cards' upcast variants come from `gen_upcast_variants.pl` (containers handled: `ContainerSpells` /
+`SpellContainerID`). The `LevelMapValue(Starchild_GreatStar)` table is written once in `Data.txt`, from the R1 size.
+
+### 12.4 Master data (25)
+
+`FEAT_Starchild_Hymns` · `FEAT_Starchild_DuskAndNightfall` · `FEAT_Starchild_LightInTheDark` ·
+`FEAT_Starchild_UndyingHope` · `FEAT_Starchild_AspectAwakening` · `STA_Starchild_Afterglow` · `STA_Starchild_Marks` ·
+`STA_Starchild_Tide` · `STA_Starchild_TierConditions` · `SPL_Starchild_<Card>` for every card, Lantern and The Great
+Star. Every size is set (SC33–SC36); the build moves each `pending_build` block into `values`.
+
+### 12.5 Ids
+
+**Proposal, approved at the Design gate** (as LH84), in taxonomy v2 (OR-59) with the subclass word as its display name
+(ADR-0011). Containers are `Target` (the `Gen_Command` pattern); a child takes its own spell type. The vanilla-clash
+check (OR-13) runs on the local extraction before the build.
+
+| Piece | Container → children | Variants |
+|---|---|---|
+| *Comet* | `Target_Arcana_Drawn_Gen_Comet` → `Projectile_Arcana_Created_Spell_Comet_ShootingStar`, `_Sunspark`, `_CrescentDart` | `_2`–`_6` |
+| *Outpouring* | `Target_Arcana_Drawn_Gen_Outpouring` → `Target_Arcana_Created_Spell_Outpouring_LodestarBalm`, `_NoondayPour`, `_RisingTide` | `_2`–`_6` |
+| *Hesperus* | `Target_Arcana_Drawn_Gen_Hesperus` → `Shout_Arcana_Created_Spell_Hesperus_Hesperus`, `_LastRay`, `_Moonrise`; reactions `Interrupt_Arcana_Inner_Reaction_Hesperus_Hesperus`, `_LastRay`, `_Moonrise` | `_2`–`_6` |
+| *Cleansing Rain* | `Target_Arcana_Drawn_Gen_CleansingRain` → `Target_Arcana_Created_Spell_CleansingRain_Starwater`, `_Sunshower`, `_Moondew` | `_3`–`_6` |
+| *Rekindle* | `Target_Arcana_Drawn_Gen_Rekindle` → `Target_Arcana_Created_Spell_Rekindle_Nova`, `_PhoenixLight`, `_NewMoon` | `_4`–`_6` |
+| *Halo* | `Target_Arcana_Drawn_Gen_Halo` → `Target_Arcana_Created_Spell_Halo_Starshield`, `_Corona`, `_MoonRing` | `_3`–`_6` |
+| *Guiding Light* | `Target_Arcana_Drawn_Gen_GuidingLight` → `Target_Arcana_Created_Spell_GuidingLight_Polaris`, `_SunDog`, `_Moonpath` | `_4`–`_6` |
+| *Elpis' Jar* | `Target_Arcana_Drawn_Gen_ElpisJar` → `Shout_Arcana_Created_Spell_ElpisJar_WishingStar`, `_Midsummer`, `_HarvestMoon` | `_5`–`_6` |
+| *Tether* | `Target_Arcana_Drawn_Gen_Tether` → `Target_Arcana_Created_Spell_Tether_Starline`, `_SolarWake`, `_Undertow` | `_5`–`_6` |
+| *Stillness* | `Target_Arcana_Drawn_Gen_Stillness` → `Target_Arcana_Created_Spell_Stillness_FixedStars`, `_HighNoon`, `_Midnight` | `_6` |
+| *Long Twilight* | `Target_Arcana_Drawn_Gen_LongTwilight` → `Shout_Arcana_Created_Spell_LongTwilight_BlueHour`, `_GoldenHour`, `_LongNight` | `_6` |
+| *Flare* | `Target_Arcana_Drawn_Gen_Flare` → `Target_Arcana_Created_Spell_Flare_Supernova`, `_SolarFlare`, `_Moonburn` | — |
+| *Dawnbringer* | `Target_Arcana_Drawn_Gen_Dawnbringer` → `Shout_Arcana_Created_Spell_Dawnbringer_Daystar`, `_Sunrise`, `_Moonset` | — |
+| *Sing a Hymn* | `Target_Arcana_Util_Gen_SingAHymn` → `Shout_Arcana_Created_Spell_SingAHymn_Stars`, `_Sun`, `_Moon` | — |
+| *Lantern* | `Target_Arcana_Util_Gen_Lantern` → `Shout_Arcana_Created_Spell_Lantern_Wayfinder`, `_Noonlight`, `_Moonshadow` | — |
+| *The Great Star* | `Shout_Arcana_Created_Spell_Aspect_TheGreatStar` · its heal `Target_Arcana_Inner_Spell_TheGreatStar_Answer` | — |
+| Passives | `Arcana_Passive_Dusk`, `Arcana_Passive_Nightfall`, `Arcana_Passive_LightInTheDark` | — |
+| Awakening | `Arcana_Passive_Aspect_Star_Awakening`, `_I`, `_II`, `_III` · `ASPECT_AWAKENED_STAR`, `_I`, `_II`, `_III` · `ASPECT_PROGRESS_STAR` · named tier statuses `FIRST_STAR`, `STARFALL`, `ECLIPSE` | — |
+| The Hymns and the marks | `STARCHILD_HYMN_STARS`, `_SUN`, `_MOON` · `STARCHILD_UNSUNG` · `STARCHILD_DUSK`, `STARCHILD_NIGHTFALL` · `STARCHILD_FIRST_HEAL_TECH` | — |
+| Other statuses | `STARCHILD_AFTERGLOW`, `STARCHILD_DAZZLED`, `STARCHILD_TIDE`, `STARCHILD_HALO`, `STARCHILD_GUIDING_LIGHT`, `STARCHILD_LONG_TWILIGHT`, `STARCHILD_DAWNBRINGER`, `STARCHILD_GREAT_STAR`, `STARCHILD_UNDYING_HOPE`, `STARCHILD_HESPERUS`, `STARCHILD_LANTERN_STARS`, `_SUN`, `_MOON`, `STARCHILD_STARFALL_STARS`, `_SUN`, `_MOON` (the condition carried to the ally's next hit) | — |
+| Vanilla, reused | `BURNING`, `SILENCED`, `RESTRAINED` | — |
+| Osiris | goals `ARCANA_Starchild_Hymns`, `ARCANA_Starchild_Dusk`, `ARCANA_Starchild_Lantern`, `ARCANA_Starchild_TheGreatStar`, `ARCANA_Aspect_Star` · `LevelMapValue(Starchild_GreatStar)` | — |
+
+**Removed from the game** (OR-10: published entries are never deleted — they leave the lists and progressions and stay
+as unused entries): Final Spark and Recast, Cosmic Omen (3 passives), Stellar Anchor, Lucent Singularity, `Target_Light`,
+Wish Upon a Star (`WISH_UPON_A_STAR`), Lunar Wisp, Star Radiance (`STAR_RADIANCE`, `_AURA`), Astral Fortitude, Moon
+Gravity, Lunar Aegis, Solar Purge, Starbreath, Stellar Grace, Starcall (`STARCALL_SLOW`), Moonlit / Sunlit
+(`STAR_MOONLIT`, `STAR_SUNLIT`, `_II`) and the old Eclipse (`STAR_ECLIPSE`), `Arcana_Passive_Aspect_Star_Awakened_Heal`,
+`Arcana_Passive_Aspect_Star_Awakened_III`, the +3 WIS of Tier III.
 
 ---
 
-## 13. Technical pattern
+## 13. Open
 
-- **Dusk / Nightfall:** Osiris on HitpointsChanged (the pattern of `ARCANA_Aspect_Star.txt`) applies the mark on a
-  downward crossing; `HasHPPercentageLessThan(n)` is vanilla (Gustav `Status_BOOST.txt:1903`).
-- **Containers:** the Hemoplague pattern (cost on the children; CardDB maps child → parent);
-  `gen_upcast_variants.pl` handles containers. Probe: a child locked by `HasStatus('<HYMN>', context.Source)`.
-- **First-heal gate:** a hidden status, `TickType StartTurn`, duration 1.
-- **Undying Hope:** the vanilla Death Ward mechanism (already used by the current Undying Hope).
-- **Tether:** `Force(-3, OriginToEntity, …)` (vanilla Thorn Whip) on an ally — probe.
-- **Dazzled:** `RollBonus(Attack,-1d4)` (vanilla BANE).
-- **Hesperus:** the card-passive rule and the reaction-charge pattern of Instinctive Charm / Gale Deflection.
-- **Lantern off in combat:** remove the status on combat start, or an out-of-combat condition — probe.
-- **Removed from the game:** Final Spark and Recast, Cosmic Omen (3 passives), Stellar Anchor, Lucent Singularity,
-  `Target_Light`, Wish Upon a Star, Lunar Wisp, Star Radiance, Astral Fortitude, Moon Gravity, Lunar Aegis, Solar
-  Purge, Starbreath, Stellar Grace, Moonlit / Sunlit / the old Eclipse, the +3 WIS of Tier III.
+| Item | Decided in |
+|---|---|
+| **Flare at level 10 is a level-6 card, but the Arcana's L6 slot arrives at 11** (`05.01` §3): at 10 it can't be cast. A level-5 card at 10, or another level | Owner, next question |
+| Ids of §12.5 | Design gate (Owner) |
+| Vanilla-name check of every display name and status id | Narrative gate; the local extraction before the build |
+| Container type for a card whose children are `Shout` (Hesperus, Elpis' Jar, Long Twilight, Dawnbringer) — `Target` container as the Lionheart's | `SPEC_ARC-0025` probe |
+| Emoji 🌟 confirmed; Aspect VFX | Owner, Icon Artist |
 
----
+## 14. To test in game
 
-## 14. Open
-
-- Does the Sun's spill answer the marks of the allies it reaches? *Design call in §4.7: no — only the main target and
-  the area cards (Elpis' Jar, Flare) answer.*
-- Do the Moon's tide pulses answer marks? *Design call: no (§4.3).*
-- Card details not set in the review: Guiding Light and Tether action types; Dawnbringer's Concentration.
-- The ability preset (INT) — `10.06` row 12.
-
-## 15. To test in game
-
-One rule per test, in `61.02`: a mark on each downward crossing; Downed clears it; one empowered heal per round; a
-locked child; Undying Hope into Nightfall; Tether on an ally; Lantern off in combat; the Awakening count (Dusk 1,
-Nightfall 2).
+| Test | What proves it |
+|---|---|
+| Unsung | After a long rest she is Unsung, every child locked; Sing a Hymn as a bonus action in combat unlocks the Hymn's children |
+| Locked child | With the Hymn of the Sun, Lodestar Balm and Rising Tide are greyed out; Noonday Pour casts |
+| Dusk | An ally crossing ½ downward gets Dusk; rising above ½ removes it; another crossing gives it again |
+| Nightfall | Before level 4 an ally below ¼ carries Dusk; from level 4, Nightfall replaces it (one status at a time) |
+| Downed clears | A marked ally Downed carries no mark; raising them gives none |
+| Answer | Her heal on a Dusk ally is bigger and removes Dusk; on Nightfall it is a Dawn; the Awakening counts 1 / 2 |
+| Spill and pulses | The Sun's spill and the Moon's tide pulses never remove a mark |
+| First heal | Starfall's condition rides only on the first single-ally heal of her turn; the second heal of the turn carries nothing |
+| Undying Hope | At level 3 the ally stays at 1 HP in Dusk; at level 4, in Nightfall; once per fight |
+| The Great Star | For 2 turns the lowest-HP marked ally is healed with Lodestar Balm at her slot level, no slot spent, whatever the Hymn; it counts for the Awakening |
+| Starfall | The healed ally's next hit within 2 turns sets Dazzled / half movement / Burning by Hymn; from level 12 one turn longer |
+| Eclipse | The first heal joins the three shapes and passes the three conditions |
+| Light in the Dark | At level 8 she can carry Dusk; her heals are + her modifier while she does; not added to a Dawn |
+| Tether | A bonus action pulls an ally 9 m with no opportunity attacks; a marked ally loses Stunned / Restrained / Paralysed; she still heals that turn |
+| Dawnbringer | As a bonus action; the same turn a heal on a Dusk ally is a Dawn; once per long rest |
+| Lantern | The light and the skill bonus are on out of combat and off in combat |

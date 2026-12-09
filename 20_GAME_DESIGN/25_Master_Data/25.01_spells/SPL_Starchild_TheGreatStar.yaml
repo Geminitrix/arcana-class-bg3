@@ -15,6 +15,6 @@ values:
 # until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
 pending_build:
   name_next:    { value: "The Great Star", note: "SC16, SC32; Stars only, no children" }
-  duration_next: { value: 2, unit: turns, note: "at the start of each of her turns it answers one marked ally, the lowest HP; counts for the Awakening" }
-  answer_heal:  { value: "Lodestar Balm at her highest slot level, no slot spent", unit: healing, note: "the Stars' focused heal (1d10 per slot level + spellcasting modifier)" }
+  duration_next: { value: 2, unit: turns, note: "on each of her turns while it shines, Osiris answers the marked ally with the lowest HP (SC41); counts for the Awakening" }
+  answer_heal:  { value: "Lodestar Balm at her highest slot level, no slot spent", unit: healing, note: "the Stars' focused heal (1d10 per slot level + spellcasting modifier), a hidden cost-free spell sized by LevelMapValue(Starchild_GreatStar) (SC41)" }
   retires:      { value: "duration (Advantage)" }

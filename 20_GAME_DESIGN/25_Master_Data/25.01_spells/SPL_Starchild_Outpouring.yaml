@@ -15,7 +15,7 @@ values:
 # Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
 # until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
 pending_build:
-  name_next:          { value: "Outpouring (Lodestar Balm · Noonday Pour · Rising Tide)", note: "SC32; signature, ranks I (1) / II (5) / III (10)" }
+  name_next:          { value: "Outpouring (Lodestar Balm · Noonday Pour · Rising Tide)", note: "SC32; signature, ranks I (1) / II (4) / III (8) (SC37)" }
   hp_cost_next:       { value: "10% of her maximum hit points", note: "free with Afterglow" }
   min_hp_next:        { value: "11%" }
   dusk_bonus:         { value: "+1d4 per slot level", unit: healing, note: "rank I: answers Dusk" }

@@ -4,9 +4,9 @@ title: "Starchild refining build: the game plays SC0–SC32"
 type: rework
 epic: EPIC_Rework_Subclasses
 subclass: starchild
-status: ready
+status: in_progress
 owner: Mod Engineer
-implementation: owner
+implementation: claude
 priority: must
 value: 5
 effort: 5
@@ -48,3 +48,13 @@ created: 2026-10-17
 - 2026-10-17 — SC33–SC36 propagated (00.08): DESIGN and the Hymns sheet carry the amended Sun brake, 26.01 the goals and Hesperus charges; other artifacts checked, no change. check_propagation Starchild OK.
 - 2026-10-17 — Stage 1 prepared: `_wip/Starchild/arc0025/00_probes.patch` (dry run clean: 27 strings, 18 entries) and the probe goal; guide `61.02/Starchild/GUIDE_ARC-0025_probes.json`, playtest `QA-0003`. Next: `[fechado] ARC-0025` applies stage 1.
 - 2026-10-17 — ARC-0027 (Producer, phase D): stage 4 — the probe patch prepared before the rulebook stays as the technical source; the Owner types the build (OR-11). Carries the Design and Narrative gates from ARC-0023.
+- 2026-12-09 — Back to the design (stage 3) for the standards pass of `_SUBCLASS_STANDARD` v2.1: SC37–SC42 decided with
+  the Owner (level map v2 with Outpouring ranks at 4 and 8, tier names First Star / Starfall / Eclipse, Undying Hope's
+  deepest mark, Dawnbringer the capstone at 11, the Great Star answering by itself, Tether a bonus action); DESIGN.md
+  rewritten in the Lionheart's layout (Osiris goals per feature, ids in taxonomy v2 for the Design gate); 21.03 and `25`
+  updated. Open: Flare at 10 is a level-6 card before the L6 slot (11).
+- 2026-12-09 — **Owner exception to OR-4 / OR-11 for this ticket (OR-3):** Claude implements the whole build; **no
+  `TOOLKIT_ARC-0025`** — the kit is `SPEC_ARC-0025` and `QA_ARC-0025` only. Writes to `Data` still need a `[fechado]
+  ARC-0025` message each (the jt-gate hook); OR-12 holds (both copies, backup, `sync_data`). In the game files the
+  Starchild's entries are **grouped by category and, inside each, in the order the player receives them by level**, so
+  the Toolkit lists them that way.
