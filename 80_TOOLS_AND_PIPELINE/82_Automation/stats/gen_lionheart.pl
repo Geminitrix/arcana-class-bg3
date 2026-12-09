@@ -257,7 +257,7 @@ add($P, entry($PS, 'SpellData', SpellType => 'Target', Level => 1, SpellSchool =
 add($P, entry('Target_Arcana_Created_Spell_PounceShelter_Shelter', 'SpellData', SpellType => 'Target', using => $PS,
     SpellContainerID => $PS, ContainerSpells => '', TargetRadius => '1.5',
     TargetConditions => "Character() and Ally() and not Self() and not Dead() and $MARK",
-    SpellProperties => "Force(5,OriginToEntity,Friendly);RestoreResource(SELF,Movement,9,0);$ENTER_MAIDEN",
+    SpellProperties => "Force(5,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);$ENTER_MAIDEN",
     Icon => 'Spell_Abjuration_ShieldOfFaith', DisplayName => L(LH_SHELTER_NAME => "Maiden's Shelter"),
     Description => L(LH_SHELTER_DESC => "Push an adjacent ally [1] away from you, out of harm's way, and gain [2] of movement."),
     DescriptionParams => 'Distance(5);Distance(9)', SpellAnimation => $ANIM{shove}, SpellFlags => 'IsSpell;IsMelee'));
@@ -266,7 +266,7 @@ file($P, 'Spell_Projectile', 'Projectile_LIONHEART SPELLS');
 add($P, entry('Projectile_Arcana_Created_Spell_PounceShelter_Pounce', 'SpellData', SpellType => 'Projectile', using => 'Projectile_Jump',
     Level => 1, SpellContainerID => $PS, TargetRadius => '9', Cooldown => 'OncePerTurn',
     TargetConditions => "Character() and Enemy() and not Dead() and $MARK",
-    SpellProperties => 'ApplyStatus(SELF,LIONHEART_POUNCE,100,1)',
+    SpellProperties => "ApplyStatus(SELF,LIONHEART_POUNCE,100,1);$ENTER_LION",
     Icon => 'Action_Jump', DisplayName => L(LH_POUNCE_NAME => "Lion's Pounce"),
     Description => L(LH_POUNCE_DESC => 'Leap at an enemy without provoking ' . rule('OpportunityAttack', 'Opportunity Attacks') . '. Your next weapon hit this turn deals an additional [1].'),
     DescriptionParams => '1d6', CastTextEvent => 'Cast', UseCosts => 'BonusActionPoint:1;SpellSlotsGroup:1:1:1',
@@ -283,6 +283,12 @@ for my $s (1 .. 6) {
         Boosts => "IF(IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage($d)",
         RemoveEvents => 'OnAttack', RemoveConditions => 'IsWeaponAttack()'));
 }
+# ARC-0041: Shelter's movement. A Boost raises the movement left (vanilla DASH, Mobile); RestoreResource only refills.
+add($P, entry('LIONHEART_SHELTER_STRIDE', 'StatusData', StatusType => 'BOOST',
+    DisplayName => '{{LH_SHELTER_NAME}}', Description => L(LH_SHELTER_STRIDE_DESC => 'Movement speed increased by [1].'),
+    DescriptionParams => 'Distance(9)', Icon => 'Spell_Abjuration_ShieldOfFaith',
+    StackId => 'LIONHEART_SHELTER_STRIDE', StackType => 'Overwrite', TickType => 'EndTurn',
+    Boosts => 'ActionResource(Movement,9,0)'));
 
 # 7 · Rend / Throw (level 1, action, price 2) and the Throw's landing (LH80, P10)
 my $RT = 'Target_Arcana_Drawn_Gen_RendThrow';
@@ -603,10 +609,10 @@ $body{$P} = "# Run ONLY after gen_upcast_variants.pl --apply: these \ the fields
 my $setv = sub { my ($n, $f, $v) = @_; die "$n $f: quote\n" if $v =~ /"/; $body{$P} .= "\@set $n $f $v\n" };
 for my $s (2 .. 6) {
     my $d = $s . 'd6';
-    $setv->("Projectile_Arcana_Created_Spell_PounceShelter_Pounce_$s", 'SpellProperties', "ApplyStatus(SELF,LIONHEART_POUNCE_$s,100,1)");
+    $setv->("Projectile_Arcana_Created_Spell_PounceShelter_Pounce_$s", 'SpellProperties', "ApplyStatus(SELF,LIONHEART_POUNCE_$s,100,1);$ENTER_LION");
     $setv->("Projectile_Arcana_Created_Spell_PounceShelter_Pounce_$s", 'DescriptionParams', $d);
     my $m = 5 + 1.5 * ($s - 1);
-    $setv->("Target_Arcana_Created_Spell_PounceShelter_Shelter_$s", 'SpellProperties', "Force($m,OriginToEntity,Friendly);RestoreResource(SELF,Movement,9,0);$ENTER_MAIDEN");
+    $setv->("Target_Arcana_Created_Spell_PounceShelter_Shelter_$s", 'SpellProperties', "Force($m,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);$ENTER_MAIDEN");
     $setv->("Target_Arcana_Created_Spell_PounceShelter_Shelter_$s", 'DescriptionParams', "Distance($m);Distance(9)");
     my $r = $s . 'd8';
     $setv->("Target_Arcana_Created_Spell_RendThrow_Rend_$s", 'SpellSuccess', rend_success($r));

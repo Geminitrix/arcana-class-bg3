@@ -2,7 +2,7 @@
 id: 26.01/Lionheart
 owner: Balance Designer
 source: 21.04/Lionheart/DECISIONS.md (LH1–LH76), DESIGN.md §4, §6–§8
-reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77: Turn the Blow from level 2; 2026-12-07 ARC-0009 — LH78: Pounce / Shelter is a slot card; upcast; Woven Spell Slots recharge on a Short Rest (Owner); 2026-12-09 ARC-0040 — LH87–LH91 (Rend 1d8, Pounce 1d6, Tier III The Twelfth Labour, Unbowed status, Turn the Blow, Infinity end) checked, no change
+reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77: Turn the Blow from level 2; 2026-12-07 ARC-0009 — LH78: Pounce / Shelter is a slot card; upcast; Woven Spell Slots recharge on a Short Rest (Owner); 2026-12-09 ARC-0040 — LH87–LH91 (Rend 1d8, Pounce 1d6, Tier III The Twelfth Labour, Unbowed status, Turn the Blow, Infinity end) checked, no change; 2026-12-09 ARC-0041 — LH92 (every side enters its form; Shelter's movement is a status) checked, no change
 ---
 
 # 26.01 · Resource audit — The Lionheart

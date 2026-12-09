@@ -2,21 +2,29 @@
 # Spec: 50_ENGINEERING/55_Implementation_Specs/SPEC_ARC-0009.md
 
 @loca LH_AW_NAME 8 - Strength: Awakening
-@loca LH_AW_DESC Spend Courage during a fight to awaken the Aspect of Courage until combat ends.
+@loca LH_AW_DESC Spend <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> during a fight to awaken the Aspect of Courage until combat ends. Each goal you reach awakens one more tier.<br><br>Level 3: spend 3 Courage to awaken <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_Infinity">Infinity</LSTag>.<br><br>Level 7: spend 5 Courage to also awaken <LSTag Type="Status" Tooltip="LIONHEART_MANY_HEADS">Many Heads</LSTag>.<br><br>Level 12: spend 8 Courage to also awaken <LSTag Type="Status" Tooltip="LIONHEART_TWELFTH_LABOUR">The Twelfth Labour</LSTag>.<br><br>The <LSTag Type="Status" Tooltip="ASPECT_PROGRESS_STRENGTH">Awakening Progress</LSTag> status shows how much is left to the next tier.
 @loca LH_AW_I_NAME Wear the Hide
-@loca LH_AW_I_DESC Wear the Hide: when your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> dies, keep all your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> and gain <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> for 1 turn.<br><br>Infinity: once per fight, stand in both forms at once for 2 turns.
+@loca LH_AW_I_DESC Wear the Hide: When your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> dies, keep all your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> and gain <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> for 1 turn.<br><br>Infinity: Once per fight, stand in both forms at once for 2 turns.
 @loca LH_AW_II_NAME Many Heads
-@loca LH_AW_II_DESC Many Heads: a second <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> is marked by the same rule. Each head gains you Courage on its own, once per turn for each way of gaining it.
-@loca LH_AW_III_NAME Aspect of Courage
-@loca LH_AW_III_DESC The Twelfth Labour: the first time you would be downed while a <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> stands, you regain all your hit points and your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> fills. Once per fight.<br><br>You can hold up to 7 Courage.
-@loca LH_AWAKENED_NAME Aspect of Courage
-@loca LH_AWAKENED_DESC The Aspect of Courage is awake until the end of the fight.
-@loca LH_PROGRESS_NAME Awakening
-@loca LH_PROGRESS_DESC Courage spent towards the Aspect of Courage.
+@loca LH_AW_II_DESC Many Heads: A second <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> is marked by the same rule. Each head gains you Courage on its own, once per turn for each way of gaining it.
+@loca LH_AW_III_NAME The Twelfth Labour
+@loca LH_AW_III_DESC The Twelfth Labour: The first time you would be downed while a <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> stands, you regain all your hit points and your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> fills. Once per fight.<br><br>You can hold up to 7 Courage.
+@loca LH_AWAKENED_NAME 8 - Strength
+@loca LH_AWAKENED_DESC Awakened as the Aspect of Courage until combat ends.
+@loca LH_AWAKENED_I_NAME 8 - Strength: Awakened I
+@loca LH_AWAKENED_I_DESC Wear the Hide: When your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> dies, keep all your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> and gain <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> for 1 turn.<br><br>Infinity: Once per fight, stand in both forms at once for 2 turns.
+@loca LH_AWAKENED_II_NAME 8 - Strength: Awakened II
+@loca LH_AWAKENED_II_DESC Wear the Hide: When your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> dies, keep all your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> and gain <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> for 1 turn.<br><br>Infinity: Once per fight, stand in both forms at once for 2 turns.<br><br>Many Heads: A second <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> is marked by the same rule. Each head gains you Courage on its own, once per turn for each way of gaining it.
+@loca LH_AWAKENED_III_NAME 8 - Strength: Awakened III
+@loca LH_AWAKENED_III_DESC Wear the Hide: When your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> dies, keep all your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> and gain <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> for 1 turn.<br><br>Infinity: Once per fight, stand in both forms at once for 2 turns.<br><br>Many Heads: A second <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> is marked by the same rule. Each head gains you Courage on its own, once per turn for each way of gaining it.<br><br>The Twelfth Labour: The first time you would be downed while a <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> stands, you regain all your hit points and your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> fills. Once per fight.<br><br>You can hold up to 7 Courage.
+@loca LH_PROGRESS_NAME Awakening Progress
+@loca LH_PROGRESS_DESC <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> spent towards your next Awakening tier.
 @loca LH_INFINITY_NAME Infinity
 @loca LH_INFINITY_DESC The thread loops back on itself: in the <LSTag Type="Status" Tooltip="LIONHEART_LION">Lion</LSTag> and the <LSTag Type="Status" Tooltip="LIONHEART_MAIDEN">Maiden</LSTag> at once.
 @loca LH_HIDE_NAME Wear the Hide
 @loca LH_HIDE_DESC Wearing the slain beast's hide. Has <LSTag Tooltip="Resistance">Resistance</LSTag> to all damage.
+@loca LH_MANY_HEADS_NAME Many Heads
+@loca LH_MANY_HEADS_DESC A second <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> is marked by the same rule. Each head gains you Courage on its own, once per turn for each way of gaining it.
 @loca LH_LABOUR_NAME The Twelfth Labour
 @loca LH_LABOUR_DESC The first time this fight that you would be downed, you regain all your hit points and your <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> fills instead.
 @loca LH_INFINITY_CARD_DESC Stand in the <LSTag Type="Status" Tooltip="LIONHEART_LION">Lion</LSTag> and the <LSTag Type="Status" Tooltip="LIONHEART_MAIDEN">Maiden</LSTag> at once for 2 turns: both forms' effects apply.
@@ -28,28 +36,28 @@ new entry "Arcana_Passive_Aspect_Strength_Awakening"
 type "PassiveData"
 data "DisplayName" "{{LH_AW_NAME}}"
 data "Description" "{{LH_AW_DESC}}"
-data "Icon" "Spell_Enchantment_Heroism"
+data "Icon" "Action_Mag_SpellSlotRestoration"
 data "Properties" "Highlighted"
 
 new entry "Arcana_Passive_Aspect_Strength_I"
 type "PassiveData"
 data "DisplayName" "{{LH_AW_I_NAME}}"
 data "Description" "{{LH_AW_I_DESC}}"
-data "Icon" "Spell_Enchantment_Heroism"
+data "Icon" "Action_Mag_SpellSlotRestoration_1"
 data "Properties" "IsHidden"
 
 new entry "Arcana_Passive_Aspect_Strength_II"
 type "PassiveData"
 data "DisplayName" "{{LH_AW_II_NAME}}"
 data "Description" "{{LH_AW_II_DESC}}"
-data "Icon" "Spell_Enchantment_Heroism"
+data "Icon" "Action_Mag_SpellSlotRestoration_2"
 data "Properties" "IsHidden"
 
 new entry "Arcana_Passive_Aspect_Strength_III"
 type "PassiveData"
 data "DisplayName" "{{LH_AW_III_NAME}}"
 data "Description" "{{LH_AW_III_DESC}}"
-data "Icon" "Spell_Enchantment_Heroism"
+data "Icon" "Action_Mag_SpellSlotRestoration_3"
 data "Properties" "IsHidden"
 
 @file Status_BOOST
@@ -60,7 +68,7 @@ type "StatusData"
 data "StatusType" "BOOST"
 data "DisplayName" "{{LH_AWAKENED_NAME}}"
 data "Description" "{{LH_AWAKENED_DESC}}"
-data "Icon" "Spell_Enchantment_Heroism"
+data "Icon" "Action_Mag_SpellSlotRestoration"
 data "StackId" "ASPECT_AWAKENED_STRENGTH"
 data "StackType" "Ignore"
 data "Boosts" "UnlockSpell(Shout_Arcana_Created_Spell_Aspect_Infinity);"
@@ -72,9 +80,9 @@ data "StatusGroups" "SG_RemoveOnRespec"
 new entry "ASPECT_AWAKENED_STRENGTH_I"
 type "StatusData"
 data "StatusType" "BOOST"
-data "DisplayName" "{{LH_AW_I_NAME}}"
-data "Description" "{{LH_AW_I_DESC}}"
-data "Icon" "Spell_Enchantment_Heroism"
+data "DisplayName" "{{LH_AWAKENED_I_NAME}}"
+data "Description" "{{LH_AWAKENED_I_DESC}}"
+data "Icon" "Action_Mag_SpellSlotRestoration_1"
 data "StackId" "ASPECT_AWAKENED_STRENGTH_TIER"
 data "StackPriority" "1"
 data "StackType" "Overwrite"
@@ -86,9 +94,9 @@ data "StatusGroups" "SG_RemoveOnRespec"
 new entry "ASPECT_AWAKENED_STRENGTH_II"
 type "StatusData"
 data "StatusType" "BOOST"
-data "DisplayName" "{{LH_AW_II_NAME}}"
-data "Description" "{{LH_AW_II_DESC}}"
-data "Icon" "Spell_Enchantment_Heroism"
+data "DisplayName" "{{LH_AWAKENED_II_NAME}}"
+data "Description" "{{LH_AWAKENED_II_DESC}}"
+data "Icon" "Action_Mag_SpellSlotRestoration_2"
 data "StackId" "ASPECT_AWAKENED_STRENGTH_TIER"
 data "StackPriority" "2"
 data "StackType" "Overwrite"
@@ -100,9 +108,9 @@ data "StatusGroups" "SG_RemoveOnRespec"
 new entry "ASPECT_AWAKENED_STRENGTH_III"
 type "StatusData"
 data "StatusType" "BOOST"
-data "DisplayName" "{{LH_AW_III_NAME}}"
-data "Description" "{{LH_AW_III_DESC}}"
-data "Icon" "Spell_Enchantment_Heroism"
+data "DisplayName" "{{LH_AWAKENED_III_NAME}}"
+data "Description" "{{LH_AWAKENED_III_DESC}}"
+data "Icon" "Action_Mag_SpellSlotRestoration_3"
 data "StackId" "ASPECT_AWAKENED_STRENGTH_TIER"
 data "StackPriority" "3"
 data "StackType" "Overwrite"
@@ -116,7 +124,7 @@ type "StatusData"
 data "StatusType" "BOOST"
 data "DisplayName" "{{LH_PROGRESS_NAME}}"
 data "Description" "{{LH_PROGRESS_DESC}}"
-data "Icon" "Spell_Enchantment_Heroism"
+data "Icon" "Action_Mag_SpellSlotRestoration"
 data "StackId" "ASPECT_PROGRESS_STRENGTH"
 data "StackType" "Overwrite"
 data "RemoveEvents" "OnCombatEnded"
@@ -143,6 +151,15 @@ data "StackId" "LIONHEART_WEAR_THE_HIDE"
 data "TickType" "EndTurn"
 data "Boosts" "Resistance(All,Resistant)"
 data "StatusPropertyFlags" "ForceOverhead"
+
+new entry "LIONHEART_MANY_HEADS"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{LH_MANY_HEADS_NAME}}"
+data "Description" "{{LH_MANY_HEADS_DESC}}"
+data "StackId" "LIONHEART_MANY_HEADS"
+data "StackType" "Overwrite"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
 
 new entry "LIONHEART_TWELFTH_LABOUR"
 type "StatusData"

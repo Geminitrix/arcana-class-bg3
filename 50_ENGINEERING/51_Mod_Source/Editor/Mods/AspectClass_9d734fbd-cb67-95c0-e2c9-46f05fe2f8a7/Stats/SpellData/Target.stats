@@ -5607,7 +5607,7 @@
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="1.5" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and Ally() and not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(5,OriginToEntity,Friendly);RestoreResource(SELF,Movement,9,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(5,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7fa81befgfc40g4a7age923gc2a6caf3c97a" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hbaf3d453gadf6g7be6g0bc7g17a3c85b93a5" version="2" />
@@ -5625,7 +5625,7 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_PounceShelter_Shelter" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="2" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:2" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(6.5,OriginToEntity,Friendly);RestoreResource(SELF,Movement,9,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(6.5,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(6.5);Distance(9)" />
       </fields>
     </stat_object>
@@ -5638,7 +5638,7 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_PounceShelter_Shelter" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:3" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(8,OriginToEntity,Friendly);RestoreResource(SELF,Movement,9,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(8,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(8);Distance(9)" />
       </fields>
     </stat_object>
@@ -5651,7 +5651,7 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_PounceShelter_Shelter" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:4" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(9.5,OriginToEntity,Friendly);RestoreResource(SELF,Movement,9,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(9.5,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(9.5);Distance(9)" />
       </fields>
     </stat_object>
@@ -5664,7 +5664,7 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_PounceShelter_Shelter" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:5" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(11,OriginToEntity,Friendly);RestoreResource(SELF,Movement,9,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(11,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(11);Distance(9)" />
       </fields>
     </stat_object>
@@ -5677,7 +5677,7 @@
         <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_PounceShelter_Shelter" />
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:6" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(12.5,OriginToEntity,Friendly);RestoreResource(SELF,Movement,9,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="Force(12.5,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(12.5);Distance(9)" />
       </fields>
     </stat_object>

@@ -15,7 +15,7 @@ created: 2026-10-17
 **Goal:** play every test, level by level, and mark it on Arcana Test Guides (https://claude.ai/artifact/3us5sESX9EbPDksY6H7W1E);
 results come back here at `/sync-test-guides`. **Intent:** ARC-0009 is proven in the game, or each failure becomes a fix (bug) or
 a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-17 from TC_ARC-0009. Built from
-`SPEC_ARC-0009` (probes P1–P17 are marked in the Rule line) and the numbers of `25` (balance pass 2026-12-07).
+`SPEC_ARC-0009` (probes P1–P18 are marked in the Rule line) and the numbers of `25` (balance pass 2026-12-07).
 
 ## Before you start
 
@@ -280,11 +280,11 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Result:** pass
 
 ### L1.35 · *Maiden's Shelter* throws an ally 5 m away from you and gives you 9 m
-- **Rule:** LH §6.2, shelter_throw 5 m, shelter_movement 9 m
+- **Rule:** LH §6.2, shelter_throw 5 m, shelter_movement 9 m (LH92) · SPEC P18
 - **Steps:** Play *Maiden's Shelter* on an adjacent ally.
-- **Expected:** the ally lands about 5 m away, not Prone, no damage; the Lionheart's movement goes up by 9 m.
+- **Expected:** the ally lands about 5 m away, not Prone, no damage; the Lionheart shows *Maiden's Shelter* (the status) and can move 9 m more this turn.
 - **Fails if:** the ally falls Prone or takes damage, or no movement is gained.
-- **Result:** FAIL — A descrição ficou certa, mas o personagem não está ganhando nenhum status ou condição que aumenta o Movement Speed em 9m.
+- **Result:** note — Replay: fix G1 (the movement is the status LIONHEART_SHELTER_STRIDE) applied 2026-12-09 (ARC-0041). Before: FAIL, A descrição ficou certa, mas o personagem não está ganhando nenhum status ou condição que aumenta o Movement Speed em 9m.
 
 ### L1.36 · *Lion's Rend* with 1 Courage: no Bleeding, nothing spent
 - **Rule:** LH §4.3 prices, `SPL_Lionheart_RendThrow`
@@ -345,7 +345,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Result:** —
 
 ### L1.44 · Every card side puts you in its form; *Lion's Pounce* enters the Lion
-- **Rule:** LH §5.2 ("Playing a card's side puts the Lionheart in that side's form") · ARC-0041 G2
+- **Rule:** LH §5.2 ("Playing a card's side puts the Lionheart in that side's form") · LH92 (ARC-0041 G2)
 - **Steps:** In the Maiden, play *Lion's Pounce* on an enemy and attack nothing. Next turn, play *Maiden's Shelter*. Then play *Lion's Claw* and *Maiden's Grip*, and check the form after each.
 - **Expected:** after *Pounce* the Lionheart is in the Lion (the Maiden is gone); after *Shelter*, the Maiden; after *Claw*, the Lion; after *Grip*, the Maiden.
 - **Fails if:** any side leaves the Lionheart in the other form.
@@ -1030,3 +1030,4 @@ reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08)
 - 2026-12-07 — Stage 4 (build kit): status `ready`; 116 level tests and 7 full-run tests (123) written level by level from `SPEC_ARC-0009` and the balance numbers (LH79–LH83), probes P1–P16 marked in their Rule lines; the appendix rows are all covered.
 - 2026-12-09 — ARC-0040 built: F1–F5, F7 fixed in the game, Rend 1d8 and Pounce 1d6 (LH87), Tier III *The Twelfth Labour* (LH88). Replay notes on L1.32, L1.33, L1.35–L1.37, L1.39, L2.1, L2.4, L3.2, L3.3, L3.8, L3.9, L3.11 (old result kept as "Before"); dice updated in L1.33, L1.36, L1.37, L3.9, L3.11, L9.4; L3.13 added (probe P17, F6).
 - 2026-12-09 — /sync-test-guides: L1.32 and L1.33 pass, L1.35 FAIL (Shelter gives no movement). ARC-0041 created for it and for the Owner's report that *Lion's Pounce* doesn't enter the Lion; L1.44 added (every side enters its form).
+- 2026-12-09 — ARC-0041 built: Shelter's movement is the status LIONHEART_SHELTER_STRIDE (probe P18), *Lion's Pounce* enters the Lion (LH92). L1.35 set to replay (old result kept as "Before"); L1.44 tests the forms.

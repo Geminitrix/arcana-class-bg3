@@ -2,7 +2,7 @@
 id: 21.03/Lionheart
 owner: Lead Class Designer
 source: 21.04_Subclasses/Lionheart/DESIGN.md §9 (LH1–LH78)
-reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — level map v2 (LH77); LH78 (card levels, upcast)
+reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — level map v2 (LH77); LH78 (card levels, upcast); 2026-12-09 ARC-0041 — LH92 (every side enters its form; Shelter's movement is a status) checked, no change
 ---
 
 # 21.03 · Progression — The Lionheart (levels 1–12)

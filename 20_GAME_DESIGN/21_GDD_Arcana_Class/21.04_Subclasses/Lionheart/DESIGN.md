@@ -2,7 +2,7 @@
 id: 21.04/Lionheart/DESIGN
 owner: Lead Class Designer
 state: design approved by the Owner (2026-12-07, LH1–LH78); balance pass approved (2026-12-07, LH79–LH83, values in 25, report in 22.05); not built
-reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6); 2026-12-07 ARC-0009 — balance pass (LH79–LH83): Maiden damage, crowd control on Throw and Palm, saves, reduction 2/3/4; 2026-12-07 ARC-0009 — ids approved (LH84, §12.5); 2026-12-07 ARC-0009 — LH85 (goals per feature, ARCANA_Aspect_Strength, new ids)
+reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6); 2026-12-07 ARC-0009 — balance pass (LH79–LH83): Maiden damage, crowd control on Throw and Palm, saves, reduction 2/3/4; 2026-12-07 ARC-0009 — ids approved (LH84, §12.5); 2026-12-07 ARC-0009 — LH85 (goals per feature, ARCANA_Aspect_Strength, new ids); 2026-12-09 ARC-0041 — LH92: Shelter's movement lasts the turn; §5.2 already says every side enters its form
 ---
 
 # The Lionheart — VIII · Strength · Aspect of Courage
@@ -284,7 +284,7 @@ more control** (distance, duration) *(25)* — and one more × of Strength in he
 
 - ***Lion's Pounce*** — leap to an enemy within **9 m** without provoking opportunity attacks; the next weapon attack
   this turn deals a small extra damage that grows with the slot level (upcast, LH78) *(25)*. Once per turn.
-- ***Maiden's Shelter*** — gain **9 m** of movement and **throw an adjacent ally up to 5 m** back, out of an
+- ***Maiden's Shelter*** — gain **9 m** of movement this turn and **throw an adjacent ally up to 5 m** back, out of an
   enemy's reach (no Prone, no fall damage).
 - No Courage price.
 

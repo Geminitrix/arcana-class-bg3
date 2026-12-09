@@ -204,9 +204,10 @@ Combat starts in the Maiden; any weapon attack puts the Lionheart in the Lion; a
 | Side | How it is built | Value (25) | Anchor |
 |---|---|---|---|
 | Container | Level 1, `UseCosts "BonusActionPoint:1;SpellSlotsGroup:1:1:1"`; variants `_2`–`_6` generated | — | — |
-| *Lion's Pounce* | `using "Projectile_Jump"`, `SpellJumpType "Pounce"`, `TargetConditions` an enemy, range 9 m, no opportunity attacks (`IgnoreAoO` in `SpellFlags`: the jump alone drew them, L1.32 / ARC-0040), `Cooldown "OncePerTurn"`; `SpellProperties` applies `LIONHEART_POUNCE_<slot>` to SELF (1 turn) | 9 m; 1d6 + 1d6 per slot above 1 (LH87) | `Projectile_Pounce_Panther_Summon` |
+| *Lion's Pounce* | `using "Projectile_Jump"`, `SpellJumpType "Pounce"`, `TargetConditions` an enemy, range 9 m, no opportunity attacks (`IgnoreAoO` in `SpellFlags`: the jump alone drew them, L1.32 / ARC-0040), `Cooldown "OncePerTurn"`; `SpellProperties` applies `LIONHEART_POUNCE_<slot>` to SELF (1 turn), then `<ENTER_LION>` (a jump is not a weapon attack, so *Drawing Steel* never caught it: ARC-0041, LH92) | 9 m; 1d6 + 1d6 per slot above 1 (LH87) | `Projectile_Pounce_Panther_Summon` |
 | `LIONHEART_POUNCE_N` | Boost `IF(IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(<N+1>d6)`; `RemoveEvents "OnAttack"` with `RemoveConditions "IsWeaponAttack()"`; `TickType "EndTurn"` | — | Hunter's Mark boost; remove-on-attack — **P9** |
-| *Maiden's Shelter* | Target an adjacent ally (`Ally() and not Self()`, range 1.5 m); `SpellProperties "Force(<d>,OriginToEntity);RestoreResource(SELF,Movement,9,0);<ENTER_MAIDEN>"` — no `Aggressive`, no fall damage, no Prone | 9 m movement; ally 5 m + 1.5 m per slot above 1 | `RestoreResource(Movement,9,0)` vanilla; `Force` |
+| *Maiden's Shelter* | Target an adjacent ally (`Ally() and not Self()`, range 1.5 m); `SpellProperties "Force(<d>,OriginToEntity);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);<ENTER_MAIDEN>"` — no `Aggressive`, no fall damage, no Prone | 9 m movement; ally 5 m + 1.5 m per slot above 1 | `Force`; the movement as vanilla `DASH` gives it |
+| `LIONHEART_SHELTER_STRIDE` | Visible BOOST with the card's name and icon: Boost `ActionResource(Movement,9,0)`, `TickType "EndTurn"`. Replaces `RestoreResource(SELF,Movement,9,0)`, which only refills spent movement (ARC-0041, LH92) — **P18** | 9 m | vanilla `DASH`, Mobile |
 
 ### 7 · Card · *Rend / Throw* (level 1, Action, price 2)
 
@@ -369,6 +370,7 @@ design goes to the Owner (OR-1).
 | P15 | The Twelfth Labour's DOWNED status heals to full HP | `RegainHitPoints(MaxHP)` → a large flat heal capped by max HP | L12.2 |
 | P16 | *Lion's Judgement* rolls with Advantage | A 1-turn self status `Advantage(AttackRoll)` applied in `SpellProperties` before the roll | L11.1 |
 | P17 | Every paid *Rend* counts 2 towards the Awakening: the cards' `LIONHEART_COURAGE_SPEND_2_TECH` reaches `PROC_ARCANA_Lionheart_Courage_Count` and the *Awakening Progress* countdown drops by 2 (ARC-0040 F6: Tier I did not wake in the playtest) | A debug status per step of the chain, to find where it stops | L3.13 |
+| P18 | A Boost `ActionResource(Movement,9,0)` applied in the middle of the turn raises the movement left this turn (ARC-0041 G1) | `ActionResourceMultiplier(Movement,200,0)`, as the vanilla Dash | L1.35 |
 
 ## Not in the Lionheart (removed from the game)
 

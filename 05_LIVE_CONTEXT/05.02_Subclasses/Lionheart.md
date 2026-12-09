@@ -1,13 +1,13 @@
 ---
-source: 51 (Progressions, Lists, ClassDescriptions, Stats, Story goals ARCANA_Lionheart_* and ARCANA_Aspect_Strength, CardDB.lua) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH86) · SPEC_ARC-0009
-synced_at: 2026-12-07 (ARC-0009 build written; Toolkit reloaded, Story compiled 0 errors; not yet played)
+source: 51 (Progressions, Lists, ClassDescriptions, Stats, Story goals ARCANA_Lionheart_* and ARCANA_Aspect_Strength, CardDB.lua) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH92) · SPEC_ARC-0009
+synced_at: 2026-12-09 (ARC-0040 and ARC-0041 fixes in the game files; the Owner is replaying QA_ARC-0009)
 state: synced
 ---
 
 # 🦁 The Lionheart — VIII · Strength · Aspect of Courage
 
-**Built in the game files (levels 1–12, ARC-0009, 2026-12-07); Story compiled with 0 errors; not yet played:** the Owner
-runs `61.02/Lionheart/QA_ARC-0009.md` (probes P1–P16). Not in the published 3.1.0.28.
+**Built in the game files (levels 1–12, ARC-0009, 2026-12-07; playtest fixes ARC-0040 and ARC-0041, 2026-12-09):** the
+Owner is playing `61.02/Lionheart/QA_ARC-0009.md` (probes P1–P18). Not in the published 3.1.0.28.
 Frontline duellist: the enemy with the highest maximum HP is the **Villain**; standing in its reach builds **Courage**,
 spent by cards with a price; every card has a **Lion** side (steel, damage) and a **Maiden** side (open hands, control).
 Casts with INT, secondary STR. Design: `21.04/Lionheart/DESIGN.md`; progression as designed: `21.03/Lionheart.md`.
@@ -41,7 +41,9 @@ WIS 10 CHA 8 · starting gear `EQP_CC_Lionheart` · a multiclass level-1 row (no
   end within 3 m of a Villain, +1 per attack roll a Villain makes at the Lionheart; cap 3 / 5 / 7; halves when a
   Villain dies or leaves. Cards pay through `LIONHEART_COURAGE_SPEND_N_TECH`.
 - **The forms** (Stats, ranks at 4 and 8): the fight starts in the Maiden, a weapon attack enters the Lion, each card side
-  enters its form. While in the Maiden each Villain wears the ward (`ARCANA_Lionheart_DrawingSteel`).
+  enters its form (*Lion's Pounce* applies the Lion itself: a jump is not a weapon attack, LH92). While in the Maiden each Villain wears the ward (`ARCANA_Lionheart_DrawingSteel`).
+- **Maiden's Shelter**: its 9 m of movement is the visible status `LIONHEART_SHELTER_STRIDE` until the end of the turn
+  (LH92; probe P18).
 - **Maiden's Throw landing** (`ARCANA_Lionheart_RendThrow`, probe P10): a burst where the thrown enemy lands.
 - **The Ordeal** (`ARCANA_Lionheart_TheOrdeal`): an ally downed within 9 m makes its attacker the Villain and fills Courage.
 - **Lion's Judgement** (`ARCANA_Lionheart_LionsJudgement`): a kill gives the 12 m stride.
@@ -65,7 +67,7 @@ Against `21.04/_SUBCLASS_STANDARD.md` §3.
 | D2 sources agree | ✅ | Game files match `SPEC_ARC-0009` (2026-12-07) |
 
 ## Open
-Probes P1–P16 and QA_ARC-0009 (Owner) · *Maiden's Palm*'s group part (every enemy within 1.5 m)
-is not built: it needs a new explosion spell id · *Turn the Blow* pushes with `Force(OBSERVER_SOURCE,…)`, an
-unchecked form (plan B: a push spell, new id) · icons and Aspect VFX · the Palerider's rework loses Bleeding / Gaping
+Probes P1–P18 and QA_ARC-0009 (Owner, replaying from level 1) · *Maiden's Palm*'s group part (every enemy within 1.5 m)
+is not built: it needs a new explosion spell id · *Turn the Blow* casts `Target_Arcana_Inner_Spell_TurnTheBlow`
+(ARC-0040; replay L2.4) · icons and Aspect VFX · the Palerider's rework loses Bleeding / Gaping
 Wound / Hamstring to the Lionheart's vocabulary.

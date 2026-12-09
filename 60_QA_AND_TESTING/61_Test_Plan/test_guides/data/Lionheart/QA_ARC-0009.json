@@ -292,10 +292,10 @@
                "title" : "*Pounce / Shelter* is once per turn"
             },
             {
-               "expected" : "the ally lands about 5 m away, not Prone, no damage; the Lionheart's movement goes up by 9 m.",
+               "expected" : "the ally lands about 5 m away, not Prone, no damage; the Lionheart shows *Maiden's Shelter* (the status) and can move 9 m more this turn.",
                "fails" : "the ally falls Prone or takes damage, or no movement is gained.",
                "id" : "L1.35",
-               "rule" : "LH §6.2, shelter_throw 5 m, shelter_movement 9 m",
+               "rule" : "LH §6.2, shelter_throw 5 m, shelter_movement 9 m (LH92) · SPEC P18",
                "steps" : "Play *Maiden's Shelter* on an adjacent ally.",
                "title" : "*Maiden's Shelter* throws an ally 5 m away from you and gives you 9 m"
             },
@@ -369,7 +369,7 @@
                "expected" : "after *Pounce* the Lionheart is in the Lion (the Maiden is gone); after *Shelter*, the Maiden; after *Claw*, the Lion; after *Grip*, the Maiden.",
                "fails" : "any side leaves the Lionheart in the other form.",
                "id" : "L1.44",
-               "rule" : "LH §5.2 (\"Playing a card's side puts the Lionheart in that side's form\") · ARC-0041 G2",
+               "rule" : "LH §5.2 (\"Playing a card's side puts the Lionheart in that side's form\") · LH92 (ARC-0041 G2)",
                "steps" : "In the Maiden, play *Lion's Pounce* on an enemy and attack nothing. Next turn, play *Maiden's Shelter*. Then play *Lion's Claw* and *Maiden's Grip*, and check the form after each.",
                "title" : "Every card side puts you in its form; *Lion's Pounce* enters the Lion"
             }

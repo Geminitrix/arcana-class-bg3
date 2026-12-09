@@ -4,7 +4,7 @@ title: "Lionheart fixes: Maiden's Shelter gives no movement, Lion's Pounce doesn
 type: bug
 epic: EPIC_Rework_Subclasses
 subclass: lionheart
-status: ready
+status: in_qa
 owner: Mod Engineer
 implementation: claude
 priority: must
@@ -79,8 +79,8 @@ Lionheart in the Lion, and every Maiden side puts them in the Maiden, *Lion's Po
 - [ ] L1.35 passes: after *Maiden's Shelter* the Lionheart shows the status and can move 9 m more that turn.
 - [ ] L1.44 passes: *Lion's Pounce* (and every Lion side) puts the Lionheart in the Lion; every Maiden side puts
   them in the Maiden.
-- [ ] `check_cards`, `check_castable` OK; Toolkit entry counts unchanged except +1 Status_BOOST.
-- [ ] Docs propagated; `check_propagation` OK.
+- [x] `check_cards`, `check_castable` OK; Toolkit entry counts unchanged except +1 Status_BOOST.
+- [x] Docs propagated; `check_propagation` OK.
 
 ## Log
 
@@ -88,3 +88,13 @@ Lionheart in the Lion, and every Maiden side puts them in the Maiden, *Lion's Po
   Guides synced: L1.32 and L1.33 pass, L1.35 FAIL. Causes found in the game files (G1, G2) and checked against
   vanilla (`DASH`, the `RestoreResource` uses). Every card side was audited: Pounce is the only side that doesn't
   enter its form.
+- 2026-12-09 — Built (Owner: `[fechado] ARC-0041`, the plan as proposed; decision LH92). `55/_wip/Lionheart/arc0041/`
+  (`make_patch.pl` builds the patch from the live entries and stops if a value isn't the expected one) applied with
+  `stats_add.pl`, then `sort_stats.pl`: 1 new entry (`LIONHEART_SHELTER_STRIDE`), 12 fields (6 Shelter, 6 Pounce),
+  1 text; Status_BOOST 427 → 428 on both sides, nothing else changed. `gen_lionheart.pl` carries the same changes;
+  its output matches the game except the differences that predate this ticket (the Throw's `_Landing` spells,
+  `AnimationIntentType` on Pounce and Roar, the Grip text) and two that look like Toolkit edits after ARC-0040
+  (Pounce's `SpellAnimation` empty, its description without "without provoking Opportunity Attacks"): left as they
+  are. `check_cards` (only the Veilwalker's Splinter, as before), `check_castable` OK. No Osiris change. Docs:
+  DECISIONS LH92, SPEC (P18), 25.01, DESIGN, 05.02; `check_propagation` 0 pending. QA: L1.35 set to replay (also on
+  the page), L1.44 waits. Status `in_qa`: the Owner reloads the Toolkit and replays L1.35 and L1.44.

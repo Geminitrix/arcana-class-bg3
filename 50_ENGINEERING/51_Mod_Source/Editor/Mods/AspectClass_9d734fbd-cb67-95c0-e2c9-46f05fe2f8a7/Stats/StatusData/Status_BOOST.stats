@@ -5071,6 +5071,20 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="bf036f9d-d311-e003-014f-23cdc1360d27" />
+        <field name="Name" type="NameTableFieldDefinition" value="LIONHEART_SHELTER_STRIDE" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7fa81befgfc40g4a7age923gc2a6caf3c97a" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h0faaef30g0bc9gf0f1g641dgf0ade55c4100" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(9)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
+        <field name="StackId" type="StringTableFieldDefinition" value="LIONHEART_SHELTER_STRIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(Movement,9,0)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="c88b700c-7fe4-e389-489a-d55de57cee21" />
         <field name="Name" type="NameTableFieldDefinition" value="LIONHEART_POUNCE_2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf0946117ga768ge2d8g0b9dg6cd440ef00c9" version="1" />
