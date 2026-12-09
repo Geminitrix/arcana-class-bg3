@@ -41,7 +41,7 @@ becomes a fix (OR-1).
 - **Steps:** Open the Toolkit; look at the Arcana spells in the Stats Editor (Shout, Target, Projectile, Interrupt) and at Shapeshift / Rulebook
 - **Expected:** Each entry sits where it was, with its v2 id (`Arcana_Drawn_Spell_…`, `Arcana_Created_Spell_…`, `Arcana_Util_Spell_…`, `Arcana_Inner_…`); no `New_Stat`, nothing missing after any entry
 - **Fails if:** An entry moved or vanished, or an old `Card_` id is left
-- **Result:** —
+- **Result:** skipped — Owner, 2026-12-09: covered by QA_ARC-0038 A.2 (the Toolkit checked after both renames; ARC-0038 reordered the blocks).
 
 ### A.3 · The Lua tests pass
 
@@ -49,7 +49,7 @@ becomes a fix (OR-1).
 - **Steps:** In the Script Extender console, type `!arcanatest`
 - **Expected:** Every test passes
 - **Fails if:** Any test fails, or the console shows a Lua error while loading
-- **Result:** —
+- **Result:** skipped — Owner, 2026-12-09: PC edition (Script Extender) test, skipped as in every subclass QA.
 
 ### A.4 · The deck draws and every card casts
 
@@ -57,7 +57,7 @@ becomes a fix (OR-1).
 - **Steps:** With each subclass, start a fight; play three turns, casting every card drawn; cast one card from a higher slot
 - **Expected:** The opening hand is 4, one card a turn; cards in hand glow and cast, cards not in hand are locked; the higher-slot cast works (upcast variant)
 - **Fails if:** The hand is empty, a card in hand is locked, or a card outside the hand can be cast
-- **Result:** —
+- **Result:** skipped — Owner, 2026-12-09: PC edition (Script Extender) test, skipped as in every subclass QA.
 
 ### A.5 · Gen cards open their options
 

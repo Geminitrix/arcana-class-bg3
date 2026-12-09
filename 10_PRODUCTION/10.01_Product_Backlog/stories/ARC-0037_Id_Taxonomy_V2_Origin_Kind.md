@@ -414,3 +414,4 @@ Court's roles are listed one by one (a Group's children keep their names).
 | `Shout_Arcana_Card_Spell_DEBUG_Unique` | `Shout_DEBUG_Unique` | debug: <Type>_DEBUG_<Name> (Owner 2026-12-07) |
 | `Shout_Arcana_Created_Tangle_DEBUG` | `Shout_DEBUG_Tangle` | debug: <Type>_DEBUG_<Name> (Owner 2026-12-07) |
 | `Target_Arcana_Util_DEBUG_AddDoubt` | `Target_DEBUG_AddDoubt` | debug: <Type>_DEBUG_<Name> (Owner 2026-12-07) |
+- 2026-12-09 — Owner: QA_ARC-0037 A.2 skipped (covered by QA_ARC-0038 A.2), A.3 and A.4 skipped (PC edition, as in every subclass QA). Left to play on the console: A.5–A.9 with the Kingmaker and the Windborn.

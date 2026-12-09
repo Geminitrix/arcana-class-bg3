@@ -37,35 +37,35 @@ come back here at `/sync-test-guides`. **Intent:** the tidied goals play exactly
 - **Steps:** Veilwalker; cast Distortion with a higher slot than its own level.
 - **Expected:** a Double appears where she stood and Withdraw is offered.
 - **Fails if:** Withdraw is not offered.
-- **Result:** —
+- **Result:** skipped — Owner, 2026-12-09: covered by QA_ARC-0020 (the Veilwalker rebuilt and fully played after ARC-0030; Withdraw L6.3).
 
 ### A.3 · A Double at level 5 or more keeps the Mirror spells of its tier
 - **Rule:** RISKS A5 (the shapeshift rule table moved to an Init)
 - **Steps:** Veilwalker level 5+ with Two Truths, on the old save; summon a Double with Mirror Image.
 - **Expected:** the Double has the Mirror spells of her level's slot tier.
 - **Fails if:** the Double only has Shatter, Dismiss, Dash and Disengage.
-- **Result:** —
+- **Result:** skipped — Owner, 2026-12-09: covered by QA_ARC-0020 (Doubles' reflected spells L5.3–L5.5).
 
 ### A.4 · Shatter still removes its Double
 - **Rule:** RISKS A3 (the Shatter timer is cancelled before its launch)
 - **Steps:** Order a Double to cast Shatter.
 - **Expected:** the burst lands and the Double is gone a moment later; nobody gains Doubt for its death.
 - **Fails if:** the Double stays after its burst.
-- **Result:** —
+- **Result:** skipped — Owner, 2026-12-09: covered by QA_ARC-0020 (Splinter removes its Double, L1.6).
 
 ### A.5 · The Veil Lifts still deludes the survivors with Doubt
 - **Rule:** RISKS A3 (the 900 ms timer is cancelled before its launch)
 - **Steps:** Veilwalker at Tier III with an enemy at 1 Doubt near a Double; cast The Veil Lifts.
 - **Expected:** that enemy becomes Deluded.
 - **Fails if:** the enemy keeps its Doubt and is not Deluded.
-- **Result:** —
+- **Result:** skipped — Owner, 2026-12-09: covered by QA_ARC-0020 (The Veil Lifts, L3.4 and L3.9).
 
 ### A.6 · Faceless: Copy cast twice ends in the second look
 - **Rule:** RISKS A2 (the real-time timer's own cancel)
 - **Steps:** Out of combat, cast Faceless: Copy on character A, then at once on character B.
 - **Expected:** she ends with B's look.
 - **Fails if:** she ends with A's look, or flickers between them.
-- **Result:** —
+- **Result:** skipped — Owner, 2026-12-09: covered by QA_ARC-0020 (Faceless, L2.6).
 
 ### A.7 · The Kingmaker's Wheel clears when its fight ends
 - **Rule:** RISKS B1

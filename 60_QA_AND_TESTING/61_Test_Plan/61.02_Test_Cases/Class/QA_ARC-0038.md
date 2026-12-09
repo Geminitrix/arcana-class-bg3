@@ -58,7 +58,7 @@ proves a renamed name still resolves, or its failure becomes a fix (OR-1).
 - **Steps:** In the Script Extender console, type `!arcanatest`; then start a fight with each subclass and cast the cards drawn for two turns
 - **Expected:** Every test passes; the opening hand is 4 and every card in hand casts
 - **Fails if:** A test fails, a Lua error shows while loading, or a card in hand is locked
-- **Result:** —
+- **Result:** skipped — Owner, 2026-12-09: PC edition (Script Extender) test, skipped as in every subclass QA.
 
 ### A.5 · Subclass features fire
 

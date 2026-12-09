@@ -109,3 +109,4 @@ its own at the end. The internal names (Deceiver, Unbound, Eternal, Resonant, Ti
   the SE build test; A.5–A.6 still to play. `/sync-test-guides` run: Test Guides page republished with the renamed
   folders and QA_ARC-0037/0038; 37 ARC-0020 results came in from the page (its L1.4 FAIL note is now pass, as the
   Owner set it on the page).
+- 2026-12-09 — Owner: QA_ARC-0038 A.4 skipped (PC edition, as in every subclass QA). Left to play: A.5 (Aeolus' Bag, a courtier) and A.6 (texts).

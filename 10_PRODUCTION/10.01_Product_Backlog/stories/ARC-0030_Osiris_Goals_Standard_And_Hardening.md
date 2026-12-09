@@ -88,3 +88,4 @@ never deleted, timers relaunched without a cancel, missing casts, rules that can
 - 2026-10-20 — Owner compiled the Story (13:58): `log.txt` 0 error(s), 0 warning(s); the compiled story has the new names
   (`QRY_ARCANA_Kingmaker_FightOver`, `DB_ARCANA_Hemorrhage_Total`, `PROC_ARCANA_Doubles_Init`) and no MirrorWithdraw.
   Waiting: QA_ARC-0030.
+- 2026-12-09 — Owner: QA_ARC-0030 A.2–A.6 skipped, covered by QA_ARC-0020 (the Veilwalker was rebuilt and fully played after this ticket); A.9 and A.11 were removed with the Heartsong and Palerider audits. Left to play: A.7, A.8 (the Kingmaker's Wheel at the end of a fight) and A.10 (death while awakened).
