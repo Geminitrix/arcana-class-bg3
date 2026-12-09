@@ -2,9 +2,10 @@
 
 *Generated 2026-12-09 by `82_Automation/update_board.pl` — do not edit.*
 
-## To Do (1)
+## To Do (2)
 
 - **ARC-0017** "Resonant refining build — R49–R68 in the game"
+- **ARC-0041** "Lionheart fixes: Maiden's Shelter gives no movement, Lion's Pounce doesn't enter the Lion"
 
 ## In Progress (0)
 

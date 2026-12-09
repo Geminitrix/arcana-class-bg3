@@ -110,3 +110,4 @@ new numbers and the reason.
   DECISIONS, 25.01, 22.05, SPEC (P17 added), DESIGN, 21.03, 05.02, 23.02, 33.03; `check_propagation` 0 pending for the
   Lionheart. QA_ARC-0009: replay notes on 13 tests (the old result kept as "Before", also on the page), dice updated,
   L3.13 added. Status `in_qa`: the Owner reloads the Toolkit, compiles the Story and replays.
+- 2026-12-09 — Replay: L1.32 and L1.33 pass. L1.35 FAIL: the text is right, but Shelter gives no movement (`RestoreResource` only refills up to the maximum). That bug and the Pounce form report go to ARC-0041.

@@ -364,6 +364,14 @@
                "rule" : "LH §6.3, throw_courage 3 m, 2d4",
                "steps" : "At Courage 2, *Maiden's Throw* until it fails.",
                "title" : "*Maiden's Throw* with 2 Courage throws 3 m farther and deals +2d4"
+            },
+            {
+               "expected" : "after *Pounce* the Lionheart is in the Lion (the Maiden is gone); after *Shelter*, the Maiden; after *Claw*, the Lion; after *Grip*, the Maiden.",
+               "fails" : "any side leaves the Lionheart in the other form.",
+               "id" : "L1.44",
+               "rule" : "LH §5.2 (\"Playing a card's side puts the Lionheart in that side's form\") · ARC-0041 G2",
+               "steps" : "In the Maiden, play *Lion's Pounce* on an enemy and attack nothing. Next turn, play *Maiden's Shelter*. Then play *Lion's Claw* and *Maiden's Grip*, and check the form after each.",
+               "title" : "Every card side puts you in its form; *Lion's Pounce* enters the Lion"
             }
          ]
       },

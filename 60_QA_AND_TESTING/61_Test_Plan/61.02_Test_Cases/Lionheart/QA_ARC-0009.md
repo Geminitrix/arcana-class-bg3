@@ -262,7 +262,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** From 8 m, with an enemy next to the Lionheart, *Pounce* to the Villain.
 - **Expected:** the Lionheart lands by the Villain; the adjacent enemy gets no opportunity attack.
 - **Fails if:** the leap fails or provokes.
-- **Result:** note — Replay: fix F1 (Pounce ignores opportunity attacks, IgnoreAoO) applied 2026-12-09 (ARC-0040). Before: FAIL, O teste foi assim. Tinha um inimigo do lado do Lionheart, e um inimigo distante. O lionheart usou o Pounce no inimigo distante, mas provocou ataque de oportunidade no inimigo que estava ao lado. Então não funcionou.
+- **Result:** pass
 
 ### L1.33 · After *Lion's Pounce*, the next weapon hit deals +1d6, once
 - **Rule:** LH §6.2, pounce_damage 1d6 (LH87) · SPEC P9
@@ -270,7 +270,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** the first hit deals +1d6; the second attack, and the next turn, deal none.
 - **Fails if:** no bonus, or it applies twice.
 - **Plan B:** SPEC P9.
-- **Result:** note — Replay: LH87 (+1d6) applied 2026-12-09 (ARC-0040). Before: pass
+- **Result:** pass
 
 ### L1.34 · *Pounce / Shelter* is once per turn
 - **Rule:** LH §6.2
@@ -284,7 +284,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Play *Maiden's Shelter* on an adjacent ally.
 - **Expected:** the ally lands about 5 m away, not Prone, no damage; the Lionheart's movement goes up by 9 m.
 - **Fails if:** the ally falls Prone or takes damage, or no movement is gained.
-- **Result:** note — Replay: fix F3 (the text says "away from you") applied 2026-12-09 (ARC-0040). Before: pass, Funcionou, mas acho que não tem como jogar pra trás, pq bateria no proprio Lionheart, então funcionou pra frente, alterar a descrição da spell.
+- **Result:** FAIL — A descrição ficou certa, mas o personagem não está ganhando nenhum status ou condição que aumenta o Movement Speed em 9m.
 
 ### L1.36 · *Lion's Rend* with 1 Courage: no Bleeding, nothing spent
 - **Rule:** LH §4.3 prices, `SPL_Lionheart_RendThrow`
@@ -342,6 +342,13 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** At Courage 2, *Maiden's Throw* until it fails.
 - **Expected:** about 7.5 m, +2d4 Bludgeoning, Courage 0.
 - **Fails if:** the same distance as without Courage, or no extra damage.
+- **Result:** —
+
+### L1.44 · Every card side puts you in its form; *Lion's Pounce* enters the Lion
+- **Rule:** LH §5.2 ("Playing a card's side puts the Lionheart in that side's form") · ARC-0041 G2
+- **Steps:** In the Maiden, play *Lion's Pounce* on an enemy and attack nothing. Next turn, play *Maiden's Shelter*. Then play *Lion's Claw* and *Maiden's Grip*, and check the form after each.
+- **Expected:** after *Pounce* the Lionheart is in the Lion (the Maiden is gone); after *Shelter*, the Maiden; after *Claw*, the Lion; after *Grip*, the Maiden.
+- **Fails if:** any side leaves the Lionheart in the other form.
 - **Result:** —
 
 ## Level 2 — The Garland I
@@ -1022,3 +1029,4 @@ reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08)
 - 2026-12-07 — LH78 card levels and upcast (Lion +1 die, Maiden more control per slot level): stage 4 adds one upcast test per card.
 - 2026-12-07 — Stage 4 (build kit): status `ready`; 116 level tests and 7 full-run tests (123) written level by level from `SPEC_ARC-0009` and the balance numbers (LH79–LH83), probes P1–P16 marked in their Rule lines; the appendix rows are all covered.
 - 2026-12-09 — ARC-0040 built: F1–F5, F7 fixed in the game, Rend 1d8 and Pounce 1d6 (LH87), Tier III *The Twelfth Labour* (LH88). Replay notes on L1.32, L1.33, L1.35–L1.37, L1.39, L2.1, L2.4, L3.2, L3.3, L3.8, L3.9, L3.11 (old result kept as "Before"); dice updated in L1.33, L1.36, L1.37, L3.9, L3.11, L9.4; L3.13 added (probe P17, F6).
+- 2026-12-09 — /sync-test-guides: L1.32 and L1.33 pass, L1.35 FAIL (Shelter gives no movement). ARC-0041 created for it and for the Owner's report that *Lion's Pounce* doesn't enter the Lion; L1.44 added (every side enters its form).
