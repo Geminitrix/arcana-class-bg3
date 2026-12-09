@@ -4,10 +4,10 @@ title: Resonant: own icons for the six that share Calm Emotions
 type: feature
 epic: EPIC_Rework_Subclasses
 subclass: resonant
-status: backlog
+status: done
 owner: Icon Artist
 implementation: pending
-priority: should
+priority: wont
 value: 3
 effort: 3
 inputs: [42.04/Resonant.md]
@@ -29,3 +29,4 @@ created: 2026-10-15
 ## Log
 
 - 2026-10-15 — created by the Producer from the Resonant propagation (ARC-0002, 00.08).
+- 2026-12-09 — **Closed, superseded** (Owner, 2026-12-09: "the Heartsong and the Palerider go through a mini rework (audit) to the new subclass standards; everything related to them can become obsolete, a new QA will be written"). Its open criteria are dropped; the audit ticket takes over whatever still applies.

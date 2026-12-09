@@ -4,13 +4,16 @@ title: Playtest — The Heartsong — refining R49–R68 (levels 1–12)
 type: playtest
 subclass: resonant
 build: ARC-0017
-status: ready
+status: done
 owner: QA Lead
 sources: [QA-0001, GUIDE_ARC-0017, TC_ARC-0014]
 created: 2026-10-16
 ---
 
 # QA_ARC-0017 · The Heartsong — refining R49–R68 (levels 1–12)
+
+> **Retired 2026-12-09 (Owner):** the Heartsong goes through an audit to the new subclass standard, which writes a new
+> QA. None of these tests was played; ARC-0017 is closed as superseded. Kept as the record of what R49–R68 asked.
 
 **Goal:** play every test, level by level, and mark it on Arcana Test Guides (https://claude.ai/artifact/3us5sESX9EbPDksY6H7W1E);
 results come back here at `/sync-test-guides`. **Intent:** ARC-0017 is proven in the game, or each failure becomes a fix (bug) or

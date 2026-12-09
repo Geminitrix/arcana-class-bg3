@@ -20,7 +20,7 @@ becomes a fix (OR-1).
 ## Before you start
 
 - ARC-0037 is applied and the Story is compiled: `log.txt` ends with `0 error(s)`.
-- One character per subclass (Veilwalker, Kingmaker, Heartsong, Starchild, Windborn) at level 12, a fight with three or
+- One character per subclass (Veilwalker, Kingmaker, Starchild, Windborn) at level 12, a fight with three or
   more enemies. PC edition with Script Extender for A.3–A.6; the console edition for A.8.
 
 ## Any level — full run
@@ -62,15 +62,15 @@ becomes a fix (OR-1).
 ### A.5 · Gen cards open their options
 
 - **Rule:** `Drawn_Gen` parent, `Created_Spell_<Parent>_<Option>` children
-- **Steps:** Draw and open each Gen card: Weave Surge (Heartsong), Command, Hemoplague; then the created ones, Twice-Told (Veilwalker) and Aeolus' Bag (Windborn)
-- **Expected:** Weave Surge glows and opens its 8 emotions, each castable; every other Gen opens its options and they cast
+- **Steps:** Draw and open each Gen card: Weaver Hand: Command; then the created ones, Twice-Told (Veilwalker) and Aeolus' Bag (Windborn)
+- **Expected:** every Gen opens its options and they cast
 - **Fails if:** The container opens empty, or an option is locked while its parent is in hand
 - **Result:** —
 
 ### A.6 · Ready cards arm and Created cards appear
 
 - **Rule:** `Drawn_Passive` / `Drawn_Reaction`; `Created_Spell`
-- **Steps:** Play Ready: Gale Deflection (Windborn) and Ready: Compassion (Heartsong); then take a hit near an ally. Use Reweave on turn 1; create a card (Twice-Told, Withdraw or Zephyr Strike)
+- **Steps:** Play Ready: Gale Deflection (Windborn); then take a ranged weapon attack from an enemy that isn't Windswept. Use Reweave on turn 1; create a card (Twice-Told, Withdraw or Zephyr Strike)
 - **Expected:** The Ready card arms its reaction and the reaction prompt appears; Reweave works; the created card is usable
 - **Fails if:** No reaction is offered, or a created card is missing or locked
 - **Result:** —
@@ -103,3 +103,5 @@ becomes a fix (OR-1).
 ## Log
 
 - 2026-12-07 — written with the ARC-0037 apply. Status ready.
+- 2026-12-09 — The Heartsong and the Palerider parts removed (Weave Surge, Hemoplague, Ready: Compassion): both go through
+  an audit to the subclass standard, which writes a new QA (Owner, 2026-12-09). None had been played.

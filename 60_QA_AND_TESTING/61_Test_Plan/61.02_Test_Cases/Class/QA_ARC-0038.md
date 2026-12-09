@@ -21,7 +21,7 @@ proves a renamed name still resolves, or its failure becomes a fix (OR-1).
 ## Before you start
 
 - ARC-0038 is applied and the Story is compiled: `log.txt` ends with `0 error(s)`.
-- One character per subclass (Veilwalker, Starchild, Windborn, Palerider, Heartsong, Kingmaker) at level 12, a fight
+- One character per subclass (Veilwalker, Starchild, Windborn, Kingmaker) at level 12, a fight
   with three or more enemies; the PC edition with Script Extender for A.4.
 
 ## Any level — full run
@@ -62,8 +62,8 @@ proves a renamed name still resolves, or its failure becomes a fix (OR-1).
 
 ### A.5 · Subclass features fire
 
-- **Rule:** renamed statuses and goals (`PALERIDER_*`, `HEARTSONG_*`, `ARCANA_Veilwalker_*`, `ARCANA_Windborn_*`)
-- **Steps:** Veilwalker: create Doubles and apply Doubt. Windborn: touch an enemy and use Aeolus' Bag. Palerider: lose HP and watch the Final Toll. Heartsong: cast a Weave Surge and fill the Overload meter. Kingmaker: appoint a courtier
+- **Rule:** renamed statuses and goals (`ARCANA_Veilwalker_*`, `ARCANA_Windborn_*`)
+- **Steps:** Veilwalker: create Doubles and apply Doubt. Windborn: touch an enemy and use Aeolus' Bag. Kingmaker: appoint a courtier
 - **Expected:** Every feature works as before; the statuses show their names and icons
 - **Fails if:** A feature does nothing, or a status shows a handle or no icon
 - **Result:** —
@@ -79,3 +79,5 @@ proves a renamed name still resolves, or its failure becomes a fix (OR-1).
 ## Log
 
 - 2026-12-07 — written with the ARC-0038 apply. Status ready.
+- 2026-12-09 — The Palerider and Heartsong steps of A.5 removed: both go through an audit to the subclass standard,
+  which writes a new QA (Owner, 2026-12-09). Their names in A.3 and A.6 stay (the rename is done either way).

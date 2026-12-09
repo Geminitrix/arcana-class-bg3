@@ -1,7 +1,7 @@
 {
    "before" : [
       "ARC-0038 is applied and the Story is compiled: `log.txt` ends with `0 error(s)`.",
-      "One character per subclass (Veilwalker, Starchild, Windborn, Palerider, Heartsong, Kingmaker) at level 12, a fight"
+      "One character per subclass (Veilwalker, Starchild, Windborn, Kingmaker) at level 12, a fight"
    ],
    "sessions" : [
       {
@@ -45,8 +45,8 @@
                "expected" : "Every feature works as before; the statuses show their names and icons",
                "fails" : "A feature does nothing, or a status shows a handle or no icon",
                "id" : "A.5",
-               "rule" : "renamed statuses and goals (`PALERIDER_*`, `HEARTSONG_*`, `ARCANA_Veilwalker_*`, `ARCANA_Windborn_*`)",
-               "steps" : "Veilwalker: create Doubles and apply Doubt. Windborn: touch an enemy and use Aeolus' Bag. Palerider: lose HP and watch the Final Toll. Heartsong: cast a Weave Surge and fill the Overload meter. Kingmaker: appoint a courtier",
+               "rule" : "renamed statuses and goals (`ARCANA_Veilwalker_*`, `ARCANA_Windborn_*`)",
+               "steps" : "Veilwalker: create Doubles and apply Doubt. Windborn: touch an enemy and use Aeolus' Bag. Kingmaker: appoint a courtier",
                "title" : "Subclass features fire"
             },
             {

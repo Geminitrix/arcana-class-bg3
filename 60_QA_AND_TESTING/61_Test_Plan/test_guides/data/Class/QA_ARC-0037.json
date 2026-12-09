@@ -1,7 +1,7 @@
 {
    "before" : [
       "ARC-0037 is applied and the Story is compiled: `log.txt` ends with `0 error(s)`.",
-      "One character per subclass (Veilwalker, Kingmaker, Heartsong, Starchild, Windborn) at level 12, a fight with three or"
+      "One character per subclass (Veilwalker, Kingmaker, Starchild, Windborn) at level 12, a fight with three or"
    ],
    "sessions" : [
       {
@@ -42,11 +42,11 @@
                "title" : "The deck draws and every card casts"
             },
             {
-               "expected" : "Weave Surge glows and opens its 8 emotions, each castable; every other Gen opens its options and they cast",
+               "expected" : "every Gen opens its options and they cast",
                "fails" : "The container opens empty, or an option is locked while its parent is in hand",
                "id" : "A.5",
                "rule" : "`Drawn_Gen` parent, `Created_Spell_<Parent>_<Option>` children",
-               "steps" : "Draw and open each Gen card: Weave Surge (Heartsong), Command, Hemoplague; then the created ones, Twice-Told (Veilwalker) and Aeolus' Bag (Windborn)",
+               "steps" : "Draw and open each Gen card: Weaver Hand: Command; then the created ones, Twice-Told (Veilwalker) and Aeolus' Bag (Windborn)",
                "title" : "Gen cards open their options"
             },
             {
@@ -54,7 +54,7 @@
                "fails" : "No reaction is offered, or a created card is missing or locked",
                "id" : "A.6",
                "rule" : "`Drawn_Passive` / `Drawn_Reaction`; `Created_Spell`",
-               "steps" : "Play Ready: Gale Deflection (Windborn) and Ready: Compassion (Heartsong); then take a hit near an ally. Use Reweave on turn 1; create a card (Twice-Told, Withdraw or Zephyr Strike)",
+               "steps" : "Play Ready: Gale Deflection (Windborn); then take a ranged weapon attack from an enemy that isn't Windswept. Use Reweave on turn 1; create a card (Twice-Told, Withdraw or Zephyr Strike)",
                "title" : "Ready cards arm and Created cards appear"
             },
             {

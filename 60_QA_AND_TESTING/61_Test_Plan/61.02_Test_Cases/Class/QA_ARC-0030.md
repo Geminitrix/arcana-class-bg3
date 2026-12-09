@@ -85,27 +85,11 @@ come back here at `/sync-test-guides`. **Intent:** the tidied goals play exactly
 - **Kind:** observe
 - **Result:** —
 
-### A.9 · An angered enemy holds its grudge only for the fight it is in
-- **Rule:** RISKS B2, A6
-- **Steps:** Heartsong; let an enemy hit an ally, then give that enemy Anger; finish the fight; in a new fight, give Anger
-  to an enemy nobody has hit yet.
-- **Expected:** in the first fight the grudge points at the ally it hit; in the second, the enemy takes the fallback
-  (the Heartsong), not a grudge from the old fight.
-- **Fails if:** the second enemy holds a grudge on someone from the first fight.
-- **Result:** —
-
 ### A.10 · A character who dies with the Aspect awakened is clean after the fight
 - **Rule:** RISKS B3
 - **Steps:** Awaken Tier I with any Arcana; let her die in the fight; win the fight; revive her.
 - **Expected:** she has no ASPECT_AWAKENED status, no tier status and no countdown.
 - **Fails if:** any Aspect status is still on her.
-- **Result:** —
-
-### A.11 · Hemorrhage still bursts
-- **Rule:** RISKS B4 (renamed DB and PROCs)
-- **Steps:** Palerider; apply Hemorrhage to an enemy, hit it twice, let the status end.
-- **Expected:** the enemy takes necrotic damage equal to the hit points it lost while it had the status.
-- **Fails if:** no burst, or a burst of another amount.
 - **Result:** —
 
 ## Gates
@@ -116,3 +100,5 @@ come back here at `/sync-test-guides`. **Intent:** the tidied goals play exactly
 
 - 2026-10-20 — created with the audit (`55/_wip/Osiris/ARC-0030/RISKS.md`); `draft` until the goals are in the game.
 - 2026-10-20 — `ready`: the goals are in the game; play after the Story compiles.
+- 2026-12-09 — A.9 (Heartsong grudges) and A.11 (Palerider's Hemorrhage) removed: both subclasses go through an audit to
+  the subclass standard, which writes a new QA (Owner, 2026-12-09). Neither had been played.

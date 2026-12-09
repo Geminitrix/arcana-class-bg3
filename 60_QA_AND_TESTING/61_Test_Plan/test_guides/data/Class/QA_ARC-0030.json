@@ -76,28 +76,12 @@
                "title" : "Another fight ending does not wipe the Wheel"
             },
             {
-               "expected" : "in the first fight the grudge points at the ally it hit; in the second, the enemy takes the fallback",
-               "fails" : "the second enemy holds a grudge on someone from the first fight.",
-               "id" : "A.9",
-               "rule" : "RISKS B2, A6",
-               "steps" : "Heartsong; let an enemy hit an ally, then give that enemy Anger; finish the fight; in a new fight, give Anger",
-               "title" : "An angered enemy holds its grudge only for the fight it is in"
-            },
-            {
                "expected" : "she has no ASPECT_AWAKENED status, no tier status and no countdown.",
                "fails" : "any Aspect status is still on her.",
                "id" : "A.10",
                "rule" : "RISKS B3",
                "steps" : "Awaken Tier I with any Arcana; let her die in the fight; win the fight; revive her.",
                "title" : "A character who dies with the Aspect awakened is clean after the fight"
-            },
-            {
-               "expected" : "the enemy takes necrotic damage equal to the hit points it lost while it had the status.",
-               "fails" : "no burst, or a burst of another amount.",
-               "id" : "A.11",
-               "rule" : "RISKS B4 (renamed DB and PROCs)",
-               "steps" : "Palerider; apply Hemorrhage to an enemy, hit it twice, let the status end.",
-               "title" : "Hemorrhage still bursts"
             }
          ]
       }

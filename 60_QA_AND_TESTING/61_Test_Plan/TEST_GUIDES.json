@@ -9,12 +9,6 @@
             "test_guides/data/Class/QA_ARC-0038.json"
          ],
          "name" : "Class"
-      },
-      {
-         "guides" : [
-            "test_guides/data/Heartsong/QA_ARC-0017.json"
-         ],
-         "name" : "Heartsong"
       }
    ]
 }

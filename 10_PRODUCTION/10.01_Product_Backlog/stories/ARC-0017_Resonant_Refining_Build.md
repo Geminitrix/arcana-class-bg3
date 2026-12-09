@@ -4,10 +4,10 @@ title: "Resonant refining build — R49–R68 in the game"
 type: feature
 epic: EPIC_Rework_Subclasses
 subclass: resonant
-status: ready
+status: done
 owner: Mod Engineer
 implementation: owner
-priority: should
+priority: wont
 value: 5
 effort: 5
 inputs: [21.04/Resonant/DESIGN.md, 21.04/Resonant/DECISIONS.md (R49–R68), 25 (*_Resonant_* pending_build), 55_Implementation_Specs/SPEC_ARC-0017.md, 61.02/Resonant/QA_ARC-0017.md]
@@ -46,3 +46,4 @@ in both editions.
 - 2026-10-17 — ARC-0027 (Producer, phase D): stage 4 — next build in line; the Owner types it (OR-11): SPEC per level and TOOLKIT_ARC-0017_L<n> guides before typing.
 - 2026-10-17 — ARC-0027 correction: the phase-D line above was wrong — stages 1–4 are already in the game (applied 2026-10-16, before the rulebook). This ticket is in stage 5: the Owner plays the 33 tests (QA-0001); divergences are fixed under OR-11; whatever stage of the SPEC is still unapplied is typed by the Owner. Sprint S01.
 - 2026-11-25 — Parked (Owner): back to `ready`, out of the WIP count (OR-36). The Heartsong gets small changes after the Veilwalker; QA_ARC-0017 (33 tests, none played) waits for them. Stages 1–4 stay in the game as they are.
+- 2026-12-09 — **Closed, superseded** (Owner, 2026-12-09: "the Heartsong and the Palerider go through a mini rework (audit) to the new subclass standards; everything related to them can become obsolete, a new QA will be written"). Its open criteria are dropped: stages 1–4 stay in the game as they are, and the audit starts from the game; QA_ARC-0017 (none of its 33 tests played) is retired with it.
