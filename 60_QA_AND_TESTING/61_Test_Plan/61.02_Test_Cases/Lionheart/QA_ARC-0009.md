@@ -15,7 +15,7 @@ created: 2026-10-17
 **Goal:** play every test, level by level, and mark it on Arcana Test Guides (https://claude.ai/artifact/3us5sESX9EbPDksY6H7W1E);
 results come back here at `/sync-test-guides`. **Intent:** ARC-0009 is proven in the game, or each failure becomes a fix (bug) or
 a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-17 from TC_ARC-0009. Built from
-`SPEC_ARC-0009` (probes P1–P18 are marked in the Rule line) and the numbers of `25` (balance pass 2026-12-07).
+`SPEC_ARC-0009` (probes P1–P21 are marked in the Rule line) and the numbers of `25` (balance pass 2026-12-07).
 
 ## Before you start
 
@@ -330,12 +330,12 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Result:** skipped
 
 ### L1.42 · A thrown enemy landing on another knocks it Prone on a failed save
-- **Rule:** LH80, throw_landing · SPEC P10
+- **Rule:** LH80, throw_landing · SPEC P10 (the landing spells restored, ARC-0042)
 - **Steps:** Throw a goblin toward a second goblin standing about 4.5 m behind it, until the throw lands on or next to it.
 - **Expected:** the second goblin makes a Strength save; on a failure it takes 2 Bludgeoning and is *Prone*.
 - **Fails if:** the second goblin is untouched.
 - **Plan B:** SPEC P10 (the landing rule goes to the Owner).
-- **Result:** FAIL — Eu acho que isso não funciona, pelo menos não funcionou comigo nos testes.
+- **Result:** note — Replay: the six landing spells (lost in a Toolkit save on 2026-12-08) restored 2026-12-09 (ARC-0042). Before: FAIL, Eu acho que isso não funciona, pelo menos não funcionou comigo nos testes.
 
 ### L1.43 · *Maiden's Throw* with 2 Courage throws 3 m farther and deals +2d4
 - **Rule:** LH §6.3, throw_courage 3 m, 2d4
@@ -378,11 +378,11 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Result:** pass
 
 ### L2.4 · *Turn the Blow*: an enemy next to you that attacks an ally is shoved 1.5 m
-- **Rule:** LH §7.3, turn_the_blow_shove 1.5 m
+- **Rule:** LH §7.3, turn_the_blow_shove 1.5 m, LH93 · SPEC P19
 - **Steps:** In the Maiden, stand next to an enemy that attacks the ally; take the reaction.
-- **Expected:** after its attack resolves, the enemy is pushed 1.5 m.
-- **Fails if:** no reaction offered, or no push.
-- **Result:** pass — Funcionou, mas quem fez a ação de empurrar foi o aliado que tomou o dano e não o Lionheart. Verificar se é possivel que seja o Lionheart.
+- **Expected:** after its attack resolves, the Lionheart pushes the enemy 1.5 m (the Lionheart casts it, not the ally).
+- **Fails if:** no reaction offered, no push, or the ally does the push.
+- **Result:** note — Replay: the Lionheart casts the push (OBSERVER_SOURCE, probe P19) applied 2026-12-09 (ARC-0042). Before: pass, Funcionou, mas quem fez a ação de empurrar foi o aliado que tomou o dano e não o Lionheart. Verificar se é possivel que seja o Lionheart.
 
 ### L2.5 · *Turn the Blow* doesn't change the attack
 - **Rule:** LH §7.3 (it doesn't interrupt the attack)
@@ -410,18 +410,18 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Result:** pass
 
 ### L3.2 · *Wear the Hide*: at Tier I a dead Villain doesn't halve Courage
-- **Rule:** LH §8.2
-- **Steps:** At Tier I with Courage 3, kill the Villain.
+- **Rule:** LH §8.2, LH93
+- **Steps:** At Tier I (the Tier I card *Infinity* came) with Courage 3, kill the Villain with an attack that spends no Courage: *Lion's Claw* or a plain weapon attack (*Lion's Rend* pays 2).
 - **Expected:** Courage stays 3 with the new Villain.
 - **Fails if:** Courage halves.
-- **Result:** FAIL — Não funcionou, tinha 2 de Courage, usei o Rend e perdi todas matando o vilão.
+- **Result:** note — Replay: Wear the Hide on a hook that runs before the Villain is replaced applied 2026-12-09 (ARC-0042); kill with an attack that spends no Courage (Rend pays 2). Before: FAIL, Não funcionou, tinha 2 de Courage, usei o Rend e perdi todas matando o vilão.
 
 ### L3.3 · *Wear the Hide*: resistance to all damage for 1 turn
 - **Rule:** LH §8.2, wear_the_hide 1 turn
 - **Steps:** Same as L3.2; take damage before the Lionheart's next turn.
 - **Expected:** the damage is halved; the status ends at the next turn.
 - **Fails if:** no resistance, or it lasts longer.
-- **Result:** FAIL — Matei o vilão e não ganhei o status Wear the Hide. Tem um status do meu mod que dá resistência a todo o tipo de dano na classe Arcana se não me engano.
+- **Result:** note — Replay: Wear the Hide on a hook that runs before the Villain is replaced applied 2026-12-09 (ARC-0042). Before: FAIL, Matei o vilão e não ganhei o status Wear the Hide. Tem um status do meu mod que dá resistência a todo o tipo de dano na classe Arcana se não me engano.
 
 ### L3.4 · At Tier I a Villain that stops being an enemy still halves Courage
 - **Rule:** LH §8.2, §4.5
@@ -504,12 +504,12 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Fails if:** still 1d4.
 - **Result:** pass
 
-### L4.2 · The Lion reduces weapon hits by 3
-- **Rule:** lion_reduction 4: 3
-- **Steps:** In the Lion, take a weapon hit.
-- **Expected:** reduced by 3.
-- **Fails if:** by 2.
-- **Result:** pass — Funcionou para dano armado, mas não funcionou para arremesso de arma, não sei se tem como resolver isso.
+### L4.2 · The Lion reduces weapon and thrown hits by 3
+- **Rule:** lion_reduction 4: 3, LH93 · SPEC P20
+- **Steps:** In the Lion, take a weapon hit, then a hit from a thrown weapon or object.
+- **Expected:** both reduced by 3.
+- **Fails if:** by 2, or the throw isn't reduced.
+- **Result:** note — Replay: the Lion also reduces throws (probe P20) applied 2026-12-09 (ARC-0042). Before: pass, Funcionou para dano armado, mas não funcionou para arremesso de arma, não sei se tem como resolver isso.
 
 ### L4.3 · The Maiden's penalty on the Villain is −1d6
 - **Rule:** maiden_penalty 4: 1d6
@@ -552,11 +552,11 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Result:** pass
 
 ### L5.4 · *Strangle the Lion* can't be cast with 1 Courage
-- **Rule:** LH §6.5, strangle_minimum 2
-- **Steps:** At Courage 1, try *Strangle the Lion* on the Villain.
-- **Expected:** not castable.
+- **Rule:** LH §6.5, strangle_minimum 2, LH93
+- **Steps:** At Courage 1, try *Strangle the Lion* on the Villain; read its description.
+- **Expected:** not castable: the button is greyed out, and the description says it needs at least 2 Courage.
 - **Fails if:** it casts.
-- **Result:** pass — Mas Strangle the Lion não diz que não pode ser usado se só tiver 1 de Courage, então colocar na descrição e colocar no RequirementsConditions que precisar ter pelo menos 1 de Courage.
+- **Result:** note — Replay: the button greys out below 2 Courage and the text says so, applied 2026-12-09 (ARC-0042). Before: pass, Mas Strangle the Lion não diz que não pode ser usado se só tiver 1 de Courage, então colocar na descrição e colocar no RequirementsConditions que precisar ter pelo menos 1 de Courage.
 
 ### L5.5 · *Strangle the Lion* with 3 Courage: Restrained without a save and 5d8 Bludgeoning
 - **Rule:** LH81, `SPL_Lionheart_StrangleTheLion` · SPEC P12
@@ -573,19 +573,19 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Fails if:** any Courage left.
 - **Result:** pass
 
-### L5.7 · After *Strangle the Lion*, *Second Edge* costs nothing that turn
-- **Rule:** LH §6.5
-- **Steps:** After L5.5, in the same turn, take a second Action (Haste, or an Action Surge from a Fighter level) and attack with a weapon.
-- **Expected:** the extra attack is offered at Courage 0 and spends nothing; the Lionheart is in the Lion.
-- **Fails if:** not offered, or Courage goes negative / something is spent.
-- **Result:** FAIL
+### L5.7 · After *Strangle the Lion*, *Second Edge* comes at once and costs nothing
+- **Rule:** LH §6.5, LH93 · SPEC P21
+- **Steps:** Cast *Strangle the Lion* on the Villain (as in L5.5); then look at the weapon attacks.
+- **Expected:** a weapon attack is offered without spending an Action; making it spends no Courage (still 0); the Lionheart is in the Lion.
+- **Fails if:** no attack offered, it costs an Action, or something is spent.
+- **Result:** note — Replay: test rewritten; Strangle now grants Second Edge at once, free (LH93, probe P21), applied 2026-12-09 (ARC-0042). Before: FAIL
 
 ### L5.8 · *Strangle the Lion* is once per combat
 - **Rule:** LH §6.5
 - **Steps:** Cast it; gain 2 Courage again; try again.
 - **Expected:** not castable a second time in the fight.
 - **Fails if:** it casts again.
-- **Result:** note — Usar o Strangle the Lion e habilitar que o Second Edge não custe courage não faz sentido, porque ambos usam ação do personagem, então depois de usar Strangle the Lion não tem como usar Second Edge, pois o personagem não tem mais ação pra gastar. Então remover essa caracteristica do Strangle the Lion? O que acha melhor?
+- **Result:** note — Answered in ARC-0042 (LH93, D1 = B): Strangle grants Second Edge at once and free (see L5.7). This test (once per combat) is still to play. Before: Usar o Strangle the Lion e habilitar que o Second Edge não custe courage não faz sentido, porque ambos usam ação do personagem, então depois de usar Strangle the Lion não tem como usar Second Edge, pois o personagem não tem mais ação pra gastar. Então remover essa caracteristica do Strangle the Lion? O que acha melhor?
 
 ### L5.9 · *Strangle the Lion* targets only the Villain
 - **Rule:** LH §6.5
@@ -595,11 +595,11 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Result:** pass
 
 ### L5.10 · *Maiden's Grip* deals twice the Strength modifier from level 5
-- **Rule:** LH79, grip_damage 5: ×2
-- **Steps:** *Maiden's Grip* until a failure.
-- **Expected:** 4 Bludgeoning (with +2).
+- **Rule:** LH79, grip_damage 5: ×2, LH93
+- **Steps:** *Maiden's Grip* until a failure; read its tooltip.
+- **Expected:** 4 Bludgeoning (with +2); the description says the damage doubles at level 5 and triples at level 10, and the tooltip shows no damage number.
 - **Fails if:** 2.
-- **Result:** pass — Acabei mudando e me perdi nessa spell, queria colocar a descrição dela certa para cada nivel do personagem, ao invés de mostrar sempre o Strength Modifier mesmo nos niveis mais altos que o strength modifier é multiplicado por 2 ou 3. Acabou que tentei colocando de outra forma o stats mas não funcionou, tentei colocar como cantrip com upcast mas não funcionou, ai no fim passei para spell e também não funcionou. Acho que o melhor jeito mesmo é voltando para como estava antes, do jeito que você fez na descrição, e tirar o tooltipdamage e colocar apenas na descrição da spell que o dano aumenta nos determinados niveis.
+- **Result:** note — Replay: Grip back to one entry, the damage by level in the text, no tooltip damage, applied 2026-12-09 (ARC-0042). Before: pass, Acabei mudando e me perdi nessa spell, queria colocar a descrição dela certa para cada nivel do personagem, ao invés de mostrar sempre o Strength Modifier mesmo nos niveis mais altos que o strength modifier é multiplicado por 2 ou 3. Acabou que tentei colocando de outra forma o stats mas não funcionou, tentei colocar como cantrip com upcast mas não funcionou, ai no fim passei para spell e também não funcionou. Acho que o melhor jeito mesmo é voltando para como estava antes, do jeito que você fez na descrição, e tirar o tooltipdamage e colocar apenas na descrição da spell que o dano aumenta nos determinados niveis.
 
 ## Level 6 — Roar / Seal
 
@@ -1031,3 +1031,4 @@ reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08)
 - 2026-12-09 — ARC-0040 built: F1–F5, F7 fixed in the game, Rend 1d8 and Pounce 1d6 (LH87), Tier III *The Twelfth Labour* (LH88). Replay notes on L1.32, L1.33, L1.35–L1.37, L1.39, L2.1, L2.4, L3.2, L3.3, L3.8, L3.9, L3.11 (old result kept as "Before"); dice updated in L1.33, L1.36, L1.37, L3.9, L3.11, L9.4; L3.13 added (probe P17, F6).
 - 2026-12-09 — /sync-test-guides: L1.32 and L1.33 pass, L1.35 FAIL (Shelter gives no movement). ARC-0041 created for it and for the Owner's report that *Lion's Pounce* doesn't enter the Lion; L1.44 added (every side enters its form).
 - 2026-12-09 — ARC-0041 built: Shelter's movement is the status LIONHEART_SHELTER_STRIDE (probe P18), *Lion's Pounce* enters the Lion (LH92). L1.35 set to replay (old result kept as "Before"); L1.44 tests the forms.
+- 2026-12-09 — /sync-test-guides: the Owner's notes (L1.42, L3.2, L3.3, L5.7 FAIL; notes on L2.4, L4.2, L5.4, L5.8, L5.10) became ARC-0042. ARC-0042 built (LH93): the Throw's landing spells restored, Wear the Hide on a hook, Turn the Blow cast by the Lionheart (P19), the Lion vs throws (P20), Grip one entry, Strangle's minimum on the button and Second Edge at once (P21). Replay notes on those nine tests (old result kept as "Before"); steps fixed in L3.2, L4.2, L5.4, L5.7, L5.10.

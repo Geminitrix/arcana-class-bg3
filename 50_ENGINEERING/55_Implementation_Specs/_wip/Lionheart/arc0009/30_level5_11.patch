@@ -8,7 +8,7 @@
 @loca LH_SE_Q_NAME Second Edge
 @loca LH_SE_FREE_NAME Second Edge
 @loca LH_STRANGLE_NAME Strangle the Lion
-@loca LH_STRANGLE_DESC Seize your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> with bare hands. It is <LSTag Type="Status" Tooltip="RESTRAINED">Restrained</LSTag> with no <LSTag Tooltip="SavingThrow">Saving Throw</LSTag> and takes [1], plus 1d8 for each <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> you have.<br><br>Spends all your Courage and puts you in the <LSTag Type="Status" Tooltip="LIONHEART_LION">Lion</LSTag>; Second Edge costs no Courage this turn.
+@loca LH_STRANGLE_DESC Seize your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> with bare hands. It is <LSTag Type="Status" Tooltip="RESTRAINED">Restrained</LSTag> with no <LSTag Tooltip="SavingThrow">Saving Throw</LSTag> and takes [1], plus 1d8 for each <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> you have.<br><br>Spends all your Courage and puts you in the <LSTag Type="Status" Tooltip="LIONHEART_LION">Lion</LSTag>, then you can make one more weapon attack at no cost.<br><br>Requires at least 2 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag>.
 @loca LH_STRANGLE_TECH_NAME Strangle the Lion
 @loca LH_RS_NAME Roar / Seal
 @loca LH_RS_DESC Terrify the beasts around you as the Lion, or seal one beast's Weave as the Maiden.
@@ -92,7 +92,8 @@ data "SpellSchool" "Evocation"
 data "TargetRadius" "1.5"
 data "Cooldown" "OncePerCombat"
 data "TargetConditions" "HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source) and not HasPassive('ARCANA_IS_CARD', context.Source)"
-data "SpellProperties" "ApplyStatus(RESTRAINED,100,2);DealDamage(2d8,Bludgeoning,Magical);IF(HasStatus('LIONHEART_COURAGE_2',context.Source)):ApplyStatus(LIONHEART_STRANGLE_2_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_3',context.Source)):ApplyStatus(LIONHEART_STRANGLE_3_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_4',context.Source)):ApplyStatus(LIONHEART_STRANGLE_4_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_5',context.Source)):ApplyStatus(LIONHEART_STRANGLE_5_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_6',context.Source)):ApplyStatus(LIONHEART_STRANGLE_6_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_7',context.Source)):ApplyStatus(LIONHEART_STRANGLE_7_TECH,100,0);ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_ALL_TECH,100,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION,100,-1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE_FREE_TECH,100,1)"
+data "RequirementConditions" "HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)"
+data "SpellProperties" "ApplyStatus(RESTRAINED,100,2);DealDamage(2d8,Bludgeoning,Magical);IF(HasStatus('LIONHEART_COURAGE_2',context.Source)):ApplyStatus(LIONHEART_STRANGLE_2_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_3',context.Source)):ApplyStatus(LIONHEART_STRANGLE_3_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_4',context.Source)):ApplyStatus(LIONHEART_STRANGLE_4_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_5',context.Source)):ApplyStatus(LIONHEART_STRANGLE_5_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_6',context.Source)):ApplyStatus(LIONHEART_STRANGLE_6_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_7',context.Source)):ApplyStatus(LIONHEART_STRANGLE_7_TECH,100,0);ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_ALL_TECH,100,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION,100,-1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE_FREE_TECH,100,1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE,100,1)"
 data "Icon" "Spell_Enchantment_HoldMonster"
 data "DisplayName" "{{LH_STRANGLE_NAME}}"
 data "Description" "{{LH_STRANGLE_DESC}}"
@@ -261,7 +262,7 @@ data "Description" "{{LH_GARLAND2_DESC}}"
 data "DescriptionParams" "Distance(3)"
 data "Icon" "Spell_Abjuration_ShieldOfFaith"
 data "Properties" "Highlighted"
-data "Boosts" "IF(HasStatus('LIONHEART_LION_4',context.Source) and not IsWeaponAttack()):DamageReduction(All,Flat,3);IF(HasStatus('LIONHEART_LION_8',context.Source) and not IsWeaponAttack()):DamageReduction(All,Flat,4)"
+data "Boosts" "IF(HasStatus('LIONHEART_LION_4',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,3);IF(HasStatus('LIONHEART_LION_8',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,4)"
 
 @file Status_BOOST
 @section LIONHEART STATUS

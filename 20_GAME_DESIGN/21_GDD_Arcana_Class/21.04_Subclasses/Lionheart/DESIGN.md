@@ -219,7 +219,7 @@ hand before the beast. Each form has an offence and a defence; nothing else in t
 | | **Lion** — steel in hand | **Maiden** — open hands |
 |---|---|---|
 | **Offence** | The Lionheart's weapon attacks deal **+1d4** damage to the Villain | The Villain takes **−1d4** on attack rolls (weapon and spell attacks) against every creature that is not the Lionheart |
-| **Defence** | Damage from **weapon attacks** reduced by **2** *(25)* | **Unarmoured:** AC = 10 + DEX + **Strength** (the Nemean hide; no cap) · **in light armour:** a small flat AC bonus *(25)* |
+| **Defence** | Damage from **weapon attacks and thrown objects** reduced by **2** *(25)* | **Unarmoured:** AC = 10 + DEX + **Strength** (the Nemean hide; no cap) · **in light armour:** a small flat AC bonus *(25)* |
 | **Grows** (the forms' ranks — the signature button) | 1d4 → 1d6 (level 4) → 1d8 (level 8); reduction 2 → 3 → 4 *(25)* | −1d4 → −1d6 (level 4) → −1d8 (level 8); light-armour bonus per level band *(25)* |
 
 ### 5.2 *Drawing Steel* (level 1)
@@ -313,8 +313,8 @@ Heracles and the Nemean lion: the card's hand closing the beast's jaw.
   Courage**; it **spends all** of it.
 - The Villain is **Restrained** *(25 turns)*, **no saving throw** (LH81), and takes **Bludgeoning** damage that grows with the Courage spent
   *(25)*.
-- Then the Lionheart switches to the **Lion** for free, and ***Second Edge* costs no Courage for the rest of this
-  turn.**
+- Then the Lionheart switches to the **Lion** for free and makes ***Second Edge*** at once, with no Action and no
+  Courage (LH93).
 - It plays both hands in sequence — Maiden, then Lion — instead of offering a choice; it is not a container.
 - Bosses: Restrained works on any enemy that isn't immune to it; the rule needs no boss detection.
 

@@ -68,8 +68,9 @@ Whole in Stats, no goal: *The Garland I* and *II*, *Second Edge*, *Claw / Grip*,
 *Fang / Palm*, *Strangle the Lion* (its spend goes through the Courage goal's `_TECH` statuses), *Infinity*.
 
 **Order on one event** (`ARCANA_Aspect_Strength` → `…_Courage` → `…_DrawingSteel` → `…_LionsJudgement` → `…_RendThrow` →
-`…_StandBeforeTheBeast` → `…_TheOrdeal`): on a Villain's `Died`, the Aspect goal answers first and records *Wear the
-Hide* in `DB_ARCANA_Lionheart_HideWorn`; the Villain goal then picks the next Villain and calls
+`…_StandBeforeTheBeast` → `…_TheOrdeal`): on a Villain's `Died`, the Villain goal calls
+`PROC_ARCANA_Lionheart_VillainFalling` before it unmarks the Villain; the Aspect goal answers it and records *Wear the
+Hide* in `DB_ARCANA_Lionheart_HideWorn` (LH93: two `Died` rules in two goals ran in no set order); the Villain goal then picks the next Villain and calls
 `PROC_ARCANA_Lionheart_VillainChanged`, where Courage reads the row (whole, not halved) and deletes it.
 
 ## New ids (extension of LH84)
@@ -185,7 +186,7 @@ Combat starts in the Maiden; any weapon attack puts the Lionheart in the Lion; a
 | Rule | How it is built | Value (25) | Anchor |
 |---|---|---|---|
 | *Unbowed* (Lion) | Status `LIONHEART_UNBOWED` (hidden) `Boosts "StatusImmunity(SG_Prone);Tag(CANT_SHOVE_THROW)"`; each Lion rank applies it in `OnApplyFunctors` when the Lionheart has *The Garland I*, the Maiden ranks remove it, and a Lion leaving with no Lion left removes it (`OnRemoveFunctors`). A Boost `IF` on the form in the passive did not hold (L2.1, LH89) | — | `StatusImmunity(SG_Prone)` vanilla; immunity to shove: vanilla anti-push boost — **P7** (plan B: Prone immunity only) |
-| *Turn the Blow* (Maiden) | Interrupt on `OnPostRoll` of an enemy's attack whose target is an ally within the interrupt range, the attacker within 1.5 m of the Lionheart, the Lionheart in the Maiden; `Properties "UseSpell(SWAP,Target_Arcana_Inner_Spell_TurnTheBlow,true,true,true)"` (vanilla Riposte; the inner spell, no cost, `Force(1.5,OriginToEntity,Aggressive)` on the attacker; a `Force` on `OBSERVER_SOURCE` did not push, L2.4, LH90); `Cost "ReactionActionPoint:1"`; doesn't change the roll | 1.5 m | `Target_Shove` `Force(ShoveDistance,OriginToEntity,Aggressive)`; the mod's interrupts in `Interrupt.txt` |
+| *Turn the Blow* (Maiden) | Interrupt on `OnPostRoll` of an enemy's attack whose target is an ally within the interrupt range, the attacker within 1.5 m of the Lionheart, the Lionheart in the Maiden; `Properties "UseSpell(OBSERVER_SOURCE,Target_Arcana_Inner_Spell_TurnTheBlow,true,true,true)"` (the Lionheart casts it, LH93, P19; with vanilla Riposte's `SWAP` the attacked ally cast it; the inner spell, no cost, `Force(1.5,OriginToEntity,Aggressive)` on the attacker; a `Force` on `OBSERVER_SOURCE` did not push, L2.4, LH90); `Cost "ReactionActionPoint:1"`; doesn't change the roll | 1.5 m | `Target_Shove` `Force(ShoveDistance,OriginToEntity,Aggressive)`; the mod's interrupts in `Interrupt.txt` |
 
 ### 5 · Card · *Claw / Grip* (cantrip, Action)
 
@@ -240,7 +241,7 @@ After a weapon attack with the Action, with 1 Courage or more, one more weapon a
 | Target and gate | `TargetConditions "HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and <has 2> and <card marker>"`; `Cooldown "OncePerCombat"`; `UseCosts "ActionPoint:1;SpellSlotsGroup:1:1:3"` | at least 2 | `Cooldown OncePerCombat` vanilla |
 | No save | `SpellProperties` (no `SpellRoll`): `ApplyStatus(RESTRAINED,100,2);DealDamage(<2 + slot − 3>d8,Bludgeoning,Magical)` | Restrained 2 turns; 2d8 (+1d8 per slot above 3) | vanilla `RESTRAINED` |
 | Courage damage | `IF(HasStatus('LIONHEART_COURAGE_N',context.Source)):ApplyStatus(LIONHEART_STRANGLE_N_TECH,100,0)` for N = 2…7 (generated); each `_N_TECH` `OnApplyFunctors "DealDamage(Nd8,Bludgeoning,Magical)"` with the Lionheart as source | +1d8 per Courage | **P12** (plan B: the N branches deal the damage in the spell itself) |
-| Spend all, then the Lion | `ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_ALL_TECH,100,0);<ENTER_LION>;ApplyStatus(SELF,LIONHEART_SECOND_EDGE_FREE_TECH,100,1)` | Second Edge free this turn | — |
+| Spend all, then the Lion | `ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_ALL_TECH,100,0);<ENTER_LION>;ApplyStatus(SELF,LIONHEART_SECOND_EDGE_FREE_TECH,100,1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE,100,1)`; `RequirementConditions` = Courage 2–7 | Second Edge at once, free (LH93, P21) | — |
 
 ### 10 · Card · *Roar / Seal* (level 6, card level 3)
 
@@ -309,7 +310,7 @@ Twelfth Labour* (III).
 |---|---|---|---|
 | Registration | Rows in `ARCANA_Aspect_Common` `PROC_ARCANA_Aspect_Init`: `DB_ARCANA_Aspect("STRENGTH","ASPECT_PROGRESS_STRENGTH","ASPECT_AWAKENED_STRENGTH","Arcana_Passive_Aspect_Strength_I")`, `DB_ARCANA_AspectTier("STRENGTH",1…3,…,3/5/8)`, `DB_ARCANA_AspectShow("STRENGTH","COUNT")`, `DB_ARCANA_AspectProgress` rows | 3 / 5 / 8 | the `"FOOL"` rows |
 | Progress | Each spend in §2 adds to `DB_ARCANA_Lionheart_Spent(_LH,N)` and calls `PROC_ARCANA_Aspect_Progress(_LH,"STRENGTH",N)` | cumulative in the fight | `PROC_ARCANA_Aspect_Progress` |
-| *Wear the Hide* (I) | Osiris on a Villain's `Died` with Tier I reached: Courage kept whole; `ApplyStatus(_LH,"LIONHEART_WEAR_THE_HIDE",6.0,…)` (1 turn); the status `Boosts "Resistance(All,Resistant)"` | 1 turn | plain `Resistant` only (the `…ToMagical` flags crash) |
+| *Wear the Hide* (I) | Osiris on `PROC_ARCANA_Lionheart_VillainFalling` with Cause `DIED` and Tier I reached (LH93): Courage kept whole; `ApplyStatus(_LH,"LIONHEART_WEAR_THE_HIDE",6.0,…)` (1 turn); the status `Boosts "Resistance(All,Resistant)"` | 1 turn | plain `Resistant` only (the `…ToMagical` flags crash) |
 | *Infinity* (I) | Created by Tier I (the mod's Aspect-card pattern, `ASPECT_AWAKENED_STRENGTH`); Shout, Bonus Action, 0 cost, `Cooldown "OncePerCombat"`; applies `LIONHEART_INFINITY` (2 turns), then both form blocks; the forms' removal of each other checks `LIONHEART_INFINITY` (§3); when it ends, `ARCANA_Lionheart_DrawingSteel` removes the form not entered last, every rank (`DB_ARCANA_Lionheart_LastForm`; the Maiden when none was entered after; L3.8, LH91) | 2 turns | the other Aspect cards (`Shout_Arcana_Created_Spell_Aspect_*`) |
 | *Many Heads* (II) | `PROC_ARCANA_Aspect_OnTier(_LH,"STRENGTH",2)` → a second Villain row by the same rule; each head lives on its own; the gain cap of §2 applies | two Villains | the Common hook |
 | *The Twelfth Labour* (III) | Osiris keeps `LIONHEART_TWELFTH_LABOUR` on the Lionheart while Tier III is reached, a Villain stands and it hasn't fired this combat; the status `Boosts "DownedStatus(LIONHEART_TWELFTH_LABOUR_DOWNED,5)"`; the DOWNED status `OnApplyFunctors "RemoveStatus(LIONHEART_TWELFTH_LABOUR);RegainHitPoints(MaxHP);ApplyStatus(LIONHEART_COURAGE_FILL_TECH,100,0)"` | HP and Courage to the maximum; once per combat | `RELENTLESS_ENDURANCE` / `_DOWNED` (`RegainHitPoints(1,Guaranteed)`) — full heal value is **P15** |
@@ -371,6 +372,9 @@ design goes to the Owner (OR-1).
 | P16 | *Lion's Judgement* rolls with Advantage | A 1-turn self status `Advantage(AttackRoll)` applied in `SpellProperties` before the roll | L11.1 |
 | P17 | Every paid *Rend* counts 2 towards the Awakening: the cards' `LIONHEART_COURAGE_SPEND_2_TECH` reaches `PROC_ARCANA_Lionheart_Courage_Count` and the *Awakening Progress* countdown drops by 2 (ARC-0040 F6: Tier I did not wake in the playtest) | A debug status per step of the chain, to find where it stops | L3.13 |
 | P18 | A Boost `ActionResource(Movement,9,0)` applied in the middle of the turn raises the movement left this turn (ARC-0041 G1) | `ActionResourceMultiplier(Movement,200,0)`, as the vanilla Dash | L1.35 |
+| P19 | `UseSpell(OBSERVER_SOURCE,…)` in an interrupt makes the observer (the Lionheart) cast at the source (the attacker) | `UseSpell(SWAP,…)` again (the attacked ally pushes) | L2.4 |
+| P20 | `SpellTypeIs(SpellType.Throw)` in a `DamageReduction` condition matches a thrown weapon's hit on the Lionheart | `not HasDamageEffectFlag(DamageFlags.Magical)`, vanilla Heavy Armour Master's | L4.2 |
+| P21 | `LIONHEART_SECOND_EDGE` applied by *Strangle the Lion*'s own `SpellProperties` survives that cast and offers the extra attack | apply `LIONHEART_SECOND_EDGE_Q` instead (the passive's queue) | L5.7 |
 
 ## Not in the Lionheart (removed from the game)
 

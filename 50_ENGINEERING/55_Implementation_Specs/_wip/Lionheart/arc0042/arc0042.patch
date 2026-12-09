@@ -1,0 +1,182 @@
+# ARC-0042 -- written by make_patch.pl from the live game and gen_lionheart.pl; apply with stats_add.pl
+
+# N1: the six Throw landings, from the generator (lost in the Toolkit save of 2026-12-08, fc15b06)
+@loca LH_LANDING_NAME Maiden's Throw
+@file Spell_Projectile
+@section Projectile_LIONHEART SPELLS
+
+new entry "Projectile_Arcana_Inner_Spell_RendThrow_Landing"
+type "SpellData"
+data "SpellType" "Projectile"
+data "Level" "1"
+data "SpellSchool" "Evocation"
+data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
+data "SpellSuccess" "DealDamage(StrengthModifier,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"
+data "SpellFail" "DealDamage((StrengthModifier)/2,Bludgeoning,Magical)"
+data "AreaRadius" "1.5"
+data "ExplodeRadius" "1.5"
+data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
+data "ProjectileCount" "1"
+data "Trajectories" "a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514"
+data "Icon" "Action_Shove"
+data "DisplayName" "{{LH_LANDING_NAME}}"
+data "CastTextEvent" "Cast"
+data "SpellAnimation" "73afb4e5-8cfe-4479-95cf-16889597fee3,,;7e67bfd0-2fc2-4d10-bed5-cfda9e660de5,,;eb054308-7fce-4b85-bf4c-7a0031fda7ac,,;0b0dc35b-4953-45c0-a9eb-8d3fef5e798a,,;6ec808e1-e128-44ef-9361-a713bf86de8f,,;b2e9c771-3497-444c-b360-23b4441985a1,,;f920a0a6-f257-4ce4-8d17-2dcaa7bb7bbb,,;,,;,,"
+data "SpellFlags" "IsHarmful;IsSpell"
+
+new entry "Projectile_Arcana_Inner_Spell_RendThrow_Landing_2"
+type "SpellData"
+data "SpellType" "Projectile"
+data "Level" "1"
+data "SpellSchool" "Evocation"
+data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
+data "SpellSuccess" "DealDamage(StrengthModifier*2,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"
+data "SpellFail" "DealDamage((StrengthModifier*2)/2,Bludgeoning,Magical)"
+data "AreaRadius" "1.5"
+data "ExplodeRadius" "1.5"
+data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
+data "ProjectileCount" "1"
+data "Trajectories" "a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514"
+data "Icon" "Action_Shove"
+data "DisplayName" "{{LH_LANDING_NAME}}"
+data "CastTextEvent" "Cast"
+data "SpellAnimation" "73afb4e5-8cfe-4479-95cf-16889597fee3,,;7e67bfd0-2fc2-4d10-bed5-cfda9e660de5,,;eb054308-7fce-4b85-bf4c-7a0031fda7ac,,;0b0dc35b-4953-45c0-a9eb-8d3fef5e798a,,;6ec808e1-e128-44ef-9361-a713bf86de8f,,;b2e9c771-3497-444c-b360-23b4441985a1,,;f920a0a6-f257-4ce4-8d17-2dcaa7bb7bbb,,;,,;,,"
+data "SpellFlags" "IsHarmful;IsSpell"
+
+new entry "Projectile_Arcana_Inner_Spell_RendThrow_Landing_3"
+type "SpellData"
+data "SpellType" "Projectile"
+data "Level" "1"
+data "SpellSchool" "Evocation"
+data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
+data "SpellSuccess" "DealDamage(StrengthModifier*3,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"
+data "SpellFail" "DealDamage((StrengthModifier*3)/2,Bludgeoning,Magical)"
+data "AreaRadius" "1.5"
+data "ExplodeRadius" "1.5"
+data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
+data "ProjectileCount" "1"
+data "Trajectories" "a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514"
+data "Icon" "Action_Shove"
+data "DisplayName" "{{LH_LANDING_NAME}}"
+data "CastTextEvent" "Cast"
+data "SpellAnimation" "73afb4e5-8cfe-4479-95cf-16889597fee3,,;7e67bfd0-2fc2-4d10-bed5-cfda9e660de5,,;eb054308-7fce-4b85-bf4c-7a0031fda7ac,,;0b0dc35b-4953-45c0-a9eb-8d3fef5e798a,,;6ec808e1-e128-44ef-9361-a713bf86de8f,,;b2e9c771-3497-444c-b360-23b4441985a1,,;f920a0a6-f257-4ce4-8d17-2dcaa7bb7bbb,,;,,;,,"
+data "SpellFlags" "IsHarmful;IsSpell"
+
+new entry "Projectile_Arcana_Inner_Spell_RendThrow_Landing_4"
+type "SpellData"
+data "SpellType" "Projectile"
+data "Level" "1"
+data "SpellSchool" "Evocation"
+data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
+data "SpellSuccess" "DealDamage(StrengthModifier*4,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"
+data "SpellFail" "DealDamage((StrengthModifier*4)/2,Bludgeoning,Magical)"
+data "AreaRadius" "1.5"
+data "ExplodeRadius" "1.5"
+data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
+data "ProjectileCount" "1"
+data "Trajectories" "a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514"
+data "Icon" "Action_Shove"
+data "DisplayName" "{{LH_LANDING_NAME}}"
+data "CastTextEvent" "Cast"
+data "SpellAnimation" "73afb4e5-8cfe-4479-95cf-16889597fee3,,;7e67bfd0-2fc2-4d10-bed5-cfda9e660de5,,;eb054308-7fce-4b85-bf4c-7a0031fda7ac,,;0b0dc35b-4953-45c0-a9eb-8d3fef5e798a,,;6ec808e1-e128-44ef-9361-a713bf86de8f,,;b2e9c771-3497-444c-b360-23b4441985a1,,;f920a0a6-f257-4ce4-8d17-2dcaa7bb7bbb,,;,,;,,"
+data "SpellFlags" "IsHarmful;IsSpell"
+
+new entry "Projectile_Arcana_Inner_Spell_RendThrow_Landing_5"
+type "SpellData"
+data "SpellType" "Projectile"
+data "Level" "1"
+data "SpellSchool" "Evocation"
+data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
+data "SpellSuccess" "DealDamage(StrengthModifier*5,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"
+data "SpellFail" "DealDamage((StrengthModifier*5)/2,Bludgeoning,Magical)"
+data "AreaRadius" "1.5"
+data "ExplodeRadius" "1.5"
+data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
+data "ProjectileCount" "1"
+data "Trajectories" "a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514"
+data "Icon" "Action_Shove"
+data "DisplayName" "{{LH_LANDING_NAME}}"
+data "CastTextEvent" "Cast"
+data "SpellAnimation" "73afb4e5-8cfe-4479-95cf-16889597fee3,,;7e67bfd0-2fc2-4d10-bed5-cfda9e660de5,,;eb054308-7fce-4b85-bf4c-7a0031fda7ac,,;0b0dc35b-4953-45c0-a9eb-8d3fef5e798a,,;6ec808e1-e128-44ef-9361-a713bf86de8f,,;b2e9c771-3497-444c-b360-23b4441985a1,,;f920a0a6-f257-4ce4-8d17-2dcaa7bb7bbb,,;,,;,,"
+data "SpellFlags" "IsHarmful;IsSpell"
+
+new entry "Projectile_Arcana_Inner_Spell_RendThrow_Landing_6"
+type "SpellData"
+data "SpellType" "Projectile"
+data "Level" "1"
+data "SpellSchool" "Evocation"
+data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
+data "SpellSuccess" "DealDamage(StrengthModifier*6,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"
+data "SpellFail" "DealDamage((StrengthModifier*6)/2,Bludgeoning,Magical)"
+data "AreaRadius" "1.5"
+data "ExplodeRadius" "1.5"
+data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
+data "ProjectileCount" "1"
+data "Trajectories" "a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514"
+data "Icon" "Action_Shove"
+data "DisplayName" "{{LH_LANDING_NAME}}"
+data "CastTextEvent" "Cast"
+data "SpellAnimation" "73afb4e5-8cfe-4479-95cf-16889597fee3,,;7e67bfd0-2fc2-4d10-bed5-cfda9e660de5,,;eb054308-7fce-4b85-bf4c-7a0031fda7ac,,;0b0dc35b-4953-45c0-a9eb-8d3fef5e798a,,;6ec808e1-e128-44ef-9361-a713bf86de8f,,;b2e9c771-3497-444c-b360-23b4441985a1,,;f920a0a6-f257-4ce4-8d17-2dcaa7bb7bbb,,;,,;,,"
+data "SpellFlags" "IsHarmful;IsSpell"
+
+# N1: Moonstone and its divider, as they were before the loss (94_Safety_Backups/ARC-0009_2026-12-07)
+@file Spell_Projectile
+@section -
+
+new entry "Projectile_WEAPON SPELLS"
+type "SpellData"
+data "SpellType" "Projectile"
+data "SpellAnimation" "414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;2f893fad-98eb-47cf-a524-dd4efd42bc2a,,;ca3147a8-2cf6-45a8-ac9a-1ce0fc11305f,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;4156d364-d2c0-4a01-908c-3552f78f434d,,;6f0a29b6-0ae8-4ebf-a1e4-8069c4a6ad16,,"
+
+new entry "Projectile_Arcana_Equip_Spell_Moonstone"
+type "SpellData"
+data "SpellType" "Projectile"
+data "SpellProperties" "RegainHitPoints(WisdomModifier*5);"
+data "TargetRadius" "9"
+data "TargetConditions" "not Self() and not Dead() and not HasStatus('MOONSTONE_HELPER') and Ally();"
+data "ProjectileCount" "2"
+data "Trajectories" "c63c4527-1bdf-4635-ad59-7d7e2f666fa3"
+data "Icon" "Spell_Evocation_GuidingBolt"
+data "DisplayName" "h053aa305g97acg595ag9055g24968a7118b2;2"
+data "SpellAnimation" "414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;2f893fad-98eb-47cf-a524-dd4efd42bc2a,,;ca3147a8-2cf6-45a8-ac9a-1ce0fc11305f,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;4156d364-d2c0-4a01-908c-3552f78f434d,,;6f0a29b6-0ae8-4ebf-a1e4-8069c4a6ad16,,"
+data "VerbalIntent" "Healing"
+data "HitAnimationType" "MagicalNonDamage"
+
+# N4: the Lionheart casts the push, not the attacked ally
+@file Interrupt
+@set Interrupt_Arcana_Inner_Reaction_TurnTheBlow Properties UseSpell(OBSERVER_SOURCE,Target_Arcana_Inner_Spell_TurnTheBlow,true,true,true)
+
+# N5: the Lion's reduction also covers throws; The Garland II leaves them out
+@file Status_BOOST
+@set LIONHEART_LION Boosts IF(HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(1d4);IF(IsWeaponAttack() or SpellTypeIs(SpellType.Throw)):DamageReduction(All,Flat,2)
+@set LIONHEART_LION_4 Boosts IF(HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(1d6);IF(IsWeaponAttack() or SpellTypeIs(SpellType.Throw)):DamageReduction(All,Flat,3)
+@set LIONHEART_LION_8 Boosts IF(HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(1d8);IF(IsWeaponAttack() or SpellTypeIs(SpellType.Throw)):DamageReduction(All,Flat,4)
+@loca hf59866ddg7622g81ebgec60g859a775f72a9 Steel drawn against the beast. Weapon hits against your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> deal an additional [1], and damage from weapon attacks and thrown objects is reduced by [2].
+@file Passive
+@set Arcana_Passive_TheGarland_II Boosts IF(HasStatus('LIONHEART_LION_4',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,3);IF(HasStatus('LIONHEART_LION_8',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,4)
+
+# N6: Maiden's Grip back to one entry, as the generator writes it
+@file Spell_Target
+@remove Target_Arcana_Drawn_Gen_ClawGrip_2
+@remove Target_Arcana_Drawn_Gen_ClawGrip_3
+@remove Target_Arcana_Drawn_Gen_ClawGrip_4
+@remove Target_Arcana_Drawn_Gen_ClawGrip_5
+@remove Target_Arcana_Drawn_Gen_ClawGrip_6
+@remove Target_Arcana_Created_Spell_ClawGrip_Grip_2
+@remove Target_Arcana_Created_Spell_ClawGrip_Grip_3
+@remove Target_Arcana_Created_Spell_ClawGrip_Grip_4
+@remove Target_Arcana_Created_Spell_ClawGrip_Grip_5
+@remove Target_Arcana_Created_Spell_ClawGrip_Grip_6
+@unset Target_Arcana_Created_Spell_ClawGrip_Grip Level
+@unset Target_Arcana_Created_Spell_ClawGrip_Grip TooltipDamageList
+@set Target_Arcana_Created_Spell_ClawGrip_Grip SpellSuccess IF(not ClassLevelHigherOrEqualThan(5,'Arcana',context.Source)):DealDamage(StrengthModifier,Bludgeoning,Magical);IF(ClassLevelHigherOrEqualThan(5,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(10,'Arcana',context.Source)):DealDamage(StrengthModifier*2,Bludgeoning,Magical);IF(ClassLevelHigherOrEqualThan(10,'Arcana',context.Source)):DealDamage(StrengthModifier*3,Bludgeoning,Magical);ApplyStatus(LIONHEART_GRIPPED,100,1)
+@loca hde5a3514g754fg2f60g5578g9bdcf3382d2f Seize a creature with your bare hands. It takes damage equal to your Strength modifier and is <LSTag Type="Status" Tooltip="LIONHEART_GRIPPED">Gripped</LSTag>, unable to move until its next turn.<br><br>The damage doubles at level 5 and triples at level 10.
+
+# N7: Strangle's minimum on the button and in the text; D1: Second Edge at once, free
+@file Spell_Target
+@set Target_Arcana_Drawn_Spell_StrangleTheLion RequirementConditions HasAnyStatus({'LIONHEART_COURAGE_2','LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)
+@set Target_Arcana_Drawn_Spell_StrangleTheLion SpellProperties ApplyStatus(RESTRAINED,100,2);DealDamage(2d8,Bludgeoning,Magical);IF(HasStatus('LIONHEART_COURAGE_2',context.Source)):ApplyStatus(LIONHEART_STRANGLE_2_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_3',context.Source)):ApplyStatus(LIONHEART_STRANGLE_3_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_4',context.Source)):ApplyStatus(LIONHEART_STRANGLE_4_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_5',context.Source)):ApplyStatus(LIONHEART_STRANGLE_5_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_6',context.Source)):ApplyStatus(LIONHEART_STRANGLE_6_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_7',context.Source)):ApplyStatus(LIONHEART_STRANGLE_7_TECH,100,0);ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_ALL_TECH,100,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION,100,-1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE_FREE_TECH,100,1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE,100,1)
+@set Target_Arcana_Drawn_Spell_StrangleTheLion_4 SpellProperties ApplyStatus(RESTRAINED,100,2);DealDamage(3d8,Bludgeoning,Magical);IF(HasStatus('LIONHEART_COURAGE_2',context.Source)):ApplyStatus(LIONHEART_STRANGLE_2_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_3',context.Source)):ApplyStatus(LIONHEART_STRANGLE_3_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_4',context.Source)):ApplyStatus(LIONHEART_STRANGLE_4_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_5',context.Source)):ApplyStatus(LIONHEART_STRANGLE_5_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_6',context.Source)):ApplyStatus(LIONHEART_STRANGLE_6_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_7',context.Source)):ApplyStatus(LIONHEART_STRANGLE_7_TECH,100,0);ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_ALL_TECH,100,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION,100,-1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE_FREE_TECH,100,1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE,100,1)
+@set Target_Arcana_Drawn_Spell_StrangleTheLion_5 SpellProperties ApplyStatus(RESTRAINED,100,2);DealDamage(4d8,Bludgeoning,Magical);IF(HasStatus('LIONHEART_COURAGE_2',context.Source)):ApplyStatus(LIONHEART_STRANGLE_2_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_3',context.Source)):ApplyStatus(LIONHEART_STRANGLE_3_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_4',context.Source)):ApplyStatus(LIONHEART_STRANGLE_4_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_5',context.Source)):ApplyStatus(LIONHEART_STRANGLE_5_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_6',context.Source)):ApplyStatus(LIONHEART_STRANGLE_6_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_7',context.Source)):ApplyStatus(LIONHEART_STRANGLE_7_TECH,100,0);ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_ALL_TECH,100,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION,100,-1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE_FREE_TECH,100,1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE,100,1)
+@set Target_Arcana_Drawn_Spell_StrangleTheLion_6 SpellProperties ApplyStatus(RESTRAINED,100,2);DealDamage(5d8,Bludgeoning,Magical);IF(HasStatus('LIONHEART_COURAGE_2',context.Source)):ApplyStatus(LIONHEART_STRANGLE_2_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_3',context.Source)):ApplyStatus(LIONHEART_STRANGLE_3_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_4',context.Source)):ApplyStatus(LIONHEART_STRANGLE_4_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_5',context.Source)):ApplyStatus(LIONHEART_STRANGLE_5_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_6',context.Source)):ApplyStatus(LIONHEART_STRANGLE_6_TECH,100,0);IF(HasStatus('LIONHEART_COURAGE_7',context.Source)):ApplyStatus(LIONHEART_STRANGLE_7_TECH,100,0);ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_ALL_TECH,100,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION,100,-1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE_FREE_TECH,100,1);ApplyStatus(SELF,LIONHEART_SECOND_EDGE,100,1)
+@loca hec38ce48gf51fgd8e3ge9bdg1bd2ec5bf0ae Seize your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> with bare hands. It is <LSTag Type="Status" Tooltip="RESTRAINED">Restrained</LSTag> with no <LSTag Tooltip="SavingThrow">Saving Throw</LSTag> and takes [1], plus 1d8 for each <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> you have.<br><br>Spends all your Courage and puts you in the <LSTag Type="Status" Tooltip="LIONHEART_LION">Lion</LSTag>, then you can make one more weapon attack at no cost.<br><br>Requires at least 2 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag>.

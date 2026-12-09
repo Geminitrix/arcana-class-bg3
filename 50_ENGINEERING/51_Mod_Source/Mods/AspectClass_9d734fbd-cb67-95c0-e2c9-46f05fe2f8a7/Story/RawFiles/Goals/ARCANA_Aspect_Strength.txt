@@ -15,17 +15,19 @@ KBSECTION
 // DBs:
 //   DB_ARCANA_Lionheart_LabourDone(Lionheart)   The Twelfth Labour fired this fight; deleted by the reset
 //   DB_ARCANA_Lionheart_HideWorn(Lionheart)   Wear the Hide at a Villain's death; read and deleted by
-//                                           ARCANA_Lionheart_Courage.txt, which this goal runs before on Died
+//                                           ARCANA_Lionheart_Courage.txt when the Villain is replaced
 // Reads: DB_ARCANA_AspectReached (ARCANA_Aspect_Common.txt), DB_ARCANA_Lionheart_Villain
 // (ARCANA_Lionheart_StandBeforeTheBeast.txt). Calls PROC_ARCANA_Lionheart_PickVillain. Hooks: PROC_ARCANA_Aspect_OnTier,
-// PROC_ARCANA_Lionheart_VillainChanged, PROC_ARCANA_Aspect_Reset.
+// PROC_ARCANA_Lionheart_VillainFalling, PROC_ARCANA_Lionheart_VillainChanged, PROC_ARCANA_Aspect_Reset.
 
 //REGION Tier I - Wear the Hide
 // DB_ARCANA_AspectReached keeps no Aspect: the tier passive tells the Lionheart's Tier I from another subclass's.
-IF
-Died((CHARACTER)_V)
+// Answers StandBeforeTheBeast's call made before the Villain is unmarked and replaced, so HideWorn is set before the
+// halving reads it (two Died rules in two goals run in no set order).
+PROC
+PROC_ARCANA_Lionheart_VillainFalling((CHARACTER)_LH, (CHARACTER)_V, (STRING)_Cause)
 AND
-DB_ARCANA_Lionheart_Villain(_LH, _V)
+_Cause == "DIED"
 AND
 DB_ARCANA_AspectReached(_LH, 1)
 AND

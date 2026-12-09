@@ -1250,7 +1250,7 @@
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(3)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="IF(HasStatus('LIONHEART_LION_4',context.Source) and not IsWeaponAttack()):DamageReduction(All,Flat,3);IF(HasStatus('LIONHEART_LION_8',context.Source) and not IsWeaponAttack()):DamageReduction(All,Flat,4)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="IF(HasStatus('LIONHEART_LION_4',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,3);IF(HasStatus('LIONHEART_LION_8',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,4)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">

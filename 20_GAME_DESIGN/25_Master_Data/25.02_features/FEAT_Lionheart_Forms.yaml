@@ -7,7 +7,7 @@ balance_report: "22.05/2026-12-07_ARC-0009_Lionheart_Balance.md"
 game_ids: []
 values:
   lion_damage:        { value: 1d4, unit: damage, type: "the weapon's", by_level: { 1: 1d4, 4: 1d6, 8: 1d8 }, note: "each weapon hit of the Lionheart on a Villain, while in the Lion" }
-  lion_reduction:     { value: 2, unit: points, by_level: { 1: 2, 4: 3, 8: 4 }, note: "damage from weapon attacks, while in the Lion; spells too from The Garland II (level 7)" }
+  lion_reduction:     { value: 2, unit: points, by_level: { 1: 2, 4: 3, 8: 4 }, note: "damage from weapon attacks and throws (LH93), while in the Lion; spells too from The Garland II (level 7)" }
   maiden_penalty:     { value: 1d4, unit: penalty, by_level: { 1: 1d4, 4: 1d6, 8: 1d8 }, note: "on a Villain's attack rolls (weapon and spell) against any creature without the Lionheart's form status, while in the Maiden; -1d8 has no vanilla example: test" }
   maiden_ac_unarmoured: { value: "10 + Dexterity + Strength", note: "ACOverrideFormula(10,true,Dexterity,Strength), no cap, while in the Maiden" }
   maiden_ac_light_armour: { value: 1, unit: bonus, by_level: { 1: 1, 4: 1, 8: 2 }, note: "flat AC in light armour while in the Maiden; matches the unarmoured AC of STR 17 / 18 / 20" }

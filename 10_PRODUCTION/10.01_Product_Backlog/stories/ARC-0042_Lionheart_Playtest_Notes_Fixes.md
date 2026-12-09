@@ -4,14 +4,14 @@ title: "Lionheart: the playtest notes of 2026-12-09 (Throw landing lost, Wear th
 type: bug
 epic: EPIC_Rework_Subclasses
 subclass: lionheart
-status: ready
+status: in_qa
 owner: Mod Engineer
 implementation: claude
 priority: must
 value: 4
 effort: 2
 inputs: [61.02/Lionheart/QA_ARC-0009.md (results and notes of 2026-12-09), the game files and Story (read 2026-12-09), git history of 51_Mod_Source (3121ae5, fc15b06), 94_Safety_Backups/ARC-0009_2026-12-07, vanilla CommonConditions.khn and HeavyArmorMaster (bg3.norbyte.dev)]
-outputs: [game files (Stats, Story, loca), 80/82_Automation/stats/gen_lionheart.pl, 21.04/Lionheart/DECISIONS.md, 55/SPEC_ARC-0009.md, 61.02/Lionheart/QA_ARC-0009.md]
+outputs: [game files (Stats, Story, loca), 80/82_Automation/stats/gen_lionheart.pl, 80/82_Automation/stats/cmp_gen.pl, 55/_wip/Lionheart/arc0042/, 21.04/Lionheart/DECISIONS.md, 55/SPEC_ARC-0009.md, 61.02/Lionheart/QA_ARC-0009.md]
 blocked_by: []
 sprint: S01
 created: 2026-12-09
@@ -107,11 +107,33 @@ decision written down, or a test step that says what to do.
 - [ ] L2.4: the Lionheart is the one who pushes (or plan B written down).
 - [ ] L4.2: the Lion reduces a thrown weapon's hit too.
 - [ ] L5.4, L5.7, L5.10 pass with the new texts; Moonstone heals again.
-- [ ] `check_cards`, `check_castable`, `check_enums`, `check_osiris` OK; Toolkit counts: Projectile +7, Target −10.
-- [ ] Docs propagated; `check_propagation` OK.
+- [x] `check_cards`, `check_castable`, `check_enums`, `check_osiris` OK; Toolkit counts: Projectile +8 (the divider counts), Target −10.
+- [x] Docs propagated; `check_propagation` OK.
 
 ## Log
 
 - 2026-12-09 — Created (Owner: "resolve the notes on the tests, passed and failed; create a ticket for me to approve").
   Test Guides synced: QA_ARC-0009 72 done, 4 failed (L1.42, L3.2, L3.3, L5.7), 49 left. Causes found (N1–N8); N1 traced
   in git (3121ae5 → fc15b06) and N5 against vanilla `CommonConditions.khn`. Waiting for `[fechado] ARC-0042` and D1–D3.
+- 2026-12-09 — Built (Owner: `[fechado] ARC-0042, B`; D2 = 2 and D3 kept, as proposed; decision LH93).
+  - Stats: `55/_wip/Lionheart/arc0042/make_patch.pl` builds the patch from the live entries and `gen_lionheart.pl`'s
+    output, and stops on an unexpected value. Applied with `stats_add.pl`, then `sort_stats.pl`.
+    - 8 new: the six Landings (with the Splinter explosion's `Trajectories`), the `WEAPON SPELLS` divider and Moonstone.
+    - 10 removed: the Grip variants.
+    - 13 fields set, 2 removed (Grip's `Level`, `TooltipDamageList`); 3 texts (Lion, Grip, Strangle).
+    - Counts on both sides: Projectile 49 → 57, Target 384 → 374, Status_BOOST, Passive and Interrupt unchanged.
+    - No repeated field; the Toolkit's Projectile table ends with `…Landing_6`, `WEAPON SPELLS` and Moonstone.
+  - Story: `PROC_ARCANA_Lionheart_VillainFalling` called by `PROC_ARCANA_Lionheart_Lose` before the unmark; the
+    Strength goal's `Died` rule became that hook. `check_osiris`: 0 errors in the two goals (one older comment error in
+    `ARCANA_Lionheart_DrawingSteel.txt`, ARC-0040, left out of this ticket's scope).
+  - Checks: `check_cards` OK; `check_castable` flags only Moonstone and its divider (Moonstone is spawned by its
+    passive, never cast; as before the loss); `check_enums` 3135 values valid.
+  - `cmp_gen.pl` moved from the scratchpad into `82_Automation/stats/`: a missing entry fails. Today: 0 missing.
+    There are 16 differences, all Toolkit edits that predate this ticket (Shelter's negative `Force`, the Throw's
+    `OriginToTarget`, Pounce's animation and text, `AnimationIntentType` on Pounce and Roar).
+  - Docs: DECISIONS LH93, DESIGN §6.5 and the Defence row, SPEC (hook order, Turn the Blow, Strangle, Wear the Hide,
+    P19–P21), 23.02 `SPL_StrangleTheLion`, 25.01/25.02, 05.02.
+  - QA: replay notes on L1.42, L2.4, L3.2, L3.3, L4.2, L5.4, L5.7, L5.10, answer on L5.8 (page and file); steps fixed
+    in L3.2, L4.2, L5.4, L5.7, L5.10.
+  - Status `in_qa`: the Owner reloads the Toolkit, checks the Projectile table before any save, compiles the Story,
+    then replays.

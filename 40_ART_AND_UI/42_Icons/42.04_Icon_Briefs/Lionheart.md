@@ -2,7 +2,7 @@
 id: 42.04/Lionheart
 owner: Icon Artist
 source: 21.04/Lionheart/DESIGN.md §2, §6–§8, §11; 31.02/Lionheart.md
-reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77 (level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change; 2026-12-09 ARC-0040 — LH88: the Awakening uses the standard Action_Mag_SpellSlotRestoration icons in the game; tier names in the Awakening row; 2026-12-09 ARC-0041 — LH92 (every side enters its form; Shelter's movement is a status) checked, no change
+reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08); 2026-12-07 ARC-0009 — LH77 (level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change; 2026-12-09 ARC-0040 — LH88: the Awakening uses the standard Action_Mag_SpellSlotRestoration icons in the game; tier names in the Awakening row; 2026-12-09 ARC-0041 — LH92 (every side enters its form; Shelter's movement is a status) checked, no change; 2026-12-09 ARC-0042 — LH93 (Strangle grants Second Edge at once, the Lion reduces throws, Turn the Blow cast by the Lionheart, Grip one entry, Wear the Hide on a hook) checked, no change
 ---
 
 # 42.04 · Icon briefs — The Lionheart

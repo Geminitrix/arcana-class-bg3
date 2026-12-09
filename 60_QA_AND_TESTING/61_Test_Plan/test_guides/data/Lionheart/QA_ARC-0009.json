@@ -353,7 +353,7 @@
                "fails" : "the second goblin is untouched.",
                "id" : "L1.42",
                "planb" : "SPEC P10 (the landing rule goes to the Owner).",
-               "rule" : "LH80, throw_landing · SPEC P10",
+               "rule" : "LH80, throw_landing · SPEC P10 (the landing spells restored, ARC-0042)",
                "steps" : "Throw a goblin toward a second goblin standing about 4.5 m behind it, until the throw lands on or next to it.",
                "title" : "A thrown enemy landing on another knocks it Prone on a failed save"
             },
@@ -407,10 +407,10 @@
                "title" : "*Unbowed* doesn't apply in the Maiden"
             },
             {
-               "expected" : "after its attack resolves, the enemy is pushed 1.5 m.",
-               "fails" : "no reaction offered, or no push.",
+               "expected" : "after its attack resolves, the Lionheart pushes the enemy 1.5 m (the Lionheart casts it, not the ally).",
+               "fails" : "no reaction offered, no push, or the ally does the push.",
                "id" : "L2.4",
-               "rule" : "LH §7.3, turn_the_blow_shove 1.5 m",
+               "rule" : "LH §7.3, turn_the_blow_shove 1.5 m, LH93 · SPEC P19",
                "steps" : "In the Maiden, stand next to an enemy that attacks the ally; take the reaction.",
                "title" : "*Turn the Blow*: an enemy next to you that attacks an ally is shoved 1.5 m"
             },
@@ -450,8 +450,8 @@
                "expected" : "Courage stays 3 with the new Villain.",
                "fails" : "Courage halves.",
                "id" : "L3.2",
-               "rule" : "LH §8.2",
-               "steps" : "At Tier I with Courage 3, kill the Villain.",
+               "rule" : "LH §8.2, LH93",
+               "steps" : "At Tier I (the Tier I card *Infinity* came) with Courage 3, kill the Villain with an attack that spends no Courage: *Lion's Claw* or a plain weapon attack (*Lion's Rend* pays 2).",
                "title" : "*Wear the Hide*: at Tier I a dead Villain doesn't halve Courage"
             },
             {
@@ -559,12 +559,12 @@
                "title" : "The Lion's bonus on the Villain is 1d6"
             },
             {
-               "expected" : "reduced by 3.",
-               "fails" : "by 2.",
+               "expected" : "both reduced by 3.",
+               "fails" : "by 2, or the throw isn't reduced.",
                "id" : "L4.2",
-               "rule" : "lion_reduction 4: 3",
-               "steps" : "In the Lion, take a weapon hit.",
-               "title" : "The Lion reduces weapon hits by 3"
+               "rule" : "lion_reduction 4: 3, LH93 · SPEC P20",
+               "steps" : "In the Lion, take a weapon hit, then a hit from a thrown weapon or object.",
+               "title" : "The Lion reduces weapon and thrown hits by 3"
             },
             {
                "expected" : "−1d6.",
@@ -616,11 +616,11 @@
                "title" : "*Second Edge* not used spends nothing"
             },
             {
-               "expected" : "not castable.",
+               "expected" : "not castable: the button is greyed out, and the description says it needs at least 2 Courage.",
                "fails" : "it casts.",
                "id" : "L5.4",
-               "rule" : "LH §6.5, strangle_minimum 2",
-               "steps" : "At Courage 1, try *Strangle the Lion* on the Villain.",
+               "rule" : "LH §6.5, strangle_minimum 2, LH93",
+               "steps" : "At Courage 1, try *Strangle the Lion* on the Villain; read its description.",
                "title" : "*Strangle the Lion* can't be cast with 1 Courage"
             },
             {
@@ -641,12 +641,12 @@
                "title" : "*Strangle the Lion* spends all Courage"
             },
             {
-               "expected" : "the extra attack is offered at Courage 0 and spends nothing; the Lionheart is in the Lion.",
-               "fails" : "not offered, or Courage goes negative / something is spent.",
+               "expected" : "a weapon attack is offered without spending an Action; making it spends no Courage (still 0); the Lionheart is in the Lion.",
+               "fails" : "no attack offered, it costs an Action, or something is spent.",
                "id" : "L5.7",
-               "rule" : "LH §6.5",
-               "steps" : "After L5.5, in the same turn, take a second Action (Haste, or an Action Surge from a Fighter level) and attack with a weapon.",
-               "title" : "After *Strangle the Lion*, *Second Edge* costs nothing that turn"
+               "rule" : "LH §6.5, LH93 · SPEC P21",
+               "steps" : "Cast *Strangle the Lion* on the Villain (as in L5.5); then look at the weapon attacks.",
+               "title" : "After *Strangle the Lion*, *Second Edge* comes at once and costs nothing"
             },
             {
                "expected" : "not castable a second time in the fight.",
@@ -665,11 +665,11 @@
                "title" : "*Strangle the Lion* targets only the Villain"
             },
             {
-               "expected" : "4 Bludgeoning (with +2).",
+               "expected" : "4 Bludgeoning (with +2); the description says the damage doubles at level 5 and triples at level 10, and the tooltip shows no damage number.",
                "fails" : "2.",
                "id" : "L5.10",
-               "rule" : "LH79, grip_damage 5: ×2",
-               "steps" : "*Maiden's Grip* until a failure.",
+               "rule" : "LH79, grip_damage 5: ×2, LH93",
+               "steps" : "*Maiden's Grip* until a failure; read its tooltip.",
                "title" : "*Maiden's Grip* deals twice the Strength modifier from level 5"
             }
          ]

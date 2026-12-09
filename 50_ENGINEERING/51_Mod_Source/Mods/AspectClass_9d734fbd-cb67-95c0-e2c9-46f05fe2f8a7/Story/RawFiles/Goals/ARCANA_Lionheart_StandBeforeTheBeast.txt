@@ -26,7 +26,8 @@ KBSECTION
 // Reads: DB_ARCANA_Aspect_InCombat (ARCANA_Aspect_Common.txt).
 // Defines PROC_ARCANA_Lionheart_PickVillain(Lionheart) (adds a Villain; Many Heads) and
 // PROC_ARCANA_Lionheart_SetVillain(Lionheart, Enemy) (makes an enemy the Villain, replacing the head with the lower
-// maximum HP; The Ordeal). Calls PROC_ARCANA_Lionheart_VillainChanged. Hooks: PROC_ARCANA_Aspect_Reset.
+// maximum HP; The Ordeal). Calls PROC_ARCANA_Lionheart_VillainChanged, and PROC_ARCANA_Lionheart_VillainFalling(Lionheart,
+// Villain, Cause) on a loss while the Villain is still marked (Wear the Hide answers it). Hooks: PROC_ARCANA_Aspect_Reset.
 
 //REGION Mark and unmark
 PROC
@@ -172,6 +173,7 @@ PROC_ARCANA_Lionheart_Lose((CHARACTER)_LH, (CHARACTER)_V, (STRING)_Cause)
 AND
 DB_ARCANA_Lionheart_Villain(_LH, _V)
 THEN
+PROC_ARCANA_Lionheart_VillainFalling(_LH, _V, _Cause);
 PROC_ARCANA_Lionheart_Unmark(_LH, _V);
 DB_ARCANA_Lionheart_Replacing(_LH, _V, _Cause);
 PROC_ARCANA_Lionheart_PickVillain(_LH);

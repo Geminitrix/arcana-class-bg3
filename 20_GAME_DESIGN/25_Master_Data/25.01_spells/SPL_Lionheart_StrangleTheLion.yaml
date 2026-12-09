@@ -9,4 +9,4 @@ values:
   card_level:  { value: 3, note: "Action; the Villain only; once per combat; needs at least 2 Courage and spends all" }
   restrained:  { value: 2, unit: turns, note: "no saving throw (Owner, 2026-12-07)" }
   damage:      { value: "2d8 + 1d8 per Courage spent", unit: damage, type: Bludgeoning, note: "no attack roll, no save; +1d8 per slot level above 3; per-Courage steps from the generator" }
-  second_edge: { value: 0, unit: points, note: "Second Edge costs no Courage for the rest of this turn" }
+  second_edge: { value: 0, unit: points, note: "Second Edge at once, with no Action and no Courage (LH93)" }

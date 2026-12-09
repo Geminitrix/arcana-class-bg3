@@ -2,10 +2,9 @@
 
 *Generated 2026-12-09 by `82_Automation/update_board.pl` — do not edit.*
 
-## To Do (2)
+## To Do (1)
 
 - **ARC-0017** "Resonant refining build — R49–R68 in the game"
-- **ARC-0042** "Lionheart: the playtest notes of 2026-12-09 (Throw landing lost, Wear the Hide, Turn the Blow, Lion vs throws, Grip, Strangle)"
 
 ## In Progress (0)
 
@@ -17,11 +16,12 @@
 ## Spec Ready (0)
 
 
-## In QA (3)
+## In QA (4)
 
 - **ARC-0030** "Osiris goals: one standard for comments and regions, and preventive fixes"
 - **ARC-0040** "Lionheart fixes: the first playtest (levels 1-3), lower Rend and Pounce damage, Awakening on the Windborn model"
 - **ARC-0041** "Lionheart fixes: Maiden's Shelter gives no movement, Lion's Pounce doesn't enter the Lion"
+- **ARC-0042** "Lionheart: the playtest notes of 2026-12-09 (Throw landing lost, Wear the Hide, Turn the Blow, Lion vs throws, Grip, Strangle)"
 
 ## Done (8)
 

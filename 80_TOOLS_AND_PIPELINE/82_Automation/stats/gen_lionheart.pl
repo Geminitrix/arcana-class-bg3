@@ -116,7 +116,7 @@ for my $t (qw(GAIN SPEND_1 SPEND_2 SPEND_3 SPEND_5 SPEND_ALL FILL)) {
 }
 # 3 · the forms: three ranks each (levels 1 / 4 / 8), one StackId per form; each removes the other unless Infinity
 my @DIE = qw(1d4 1d6 1d8); my @RED = (2, 3, 4); my @LAC = (1, 1, 2);
-my $ld = L(LH_LION_DESC => "Steel drawn against the beast. Weapon hits against your $T_VILLAIN deal an additional [1], and damage from weapon attacks is reduced by [2].");
+my $ld = L(LH_LION_DESC => "Steel drawn against the beast. Weapon hits against your $T_VILLAIN deal an additional [1], and damage from weapon attacks and thrown objects is reduced by [2].");
 my $md = L(LH_MAIDEN_DESC => 'Hands open, the beast held at bay. Without armour, your ' . rule('ArmourClass', 'Armour Class') . ' is 10 + your Dexterity modifier + your Strength modifier; in armour it increases by [1].<br><br>' . "Your $T_VILLAIN has a [2] penalty to " . rule('AttackRoll', 'Attack Rolls') . ' against anyone but you.');
 my $ln = L(LH_LION_NAME => 'Lion'); my $mn = L(LH_MAIDEN_NAME => 'Maiden');
 my $not_inf = "IF(not HasStatus('LIONHEART_INFINITY')):";
@@ -124,7 +124,8 @@ for my $r (0 .. 2) {
     add($P, entry($LION[$r], 'StatusData', StatusType => 'BOOST', DisplayName => $ln, Description => $ld,
         DescriptionParams => "$DIE[$r];$RED[$r]", Icon => 'Action_Barbarian_Rage',
         StackId => 'LIONHEART_LION', StackType => 'Overwrite', StackPriority => $r + 1,
-        Boosts => "IF(HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage($DIE[$r]);IF(IsWeaponAttack()):DamageReduction(All,Flat,$RED[$r])",
+        Boosts => "IF(HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage($DIE[$r]);IF(IsWeaponAttack() or SpellTypeIs(SpellType.Throw)):DamageReduction(All,Flat,$RED[$r])",
+        # ARC-0042 N5: a throw is a RangedUnarmedAttack with SpellType Throw (vanilla IsThrowAttackRoll), not a weapon attack
         OnApplyFunctors => "IF(HasPassive('Arcana_Passive_TheGarland_I')):ApplyStatus(LIONHEART_UNBOWED,100,-1);" . join(';', map { "${not_inf}RemoveStatus($_)" } @MAIDEN),
         # ARC-0040 F4: a rank change keeps a Lion on, so Unbowed stays; Infinity or the fight ending takes it
         OnRemoveFunctors => 'IF(not HasAnyStatus({' . join(',', map { "'$_'" } @LION) . '})):RemoveStatus(LIONHEART_UNBOWED)',
@@ -190,8 +191,10 @@ add($P, entry('Interrupt_Arcana_Inner_Reaction_TurnTheBlow', 'InterruptData',
     DescriptionParams => 'Distance(1.5)', Icon => 'Action_Shove',
     InterruptContext => 'OnPostRoll', InterruptContextScope => 'Nearby', Container => 'YesNoDecision',
     Conditions => 'IsAbleToReact(context.Observer) and Enemy(context.Source,context.Observer) and HasInterruptedAttack() and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not DistanceToEntityGreaterThan(1.5, context.ObserverPosition, context.Source) and ' . anyof(\@MAIDEN, 'context.Observer') . ' and not AnyEntityIsItem()',
-    # ARC-0040 F5: a Force on OBSERVER_SOURCE did not push (L2.4); the vanilla Riposte casts a spell at SWAP
-    Properties => 'UseSpell(SWAP,Target_Arcana_Inner_Spell_TurnTheBlow,true,true,true)',
+    # ARC-0040 F5: a Force on OBSERVER_SOURCE did not push (L2.4), so the interrupt casts a spell. ARC-0042 N4: with
+    # SWAP (vanilla Riposte, where the defender reacts) the attacked ally cast it; OBSERVER_SOURCE = the Lionheart
+    # casts at the attacker (probe P19; plan B: SWAP)
+    Properties => 'UseSpell(OBSERVER_SOURCE,Target_Arcana_Inner_Spell_TurnTheBlow,true,true,true)',
     Cost => 'ReactionActionPoint:1', InterruptDefaultValue => 'Ask;Enabled'));
 file($P, 'Spell_Target', 'Target_LIONHEART SPELLS');
 add($P, entry('Target_Arcana_Inner_Spell_TurnTheBlow', 'SpellData', SpellType => 'Target', Level => 0, SpellSchool => 'Evocation',
@@ -236,8 +239,10 @@ add($P, entry('Target_Arcana_Created_Spell_ClawGrip_Grip', 'SpellData', SpellTyp
     SpellProperties => $ENTER_MAIDEN,
     Icon => 'Spell_Enchantment_HoldPerson', DisplayName => L(LH_GRIP_NAME => "Maiden's Grip"),
     Description => L(LH_GRIP_DESC => 'Seize a creature with your bare hands. It takes damage equal to your Strength modifier and is ' . tag('LIONHEART_GRIPPED', 'Gripped') . ', unable to move until its next turn.<br><br>The damage doubles at level 5 and triples at level 10.'),
-    TooltipDamageList => 'DealDamage(StrengthModifier,Bludgeoning)', TooltipAttackSave => 'Strength',
-    TooltipStatusApply => 'ApplyStatus(LIONHEART_GRIPPED,100,1)', SpellFlags => 'IsSpell;IsMelee;IsHarmful'));
+    # ARC-0042 N6: no TooltipDamageList (it can't follow the level; the description says it); bare hands (Owner's edit)
+    TooltipAttackSave => 'Strength',
+    TooltipStatusApply => 'ApplyStatus(LIONHEART_GRIPPED,100,1)', SpellFlags => 'IsSpell;IsMelee;IsHarmful',
+    Sheathing => 'Sheathed'));
 file($P, 'Status_BOOST', 'LIONHEART STATUS');
 add($P, entry('LIONHEART_GRIPPED', 'StatusData', StatusType => 'BOOST',
     DisplayName => L(LH_GRIPPED_NAME => 'Gripped'), Description => L(LH_GRIPPED_DESC => 'Held fast in the Lionheart\'s hands. Can\'t move.'),
@@ -336,7 +341,10 @@ for my $s (1 .. 6) {
         SpellFail => "DealDamage(($k)/2,Bludgeoning,Magical)",
         AreaRadius => '1.5', ExplodeRadius => '1.5',
         TargetConditions => "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)",
-        ProjectileCount => 1, Icon => 'Action_Shove', DisplayName => $land_n,
+        ProjectileCount => 1,
+        # ARC-0042 N1: the Splinter explosion's trajectories (a projectile without them is the one field it lacked)
+        Trajectories => 'a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514',
+        Icon => 'Action_Shove', DisplayName => $land_n,
         CastTextEvent => 'Cast', SpellAnimation => $ANIM{bolt}, SpellFlags => 'IsHarmful;IsSpell'));
 }
 own($P, @lorder[$loca_mark .. $#lorder]);
@@ -381,9 +389,10 @@ file($P, 'Spell_Target', 'Target_LIONHEART SPELLS');
 add($P, entry('Target_Arcana_Drawn_Spell_StrangleTheLion', 'SpellData', SpellType => 'Target', Level => 3, SpellSchool => 'Evocation',
     TargetRadius => '1.5', Cooldown => 'OncePerCombat',
     TargetConditions => "HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and " . has(2) . " and $MARK",
+    RequirementConditions => has(2),   # ARC-0042 N7: the button greys out below 2 Courage
     SpellProperties => strangle('2d8'),
     Icon => 'Spell_Enchantment_HoldMonster', DisplayName => L(LH_STRANGLE_NAME => 'Strangle the Lion'),
-    Description => L(LH_STRANGLE_DESC => "Seize your $T_VILLAIN with bare hands. It is " . tag('RESTRAINED', 'Restrained') . " with no " . rule('SavingThrow', 'Saving Throw') . " and takes [1], plus 1d8 for each $T_COURAGE you have.<br><br>Spends all your Courage and puts you in the $T_LION; Second Edge costs no Courage this turn."),
+    Description => L(LH_STRANGLE_DESC => "Seize your $T_VILLAIN with bare hands. It is " . tag('RESTRAINED', 'Restrained') . " with no " . rule('SavingThrow', 'Saving Throw') . " and takes [1], plus 1d8 for each $T_COURAGE you have.<br><br>Spends all your Courage and puts you in the $T_LION, then you can make one more weapon attack at no cost.<br><br>Requires at least 2 $T_COURAGE."),
     DescriptionParams => 'DealDamage(2d8,Bludgeoning)', TooltipDamageList => 'DealDamage(2d8,Bludgeoning)',
     TooltipStatusApply => 'ApplyStatus(RESTRAINED,100,2)', CastTextEvent => 'Cast', CycleConditions => 'Enemy() and not Dead()',
     UseCosts => 'ActionPoint:1;SpellSlotsGroup:1:1:3', SpellAnimation => $ANIM{shove}, SpellStyleGroup => 'Class',
@@ -438,7 +447,7 @@ add($P, entry('Arcana_Passive_TheGarland_II', 'PassiveData',
     DisplayName => L(LH_GARLAND2_NAME => 'The Garland II'),
     Description => L(LH_GARLAND2_DESC => "In the $T_LION, damage from spells and other attacks is reduced as much as weapon damage. In the $T_MAIDEN, allies within [1] gain +1 " . rule('ArmourClass', 'Armour Class') . ".<br><br>You can hold up to 5 $T_COURAGE."),
     DescriptionParams => 'Distance(3)', Icon => 'Spell_Abjuration_ShieldOfFaith', Properties => 'Highlighted',
-    Boosts => "IF(HasStatus('LIONHEART_LION_4',context.Source) and not IsWeaponAttack()):DamageReduction(All,Flat,3);IF(HasStatus('LIONHEART_LION_8',context.Source) and not IsWeaponAttack()):DamageReduction(All,Flat,4)",
+    Boosts => "IF(HasStatus('LIONHEART_LION_4',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,3);IF(HasStatus('LIONHEART_LION_8',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,4)",
     StatusGroups => 'SG_RemoveOnRespec'));
 file($P, 'Status_BOOST', 'LIONHEART STATUS');
 my $gn = L(LH_GARLAND_NAME => 'The Garland');
@@ -511,7 +520,10 @@ own($P, @lorder[$loca_mark .. $#lorder]);
 sub strangle { my $d = shift;
     join ';', 'ApplyStatus(RESTRAINED,100,2)', "DealDamage($d,Bludgeoning,Magical)",
         (map { "IF(HasStatus('LIONHEART_COURAGE_$_',context.Source)):ApplyStatus(LIONHEART_STRANGLE_${_}_TECH,100,0)" } 2 .. 7),
-        'ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_ALL_TECH,100,0)', $ENTER_LION, 'ApplyStatus(SELF,LIONHEART_SECOND_EDGE_FREE_TECH,100,1)' }
+        'ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_ALL_TECH,100,0)', $ENTER_LION, 'ApplyStatus(SELF,LIONHEART_SECOND_EDGE_FREE_TECH,100,1)',
+        # ARC-0042 D1: Strangle takes the Action, so Second Edge never followed it; it now grants the extra attack at
+        # once, free (the FREE status keeps its Courage) -- probe P21, plan B: LIONHEART_SECOND_EDGE_Q
+        'ApplyStatus(SELF,LIONHEART_SECOND_EDGE,100,1)' }
 sub roar_success { my $s = shift; 'DealDamage(2d4,Thunder,Magical);ApplyStatus(FRIGHTENED,100,' . (2 + $s - 3) . ')' }
 sub seal_success { my $s = shift; "DealDamage(StrengthModifier*$s,Bludgeoning,Magical);ApplyStatus(LIONHEART_SEALED,100," . (2 + $s - 3) . ')' }
 sub fang_success { my $d = shift;

@@ -12,7 +12,7 @@
 @loca LH_COURAGE_6_NAME Courage (6)
 @loca LH_COURAGE_7_NAME Courage (7)
 @loca LH_COURAGE_TECH_NAME Courage
-@loca LH_LION_DESC Steel drawn against the beast. Weapon hits against your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> deal an additional [1], and damage from weapon attacks is reduced by [2].
+@loca LH_LION_DESC Steel drawn against the beast. Weapon hits against your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> deal an additional [1], and damage from weapon attacks and thrown objects is reduced by [2].
 @loca LH_MAIDEN_DESC Hands open, the beast held at bay. Without armour, your <LSTag Tooltip="ArmourClass">Armour Class</LSTag> is 10 + your Dexterity modifier + your Strength modifier; in armour it increases by [1].<br><br>Your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> has a [2] penalty to <LSTag Tooltip="AttackRoll">Attack Rolls</LSTag> against anyone but you.
 @loca LH_LION_NAME Lion
 @loca LH_MAIDEN_NAME Maiden
@@ -234,7 +234,7 @@ data "Icon" "Action_Barbarian_Rage"
 data "StackId" "LIONHEART_LION"
 data "StackType" "Overwrite"
 data "StackPriority" "1"
-data "Boosts" "IF(HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(1d4);IF(IsWeaponAttack()):DamageReduction(All,Flat,2)"
+data "Boosts" "IF(HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(1d4);IF(IsWeaponAttack() or SpellTypeIs(SpellType.Throw)):DamageReduction(All,Flat,2)"
 data "OnApplyFunctors" "IF(HasPassive('Arcana_Passive_TheGarland_I')):ApplyStatus(LIONHEART_UNBOWED,100,-1);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN_4);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN_8)"
 data "OnRemoveFunctors" "IF(not HasAnyStatus({'LIONHEART_LION','LIONHEART_LION_4','LIONHEART_LION_8'})):RemoveStatus(LIONHEART_UNBOWED)"
 data "StatusPropertyFlags" "ForceOverhead;IgnoreResting"
@@ -250,7 +250,7 @@ data "Icon" "Action_Barbarian_Rage"
 data "StackId" "LIONHEART_LION"
 data "StackType" "Overwrite"
 data "StackPriority" "2"
-data "Boosts" "IF(HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(1d6);IF(IsWeaponAttack()):DamageReduction(All,Flat,3)"
+data "Boosts" "IF(HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(1d6);IF(IsWeaponAttack() or SpellTypeIs(SpellType.Throw)):DamageReduction(All,Flat,3)"
 data "OnApplyFunctors" "IF(HasPassive('Arcana_Passive_TheGarland_I')):ApplyStatus(LIONHEART_UNBOWED,100,-1);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN_4);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN_8)"
 data "OnRemoveFunctors" "IF(not HasAnyStatus({'LIONHEART_LION','LIONHEART_LION_4','LIONHEART_LION_8'})):RemoveStatus(LIONHEART_UNBOWED)"
 data "StatusPropertyFlags" "ForceOverhead;IgnoreResting"
@@ -266,7 +266,7 @@ data "Icon" "Action_Barbarian_Rage"
 data "StackId" "LIONHEART_LION"
 data "StackType" "Overwrite"
 data "StackPriority" "3"
-data "Boosts" "IF(HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(1d8);IF(IsWeaponAttack()):DamageReduction(All,Flat,4)"
+data "Boosts" "IF(HasStatus('LIONHEART_VILLAIN',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(1d8);IF(IsWeaponAttack() or SpellTypeIs(SpellType.Throw)):DamageReduction(All,Flat,4)"
 data "OnApplyFunctors" "IF(HasPassive('Arcana_Passive_TheGarland_I')):ApplyStatus(LIONHEART_UNBOWED,100,-1);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN_4);IF(not HasStatus('LIONHEART_INFINITY')):RemoveStatus(LIONHEART_MAIDEN_8)"
 data "OnRemoveFunctors" "IF(not HasAnyStatus({'LIONHEART_LION','LIONHEART_LION_4','LIONHEART_LION_8'})):RemoveStatus(LIONHEART_UNBOWED)"
 data "StatusPropertyFlags" "ForceOverhead;IgnoreResting"
