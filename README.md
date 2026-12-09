@@ -25,7 +25,7 @@ Extender) turns combat into a **deck builder** paid with **Threads**.
 | Palerider | XIII · Death | Existing — rework |
 | Heartsong | XIV · Temperance | Implemented — refining built, tests pending (ARC-0017) |
 | Kingmaker | X · Wheel of Fortune | Implemented — done (ARC-0008), playtested 1–12 |
-| Lionheart | VIII · Strength | New — designed (ARC-0009), build pending |
+| Lionheart | VIII · Strength | Implemented — done (ARC-0009), playtested 1–12; English only |
 
 ## Repository map
 

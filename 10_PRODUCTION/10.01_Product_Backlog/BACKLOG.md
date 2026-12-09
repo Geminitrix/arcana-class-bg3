@@ -5,9 +5,7 @@
 | Ticket | Title | Type | Owner | Priority | Value/Effort | Status | Impl. | Sprint |
 |---|---|---|---|---|---|---|---|---|
 | [ARC-0041](stories/ARC-0041_Lionheart_Shelter_Movement_Pounce_Form.md) | "Lionheart fixes: Maiden's Shelter gives no movement, Lion's Pounce doesn't enter the Lion" | bug | Mod Engineer | must | 4/1 | in_qa | claude | S01 |
-| [ARC-0042](stories/ARC-0042_Lionheart_Playtest_Notes_Fixes.md) | "Lionheart: the playtest notes of 2026-12-09 (Throw landing lost, Wear the Hide, Turn the Blow, Lion vs throws, Grip, Strangle)" | bug | Mod Engineer | must | 4/2 | in_qa | claude | S01 |
 | [ARC-0040](stories/ARC-0040_Lionheart_Playtest_Fixes.md) | "Lionheart fixes: the first playtest (levels 1-3), lower Rend and Pounce damage, Awakening on the Windborn model" | bug | Mod Engineer | must | 5/3 | in_qa | claude | S01 |
-| [ARC-0009](stories/ARC-0009_Lionheart_Design_Create.md) | Create the Lionheart (was the Titan) to the subclass standard (design) | design | Lead Class Designer | must | 5/4 | in_review | claude | S01 |
 | [ARC-0020](stories/ARC-0020_Deceiver_Refining_Build.md) | "Deceiver refining build: the game plays DV18–DV31" | rework | Mod Engineer | must | 5/4 | in_qa | owner |  |
 | [ARC-0025](stories/ARC-0025_Starchild_Refining_Build.md) | "Starchild refining build: the game plays SC0–SC32" | rework | Mod Engineer | must | 5/5 | ready | owner |  |
 | [ARC-0010](stories/ARC-0010_Resonant_Balance_Playtest.md) | Resonant balance playtest: Overload frequency, Harmony, Shared Heart | research | QA Lead | should | 4/2 | backlog | pending |  |
@@ -25,7 +23,6 @@
 | [ARC-0039](stories/ARC-0039_Remove_Unreferenced_Entries.md) | "Remove the mod's unreferenced entries and stray files" | chore | Mod Engineer | should | 2/2 | ready | owner |  |
 | [ARC-0031](stories/ARC-0031_Windborn_Localization.md) | "Windborn localization: the 14 languages catch up with the English" | chore | Lore Writer | should | 3/4 | backlog | pending |  |
 | [ARC-0011](stories/ARC-0011_Resonant_Text_Fixes.md) | Resonant: two descriptions behind the mechanic | chore | Lore Writer | could | 2/1 | backlog | pending |  |
-| [QA_ARC-0009](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Lionheart/QA_ARC-0009.md) | Playtest — The Lionheart — new subclass (levels 1–12) | playtest | QA Lead |  | / | ready |  |  |
 | [QA_ARC-0017](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Heartsong/QA_ARC-0017.md) | Playtest — The Heartsong — refining R49–R68 (levels 1–12) | playtest | QA Lead |  | / | ready |  |  |
 | [QA_ARC-0020](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Veilwalker/QA_ARC-0020.md) | Playtest — The Veilwalker — rework DV1–DV35 (levels 1–12) | playtest | QA Lead |  | / | in_qa |  |  |
 | [QA_ARC-0025](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Starchild/QA_ARC-0025.md) | Playtest — The Starchild — rework SC0–SC36 (levels 1–12) | playtest | QA Lead |  | / | draft |  |  |
@@ -35,4 +32,4 @@
 | [QA_ARC-0037](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Class/QA_ARC-0037.md) | Playtest — The Arcana — ids renamed to taxonomy v2 (any level) | playtest | QA Lead |  | / | ready |  |  |
 | [QA_ARC-0038](60_QA_AND_TESTING/61_Test_Plan/61.02_Test_Cases/Class/QA_ARC-0038.md) | Playtest — The Arcana — subclass names everywhere and the Toolkit order (any level) | playtest | QA Lead |  | / | ready |  |  |
 
-Done tickets: 25.
+Done tickets: 28.

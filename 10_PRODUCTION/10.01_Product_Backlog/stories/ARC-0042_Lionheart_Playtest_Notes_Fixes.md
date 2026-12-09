@@ -4,7 +4,7 @@ title: "Lionheart: the playtest notes of 2026-12-09 (Throw landing lost, Wear th
 type: bug
 epic: EPIC_Rework_Subclasses
 subclass: lionheart
-status: in_qa
+status: done
 owner: Mod Engineer
 implementation: claude
 priority: must
@@ -102,11 +102,11 @@ decision written down, or a test step that says what to do.
 
 ## Acceptance criteria
 
-- [ ] L1.42 passes: a thrown enemy landing next to another knocks it Prone on a failed save.
-- [ ] L3.2 and L3.3 pass: at Tier I a dead Villain keeps Courage whole and gives *Wear the Hide*.
-- [ ] L2.4: the Lionheart is the one who pushes (or plan B written down).
-- [ ] L4.2: the Lion reduces a thrown weapon's hit too.
-- [ ] L5.4, L5.7, L5.10 pass with the new texts; Moonstone heals again.
+- [x] L1.42 passes: a thrown enemy landing next to another knocks it Prone on a failed save.
+- [x] L3.2 and L3.3 pass: at Tier I a dead Villain keeps Courage whole and gives *Wear the Hide*.
+- [x] L2.4: the Lionheart is the one who pushes (or plan B written down).
+- [x] L4.2: the Lion reduces a thrown weapon's hit too.
+- [x] L5.4, L5.7, L5.10 pass with the new texts; Moonstone heals again.
 - [x] `check_cards`, `check_castable`, `check_enums`, `check_osiris` OK; Toolkit counts: Projectile +8 (the divider counts), Target −10.
 - [x] Docs propagated; `check_propagation` OK.
 
@@ -206,3 +206,8 @@ decision written down, or a test step that says what to do.
     L11.1 answered; new L1.45–L1.48 and L7.8 (*One Beast*). 111 done, 0 failed, 19 left.
   - The Owner compiles the Story, reloads the Toolkit and checks the Passive and Status_BOOST tables before any save,
     then replays.
+- 2026-12-09 — **done.** The replay synced from Arcana Test Guides: QA_ARC-0009 130 of 130 done (124 pass, 6 skipped,
+  0 failed), so every criterion above passes (L1.42, L2.4, L3.2, L3.3, L4.2, L5.4, L5.7, L5.10 pass). Two notes needed
+  no game change: *Wear the Hide* until the next turn starts (the Owner's Toolkit edit, `TickType "StartTurn"`, now in
+  `gen_lionheart.pl`) and *Palm* single-target (LH95). Propagated (21.08, 33.03, 32.04 Narrative gate, reviewed lines);
+  `sync_data` run; `cmp_gen` 0 missing; `check_propagation` OK. English only; not yet published.

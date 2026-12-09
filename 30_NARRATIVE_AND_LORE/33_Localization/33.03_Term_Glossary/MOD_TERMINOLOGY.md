@@ -1,6 +1,6 @@
 ---
 title: Mod Terminology
-reviewed: 2026-12-07 ARC-0009 — LH77 (Lionheart level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change; 2026-12-09 ARC-0040 — LH88 (Tier III The Twelfth Labour): the tier names row; 2026-12-09 ARC-0041 — LH92 (every side enters its form; Shelter's movement is a status) checked, no change; 2026-12-09 ARC-0042 — LH93 (Strangle grants Second Edge at once, the Lion reduces throws, Turn the Blow cast by the Lionheart, Grip one entry, Wear the Hide on a hook) checked, no change
+reviewed: 2026-12-07 ARC-0009 — LH77 (Lionheart level map v2) checked, no change; 2026-12-07 ARC-0009 — LH78 (card levels, upcast) checked, no change; 2026-12-09 ARC-0040 — LH88 (Tier III The Twelfth Labour): the tier names row; 2026-12-09 ARC-0041 — LH92 (every side enters its form; Shelter's movement is a status) checked, no change; 2026-12-09 ARC-0042 — LH93 (Strangle grants Second Edge at once, the Lion reduces throws, Turn the Blow cast by the Lionheart, Grip one entry, Wear the Hide on a hook) checked, no change; 2026-12-09 ARC-0042 — LH94 (One Beast, Palm holds the jaws shut, Fang 5d8, Judgement 10d8) and LH95 (Palm single-target, Wear the Hide to the next turn; QA_ARC-0009 passed, done): One Beast added to the passives row
 tags:
   - arcana/localization
 ---
@@ -190,7 +190,7 @@ container with three children (Stars · Sun · Moon): translate the container an
 | Courage | The resource gained by standing before the Villain (vanilla has the Paladin's *Aura of Courage*: ids keep the `LIONHEART_` prefix, DESIGN §12.5) | — |
 | Lion · Maiden | The two forms; card sides are *Lion's X* / *Maiden's X* | — |
 | Claw / Grip, Pounce / Shelter, Rend / Throw, Roar / Seal, Fang / Palm, Strangle the Lion, Lion's Judgement, Infinity | The cards | — |
-| Stand Before the Beast, Drawing Steel, The Garland I / II, Second Edge, The Ordeal, Turn the Blow | Passives and the reaction | — |
+| Stand Before the Beast, Drawing Steel, The Garland I / II, Second Edge, The Ordeal, Turn the Blow, One Beast | Passives and the reaction (*One Beast*: the level-1 drawback, LH94) | — |
 | Wear the Hide · Many Heads · The Twelfth Labour | Awakening tiers I · II · III, each named after its effect (LH88, ARC-0040) | The Nemean Lion · The Hydra · Aspect of Courage (the earlier tier names; *Aspect of Courage* stays the Aspect's name) |
 | The Lionheart | The subclass | Titan (internal name until ARC-0038) |
 

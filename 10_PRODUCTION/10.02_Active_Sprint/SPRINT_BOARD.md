@@ -9,23 +9,22 @@
 ## In Progress (0)
 
 
-## In Review (1)
+## In Review (0)
 
-- **ARC-0009** Create the Lionheart (was the Titan) to the subclass standard (design)
 
 ## Spec Ready (0)
 
 
-## In QA (4)
+## In QA (3)
 
 - **ARC-0030** "Osiris goals: one standard for comments and regions, and preventive fixes"
 - **ARC-0040** "Lionheart fixes: the first playtest (levels 1-3), lower Rend and Pounce damage, Awakening on the Windborn model"
 - **ARC-0041** "Lionheart fixes: Maiden's Shelter gives no movement, Lion's Pounce doesn't enter the Lion"
-- **ARC-0042** "Lionheart: the playtest notes of 2026-12-09 (Throw landing lost, Wear the Hide, Turn the Blow, Lion vs throws, Grip, Strangle)"
 
-## Done (8)
+## Done (10)
 
 - **ARC-0008** Raise the Kingmaker (was the Spinner) to the subclass standard (design)
+- **ARC-0009** Create the Lionheart (was the Titan) to the subclass standard (design)
 - **ARC-0024** Playtest tickets and a Playtests tab on the Arcana Board
 - **ARC-0026** "Windborn refining build: the game plays WB0–WB48"
 - **ARC-0027** Organisation audit — one rulebook, real roles, production and tools in order
@@ -33,4 +32,5 @@
 - **ARC-0032** "Kingmaker Story split: restore the rules lost and the Master of Laws order"
 - **ARC-0033** "Kingmaker bugs: Ready: Foreseen never prompts, Anticipation lets allies fall, allies bound by Dethrone play as enemies"
 - **ARC-0034** "Windborn Riposte: restore the tested conditions (IsMiss, INVISIBILITY)"
+- **ARC-0042** "Lionheart: the playtest notes of 2026-12-09 (Throw landing lost, Wear the Hide, Turn the Blow, Lion vs throws, Grip, Strangle)"
 

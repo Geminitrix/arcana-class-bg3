@@ -2,7 +2,7 @@
 id: 21.04/Lionheart/DESIGN
 owner: Lead Class Designer
 state: design approved by the Owner (2026-12-07, LH1–LH78); balance pass approved (2026-12-07, LH79–LH83, values in 25, report in 22.05); not built
-reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6); 2026-12-07 ARC-0009 — balance pass (LH79–LH83): Maiden damage, crowd control on Throw and Palm, saves, reduction 2/3/4; 2026-12-07 ARC-0009 — ids approved (LH84, §12.5); 2026-12-07 ARC-0009 — LH85 (goals per feature, ARCANA_Aspect_Strength, new ids); 2026-12-09 ARC-0041 — LH92: Shelter's movement lasts the turn; §5.2 already says every side enters its form; 2026-12-09 ARC-0042 — LH94: One Beast (level 1, damage to anyone but the Villain halved), Shelter pulls, Fang and Judgement lower, Palm holds the jaws shut
+reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6); 2026-12-07 ARC-0009 — balance pass (LH79–LH83): Maiden damage, crowd control on Throw and Palm, saves, reduction 2/3/4; 2026-12-07 ARC-0009 — ids approved (LH84, §12.5); 2026-12-07 ARC-0009 — LH85 (goals per feature, ARCANA_Aspect_Strength, new ids); 2026-12-09 ARC-0041 — LH92: Shelter's movement lasts the turn; §5.2 already says every side enters its form; 2026-12-09 ARC-0042 — LH94: One Beast (level 1, damage to anyone but the Villain halved), Shelter pulls, Fang and Judgement lower, Palm holds the jaws shut; 2026-12-09 ARC-0042 — LH95 (Palm single-target, Wear the Hide to the next turn's start)
 ---
 
 # The Lionheart — VIII · Strength · Aspect of Courage
@@ -323,10 +323,10 @@ Heracles and the Nemean lion: the card's hand closing the beast's jaw.
 - ***Lion's Fang*** — a heavy weapon strike *(25; lowered in LH94)*; if the target is **Bleeding**, the bleeding becomes a **Gaping
   Wound** (vanilla `GAPING_WOUND`). **With 3 Courage:** the target is **Hamstrung** (vanilla `HAMSTRING`, movement
   halved) — the hunter cuts the tendon so the prey can't run.
-- ***Maiden's Palm*** — an open-hand strike at the weapon hands: **each enemy of the Lionheart's choice within
-  melee reach** makes a **Strength** save; on a failure it is **Disarmed for 1 turn** and its jaws are **held shut**
-  *(25 turns)*: Disadvantage on attack rolls and no reactions (LH94). Only the main target takes the open hand's damage
-  (LH80). **With 3 Courage:** the jaws stay shut longer *(25)*.
+- ***Maiden's Palm*** — an open-hand strike at the weapon hand of **one enemy** (LH95): it makes a **Strength** save
+  and takes the open hand's damage (LH80); on a failure it is **Disarmed for 1 turn** and its jaws are **held shut**
+  *(25 turns)*: Disadvantage on attack rolls and no reactions (LH94). **With 3 Courage:** the jaws stay shut longer
+  *(25)*.
 
 ### 6.7 *Second Edge* — passive, level 5
 
@@ -625,7 +625,7 @@ Villain checked).
 | Maiden AC | Unarmoured: AC = 10 + DEX + STR; in light armour: armour AC + the flat bonus, no Strength |
 | Lion reduction | A weapon hit is reduced; a spell isn't until level 7 |
 | The open hand's damage | *Throw* at slot 1 deals the Strength modifier, at slot 3 three times it; `StrengthModifier*N` parses (fallback: a sum) |
-| *Throw* landing, *Palm* group | A thrown enemy landing on another knocks it Prone on a failed save; *Palm* disarms two adjacent enemies that fail |
+| *Throw* landing | A thrown enemy landing on another knocks it Prone on a failed save |
 | Unbowed | The Lion can't be shoved or knocked Prone |
 | Turn the Blow | An enemy next to the Lionheart attacks an ally: it is shoved 1.5 m after the attack |
 | Second Edge | With 0 Courage no extra attack is offered; with 1 it is, and using it spends 1; not using it spends nothing |
@@ -633,7 +633,7 @@ Villain checked).
 | Strangle the Lion | Can't be cast with 1 Courage; with 3 spends 3; the extra attack is free that turn; once per combat |
 | Lion's Judgement | Any enemy under 20%: dies; above: 10d8 Radiant on top of the weapon; the button is off below 5 Courage; afterwards the Maiden and +12 m |
 | One Beast | Hitting an ally, a neutral or a non-Villain enemy deals half; the Villain (each head at Tier II) takes full damage |
-| Wear the Hide | The Villain dies at Tier I: Courage kept whole, resistance for 1 turn; a Villain that flees still halves |
+| Wear the Hide | The Villain dies at Tier I: Courage kept whole, resistance until the Lionheart's next turn starts (LH95); a Villain that flees still halves |
 | Many Heads | At Tier II two enemies carry *Villain*; each gives at most one gain per trigger per turn |
 | The Ordeal | An ally downed within 9 m: the killer becomes the Villain and Courage fills |
 | The Twelfth Labour | Lethal damage with a Villain standing: the Lionheart rises at full HP and full Courage, once per combat; with no Villain standing, they go down |

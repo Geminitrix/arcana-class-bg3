@@ -627,7 +627,7 @@ add($P, entry('LIONHEART_INFINITY', 'StatusData', StatusType => 'BOOST',
     Icon => 'Spell_Transmutation_Haste', StackId => 'LIONHEART_INFINITY', TickType => 'EndTurn', StatusPropertyFlags => 'ForceOverhead'));
 add($P, entry('LIONHEART_WEAR_THE_HIDE', 'StatusData', StatusType => 'BOOST',
     DisplayName => L(LH_HIDE_NAME => 'Wear the Hide'), Description => L(LH_HIDE_DESC => 'Wearing the slain beast\'s hide. Has ' . rule('Resistance', 'Resistance') . ' to all damage.'),
-    Icon => 'Spell_Abjuration_Stoneskin', StackId => 'LIONHEART_WEAR_THE_HIDE', TickType => 'EndTurn',
+    Icon => 'Spell_Abjuration_Stoneskin', StackId => 'LIONHEART_WEAR_THE_HIDE', TickType => 'StartTurn',
     Boosts => 'Resistance(All,Resistant)', StatusPropertyFlags => 'ForceOverhead'));
 # describes Tier II only: Osiris picks the second Villain (ARCANA_Lionheart_StandBeforeTheBeast.txt)
 add($P, entry('LIONHEART_MANY_HEADS', 'StatusData', StatusType => 'BOOST',

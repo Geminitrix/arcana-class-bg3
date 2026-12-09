@@ -4,7 +4,7 @@ title: Create the Lionheart (was the Titan) to the subclass standard (design)
 type: design
 epic: EPIC_Rework_Subclasses
 subclass: lionheart
-status: in_review
+status: done
 owner: Lead Class Designer
 implementation: claude
 priority: must
@@ -48,19 +48,19 @@ ProgressionDescription still reads *Titan*. They are synced to `51` and wait for
 
 ## Acceptance criteria
 
-- [ ] Every evaluative question of §3 answered for the Lionheart.
-- [ ] Every Owner decision recorded in `55/_wip/Lionheart/decisions.md`; open points listed in the spec.
-- [ ] Raising spec written in `21.04/Lionheart/` (§1.5 sections, Identity Sheet complete).
-- [ ] Role and axis in `21.08` without duplicating another subclass (note: the class lacks a magical burst/DPR subclass — `10.06`, ARC-0008).
+- [x] Every evaluative question of §3 answered for the Lionheart. (`21.04/Lionheart/DESIGN.md`)
+- [x] Every Owner decision recorded in `55/_wip/Lionheart/decisions.md`; open points listed in the spec. Moved to `21.04/Lionheart/DECISIONS.md` (LH1–LH95); P13 closed by LH95.
+- [x] Raising spec written in `21.04/Lionheart/` (§1.5 sections, Identity Sheet complete).
+- [x] Role and axis in `21.08` without duplicating another subclass (note: the class lacks a magical burst/DPR subclass — `10.06`, ARC-0008).
 - [x] Balance pass: numbers in `25.01`–`25.02`, arithmetic in `22.05`.
-- [ ] Handoffs sent (Context Keeper `05.02/Lionheart.md`, Lore Writer, Localization).
+- [x] Handoffs sent (Context Keeper `05.02/Lionheart.md`, Lore Writer, Localization). Done as propagation in each role (00.08, ARC-0027 and later); 0 open handoffs.
 - [x] `SPEC_ARC-0009` written (2026-12-07); `TOOLKIT_ARC-0009` not written — the Owner chose no typing file, Claude writes the Stats into the mod (OR-3, see the log).
 
 ## Gates
 
-- [ ] Design gate (`21.04/_SUBCLASS_STANDARD.md` §15)
-- [ ] Narrative gate (`32.04`)
-- [ ] DoD (`00.03`)
+- [x] Design gate (`21.04/_SUBCLASS_STANDARD.md` §15) — the Owner accepted the built subclass after QA_ARC-0009 (2026-12-09; OR-3, logged below)
+- [x] Narrative gate (`32.04`) — `32.04/ARC-0009_Lionheart.md`, pass
+- [x] DoD (`00.03`)
 
 ## Log
 
@@ -87,3 +87,9 @@ ProgressionDescription still reads *Titan*. They are synced to `51` and wait for
 - 2026-12-07 — **Build (stage 5) written into the mod under `[fechado] ARC-0009`** (backup `90/94_Safety_Backups/ARC-0009_2026-12-07/`). Stats from `82_Automation/stats/gen_lionheart.pl` (patches in `55/_wip/Lionheart/arc0009/`, applied with `stats_add.pl`, both copies); tables in both copies by `apply_lsx.pl` (progression 1–12 + a multiclass row, 5 spell lists, the skill list *The Lion Tamer*, the preset *Heart and Hand*, `EQP_CC_Lionheart`, default abilities and skills, the class and panel texts; new UUIDs in `52.04/UUID_Registry.md`); upcast variants generated; the Awakening countdown (Strength rows in `ARCANA_Aspect_Common`, `gen_awakening_progress.pl`); the 7 Osiris goals (OR-16, `check_osiris` 40 goals 0 errors); the PC deck (`CardDB.lua`). `check_cards`: the Landing got the `ARCANA_IS_SPELL` mark. Not built: *Maiden's Palm*'s group part (needs a new id). Unverified: *Turn the Blow*'s `Force(OBSERVER_SOURCE,…)`. Next: the Owner reloads the Toolkit, compiles the Story (then `Story/log.txt`), runs `QA_ARC-0009`.
 - 2026-12-07 — The Owner reloaded the Toolkit and compiled the Story: `Story/log.txt` 0 errors, 0 warnings (the 7 Lionheart goals included). Next: `QA_ARC-0009` in the game, probes P1–P16 first.
 - 2026-12-08 — First playtest (Owner, levels 1–3) synced from Arcana Test Guides: 47 done, 7 failed (L1.32, L1.39, L2.1, L2.4, L3.2, L3.3, L3.8), 69 left. Fixes, the Rend and Pounce damage cut, and the Awakening on the §7.1 model go to ARC-0040.
+- 2026-12-09 — **done.** QA_ARC-0009 played whole on Arcana Test Guides: 130 tests, 124 pass, 6 skipped, 0 failed (fixes
+  through ARC-0040, ARC-0041, ARC-0042; last decision LH95). The Owner declared the Lionheart ready to play in English;
+  the Design gate is recorded as that acceptance (OR-3: the §15 checklist was not filled as a separate step). DoD:
+  criteria and gates met; Narrative gate `32.04/ARC-0009_Lionheart.md`; 05.00, 05.02 and README updated (Implemented —
+  done); daily log; `check_propagation` OK; `sync_data` run. English only (other languages: ARC-0013 round); not yet
+  published (release work).

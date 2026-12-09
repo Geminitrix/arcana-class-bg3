@@ -1,13 +1,13 @@
 ---
-source: 51 (Progressions, Lists, ClassDescriptions, Stats, Story goals ARCANA_Lionheart_* and ARCANA_Aspect_Strength, CardDB.lua) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH94) · SPEC_ARC-0009
-synced_at: 2026-12-09 (ARC-0040, ARC-0041 and ARC-0042 fixes in the game files, ARC-0042 replay round included; the Owner is replaying QA_ARC-0009)
+source: 51 (Progressions, Lists, ClassDescriptions, Stats, Story goals ARCANA_Lionheart_* and ARCANA_Aspect_Strength, CardDB.lua) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH95) · SPEC_ARC-0009
+synced_at: 2026-12-09 (ARC-0040–ARC-0042 fixes in the game files; QA_ARC-0009 passed whole, ARC-0009 and ARC-0042 done; LH95)
 state: synced
 ---
 
 # 🦁 The Lionheart — VIII · Strength · Aspect of Courage
 
-**Built in the game files (levels 1–12, ARC-0009, 2026-12-07; playtest fixes ARC-0040 and ARC-0041, 2026-12-09):** the
-Owner is playing `61.02/Lionheart/QA_ARC-0009.md` (probes P1–P22). Not in the published 3.1.0.28.
+**Implemented — done (levels 1–12, ARC-0009, 2026-12-07; playtest fixes ARC-0040–ARC-0042, 2026-12-09):** the
+Owner played `61.02/Lionheart/QA_ARC-0009.md` whole (124 pass, 6 skipped). English only. Not in the published 3.1.0.28.
 Frontline duellist: the enemy with the highest maximum HP is the **Villain**; standing in its reach builds **Courage**,
 spent by cards with a price; every card has a **Lion** side (steel, damage) and a **Maiden** side (open hands, control).
 Casts with INT, secondary STR. Design: `21.04/Lionheart/DESIGN.md`; progression as designed: `21.03/Lionheart.md`.
@@ -78,7 +78,6 @@ Against `21.04/_SUBCLASS_STANDARD.md` §3.
 | D2 sources agree | ✅ | Game files match `SPEC_ARC-0009` (2026-12-07) |
 
 ## Open
-Probes P1–P22 and QA_ARC-0009 (Owner, replaying from level 1) · *Maiden's Palm*'s group part (every enemy within 1.5 m)
-is not built: it needs a new explosion spell id · *Turn the Blow* casts `Target_Arcana_Inner_Spell_TurnTheBlow`
-(ARC-0040; replay L2.4) · icons and Aspect VFX · the Palerider's rework loses Bleeding / Gaping
+QA_ARC-0009 passed (130 tests, 2026-12-09; ARC-0009 and ARC-0042 done) · *Maiden's Palm* is single-target (LH95) ·
+other languages than English · icons and Aspect VFX · the Palerider's rework loses Bleeding / Gaping
 Wound / Hamstring to the Lionheart's vocabulary.
