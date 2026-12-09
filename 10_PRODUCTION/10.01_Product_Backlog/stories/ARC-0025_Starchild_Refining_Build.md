@@ -58,3 +58,32 @@ created: 2026-10-17
   ARC-0025` message each (the jt-gate hook); OR-12 holds (both copies, backup, `sync_data`). In the game files the
   Starchild's entries are **grouped by category and, inside each, in the order the player receives them by level**, so
   the Toolkit lists them that way.
+
+## Design gate (`_SUBCLASS_STANDARD` §15) — submitted 2026-12-09, awaiting the Owner
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Pillar and fantasy | *"A healer whose magic is starlight given purpose"*: every card heals or protects the wounded, and the mechanic is hope in the darkest hour (DESIGN §1, §2.2) |
+| 2 | Role, no duplicate (`21.08`) | The only healer-first subclass; no other answers allies' HP thresholds (Lionheart and Kingmaker read enemies) |
+| 3 | Resource and recharge (`26.01`) | Woven Spell Slots (long rest); Outpouring also costs 10% of her HP unless Afterglow (Comet refills it); the Hymn is a daily choice; marks are a state, not a currency |
+| 4 | Power on the curve (`22.05`) | R1–R4 sizes in band (SC33–SC36); the standards pass moves levels only, plus Flare's base (SC43); watch V5 (Dawnbringer at 11), V6 (the Great Star at 3) |
+| 5 | One tooltip read; complexity budget | Each child's tooltip speaks for its light only (SC22); 16 buttons on the hotbar (13 containers, Sing a Hymn, Lantern, The Great Star); counters: the marks on portraits and the Awakening countdown |
+| 6 | Interactions | Concentration: none in the kit; bonus action: Outpouring, Halo, Elpis' Jar, Sing a Hymn while Unsung — control and set-up on the action (SC44); first-heal gate caps Starfall / Eclipse to one per round (SC19); no refund loop (Final Spark leaves) |
+| 7 | 1–12 without 13–20 | Yes: the whole kit lives in 1–12; 13–20 reserved like the class |
+| 8 | Intent in one sentence | *The Starchild sings one light a day and answers allies in their darkest hour — Dusk, Nightfall, and the Dawn her heal brings.* |
+
+**One-page checklist** (✅ unless marked): I1–I8 ✅ · S1–S6 ✅, S7 ⚠️ (Waite 1910 and the Orphic Hymns to cite) · W1–W2 ✅ ·
+M1–M7 ✅ · K1–K7 ✅ (K7: Elpis' Jar reads every mark) · P1–P12 ✅, P8 ✅ (the AI ignores marks; effects work regardless), P12 🧪
+(deck odds of Comet + Outpouring, B6 in `22.05`) · J1–J7 ✅ (J4: level 1 carries ~6 concepts, as the Lionheart) · A1–A3 ✅ ·
+B1–B7 ✅, B2 🧪 (Eclipse best case), B5 🧪 (Hymns equal, V3) · X1–X3 ✅ · T1 ✅, T2 🧪 (probes P1–P6: containers locked by
+status, marks, StartTurn gate, pull an ally, Lantern off in combat, Undying Hope) · T3–T4 ✅ (ids §12.5 for approval) ·
+D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` draft, level by level at the build kit.
+
+## Log (continued)
+
+- 2026-12-09 — SC43 (Flare a level-5 card at 10) and SC44 (Tether and Dawnbringer Actions, correcting Claude's SC40 /
+  SC42 reasoning: Outpouring is a bonus action). Propagation done (23.02 regenerated, 22.05, 26.01, 21.08, 31.02,
+  32.01, 33.03, 42.04, QA draft D1–D8, 05.02); `check_propagation` Starchild OK. Vanilla name check against
+  `english.xml` and the Stats of Shared / Gustav / GustavX: only Comet (a weapon action) and Lantern (items) match.
+  Design gate answers above; texts draft `55/_wip/Starchild/arc0025/01_texts.md` for the Narrative gate. Both gates
+  wait for the Owner.
