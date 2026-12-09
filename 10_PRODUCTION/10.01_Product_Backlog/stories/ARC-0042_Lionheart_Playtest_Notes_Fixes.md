@@ -137,3 +137,8 @@ decision written down, or a test step that says what to do.
     in L3.2, L4.2, L5.4, L5.7, L5.10.
   - Status `in_qa`: the Owner reloads the Toolkit, checks the Projectile table before any save, compiles the Story,
     then replays.
+- 2026-12-09 — Owner: the `WEAPON SPELLS` divider doesn't show in the Toolkit's Projectile table. It is in the file, but
+  without the `color` attribute every other divider has (67 of 70); `stats_add.pl` wrote new dividers without one. The
+  other two without it are also ours (ARC-0009): `LIONHEART STATUS` (Status_BOOST) and `LIONHEART DOWNED STATUS`
+  (Status_DOWNED). `stats_add.pl` now gives a new divider `#FF000000`. Fixing the three needs the gate (the Editor
+  `.stats` only; the `.txt` carries no color).

@@ -221,7 +221,8 @@ sub put_entry { my ($pub, $sec, $blk) = @_; my $e = parse_entry($blk);
     my ($sp, $st) = stats_of($pub); $dirty{$sp} = 1; my $sn = stats_name($pub, $e->{name});
     my ($j) = grep { oname($st->{objs}[$_]) eq $sn } 0..$#{$st->{objs}};
     my $uuid = defined $j ? ouuid($st->{objs}[$j]) : det_uuid($e->{name});
-    my $obj = build_obj($pub, $e, $uuid, defined $j ? ocolor($st->{objs}[$j]) : undef);
+    # um divisor novo precisa de cor: sem ela o Toolkit nao o mostra como cabecalho (ARC-0042: WEAPON SPELLS sumiu)
+    my $obj = build_obj($pub, $e, $uuid, defined $j ? ocolor($st->{objs}[$j]) : is_divider($blk) ? '#FF000000' : undef);
     if (defined $j) { $st->{objs}[$j] = $obj } else { push @{$st->{objs}}, $obj }
     $uuid_of{$e->{name}} = $uuid }
 sub set_field { my ($name, $k, $v) = @_; my ($pub, $i) = find_entry($name); die "\@set: $name nao existe\n" unless defined $pub;
