@@ -1554,7 +1554,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
-        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel;Arcana_Passive_OneBeast" />
         <field name="Boosts" type="StringTableFieldDefinition" value="Proficiency(LightArmor);Proficiency(Shortswords);Proficiency(Scimitars);Proficiency(Longswords);Proficiency(Greatswords);Proficiency(Rapiers);Proficiency(Spears);Proficiency(Javelins);Proficiency(Glaives);Proficiency(Halberds);Proficiency(Pikes)" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(6f462ccd-e790-4c05-aa7c-4735833e39cd,,,,AlwaysPrepared)" />
         <field name="IsMulticlass" type="BoolTableFieldDefinition" value="True" />
@@ -1568,7 +1568,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Lionheart" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
-        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel;Arcana_Passive_OneBeast" />
         <field name="Boosts" type="StringTableFieldDefinition" value="ProficiencyBonus(SavingThrow,Strength);ProficiencyBonus(SavingThrow,Wisdom);Proficiency(LightArmor);Proficiency(Shortswords);Proficiency(Scimitars);Proficiency(Longswords);Proficiency(Greatswords);Proficiency(Rapiers);Proficiency(Spears);Proficiency(Javelins);Proficiency(Glaives);Proficiency(Halberds);Proficiency(Pikes)" />
         <field name="Selectors" type="StringTableFieldDefinition" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(198db6b7-aa52-4f6a-a10c-33098ca540a8,4);SelectSkillsExpertise(198db6b7-aa52-4f6a-a10c-33098ca540a8,2);AddSpells(6f462ccd-e790-4c05-aa7c-4735833e39cd,,,,AlwaysPrepared)" />
         <field name="IsMulticlass" type="BoolTableFieldDefinition" value="False" />

@@ -5043,6 +5043,32 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="642e0c41-a76c-4196-2467-512b9591b74e" />
+        <field name="Name" type="NameTableFieldDefinition" value="LIONHEART_GARLAND_LION_4" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h43f7c0ffg50e8g112egfba7gb864e6f4f0c4" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
+        <field name="StackId" type="StringTableFieldDefinition" value="LIONHEART_GARLAND_LION" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="IF(not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,3)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="33707aab-9853-397d-7101-7d554391995e" />
+        <field name="Name" type="NameTableFieldDefinition" value="LIONHEART_GARLAND_LION_8" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h43f7c0ffg50e8g112egfba7gb864e6f4f0c4" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
+        <field name="StackId" type="StringTableFieldDefinition" value="LIONHEART_GARLAND_LION" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="IF(not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,4)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="3a0f55dd-0562-5a80-62e7-69f4d67a7380" />
         <field name="Name" type="NameTableFieldDefinition" value="LIONHEART_GARLAND" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hccf37ca4g69b6g5bf2gd36egef2ecb98c03e" version="1" />
@@ -5404,12 +5430,52 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="4f80c5dc-09fb-1bad-9727-6c8012477740" />
+        <field name="Name" type="NameTableFieldDefinition" value="LIONHEART_CLOSED_JAWS" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hdebc253dgd94bg9dbdg1fc6g2116f705c68b" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb2a710dbg3722g73f3ge33dg8105e8a480ce" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_DisarmingAttack_Melee" />
+        <field name="StackId" type="StringTableFieldDefinition" value="LIONHEART_CLOSED_JAWS" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="Disadvantage(AttackRoll);ActionResourceBlock(ReactionActionPoint)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="3761c6ad-eae8-fc98-40c0-c564108b5183" />
         <field name="Name" type="NameTableFieldDefinition" value="LIONHEART_COURAGE_SPEND_5_TECH" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h139a5a9bg8d6fg6ed7g4afdgafde4a6c2cec" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Heroism" />
         <field name="StackId" type="StringTableFieldDefinition" value="LIONHEART_COURAGE_SPEND_5_TECH" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Additive" enumeration_type_name="StatusStackType" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="4039b391-5c36-125c-841e-30726e60181d" />
+        <field name="Name" type="NameTableFieldDefinition" value="LIONHEART_ONE_BEAST_AURA" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd6a90028g7909gbedcg429ag0404b7372245" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Bane" />
+        <field name="StackId" type="StringTableFieldDefinition" value="LIONHEART_ONE_BEAST_AURA" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="AuraRadius" type="IntegerTableFieldDefinition" value="18" />
+        <field name="AuraStatuses" type="StringTableFieldDefinition" value="TARGET:IF(Character() and not Self()):ApplyStatus(LIONHEART_ONE_BEAST)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="538bbcf2-ce83-42fd-3036-c3495ebf4535" />
+        <field name="Name" type="NameTableFieldDefinition" value="LIONHEART_ONE_BEAST" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd6a90028g7909gbedcg429ag0404b7372245" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Bane" />
+        <field name="StackId" type="StringTableFieldDefinition" value="LIONHEART_ONE_BEAST" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="IF(HasPassive('Arcana_Passive_OneBeast',context.Source) and not HasStatus('LIONHEART_VILLAIN',context.Target)):DamageReduction(All,Half)" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
     </stat_object>

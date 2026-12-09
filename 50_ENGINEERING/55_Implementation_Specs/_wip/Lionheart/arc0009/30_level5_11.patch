@@ -30,9 +30,11 @@
 @loca LH_FANG_NAME Lion's Fang
 @loca LH_FANG_DESC Bite deep with your weapon. A <LSTag Type="Status" Tooltip="BLEEDING">Bleeding</LSTag> target suffers a <LSTag Type="Status" Tooltip="GAPING_WOUND">Gaping Wound</LSTag> instead. With 3 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag>, it is also <LSTag Type="Status" Tooltip="HAMSTRING">Hamstrung</LSTag>.
 @loca LH_PALM_NAME Maiden's Palm
-@loca LH_PALM_DESC Strike the beast's weapon hand with your open palm, possibly leaving it <LSTag Type="Status" Tooltip="DISARMED">Disarmed</LSTag> for [1]. With 3 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag>, it stays Disarmed [2] longer.
+@loca LH_PALM_DESC Strike the beast's weapon hand with your open palm. On a failed save it is <LSTag Type="Status" Tooltip="DISARMED">Disarmed</LSTag> for 1 turn and its jaws are <LSTag Type="Status" Tooltip="LIONHEART_CLOSED_JAWS">held shut</LSTag> for [1]. With 3 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag>, they stay shut [2] longer.
+@loca LH_JAWS_NAME Closed Jaws
+@loca LH_JAWS_DESC The Maiden holds its jaws shut. Has <LSTag Tooltip="Disadvantage">Disadvantage</LSTag> on <LSTag Tooltip="AttackRoll">Attack Rolls</LSTag> and can't take reactions.
 @loca LH_JUDGE_NAME Lion's Judgement
-@loca LH_JUDGE_DESC Judge an enemy with a weapon attack that has <LSTag Tooltip="Advantage">Advantage</LSTag>. On a hit, a creature below 25% of its hit points and below 60 hit points dies; any other takes an additional [1].<br><br>Spends 5 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag>. If the creature dies, you gain [2] of movement and return to the <LSTag Type="Status" Tooltip="LIONHEART_MAIDEN">Maiden</LSTag>.
+@loca LH_JUDGE_DESC Judge an enemy with a weapon attack that has <LSTag Tooltip="Advantage">Advantage</LSTag>. On a hit, a creature below 20% of its hit points dies; any other takes an additional [1].<br><br>Spends 5 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag>. If the creature dies, you gain [2] of movement and return to the <LSTag Type="Status" Tooltip="LIONHEART_MAIDEN">Maiden</LSTag>.
 @loca LH_STRIDE_NAME Judgement Stride
 @loca LH_STRIDE_DESC The judgement is done. Has [1] of extra movement.
 
@@ -262,10 +264,33 @@ data "Description" "{{LH_GARLAND2_DESC}}"
 data "DescriptionParams" "Distance(3)"
 data "Icon" "Spell_Abjuration_ShieldOfFaith"
 data "Properties" "Highlighted"
-data "Boosts" "IF(HasStatus('LIONHEART_LION_4',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,3);IF(HasStatus('LIONHEART_LION_8',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,4)"
+data "StatsFunctorContext" "OnStatusApplied;OnStatusRemoved"
+data "StatsFunctors" "IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('LIONHEART_LION_4')):ApplyStatus(LIONHEART_GARLAND_LION_4,100,-1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('LIONHEART_LION_8')):ApplyStatus(LIONHEART_GARLAND_LION_8,100,-1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and not HasStatus('LIONHEART_LION_4')):RemoveStatus(LIONHEART_GARLAND_LION_4);IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and not HasStatus('LIONHEART_LION_8')):RemoveStatus(LIONHEART_GARLAND_LION_8)"
 
 @file Status_BOOST
 @section LIONHEART STATUS
+
+new entry "LIONHEART_GARLAND_LION_4"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{LH_GARLAND2_NAME}}"
+data "Icon" "Spell_Abjuration_ShieldOfFaith"
+data "StackId" "LIONHEART_GARLAND_LION"
+data "StackType" "Overwrite"
+data "Boosts" "IF(not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,3)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "LIONHEART_GARLAND_LION_8"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{LH_GARLAND2_NAME}}"
+data "Icon" "Spell_Abjuration_ShieldOfFaith"
+data "StackId" "LIONHEART_GARLAND_LION"
+data "StackType" "Overwrite"
+data "Boosts" "IF(not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,4)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting"
+data "StatusGroups" "SG_RemoveOnRespec"
 
 new entry "LIONHEART_GARLAND_AURA"
 type "StatusData"
@@ -330,12 +355,12 @@ data "SpellContainerID" "Target_Arcana_Drawn_Gen_FangPalm"
 data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:5"
 data "TargetConditions" "Character() and not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)"
 data "SpellRoll" "Attack(AttackType.MeleeWeaponAttack)"
-data "SpellSuccess" "DealDamage(MainMeleeWeapon+8d8, MainMeleeWeaponDamageType);IF(HasStatus('BLEEDING')):ApplyStatus(GAPING_WOUND,100,2);IF(HasStatus('BLEEDING')):RemoveStatus(BLEEDING);IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(HAMSTRING,100,2);ExecuteWeaponFunctors(MainHand)"
+data "SpellSuccess" "DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType);IF(HasStatus('BLEEDING')):ApplyStatus(GAPING_WOUND,100,2);IF(HasStatus('BLEEDING')):RemoveStatus(BLEEDING);IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(HAMSTRING,100,2);ExecuteWeaponFunctors(MainHand)"
 data "SpellProperties" "IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_3_TECH,100,0)"
 data "Icon" "Action_PushingAttack_Melee"
 data "DisplayName" "{{LH_FANG_NAME}}"
 data "Description" "{{LH_FANG_DESC}}"
-data "TooltipDamageList" "DealDamage(MainMeleeWeapon+8d8, MainMeleeWeaponDamageType)"
+data "TooltipDamageList" "DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType)"
 data "TooltipAttackSave" "MeleeWeaponAttack"
 data "CastTextEvent" "Cast"
 data "SpellAnimation" "8b8bb757-21ce-4e02-a2f3-97d55cf2f90b,,;6606c30b-be1c-4f17-ae6b-1a591c80b18c,366693ee-d97f-4294-a4dd-a2145ddc4e6a,9f2d32b9-529a-4b75-b3df-6e1ae1395280;f4ac302b-1569-404f-bd52-1fe443e265df,479ee5da-2967-41e1-b7d1-a94e864a5f25,79323098-edb3-4993-ba50-9b5f705e9878;e8a5c57f-855b-4227-acaa-11e8ce8d7d64,b5cb923d-0c08-4c20-89a9-44b9bf98c6cb,6282d127-0c06-4365-9d53-6f32ef350127;7bb52cd4-0b1c-4926-9165-fa92b75876a3,,;2b81c18b-9698-4262-a623-932c2bb1296d,ecbf9949-3b33-432c-b735-e47aaed0924a,e71a7c08-fdc1-4a0b-9a90-1c793c58553c;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,,"
@@ -349,17 +374,35 @@ data "SpellContainerID" "Target_Arcana_Drawn_Gen_FangPalm"
 data "ContainerSpells" ""
 data "TargetConditions" "Character() and not Self() and not Dead() and HasWeaponInMainHand() and not HasPassive('ARCANA_IS_CARD', context.Source)"
 data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
-data "SpellSuccess" "DealDamage(StrengthModifier*5,Bludgeoning,Magical);ApplyStatus(DISARM,100,0);IF(not HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(DISARMED,100,2);IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(DISARMED,100,4)"
+data "SpellSuccess" "DealDamage(StrengthModifier*5,Bludgeoning,Magical);ApplyStatus(DISARM,100,0);ApplyStatus(DISARMED,100,1);IF(not HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(LIONHEART_CLOSED_JAWS,100,2);IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(LIONHEART_CLOSED_JAWS,100,3)"
 data "SpellFail" "DealDamage((StrengthModifier*5)/2,Bludgeoning,Magical)"
 data "SpellProperties" "IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_3_TECH,100,0);IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_MAIDEN,100,-1)"
 data "Icon" "Action_DisarmingAttack_Melee"
 data "DisplayName" "{{LH_PALM_NAME}}"
 data "Description" "{{LH_PALM_DESC}}"
-data "DescriptionParams" "2;2"
+data "DescriptionParams" "2;1"
 data "TooltipDamageList" "DealDamage(StrengthModifier*5,Bludgeoning)"
 data "TooltipAttackSave" "Strength"
-data "TooltipStatusApply" "ApplyStatus(DISARMED,100,2)"
+data "TooltipStatusApply" "ApplyStatus(DISARMED,100,1);ApplyStatus(LIONHEART_CLOSED_JAWS,100,2)"
 data "SpellFlags" "IsSpell;IsMelee;IsHarmful"
+
+@file Status_BOOST
+@section LIONHEART STATUS
+
+new entry "LIONHEART_CLOSED_JAWS"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{LH_JAWS_NAME}}"
+data "Description" "{{LH_JAWS_DESC}}"
+data "Icon" "Action_DisarmingAttack_Melee"
+data "StackId" "LIONHEART_CLOSED_JAWS"
+data "StackType" "Overwrite"
+data "Boosts" "Disadvantage(AttackRoll);ActionResourceBlock(ReactionActionPoint)"
+data "StatusPropertyFlags" "ForceOverhead"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+@file Spell_Target
+@section Target_LIONHEART SPELLS
 
 new entry "Target_Arcana_Drawn_Spell_LionsJudgement"
 type "SpellData"
@@ -369,14 +412,15 @@ data "Level" "6"
 data "SpellSchool" "Evocation"
 data "Cooldown" "OncePerRest"
 data "TargetConditions" "Character() and Enemy() and not Dead() and HasAnyStatus({'LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source) and not HasPassive('ARCANA_IS_CARD', context.Source)"
+data "RequirementConditions" "HasAnyStatus({'LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)"
 data "SpellRoll" "Attack(AttackType.MeleeWeaponAttack)"
-data "SpellSuccess" "IF(HasHPPercentageLessThan(25) and HasHPLessThan(60)):Kill();IF(not (HasHPPercentageLessThan(25) and HasHPLessThan(60))):DealDamage(12d8,Radiant,Magical);DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);ExecuteWeaponFunctors(MainHand)"
+data "SpellSuccess" "IF(HasHPPercentageLessThan(20)):Kill();IF(not HasHPPercentageLessThan(20)):DealDamage(10d8,Radiant,Magical);DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);ExecuteWeaponFunctors(MainHand)"
 data "SpellProperties" "ApplyStatus(TRUE_STRIKE,100,1);ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_5_TECH,100,0)"
 data "Icon" "Spell_Enchantment_PowerWordKill"
 data "DisplayName" "{{LH_JUDGE_NAME}}"
 data "Description" "{{LH_JUDGE_DESC}}"
-data "DescriptionParams" "DealDamage(12d8,Radiant);Distance(12)"
-data "TooltipDamageList" "DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);DealDamage(12d8,Radiant)"
+data "DescriptionParams" "DealDamage(10d8,Radiant);Distance(12)"
+data "TooltipDamageList" "DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);DealDamage(10d8,Radiant)"
 data "TooltipAttackSave" "MeleeWeaponAttack"
 data "CastTextEvent" "Cast"
 data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:6"

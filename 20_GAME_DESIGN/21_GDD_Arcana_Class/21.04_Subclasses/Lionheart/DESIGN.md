@@ -2,7 +2,7 @@
 id: 21.04/Lionheart/DESIGN
 owner: Lead Class Designer
 state: design approved by the Owner (2026-12-07, LH1–LH78); balance pass approved (2026-12-07, LH79–LH83, values in 25, report in 22.05); not built
-reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6); 2026-12-07 ARC-0009 — balance pass (LH79–LH83): Maiden damage, crowd control on Throw and Palm, saves, reduction 2/3/4; 2026-12-07 ARC-0009 — ids approved (LH84, §12.5); 2026-12-07 ARC-0009 — LH85 (goals per feature, ARCANA_Aspect_Strength, new ids); 2026-12-09 ARC-0041 — LH92: Shelter's movement lasts the turn; §5.2 already says every side enters its form
+reviewed: 2026-10-17 ARC-0027 — propagation (00.08): renamed from 2026-10-15-lionheart-design.md; decisions and texts moved out of 55/_wip; 2026-12-07 ARC-0009 — level map v2 (LH77): every level carries something, the forms' ranks at 4 and 8; LH78 card levels and upcast (§6); 2026-12-07 ARC-0009 — balance pass (LH79–LH83): Maiden damage, crowd control on Throw and Palm, saves, reduction 2/3/4; 2026-12-07 ARC-0009 — ids approved (LH84, §12.5); 2026-12-07 ARC-0009 — LH85 (goals per feature, ARCANA_Aspect_Strength, new ids); 2026-12-09 ARC-0041 — LH92: Shelter's movement lasts the turn; §5.2 already says every side enters its form; 2026-12-09 ARC-0042 — LH94: One Beast (level 1, damage to anyone but the Villain halved), Shelter pulls, Fang and Judgement lower, Palm holds the jaws shut
 ---
 
 # The Lionheart — VIII · Strength · Aspect of Courage
@@ -110,7 +110,7 @@ itself; ***The Twelfth Labour*** is the thread that won't end when the Lionheart
 | **Play style** | Reach the Villain, stay in its reach, choose each turn between the Lion (damage, damage reduction) and the Maiden (control, the Villain's penalty against others), spend Courage on the right card |
 | **Combat style** | Melee, in the Villain's reach; light armour or none. Turn 1: *Pounce* onto the Villain, *Grip* it. Turn 2: Courage 1–2 — *Rend* or *Throw*. Turn 3+: *Second Edge*, then the ultimate with a full bar |
 | **Strengths** | (1) Takes the biggest enemy out of the fight — damage or lock-down · (2) shields the party from it (the Maiden's penalty) · (3) durable without heavy armour (Strength to AC, damage reduction) · (4) a full reset in the worst moment (*The Twelfth Labour*) |
-| **Weaknesses** | (1) Little against many equal enemies — one Villain (two from Tier II) · (2) must stay in melee; a Villain that keeps away starves Courage · (3) no Extra Attack without Courage · (4) light armour only; Strength saves are rare in BG3 · (5) little for allies (*Shelter*, *The Garland II*) |
+| **Weaknesses** | (1) Little against many equal enemies — one Villain (two from Tier II) · (2) must stay in melee; a Villain that keeps away starves Courage · (3) no Extra Attack without Courage · (4) light armour only; Strength saves are rare in BG3 · (5) little for allies (*Shelter*, *The Garland II*) · (6) ***One Beast***: damage to anyone but the Villain is halved (LH94) |
 | **Chassis** | §3 |
 | **Colour** | Heart Crimson `#d7263d` (light) / `#ff5a6e` (dark) |
 | **Emoji / Aspect VFX** | 🦁 / to choose (§13) |
@@ -284,8 +284,8 @@ more control** (distance, duration) *(25)* — and one more × of Strength in he
 
 - ***Lion's Pounce*** — leap to an enemy within **9 m** without provoking opportunity attacks; the next weapon attack
   this turn deals a small extra damage that grows with the slot level (upcast, LH78) *(25)*. Once per turn.
-- ***Maiden's Shelter*** — gain **9 m** of movement this turn and **throw an adjacent ally up to 5 m** back, out of an
-  enemy's reach (no Prone, no fall damage).
+- ***Maiden's Shelter*** — gain **9 m** of movement this turn and **pull an adjacent ally behind the Lionheart**, out of
+  an enemy's reach (no Prone, no fall damage). The Owner turned the push into a pull in the Toolkit (LH94).
 - No Courage price.
 
 ### 6.3 *Rend / Throw* — level 1, Action, price 2
@@ -320,12 +320,13 @@ Heracles and the Nemean lion: the card's hand closing the beast's jaw.
 
 ### 6.6 *Fang / Palm* — level 10, Action, price 3
 
-- ***Lion's Fang*** — a heavy weapon strike *(25)*; if the target is **Bleeding**, the bleeding becomes a **Gaping
+- ***Lion's Fang*** — a heavy weapon strike *(25; lowered in LH94)*; if the target is **Bleeding**, the bleeding becomes a **Gaping
   Wound** (vanilla `GAPING_WOUND`). **With 3 Courage:** the target is **Hamstrung** (vanilla `HAMSTRING`, movement
   halved) — the hunter cuts the tendon so the prey can't run.
 - ***Maiden's Palm*** — an open-hand strike at the weapon hands: **each enemy of the Lionheart's choice within
-  melee reach** makes a **Strength** save and is **Disarmed** *(25 turns)* on a failure; only the main target takes the
-  open hand's damage (LH80). **With 3 Courage:** the Disarmed lasts longer *(25)*.
+  melee reach** makes a **Strength** save; on a failure it is **Disarmed for 1 turn** and its jaws are **held shut**
+  *(25 turns)*: Disadvantage on attack rolls and no reactions (LH94). Only the main target takes the open hand's damage
+  (LH80). **With 3 Courage:** the jaws stay shut longer *(25)*.
 
 ### 6.7 *Second Edge* — passive, level 5
 
@@ -337,9 +338,10 @@ is spent. It's the only extra attack the subclass has — the second blade is ea
 
 Garen's *Demacian Justice*; the Justice whose number Strength carries.
 
-- **Requires 5 Courage** *(25)* and spends it. A Lion strike on one enemy (any enemy, not only the Villain).
-- If the target is below **25% HP** *and* below a **fixed HP cap** *(25)*, it **dies**. Otherwise it takes **heavy
-  damage** *(25)*. One rule for every enemy — no boss detection is needed (the Power Word Kill pattern).
+- **Requires 5 Courage** *(25)* and spends it; the button is off below 5 (LH94). A Lion strike on one enemy (any
+  enemy, not only the Villain).
+- If the target is below **20% HP**, it **dies** — no HP cap (LH94). Otherwise it takes **heavy damage** *(25)*. One
+  rule for every enemy — no boss detection is needed.
 - After a kill the Lionheart **sheathes** — enters the **Maiden** — and gains **12 m** of movement.
 
 ### 6.9 *Infinity* — the Aspect card (Tier I)
@@ -383,6 +385,14 @@ When an ally within **9 m** of the Lionheart **drops to 0 HP**, the enemy that d
 — replacing the current one (at Tier II, the head with the lower maximum HP) — and the Lionheart's **Courage
 fills to the cap**. If that enemy already is a Villain, only the Courage fills. The replaced Villain's change
 does not halve Courage (the fill happens after it).
+
+### 7.6 *One Beast* (level 1, the drawback)
+
+The Lionheart's heart is set on one beast: **damage the Lionheart deals to anyone but the Villain is halved** —
+enemies, allies and neutral creatures alike, with or without a Villain. At Tier II each Villain takes full damage
+(LH94). No vanilla boost halves the damage a creature deals, so the halving sits on the targets: from the start of
+combat an **18 m** aura on the Lionheart gives every other character a hidden status that halves damage taken from a
+Lionheart unless its owner is a Villain (probe P22). Beyond 18 m the damage is whole.
 
 ---
 
@@ -430,7 +440,7 @@ Veilwalker (DV35) took: a rank upgrades what the player already uses, so it adds
 
 | Level | What arrives | Headline | New concepts |
 |---|---|---|---|
-| **1** | ***Stand Before the Beast*** (the Villain, Courage, cap 3) · ***Drawing Steel*** (the two forms, rank 1) · cantrip *Claw / Grip* · *Pounce / Shelter* (Bonus Action) · *Rend / Throw* | "I face the beast and choose a hand" | ~8 |
+| **1** | ***Stand Before the Beast*** (the Villain, Courage, cap 3) · ***Drawing Steel*** (the two forms, rank 1) · ***One Beast*** (damage to anyone but the Villain halved) · cantrip *Claw / Grip* · *Pounce / Shelter* (Bonus Action) · *Rend / Throw* | "I face the beast and choose a hand" | ~8 |
 | **2** | ***The Garland I*** — Lion *Unbowed* · Maiden *Turn the Blow* | "Each form gains a rule of its own" | 2 |
 | **3** | **8 - Strength: Awakening** · Tier I ***The Nemean Lion*** (*Wear the Hide*) → Aspect card *Infinity* | "My Aspect wakes" | 3 |
 | **4** | **The forms, rank 2:** Lion +1d6 and reduction 3 · Maiden −1d6 *(25)* (+ feat) | "My forms grow stronger" | 0 (growth) |
@@ -542,7 +552,8 @@ The Kingmaker's pattern: each feature that needs Osiris has its own goal, named 
 | Seal: Concentration | `BreakConcentration()` in the status's `OnApplyFunctors` | 48× |
 | Seal: no reaction | `ActionResourceBlock(ReactionActionPoint)` | 52× |
 | Throw: size limit | `SizeEqualOrSmaller(Size.Large)` | 12× |
-| Judgement: execute | `HasHPPercentageLessThan(25, context.Target)` and `HasHPLessThan(<literal>)` | `HasHPLessThan(101)` (Power Word Kill) |
+| Judgement: execute | `HasHPPercentageLessThan(20)` alone, no HP cap (LH94) | `HasHPLessThan(101)` (Power Word Kill) |
+| One Beast: halved damage | `DamageReduction(All,Half)` on a hidden status the Lionheart's 18 m aura gives every other character, under `IF(HasPassive('Arcana_Passive_OneBeast',context.Source) and not HasStatus('LIONHEART_VILLAIN',context.Target))` (LH94, P22) | no vanilla boost halves damage dealt |
 | The Twelfth Labour | A BOOST status with `DownedStatus(<X>_DOWNED,…)`; the DOWNED status's `OnApplyFunctors` heal to full, fill Courage and remove the boost. Osiris keeps the boost only while a Villain stands | `RELENTLESS_ENDURANCE` / `RELENTLESS_ENDURANCE_DOWNED` |
 | Conditions | Vanilla `BLEEDING`, `GAPING_WOUND`, `HAMSTRING`, `FRIGHTENED`, `SILENCED`, `DISARMED`, `RESTRAINED`, `PRONE` | all present |
 
@@ -620,7 +631,8 @@ Villain checked).
 | Second Edge | With 0 Courage no extra attack is offered; with 1 it is, and using it spends 1; not using it spends nothing |
 | Card prices | *Rend* with 1 Courage: no Bleeding, nothing spent; with 2: Bleeding, 0 left |
 | Strangle the Lion | Can't be cast with 1 Courage; with 3 spends 3; the extra attack is free that turn; once per combat |
-| Lion's Judgement | A weak enemy under 25%: dies; a boss under 25% above the HP cap: heavy damage only; afterwards the Maiden and +12 m |
+| Lion's Judgement | Any enemy under 20%: dies; above: 10d8 Radiant on top of the weapon; the button is off below 5 Courage; afterwards the Maiden and +12 m |
+| One Beast | Hitting an ally, a neutral or a non-Villain enemy deals half; the Villain (each head at Tier II) takes full damage |
 | Wear the Hide | The Villain dies at Tier I: Courage kept whole, resistance for 1 turn; a Villain that flees still halves |
 | Many Heads | At Tier II two enemies carry *Villain*; each gives at most one gain per trigger per turn |
 | The Ordeal | An ally downed within 9 m: the killer becomes the Villain and Courage fills |

@@ -184,3 +184,25 @@ decision written down, or a test step that says what to do.
   - New negative passive: the Lionheart's damage to anyone who isn't a Villain is halved (enemies, allies, neutrals;
     with or without a Villain; each Villain of *Many Heads* takes full damage). No vanilla boost halves outgoing damage:
     it needs a target-side status and a probe.
+- 2026-12-09 — `[fechado] ARC-0042`: the replay round built (LH94). Backup:
+  `90_ARCHIVE/94_Safety_Backups/ARC-0042_2026-12-09_replay/` (stats both sides, progressions, English texts, the goal).
+  - Generator first (`gen_lionheart.pl`): *One Beast* (`Arcana_Passive_OneBeast`, `LIONHEART_ONE_BEAST_AURA` 18 m,
+    `LIONHEART_ONE_BEAST` with `DamageReduction(All,Half)` unless the owner is a Villain; probe P22), *The Garland II*
+    on `LIONHEART_GARLAND_LION_4/_8`, *Palm* + `LIONHEART_CLOSED_JAWS`, Fang 5d8 / 6d8, Judgement 20 % / 10d8 /
+    `RequirementConditions`, Shelter's negative `Force` and "Pull" text.
+  - Game: `_wip/Lionheart/arc0042b/make_patch.pl` built `arc0042b.patch` from the live entries (stops on any unexpected
+    value), applied with `stats_add.pl`, then `sort_stats.pl`. 6 new entries (1 passive, 5 statuses), 4 texts new,
+    3 changed. Counts: Passive 129 → 130 (Toolkit 130 → 131), Status_BOOST 428 → 433 (429 → 434), Target unchanged.
+    *One Beast* added to both level-1 nodes (`Progressions.lsx` and `.tbl`).
+  - Story: `ARCANA_Lionheart_StandBeforeTheBeast.txt` loses a Villain on `Dying` ("DIED"; `Died` stays as a fallback)
+    and the choice skips the Villain being replaced (at `Dying` it isn't dead yet). The old ticket comment in
+    `ARCANA_Lionheart_DrawingSteel.txt` removed: `check_osiris` 0 errors in 40 goals.
+  - Checks: `check_enums` 4072 valid; `check_cards` OK; `check_castable` OK; no repeated field on either side; no
+    unresolved text key; `cmp_gen` 0 missing, the same 16 older Toolkit differences.
+  - Docs: DECISIONS LH94; DESIGN §6.2, §6.6, §6.8, §7.6 (new), §9, §12.2, §14; 22.05 summary; 25.01 FangPalm,
+    LionsJudgement, PounceShelter; 25.02 `FEAT_Lionheart_OneBeast` (new); 23.02 sheets; 21.03; SPEC (Shelter, Garland II,
+    Fang/Palm, Judgement, level 1, P22, One Beast section); 05.02.
+  - QA: replay notes on L1.35, L3.2, L3.3, L7.3, L10.1, L10.4, L10.5, L10.7, L11.2–L11.4, L11.7, L11.8 (page and file);
+    L11.1 answered; new L1.45–L1.48 and L7.8 (*One Beast*). 111 done, 0 failed, 19 left.
+  - The Owner compiles the Story, reloads the Toolkit and checks the Passive and Status_BOOST tables before any save,
+    then replays.

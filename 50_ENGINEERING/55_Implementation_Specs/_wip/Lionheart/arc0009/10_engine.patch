@@ -22,6 +22,8 @@
 @loca LH_SBTB_DESC When your first turn in combat begins, the enemy with the highest maximum hit points becomes your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag>. When it dies or leaves the fight, the next one takes its place.<br><br>Gain 1 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> when you end your turn within [1] of your Villain, and 1 each time it makes an <LSTag Tooltip="AttackRoll">Attack Roll</LSTag> against you. You can hold up to 3 Courage.<br><br>Every fight begins with you in the <LSTag Type="Status" Tooltip="LIONHEART_MAIDEN">Maiden</LSTag>.
 @loca LH_DS_NAME Drawing Steel
 @loca LH_DS_DESC Attacking with a weapon puts you in the <LSTag Type="Status" Tooltip="LIONHEART_LION">Lion</LSTag>. Lion cards also put you in the Lion, and Maiden cards in the <LSTag Type="Status" Tooltip="LIONHEART_MAIDEN">Maiden</LSTag>. You are in one form at a time.<br><br>Both forms grow stronger at levels 4 and 8.
+@loca LH_ONEBEAST_NAME One Beast
+@loca LH_ONEBEAST_DESC Your heart is set on the beast. Damage you deal to anyone but your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> is halved.
 
 @file Passive
 @section KINGMAKER PASSIVES
@@ -384,4 +386,38 @@ data "Properties" "Highlighted"
 data "StatsFunctorContext" "OnAttack"
 data "Conditions" "IsWeaponAttack()"
 data "StatsFunctors" "IF(ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_8,100,-1);IF(ClassLevelHigherOrEqualThan(4,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(8,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION_4,100,-1);IF(not ClassLevelHigherOrEqualThan(4,'Arcana',context.Source)):ApplyStatus(SELF,LIONHEART_LION,100,-1)"
+
+new entry "Arcana_Passive_OneBeast"
+type "PassiveData"
+data "DisplayName" "{{LH_ONEBEAST_NAME}}"
+data "Description" "{{LH_ONEBEAST_DESC}}"
+data "Icon" "Spell_Enchantment_Bane"
+data "Properties" "Highlighted"
+data "StatsFunctorContext" "OnCombatStarted"
+data "StatsFunctors" "ApplyStatus(SELF,LIONHEART_ONE_BEAST_AURA,100,-1)"
+
+@file Status_BOOST
+@section LIONHEART STATUS
+
+new entry "LIONHEART_ONE_BEAST_AURA"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{LH_ONEBEAST_NAME}}"
+data "Icon" "Spell_Enchantment_Bane"
+data "StackId" "LIONHEART_ONE_BEAST_AURA"
+data "StackType" "Overwrite"
+data "AuraRadius" "18"
+data "AuraStatuses" "TARGET:IF(Character() and not Self()):ApplyStatus(LIONHEART_ONE_BEAST)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "LIONHEART_ONE_BEAST"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{LH_ONEBEAST_NAME}}"
+data "Icon" "Spell_Enchantment_Bane"
+data "StackId" "LIONHEART_ONE_BEAST"
+data "StackType" "Overwrite"
+data "Boosts" "IF(HasPassive('Arcana_Passive_OneBeast',context.Source) and not HasStatus('LIONHEART_VILLAIN',context.Target)):DamageReduction(All,Half)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
 

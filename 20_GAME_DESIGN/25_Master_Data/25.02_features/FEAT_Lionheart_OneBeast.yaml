@@ -1,0 +1,11 @@
+id: FEAT_Lionheart_OneBeast
+kind: feature
+subclass: Lionheart
+ticket: ARC-0042
+design: "21.04/Lionheart/DESIGN.md §7.6"
+balance_report: "22.05/Lionheart.md"
+game_ids: [Arcana_Passive_OneBeast, LIONHEART_ONE_BEAST_AURA, LIONHEART_ONE_BEAST]
+values:
+  level:          { value: 1, note: "both level-1 progression nodes (class and multiclass); a drawback (LH94)" }
+  damage_factor:  { value: 0.5, note: "damage the Lionheart deals to anyone but a Villain: enemies, allies and neutrals, with or without a Villain; each head at Tier II takes full damage" }
+  aura_radius:    { value: 18, unit: metres, note: "the aura on the Lionheart from the start of combat; beyond it the damage is whole" }

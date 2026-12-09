@@ -7,10 +7,11 @@ balance_report: "22.05/2026-12-07_ARC-0009_Lionheart_Balance.md"
 game_ids: []
 values:
   card_level:      { value: 5, note: "Action; price 3 Courage" }
-  fang_damage:     { value: 8d8, unit: damage, type: "the weapon's", note: "on top of the weapon hit; +1d8 at slot 6" }
+  fang_damage:     { value: 5d8, unit: damage, type: "the weapon's", note: "on top of the weapon hit; 6d8 at slot 6 (LH94, was 8d8)" }
   fang_gaping_wound: { value: 2, unit: turns, note: "a Bleeding target: the Bleeding becomes vanilla GAPING_WOUND (+2 Piercing per attack that damages it)" }
   fang_hamstring:  { value: 2, unit: turns, note: "with 3 Courage: vanilla HAMSTRING (movement halved)" }
   palm_save:       { value: Strength, note: "Owner, 2026-12-07; vanilla Disarming Attack pattern" }
-  palm_targets:    { value: "each enemy of the Lionheart's choice within 1.5 m", note: "each makes the save; Disarmed on a failure" }
+  palm_targets:    { value: "each enemy of the Lionheart's choice within 1.5 m", note: "each makes the save; Disarmed and Closed Jaws on a failure" }
   palm_damage:     { value: "Strength modifier x slot level", unit: damage, type: Bludgeoning, note: "the main target only; StrengthModifier*N (x5 at the card's level); half on a success" }
-  palm_disarmed:   { value: 2, unit: turns, note: "+1 turn at slot 6; with 3 Courage +2 turns" }
+  palm_disarmed:   { value: 1, unit: turns, note: "LH94 (was 2): the weapon is picked up again anyway" }
+  palm_closed_jaws: { value: 2, unit: turns, note: "LIONHEART_CLOSED_JAWS: Disadvantage on attack rolls, no reactions; 3 at slot 6; with 3 Courage +1 turn (LH94)" }

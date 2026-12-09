@@ -1250,7 +1250,20 @@
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(3)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="IF(HasStatus('LIONHEART_LION_4',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,3);IF(HasStatus('LIONHEART_LION_8',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,4)" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnStatusApplied;OnStatusRemoved" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('LIONHEART_LION_4')):ApplyStatus(LIONHEART_GARLAND_LION_4,100,-1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('LIONHEART_LION_8')):ApplyStatus(LIONHEART_GARLAND_LION_8,100,-1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and not HasStatus('LIONHEART_LION_4')):RemoveStatus(LIONHEART_GARLAND_LION_4);IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and not HasStatus('LIONHEART_LION_8')):RemoveStatus(LIONHEART_GARLAND_LION_8)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="823a5110-97ca-8fce-60b1-fa58912c0855" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_OneBeast" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd6a90028g7909gbedcg429ag0404b7372245" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h769c9be3g3212g7c44g79e8g073f3c28bf0c" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Bane" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCombatStarted" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(SELF,LIONHEART_ONE_BEAST_AURA,100,-1)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">

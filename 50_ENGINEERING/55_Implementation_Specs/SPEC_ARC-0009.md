@@ -4,7 +4,7 @@ ticket: ARC-0009
 status: ready
 implementation: claude
 author: Mod Engineer
-updated: 2026-12-07
+updated: 2026-12-09
 ---
 
 # SPEC_ARC-0009 · The Lionheart — implementation plan
@@ -207,7 +207,7 @@ Combat starts in the Maiden; any weapon attack puts the Lionheart in the Lion; a
 | Container | Level 1, `UseCosts "BonusActionPoint:1;SpellSlotsGroup:1:1:1"`; variants `_2`–`_6` generated | — | — |
 | *Lion's Pounce* | `using "Projectile_Jump"`, `SpellJumpType "Pounce"`, `TargetConditions` an enemy, range 9 m, no opportunity attacks (`IgnoreAoO` in `SpellFlags`: the jump alone drew them, L1.32 / ARC-0040), `Cooldown "OncePerTurn"`; `SpellProperties` applies `LIONHEART_POUNCE_<slot>` to SELF (1 turn), then `<ENTER_LION>` (a jump is not a weapon attack, so *Drawing Steel* never caught it: ARC-0041, LH92) | 9 m; 1d6 + 1d6 per slot above 1 (LH87) | `Projectile_Pounce_Panther_Summon` |
 | `LIONHEART_POUNCE_N` | Boost `IF(IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)):CharacterWeaponDamage(<N+1>d6)`; `RemoveEvents "OnAttack"` with `RemoveConditions "IsWeaponAttack()"`; `TickType "EndTurn"` | — | Hunter's Mark boost; remove-on-attack — **P9** |
-| *Maiden's Shelter* | Target an adjacent ally (`Ally() and not Self()`, range 1.5 m); `SpellProperties "Force(<d>,OriginToEntity);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);<ENTER_MAIDEN>"` — no `Aggressive`, no fall damage, no Prone | 9 m movement; ally 5 m + 1.5 m per slot above 1 | `Force`; the movement as vanilla `DASH` gives it |
+| *Maiden's Shelter* | Target an adjacent ally (`Ally() and not Self()`, range 1.5 m); `SpellProperties "Force(-<d>,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);<ENTER_MAIDEN>"` — a negative `Force` pulls the ally past the Lionheart, behind them (the Owner's Toolkit change, LH94); no `Aggressive`, no fall damage, no Prone | 9 m movement; ally 5 m + 1.5 m per slot above 1 | `Force`; the movement as vanilla `DASH` gives it |
 | `LIONHEART_SHELTER_STRIDE` | Visible BOOST with the card's name and icon: Boost `ActionResource(Movement,9,0)`, `TickType "EndTurn"`. Replaces `RestoreResource(SELF,Movement,9,0)`, which only refills spent movement (ARC-0041, LH92) — **P18** | 9 m | vanilla `DASH`, Mobile |
 
 ### 7 · Card · *Rend / Throw* (level 1, Action, price 2)
@@ -259,7 +259,7 @@ After a weapon attack with the Action, with 1 Courage or more, one more weapon a
 
 | Rule | How it is built | Value (25) | Anchor |
 |---|---|---|---|
-| Lion: reduction vs spells | Passive `Boosts "IF(HasStatus('LIONHEART_LION_4',context.Source) and not IsWeaponAttack()):DamageReduction(All,Flat,3);IF(HasStatus('LIONHEART_LION_8',context.Source) and not IsWeaponAttack()):DamageReduction(All,Flat,4)"` (rank 1 can't occur at level 7) | 3 / 4 | Heavy Armour Master — with **P3** |
+| Lion: reduction vs spells | Sub-statuses `LIONHEART_GARLAND_LION_4` / `_8` (hidden, `Boosts "IF(not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,3|4)"`), applied and removed with the Lion by the passive: `StatsFunctorContext "OnStatusApplied;OnStatusRemoved"`, `IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('LIONHEART_LION_4')):ApplyStatus(LIONHEART_GARLAND_LION_4,100,-1)` / `IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and not HasStatus('LIONHEART_LION_4')):RemoveStatus(…)`. The passive's old `Boosts` read `HasStatus(…,context.Source)`, and on damage taken `context.Source` is the attacker: it never matched (L7.3, LH94). Rank 1 can't occur at level 7 | 3 / 4 | vanilla `MAG_CHARGED_LIGHTNING` (apply / remove with a status); Heavy Armour Master — **P3** |
 | Maiden: allies' AC | The Maiden statuses at rank 4 and 8 apply `LIONHEART_GARLAND_AURA` while the Lionheart has the passive; the aura `AuraRadius 3`, `AuraStatuses "TARGET:IF(Ally() and not Self()):ApplyStatus(LIONHEART_GARLAND)"`; `LIONHEART_GARLAND` `Boosts "AC(1)"` | +1 AC, 3 m | aura fields (vanilla auras) |
 | Cap 5 | The passive is the Osiris band for the cap (§2) | 5 | — |
 
@@ -281,10 +281,10 @@ An ally downed within 9 m: the enemy that downed them becomes the Villain and Co
 
 | Side | How it is built | Value (25) | Anchor |
 |---|---|---|---|
-| *Lion's Fang* | Weapon attack; `SpellProperties` spend 3 under `<has 3>`; `SpellSuccess "DealDamage(MainMeleeWeapon + <8|9>d8, MainMeleeWeaponDamageType);IF(HasStatus('BLEEDING')):RemoveStatus(BLEEDING);IF(HasStatus('BLEEDING')):ApplyStatus(GAPING_WOUND,100,2);IF(<has 3>):ApplyStatus(HAMSTRING,100,2);ExecuteWeaponFunctors(MainHand)"` (the Bleeding test is read before the remove — order in the list) | 8d8 (+1d8 at slot 6); Gaping Wound 2; Hamstring 2 | `GAPING_WOUND`, `HAMSTRING` vanilla |
+| *Lion's Fang* | Weapon attack; `SpellProperties` spend 3 under `<has 3>`; `SpellSuccess "DealDamage(MainMeleeWeapon + <5|6>d8, MainMeleeWeaponDamageType);IF(HasStatus('BLEEDING')):RemoveStatus(BLEEDING);IF(HasStatus('BLEEDING')):ApplyStatus(GAPING_WOUND,100,2);IF(<has 3>):ApplyStatus(HAMSTRING,100,2);ExecuteWeaponFunctors(MainHand)"` (the Bleeding test is read before the remove — order in the list) | 8d8 (+1d8 at slot 6); Gaping Wound 2; Hamstring 2 | `GAPING_WOUND`, `HAMSTRING` vanilla |
 | *Maiden's Palm* | `SpellRoll "not SavingThrow(Ability.Strength, SourceSpellDC())"`; main target: `DealDamage(StrengthModifier*N,Bludgeoning,Magical)` (half on a success) + `ApplyStatus(DISARMED…)` on a failure; the group: `SpellProperties` with an area of 1.5 m around the Lionheart — `AreaRadius` on the side, `TargetConditions` enemy — each one saves and is Disarmed on a failure, no damage | ×slot (main target only); Disarmed 2 turns, +1 at slot 6, +2 with 3 Courage | `Target_DisarmingAttack` `IF(not SavingThrow(Ability.Strength, ManeuverSaveDC())):ApplyStatus(DISARM,100,0)`; `DISARM` → `DisarmWeapon()` |
 | "Of the Lionheart's choice" | Built as **every enemy within 1.5 m** (the engine has no pick-several for one save); allies are never targeted | — | **P13** (an Owner decision if the choice matters) |
-| Disarmed duration | `DISARM` drops the weapon (duration 0); the turns are a `DISARMED`-based status that blocks picking it up — T2 in vanilla | 2 / 3 / +2 | **P14** |
+| Disarmed and the jaws | `DISARM` drops the weapon (duration 0) and `DISARMED` lasts **1 turn** (the weapon is picked up again anyway); then `LIONHEART_CLOSED_JAWS` (visible, `ForceOverhead`; `Boosts "Disadvantage(AttackRoll);ActionResourceBlock(ReactionActionPoint)"`) for 2 turns, 3 at slot 6, +1 under `<has 3>` (LH94) | 1; 2 / 3 / +1 | **P14** |
 
 ### 14 · Card · *Lion's Judgement* (capstone, level 11, card level 6)
 
@@ -292,8 +292,8 @@ An ally downed within 9 m: the enemy that downed them becomes the Villain and Co
 
 | Rule | How it is built | Value (25) | Anchor |
 |---|---|---|---|
-| Gate | `TargetConditions "Enemy() and <has 5> and <card marker>"`; `Cooldown "OncePerRest"` (Long Rest; 12 entries in the mod use it); `UseCosts "ActionPoint:1;SpellSlotsGroup:1:1:6"`; `SpellProperties` spend 5. *Unique* is the deck's rule (one copy, §17), not a Stats flag | 5 Courage | the mod's `OncePerRest` cards |
-| The strike | Weapon attack with **Advantage**; on a hit: `IF(HasHPPercentageLessThan(25) and HasHPLessThan(60)):Kill();IF(not (HasHPPercentageLessThan(25) and HasHPLessThan(60))):DealDamage(12d8,Radiant,Magical)` + the weapon damage | 25%, 60 HP, 12d8 Radiant | `Target_PowerWordKill` (`Kill()`, `HasHPLessThan(101)`); Advantage is **P16** |
+| Gate | `TargetConditions "Enemy() and <has 5> and <card marker>"`; `RequirementConditions "<has 5>"` (the button is off below 5, LH94); `Cooldown "OncePerRest"` (Long Rest; 12 entries in the mod use it); `UseCosts "ActionPoint:1;SpellSlotsGroup:1:1:6"`; `SpellProperties` spend 5. *Unique* is the deck's rule (one copy, §17), not a Stats flag | 5 Courage | the mod's `OncePerRest` cards |
+| The strike | Weapon attack with **Advantage**; on a hit: `IF(HasHPPercentageLessThan(20)):Kill();IF(not HasHPPercentageLessThan(20)):DealDamage(10d8,Radiant,Magical)` + the weapon damage; no HP cap (LH94) | 20%, 10d8 Radiant | `Target_PowerWordKill` (`Kill()`, `HasHPLessThan(101)`); Advantage is **P16** |
 | After a kill | Osiris: `UsingSpellOnTarget` (:1269) with the Judgement records `(_LH,_T)`; `Died(_T)` while recorded → `ApplyStatus(_LH,"LIONHEART_JUDGEMENT_STRIDE",6.0,1,_LH)`; the row is cleared at the Lionheart's `TurnEnded`. The stride `Boosts "ActionResource(Movement,12,0)"` and its `OnApplyFunctors` run `<ENTER_MAIDEN>` | 12 m | `ActionResource(Movement, 10, 0)` vanilla |
 
 ### 15 · The Awakening — 8 · Strength
@@ -333,7 +333,7 @@ Twelfth Labour* (III).
 
 | Level | Passives added | Spells (list) | Other |
 |---|---|---|---|
-| 1 | `Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel` | `Target_Arcana_Drawn_Gen_ClawGrip;Target_Arcana_Drawn_Gen_PounceShelter;Target_Arcana_Drawn_Gen_RendThrow` | Courage cap 3; the forms rank 1; skill list, preset, proficiencies |
+| 1 | `Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel;Arcana_Passive_OneBeast` | `Target_Arcana_Drawn_Gen_ClawGrip;Target_Arcana_Drawn_Gen_PounceShelter;Target_Arcana_Drawn_Gen_RendThrow` | Courage cap 3; the forms rank 1; skill list, preset, proficiencies |
 | 2 | `Arcana_Passive_TheGarland_I` | `Interrupt_Arcana_Inner_Reaction_TurnTheBlow` (through the passive) | — |
 | 3 | `Arcana_Passive_Aspect_Strength_Awakening;Arcana_Passive_Aspect_Strength_I` | — (Tier I creates *Infinity*) | — |
 | 4 | — | — | the forms rank 2 (`ClassLevelHigherOrEqualThan(4)`); feat |
@@ -375,6 +375,17 @@ design goes to the Owner (OR-1).
 | P19 | `UseSpell(OBSERVER_SOURCE,…)` in an interrupt makes the observer (the Lionheart) cast at the source (the attacker) | `UseSpell(SWAP,…)` again (the attacked ally pushes) | L2.4 |
 | P20 | `SpellTypeIs(SpellType.Throw)` in a `DamageReduction` condition matches a thrown weapon's hit on the Lionheart | `not HasDamageEffectFlag(DamageFlags.Magical)`, vanilla Heavy Armour Master's | L4.2 |
 | P21 | `LIONHEART_SECOND_EDGE` applied by *Strangle the Lion*'s own `SpellProperties` survives that cast and offers the extra attack | apply `LIONHEART_SECOND_EDGE_Q` instead (the passive's queue) | L5.7 |
+| P22 | On damage taken, a status boost's `context.Source` is the attacker and `context.Target` the status's owner: `LIONHEART_ONE_BEAST`'s `IF(HasPassive('Arcana_Passive_OneBeast',context.Source) and not HasStatus('LIONHEART_VILLAIN',context.Target))` halves the Lionheart's damage on anyone but a Villain (the same reading explains L7.3) | swap `context.Source` and `context.Target` in that condition | L1.45–L1.48 |
+
+### One Beast (level 1, LH94)
+
+`Arcana_Passive_OneBeast` (`Highlighted`, both level-1 nodes), `LIONHEART_ONE_BEAST_AURA`, `LIONHEART_ONE_BEAST`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| The aura | The passive: `StatsFunctorContext "OnCombatStarted"`, `ApplyStatus(SELF,LIONHEART_ONE_BEAST_AURA,100,-1)`. The aura (hidden, `IgnoreResting`): `AuraRadius "18"`, `AuraStatuses "TARGET:IF(Character() and not Self()):ApplyStatus(LIONHEART_ONE_BEAST)"` | 18 m | `LIONHEART_GARLAND_AURA` |
+| The halving | `LIONHEART_ONE_BEAST` (hidden) on every other character: `Boosts "IF(HasPassive('Arcana_Passive_OneBeast',context.Source) and not HasStatus('LIONHEART_VILLAIN',context.Target)):DamageReduction(All,Half)"`. No vanilla boost halves the damage a creature deals, so it sits on the targets. Each Villain (two at Tier II) takes full damage | ×0.5 | **P22** |
+| Limits | Beyond 18 m the damage is whole. The aura first comes with a fight and then stays (`IgnoreResting`), so the halving also holds out of combat, as the text says; before the Lionheart's first fight the damage is whole | — | — |
 
 ## Not in the Lionheart (removed from the game)
 

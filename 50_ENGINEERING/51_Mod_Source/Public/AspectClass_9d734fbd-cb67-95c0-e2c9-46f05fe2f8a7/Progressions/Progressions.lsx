@@ -1189,7 +1189,7 @@
                     <attribute id="IsMulticlass" type="bool" value="true"/>
                     <attribute id="Level" type="uint8" value="1"/>
                     <attribute id="Name" type="LSString" value="Lionheart"/>
-                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel;Arcana_Passive_OneBeast"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(6f462ccd-e790-4c05-aa7c-4735833e39cd,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>
@@ -1200,7 +1200,7 @@
                     <attribute id="IsMulticlass" type="bool" value="false"/>
                     <attribute id="Level" type="uint8" value="1"/>
                     <attribute id="Name" type="LSString" value="Lionheart"/>
-                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_StandBeforeTheBeast;Arcana_Passive_DrawingSteel;Arcana_Passive_OneBeast"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(198db6b7-aa52-4f6a-a10c-33098ca540a8,4);SelectSkillsExpertise(198db6b7-aa52-4f6a-a10c-33098ca540a8,2);AddSpells(6f462ccd-e790-4c05-aa7c-4735833e39cd,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="7643bf5a-62fa-44c4-ab73-572e655554d2"/>

@@ -169,6 +169,25 @@ add($P, entry('Arcana_Passive_DrawingSteel', 'PassiveData',
     Icon => 'Action_Barbarian_Rage', Properties => 'Highlighted',
     StatsFunctorContext => 'OnAttack', Conditions => 'IsWeaponAttack()', StatsFunctors => $ENTER_LION,
     StatusGroups => 'SG_RemoveOnRespec'));
+# ARC-0042: One Beast (level 1, the drawback). No boost halves the damage a creature DEALS, so the halving sits on
+# the targets: an 18 m aura puts a hidden status on every other character, and that status halves damage taken from
+# a Lionheart unless its owner is a Villain. On damage taken, context.Source is the attacker and context.Target the
+# status's owner (as OnAttacked above) -- probe P22; plan B swaps the two.
+add($P, entry('Arcana_Passive_OneBeast', 'PassiveData',
+    DisplayName => L(LH_ONEBEAST_NAME => 'One Beast'),
+    Description => L(LH_ONEBEAST_DESC => "Your heart is set on the beast. Damage you deal to anyone but your $T_VILLAIN is halved."),
+    Icon => 'Spell_Enchantment_Bane', Properties => 'Highlighted',
+    StatsFunctorContext => 'OnCombatStarted', StatsFunctors => 'ApplyStatus(SELF,LIONHEART_ONE_BEAST_AURA,100,-1)',
+    StatusGroups => 'SG_RemoveOnRespec'));
+file($P, 'Status_BOOST', 'LIONHEART STATUS');
+add($P, entry('LIONHEART_ONE_BEAST_AURA', 'StatusData', StatusType => 'BOOST', DisplayName => '{{LH_ONEBEAST_NAME}}',
+    Icon => 'Spell_Enchantment_Bane', StackId => 'LIONHEART_ONE_BEAST_AURA', StackType => 'Overwrite', AuraRadius => '18',
+    AuraStatuses => 'TARGET:IF(Character() and not Self()):ApplyStatus(LIONHEART_ONE_BEAST)',
+    StatusPropertyFlags => "$TECH_FLAGS;IgnoreResting", StatusGroups => 'SG_RemoveOnRespec'));
+add($P, entry('LIONHEART_ONE_BEAST', 'StatusData', StatusType => 'BOOST', DisplayName => '{{LH_ONEBEAST_NAME}}',
+    Icon => 'Spell_Enchantment_Bane', StackId => 'LIONHEART_ONE_BEAST', StackType => 'Overwrite',
+    Boosts => "IF(HasPassive('Arcana_Passive_OneBeast',context.Source) and not HasStatus('LIONHEART_VILLAIN',context.Target)):DamageReduction(All,Half)",
+    StatusPropertyFlags => $TECH_FLAGS));
 own($P, @lorder[$loca_mark .. $#lorder]);
 
 # ================================================================= 20 · levels 1-2 (features 4-7)
@@ -262,9 +281,10 @@ add($P, entry($PS, 'SpellData', SpellType => 'Target', Level => 1, SpellSchool =
 add($P, entry('Target_Arcana_Created_Spell_PounceShelter_Shelter', 'SpellData', SpellType => 'Target', using => $PS,
     SpellContainerID => $PS, ContainerSpells => '', TargetRadius => '1.5',
     TargetConditions => "Character() and Ally() and not Self() and not Dead() and $MARK",
-    SpellProperties => "Force(5,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);$ENTER_MAIDEN",
+    # ARC-0042: the Owner turned the push into a pull (a negative Force draws the ally past you, behind you)
+    SpellProperties => "Force(-5,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);$ENTER_MAIDEN",
     Icon => 'Spell_Abjuration_ShieldOfFaith', DisplayName => L(LH_SHELTER_NAME => "Maiden's Shelter"),
-    Description => L(LH_SHELTER_DESC => "Push an adjacent ally [1] away from you, out of harm's way, and gain [2] of movement."),
+    Description => L(LH_SHELTER_DESC => "Pull an adjacent ally [1] behind you, out of harm's way, and gain [2] of movement."),
     DescriptionParams => 'Distance(5);Distance(9)', SpellAnimation => $ANIM{shove}, SpellFlags => 'IsSpell;IsMelee'));
 file($P, 'Spell_Projectile', 'Projectile_LIONHEART SPELLS');
 # vanilla Projectile_Pounce_Panther_Summon: a Projectile_Jump with SpellJumpType Pounce that can land on a character
@@ -447,9 +467,20 @@ add($P, entry('Arcana_Passive_TheGarland_II', 'PassiveData',
     DisplayName => L(LH_GARLAND2_NAME => 'The Garland II'),
     Description => L(LH_GARLAND2_DESC => "In the $T_LION, damage from spells and other attacks is reduced as much as weapon damage. In the $T_MAIDEN, allies within [1] gain +1 " . rule('ArmourClass', 'Armour Class') . ".<br><br>You can hold up to 5 $T_COURAGE."),
     DescriptionParams => 'Distance(3)', Icon => 'Spell_Abjuration_ShieldOfFaith', Properties => 'Highlighted',
-    Boosts => "IF(HasStatus('LIONHEART_LION_4',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,3);IF(HasStatus('LIONHEART_LION_8',context.Source) and not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,4)",
+    # ARC-0042: the spell part lives on a sub-status that follows the Lion (vanilla MAG_CHARGED_LIGHTNING pattern).
+    # The old IF(HasStatus('LIONHEART_LION_4',context.Source)) on the passive never matched on damage taken: there
+    # context.Source is the attacker (QA L7.3). The sub-status needs no entity check, like the Lion's own reduction.
+    StatsFunctorContext => 'OnStatusApplied;OnStatusRemoved',
+    StatsFunctors => join(';', (map { "IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('LIONHEART_LION_$_')):ApplyStatus(LIONHEART_GARLAND_LION_$_,100,-1)" } 4, 8),
+                               (map { "IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and not HasStatus('LIONHEART_LION_$_')):RemoveStatus(LIONHEART_GARLAND_LION_$_)" } 4, 8)),
     StatusGroups => 'SG_RemoveOnRespec'));
 file($P, 'Status_BOOST', 'LIONHEART STATUS');
+for my $r ([4, 3], [8, 4]) {
+    add($P, entry("LIONHEART_GARLAND_LION_$r->[0]", 'StatusData', StatusType => 'BOOST', DisplayName => '{{LH_GARLAND2_NAME}}',
+        Icon => 'Spell_Abjuration_ShieldOfFaith', StackId => 'LIONHEART_GARLAND_LION', StackType => 'Overwrite',
+        Boosts => "IF(not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,$r->[1])",
+        StatusPropertyFlags => "$TECH_FLAGS;IgnoreResting", StatusGroups => 'SG_RemoveOnRespec'));
+}
 my $gn = L(LH_GARLAND_NAME => 'The Garland');
 add($P, entry('LIONHEART_GARLAND_AURA', 'StatusData', StatusType => 'BOOST', DisplayName => $gn,
     Description => L(LH_GARLAND_AURA_DESC => 'Allies within [1] gain +1 ' . rule('ArmourClass', 'Armour Class') . '.'), DescriptionParams => 'Distance(3)',
@@ -481,10 +512,10 @@ my $spend3 = 'IF(' . has(3) . '):ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_3_TECH
 add($P, entry('Target_Arcana_Created_Spell_FangPalm_Fang', 'SpellData', SpellType => 'Target', using => 'Target_MainHandAttack',
     Level => 5, SpellContainerID => $FP, UseCosts => 'ActionPoint:1;SpellSlotsGroup:1:1:5',
     TargetConditions => "Character() and not Self() and not Dead() and $MARK",
-    SpellRoll => 'Attack(AttackType.MeleeWeaponAttack)', SpellSuccess => fang_success('8d8'), SpellProperties => $spend3,
+    SpellRoll => 'Attack(AttackType.MeleeWeaponAttack)', SpellSuccess => fang_success('5d8'), SpellProperties => $spend3,
     Icon => 'Action_PushingAttack_Melee', DisplayName => L(LH_FANG_NAME => "Lion's Fang"),
     Description => L(LH_FANG_DESC => 'Bite deep with your weapon. A ' . tag('BLEEDING', 'Bleeding') . ' target suffers a ' . tag('GAPING_WOUND', 'Gaping Wound') . " instead. With 3 $T_COURAGE, it is also " . tag('HAMSTRING', 'Hamstrung') . '.'),
-    TooltipDamageList => 'DealDamage(MainMeleeWeapon+8d8, MainMeleeWeaponDamageType)', TooltipAttackSave => 'MeleeWeaponAttack',
+    TooltipDamageList => 'DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType)', TooltipAttackSave => 'MeleeWeaponAttack',
     CastTextEvent => 'Cast', SpellAnimation => $ANIM{melee}, SpellFlags => 'IsAttack;IsMelee;IsHarmful;IsSpell'));
 add($P, entry('Target_Arcana_Created_Spell_FangPalm_Palm', 'SpellData', SpellType => 'Target', using => $FP,
     SpellContainerID => $FP, ContainerSpells => '',
@@ -493,21 +524,31 @@ add($P, entry('Target_Arcana_Created_Spell_FangPalm_Palm', 'SpellData', SpellTyp
     SpellSuccess => palm_success(5, 2), SpellFail => 'DealDamage((StrengthModifier*5)/2,Bludgeoning,Magical)',
     SpellProperties => "$spend3;$ENTER_MAIDEN",
     Icon => 'Action_DisarmingAttack_Melee', DisplayName => L(LH_PALM_NAME => "Maiden's Palm"),
-    Description => L(LH_PALM_DESC => "Strike the beast's weapon hand with your open palm, possibly leaving it " . tag('DISARMED', 'Disarmed') . " for [1]. With 3 $T_COURAGE, it stays Disarmed [2] longer."),
-    DescriptionParams => '2;2', TooltipDamageList => 'DealDamage(StrengthModifier*5,Bludgeoning)', TooltipAttackSave => 'Strength',
-    TooltipStatusApply => 'ApplyStatus(DISARMED,100,2)', SpellFlags => 'IsSpell;IsMelee;IsHarmful'));
+    # ARC-0042: Disarmed for 1 turn only (the weapon is picked up again anyway); the failure also closes the jaws
+    Description => L(LH_PALM_DESC => "Strike the beast's weapon hand with your open palm. On a failed save it is " . tag('DISARMED', 'Disarmed') . ' for 1 turn and its jaws are ' . tag('LIONHEART_CLOSED_JAWS', 'held shut') . " for [1]. With 3 $T_COURAGE, they stay shut [2] longer."),
+    DescriptionParams => '2;1', TooltipDamageList => 'DealDamage(StrengthModifier*5,Bludgeoning)', TooltipAttackSave => 'Strength',
+    TooltipStatusApply => 'ApplyStatus(DISARMED,100,1);ApplyStatus(LIONHEART_CLOSED_JAWS,100,2)', SpellFlags => 'IsSpell;IsMelee;IsHarmful'));
+file($P, 'Status_BOOST', 'LIONHEART STATUS');
+add($P, entry('LIONHEART_CLOSED_JAWS', 'StatusData', StatusType => 'BOOST',
+    DisplayName => L(LH_JAWS_NAME => 'Closed Jaws'),
+    Description => L(LH_JAWS_DESC => 'The Maiden holds its jaws shut. Has ' . rule('Disadvantage', 'Disadvantage') . ' on ' . rule('AttackRoll', 'Attack Rolls') . " and can't take reactions."),
+    Icon => 'Action_DisarmingAttack_Melee', StackId => 'LIONHEART_CLOSED_JAWS', StackType => 'Overwrite',
+    Boosts => 'Disadvantage(AttackRoll);ActionResourceBlock(ReactionActionPoint)',
+    StatusPropertyFlags => 'ForceOverhead', StatusGroups => 'SG_RemoveOnRespec'));
+file($P, 'Spell_Target', 'Target_LIONHEART SPELLS');
 
 # 14 · Lion's Judgement (capstone, card level 6; no variant)
 add($P, entry('Target_Arcana_Drawn_Spell_LionsJudgement', 'SpellData', SpellType => 'Target', using => 'Target_MainHandAttack',
     Level => 6, SpellSchool => 'Evocation', Cooldown => 'OncePerRest',
     TargetConditions => "Character() and Enemy() and not Dead() and " . has(5) . " and $MARK",
+    RequirementConditions => has(5),   # ARC-0042: the button greys out below 5 Courage
     SpellRoll => 'Attack(AttackType.MeleeWeaponAttack)',
-    # the kill test is read before the weapon's damage lands (P16: TRUE_STRIKE gives the Advantage)
-    SpellSuccess => 'IF(HasHPPercentageLessThan(25) and HasHPLessThan(60)):Kill();IF(not (HasHPPercentageLessThan(25) and HasHPLessThan(60))):DealDamage(12d8,Radiant,Magical);DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);ExecuteWeaponFunctors(MainHand)',
+    # the kill test is read before the weapon's damage lands (P16: TRUE_STRIKE gives the Advantage); ARC-0042: 20%, no HP cap, 10d8
+    SpellSuccess => 'IF(HasHPPercentageLessThan(20)):Kill();IF(not HasHPPercentageLessThan(20)):DealDamage(10d8,Radiant,Magical);DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);ExecuteWeaponFunctors(MainHand)',
     SpellProperties => 'ApplyStatus(TRUE_STRIKE,100,1);ApplyStatus(SELF,LIONHEART_COURAGE_SPEND_5_TECH,100,0)',
     Icon => 'Spell_Enchantment_PowerWordKill', DisplayName => L(LH_JUDGE_NAME => "Lion's Judgement"),
-    Description => L(LH_JUDGE_DESC => 'Judge an enemy with a weapon attack that has ' . rule('Advantage', 'Advantage') . ". On a hit, a creature below 25% of its hit points and below 60 hit points dies; any other takes an additional [1].<br><br>Spends 5 $T_COURAGE. If the creature dies, you gain [2] of movement and return to the $T_MAIDEN."),
-    DescriptionParams => 'DealDamage(12d8,Radiant);Distance(12)', TooltipDamageList => 'DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);DealDamage(12d8,Radiant)',
+    Description => L(LH_JUDGE_DESC => 'Judge an enemy with a weapon attack that has ' . rule('Advantage', 'Advantage') . ". On a hit, a creature below 20% of its hit points dies; any other takes an additional [1].<br><br>Spends 5 $T_COURAGE. If the creature dies, you gain [2] of movement and return to the $T_MAIDEN."),
+    DescriptionParams => 'DealDamage(10d8,Radiant);Distance(12)', TooltipDamageList => 'DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);DealDamage(10d8,Radiant)',
     TooltipAttackSave => 'MeleeWeaponAttack', CastTextEvent => 'Cast', UseCosts => 'ActionPoint:1;SpellSlotsGroup:1:1:6',
     SpellAnimation => $ANIM{melee}, SpellFlags => 'IsAttack;IsMelee;IsHarmful;IsSpell', MemoryCost => 1));
 file($P, 'Status_BOOST', 'LIONHEART STATUS');
@@ -528,8 +569,9 @@ sub roar_success { my $s = shift; 'DealDamage(2d4,Thunder,Magical);ApplyStatus(F
 sub seal_success { my $s = shift; "DealDamage(StrengthModifier*$s,Bludgeoning,Magical);ApplyStatus(LIONHEART_SEALED,100," . (2 + $s - 3) . ')' }
 sub fang_success { my $d = shift;
     "DealDamage(MainMeleeWeapon+$d, MainMeleeWeaponDamageType);IF(HasStatus('BLEEDING')):ApplyStatus(GAPING_WOUND,100,2);IF(HasStatus('BLEEDING')):RemoveStatus(BLEEDING);IF(" . has(3) . '):ApplyStatus(HAMSTRING,100,2);ExecuteWeaponFunctors(MainHand)' }
+# ARC-0042: Disarmed 1 turn; Closed Jaws $t turns (2, 3 at slot 6), +1 with 3 Courage
 sub palm_success { my ($s, $t) = @_;
-    "DealDamage(StrengthModifier*$s,Bludgeoning,Magical);ApplyStatus(DISARM,100,0);IF(not " . has(3) . "):ApplyStatus(DISARMED,100,$t);IF(" . has(3) . '):ApplyStatus(DISARMED,100,' . ($t + 2) . ')' }
+    "DealDamage(StrengthModifier*$s,Bludgeoning,Magical);ApplyStatus(DISARM,100,0);ApplyStatus(DISARMED,100,1);IF(not " . has(3) . "):ApplyStatus(LIONHEART_CLOSED_JAWS,100,$t);IF(" . has(3) . '):ApplyStatus(LIONHEART_CLOSED_JAWS,100,' . ($t + 1) . ')' }
 
 # ================================================================= 40 · the Awakening (feature 15)
 $P = '40_awakening'; $loca_mark = scalar @lorder;
@@ -624,7 +666,7 @@ for my $s (2 .. 6) {
     $setv->("Projectile_Arcana_Created_Spell_PounceShelter_Pounce_$s", 'SpellProperties', "ApplyStatus(SELF,LIONHEART_POUNCE_$s,100,1);$ENTER_LION");
     $setv->("Projectile_Arcana_Created_Spell_PounceShelter_Pounce_$s", 'DescriptionParams', $d);
     my $m = 5 + 1.5 * ($s - 1);
-    $setv->("Target_Arcana_Created_Spell_PounceShelter_Shelter_$s", 'SpellProperties', "Force($m,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);$ENTER_MAIDEN");
+    $setv->("Target_Arcana_Created_Spell_PounceShelter_Shelter_$s", 'SpellProperties', "Force(-$m,OriginToEntity,Friendly);ApplyStatus(SELF,LIONHEART_SHELTER_STRIDE,100,1);$ENTER_MAIDEN");
     $setv->("Target_Arcana_Created_Spell_PounceShelter_Shelter_$s", 'DescriptionParams', "Distance($m);Distance(9)");
     my $r = $s . 'd8';
     $setv->("Target_Arcana_Created_Spell_RendThrow_Rend_$s", 'SpellSuccess', rend_success($r));
@@ -646,12 +688,13 @@ for my $s (4 .. 6) {
     $setv->("Target_Arcana_Created_Spell_RoarSeal_Seal_$s", 'TooltipDamageList', "DealDamage(StrengthModifier*$s,Bludgeoning)");
     $setv->("Target_Arcana_Created_Spell_RoarSeal_Seal_$s", 'TooltipStatusApply', 'ApplyStatus(LIONHEART_SEALED,100,' . (2 + $s - 3) . ')');
 }
-$setv->('Target_Arcana_Created_Spell_FangPalm_Fang_6', 'SpellSuccess', fang_success('9d8'));
-$setv->('Target_Arcana_Created_Spell_FangPalm_Fang_6', 'TooltipDamageList', 'DealDamage(MainMeleeWeapon+9d8, MainMeleeWeaponDamageType)');
+$setv->('Target_Arcana_Created_Spell_FangPalm_Fang_6', 'SpellSuccess', fang_success('6d8'));
+$setv->('Target_Arcana_Created_Spell_FangPalm_Fang_6', 'TooltipDamageList', 'DealDamage(MainMeleeWeapon+6d8, MainMeleeWeaponDamageType)');
 $setv->('Target_Arcana_Created_Spell_FangPalm_Palm_6', 'SpellSuccess', palm_success(6, 3));
 $setv->('Target_Arcana_Created_Spell_FangPalm_Palm_6', 'SpellFail', 'DealDamage((StrengthModifier*6)/2,Bludgeoning,Magical)');
 $setv->('Target_Arcana_Created_Spell_FangPalm_Palm_6', 'TooltipDamageList', 'DealDamage(StrengthModifier*6,Bludgeoning)');
-$setv->('Target_Arcana_Created_Spell_FangPalm_Palm_6', 'DescriptionParams', '3;2');
+$setv->('Target_Arcana_Created_Spell_FangPalm_Palm_6', 'DescriptionParams', '3;1');
+$setv->('Target_Arcana_Created_Spell_FangPalm_Palm_6', 'TooltipStatusApply', 'ApplyStatus(DISARMED,100,1);ApplyStatus(LIONHEART_CLOSED_JAWS,100,3)');
 
 # ---------------------------------------------------------------- write
 make_path($OUT);

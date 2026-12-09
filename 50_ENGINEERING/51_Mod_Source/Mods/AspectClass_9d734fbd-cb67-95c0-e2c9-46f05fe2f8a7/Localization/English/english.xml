@@ -1783,7 +1783,7 @@
   <content contentuid="h19f9dad5ge8b3gc43bg75b7gcfa4450018ff" version="1">Pounce / Shelter</content>
   <content contentuid="hc4c5ecfagdc0eg7c6eg8dd3gf2a448f2d64d" version="1">Leap at the beast as the Lion, or move an ally out of harm's way as the Maiden.</content>
   <content contentuid="h7fa81befgfc40g4a7age923gc2a6caf3c97a" version="1">Maiden's Shelter</content>
-  <content contentuid="hbaf3d453gadf6g7be6g0bc7g17a3c85b93a5" version="2">Push an adjacent ally [1] away from you, out of harm's way, and gain [2] of movement.</content>
+  <content contentuid="hbaf3d453gadf6g7be6g0bc7g17a3c85b93a5" version="3">Pull an adjacent ally [1] behind you, out of harm's way, and gain [2] of movement.</content>
   <content contentuid="hf8e87dbegb8a5gb2d0gefa5gdbe4a342923e" version="1">Lion's Pounce</content>
   <content contentuid="hfdccd255g2eaeg834bg898fg3708237042b6" version="2">Leap at an enemy. Your next weapon hit this turn deals an additional [1].</content>
   <content contentuid="hbb9b7cc3gb397g1613g8215g8ef0cd0145c0" version="1">The next weapon hit this turn deals an additional [1].</content>
@@ -1825,9 +1825,9 @@
   <content contentuid="h3a165915g8d41g67cbgb6fcg5d47ab89f1dc" version="1">Lion's Fang</content>
   <content contentuid="h88501c70g357bg6817g632dg90bc1e3ab6cb" version="1">Bite deep with your weapon. A &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleeding&lt;/LSTag&gt; target suffers a &lt;LSTag Type="Status" Tooltip="GAPING_WOUND"&gt;Gaping Wound&lt;/LSTag&gt; instead. With 3 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;, it is also &lt;LSTag Type="Status" Tooltip="HAMSTRING"&gt;Hamstrung&lt;/LSTag&gt;.</content>
   <content contentuid="h8f10ab5bgb1afgc5dfg295cgff098b8d71aa" version="1">Maiden's Palm</content>
-  <content contentuid="h7320ee6dgde2aga128g8d5fgbad661e5fa7e" version="1">Strike the beast's weapon hand with your open palm, possibly leaving it &lt;LSTag Type="Status" Tooltip="DISARMED"&gt;Disarmed&lt;/LSTag&gt; for [1]. With 3 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;, it stays Disarmed [2] longer.</content>
+  <content contentuid="h7320ee6dgde2aga128g8d5fgbad661e5fa7e" version="2">Strike the beast's weapon hand with your open palm. On a failed save it is &lt;LSTag Type="Status" Tooltip="DISARMED"&gt;Disarmed&lt;/LSTag&gt; for 1 turn and its jaws are &lt;LSTag Type="Status" Tooltip="LIONHEART_CLOSED_JAWS"&gt;held shut&lt;/LSTag&gt; for [1]. With 3 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;, they stay shut [2] longer.</content>
   <content contentuid="ha71d9571g9fd8g7d79g9093g2c1baeb9ca1a" version="1">Lion's Judgement</content>
-  <content contentuid="h21b195dfg278bg2258g6170gda05424f66bf" version="1">Judge an enemy with a weapon attack that has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. On a hit, a creature below 25% of its hit points and below 60 hit points dies; any other takes an additional [1].&lt;br&gt;&lt;br&gt;Spends 5 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;. If the creature dies, you gain [2] of movement and return to the &lt;LSTag Type="Status" Tooltip="LIONHEART_MAIDEN"&gt;Maiden&lt;/LSTag&gt;.</content>
+  <content contentuid="h21b195dfg278bg2258g6170gda05424f66bf" version="2">Judge an enemy with a weapon attack that has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;. On a hit, a creature below 20% of its hit points dies; any other takes an additional [1].&lt;br&gt;&lt;br&gt;Spends 5 &lt;LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1"&gt;Courage&lt;/LSTag&gt;. If the creature dies, you gain [2] of movement and return to the &lt;LSTag Type="Status" Tooltip="LIONHEART_MAIDEN"&gt;Maiden&lt;/LSTag&gt;.</content>
   <content contentuid="ha4dbebcegdec7g3576gdc2cg0c35f1e13365" version="1">Judgement Stride</content>
   <content contentuid="hb3c37f01gbaf2g707eg49d1g8a095112a328" version="1">The judgement is done. Has [1] of extra movement.</content>
   <content contentuid="ha9b73fb1g633bge9f6g5b09gcecb1fbd5f7c" version="2">8 - Strength: Awakening</content>
@@ -1890,4 +1890,8 @@
   <content contentuid="ha8054fe1gabb1gada9g6799g40f23d4238a3" version="1">Seize a creature with your bare hands. It takes damage equal to your &lt;LSTag Tooltip="Strength"&gt;Strength&lt;/LSTag&gt; modifier plus [1] and is &lt;LSTag Type="Status" Tooltip="LIONHEART_GRIPPED"&gt;Gripped&lt;/LSTag&gt;, unable to move until its next turn.</content>
   <content contentuid="h642a4db5g701ag341cgbb7dg1f95ea14d6a4" version="1">Seize a creature with your bare hands. It takes damage equal to your &lt;LSTag Tooltip="Strength"&gt;Strength&lt;/LSTag&gt; modifier plus [1] and is &lt;LSTag Type="Status" Tooltip="LIONHEART_GRIPPED"&gt;Gripped&lt;/LSTag&gt;, unable to move until its next turn.</content>
   <content contentuid="h9135d67egdebfgc80fgf223g728b472e59dd" version="1">Seize a creature with your bare hands. It takes damage equal to your &lt;LSTag Tooltip="Strength"&gt;Strength&lt;/LSTag&gt; modifier plus [1] and is &lt;LSTag Type="Status" Tooltip="LIONHEART_GRIPPED"&gt;Gripped&lt;/LSTag&gt;, unable to move until its next turn.</content>
+  <content contentuid="hdebc253dgd94bg9dbdg1fc6g2116f705c68b" version="1">Closed Jaws</content>
+  <content contentuid="hb2a710dbg3722g73f3ge33dg8105e8a480ce" version="1">The Maiden holds its jaws shut. Has &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and can't take reactions.</content>
+  <content contentuid="hd6a90028g7909gbedcg429ag0404b7372245" version="1">One Beast</content>
+  <content contentuid="h769c9be3g3212g7c44g79e8g073f3c28bf0c" version="1">Your heart is set on the beast. Damage you deal to anyone but your &lt;LSTag Type="Status" Tooltip="LIONHEART_VILLAIN"&gt;Villain&lt;/LSTag&gt; is halved.</content>
 </contentList>

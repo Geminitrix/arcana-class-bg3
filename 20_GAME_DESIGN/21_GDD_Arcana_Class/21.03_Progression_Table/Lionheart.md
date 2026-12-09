@@ -13,7 +13,7 @@ sheets: `23.02_Spell_Sheets/Lionheart/`.
 
 | Level | Passives and rules | Cards | Why here |
 |---|---|---|---|
-| **1** | Stand Before the Beast (the Villain, Courage, cap 3) · Drawing Steel (the two forms, rank 1) | Claw / Grip (cantrip) · Pounce / Shelter (Bonus Action) · Rend / Throw | The duel plays from level 1: find the beast, stand in its reach, choose a hand |
+| **1** | Stand Before the Beast (the Villain, Courage, cap 3) · Drawing Steel (the two forms, rank 1) · One Beast (damage to anyone but the Villain halved, LH94) | Claw / Grip (cantrip) · Pounce / Shelter (Bonus Action) · Rend / Throw | The duel plays from level 1: find the beast, stand in its reach, choose a hand |
 | **2** | The Garland I (Lion *Unbowed* / Maiden *Turn the Blow*) | — | Each form gains a rule of its own; both usable at once |
 | **3** | 8 - Strength: Awakening · Tier I The Nemean Lion (*Wear the Hide*) | Aspect card Infinity (conjured at Tier I) | The Aspect wakes, alone on its level |
 | **4** | The forms, rank 2 (Lion +1d6, reduction 3 · Maiden −1d6) — *feat level, exception as WB16 / DV35* | — | The signature button grows beside the feat |

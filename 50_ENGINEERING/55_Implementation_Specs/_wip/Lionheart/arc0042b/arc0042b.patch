@@ -1,0 +1,118 @@
+# ARC-0042 (replay) -- written by make_patch.pl from the live game and gen_lionheart.pl; apply with stats_add.pl
+
+# G2: The Garland II's spell reduction on a sub-status that follows the Lion (QA L7.3)
+@file Passive
+@unset Arcana_Passive_TheGarland_II Boosts
+@set Arcana_Passive_TheGarland_II StatsFunctorContext OnStatusApplied;OnStatusRemoved
+@set Arcana_Passive_TheGarland_II StatsFunctors IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('LIONHEART_LION_4')):ApplyStatus(LIONHEART_GARLAND_LION_4,100,-1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('LIONHEART_LION_8')):ApplyStatus(LIONHEART_GARLAND_LION_8,100,-1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and not HasStatus('LIONHEART_LION_4')):RemoveStatus(LIONHEART_GARLAND_LION_4);IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and not HasStatus('LIONHEART_LION_8')):RemoveStatus(LIONHEART_GARLAND_LION_8)
+@file Status_BOOST
+@section LIONHEART STATUS
+
+new entry "LIONHEART_GARLAND_LION_4"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "h43f7c0ffg50e8g112egfba7gb864e6f4f0c4;1"
+data "Icon" "Spell_Abjuration_ShieldOfFaith"
+data "StackId" "LIONHEART_GARLAND_LION"
+data "StackType" "Overwrite"
+data "Boosts" "IF(not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,3)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "LIONHEART_GARLAND_LION_8"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "h43f7c0ffg50e8g112egfba7gb864e6f4f0c4;1"
+data "Icon" "Spell_Abjuration_ShieldOfFaith"
+data "StackId" "LIONHEART_GARLAND_LION"
+data "StackType" "Overwrite"
+data "Boosts" "IF(not (IsWeaponAttack() or SpellTypeIs(SpellType.Throw))):DamageReduction(All,Flat,4)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+# P: Maiden's Palm -- Disarmed 1 turn and Closed Jaws
+@loca LH_JAWS_NAME Closed Jaws
+@loca LH_JAWS_DESC The Maiden holds its jaws shut. Has <LSTag Tooltip="Disadvantage">Disadvantage</LSTag> on <LSTag Tooltip="AttackRoll">Attack Rolls</LSTag> and can't take reactions.
+@file Status_BOOST
+@section LIONHEART STATUS
+
+new entry "LIONHEART_CLOSED_JAWS"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{LH_JAWS_NAME}}"
+data "Description" "{{LH_JAWS_DESC}}"
+data "Icon" "Action_DisarmingAttack_Melee"
+data "StackId" "LIONHEART_CLOSED_JAWS"
+data "StackType" "Overwrite"
+data "Boosts" "Disadvantage(AttackRoll);ActionResourceBlock(ReactionActionPoint)"
+data "StatusPropertyFlags" "ForceOverhead"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+@file Spell_Target
+@set Target_Arcana_Created_Spell_FangPalm_Palm SpellSuccess DealDamage(StrengthModifier*5,Bludgeoning,Magical);ApplyStatus(DISARM,100,0);ApplyStatus(DISARMED,100,1);IF(not HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(LIONHEART_CLOSED_JAWS,100,2);IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(LIONHEART_CLOSED_JAWS,100,3)
+@set Target_Arcana_Created_Spell_FangPalm_Palm DescriptionParams 2;1
+@set Target_Arcana_Created_Spell_FangPalm_Palm TooltipStatusApply ApplyStatus(DISARMED,100,1);ApplyStatus(LIONHEART_CLOSED_JAWS,100,2)
+@loca h7320ee6dgde2aga128g8d5fgbad661e5fa7e Strike the beast's weapon hand with your open palm. On a failed save it is <LSTag Type="Status" Tooltip="DISARMED">Disarmed</LSTag> for 1 turn and its jaws are <LSTag Type="Status" Tooltip="LIONHEART_CLOSED_JAWS">held shut</LSTag> for [1]. With 3 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag>, they stay shut [2] longer.
+@set Target_Arcana_Created_Spell_FangPalm_Palm_6 SpellSuccess DealDamage(StrengthModifier*6,Bludgeoning,Magical);ApplyStatus(DISARM,100,0);ApplyStatus(DISARMED,100,1);IF(not HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(LIONHEART_CLOSED_JAWS,100,3);IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(LIONHEART_CLOSED_JAWS,100,4)
+@set Target_Arcana_Created_Spell_FangPalm_Palm_6 DescriptionParams 3;1
+@set Target_Arcana_Created_Spell_FangPalm_Palm_6 TooltipStatusApply ApplyStatus(DISARMED,100,1);ApplyStatus(LIONHEART_CLOSED_JAWS,100,3)
+
+# F: Lion's Fang -- weapon + 5d8 (6d8 at slot 6)
+@file Spell_Target
+@set Target_Arcana_Created_Spell_FangPalm_Fang SpellSuccess DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType);IF(HasStatus('BLEEDING')):ApplyStatus(GAPING_WOUND,100,2);IF(HasStatus('BLEEDING')):RemoveStatus(BLEEDING);IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(HAMSTRING,100,2);ExecuteWeaponFunctors(MainHand)
+@set Target_Arcana_Created_Spell_FangPalm_Fang TooltipDamageList DealDamage(MainMeleeWeapon+5d8, MainMeleeWeaponDamageType)
+@set Target_Arcana_Created_Spell_FangPalm_Fang_6 SpellSuccess DealDamage(MainMeleeWeapon+6d8, MainMeleeWeaponDamageType);IF(HasStatus('BLEEDING')):ApplyStatus(GAPING_WOUND,100,2);IF(HasStatus('BLEEDING')):RemoveStatus(BLEEDING);IF(HasAnyStatus({'LIONHEART_COURAGE_3','LIONHEART_COURAGE_4','LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)):ApplyStatus(HAMSTRING,100,2);ExecuteWeaponFunctors(MainHand)
+@set Target_Arcana_Created_Spell_FangPalm_Fang_6 TooltipDamageList DealDamage(MainMeleeWeapon+6d8, MainMeleeWeaponDamageType)
+
+# J: Lion's Judgement -- below 20% dies, no HP cap; 10d8; the button needs 5 Courage
+@file Spell_Target
+@set Target_Arcana_Drawn_Spell_LionsJudgement SpellSuccess IF(HasHPPercentageLessThan(20)):Kill();IF(not HasHPPercentageLessThan(20)):DealDamage(10d8,Radiant,Magical);DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);ExecuteWeaponFunctors(MainHand)
+@set Target_Arcana_Drawn_Spell_LionsJudgement DescriptionParams DealDamage(10d8,Radiant);Distance(12)
+@set Target_Arcana_Drawn_Spell_LionsJudgement TooltipDamageList DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);DealDamage(10d8,Radiant)
+@set Target_Arcana_Drawn_Spell_LionsJudgement RequirementConditions HasAnyStatus({'LIONHEART_COURAGE_5','LIONHEART_COURAGE_6','LIONHEART_COURAGE_7'},{},{},context.Source)
+@loca h21b195dfg278bg2258g6170gda05424f66bf Judge an enemy with a weapon attack that has <LSTag Tooltip="Advantage">Advantage</LSTag>. On a hit, a creature below 20% of its hit points dies; any other takes an additional [1].<br><br>Spends 5 <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag>. If the creature dies, you gain [2] of movement and return to the <LSTag Type="Status" Tooltip="LIONHEART_MAIDEN">Maiden</LSTag>.
+
+# S: Maiden's Shelter pulls (the Owner's Toolkit change, kept); the text follows
+@file Spell_Target
+@loca hbaf3d453gadf6g7be6g0bc7g17a3c85b93a5 Pull an adjacent ally [1] behind you, out of harm's way, and gain [2] of movement.
+
+# O: One Beast -- the passive, its aura and the halving status (probe P22)
+@loca LH_ONEBEAST_NAME One Beast
+@loca LH_ONEBEAST_DESC Your heart is set on the beast. Damage you deal to anyone but your <LSTag Type="Status" Tooltip="LIONHEART_VILLAIN">Villain</LSTag> is halved.
+@file Passive
+@section LIONHEART PASSIVES
+
+new entry "Arcana_Passive_OneBeast"
+type "PassiveData"
+data "DisplayName" "{{LH_ONEBEAST_NAME}}"
+data "Description" "{{LH_ONEBEAST_DESC}}"
+data "Icon" "Spell_Enchantment_Bane"
+data "Properties" "Highlighted"
+data "StatsFunctorContext" "OnCombatStarted"
+data "StatsFunctors" "ApplyStatus(SELF,LIONHEART_ONE_BEAST_AURA,100,-1)"
+
+@file Status_BOOST
+@section LIONHEART STATUS
+
+new entry "LIONHEART_ONE_BEAST_AURA"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{LH_ONEBEAST_NAME}}"
+data "Icon" "Spell_Enchantment_Bane"
+data "StackId" "LIONHEART_ONE_BEAST_AURA"
+data "StackType" "Overwrite"
+data "AuraRadius" "18"
+data "AuraStatuses" "TARGET:IF(Character() and not Self()):ApplyStatus(LIONHEART_ONE_BEAST)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "LIONHEART_ONE_BEAST"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{LH_ONEBEAST_NAME}}"
+data "Icon" "Spell_Enchantment_Bane"
+data "StackId" "LIONHEART_ONE_BEAST"
+data "StackType" "Overwrite"
+data "Boosts" "IF(HasPassive('Arcana_Passive_OneBeast',context.Source) and not HasStatus('LIONHEART_VILLAIN',context.Target)):DamageReduction(All,Half)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+

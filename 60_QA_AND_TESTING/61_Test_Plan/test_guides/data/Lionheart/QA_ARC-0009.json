@@ -292,12 +292,12 @@
                "title" : "*Pounce / Shelter* is once per turn"
             },
             {
-               "expected" : "the ally lands about 5 m away, not Prone, no damage; the Lionheart shows *Maiden's Shelter* (the status) and can move 9 m more this turn.",
-               "fails" : "the ally falls Prone or takes damage, or no movement is gained.",
+               "expected" : "the text says *pull*; the ally ends behind the Lionheart, not Prone, no damage; the Lionheart shows *Maiden's Shelter* (the status) and can move 9 m more this turn.",
+               "fails" : "the ally is pushed away instead, falls Prone or takes damage; no movement is gained; or the text still says *push*.",
                "id" : "L1.35",
-               "rule" : "LH §6.2, shelter_throw 5 m, shelter_movement 9 m (LH92) · SPEC P18",
-               "steps" : "Play *Maiden's Shelter* on an adjacent ally.",
-               "title" : "*Maiden's Shelter* throws an ally 5 m away from you and gives you 9 m"
+               "rule" : "LH §6.2, shelter_pull 5 m, shelter_movement 9 m (LH92, LH94) · SPEC P18",
+               "steps" : "Play *Maiden's Shelter* on an adjacent ally; read the card's text first.",
+               "title" : "*Maiden's Shelter* pulls an ally behind you and gives you 9 m"
             },
             {
                "expected" : "weapon damage + 1d8, no Bleeding, Courage still 1.",
@@ -372,6 +372,40 @@
                "rule" : "LH §5.2 (\"Playing a card's side puts the Lionheart in that side's form\") · LH92 (ARC-0041 G2)",
                "steps" : "In the Maiden, play *Lion's Pounce* on an enemy and attack nothing. Next turn, play *Maiden's Shelter*. Then play *Lion's Claw* and *Maiden's Grip*, and check the form after each.",
                "title" : "Every card side puts you in its form; *Lion's Pounce* enters the Lion"
+            },
+            {
+               "expected" : "the damage is halved (the log shows the reduction).",
+               "fails" : "full damage.",
+               "id" : "L1.45",
+               "planb" : "SPEC P22 (swap `context.Source` and `context.Target` in `LIONHEART_ONE_BEAST`).",
+               "rule" : "LH §7.6, LH94, damage_factor 0.5 · SPEC P22",
+               "steps" : "In a fight with a Villain and another enemy, hit the other enemy with *Lion's Claw*; read the combat log.",
+               "title" : "*One Beast*: an enemy that isn't the Villain takes half damage"
+            },
+            {
+               "expected" : "full damage.",
+               "fails" : "halved.",
+               "id" : "L1.46",
+               "planb" : "SPEC P22.",
+               "rule" : "LH §7.6, LH94 · SPEC P22",
+               "steps" : "Same fight; hit the Villain with *Lion's Claw*.",
+               "title" : "*One Beast*: the Villain takes full damage"
+            },
+            {
+               "expected" : "the damage is halved; an ally's damage to the same target is not.",
+               "fails" : "full damage, or another character's damage is halved too.",
+               "id" : "L1.47",
+               "rule" : "LH §7.6, LH94 (enemies, allies and neutrals)",
+               "steps" : "Attack an ally within 18 m with a weapon (force the attack).",
+               "title" : "*One Beast*: an ally hit by the Lionheart takes half damage"
+            },
+            {
+               "expected" : "*One Beast* listed with its text, next to *Stand Before the Beast* and *Drawing Steel*.",
+               "fails" : "missing in either.",
+               "id" : "L1.48",
+               "rule" : "LH §7.6, LH94",
+               "steps" : "Open the character sheet at level 1 (a new Lionheart and a multiclass into it).",
+               "title" : "*One Beast* shows among your passives"
             }
          ]
       },
@@ -776,6 +810,14 @@
                "rule" : "LH78, roar_frightened / seal_duration +1 per slot",
                "steps" : "Cast each side with a level-4 slot on targets that fail.",
                "title" : "*Roar / Seal* at slot 4: Frightened and Sealed for 3 turns"
+            },
+            {
+               "expected" : "both Villains take full damage; the third enemy takes half.",
+               "fails" : "a Villain's damage is halved, or the third enemy's is not.",
+               "id" : "L7.8",
+               "rule" : "LH §7.6, LH94 · SPEC P22",
+               "steps" : "With two Villains, hit each with a weapon; then hit a third enemy.",
+               "title" : "*One Beast*: at Tier II each Villain takes full damage"
             }
          ]
       },
@@ -867,12 +909,12 @@
          "setup" : "the Lionheart at level 10; enemies with weapons.",
          "tests" : [
             {
-               "expected" : "weapon damage + 8d8.",
+               "expected" : "weapon damage + 5d8, and the tooltip says so.",
                "fails" : "another value.",
                "id" : "L10.1",
-               "rule" : "LH §6.6, fang_damage 8d8",
-               "steps" : "Cast *Fang / Palm* (level-5 slot); hit with *Lion's Fang*.",
-               "title" : "*Lion's Fang* deals +8d8 on a hit"
+               "rule" : "LH §6.6, fang_damage 5d8 (LH94)",
+               "steps" : "Cast *Fang / Palm* (level-5 slot); hit with *Lion's Fang*; read the tooltip too.",
+               "title" : "*Lion's Fang* deals +5d8 on a hit"
             },
             {
                "expected" : "*Bleeding* ends and *Gaping Wound* (2 turns) takes its place.",
@@ -891,22 +933,22 @@
                "title" : "*Lion's Fang* with 3 Courage: Hamstrung, Courage spent"
             },
             {
-               "expected" : "both roll Strength; each that fails drops its weapon (*Disarmed*); allies are never affected.",
-               "fails" : "only the main target rolls.",
+               "expected" : "both roll Strength; each that fails drops its weapon (*Disarmed*) and shows *Closed Jaws*; allies are never affected.",
+               "fails" : "only the main target rolls, or a failure gives no *Closed Jaws*.",
                "id" : "L10.4",
                "planb" : "SPEC P13.",
-               "rule" : "LH80, LH82, palm_targets · SPEC P13",
+               "rule" : "LH80, LH82, LH94, palm_targets · SPEC P13",
                "steps" : "Two armed enemies adjacent to the Lionheart; *Maiden's Palm* on one.",
-               "title" : "*Maiden's Palm*: each enemy within 1.5 m saves and is Disarmed on a failure"
+               "title" : "*Maiden's Palm*: each enemy within 1.5 m saves; a failure disarms it and holds its jaws shut"
             },
             {
-               "expected" : "it can't take its weapon back for 2 turns.",
-               "fails" : "it picks it up at once.",
+               "expected" : "*Disarmed* ends after 1 turn; for 2 turns it attacks with Disadvantage and takes no reactions.",
+               "fails" : "*Disarmed* lasts longer, or *Closed Jaws* doesn't hold.",
                "id" : "L10.5",
                "planb" : "SPEC P14.",
-               "rule" : "palm_disarmed 2 · SPEC P14",
-               "steps" : "Same; watch the disarmed enemy's next turns.",
-               "title" : "Disarmed lasts 2 turns"
+               "rule" : "palm_disarmed 1, palm_closed_jaws 2 (LH94) · SPEC P14",
+               "steps" : "Same; watch the disarmed enemy's next turns: attack it, and provoke its reaction.",
+               "title" : "Disarmed lasts 1 turn; *Closed Jaws* lasts 2"
             },
             {
                "expected" : "the main target takes 10 Bludgeoning (+2 × 5) on a failure (5 on a success); the other takes none.",
@@ -917,12 +959,12 @@
                "title" : "*Maiden's Palm* deals damage to the main target only"
             },
             {
-               "expected" : "4 turns; Courage 0.",
-               "fails" : "2 turns.",
+               "expected" : "*Disarmed* 1 turn, *Closed Jaws* 3 turns; Courage 0.",
+               "fails" : "*Closed Jaws* 2 turns.",
                "id" : "L10.7",
-               "rule" : "palm_disarmed (+2 turns with 3 Courage)",
+               "rule" : "palm_closed_jaws (+1 turn with 3 Courage, LH94)",
                "steps" : "At Courage 3, *Maiden's Palm* until a failure.",
-               "title" : "*Maiden's Palm* with 3 Courage: Disarmed 4 turns"
+               "title" : "*Maiden's Palm* with 3 Courage: *Closed Jaws* 3 turns"
             },
             {
                "expected" : "6 Bludgeoning (with +2).",
@@ -938,7 +980,7 @@
          "id" : "L11",
          "level" : 11,
          "name" : "Level 11 — Lion's Judgement",
-         "setup" : "the Lionheart at level 11; a fight with a weak enemy and a strong one (more than 240 maximum HP, or any enemy that stays above 60 HP below 25%).",
+         "setup" : "the Lionheart at level 11; a fight with a weak enemy and a strong one (any enemy you can bring to 20–30% of its HP).",
          "tests" : [
             {
                "expected" : "the attack roll shows Advantage.",
@@ -950,28 +992,28 @@
                "title" : "*Lion's Judgement* rolls with Advantage"
             },
             {
-               "expected" : "not castable.",
-               "fails" : "it casts.",
+               "expected" : "greyed out at 4, usable at 5.",
+               "fails" : "usable at 4, or the button stays off at 5.",
                "id" : "L11.2",
-               "rule" : "price_lions_judgement 5",
-               "steps" : "At Courage 4, try to cast it.",
-               "title" : "*Lion's Judgement* needs 5 Courage"
+               "rule" : "price_lions_judgement 5, RequirementConditions (LH94)",
+               "steps" : "At Courage 4, look at the button; then reach 5.",
+               "title" : "*Lion's Judgement*'s button is off below 5 Courage"
             },
             {
-               "expected" : "it dies.",
+               "expected" : "it dies; the text says \"below 20%\".",
                "fails" : "it survives.",
                "id" : "L11.3",
-               "rule" : "execute_hp_percent 25, execute_hp_cap 60",
-               "steps" : "Bring the weak enemy below 25% of its HP; hit it with *Lion's Judgement*.",
-               "title" : "An enemy below 25% and below 60 HP dies"
+               "rule" : "execute_hp_percent 20, no HP cap (LH94)",
+               "steps" : "Bring the strong enemy below 20% of its HP (more than 60 HP left if you can); hit it with *Lion's Judgement*.",
+               "title" : "An enemy below 20% dies, whatever its HP"
             },
             {
-               "expected" : "weapon damage + 12d8 Radiant; no instant death.",
-               "fails" : "it dies outright, or the 12d8 is missing.",
+               "expected" : "weapon damage + 10d8 Radiant; no instant death; the tooltip says 10d8.",
+               "fails" : "it dies outright, or another value.",
                "id" : "L11.4",
-               "rule" : "damage 12d8",
-               "steps" : "Bring the strong enemy below 25% but above 60 HP; hit it.",
-               "title" : "An enemy below 25% but above 60 HP takes 12d8 Radiant instead"
+               "rule" : "damage 10d8 (LH94)",
+               "steps" : "Bring an enemy to 20–30% of its HP; hit it.",
+               "title" : "An enemy at 20% or more takes 10d8 Radiant instead"
             },
             {
                "expected" : "*Maiden* and +12 m of movement.",
@@ -990,20 +1032,20 @@
                "title" : "*Lion's Judgement* is once per Long Rest"
             },
             {
-               "expected" : "weapon damage + 9d8.",
-               "fails" : "+ 8d8.",
+               "expected" : "weapon damage + 6d8.",
+               "fails" : "+ 5d8, or the old 9d8.",
                "id" : "L11.7",
-               "rule" : "LH78",
+               "rule" : "LH78, LH94",
                "steps" : "Cast *Fang / Palm* with a level-6 slot; hit with *Lion's Fang*.",
-               "title" : "*Lion's Fang* at slot 6 deals +9d8"
+               "title" : "*Lion's Fang* at slot 6 deals +6d8"
             },
             {
-               "expected" : "3 turns; 12 damage to the main target (+2 × 6).",
-               "fails" : "2 turns.",
+               "expected" : "*Disarmed* 1 turn, *Closed Jaws* 3 turns; 12 damage to the main target (+2 × 6).",
+               "fails" : "*Closed Jaws* 2 turns.",
                "id" : "L11.8",
-               "rule" : "LH78, palm_disarmed +1 at slot 6",
+               "rule" : "LH78, LH94, palm_closed_jaws 3 at slot 6",
                "steps" : "Cast *Fang / Palm* with a level-6 slot; *Maiden's Palm* until a failure.",
-               "title" : "*Maiden's Palm* at slot 6: Disarmed 3 turns"
+               "title" : "*Maiden's Palm* at slot 6: *Closed Jaws* 3 turns"
             }
          ]
       },

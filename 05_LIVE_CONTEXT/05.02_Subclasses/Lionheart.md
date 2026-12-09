@@ -1,13 +1,13 @@
 ---
-source: 51 (Progressions, Lists, ClassDescriptions, Stats, Story goals ARCANA_Lionheart_* and ARCANA_Aspect_Strength, CardDB.lua) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH93) · SPEC_ARC-0009
-synced_at: 2026-12-09 (ARC-0040, ARC-0041 and ARC-0042 fixes in the game files; the Owner is replaying QA_ARC-0009)
+source: 51 (Progressions, Lists, ClassDescriptions, Stats, Story goals ARCANA_Lionheart_* and ARCANA_Aspect_Strength, CardDB.lua) · 21.04/Lionheart/DESIGN.md · DECISIONS.md (LH1–LH94) · SPEC_ARC-0009
+synced_at: 2026-12-09 (ARC-0040, ARC-0041 and ARC-0042 fixes in the game files, ARC-0042 replay round included; the Owner is replaying QA_ARC-0009)
 state: synced
 ---
 
 # 🦁 The Lionheart — VIII · Strength · Aspect of Courage
 
 **Built in the game files (levels 1–12, ARC-0009, 2026-12-07; playtest fixes ARC-0040 and ARC-0041, 2026-12-09):** the
-Owner is playing `61.02/Lionheart/QA_ARC-0009.md` (probes P1–P21). Not in the published 3.1.0.28.
+Owner is playing `61.02/Lionheart/QA_ARC-0009.md` (probes P1–P22). Not in the published 3.1.0.28.
 Frontline duellist: the enemy with the highest maximum HP is the **Villain**; standing in its reach builds **Courage**,
 spent by cards with a price; every card has a **Lion** side (steel, damage) and a **Maiden** side (open hands, control).
 Casts with INT, secondary STR. Design: `21.04/Lionheart/DESIGN.md`; progression as designed: `21.03/Lionheart.md`.
@@ -21,7 +21,7 @@ WIS 10 CHA 8 · starting gear `EQP_CC_Lionheart` · a multiclass level-1 row (no
 ## Progression in the game
 | Level | Granted |
 |---|---|
-| 1 | Stand Before the Beast · Drawing Steel · Claw / Grip (cantrip) · Pounce / Shelter · Rend / Throw |
+| 1 | Stand Before the Beast · Drawing Steel · One Beast · Claw / Grip (cantrip) · Pounce / Shelter · Rend / Throw |
 | 2 | The Garland I (Unbowed, Turn the Blow) |
 | 3 | *8 - Strength: Awakening* · Tier I Wear the Hide (and the card Infinity) |
 | 4 | the forms' second rank |
@@ -42,15 +42,22 @@ WIS 10 CHA 8 · starting gear `EQP_CC_Lionheart` · a multiclass level-1 row (no
   Villain dies or leaves. Cards pay through `LIONHEART_COURAGE_SPEND_N_TECH`.
 - **The forms** (Stats, ranks at 4 and 8): the fight starts in the Maiden, a weapon attack enters the Lion, each card side
   enters its form (*Lion's Pounce* applies the Lion itself: a jump is not a weapon attack, LH92). While in the Maiden each Villain wears the ward (`ARCANA_Lionheart_DrawingSteel`).
-- **Maiden's Shelter**: its 9 m of movement is the visible status `LIONHEART_SHELTER_STRIDE` until the end of the turn
+- **One Beast** (level 1, LH94): damage the Lionheart deals to anyone but a Villain is halved, through an 18 m aura
+  (`LIONHEART_ONE_BEAST_AURA`) that gives every other character `LIONHEART_ONE_BEAST` (`DamageReduction(All,Half)`; probe P22).
+- **Maiden's Shelter** pulls the ally behind the Lionheart (negative `Force`, LH94); its 9 m of movement is the visible status `LIONHEART_SHELTER_STRIDE` until the end of the turn
   (LH92; probe P18).
 - **Maiden's Throw landing** (`ARCANA_Lionheart_RendThrow`, probe P10): a burst where the thrown enemy lands. Its six
   spells were lost in a Toolkit save on 2026-12-08 and restored by ARC-0042 (with Moonstone, lost in the same save).
 - **The Lion's reduction** covers weapon attacks and throws (LH93, P20). **Strangle the Lion** needs 2 Courage on the
   button and grants Second Edge at once, free (LH93, P21). **Turn the Blow** is cast by the Lionheart (P19).
-- **Wear the Hide** answers `PROC_ARCANA_Lionheart_VillainFalling`, called before the Villain is replaced (LH93).
+- **Wear the Hide** answers `PROC_ARCANA_Lionheart_VillainFalling`, called before the Villain is replaced (LH93); the
+  Villain goal loses a dying Villain on `Dying`, which fires before `LeftCombat` (LH94).
+- **The Garland II**: its spell reduction is `LIONHEART_GARLAND_LION_4/_8`, applied and removed with the Lion (LH94).
+- **Fang / Palm**: *Fang* weapon + 5d8 (6d8 at slot 6); *Palm* Disarmed 1 turn and `LIONHEART_CLOSED_JAWS` (Disadvantage on
+  attack rolls, no reactions) 2 / 3 turns, +1 with 3 Courage (LH94).
 - **The Ordeal** (`ARCANA_Lionheart_TheOrdeal`): an ally downed within 9 m makes its attacker the Villain and fills Courage.
-- **Lion's Judgement** (`ARCANA_Lionheart_LionsJudgement`): a kill gives the 12 m stride.
+- **Lion's Judgement** (`ARCANA_Lionheart_LionsJudgement`): below 20 % dies (no HP cap), else 10d8 Radiant; the button
+  needs 5 Courage (LH94); a kill gives the 12 m stride.
 - **Aspect Awakening 8 - Strength** (`ARCANA_Aspect_Strength`): goal = Courage spent, **counts down** (3 / 5 / 8);
   I Wear the Hide + Infinity · II Many Heads (a second Villain) · III The Twelfth Labour.
 - Every id: `SPEC_ARC-0009`; new UUIDs: `52.04`.
@@ -71,7 +78,7 @@ Against `21.04/_SUBCLASS_STANDARD.md` §3.
 | D2 sources agree | ✅ | Game files match `SPEC_ARC-0009` (2026-12-07) |
 
 ## Open
-Probes P1–P21 and QA_ARC-0009 (Owner, replaying from level 1) · *Maiden's Palm*'s group part (every enemy within 1.5 m)
+Probes P1–P22 and QA_ARC-0009 (Owner, replaying from level 1) · *Maiden's Palm*'s group part (every enemy within 1.5 m)
 is not built: it needs a new explosion spell id · *Turn the Blow* casts `Target_Arcana_Inner_Spell_TurnTheBlow`
 (ARC-0040; replay L2.4) · icons and Aspect VFX · the Palerider's rework loses Bleeding / Gaping
 Wound / Hamstring to the Lionheart's vocabulary.

@@ -71,6 +71,8 @@ IsSummon(_X, 0)
 AND
 NOT DB_ARCANA_Lionheart_Villain(_LH, _X)
 AND
+NOT DB_ARCANA_Lionheart_Replacing(_LH, _X, _)
+AND
 GetMaxHitpoints(_X, _HP)
 AND
 GetLevel(_X, _Level)
@@ -177,6 +179,16 @@ PROC_ARCANA_Lionheart_VillainFalling(_LH, _V, _Cause);
 PROC_ARCANA_Lionheart_Unmark(_LH, _V);
 DB_ARCANA_Lionheart_Replacing(_LH, _V, _Cause);
 PROC_ARCANA_Lionheart_PickVillain(_LH);
+
+// A death fires Dying, then LeftCombat, then Died. Dying is caught first, so a dying Villain is lost as "DIED", not as
+// "LEFT" (Wear the Hide answers only "DIED"). Died stays for a death that skips Dying; the Villain is no longer in the
+// DB by then, so it never runs twice. At Dying the Villain isn't dead yet: the choice skips the one being replaced.
+IF
+Dying((CHARACTER)_V)
+AND
+DB_ARCANA_Lionheart_Villain(_LH, _V)
+THEN
+PROC_ARCANA_Lionheart_Lose(_LH, _V, "DIED");
 
 IF
 Died((CHARACTER)_V)

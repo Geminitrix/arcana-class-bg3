@@ -6,9 +6,8 @@ design: "21.04/Lionheart/DESIGN.md §6.8"
 balance_report: "22.05/2026-12-07_ARC-0009_Lionheart_Balance.md"
 game_ids: []
 values:
-  card_level:   { value: 6, note: "Action, Long Rest, Unique; requires 5 Courage and spends it; no upcast" }
+  card_level:   { value: 6, note: "Action, Long Rest, Unique; requires 5 Courage (RequirementConditions: the button is off below 5) and spends it; no upcast" }
   attack:       { value: Advantage, note: "a weapon attack on any enemy, with Advantage" }
-  execute_hp_percent: { value: 25, note: "on a hit the target dies if below this percentage (HasHPPercentageLessThan)..." }
-  execute_hp_cap:     { value: 60, unit: points, note: "...and below this many HP (HasHPLessThan, a literal)" }
-  damage:       { value: 12d8, unit: damage, type: Radiant, note: "otherwise, on top of the weapon hit" }
+  execute_hp_percent: { value: 20, note: "on a hit the target dies if below this percentage (HasHPPercentageLessThan); no HP cap (LH94, was 25 % and 60 HP)" }
+  damage:       { value: 10d8, unit: damage, type: Radiant, note: "otherwise, on top of the weapon hit (LH94, was 12d8)" }
   after_kill:   { value: 12, unit: metres, note: "after a kill: the Maiden and 12 m of movement" }

@@ -10,4 +10,4 @@ values:
   pounce_range:    { value: 9, unit: metres, note: "leap to an enemy, no opportunity attacks; once per turn" }
   pounce_damage:   { value: 1d6, unit: damage, type: "the weapon's", note: "on the next weapon hit this turn; +1d6 per slot level above 1 (max 6d6); was 2d6 (LH87, ARC-0040)" }
   shelter_movement: { value: 9, unit: metres, note: "until the end of the turn, through the visible status LIONHEART_SHELTER_STRIDE (LH92, ARC-0041)" }
-  shelter_throw:   { value: 5, unit: metres, note: "an adjacent ally thrown back, no Prone, no damage; +1.5 m per slot level above 1" }
+  shelter_pull:    { value: 5, unit: metres, note: "an adjacent ally pulled behind the Lionheart (negative Force, the Owner's Toolkit change; LH94), no Prone, no damage; +1.5 m per slot level above 1" }

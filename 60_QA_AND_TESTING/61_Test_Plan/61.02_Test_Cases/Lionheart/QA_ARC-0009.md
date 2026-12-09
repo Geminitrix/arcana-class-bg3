@@ -279,12 +279,12 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Fails if:** a second Pounce works.
 - **Result:** pass
 
-### L1.35 · *Maiden's Shelter* throws an ally 5 m away from you and gives you 9 m
-- **Rule:** LH §6.2, shelter_throw 5 m, shelter_movement 9 m (LH92) · SPEC P18
-- **Steps:** Play *Maiden's Shelter* on an adjacent ally.
-- **Expected:** the ally lands about 5 m away, not Prone, no damage; the Lionheart shows *Maiden's Shelter* (the status) and can move 9 m more this turn.
-- **Fails if:** the ally falls Prone or takes damage, or no movement is gained.
-- **Result:** pass
+### L1.35 · *Maiden's Shelter* pulls an ally behind you and gives you 9 m
+- **Rule:** LH §6.2, shelter_pull 5 m, shelter_movement 9 m (LH92, LH94) · SPEC P18
+- **Steps:** Play *Maiden's Shelter* on an adjacent ally; read the card's text first.
+- **Expected:** the text says *pull*; the ally ends behind the Lionheart, not Prone, no damage; the Lionheart shows *Maiden's Shelter* (the status) and can move 9 m more this turn.
+- **Fails if:** the ally is pushed away instead, falls Prone or takes damage; no movement is gained; or the text still says *push*.
+- **Result:** note — Replay: the text says pull (the Owner's negative Force kept), applied 2026-12-09 (ARC-0042, LH94). Before: pass
 
 ### L1.36 · *Lion's Rend* with 1 Courage: no Bleeding, nothing spent
 - **Rule:** LH §4.3 prices, `SPL_Lionheart_RendThrow`
@@ -351,6 +351,36 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Fails if:** any side leaves the Lionheart in the other form.
 - **Result:** pass
 
+### L1.45 · *One Beast*: an enemy that isn't the Villain takes half damage
+- **Rule:** LH §7.6, LH94, damage_factor 0.5 · SPEC P22
+- **Steps:** In a fight with a Villain and another enemy, hit the other enemy with *Lion's Claw*; read the combat log.
+- **Expected:** the damage is halved (the log shows the reduction).
+- **Fails if:** full damage.
+- **Plan B:** SPEC P22 (swap `context.Source` and `context.Target` in `LIONHEART_ONE_BEAST`).
+- **Result:** —
+
+### L1.46 · *One Beast*: the Villain takes full damage
+- **Rule:** LH §7.6, LH94 · SPEC P22
+- **Steps:** Same fight; hit the Villain with *Lion's Claw*.
+- **Expected:** full damage.
+- **Fails if:** halved.
+- **Plan B:** SPEC P22.
+- **Result:** —
+
+### L1.47 · *One Beast*: an ally hit by the Lionheart takes half damage
+- **Rule:** LH §7.6, LH94 (enemies, allies and neutrals)
+- **Steps:** Attack an ally within 18 m with a weapon (force the attack).
+- **Expected:** the damage is halved; an ally's damage to the same target is not.
+- **Fails if:** full damage, or another character's damage is halved too.
+- **Result:** —
+
+### L1.48 · *One Beast* shows among your passives
+- **Rule:** LH §7.6, LH94
+- **Steps:** Open the character sheet at level 1 (a new Lionheart and a multiclass into it).
+- **Expected:** *One Beast* listed with its text, next to *Stand Before the Beast* and *Drawing Steel*.
+- **Fails if:** missing in either.
+- **Result:** —
+
 ## Level 2 — The Garland I
 
 **Setup:** the same Lionheart at level 2, in the reference fight.
@@ -414,14 +444,14 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** At Tier I (the Tier I card *Infinity* came) with Courage 3, kill the Villain with an attack that spends no Courage: *Lion's Claw* or a plain weapon attack (*Lion's Rend* pays 2).
 - **Expected:** Courage stays 3 with the new Villain.
 - **Fails if:** Courage halves.
-- **Result:** FAIL — Não funcionou...
+- **Result:** note — Replay: the Villain goal loses a dying Villain on Dying (it fired LeftCombat first, so the loss was "LEFT"), applied 2026-12-09 (ARC-0042, LH94). Compile the Story first. Before: FAIL, Não funcionou...
 
 ### L3.3 · *Wear the Hide*: resistance to all damage for 1 turn
 - **Rule:** LH §8.2, wear_the_hide 1 turn
 - **Steps:** Same as L3.2; take damage before the Lionheart's next turn.
 - **Expected:** the damage is halved; the status ends at the next turn.
 - **Fails if:** no resistance, or it lasts longer.
-- **Result:** FAIL — Não funcionou, matei o Vilão e nao ganhei o status Wear the Hide. Pode ter alguma coisa a ver na ordem dos goals nos Stories, ou o status que não estou recebendo.
+- **Result:** note — Replay: the Villain goal loses a dying Villain on Dying (it fired LeftCombat first, so the loss was "LEFT"), applied 2026-12-09 (ARC-0042, LH94). Compile the Story first. Before: FAIL, Não funcionou, matei o Vilão e nao ganhei o status Wear the Hide. Pode ter alguma coisa a ver na ordem dos goals nos Stories, ou o status que não estou recebendo.
 
 ### L3.4 · At Tier I a Villain that stops being an enemy still halves Courage
 - **Rule:** LH §8.2, §4.5
@@ -657,7 +687,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** reduced by 3.
 - **Fails if:** no reduction.
 - **Plan B:** SPEC P3.
-- **Result:** FAIL — O Lionheart estava com Lion e tomou o cantrip FireBolt e não reduziu o dano, depois tomou o WitchBolt e também não reduziu o dano.
+- **Result:** note — Replay: the spell reduction is a hidden status that comes and goes with the Lion (the passive's check read the attacker), applied 2026-12-09 (ARC-0042, LH94). Before: FAIL, O Lionheart estava com Lion e tomou o cantrip FireBolt e não reduziu o dano, depois tomou o WitchBolt e também não reduziu o dano.
 
 ### L7.4 · *The Garland II*: in the Maiden, allies within 3 m gain +1 AC
 - **Rule:** LH §7.3, garland_ii_ally_ac 1
@@ -686,6 +716,13 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** 3 turns each; *Seal* deals 8 (+2 × 4).
 - **Fails if:** 2 turns.
 - **Result:** pass
+
+### L7.8 · *One Beast*: at Tier II each Villain takes full damage
+- **Rule:** LH §7.6, LH94 · SPEC P22
+- **Steps:** With two Villains, hit each with a weapon; then hit a third enemy.
+- **Expected:** both Villains take full damage; the third enemy takes half.
+- **Fails if:** a Villain's damage is halved, or the third enemy's is not.
+- **Result:** —
 
 ## Level 8 — the forms, rank 3
 
@@ -756,12 +793,12 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 
 **Setup:** the Lionheart at level 10; enemies with weapons.
 
-### L10.1 · *Lion's Fang* deals +8d8 on a hit
-- **Rule:** LH §6.6, fang_damage 8d8
-- **Steps:** Cast *Fang / Palm* (level-5 slot); hit with *Lion's Fang*.
-- **Expected:** weapon damage + 8d8.
+### L10.1 · *Lion's Fang* deals +5d8 on a hit
+- **Rule:** LH §6.6, fang_damage 5d8 (LH94)
+- **Steps:** Cast *Fang / Palm* (level-5 slot); hit with *Lion's Fang*; read the tooltip too.
+- **Expected:** weapon damage + 5d8, and the tooltip says so.
 - **Fails if:** another value.
-- **Result:** pass
+- **Result:** note — Replay: Fang lowered to 5d8, applied 2026-12-09 (ARC-0042, LH94). Before: pass
 
 ### L10.2 · *Lion's Fang* turns Bleeding into a Gaping Wound
 - **Rule:** LH §6.6, fang_gaping_wound 2
@@ -777,21 +814,21 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Fails if:** no Hamstring or no spend.
 - **Result:** pass
 
-### L10.4 · *Maiden's Palm*: each enemy within 1.5 m saves and is Disarmed on a failure
-- **Rule:** LH80, LH82, palm_targets · SPEC P13
+### L10.4 · *Maiden's Palm*: each enemy within 1.5 m saves; a failure disarms it and holds its jaws shut
+- **Rule:** LH80, LH82, LH94, palm_targets · SPEC P13
 - **Steps:** Two armed enemies adjacent to the Lionheart; *Maiden's Palm* on one.
-- **Expected:** both roll Strength; each that fails drops its weapon (*Disarmed*); allies are never affected.
-- **Fails if:** only the main target rolls.
+- **Expected:** both roll Strength; each that fails drops its weapon (*Disarmed*) and shows *Closed Jaws*; allies are never affected.
+- **Fails if:** only the main target rolls, or a failure gives no *Closed Jaws*.
 - **Plan B:** SPEC P13.
-- **Result:** pass — Não faz sentido desarmar por mais de 1 turno, porque a pessoa pode simplesmente pegar a arma de volta. Pensar em adicionar mais algum efeito além do desarm que faça sentido com a spell e seja condizente com o nivel aprendido. Pergunte o que pode ser adicionado ou alterado, dando sugestões boas.
+- **Result:** note — Replay: Disarmed 1 turn and Closed Jaws (Disadvantage on attack rolls, no reactions) 2 turns, applied 2026-12-09 (ARC-0042, LH94, the Owner's choice). Before: pass, Não faz sentido desarmar por mais de 1 turno, porque a pessoa pode simplesmente pegar a arma de volta. Pensar em adicionar mais algum efeito além do desarm que faça sentido com a spell e seja condizente com o nivel aprendido. Pergunte o que pode ser adicionado ou alterado, dando sugestões boas.
 
-### L10.5 · Disarmed lasts 2 turns
-- **Rule:** palm_disarmed 2 · SPEC P14
-- **Steps:** Same; watch the disarmed enemy's next turns.
-- **Expected:** it can't take its weapon back for 2 turns.
-- **Fails if:** it picks it up at once.
+### L10.5 · Disarmed lasts 1 turn; *Closed Jaws* lasts 2
+- **Rule:** palm_disarmed 1, palm_closed_jaws 2 (LH94) · SPEC P14
+- **Steps:** Same; watch the disarmed enemy's next turns: attack it, and provoke its reaction.
+- **Expected:** *Disarmed* ends after 1 turn; for 2 turns it attacks with Disadvantage and takes no reactions.
+- **Fails if:** *Disarmed* lasts longer, or *Closed Jaws* doesn't hold.
 - **Plan B:** SPEC P14.
-- **Result:** pass — Sim, mas como disse antes na QA L10.4, precisa mudar.
+- **Result:** note — Replay: test rewritten for the new Palm, applied 2026-12-09 (ARC-0042, LH94). Before: pass, Sim, mas como disse antes na QA L10.4, precisa mudar.
 
 ### L10.6 · *Maiden's Palm* deals damage to the main target only
 - **Rule:** LH80, palm_damage ×slot
@@ -800,12 +837,12 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Fails if:** the second enemy takes damage, or another value.
 - **Result:** pass
 
-### L10.7 · *Maiden's Palm* with 3 Courage: Disarmed 4 turns
-- **Rule:** palm_disarmed (+2 turns with 3 Courage)
+### L10.7 · *Maiden's Palm* with 3 Courage: *Closed Jaws* 3 turns
+- **Rule:** palm_closed_jaws (+1 turn with 3 Courage, LH94)
 - **Steps:** At Courage 3, *Maiden's Palm* until a failure.
-- **Expected:** 4 turns; Courage 0.
-- **Fails if:** 2 turns.
-- **Result:** pass — Sim, mas como disse antes na QA L10.4, precisa mudar.
+- **Expected:** *Disarmed* 1 turn, *Closed Jaws* 3 turns; Courage 0.
+- **Fails if:** *Closed Jaws* 2 turns.
+- **Result:** note — Replay: test rewritten for the new Palm, applied 2026-12-09 (ARC-0042, LH94). Before: pass, Sim, mas como disse antes na QA L10.4, precisa mudar.
 
 ### L10.8 · *Maiden's Grip* deals three times the Strength modifier from level 10
 - **Rule:** grip_damage 10: ×3
@@ -816,7 +853,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 
 ## Level 11 — Lion's Judgement
 
-**Setup:** the Lionheart at level 11; a fight with a weak enemy and a strong one (more than 240 maximum HP, or any enemy that stays above 60 HP below 25%).
+**Setup:** the Lionheart at level 11; a fight with a weak enemy and a strong one (any enemy you can bring to 20–30% of its HP).
 
 ### L11.1 · *Lion's Judgement* rolls with Advantage
 - **Rule:** `SPL_Lionheart_LionsJudgement` attack · SPEC P16
@@ -824,28 +861,28 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** the attack roll shows Advantage.
 - **Fails if:** a single roll.
 - **Plan B:** SPEC P16.
-- **Result:** pass — Funcionou, mas quero mudar. Colocar no RequirementsConditions que o Lionheart tenha courage igual a 5, para que a spell não esteja habilitada se não tiver Courage igual a 5. Além disso, o Lion's Judgement executa inimigos abaixo de 20% de vida apenas, não precisa ter menos de 60 de HP, apenas estar abaixo de 20%. Além disso, o dano bruto para inimigos que não estão abaixo de 20% é um pouco menor, o 12d tá muito alto.
+- **Result:** pass — Answered in ARC-0042 (LH94): the button needs 5 Courage, below 20 % dies with no HP cap, 10d8 otherwise; see L11.2–L11.4. Before: Funcionou, mas quero mudar. Colocar no RequirementsConditions que o Lionheart tenha courage igual a 5, para que a spell não esteja habilitada se não tiver Courage igual a 5. Além disso, o Lion's Judgement executa inimigos abaixo de 20% de vida apenas, não precisa ter menos de 60 de HP, apenas estar abaixo de 20%. Além disso, o dano bruto para inimigos que não estão abaixo de 20% é um pouco menor, o 12d tá muito alto.
 
-### L11.2 · *Lion's Judgement* needs 5 Courage
-- **Rule:** price_lions_judgement 5
-- **Steps:** At Courage 4, try to cast it.
-- **Expected:** not castable.
-- **Fails if:** it casts.
-- **Result:** pass
+### L11.2 · *Lion's Judgement*'s button is off below 5 Courage
+- **Rule:** price_lions_judgement 5, RequirementConditions (LH94)
+- **Steps:** At Courage 4, look at the button; then reach 5.
+- **Expected:** greyed out at 4, usable at 5.
+- **Fails if:** usable at 4, or the button stays off at 5.
+- **Result:** note — Replay: the button needs 5 Courage (RequirementConditions), applied 2026-12-09 (ARC-0042, LH94). Before: pass
 
-### L11.3 · An enemy below 25% and below 60 HP dies
-- **Rule:** execute_hp_percent 25, execute_hp_cap 60
-- **Steps:** Bring the weak enemy below 25% of its HP; hit it with *Lion's Judgement*.
-- **Expected:** it dies.
+### L11.3 · An enemy below 20% dies, whatever its HP
+- **Rule:** execute_hp_percent 20, no HP cap (LH94)
+- **Steps:** Bring the strong enemy below 20% of its HP (more than 60 HP left if you can); hit it with *Lion's Judgement*.
+- **Expected:** it dies; the text says "below 20%".
 - **Fails if:** it survives.
-- **Result:** pass
+- **Result:** note — Replay: below 20 % dies with no HP cap, applied 2026-12-09 (ARC-0042, LH94). Before: pass
 
-### L11.4 · An enemy below 25% but above 60 HP takes 12d8 Radiant instead
-- **Rule:** damage 12d8
-- **Steps:** Bring the strong enemy below 25% but above 60 HP; hit it.
-- **Expected:** weapon damage + 12d8 Radiant; no instant death.
-- **Fails if:** it dies outright, or the 12d8 is missing.
-- **Result:** pass
+### L11.4 · An enemy at 20% or more takes 10d8 Radiant instead
+- **Rule:** damage 10d8 (LH94)
+- **Steps:** Bring an enemy to 20–30% of its HP; hit it.
+- **Expected:** weapon damage + 10d8 Radiant; no instant death; the tooltip says 10d8.
+- **Fails if:** it dies outright, or another value.
+- **Result:** note — Replay: 10d8 and the 20 % line, applied 2026-12-09 (ARC-0042, LH94). Before: pass
 
 ### L11.5 · After a kill you enter the Maiden with 12 m of movement
 - **Rule:** after_kill 12 m
@@ -861,19 +898,19 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Fails if:** available after the Short Rest.
 - **Result:** pass
 
-### L11.7 · *Lion's Fang* at slot 6 deals +9d8
-- **Rule:** LH78
+### L11.7 · *Lion's Fang* at slot 6 deals +6d8
+- **Rule:** LH78, LH94
 - **Steps:** Cast *Fang / Palm* with a level-6 slot; hit with *Lion's Fang*.
-- **Expected:** weapon damage + 9d8.
-- **Fails if:** + 8d8.
-- **Result:** pass
+- **Expected:** weapon damage + 6d8.
+- **Fails if:** + 5d8, or the old 9d8.
+- **Result:** note — Replay: 6d8 at slot 6, applied 2026-12-09 (ARC-0042, LH94). Before: pass
 
-### L11.8 · *Maiden's Palm* at slot 6: Disarmed 3 turns
-- **Rule:** LH78, palm_disarmed +1 at slot 6
+### L11.8 · *Maiden's Palm* at slot 6: *Closed Jaws* 3 turns
+- **Rule:** LH78, LH94, palm_closed_jaws 3 at slot 6
 - **Steps:** Cast *Fang / Palm* with a level-6 slot; *Maiden's Palm* until a failure.
-- **Expected:** 3 turns; 12 damage to the main target (+2 × 6).
-- **Fails if:** 2 turns.
-- **Result:** pass — Como disse precisa mudar.
+- **Expected:** *Disarmed* 1 turn, *Closed Jaws* 3 turns; 12 damage to the main target (+2 × 6).
+- **Fails if:** *Closed Jaws* 2 turns.
+- **Result:** note — Replay: test rewritten for the new Palm, applied 2026-12-09 (ARC-0042, LH94). Before: pass, Como disse precisa mudar.
 
 ## Level 12 — The Twelfth Labour
 
@@ -1032,3 +1069,4 @@ reviewed: 2026-10-17 ARC-0027 — created (propagation, 00.08)
 - 2026-12-09 — /sync-test-guides: L1.32 and L1.33 pass, L1.35 FAIL (Shelter gives no movement). ARC-0041 created for it and for the Owner's report that *Lion's Pounce* doesn't enter the Lion; L1.44 added (every side enters its form).
 - 2026-12-09 — ARC-0041 built: Shelter's movement is the status LIONHEART_SHELTER_STRIDE (probe P18), *Lion's Pounce* enters the Lion (LH92). L1.35 set to replay (old result kept as "Before"); L1.44 tests the forms.
 - 2026-12-09 — /sync-test-guides: the Owner's notes (L1.42, L3.2, L3.3, L5.7 FAIL; notes on L2.4, L4.2, L5.4, L5.8, L5.10) became ARC-0042. ARC-0042 built (LH93): the Throw's landing spells restored, Wear the Hide on a hook, Turn the Blow cast by the Lionheart (P19), the Lion vs throws (P20), Grip one entry, Strangle's minimum on the button and Second Edge at once (P21). Replay notes on those nine tests (old result kept as "Before"); steps fixed in L3.2, L4.2, L5.4, L5.7, L5.10.
+- 2026-12-09 — ARC-0042 replay round built (LH94): *One Beast* (L1.45–L1.48, L7.8 added), Shelter's text says pull (L1.35), *The Garland II* on sub-statuses (L7.3), Wear the Hide on `Dying` (L3.2, L3.3), Fang 5d8 / 6d8 (L10.1, L11.7), Palm Disarmed 1 turn + *Closed Jaws* (L10.4, L10.5, L10.7, L11.8), Judgement 20 % / 10d8 / button at 5 Courage (L11.2–L11.4; L11.1 answered). Replay notes in the file and on the page (old result kept as "Before"); probe P22.

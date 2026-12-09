@@ -115,7 +115,7 @@ ApplyStatus(_New, _Ward, -1.0, 1, _LH);
 
 //REGION Infinity ends in the form entered last
 // While Infinity stands both forms are on. The form the Lionheart enters last is remembered, and when Infinity ends
-// the other form goes, every rank (ARC-0040 F7). Infinity applies the Lion, then the Maiden: with no later entry the
+// the other form goes, every rank. Infinity applies the Lion, then the Maiden: with no later entry the
 // Maiden stays.
 IF
 StatusApplied((CHARACTER)_LH, (STRING)_Status, _, _)
