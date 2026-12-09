@@ -4,7 +4,7 @@ title: "Lionheart: Maiden's Shelter's new text in the game (LH96)"
 type: chore
 epic: EPIC_Rework_Subclasses
 subclass: lionheart
-status: in_qa
+status: done
 owner: Mod Engineer
 implementation: claude
 priority: should
@@ -52,7 +52,7 @@ English only (ARC-0013 decision: translations go with each subclass's localizati
       that line only, keeps ASCII and CRLF, backup identical to the original, second run "already applied"
 - [x] Applied under `[fechado] ARC-0044`; backup in `94_Safety_Backups/ARC-0044_2026-12-09/`
 - [x] `sync_data` run; `cmp_gen` without `LH_SHELTER_DESC`
-- [ ] The Owner sees the new text on *Maiden's Shelter* in game
+- [x] The Owner sees the new text on *Maiden's Shelter* in game
 
 ## Log
 
@@ -61,3 +61,4 @@ English only (ARC-0013 decision: translations go with each subclass's localizati
   the game copy (read only) and an `--apply` on a scratch copy of 51 (test backup removed afterwards). → `ready`, waiting
   for `[fechado] ARC-0044`.
 - 2026-12-09 — `[fechado] ARC-0044`: applied (version 3 → 4); second run "already applied"; backup in `94_Safety_Backups/ARC-0044_2026-12-09/english.xml`. `sync_data`: 1 file changed (the English loca). `cmp_gen`: missing 0, no `LH_SHELTER_DESC`; the 15 differences left are the trailing `;` the Toolkit adds (Shelter, Throw) and the known false positives (Pounce `SpellAnimation`/`AnimationIntentType` via `using`, Roar intent). → `in_qa`: the Owner reads the tooltip in game.
+- 2026-12-09 — The Owner read the tooltip in game: "Texto certo, fechar". **Done.**
