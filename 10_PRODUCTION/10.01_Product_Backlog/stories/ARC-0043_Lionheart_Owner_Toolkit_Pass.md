@@ -4,14 +4,14 @@ title: "Lionheart: the Owner's Toolkit pass after Done (icons, Shelter's movemen
 type: chore
 epic: EPIC_Rework_Subclasses
 subclass: lionheart
-status: in_progress
+status: done
 owner: Mod Engineer
 implementation: owner
 priority: should
 value: 2
 effort: 1
 inputs: [the game's Stats and loca (Toolkit save of 2026-12-09, synced to 51), Owner's message of 2026-12-09]
-outputs: [80/82_Automation/stats/gen_lionheart.pl, 21.04/Lionheart/DECISIONS.md (LH96), 21.04/Lionheart/DESIGN.md, 23.02/Lionheart/SPL_PounceShelter.md, 05.02/Lionheart.md, 55/SPEC_ARC-0009.md, game loca (Shelter text, by the Owner)]
+outputs: [80/82_Automation/stats/gen_lionheart.pl, 21.04/Lionheart/DECISIONS.md (LH96), 21.04/Lionheart/DESIGN.md, 23.02/Lionheart/SPL_PounceShelter.md, 05.02/Lionheart.md, 55/SPEC_ARC-0009.md]
 blocked_by: []
 sprint: S01
 created: 2026-12-09
@@ -34,7 +34,7 @@ Shelter* says what it now does: the 9 m of movement go to the pulled ally.
 | Cards | `MemoryCost` removed from the Lionheart's cards (and from the Heartsong's and Kingmaker's drawn spells, which aren't this ticket) |
 | `Sheathing` | Seal, Palm, Throw, Strangle, Turn the Blow `Sheathed`; Roar `Melee` |
 
-## The Shelter text (the Owner pastes it; game open, OR-11)
+## The Shelter text (applied by ARC-0044)
 
 In `Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Localization/English/english.xml`, replace the line of
 `hbaf3d453gadf6g7be6g0bc7g17a3c85b93a5`:
@@ -50,7 +50,7 @@ The status text (`h0faaef30…`, "Movement speed increased by [1].") already rea
 - [x] `gen_lionheart.pl` reproduces the game: `cmp_gen` shows only the Shelter text (until pasted), trailing `;` the
       Toolkit adds, and the known false positives (Pounce `SpellAnimation`/`AnimationIntentType` via `using`, Roar intent)
 - [x] LH96 in DECISIONS; DESIGN, SPL_PounceShelter, SPEC_ARC-0009 and 05.02 say the ally gets the movement
-- [ ] The Shelter text is in the game (Owner) and `cmp_gen` no longer lists `LH_SHELTER_DESC`
+- [x] The Shelter text in the game: handed to **ARC-0044** (Claude applies it under `[fechado] ARC-0044`, at the Owner's request)
 
 ## Log
 
@@ -61,3 +61,4 @@ The status text (`h0faaef30…`, "Movement speed increased by [1].") already rea
   lacked: the Throw's `OriginToTarget` (ARC-0042) and the Pounce text without "Opportunity Attacks" (ARC-0041).
   `cmp_gen`: 0 missing; what's left is the list in the first criterion. The Calm's new text (Windborn, ARC-0035 A.12)
   copied into 32.01/Windborn.md.
+- 2026-12-09 — The Owner asked Claude to make the text change: moved to ARC-0044 (script ready and tested, waits for `[fechado] ARC-0044`). **Done** here: the Toolkit pass is recorded, the generator follows the game, LH96 propagated, `check_propagation` OK.

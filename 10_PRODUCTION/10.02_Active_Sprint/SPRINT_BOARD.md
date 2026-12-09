@@ -2,12 +2,12 @@
 
 *Generated 2026-12-09 by `82_Automation/update_board.pl` — do not edit.*
 
-## To Do (0)
+## To Do (1)
 
+- **ARC-0044** "Lionheart: Maiden's Shelter's new text in the game (LH96)"
 
-## In Progress (1)
+## In Progress (0)
 
-- **ARC-0043** "Lionheart: the Owner's Toolkit pass after Done (icons, Shelter's movement on the ally)"
 
 ## In Review (0)
 
@@ -18,7 +18,7 @@
 ## In QA (0)
 
 
-## Done (14)
+## Done (15)
 
 - **ARC-0008** Raise the Kingmaker (was the Spinner) to the subclass standard (design)
 - **ARC-0009** Create the Lionheart (was the Titan) to the subclass standard (design)
@@ -34,4 +34,5 @@
 - **ARC-0040** "Lionheart fixes: the first playtest (levels 1-3), lower Rend and Pounce damage, Awakening on the Windborn model"
 - **ARC-0041** "Lionheart fixes: Maiden's Shelter gives no movement, Lion's Pounce doesn't enter the Lion"
 - **ARC-0042** "Lionheart: the playtest notes of 2026-12-09 (Throw landing lost, Wear the Hide, Turn the Blow, Lion vs throws, Grip, Strangle)"
+- **ARC-0043** "Lionheart: the Owner's Toolkit pass after Done (icons, Shelter's movement on the ally)"
 
