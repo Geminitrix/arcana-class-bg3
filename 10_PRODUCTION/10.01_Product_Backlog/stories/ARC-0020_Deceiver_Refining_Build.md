@@ -79,3 +79,11 @@ created: 2026-10-16
 - 2026-12-08 — `[fechado] ARC-0020`: the Doubt fix applied (`ARCANA_Veilwalker_Doubt.txt`, backup
   `94_Safety_Backups/ARC-0020_2026-12-08_doubtfix`), `sync_data`, `check_osiris` 40 goals OK; L3.9 and L11.7 on the
   test page. Next: the Owner compiles the Story and plays L11.2, L11.7, L3.9.
+- 2026-12-08 — Test results synced: QA_ARC-0020 85 pass/skip, **L12.11 FAIL** (Owner: at level 12 only the first
+  Eidolon was free). **Bug (OR-11).** The OnCastResolved re-apply of `TWICE_TOLD_EIDOLON` never held: either the
+  passive did not fire there or the same cast's `OnSpellCast` RemoveEvents took the new status too (not told apart).
+  Fix, the Owner's idea: the free status no longer removes itself; the passive counts Eidolon casts on `OnCast`
+  (precedent: vanilla `MAG_Consume_FreeCast_Level3_Passive`, the mod's Severance) — levels 7–11 remove it on the
+  first cast, level 12 leaves `TWICE_TOLD_EIDOLON_AGAIN_TECH` on the first and removes it on the second; OnTurn
+  clears the counter (`_wip/Veilwalker/arc0020/l1211fix/`, dry run clean). L7.5, L7.6, L12.11 to replay. Waiting
+  for `[fechado] ARC-0020`.

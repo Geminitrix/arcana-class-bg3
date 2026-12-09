@@ -1,0 +1,16 @@
+# ===== ARC-0020 fix L12.11: the second free Eidolon at level 12 =====
+# The free status no longer removes itself on cast (RemoveEvents). The passive counts the casts on OnCast,
+# as vanilla MAG_Consume_FreeCast_Level3_Passive and the mod's own Severance (OnCast + SpellId) do:
+#   level 7-11: the first Eidolon removes TWICE_TOLD_EIDOLON;
+#   level 12:   the first Eidolon leaves the counter TWICE_TOLD_EIDOLON_AGAIN_TECH, the second removes the status.
+# The cost is paid before OnCast, so the cast that removes the status is still free.
+# The counter is cleared on OnTurn, when the free status is given again.
+
+@file Status_BOOST
+@unset TWICE_TOLD_EIDOLON RemoveConditions
+@unset TWICE_TOLD_EIDOLON RemoveEvents
+
+@file Passive
+@set Arcana_Passive_TwiceTold_Eidolon StatsFunctorContext OnTurn;OnCast
+@set Arcana_Passive_TwiceTold_Eidolon Conditions context.HasContextFlag(StatsFunctorContext.OnTurn) or SpellId('Target_Arcana_Drawn_Spell_Eidolon') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_2') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_3') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_4') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_5') or SpellId('Target_Arcana_Drawn_Spell_Eidolon_6')
+@set Arcana_Passive_TwiceTold_Eidolon StatsFunctors IF(context.HasContextFlag(StatsFunctorContext.OnTurn)):RemoveStatus(SELF,TWICE_TOLD_EIDOLON_AGAIN_TECH);IF(context.HasContextFlag(StatsFunctorContext.OnTurn)):ApplyStatus(SELF,TWICE_TOLD_EIDOLON,100,1);IF(context.HasContextFlag(StatsFunctorContext.OnCast) and (not ClassLevelHigherOrEqualThan(12,'Arcana') or HasStatus('TWICE_TOLD_EIDOLON_AGAIN_TECH',context.Source))):RemoveStatus(SELF,TWICE_TOLD_EIDOLON);IF(context.HasContextFlag(StatsFunctorContext.OnCast)):ApplyStatus(SELF,TWICE_TOLD_EIDOLON_AGAIN_TECH,100,1)

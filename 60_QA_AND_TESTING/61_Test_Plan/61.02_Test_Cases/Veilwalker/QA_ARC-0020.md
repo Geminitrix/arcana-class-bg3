@@ -154,7 +154,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Look at the passives of a new level-1 Veilwalker
 - **Expected:** The Veil, The Veil: Double and Telepathy are listed (supersedes L1.1's "no Telepathy")
 - **Fails if:** Either is missing
-- **Result:** —
+- **Result:** pass
 
 ### L1.16 · Doubt's attack penalty counts against her, not against her Doubles
 
@@ -162,7 +162,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Give an enemy 2 Doubt; let it attack her, then a Double; read both rolls
 - **Expected:** The roll against her shows −2; the roll against the Double has no Doubt penalty (supersedes L1.9's "and her Doubles")
 - **Fails if:** The Double's roll shows −2, or hers does not
-- **Result:** —
+- **Result:** pass
 
 ## Level 2 — Seed of Doubt: a lie that bursts later
 
@@ -276,7 +276,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At Tier I, let an enemy with Doubt attack a Double, then her
 - **Expected:** Against the Double: Advantage; against her: Disadvantage (supersedes L3.3 for the Double)
 - **Fails if:** Disadvantage against the Double, or Advantage against her
-- **Result:** —
+- **Result:** pass
 
 ### L3.8 · The Awakening passive points to the tier statuses
 
@@ -284,7 +284,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Hover the Awakening passive and each of its links; look at the icons of the passive, the progress status and Awakened I
 - **Expected:** Veiled, Two Pillars and Pomegranates open status tooltips; The Veil Lifts opens the spell; "Awakening Progress" opens the progress status; icons are the Windborn's (SpellSlotRestoration, _1 on Awakened I)
 - **Fails if:** A link opens a passive or nothing, or the old Bestow Curse icon
-- **Result:** —
+- **Result:** pass
 
 ### L3.9 · The Veil Lifts deludes an enemy that had only 1 Doubt
 
@@ -292,7 +292,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At Tier I, give one enemy 1 Doubt and keep it away from every Double; cast The Veil Lifts
 - **Expected:** About a second later it becomes Deluded and wears no Doubt
 - **Fails if:** It stays with Doubt (2), or with Doubt and not Deluded
-- **Result:** —
+- **Result:** pass
 
 ## Level 4 — Splinter on Command: spend a body when she chooses
 
@@ -391,7 +391,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Eidolon with a level-3 slot
 - **Expected:** Two Doubles appear
 - **Fails if:** One, or three
-- **Result:** pass — Summon 2 doubles, mas só conta 1 para o The Veil (que aumenta a AC), ou seja, não é a quantidade de clone que está aumentando a AC, pq esta criando dois clones, mas aumentando só 1 vez.
+- **Result:** pass
 
 ### L5.7 · Cap 3: a fourth Double retires the oldest, quietly
 
@@ -407,7 +407,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Eidolon with a level-3 slot
 - **Expected:** One Double appears; her AC rises by 1 (supersedes L5.6)
 - **Fails if:** Two Doubles, or the AC does not follow the count
-- **Result:** —
+- **Result:** pass
 
 ## Level 6 — Veilstep and Twice-Told: leave yourself behind, tell it twice
 
@@ -463,7 +463,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Look at the level-up screen; then with three Doubles summon one more
 - **Expected:** Two Pillars and Twice-Told: Eidolon are new; the cap is still 3 (the oldest Double retires)
 - **Fails if:** Four Doubles stay at level 7
-- **Result:** note — Passed 2026-12-08 before Part 2; the test changed (DV39) — play again.
+- **Result:** pass
 
 ### L7.2 · Seven Doubt wake Tier II
 
@@ -495,7 +495,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At the start of her turn, cast Eidolon; then cast Eidolon again
 - **Expected:** The first cast keeps her action (the icon glows before it); the second spends the action
 - **Fails if:** The first spends the action, or the second is free too
-- **Result:** —
+- **Result:** pass
 
 ### L7.6 · The free Eidolon comes back every turn
 
@@ -503,7 +503,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** End the turn without casting Eidolon; next turn cast it; the turn after, cast it again
 - **Expected:** Each turn one Eidolon is free; an unused free cast does not stack into two
 - **Fails if:** No free cast on a later turn, or two free casts at level 7
-- **Result:** —
+- **Result:** pass
 
 ## Level 8 — Cap 4: a fourth body on the field
 
@@ -515,7 +515,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Summon four Doubles (Eidolon over two turns, or Veilstep and Eidolon)
 - **Expected:** Four Doubles stay; a fifth retires the oldest, quietly; Twice-Told Whispers is new on the level-up screen
 - **Fails if:** Only three stay, or five
-- **Result:** note — Passed 2026-12-08 before Part 2; the test changed (DV44) — play again.
+- **Result:** pass
 
 ### L8.2 · Four Doubles give her +4 AC
 
@@ -531,7 +531,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At the start of her turn, cast Malicious Whispers; then cast it again
 - **Expected:** The first keeps her action; the second spends it; next turn the first is free again
 - **Fails if:** The first spends the action, or the second is free too
-- **Result:** —
+- **Result:** pass
 
 ## Level 9 — Unveil and Marionette
 
@@ -551,7 +551,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Cast Eidolon with a level-5 slot (with no Double on the field)
 - **Expected:** One Double appears (DV38)
 - **Fails if:** Two, or four
-- **Result:** note — Passed 2026-12-08 before Part 2; the test changed (DV38: one Double) — play again.
+- **Result:** pass
 
 ### L9.3 · Marionette: Disadvantage on the save at 2 Doubt
 
@@ -609,7 +609,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** That enemy gains 2 Doubt
 - **Fails if:** It gains 0, 1 or the old flat 2 regardless of the Doubles (see L11.3)
 - **Plan B:** Snapshot the Doubles on the card's technical status instead of UsingSpell
-- **Result:** FAIL — Usei já tendo dois Doubles, usando Grand Deception criando mais 2 doubles, mas o inimigo só ganhou 1 doubt.
+- **Result:** pass
 
 ### L11.3 · An enemy with no Double near it gains no Doubt
 
@@ -642,7 +642,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** Placement changes the Doubt clearly
 - **Fails if:** Same result either way — design feedback
 - **Kind:** observe
-- **Result:** —
+- **Result:** pass
 
 ### L11.7 · Two Doubt in one instant show as Doubt (2)
 
@@ -650,7 +650,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Repeat L11.2 with both Doubles touching the enemy; read its status; then cast *[DEBUG] Add Doubt* on it once
 - **Expected:** It wears Doubt (2) (−2 to its Wisdom saves); the DEBUG Doubt makes it Deluded and its Doubt goes
 - **Fails if:** Doubt (1) after Grand Deception, or Doubt (2) after the DEBUG cast instead of Deluded
-- **Result:** —
+- **Result:** pass
 
 ## Level 12 — Tier III: strike her and the lie explodes
 
@@ -662,7 +662,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Look at the level-up screen; summon five Doubles
 - **Expected:** Pomegranates and cap 5; Mirrored Self and Mirrored Spell are not granted again; five Doubles stay
 - **Fails if:** Cap 4, or the cards arrive again
-- **Result:** note — Passed 2026-12-08 before Part 2; the test changed (Pomegranates) — play again.
+- **Result:** pass
 
 ### L12.2 · Ten Doubt wake Tier III without a Charisma bonus
 
@@ -670,7 +670,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Note her Charisma; reach Tier III; read it again and hover the tier status
 - **Expected:** Tier III wakes at the tenth stack; Charisma unchanged; the status reads the Pomegranates line ("it bursts in a Splinter where it was struck"), with no radius
 - **Fails if:** Charisma rises, or the old text
-- **Result:** note — Passed 2026-12-08 before Part 2; the test changed (Pomegranates text) — play again.
+- **Result:** pass
 
 ### L12.3 · At Tier III a Splinter is still one burst of 4 m
 
@@ -678,7 +678,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** At Tier III, Splinter a Double with one enemy 2 m away and another 3.5 m away
 - **Expected:** Both enemies take one 1d6 Psychic hit and 1 Doubt each; one damage number per enemy
 - **Fails if:** The enemy at 3.5 m is missed, or an enemy takes two hits
-- **Result:** note — Passed 2026-12-08 before the Osiris fix (Splinter burst twice at Tier III) — play again.
+- **Result:** pass
 
 ### L12.4 · The burst's Doubt is hers
 
@@ -742,11 +742,11 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 
 ### L12.11 · From level 12 the first two Eidolons of the turn cost no action
 
-- **Rule:** DV39 (probe: OnCastResolved gives the charge back after the cast that used the first)
+- **Rule:** DV39 (the free status stays all turn; the passive counts the casts on OnCast and removes it on the second)
 - **Steps:** At the start of her turn, cast Eidolon three times (enough slots)
-- **Expected:** The first two keep her action; the third spends it
-- **Fails if:** The second spends the action (the charge given back was consumed by the same cast), or the third is free
-- **Result:** —
+- **Expected:** The first two keep her action (the icon still glows after the first); the third spends it
+- **Fails if:** The second spends the action (the counter did not hold the status), or the third is free (the second cast did not remove it)
+- **Result:** FAIL — Só o primeiro funcionou.
 
 ### L12.12 · Splinter at Tier III and below hits the same way
 
@@ -754,7 +754,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Splinter a Double with an enemy 3.5 m away, once before Tier III and once at Tier III
 - **Expected:** Both times one 1d6 Psychic hit and 1 Doubt — the same 4 m, one hit
 - **Fails if:** Two hits at Tier III, or a different radius
-- **Result:** —
+- **Result:** pass
 
 ## Any level — full run
 
@@ -765,7 +765,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** The rows of DESIGN §9.1: something at every level 1–12, Telepathy and The Veil: Double at level 1, Twice-Told: Eidolon at 7, Twice-Told Whispers at 8, no Doubt passive
 - **Fails if:** Any level differs
 - **Kind:** observe
-- **Result:** —
+- **Result:** pass
 
 ### A.2 · No old name in any Veilwalker tooltip
 
@@ -773,7 +773,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Steps:** Hover every Veilwalker card, passive and status as you play
 - **Expected:** No *Sigil*, *Shatter*, *Mirror Image*, *Distortion*, *Ethereal Chains* or *Mimic*
 - **Fails if:** Any of them shows
-- **Result:** —
+- **Result:** pass
 
 ### A.3 · Doubles ignore loss of control
 
@@ -782,7 +782,7 @@ written on 2026-11-25 from it (the appendix keeps the draft verbatim).
 - **Expected:** The Double is immune (Charmed, Madness, Dominated, Frightened)
 - **Fails if:** A Double is charmed or flees
 - **Kind:** observe
-- **Result:** —
+- **Result:** pass
 
 **Qualitative questions** after each session (`27.06`): *What did you want to do that you couldn't? When did you feel
 strongest? When did you keep a Double instead of spending it, and why? What would you call its signature?*

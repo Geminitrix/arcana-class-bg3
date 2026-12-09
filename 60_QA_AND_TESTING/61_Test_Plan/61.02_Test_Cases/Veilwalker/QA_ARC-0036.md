@@ -39,7 +39,7 @@ the design: every test proves an id still resolves, or its failure becomes a fix
 - **Steps:** Open the Toolkit; look at the Veilwalker spells in the Stats Editor and at Shapeshift / Rulebook
 - **Expected:** Each card sits where it was, with the new id (`…_SeedOfDoubt`, `…_Eidolon`, `…_Veilstep`, `…_BindingFalsehood`, `…_TwiceTold_…`, `…_Arcana_Double_…`); the Rulebook lists 8 rules: FacelessCopy, DoubleOfTheVeil, DoubleOfTheVeil_3, _4, _5_NoUnveil, _5, _6_NoUnveil, _6 — no `New_Stat`
 - **Fails if:** An entry moved, an old id is left, or a rule is missing
-- **Result:** —
+- **Result:** pass
 
 ### A.3 · Every card casts and every tooltip link opens
 
@@ -47,7 +47,7 @@ the design: every test proves an id still resolves, or its failure becomes a fix
 - **Steps:** Cast each Veilwalker card once; hover each underlined word in their tooltips
 - **Expected:** Every card is in her spellbook and casts; every linked word opens its tooltip (Seed, Doubt, Splinter, Binding Falsehood, Twice-Told…)
 - **Fails if:** A card is missing, does not cast, or a link shows an empty tooltip
-- **Result:** —
+- **Result:** pass
 
 ### A.4 · The Doubles cast her spells from level 5 and swap from level 9
 
@@ -55,7 +55,7 @@ the design: every test proves an id still resolves, or its failure becomes a fix
 - **Steps:** Summon a Double with Eidolon; open its hotbar at level 5, then at level 9 or later
 - **Expected:** Level 5+: Reflected Seed and Reflected Falsehood beside Splinter, Dash, Disengage and Dismiss; level 9+: Unveil too
 - **Fails if:** The Double has Splinter only
-- **Result:** —
+- **Result:** pass
 
 ### A.5 · Splinter on Command and the Splinter cleanup
 
@@ -63,7 +63,7 @@ the design: every test proves an id still resolves, or its failure becomes a fix
 - **Steps:** With a Double near two enemies, cast Splinter on Command
 - **Expected:** That Double splinters at once, the enemies take the burst and 1 Doubt each, and the Double is gone
 - **Fails if:** Nothing happens, or the Double stays after its Splinter
-- **Result:** —
+- **Result:** pass
 
 ### A.6 · The Veil Lifts and the Tier III burst
 
@@ -71,7 +71,7 @@ the design: every test proves an id still resolves, or its failure becomes a fix
 - **Steps:** Reach Tier III; let an enemy strike a Double; later use The Veil Lifts with Doubles and Seeds on the field
 - **Expected:** The struck Double bursts by itself (4 m, Doubt); The Veil Lifts splinters every Double and bursts every Seed
 - **Fails if:** A struck Double dies without a burst, or The Veil Lifts leaves Doubles standing
-- **Result:** —
+- **Result:** pass
 
 ### A.7 · The Seed, Twice-Told and the Awakening
 
@@ -79,7 +79,7 @@ the design: every test proves an id still resolves, or its failure becomes a fix
 - **Steps:** Cast Seed of Doubt, then a damaging card on the same enemy; use Twice-Told; fight until Tier I
 - **Expected:** The Seed bursts with its Doubt; Twice-Told offers the last card; the Awakening progress counts Doubt down and Tier I arrives
 - **Fails if:** The Seed never bursts, Twice-Told is empty, or the Awakening never counts
-- **Result:** —
+- **Result:** pass
 
 ## Log
 
