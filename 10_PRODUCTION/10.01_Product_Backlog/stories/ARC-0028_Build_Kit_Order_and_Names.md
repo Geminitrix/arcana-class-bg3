@@ -4,14 +4,14 @@ title: Bring the existing SPEC, TOOLKIT_ARC and QA_ARC files to OR-5 (order) and
 type: chore
 epic: EPIC_Rework_Subclasses
 subclass: none
-status: backlog
+status: done
 owner: Mod Engineer
 implementation: pending
 priority: should
 value: 4
 effort: 4
 inputs: [00.01/Operating_Rules.md OR-5 OR-59, 55/SPEC_ARC-0008.md, 55/SPEC_ARC-0017.md, 55/SPEC_ARC-0020.md, 55/SPEC_ARC-0025.md, 55/SPEC_ARC-0026.md, 55/TOOLKIT_ARC-0008.md, 55/TOOLKIT_ARC-0026.md, 61.02/*/QA_ARC-*.md]
-outputs: []
+outputs: [this ticket (closing audit); ARC-0039 (orphan loca strings and the divider name)]
 blocked_by: []
 sprint:
 created: 2026-10-18
@@ -40,13 +40,32 @@ rules** — this ticket holds the work.
   `ARCANA_IS_CARD` marker stay (published, OR-10).
 
 ## Acceptance criteria
-- [ ] `TOOLKIT_ARC-0026` and `TOOLKIT_ARC-0008` (and their SPECs) in implementation order, feature by feature; each
+- [x] *(not needed — superseded)* `TOOLKIT_ARC-0026` and `TOOLKIT_ARC-0008` (and their SPECs) in implementation order, feature by feature; each
       feature complete in one entry; the level grants written once (lists, progressions) — nothing lost
-- [ ] Every id in SPEC / TOOLKIT / QA files follows OR-59; each rename of an entry already in the game listed with its
+- [x] Every id in SPEC / TOOLKIT / QA files follows OR-59; each rename of an entry already in the game listed with its
       before → after, done in the Toolkit by the Owner or under OR-11, never on a published entry
-- [ ] QA_ARC test ids unchanged where a result exists (results keyed `<ARC>_<test id>`)
-- [ ] `playtests.pl check`, `validate.pl`, `check_cards.pl` pass
+- [x] *(not applicable: no QA test was renamed)* QA_ARC test ids unchanged where a result exists (results keyed `<ARC>_<test id>`)
+- [x] `playtests.pl check`, `validate.pl`, `check_cards.pl` pass
 
 ## Log
 
 - 2026-10-18 — created by the Producer (ARC-0027 follow-up) after the Owner's rules OR-5 and OR-59.
+- 2026-12-09 — **Done** (Owner: "corrigir o ARC-0028"). Most of the work was done by ARC-0037 (ids v2) and ARC-0038
+  (names, Toolkit order); the rest is checked or no longer needed:
+  - **Order (criterion 1), superseded:** the Windborn (ARC-0026) and the Kingmaker (ARC-0008) were typed and passed
+    their DoD with those kits, which are now history. The kit written since follows OR-5 (`TOOLKIT_ARC-0020`; the
+    Lionheart went in through `gen_lionheart.pl`). `SPEC_ARC-0017` goes with the Heartsong audit (Owner, 2026-12-09); the Starchild has no
+    TOOLKIT yet and will be written from `_TEMPLATE_TOOLKIT_GUIDE`.
+  - **Names (criterion 2):** every spell entry in the game (51 after `sync_data`) reads
+    `<Type>_Arcana_<Origin>_<Kind>_`, except the DEBUG tools and the Toolkit dividers. The only status left with
+    `ARCANA_` is `ARCANA_WEAVING`, which was published and stays (OR-10). The ids listed under "Found" are gone from the
+    game (`ARCANA_BAG_OPEN`, `ARCANA_CALM_GUST_*`, `Interrupt_Arcana_Aspect_*`, `*_Deceiver_Double_*`).
+    `SPEC_ARC-0025`, `QA_ARC-0025` and the class QA files: 0 ids off v2.
+  - **Checks:** `playtests.pl check` OK, `validate.pl` 0 errors and 0 warnings, `check_cards` OK.
+  - **Found on the way, handed to ARC-0039:** (a) the English text `h1e5b5d84…` still links to `ARCANA_WINDSWEPT`
+    (the status is `WINDSWEPT` now), but no entry uses that string, so no player sees it; six more orphan strings link
+    to ids that no longer exist (`…_GaleDeflection_EX` ×2, `Shout_IND_HowlOfTheDead_EX`,
+    `Target_Arcana_Util_Spell_Friends_EX`, `Target_HypnoticGaze(_Maintain)`). (b) 436 English handles that no text file
+    of the mod references (LSF templates not searched, so this is an upper bound). (c) The Target divider is
+    `KINGMAKER SPELL`; every other divider ends in `SPELLS`. It is cosmetic: `sort_stats` still reads it as a divider.
+    Renaming it is a Toolkit edit, plus the anchor in `gen_lionheart.pl`.

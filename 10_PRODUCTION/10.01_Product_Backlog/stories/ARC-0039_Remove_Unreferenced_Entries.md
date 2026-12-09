@@ -47,6 +47,8 @@ unreferenced entry is unreferenced too. Script: `55/_wip/ARC-0039/orphans.pl`.
 | Items | root template `ARCANA_BOON_EQP_Head_Liandry` (`c55ef028-1883-416a-8e23-eb34bbc01618`) |
 | GUI | icons `ArcaneEssence.DDS`, `ArcaneShards.DDS` (both resolutions) |
 | Stray files in `Data` (OR-10) | the 41 `*.bak*` in `Mods/…/Localization/*/`, `Mods/…/GLOSSARY.md` — moved to the backup, not deleted |
+| Loca strings no entry uses (ARC-0028, 2026-12-09) | Up to 436 English handles that no text file of the mod references, listed in `55/_wip/ARC-0039/loca_orphans_en_2026-12-09.txt`. The LSF root templates were not searched, so check each one with `orphans.pl` before removing it. They include the seven that still link to ids that no longer exist: `h1e5b5d84gf8fag7d7bgc878g960616bd7ae2` (`ARCANA_WINDSWEPT`), `h109466bcgc911g6210gc459g04b8e29932cc` and `h858daf1egc1d7gac8ega25fg58232679746e` (`…_GaleDeflection_EX`), `h718218cag1da8gb8c6g6b87g1756dcd6c412` (`Shout_IND_HowlOfTheDead_EX`), `hfda61488g9163gb8a3ga2c2g4f7401c5be55` (`…_Friends_EX`), `h6693458aga404g29cdg6025g75ddd2960218` and `hc07dc50dgffa3g5cceg4396gdf94e1bdc268` (`Target_HypnoticGaze`) |
+| Toolkit divider name (ARC-0028) | Rename `Target_KINGMAKER SPELL` to `Target_KINGMAKER SPELLS` (every other divider ends in `SPELLS`), in the Toolkit, then update the anchor in `82/stats/gen_lionheart.pl` line 84 |
 
 ### Keep (they look unreferenced but work)
 
@@ -60,7 +62,7 @@ unreferenced entry is unreferenced too. Script: `55/_wip/ARC-0039/orphans.pl`.
 ## Acceptance criteria
 
 - [ ] Every entry above backed up, then removed in the Toolkit (Stats) and in both copies outside it (OR-12)
-- [ ] Their text handles removed from the loca of every language
+- [ ] Their text handles removed from the loca of every language, and the orphan strings confirmed by the scan
 - [ ] The scan run again: only the "Keep" rows remain
 - [ ] The game loads, the Toolkit saves without truncation (count entries before and after)
 - [ ] `05.03`/`05.04` catalogs and `25.05_inventory` regenerated; `check_propagation` OK
@@ -68,3 +70,4 @@ unreferenced entry is unreferenced too. Script: `55/_wip/ARC-0039/orphans.pl`.
 ## Log
 
 - 2026-12-08 — created from the Owner's request in the ARC-0020 session; the scan and the decision above.
+- 2026-12-09 — ARC-0028 handed over two rows: orphan loca strings (seven of them link to ids that no longer exist) and the `KINGMAKER SPELL` divider name.
