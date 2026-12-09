@@ -1,0 +1,117 @@
+---
+id: ARC-0042
+title: "Lionheart: the playtest notes of 2026-12-09 (Throw landing lost, Wear the Hide, Turn the Blow, Lion vs throws, Grip, Strangle)"
+type: bug
+epic: EPIC_Rework_Subclasses
+subclass: lionheart
+status: ready
+owner: Mod Engineer
+implementation: claude
+priority: must
+value: 4
+effort: 2
+inputs: [61.02/Lionheart/QA_ARC-0009.md (results and notes of 2026-12-09), the game files and Story (read 2026-12-09), git history of 51_Mod_Source (3121ae5, fc15b06), 94_Safety_Backups/ARC-0009_2026-12-07, vanilla CommonConditions.khn and HeavyArmorMaster (bg3.norbyte.dev)]
+outputs: [game files (Stats, Story, loca), 80/82_Automation/stats/gen_lionheart.pl, 21.04/Lionheart/DECISIONS.md, 55/SPEC_ARC-0009.md, 61.02/Lionheart/QA_ARC-0009.md]
+blocked_by: []
+sprint: S01
+created: 2026-12-09
+---
+
+# ARC-0042 · Lionheart: the playtest notes of 2026-12-09
+
+**Goal:** every note the Owner left on QA_ARC-0009 (passed and failed tests) is resolved: a fix in the game, a
+decision written down, or a test step that says what to do.
+**Intent:** the Owner keeps replaying the Lionheart without tripping on the same things twice.
+
+## What the notes say, and the cause
+
+| # | Test | Owner's note (2026-12-09) | Cause (game files and Story read 2026-12-09) |
+|---|---|---|---|
+| N1 | L1.42 FAIL | "I think this doesn't work; at least it didn't for me." | **The six landing spells are gone from the game.** `Projectile_Arcana_Inner_Spell_RendThrow_Landing` (`_2`…`_6`) went in with the Lionheart build (3121ae5, 12-07). They were lost in the Toolkit save synced on 12-08 (fc15b06): `Projectile.stats` lost every entry after `…Pounce_6` (the 6 Landings, the `WEAPON SPELLS` header and **`Projectile_Arcana_Equip_Spell_Moonstone`**, an older item spell that isn't the Lionheart's). That's the pattern of the Toolkit dropping a table's tail on load (memory: toolkit truncates). Osiris still casts `CreateExplosionAtPosition(…Landing…)`, and the spell doesn't exist, so nothing happens. The Landings also have no `Trajectories`, which the Splinter explosion they copy does have. I missed it at ARC-0041: `cmp_gen` listed the Landings as "differences that predate this ticket". |
+| N2 | L3.2 FAIL | "I had 2 Courage, used Rend and lost them all killing the Villain." | **Two things.** (a) *Lion's Rend* pays 2 Courage. 2 − 2 = 0 is Rend's price, not the halving, so this run can't tell either way. (b) Wear the Hide depends on the order of two scripts on the same `Died`. `ARCANA_Aspect_Strength` checks `DB_ARCANA_Lionheart_Villain(_LH,_V)` on `Died`. `ARCANA_Lionheart_StandBeforeTheBeast` also reacts to `Died`: it unmarks the Villain and picks a new one, which halves Courage. If that script runs first, the Villain is no longer in the DB, so Wear the Hide doesn't fire and the halving isn't stopped. Nothing in the Story fixes that order. |
+| N3 | L3.3 FAIL | "Killed the Villain and didn't get Wear the Hide." | Same as N2 (b). The status exists (`LIONHEART_WEAR_THE_HIDE`, resistance to all damage, ends at end of turn); only the Story applies it. |
+| N4 | L2.4 pass | "The ally that took the hit did the push, not the Lionheart. Can it be the Lionheart?" | `UseSpell(SWAP,…)` is vanilla Riposte's: there the defender is the one who reacts. With SWAP the **attacked creature** casts on the attacker. In *Turn the Blow* that's the ally. |
+| N5 | L4.2 pass | "It works for weapon damage, not for thrown weapons. Can that be fixed?" | The Lion's reduction is `IF(IsWeaponAttack())`. Vanilla `IsWeaponAttack()` checks the attack types Melee/RangedWeaponAttack. A throw is a **RangedUnarmedAttack** with `SpellType Throw` (vanilla `IsThrowAttackRoll()`), so it never matches. |
+| N6 | L5.10 pass | "I changed this spell and got lost. I wanted the tooltip right per level; a cantrip with upcast and a levelled spell both failed. Best to go back to how it was, with your description, without TooltipDamage, the description saying the damage rises at those levels." | The game now has the Owner's attempt: `Target_Arcana_Created_Spell_ClawGrip_Grip` at `Level 1` with five variants `_2`…`_6` and a container `Target_Arcana_Drawn_Gen_ClawGrip_2`…`_6`. The generator's version deals `StrengthModifier`, ×2 from level 5, ×3 from level 10 (one entry, level conditions) and says so in the description. |
+| N7 | L5.4 pass | "Strangle the Lion doesn't say it can't be used with only 1 Courage. Put it in the description and in RequirementsConditions." | The minimum is only in `TargetConditions` (Courage 2–7). The button looks usable and then finds no target. The description doesn't mention it. |
+| N8 | L5.7 FAIL, L5.8 note | (L5.8) "Strangle making Second Edge cost no Courage makes no sense: both use the Action, so after Strangle there's no Action left for Second Edge. Remove it? What do you think?" | Right. *Second Edge* is an extra attack that triggers after a weapon attack paid with the Action. *Strangle* uses the Action and is a spell, so Second Edge never follows it. The rider only works with Haste or Action Surge. (The note is on L5.8, but it's about L5.7; L5.8, once per combat, is still to test.) |
+
+## Decisions for the Owner (answer with the approval)
+
+- **D1 (N8). What *Strangle the Lion* gives instead of "Second Edge costs no Courage".**
+  - **B (my pick): after Strangle, Second Edge is offered at once and costs nothing.** Strangle applies the Second
+    Edge extra-attack status itself (`LIONHEART_SECOND_EDGE`) along with the free status. This matches the myth: the beast
+    falls and you strike again. Cost: one weapon attack once per combat, at Courage 0 (Strangle spent it all).
+  - A: remove the rider. Simplest; the ultimate is only damage, Restrained and the Lion.
+  - C: the rider lasts until the end of the **next** turn, so the next turn's Second Edge is free. Weak: Courage is 0
+    then, and Second Edge at 0 isn't offered anyway.
+- **D2 (N7). Strangle's minimum.** The design and the test say **at least 2** Courage (`strangle_minimum 2`, LH §6.5);
+  the note says "at least 1". I read it as 2 (the note's point is that 1 isn't enough). Confirm, or say 1.
+- **D3 (N6). Maiden's Grip's `Sheathing "Sheathed"`** (the Owner's edit: bare hands) stays. Say if not.
+
+## Plan (proposals; the Owner approves with `[fechado] ARC-0042` and D1–D3)
+
+1. **N1. Restore the lost Projectile entries.**
+   - The six Landings from the generator, now with the Splinter explosion's `Trajectories` (the field that's
+     missing). `Projectile_Arcana_Equip_Spell_Moonstone` from `94_Safety_Backups/ARC-0009_2026-12-07`, as it was.
+   - Before applying: `check_enums` and a duplicate-field check on the new entries.
+   - After: Projectile 49 → 56 on both sides.
+   - The Owner reloads the Toolkit and checks the Projectile table ends with `…Landing_6` and Moonstone before any
+     save.
+2. **N2/N3. Wear the Hide no longer depends on rule order.**
+   - `PROC_ARCANA_Lionheart_Lose` (StandBeforeTheBeast) first calls a new hook,
+     `PROC_ARCANA_Lionheart_VillainFalling(_LH,_V,_Cause)`, then unmarks the Villain and picks the next one. A THEN
+     block runs in order, so the hook always runs first.
+   - `ARCANA_Aspect_Strength` drops its `Died` rule and answers the hook when `_Cause == "DIED"`, at Tier I. It
+     writes `DB_ARCANA_Lionheart_HideWorn` and applies `LIONHEART_WEAR_THE_HIDE`.
+   - `check_osiris`; the Owner compiles the Story.
+   - QA L3.2/L3.3: kill the Villain with an attack that spends no Courage (*Lion's Claw* or a plain weapon
+     attack), and check that Tier I is awake first.
+3. **N4. Turn the Blow: the Lionheart pushes.** `UseSpell(OBSERVER_SOURCE,Target_Arcana_Inner_Spell_TurnTheBlow,…)`:
+   the observer (the Lionheart) casts on the source (the attacker). **Probe P19** (L2.4). Plan B: back to `SWAP`
+   (it works; only who pushes looks off).
+4. **N5. The Lion also reduces thrown weapons.** In `LIONHEART_LION`, `_4` and `_8`, the reduction's condition becomes
+   `IsWeaponAttack() or SpellTypeIs(SpellType.Throw)`. That also covers thrown objects; the Villain's bonus damage
+   doesn't change. **Probe P20** (L4.2).
+5. **N6. Maiden's Grip back to one entry.**
+   - Remove the ten variant entries (`Gen_ClawGrip_2…_6`, `ClawGrip_Grip_2…_6`).
+   - `ClawGrip_Grip` back to the generator: `Level 0`, the level-conditioned damage, the description that says it
+     doubles at 5 and triples at 10, no `TooltipDamageList`.
+   - Keep `Sheathing "Sheathed"` (D3), also in the generator.
+6. **N7. Strangle states and enforces its minimum.**
+   - `RequirementConditions` with the Courage 2–7 check on the caster, so the button greys out at 0–1 (the
+     `TargetConditions` stay).
+   - A line in the description: "Requires at least 2 Courage." On the base entry and `_4`–`_6`.
+7. **N8. D1** applied (B: Strangle's `SpellProperties` adds `ApplyStatus(SELF,LIONHEART_SECOND_EDGE,100,1)`, the
+   description says so; QA L5.7 rewritten to match).
+8. **Generator first** (OR-5).
+   - `gen_lionheart.pl` carries every change.
+   - Patch in `55/_wip/Lionheart/arc0042/`, then `stats_add.pl` and `sort_stats.pl`.
+   - `check_cards`, `check_castable`, `check_enums`.
+   - `cmp_gen.pl`: an entry the generator has and the game lacks now stops the build, not a note.
+9. **Docs** (00.08):
+   - DECISIONS LH93 (D1, D2, the Lion vs throws, Turn the Blow's caster, the Wear the Hide hook).
+   - SPEC_ARC-0009 (P19, P20).
+   - 05.02 Lionheart.
+10. **QA_ARC-0009.**
+    - Replay notes on L1.42, L2.4, L3.2, L3.3, L4.2, L5.4, L5.7, L5.10.
+    - Steps fixed for L3.2/L3.3 and L5.7; expected texts for L4.2 and L5.4.
+    - Re-sync and republish.
+11. **Game:** every write goes under `[fechado] ARC-0042` (OR-11). The Owner reloads the Toolkit (Projectile table
+    check first) and compiles the Story.
+
+## Acceptance criteria
+
+- [ ] L1.42 passes: a thrown enemy landing next to another knocks it Prone on a failed save.
+- [ ] L3.2 and L3.3 pass: at Tier I a dead Villain keeps Courage whole and gives *Wear the Hide*.
+- [ ] L2.4: the Lionheart is the one who pushes (or plan B written down).
+- [ ] L4.2: the Lion reduces a thrown weapon's hit too.
+- [ ] L5.4, L5.7, L5.10 pass with the new texts; Moonstone heals again.
+- [ ] `check_cards`, `check_castable`, `check_enums`, `check_osiris` OK; Toolkit counts: Projectile +7, Target −10.
+- [ ] Docs propagated; `check_propagation` OK.
+
+## Log
+
+- 2026-12-09 — Created (Owner: "resolve the notes on the tests, passed and failed; create a ticket for me to approve").
+  Test Guides synced: QA_ARC-0009 72 done, 4 failed (L1.42, L3.2, L3.3, L5.7), 49 left. Causes found (N1–N8); N1 traced
+  in git (3121ae5 → fc15b06) and N5 against vanilla `CommonConditions.khn`. Waiting for `[fechado] ARC-0042` and D1–D3.

@@ -5,6 +5,7 @@
 | Ticket | Title | Type | Owner | Priority | Value/Effort | Status | Impl. | Sprint |
 |---|---|---|---|---|---|---|---|---|
 | [ARC-0041](stories/ARC-0041_Lionheart_Shelter_Movement_Pounce_Form.md) | "Lionheart fixes: Maiden's Shelter gives no movement, Lion's Pounce doesn't enter the Lion" | bug | Mod Engineer | must | 4/1 | in_qa | claude | S01 |
+| [ARC-0042](stories/ARC-0042_Lionheart_Playtest_Notes_Fixes.md) | "Lionheart: the playtest notes of 2026-12-09 (Throw landing lost, Wear the Hide, Turn the Blow, Lion vs throws, Grip, Strangle)" | bug | Mod Engineer | must | 4/2 | ready | claude | S01 |
 | [ARC-0040](stories/ARC-0040_Lionheart_Playtest_Fixes.md) | "Lionheart fixes: the first playtest (levels 1-3), lower Rend and Pounce damage, Awakening on the Windborn model" | bug | Mod Engineer | must | 5/3 | in_qa | claude | S01 |
 | [ARC-0009](stories/ARC-0009_Lionheart_Design_Create.md) | Create the Lionheart (was the Titan) to the subclass standard (design) | design | Lead Class Designer | must | 5/4 | in_review | claude | S01 |
 | [ARC-0020](stories/ARC-0020_Deceiver_Refining_Build.md) | "Deceiver refining build: the game plays DV18–DV31" | rework | Mod Engineer | must | 5/4 | in_qa | owner |  |

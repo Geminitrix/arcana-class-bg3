@@ -284,14 +284,14 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Play *Maiden's Shelter* on an adjacent ally.
 - **Expected:** the ally lands about 5 m away, not Prone, no damage; the Lionheart shows *Maiden's Shelter* (the status) and can move 9 m more this turn.
 - **Fails if:** the ally falls Prone or takes damage, or no movement is gained.
-- **Result:** note — Replay: fix G1 (the movement is the status LIONHEART_SHELTER_STRIDE) applied 2026-12-09 (ARC-0041). Before: FAIL, A descrição ficou certa, mas o personagem não está ganhando nenhum status ou condição que aumenta o Movement Speed em 9m.
+- **Result:** pass
 
 ### L1.36 · *Lion's Rend* with 1 Courage: no Bleeding, nothing spent
 - **Rule:** LH §4.3 prices, `SPL_Lionheart_RendThrow`
 - **Steps:** At Courage 1, hit the Villain with *Lion's Rend*.
 - **Expected:** weapon damage + 1d8, no Bleeding, Courage still 1.
 - **Fails if:** Bleeding, or Courage drops.
-- **Result:** note — Replay: LH87 (+1d8) applied 2026-12-09 (ARC-0040). Before: pass
+- **Result:** pass
 
 ### L1.37 · *Lion's Rend* with 2 Courage: Bleeding for 2 turns and Courage 0
 - **Rule:** LH §6.3, rend_bleeding · SPEC P2
@@ -299,7 +299,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** weapon damage + 1d8, *Bleeding* for 2 turns, Courage 0.
 - **Fails if:** no Bleeding (the rider read Courage after the spend) or Courage isn't spent.
 - **Plan B:** SPEC P2.
-- **Result:** note — Replay: LH87 (+1d8) applied 2026-12-09 (ARC-0040). Before: pass
+- **Result:** pass
 
 ### L1.38 · *Lion's Rend* that misses still spends its price
 - **Rule:** LH §4.4 (the spend comes before the effects)
@@ -313,21 +313,21 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Play *Maiden's Throw* on a goblin until it fails the Strength save.
 - **Expected:** 2 Bludgeoning, thrown about 4.5 m away from the Lionheart, *Prone*.
 - **Fails if:** no throw, no Prone, or another damage.
-- **Result:** note — Replay: fix F2 (the vanilla size test, TargetSizeEqualOrSmaller) applied 2026-12-09 (ARC-0040). Before: FAIL, Não funcionou num inimigo comum Lobo. Na descrição tá dizendo que up to large, mas não sei, parece que vai funcionar apenas no Large, não testei isso, mas verificar porque não ta funcionando num Lobo (não tá clicácel, diz invalid target).
+- **Result:** pass
 
 ### L1.40 · *Maiden's Throw* on a success: half damage, no throw
 - **Rule:** LH §6.3
 - **Steps:** Same, until the target succeeds.
 - **Expected:** 1 Bludgeoning; it stays in place, not Prone.
 - **Fails if:** it is thrown or knocked Prone.
-- **Result:** —
+- **Result:** pass
 
 ### L1.41 · *Maiden's Throw* can't target a Huge creature
 - **Rule:** LH §6.3 (up to Large)
 - **Steps:** Try *Maiden's Throw* on a Huge enemy.
 - **Expected:** the target is not valid.
 - **Fails if:** it can be targeted.
-- **Result:** —
+- **Result:** skipped
 
 ### L1.42 · A thrown enemy landing on another knocks it Prone on a failed save
 - **Rule:** LH80, throw_landing · SPEC P10
@@ -335,21 +335,21 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** the second goblin makes a Strength save; on a failure it takes 2 Bludgeoning and is *Prone*.
 - **Fails if:** the second goblin is untouched.
 - **Plan B:** SPEC P10 (the landing rule goes to the Owner).
-- **Result:** —
+- **Result:** FAIL — Eu acho que isso não funciona, pelo menos não funcionou comigo nos testes.
 
 ### L1.43 · *Maiden's Throw* with 2 Courage throws 3 m farther and deals +2d4
 - **Rule:** LH §6.3, throw_courage 3 m, 2d4
 - **Steps:** At Courage 2, *Maiden's Throw* until it fails.
 - **Expected:** about 7.5 m, +2d4 Bludgeoning, Courage 0.
 - **Fails if:** the same distance as without Courage, or no extra damage.
-- **Result:** —
+- **Result:** pass
 
 ### L1.44 · Every card side puts you in its form; *Lion's Pounce* enters the Lion
 - **Rule:** LH §5.2 ("Playing a card's side puts the Lionheart in that side's form") · LH92 (ARC-0041 G2)
 - **Steps:** In the Maiden, play *Lion's Pounce* on an enemy and attack nothing. Next turn, play *Maiden's Shelter*. Then play *Lion's Claw* and *Maiden's Grip*, and check the form after each.
 - **Expected:** after *Pounce* the Lionheart is in the Lion (the Maiden is gone); after *Shelter*, the Maiden; after *Claw*, the Lion; after *Grip*, the Maiden.
 - **Fails if:** any side leaves the Lionheart in the other form.
-- **Result:** —
+- **Result:** pass
 
 ## Level 2 — The Garland I
 
@@ -360,7 +360,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** In the Lion, let an enemy try to trip or knock the Lionheart Prone (or Grease / a Prone effect).
 - **Expected:** the Lionheart is not Prone.
 - **Fails if:** Prone lands.
-- **Result:** note — Replay: fix F4 (Unbowed is a status the Lion applies) applied 2026-12-09 (ARC-0040). Before: FAIL, Estava com ele na forma de Lion, mas quando joguei o feitiço Grease, apareceu que ele sucedeu o teste, ai não ficou prone, mas quando ele andou, ele caiu e ficou prone, e ele estava como Lion.
+- **Result:** pass
 
 ### L2.2 · *Unbowed*: in the Lion you can't be shoved
 - **Rule:** LH §7.3 · SPEC P7
@@ -375,21 +375,21 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** In the Maiden, have the ally shove the Lionheart.
 - **Expected:** the Lionheart is pushed.
 - **Fails if:** the shove fails because of *Unbowed*.
-- **Result:** —
+- **Result:** pass
 
 ### L2.4 · *Turn the Blow*: an enemy next to you that attacks an ally is shoved 1.5 m
 - **Rule:** LH §7.3, turn_the_blow_shove 1.5 m
 - **Steps:** In the Maiden, stand next to an enemy that attacks the ally; take the reaction.
 - **Expected:** after its attack resolves, the enemy is pushed 1.5 m.
 - **Fails if:** no reaction offered, or no push.
-- **Result:** note — Replay: fix F5 (Turn the Blow casts an inner spell that pushes) applied 2026-12-09 (ARC-0040). Before: FAIL, A Reação apareceu, cliquei na reação Turn the Blow, mas nada acontece.
+- **Result:** pass — Funcionou, mas quem fez a ação de empurrar foi o aliado que tomou o dano e não o Lionheart. Verificar se é possivel que seja o Lionheart.
 
 ### L2.5 · *Turn the Blow* doesn't change the attack
 - **Rule:** LH §7.3 (it doesn't interrupt the attack)
 - **Steps:** Same as L2.4.
 - **Expected:** the attack's roll and damage are unchanged.
 - **Fails if:** the attack is cancelled or its roll changes.
-- **Result:** —
+- **Result:** pass
 
 ### L2.6 · *Turn the Blow* is not offered in the Lion
 - **Rule:** LH §7.3 (a Maiden rule)
@@ -414,14 +414,14 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** At Tier I with Courage 3, kill the Villain.
 - **Expected:** Courage stays 3 with the new Villain.
 - **Fails if:** Courage halves.
-- **Result:** note — Replay: after L3.13 (probe P17); the Awakening was redone 2026-12-09 (ARC-0040). Before: FAIL, A coragem foi dividida.
+- **Result:** FAIL — Não funcionou, tinha 2 de Courage, usei o Rend e perdi todas matando o vilão.
 
 ### L3.3 · *Wear the Hide*: resistance to all damage for 1 turn
 - **Rule:** LH §8.2, wear_the_hide 1 turn
 - **Steps:** Same as L3.2; take damage before the Lionheart's next turn.
 - **Expected:** the damage is halved; the status ends at the next turn.
 - **Fails if:** no resistance, or it lasts longer.
-- **Result:** note — Replay: after L3.13 (probe P17); the Awakening was redone 2026-12-09 (ARC-0040). Before: FAIL, Não funcionou, acho que nem ganhei também o Awakened Tier I.
+- **Result:** FAIL — Matei o vilão e não ganhei o status Wear the Hide. Tem um status do meu mod que dá resistência a todo o tipo de dano na classe Arcana se não me engano.
 
 ### L3.4 · At Tier I a Villain that stops being an enemy still halves Courage
 - **Rule:** LH §8.2, §4.5
@@ -456,14 +456,14 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Play two turns under *Infinity*.
 - **Expected:** at its end the Lionheart is in one form only (the last one entered).
 - **Fails if:** both stay, or none.
-- **Result:** note — Replay: fix F7 (Infinity ends in the form entered last) applied 2026-12-09 (ARC-0040). Before: FAIL, As duas formas permaneceram ativadas. Só saiu uma depois que ataque um inimigo.
+- **Result:** pass
 
 ### L3.9 · *Lion's Pounce* at slot 2: +2d6
 - **Rule:** LH78, pounce_damage +1d6 per slot
 - **Steps:** Cast *Pounce / Shelter* with a level-2 slot; *Lion's Pounce*, then hit.
 - **Expected:** +2d6 on the hit.
 - **Fails if:** +1d6 or +3d6.
-- **Result:** note — Replay: LH87 (+2d6 at slot 2) applied 2026-12-09 (ARC-0040). Before: pass
+- **Result:** pass
 
 ### L3.10 · *Maiden's Shelter* at slot 2 throws the ally 6.5 m
 - **Rule:** LH78, shelter_throw +1.5 m per slot
@@ -477,21 +477,21 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** Cast *Rend / Throw* with a level-2 slot; hit with *Lion's Rend*.
 - **Expected:** weapon damage + 2d8.
 - **Fails if:** + 1d8 or + 3d8.
-- **Result:** note — Replay: LH87 (+2d8 at slot 2) applied 2026-12-09 (ARC-0040). Before: pass
+- **Result:** pass
 
 ### L3.12 · *Maiden's Throw* at slot 2: 6 m and twice the Strength modifier
 - **Rule:** LH78, LH79
 - **Steps:** Cast with a level-2 slot; *Maiden's Throw* until it fails.
 - **Expected:** about 6 m; 4 Bludgeoning (+2 × 2).
 - **Fails if:** 4.5 m, or 2 damage.
-- **Result:** —
+- **Result:** pass
 
 ### L3.13 · Every paid *Rend* counts 2 towards the Awakening
 - **Rule:** LH §8.1 · SPEC P17 (ARC-0040 F6)
 - **Steps:** At level 3, with 2 Courage, hit with *Lion's Rend* (it pays 2); watch the *Awakening Progress* status. Gain 2 more and pay again.
 - **Expected:** the countdown drops by 2 at each paid *Rend*: 3 → 1 → Tier I awakens (the *8 - Strength: Awakened I* status).
 - **Fails if:** the countdown doesn't move, or moves by 1.
-- **Result:** —
+- **Result:** pass
 
 ## Level 4 — the forms, rank 2
 
@@ -502,28 +502,28 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** In the Lion, hit the Villain.
 - **Expected:** +1d6.
 - **Fails if:** still 1d4.
-- **Result:** —
+- **Result:** pass
 
 ### L4.2 · The Lion reduces weapon hits by 3
 - **Rule:** lion_reduction 4: 3
 - **Steps:** In the Lion, take a weapon hit.
 - **Expected:** reduced by 3.
 - **Fails if:** by 2.
-- **Result:** —
+- **Result:** pass — Funcionou para dano armado, mas não funcionou para arremesso de arma, não sei se tem como resolver isso.
 
 ### L4.3 · The Maiden's penalty on the Villain is −1d6
 - **Rule:** maiden_penalty 4: 1d6
 - **Steps:** In the Maiden, the Villain attacks the ally.
 - **Expected:** −1d6.
 - **Fails if:** −1d4.
-- **Result:** —
+- **Result:** pass
 
 ### L4.4 · The Maiden's light-armour bonus stays +1
 - **Rule:** maiden_ac_light_armour 4: 1
 - **Steps:** Light armour on; enter the Maiden.
 - **Expected:** the armour's AC + 1.
 - **Fails if:** another value.
-- **Result:** —
+- **Result:** pass
 
 ## Level 5 — Second Edge, Strangle the Lion
 
@@ -534,7 +534,7 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Steps:** At Courage 0, attack with a weapon using the Action.
 - **Expected:** no extra attack.
 - **Fails if:** an extra attack is offered.
-- **Result:** —
+- **Result:** pass
 
 ### L5.2 · *Second Edge*: with 1 Courage the extra attack is offered and using it spends 1
 - **Rule:** LH §6.7, price_second_edge 1 · SPEC P11
@@ -542,21 +542,21 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** the extra attack is offered; after it, Courage 0.
 - **Fails if:** not offered, or nothing is spent.
 - **Plan B:** SPEC P11.
-- **Result:** —
+- **Result:** pass
 
 ### L5.3 · *Second Edge* not used spends nothing
 - **Rule:** LH §6.7 · SPEC P11
 - **Steps:** At Courage 1, attack with the Action; end the turn without the extra attack.
 - **Expected:** Courage still 1 (plus any approach gain).
 - **Fails if:** Courage drops.
-- **Result:** —
+- **Result:** pass
 
 ### L5.4 · *Strangle the Lion* can't be cast with 1 Courage
 - **Rule:** LH §6.5, strangle_minimum 2
 - **Steps:** At Courage 1, try *Strangle the Lion* on the Villain.
 - **Expected:** not castable.
 - **Fails if:** it casts.
-- **Result:** —
+- **Result:** pass — Mas Strangle the Lion não diz que não pode ser usado se só tiver 1 de Courage, então colocar na descrição e colocar no RequirementsConditions que precisar ter pelo menos 1 de Courage.
 
 ### L5.5 · *Strangle the Lion* with 3 Courage: Restrained without a save and 5d8 Bludgeoning
 - **Rule:** LH81, `SPL_Lionheart_StrangleTheLion` · SPEC P12
@@ -564,42 +564,42 @@ a decision (design feedback, OR-1). One file per ARC (OR-4): merged on 2026-10-1
 - **Expected:** *Restrained* for 2 turns with no saving throw; 2d8 + 3d8 Bludgeoning (5d8 in all).
 - **Fails if:** a save is rolled, or the damage doesn't grow with Courage.
 - **Plan B:** SPEC P12.
-- **Result:** —
+- **Result:** pass
 
 ### L5.6 · *Strangle the Lion* spends all Courage
 - **Rule:** LH §6.5
 - **Steps:** Same as L5.5.
 - **Expected:** Courage 0 after the cast.
 - **Fails if:** any Courage left.
-- **Result:** —
+- **Result:** pass
 
 ### L5.7 · After *Strangle the Lion*, *Second Edge* costs nothing that turn
 - **Rule:** LH §6.5
 - **Steps:** After L5.5, in the same turn, take a second Action (Haste, or an Action Surge from a Fighter level) and attack with a weapon.
 - **Expected:** the extra attack is offered at Courage 0 and spends nothing; the Lionheart is in the Lion.
 - **Fails if:** not offered, or Courage goes negative / something is spent.
-- **Result:** —
+- **Result:** FAIL
 
 ### L5.8 · *Strangle the Lion* is once per combat
 - **Rule:** LH §6.5
 - **Steps:** Cast it; gain 2 Courage again; try again.
 - **Expected:** not castable a second time in the fight.
 - **Fails if:** it casts again.
-- **Result:** —
+- **Result:** note — Usar o Strangle the Lion e habilitar que o Second Edge não custe courage não faz sentido, porque ambos usam ação do personagem, então depois de usar Strangle the Lion não tem como usar Second Edge, pois o personagem não tem mais ação pra gastar. Então remover essa caracteristica do Strangle the Lion? O que acha melhor?
 
 ### L5.9 · *Strangle the Lion* targets only the Villain
 - **Rule:** LH §6.5
 - **Steps:** At Courage 2, try it on a goblin.
 - **Expected:** not a valid target.
 - **Fails if:** the goblin can be targeted.
-- **Result:** —
+- **Result:** pass
 
 ### L5.10 · *Maiden's Grip* deals twice the Strength modifier from level 5
 - **Rule:** LH79, grip_damage 5: ×2
 - **Steps:** *Maiden's Grip* until a failure.
 - **Expected:** 4 Bludgeoning (with +2).
 - **Fails if:** 2.
-- **Result:** —
+- **Result:** pass — Acabei mudando e me perdi nessa spell, queria colocar a descrição dela certa para cada nivel do personagem, ao invés de mostrar sempre o Strength Modifier mesmo nos niveis mais altos que o strength modifier é multiplicado por 2 ou 3. Acabou que tentei colocando de outra forma o stats mas não funcionou, tentei colocar como cantrip com upcast mas não funcionou, ai no fim passei para spell e também não funcionou. Acho que o melhor jeito mesmo é voltando para como estava antes, do jeito que você fez na descrição, e tirar o tooltipdamage e colocar apenas na descrição da spell que o dano aumenta nos determinados niveis.
 
 ## Level 6 — Roar / Seal
 

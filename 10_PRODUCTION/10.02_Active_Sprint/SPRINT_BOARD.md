@@ -2,9 +2,10 @@
 
 *Generated 2026-12-09 by `82_Automation/update_board.pl` — do not edit.*
 
-## To Do (1)
+## To Do (2)
 
 - **ARC-0017** "Resonant refining build — R49–R68 in the game"
+- **ARC-0042** "Lionheart: the playtest notes of 2026-12-09 (Throw landing lost, Wear the Hide, Turn the Blow, Lion vs throws, Grip, Strangle)"
 
 ## In Progress (0)
 
