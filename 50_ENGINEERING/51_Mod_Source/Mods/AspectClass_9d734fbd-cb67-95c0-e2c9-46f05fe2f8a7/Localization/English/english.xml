@@ -1817,4 +1817,15 @@
   <content contentuid="hb2a710dbg3722g73f3ge33dg8105e8a480ce" version="1">The Maiden holds its jaws shut. Has &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; and can't take reactions.</content>
   <content contentuid="hd6a90028g7909gbedcg429ag0404b7372245" version="1">One Beast</content>
   <content contentuid="h769c9be3g3212g7c44g79e8g073f3c28bf0c" version="1">Your heart is set on the beast. Damage you deal to anyone but your &lt;LSTag Type="Status" Tooltip="LIONHEART_VILLAIN"&gt;Villain&lt;/LSTag&gt; is halved.</content>
+  <content contentuid="h2cb91e7cgc071g69a5g1bb0g07795b78b733" version="1">Sing a Hymn</content>
+  <content contentuid="h90f6163agefdbg3295ge30cg76286cd34774" version="1">Sing to one light until your next Long Rest. It shapes every card you cast.</content>
+  <content contentuid="h0c21c2fdg9b07gef33gaa1cge3f45ff75136" version="1">Once per Long Rest. In combat, while &lt;LSTag Type="Status" Tooltip="STARCHILD_UNSUNG"&gt;Unsung&lt;/LSTag&gt;, singing takes a bonus action.</content>
+  <content contentuid="h63643165geaf2g28e5g2233g8238f771a3ef" version="1">Hymn of the Stars</content>
+  <content contentuid="hf97d392fg212cgf7deg7403g825c110bd91f" version="1">Your light gathers on one ally: your heals are focused and strongest on a single target.</content>
+  <content contentuid="h8eb9a154g24ebgb214ga9e2g580c7472a5cc" version="1">Hymn of the Sun</content>
+  <content contentuid="h2102e131gac1ag60d0g2b99g0e1eee8be117" version="1">Your light radiates: your heals spill onto nearby allies and burn the enemies beside them.</content>
+  <content contentuid="h08f0a1f1g61c0gfbc9gbaffg9c4bdec48511" version="1">Hymn of the Moon</content>
+  <content contentuid="hd54b5d1dgfcebgde13ged6eg2dbaa7f575f2" version="1">Your light comes in a tide: part of each heal now, the rest over the next turns, and those who strike the healed are chilled.</content>
+  <content contentuid="hba5377bagff36gf7ffgbe8ag69d9b28017d6" version="1">Unsung</content>
+  <content contentuid="h33ec9318gc995ge1a5gac1ag3591f70bb6c2" version="1">Your light flickers, dim and waiting. Sing a Hymn to choose your light.</content>
 </contentList>

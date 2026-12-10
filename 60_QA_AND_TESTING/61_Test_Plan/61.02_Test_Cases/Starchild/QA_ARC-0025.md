@@ -43,7 +43,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L1.2 · Singing a Hymn gives its status and ends Unsung
 - **Rule:** SC2, SC3; SPEC §1
 - **Steps:** Out of combat, cast Sing a Hymn and choose Hymn of the Sun.
-- **Expected:** *Hymn of the Sun* shows on her; *Unsung* is gone; it took her action.
+- **Expected:** *Hymn of the Sun* shows on her; *Unsung* is gone; it took her bonus action (P3, plan B: singing is only possible while Unsung, so it is always a bonus action).
 - **Fails if:** both statuses show, or neither, or it cost nothing.
 - **Result:** —
 
@@ -58,7 +58,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Rule:** SC23; SPEC §1 (P3)
 - **Steps:** After a long rest, start a fight without singing; on her turn cast Sing a Hymn.
 - **Expected:** it uses the bonus action; her action is still free.
-- **Fails if:** it uses the action. *Plan B (always a bonus action) is a pass if the Owner accepts it.*
+- **Fails if:** it uses the action. *Built as plan B (always a bonus action, 2026-12-09): the long-rest cooldown and Unsung return together, so she can only sing while Unsung and the result is the same.*
 - **Result:** —
 
 ### L1.5 · Sing a Hymn is once per long rest

@@ -116,3 +116,14 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   removed; 77 unused English strings deleted (3 still used elsewhere kept; other languages wait for ARC-0013).
   `ARCANA_Aspect_Star` left for §19. check_cards OK, check_osiris 40 goals 0 errors, validate 0 errors, sync_data.
   **The Owner compiles the Story** (the families goal changed); the Lua tests were not run here (no Lua on this machine).
+- 2026-12-09 — The Story compiled with 0 errors after feature 0 (Owner, `[fechado] ARC-0025`).
+- 2026-12-09 — **Stage 5, feature 1 applied** (*Sing a Hymn*). Backup `94_Safety_Backups/ARC-0025_2026-12-09_f1/`.
+  `10_hymns.patch`: `Target_Arcana_Util_Gen_SingAHymn`, the three Hymn children, `STARCHILD_HYMN_STARS/_SUN/_MOON`,
+  `STARCHILD_UNSUNG`, 11 English strings (texts B1–B6); goal `ARCANA_Starchild_Hymns` (Unsung on every long rest and
+  on first learning the spell). Counts per file: Target +1, Shout +3, Status_BOOST +4 on both sides; selftest 1257
+  equal; check_castable 4 OK; check_osiris 41 goals 0 errors; check_cards and validate OK; sync_data. P3 built as
+  plan B (always a bonus action: same behaviour, since she can only sing while Unsung) — QA L1.2/L1.4 updated.
+  **Tool fix (OR-61):** `stats_add.pl` put `using` siblings in reverse order and every new `.stats` object at the end
+  of the file; now siblings keep the patch order and each new object goes next to its `.txt` neighbour. Feature 1 was
+  removed and reapplied with the fixed tool; all 19 stats files now list their entries in the same order on both
+  sides. **The Owner compiles the Story** (new goal).

@@ -213,17 +213,24 @@ sub put_entry { my ($pub, $sec, $blk) = @_; my $e = parse_entry($blk);
     # uma filha nova vai logo depois do pai quando ele esta no mesmo arquivo: o jogo le de cima para baixo e
     # uma filha antes do pai nao herda nada (2026-09-29: STAR_MOONLIT_II sem icone e sem StackId)
     my ($pi) = defined $e->{using} ? grep { bname($tb->[$_]) eq $e->{using} } 0..$#$tb : ();
+    # irmas do mesmo pai entram na ordem do patch: depois do pai e das irmas que ja estao la (OR-61)
+    my $ins;
     if (defined $oi) { $tb->[$oi] = $blk; note("txt ~ $pub $e->{name}") }
-    elsif (defined $pi) { splice @$tb, $pi + 1, 0, $blk; note("txt + $pub $e->{name} (depois de $e->{using})") }
+    elsif (defined $pi) { $ins = $pi + 1; $ins++ while $ins <= $#$tb && (parse_entry($tb->[$ins])->{using} // '') eq $e->{using};
+        splice @$tb, $ins, 0, $blk; note("txt + $pub $e->{name} (depois de $e->{using})") }
     elsif ($sec eq '-') { push @$tb, $blk; note("txt + $pub $e->{name} (fim)") }
     else { my ($d) = grep { bname($tb->[$_]) eq $sec } 0..$#$tb; die "divisoria '$sec' nao achada em $pub\n" unless defined $d;
-        my $k = $d + 1; $k++ while $k <= $#$tb && !is_divider($tb->[$k]); splice @$tb, $k, 0, $blk; note("txt + $pub $e->{name} (em $sec)") }
+        my $k = $d + 1; $k++ while $k <= $#$tb && !is_divider($tb->[$k]); splice @$tb, $k, 0, $blk; $ins = $k; note("txt + $pub $e->{name} (em $sec)") }
     my ($sp, $st) = stats_of($pub); $dirty{$sp} = 1; my $sn = stats_name($pub, $e->{name});
     my ($j) = grep { oname($st->{objs}[$_]) eq $sn } 0..$#{$st->{objs}};
     my $uuid = defined $j ? ouuid($st->{objs}[$j]) : det_uuid($e->{name});
     # um divisor novo precisa de cor: sem ela o Toolkit nao o mostra como cabecalho (ARC-0042: WEAPON SPELLS sumiu)
     my $obj = build_obj($pub, $e, $uuid, defined $j ? ocolor($st->{objs}[$j]) : is_divider($blk) ? '#FF000000' : undef);
-    if (defined $j) { $st->{objs}[$j] = $obj } else { push @{$st->{objs}}, $obj }
+    # o objeto novo entra no .stats logo depois do vizinho que tem no .txt: as duas copias na mesma ordem (OR-61)
+    my ($after) = defined $ins && $ins > 0
+        ? grep { oname($st->{objs}[$_]) eq stats_name($pub, bname($tb->[$ins - 1])) } 0..$#{$st->{objs}} : ();
+    if (defined $j) { $st->{objs}[$j] = $obj } elsif (defined $after) { splice @{$st->{objs}}, $after + 1, 0, $obj }
+    else { push @{$st->{objs}}, $obj }
     $uuid_of{$e->{name}} = $uuid }
 sub set_field { my ($name, $k, $v) = @_; my ($pub, $i) = find_entry($name); die "\@set: $name nao existe\n" unless defined $pub;
     my ($tp, $tb) = blocks_of($pub); $dirty{$tp} = 1; my $blk = $tb->[$i];

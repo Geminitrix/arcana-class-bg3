@@ -1,0 +1,140 @@
+# ARC-0025 feature 1 -- Sing a Hymn: the container, the three Hymns, Unsung (SPEC_ARC-0025 §1)
+# Texts: 01_texts.md B1-B6 (Narrative gate passed, SC45).
+# Anchors: Target_Fiendish_Resilience_Container (Target container, Self(), the cooldown on the container and on
+# each child, the children `using` the first child); Shout_HealingWord_Mass (animation, sounds, effects);
+# Target_DeathWard ApplyStatus(...,100,-1) until long rest; Cooldown "OncePerRest" = long rest (enum, 80x vanilla).
+# P3: singing is only possible while Unsung (the long-rest cooldown and Unsung both come back with the long rest),
+# so the cost is always a bonus action -- the SPEC's plan B, same behaviour as the design.
+
+@loca SC_SING_NAME Sing a Hymn
+@loca SC_SING_DESC Sing to one light until your next Long Rest. It shapes every card you cast.
+@loca SC_SING_EXTRA Once per Long Rest. In combat, while <LSTag Type="Status" Tooltip="STARCHILD_UNSUNG">Unsung</LSTag>, singing takes a bonus action.
+@loca SC_STARS_NAME Hymn of the Stars
+@loca SC_STARS_DESC Your light gathers on one ally: your heals are focused and strongest on a single target.
+@loca SC_SUN_NAME Hymn of the Sun
+@loca SC_SUN_DESC Your light radiates: your heals spill onto nearby allies and burn the enemies beside them.
+@loca SC_MOON_NAME Hymn of the Moon
+@loca SC_MOON_DESC Your light comes in a tide: part of each heal now, the rest over the next turns, and those who strike the healed are chilled.
+@loca SC_UNSUNG_NAME Unsung
+@loca SC_UNSUNG_DESC Your light flickers, dim and waiting. Sing a Hymn to choose your light.
+
+@file Spell_Target
+@section Target_STARCHILD SPELLS
+
+new entry "Target_Arcana_Util_Gen_SingAHymn"
+type "SpellData"
+data "SpellType" "Target"
+data "Level" "0"
+data "SpellSchool" "Evocation"
+data "ContainerSpells" "Shout_Arcana_Created_Spell_SingAHymn_Stars;Shout_Arcana_Created_Spell_SingAHymn_Sun;Shout_Arcana_Created_Spell_SingAHymn_Moon"
+data "Cooldown" "OncePerRest"
+data "TargetRadius" "1.5"
+data "TargetConditions" "Self()"
+data "Icon" "Action_Bard_SongOfRest"
+data "DisplayName" "{{SC_SING_NAME}}"
+data "Description" "{{SC_SING_DESC}}"
+data "ExtraDescription" "{{SC_SING_EXTRA}}"
+data "CastSound" "Spell_Cast_Healing_MassHealingWord_L1to3"
+data "VocalComponentSound" "Vocal_Component_HealingHPMass"
+data "CastTextEvent" "Cast"
+data "UseCosts" "BonusActionPoint:1"
+data "SpellAnimation" "414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;7abe77ed-9c77-4eac-872c-5b8caed070b6,,;cb171bda-f065-4520-b470-e447f678ba1f,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;,,;,,"
+data "VerbalIntent" "Buff"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "HasVerbalComponent;IsLinkedSpellContainer"
+data "HitAnimationType" "MagicalNonDamage"
+data "PrepareEffect" "88532675-7be6-4a54-b750-90e6a8f2c012"
+data "CastEffect" "47f3994a-396b-40ac-a063-aa9ed71dc523"
+data "Sheathing" "Sheathed"
+
+@file Spell_Shout
+@section Shout_STARCHILD SPELLS
+
+new entry "Shout_Arcana_Created_Spell_SingAHymn_Stars"
+type "SpellData"
+data "SpellType" "Shout"
+data "Level" "0"
+data "SpellSchool" "Evocation"
+data "SpellContainerID" "Target_Arcana_Util_Gen_SingAHymn"
+data "ContainerSpells" ""
+data "Cooldown" "OncePerRest"
+data "SpellProperties" "RemoveStatus(SELF,STARCHILD_HYMN_SUN);RemoveStatus(SELF,STARCHILD_HYMN_MOON);ApplyStatus(SELF,STARCHILD_HYMN_STARS,100,-1);RemoveStatus(SELF,STARCHILD_UNSUNG)"
+data "TargetConditions" "Self()"
+data "Icon" "Action_StarryForm_Archer"
+data "DisplayName" "{{SC_STARS_NAME}}"
+data "Description" "{{SC_STARS_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_HYMN_STARS,100,-1)"
+data "CastSound" "Spell_Cast_Healing_MassHealingWord_L1to3"
+data "TargetSound" "Spell_Impact_Healing_MassHealingWord_L1to3"
+data "VocalComponentSound" "Vocal_Component_HealingHPMass"
+data "CastTextEvent" "Cast"
+data "UseCosts" "BonusActionPoint:1"
+data "SpellAnimation" "414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;7abe77ed-9c77-4eac-872c-5b8caed070b6,,;cb171bda-f065-4520-b470-e447f678ba1f,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;,,;,,"
+data "VerbalIntent" "Buff"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "HasVerbalComponent"
+data "HitAnimationType" "MagicalNonDamage"
+data "PrepareEffect" "88532675-7be6-4a54-b750-90e6a8f2c012"
+data "CastEffect" "47f3994a-396b-40ac-a063-aa9ed71dc523"
+data "TargetEffect" "3c7b783e-d2ee-4125-9f94-0d48d44fe3e8"
+data "Sheathing" "Sheathed"
+
+new entry "Shout_Arcana_Created_Spell_SingAHymn_Sun"
+type "SpellData"
+data "SpellType" "Shout"
+using "Shout_Arcana_Created_Spell_SingAHymn_Stars"
+data "SpellProperties" "RemoveStatus(SELF,STARCHILD_HYMN_STARS);RemoveStatus(SELF,STARCHILD_HYMN_MOON);ApplyStatus(SELF,STARCHILD_HYMN_SUN,100,-1);RemoveStatus(SELF,STARCHILD_UNSUNG)"
+data "Icon" "Spell_Evocation_Daylight"
+data "DisplayName" "{{SC_SUN_NAME}}"
+data "Description" "{{SC_SUN_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_HYMN_SUN,100,-1)"
+
+new entry "Shout_Arcana_Created_Spell_SingAHymn_Moon"
+type "SpellData"
+data "SpellType" "Shout"
+using "Shout_Arcana_Created_Spell_SingAHymn_Stars"
+data "SpellProperties" "RemoveStatus(SELF,STARCHILD_HYMN_STARS);RemoveStatus(SELF,STARCHILD_HYMN_SUN);ApplyStatus(SELF,STARCHILD_HYMN_MOON,100,-1);RemoveStatus(SELF,STARCHILD_UNSUNG)"
+data "Icon" "Spell_Evocation_Moonbeam"
+data "DisplayName" "{{SC_MOON_NAME}}"
+data "Description" "{{SC_MOON_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_HYMN_MOON,100,-1)"
+
+@file Status_BOOST
+@section STARCHILD STATUS
+
+new entry "STARCHILD_HYMN_STARS"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_STARS_NAME}}"
+data "Description" "{{SC_STARS_DESC}}"
+data "Icon" "Action_StarryForm_Archer"
+data "StackId" "STARCHILD_HYMN"
+data "StatusPropertyFlags" "ForceOverhead"
+
+new entry "STARCHILD_HYMN_SUN"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_SUN_NAME}}"
+data "Description" "{{SC_SUN_DESC}}"
+data "Icon" "Spell_Evocation_Daylight"
+data "StackId" "STARCHILD_HYMN"
+data "StatusPropertyFlags" "ForceOverhead"
+
+new entry "STARCHILD_HYMN_MOON"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_MOON_NAME}}"
+data "Description" "{{SC_MOON_DESC}}"
+data "Icon" "Spell_Evocation_Moonbeam"
+data "StackId" "STARCHILD_HYMN"
+data "StatusPropertyFlags" "ForceOverhead"
+
+new entry "STARCHILD_UNSUNG"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_UNSUNG_NAME}}"
+data "Description" "{{SC_UNSUNG_DESC}}"
+data "Icon" "Action_Bard_SongOfRest"
+data "StackId" "STARCHILD_UNSUNG"
+data "StatusPropertyFlags" "ForceOverhead"
+

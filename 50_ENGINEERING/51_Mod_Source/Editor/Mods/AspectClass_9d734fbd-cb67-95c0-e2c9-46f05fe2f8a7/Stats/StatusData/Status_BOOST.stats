@@ -1185,6 +1185,50 @@
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="1b6d28f1-f43f-f7d9-8eb6-1b4b168fabcf" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HYMN_STARS" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h63643165geaf2g28e5g2233g8238f771a3ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf97d392fg212cgf7deg7403g825c110bd91f" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_StarryForm_Archer" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_HYMN" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="4ed5c37d-5e99-d610-8ebb-872ac18db99f" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HYMN_SUN" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h8eb9a154g24ebgb214ga9e2g580c7472a5cc" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2102e131gac1ag60d0g2b99g0e1eee8be117" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Daylight" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_HYMN" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="01429e92-73ef-8877-66e7-2320369eda27" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HYMN_MOON" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h08f0a1f1g61c0gfbc9gbaffg9c4bdec48511" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd54b5d1dgfcebgde13ged6eg2dbaa7f575f2" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Moonbeam" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_HYMN" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b80770bf-2b32-d43a-1b39-3aa9a3b63ac9" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_UNSUNG" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hba5377bagff36gf7ffgbe8ag69d9b28017d6" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h33ec9318gc995ge1a5gac1ag3591f70bb6c2" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Bard_SongOfRest" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_UNSUNG" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0ad2c4dd-f4a7-4b44-ae18-7dde502971e3" />

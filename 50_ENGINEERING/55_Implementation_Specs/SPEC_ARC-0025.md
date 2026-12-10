@@ -94,7 +94,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | # | Feature | Level | Entries (approx.) | Kind |
 |---|---|---|---|---|
 | 0 | Remove the 3.1 kit — **done 2026-12-09** | — | −91 entries | Stats, goal, lists, progression, Lua |
-| 1 | *Sing a Hymn* — the Hymns, Unsung | 1 | 4 spells + 4 statuses + goal | Stats + Osiris |
+| 1 | *Sing a Hymn* — the Hymns, Unsung — **done 2026-12-09** | 1 | 4 spells + 4 statuses + goal | Stats + Osiris |
 | 2 | *Dusk* — the marks | 1 | 1 passive + 4 statuses + goal | Stats + Osiris |
 | 3 | Card · *Comet* | 1 | 4 + 20 variants + 1 status | Stats |
 | 4 | Card · *Outpouring* (rank I) | 1 | 4 + 20 variants + 7 statuses | Stats |
@@ -154,6 +154,8 @@ the list above; `check_cards` and the Story compile with 0 errors.
 | A child | `SpellProperties "RemoveStatus(SELF,STARCHILD_HYMN_STARS);RemoveStatus(SELF,STARCHILD_HYMN_SUN);RemoveStatus(SELF,STARCHILD_HYMN_MOON);ApplyStatus(SELF,STARCHILD_HYMN_<X>,100,-1);RemoveStatus(SELF,STARCHILD_UNSUNG)"` | until long rest | `ApplyStatus(…,100,-1)` vanilla `Target_DeathWard` |
 | Hymn status | BOOST, `ForceOverhead`, `StackId "STARCHILD_HYMN"` (one Hymn at a time), no boosts; removed by the long rest (no `IgnoreResting`) | — | — |
 | Unsung | BOOST, `ForceOverhead`, `StackId "STARCHILD_UNSUNG"`; `ARCANA_Starchild_Hymns` applies it to every Starchild on `LongRestFinished()` and on her first `LearnedSpell` of the container | — | :1250, :317 |
+
+**Built 2026-12-09** (`_wip/Starchild/arc0025/10_hymns.patch`). As built: the container follows `Target_Fiendish_Resilience_Container` (a `Target` container with `Self()`, the cooldown on the container and on each child); the Stars child is written whole and Sun and Moon are `using` it, not the container (a `Shout` child does not inherit a `Target` parent's targeting, as *Pounce* under PounceShelter); animation, sounds and effects from `Shout_HealingWord_Mass`. **P3 → plan B:** the cost is always `BonusActionPoint:1`, because the long-rest cooldown and Unsung come back together, so she can only sing while Unsung — same behaviour. Unsung leaves in the child's `SpellProperties`, so the goal only applies it (long rest, unconditionally; first `LearnedSpell`, when no Hymn is on her). Icons: `Action_Bard_SongOfRest` (container, Unsung), `Action_StarryForm_Archer`, `Spell_Evocation_Daylight`, `Spell_Evocation_Moonbeam`. The Awakening's kept statuses still sit above the new ones in `STARCHILD STATUS`; §19 rewrites them and moves them last.
 
 ### 2 · *Dusk* — the marks (level 1)
 

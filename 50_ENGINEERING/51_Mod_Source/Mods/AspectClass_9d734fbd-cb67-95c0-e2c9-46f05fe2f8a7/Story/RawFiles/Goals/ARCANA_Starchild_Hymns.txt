@@ -1,0 +1,36 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+
+KBSECTION
+// Sing a Hymn (ARC-0025 feature 1): the Starchild is Unsung after every Long Rest, and when she first learns Sing a
+// Hymn with no Hymn on her. Singing removes Unsung in the Hymn's own SpellProperties (Stats); the long rest removes
+// the Hymn sung (no IgnoreResting), so the Long Rest rule applies Unsung without looking at the Hymns.
+//
+// DBs: none. Reads DB_Players.
+// Calls nothing outside this goal.
+
+//REGION Unsung
+IF
+LongRestFinished()
+AND
+DB_Players(_SC)
+AND
+HasSpell(_SC, "Target_Arcana_Util_Gen_SingAHymn", 1)
+THEN
+ApplyStatus(_SC, "STARCHILD_UNSUNG", -1.0, 1, _SC);
+
+IF
+LearnedSpell(_SC, "Target_Arcana_Util_Gen_SingAHymn")
+AND
+HasActiveStatus(_SC, "STARCHILD_HYMN_STARS", 0)
+AND
+HasActiveStatus(_SC, "STARCHILD_HYMN_SUN", 0)
+AND
+HasActiveStatus(_SC, "STARCHILD_HYMN_MOON", 0)
+THEN
+ApplyStatus(_SC, "STARCHILD_UNSUNG", -1.0, 1, _SC);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION
