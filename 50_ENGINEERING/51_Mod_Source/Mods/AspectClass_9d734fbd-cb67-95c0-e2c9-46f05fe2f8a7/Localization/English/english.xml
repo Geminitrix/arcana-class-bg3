@@ -1881,4 +1881,15 @@
   <content contentuid="hceff548dgd26cg3776g2332g590b2be1e0b2" version="1">Heal an ally who has just fallen into Dusk or Nightfall and answer it. The heal is larger.</content>
   <content contentuid="ha0bf4f37gb8c4g17abgcd8fgf5193dee17e6" version="1">Heal an ally who has just fallen into Dusk or Nightfall and answer it. Allies beside them are healed a little too.</content>
   <content contentuid="h008e3951ge381g32e6g03ccg889e7d352ad4" version="1">Heal an ally who has just fallen into Dusk or Nightfall and answer it. More healing comes at the start of their next turn.</content>
+  <content contentuid="h86829005g3bffg48degce60g39d78308523e" version="1">Cleansing Rain</content>
+  <content contentuid="h1c64f202g9b43g475fg523fg8a732bf0d240" version="1">Wash a condition from an ally. On an ally in Dusk or Nightfall, the rain answers it, washes every condition away and heals them a little.</content>
+  <content contentuid="hdfb87d72g3caagc9f1ge024g26d687d72df0" version="1">Without Dusk or Nightfall, the rain washes away poison, disease, paralysis and blindness.</content>
+  <content contentuid="h89339272gb5ccgc337ge86ag8c3f15318056" version="1">Starwater</content>
+  <content contentuid="h52721a2cg2278g7117gc265g045657b5d449" version="1">The heal is larger.</content>
+  <content contentuid="h47f61d9ag61b4gbd1cgd9b9gb330abc77223" version="1">Sunshower</content>
+  <content contentuid="h2b5c10dbg6e3cg6456g83f3gd77ef2b6b7a1" version="1">Allies nearby lose a condition too.</content>
+  <content contentuid="h28597677g2058gdd22g05d2ged4b4fd9bfd2" version="1">Moondew</content>
+  <content contentuid="h56fdd403g8c02gb040g2b46g9953d1953e81" version="1">Washed conditions can't return for 2 turns.</content>
+  <content contentuid="h3815529bg3459g7842gf5b3gcedcf5e15613" version="1">Can't be poisoned, diseased, paralysed or blinded.</content>
+  <content contentuid="h2dc5ac11gbcbeg65beg46dbg5fd580a169a5" version="1">Immune to every condition Cleansing Rain washed away.</content>
 </contentList>

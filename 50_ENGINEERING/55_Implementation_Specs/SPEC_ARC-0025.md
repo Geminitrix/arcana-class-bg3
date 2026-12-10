@@ -91,6 +91,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | Outpouring (§4), Owner 2026-12-09 | `Arcana_Passive_RisingTideChill` (hidden, `OnAttacked`, on every tide); `Projectile_Arcana_Inner_Spell_Outpouring_Sunburn` (the burn, 1.5 m); `STARCHILD_SPILL_TECH` (keeps the target out of its own spill; on her, marks a Dawn spill) | the chill needs an `OnAttacked` passive; a `Target` spell has one area radius; the vanilla Horde Breaker technical-status pattern |
 | Lantern (§5), Owner 2026-12-10 | `STARCHILD_LANTERN_STARS_ALLY`, `_SUN_ALLY`, `_MOON_ALLY` | the aura needs its own status for the allies (the same status would make every ally another lantern); the vanilla aura pattern |
 | Hesperus (§6), Owner 2026-12-10 | `Target_Arcana_Inner_Spell_Hesperus_Hesperus`, `_LastRay`, `_Moonrise` (the heals the reactions cast); `ArcanaReactHesperus` (resource, `Turn`); `STARCHILD_HESPERUS_SPENT` (hidden, the first use) | a reaction casts its effect through `UseSpell` (Compassion); the card-passive rule's resource; 2 uses a fight with 1 a round |
+| Cleansing Rain (§7), Owner 2026-12-10 | `STARCHILD_MOONDEW_FULL` | Moondew is immune to the list the cast removed: `STARCHILD_MOONDEW` the short list, `_FULL` the whole one |
 
 ## Implementation order — feature by feature
 
@@ -103,7 +104,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 4 | Card · *Outpouring* (rank I) — **done 2026-12-09** | 1 | 4 + 20 variants + 14 statuses + 1 passive + 1 explosion | Stats |
 | 5 | *Lantern* — **done 2026-12-10** | 2 | 4 spells + 6 statuses + goal | Stats + Osiris |
 | 6 | Card · *Hesperus* — **done 2026-12-10** | 2 | 4 + 20 variants + 3 heals + 3 interrupts + 2 statuses + 1 resource | Stats + LSX |
-| 7 | Card · *Cleansing Rain* | 3 | 4 + 16 variants + 1 status | Stats |
+| 7 | Card · *Cleansing Rain* — **done 2026-12-10** | 3 | 4 + 16 variants + 2 statuses | Stats |
 | 8 | *Nightfall* — Outpouring rank II | 4 | 1 passive | Stats (the goal reads it) |
 | 9 | Card · *Rekindle* | 5 | 4 + 12 variants | Stats |
 | 10 | Card · *Halo* | 6 | 4 + 16 variants + 3 statuses | Stats |
@@ -247,6 +248,8 @@ the list above; `check_cards` and the Story compile with 0 errors.
 | Unmarked | one condition off | 1 | `Target_LesserRestoration` `RemoveStatus(SG_Poisoned);…` |
 | Marked | the whole list + N×1d4 + mod; answers the mark | — | the old Solar Purge list |
 | Starwater / Sunshower / Moondew | N×1d8 + mod / one condition off allies within 3 m / `STARCHILD_MOONDEW` `StatusImmunity` of the removed groups, 2 turns | — | vanilla `StatusImmunity(SG_…)` |
+
+**Built 2026-12-10** (`_wip/Starchild/arc0025/70_cleansing_rain.patch`, written by `70_mk_rain.pl` from the two lists; 16 variants, `upcast_die: each`). **Owner 2026-12-10:** the functors can't pick one condition, so unmarked removes the vanilla Lesser Restoration list (`SG_Poisoned`, `SG_Disease`, `SG_Paralyzed`, `SG_Blinded`, `ASTARION_WEAK`); marked, the 3.1 Solar Purge list **without `SG_Polymorph`** (it would end an ally's Wild Shape or disguise): 21 entries; Moondew is immune to the list removed (`STARCHILD_MOONDEW` / `_FULL`, `StatusImmunity`, 2 turns). As built: the container is the Outpouring pattern (6 m, Ally, Action + slot 2, `OncePerShortRest` on it and each child, Lesser Restoration's sounds and effects, Healing Word's animation); the short list goes off unconditionally, the rest and the heal under `IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL')))`, written `2d4` / `2d8` at slot 2 so the generator gives N dice; then the answer pair (`_ANSWERED_<M>_TECH` + `RemoveStatus`, P4). Sunshower is the Noonday Pour spill (`AreaRadius 3`, `TARGET:`, `STARCHILD_SPILL_TECH` keeps the target out) with the short list. The card's `ExtraDescription` and the Moondew texts are drafts; D8 says "a condition" and now means the short list (for the English review).
 
 ### 8 · *Nightfall* — Outpouring rank II (level 4)
 

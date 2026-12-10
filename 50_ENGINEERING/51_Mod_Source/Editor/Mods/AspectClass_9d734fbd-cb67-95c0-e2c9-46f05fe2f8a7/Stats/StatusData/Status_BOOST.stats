@@ -1638,6 +1638,30 @@
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="ceeac8d4-7829-026a-07a8-0b26283a8c44" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_MOONDEW" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h28597677g2058gdd22g05d2ged4b4fd9bfd2" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3815529bg3459g7842gf5b3gcedcf5e15613" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_LesserRestoration" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_MOONDEW" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="StatusImmunity(SG_Poisoned);StatusImmunity(SG_Disease);StatusImmunity(SG_Paralyzed);StatusImmunity(SG_Blinded);StatusImmunity(ASTARION_WEAK)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c3b0e5b8-9eac-080e-139d-d9c92ec882eb" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_MOONDEW_FULL" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h28597677g2058gdd22g05d2ged4b4fd9bfd2" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2dc5ac11gbcbeg65beg46dbg5fd580a169a5" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_LesserRestoration" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_MOONDEW" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="StatusImmunity(SG_Charmed);StatusImmunity(SG_Dominated);StatusImmunity(SG_Confused);StatusImmunity(SG_Mad);StatusImmunity(SG_Frightened);StatusImmunity(SG_Sleeping);StatusImmunity(SG_Sleeping_Magical);StatusImmunity(SG_Paralyzed);StatusImmunity(SG_Stunned);StatusImmunity(SG_Petrified);StatusImmunity(SG_Blinded);StatusImmunity(SG_Restrained);StatusImmunity(SG_Helpable_Condition);StatusImmunity(SG_Condition);StatusImmunity(BURNING);StatusImmunity(CHILLED);StatusImmunity(SHOCKED);StatusImmunity(SG_Poisoned);StatusImmunity(SG_Cursed);StatusImmunity(SG_Disease);StatusImmunity(ASTARION_WEAK)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0ad2c4dd-f4a7-4b44-ae18-7dde502971e3" />

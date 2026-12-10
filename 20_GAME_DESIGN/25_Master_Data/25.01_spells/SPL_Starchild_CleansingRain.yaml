@@ -1,22 +1,19 @@
 id: SPL_Starchild_CleansingRain
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R3 sizes approved (SC35); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change"
+reviewed: "2026-12-10 ARC-0025 — built (feature 7): values moved from pending_build to the game; R3 sizes (SC35); Owner 2026-12-10: unmarked = the vanilla Lesser Restoration list, the marked list without SG_Polymorph, Moondew immune to the list the cast removed (STARCHILD_MOONDEW / _FULL)"
 kind: spell
 subclass: Starchild
-ticket: ARC-0023
+ticket: ARC-0025
 design: "21.04/Starchild/DESIGN.md §5"
 balance_report: "22.05/Starchild.md"
-game_ids: [Target_Arcana_Drawn_Spell_SolarPurge]
+game_ids: [Target_Arcana_Created_Spell_CleansingRain_Starwater, Target_Arcana_Created_Spell_CleansingRain_Sunshower, Target_Arcana_Created_Spell_CleansingRain_Moondew]
 values:
+  name:       { value: "Cleansing Rain (Starwater · Sunshower · Moondew)", note: "SC20, SC32; container Target_Arcana_Drawn_Gen_CleansingRain; level 3, slot 2, Action, Unique" }
   range:      { value: 6, unit: metres }
-  conditions: { value: 21, unit: count, note: "Charm, Domination, Confusion, Madness, Fear, Sleep, Paralysis, Stun, Petrification, Burning, Poison, Chill, Frozen, Shock, Bleeding, Blindness, Restraint, Polymorph, Daze, Disease, Curse (Solar Purge today)" }
-  cooldown:   { value: "short rest", note: "Unique" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  name_next:          { value: "Cleansing Rain (Starwater · Sunshower · Moondew)", note: "SC20, SC32" }
-  conditions_next:    { value: "1", unit: count, note: "on an unmarked ally; a marked ally: the whole list, the mark answered" }
-  marked_heal:        { value: "1d4 per slot level + spellcasting modifier", unit: healing }
-  stars_heal_next:    { value: "1d8 per slot level + spellcasting modifier", unit: healing }
-  sun_splash_conditions: { value: "1", unit: count, note: "Sunshower: allies within 3 m" }
-  moon_lock_turns:    { value: "2", unit: turns, note: "Moondew: the removed conditions can't return" }
+  cooldown:   { value: "short rest", note: "OncePerShortRest on the container and each child" }
+  upcast_die: { value: each, unit: healing, note: "N x 1d4 / 1d8 written 2d4 / 2d8 at slot 2; one die more per slot (gen_upcast_variants.pl)" }
+  conditions_unmarked: { value: 5, unit: count, note: "the vanilla Lesser Restoration list: SG_Poisoned, SG_Disease, SG_Paralyzed, SG_Blinded, ASTARION_WEAK (Owner 2026-12-10: the functors can't pick one condition)" }
+  conditions_marked:   { value: 21, unit: count, note: "the 3.1 Solar Purge list without SG_Polymorph: SG_Charmed, SG_Dominated, SG_Confused, SG_Mad, SG_Frightened, SG_Sleeping, SG_Sleeping_Magical, SG_Paralyzed, SG_Stunned, SG_Petrified, SG_Blinded, SG_Restrained, SG_Helpable_Condition, SG_Condition, BURNING, CHILLED, SHOCKED, SG_Poisoned, SG_Cursed, SG_Disease, ASTARION_WEAK; the mark answered, no answer bonus" }
+  marked_heal:     { value: "1d4 per slot level + spellcasting modifier", unit: healing }
+  stars_heal_next: { value: "1d8 per slot level + spellcasting modifier", unit: healing, note: "Starwater, on a marked ally" }
+  sun_splash_conditions: { value: "the unmarked list", note: "Sunshower: the other allies within 3 m; answers no mark" }
+  moon_lock_turns: { value: 2, unit: turns, note: "Moondew: STARCHILD_MOONDEW (unmarked list) or STARCHILD_MOONDEW_FULL (marked list), StatusImmunity" }

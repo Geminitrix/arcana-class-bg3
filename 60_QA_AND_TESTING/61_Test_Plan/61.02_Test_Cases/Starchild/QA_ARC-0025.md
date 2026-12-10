@@ -279,24 +279,24 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Fails if:** an unmarked ally is healed.
 - **Result:** —
 
-### L3.7 · Cleansing Rain removes one condition from an unmarked ally
-- **Rule:** SC35; SPEC §7
-- **Steps:** An unmarked ally Poisoned and Blinded; cast Cleansing Rain.
-- **Expected:** one condition removed, no heal.
-- **Fails if:** both removed, or none.
+### L3.7 · Cleansing Rain on an unmarked ally removes the short list only
+- **Rule:** SC35; SPEC §7 (Owner 2026-12-10: "one condition" = the vanilla Lesser Restoration list)
+- **Steps:** An unmarked ally Poisoned, Blinded and Frightened; cast Cleansing Rain.
+- **Expected:** Poisoned and Blinded removed (the short list: poison, disease, paralysis, blindness, Astarion's weakness); Frightened stays; no heal.
+- **Fails if:** Frightened removed, a short-list condition stays, or a heal.
 - **Result:** —
 
 ### L3.8 · On a marked ally, Cleansing Rain removes every condition, heals and answers
 - **Rule:** SC35; SPEC §7
 - **Steps:** The same with the ally in *Dusk*.
-- **Expected:** every listed condition removed, 2d4 + modifier healed, *Dusk* consumed, the countdown counts 1.
+- **Expected:** every listed condition removed, 2d4 + modifier healed, *Dusk* consumed, the countdown counts 1. An ally in Wild Shape or disguised keeps the form (SG_Polymorph is off the list, Owner 2026-12-10).
 - **Fails if:** any part is missing.
 - **Result:** —
 
 ### L3.9 · Cleansing Rain: short-rest cooldown and its three children
 - **Rule:** SC35; SPEC §7
 - **Steps:** Cast it twice in a day; one day each Hymn.
-- **Expected:** greyed out until a short rest; Starwater heals 2d8 + modifier; Sunshower takes one condition off allies within 3 m; Moondew stops the removed conditions returning for 2 turns.
+- **Expected:** greyed out until a short rest; Starwater heals 2d8 + modifier; Sunshower takes the short list off the other allies within 3 m (never their mark); Moondew stops the removed conditions returning for 2 turns (`STARCHILD_MOONDEW` for the short list unmarked, `STARCHILD_MOONDEW_FULL` for the whole list marked: try to re-apply Poisoned and, on the marked one, Frightened).
 - **Fails if:** castable twice, or a child does another's effect.
 - **Result:** —
 

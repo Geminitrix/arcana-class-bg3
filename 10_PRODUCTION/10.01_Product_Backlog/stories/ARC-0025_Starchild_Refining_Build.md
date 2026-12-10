@@ -210,3 +210,15 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   every file is byte-identical to the backup; selftest 1371 equal; check_castable 7 OK; check_cards OK; check_osiris
   43 goals 0 errors; validate 0 errors, 6 warnings (as before); sync_data. **The Owner compiles the Story**
   (`ARCANA_CardFamilies` changed) and reloads stats.
+- 2026-12-10 — Story compiled by the Owner after feature 6: 0 errors.
+- 2026-12-10 — Owner decisions for feature 7: unmarked removes the vanilla Lesser Restoration list (the functors can't
+  pick one condition); the marked list is 3.1 Solar Purge's without `SG_Polymorph`; Moondew is immune to the list the
+  cast removed (new id `STARCHILD_MOONDEW_FULL`).
+- 2026-12-10 — **Stage 5, feature 7 applied** (*Cleansing Rain*). Backup `94_Safety_Backups/ARC-0025_2026-12-10_f7/`.
+  `70_cleansing_rain.patch` (written by `70_mk_rain.pl`): the container, Starwater / Sunshower / Moondew,
+  `STARCHILD_MOONDEW` and `_FULL`; 11 new English strings (ExtraDescription and Moondew texts are drafts). 16 variants
+  (`upcast_die each`; +16 rows in `ARCANA_CardFamilies`, nothing else changed there; the Veilwalker extras removed again).
+  Counts: Spell_Target +20, Status_BOOST +2 on both sides, same order; outside the new entries every file is
+  byte-identical to the backup; selftest 1393 equal; check_castable 4 OK; check_cards OK; check_osiris 43 goals
+  0 errors; validate 0 errors, 6 warnings (as before); sync_data. **The Owner compiles the Story**
+  (`ARCANA_CardFamilies` changed) and reloads stats.
