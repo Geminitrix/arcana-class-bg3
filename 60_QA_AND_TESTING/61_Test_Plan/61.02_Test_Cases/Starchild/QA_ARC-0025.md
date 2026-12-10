@@ -141,8 +141,8 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L1.16 · Afterglow lasts a turn longer when the target stood next to a marked ally
 - **Rule:** SC35; SPEC §3 (P5)
 - **Steps:** Hit an enemy standing next to an ally in *Dusk* with Comet.
-- **Expected:** *Afterglow* for 3 turns.
-- **Fails if:** 2 turns. *Plan B (no extra turn) is a pass if the Owner accepts it.*
+- **Expected:** *Afterglow* for 3 turns. Again with the ally in *Nightfall*: 3 turns. With the marked ally more than 1.5 m from the target: 2 turns.
+- **Fails if:** 2 turns next to the marked ally, or 3 turns with no marked ally near. *Built as plan A (`StarchildMarkedAllyNear()`, 1.5 m, 2026-12-09); if it never fires, plan B (no extra turn) is the fallback the Owner decides on.*
 - **Result:** —
 
 ### L1.17 · The three Comets

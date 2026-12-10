@@ -1,24 +1,20 @@
 id: SPL_Starchild_Comet
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R3 sizes approved (SC35)"
+reviewed: "2026-12-09 ARC-0025 — built (feature 3): values moved from pending_build to the game; R3 sizes (SC35)"
 kind: spell
 subclass: Starchild
-ticket: ARC-0023
+ticket: ARC-0025
 design: "21.04/Starchild/DESIGN.md §5, §4.1"
 balance_report: "22.05/Starchild.md"
-game_ids: [Projectile_Arcana_Drawn_Spell_Starcall, STARCALL_SLOW, REJUVENATION]
+game_ids: [Projectile_Arcana_Created_Spell_Comet_ShootingStar, Projectile_Arcana_Created_Spell_Comet_Sunspark, Projectile_Arcana_Created_Spell_Comet_CrescentDart]
 values:
-  range:  { value: 18, unit: metres }
-  damage: { value: "1d6 per slot level", unit: damage, type: Radiant, by_level: { 1: 1d6, 2: 2d6, 3: 3d6, 4: 4d6, 5: 5d6, 6: 6d6 }, note: "keys are slot levels; spell attack (Starcall today)" }
-  slow:   { value: "-30% movement speed", unit: penalty, note: "1 turn (STARCALL_SLOW)" }
-  self_status: { value: 2, unit: turns, note: "Rejuvenation on cast; values in STA_Starchild_Afterglow" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  name_next:         { value: "Comet (Shooting Star · Sunspark · Crescent Dart)", note: "SC32; container, a child per Hymn (SC22)" }
-  afterglow_on:      { value: "on a hit", note: "today on cast" }
-  afterglow_bonus:   { value: "+1 turn", unit: turns, note: "if the target stands next to an ally in Dusk or Nightfall" }
-  stars_damage_next: { value: "+1d8", unit: damage, note: "Shooting Star" }
-  sun_splash_next:   { value: "1d4 per slot level", unit: damage, type: Radiant, note: "Sunspark: enemies within 2 m" }
+  name:       { value: "Comet (Shooting Star · Sunspark · Crescent Dart)", note: "SC32; container Target_Arcana_Drawn_Gen_Comet, a child per Hymn (SC22)" }
+  range:      { value: 18, unit: metres }
+  damage:     { value: "1d8 per slot level", unit: damage, type: Radiant, by_level: { 1: 1d8, 2: 2d8, 3: 3d8, 4: 4d8, 5: 5d8, 6: 6d8 }, note: "keys are slot levels; ranged spell attack (SC35)" }
+  upcast_die: { value: each, unit: damage, note: "every term gains one die of its own size per slot level above 1 (gen_upcast_variants.pl); Shooting Star is written 2d8 = N x 1d8 + 1d8" }
+  slow:       { value: "-30% movement speed", unit: penalty, note: "1 turn (STARCHILD_COMET_SLOW)" }
+  afterglow_on:    { value: "on a hit", note: "STARCHILD_AFTERGLOW, values in STA_Starchild_Afterglow" }
+  afterglow_bonus: { value: "+1 turn", unit: turns, note: "if the target stands next to an ally in Dusk or Nightfall (StarchildMarkedAllyNear, P5)" }
+  stars_damage:    { value: "+1d8", unit: damage, note: "Shooting Star" }
+  sun_splash:      { value: "1d4 per slot level", unit: damage, type: Radiant, note: "Sunspark: enemies within 2 m" }
   sun_splash_radius: { value: "2", unit: metres }
-  moon_slow_next:    { value: "half movement, 2 turns", unit: penalty, note: "Crescent Dart, 2 turns" }
+  moon_slow:       { value: "half movement, 2 turns", unit: penalty, note: "Crescent Dart (vanilla HAMSTRING), instead of the base slow" }

@@ -1275,6 +1275,36 @@
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="e8a384c9-99f1-d137-2a0c-b7f31bb329ac" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_COMET_SLOW" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h1b414996gb9a5g471dgaa85gbbe2657548b0" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h5e3e219bg43acg457dg964dgfcf5f3ddf5ba" version="2" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="30%" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Transmutation_Slow" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_COMET_SLOW" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResourceMultiplier(Movement,70,0)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Negative" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7d6ff578-f7d4-324e-fd9d-5450fcbae406" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_AFTERGLOW" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h5042b149gcd25g90dagb2d4g0810ce54b476" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h65e872ccga367g9ac8g13feg1d53a303606e" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_CureWounds" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_AFTERGLOW" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(SpellCastingAbilityModifier)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0ad2c4dd-f4a7-4b44-ae18-7dde502971e3" />

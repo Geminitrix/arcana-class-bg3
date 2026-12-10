@@ -1,0 +1,126 @@
+# ARC-0025 feature 3 -- Comet: the container, Shooting Star / Sunspark / Crescent Dart, Afterglow, the slow
+# (SPEC_ARC-0025 §3). Texts: 01_texts.md D1-D3. Sizes: R3 (SC35) -- N x 1d8 Radiant, Stars +1d8, Sun N x 1d4 within
+# 2 m, Moon half movement 2 turns; Afterglow 2 turns (+1 next to a marked ally), regain the spellcasting modifier.
+# The upcast dice come from gen_upcast_variants.pl (SPL_Starchild_Comet.yaml: game_ids + upcast_die each): every
+# NdX term gains one die per slot level, so Shooting Star's 2d8 reads N x 1d8 + 1d8.
+# Anchors: Projectile_GuidingBolt (the children `using` it: trajectory, sounds, effects, animation); the card container
+# of Target_Arcana_Drawn_Gen_PounceShelter (cost on the container, IsLinkedSpellContainer, the Projectile child not
+# `using` the Target container); Projectile_IceKnife (TARGET:AOE: in SpellSuccess with ExplodeRadius 2); HAMSTRING
+# (half movement, used as it is for the Moon); HAG_MASKOFSERVITUDE (TickFunctors RegainHitPoints(..+
+# SpellCastingAbilityModifier)); P5 through the mod's StarchildMarkedAllyNear() (ArcanaHelpers.khn), built on the
+# vanilla GetAlliesWithinRange; the Hymn lock as the rage-only spells (RequirementConditions "HasStatus('SG_Rage')").
+# The slow reuses vanilla texts: "Slowed" (h1b414996...) and "Movement speed is reduced by [1]." (h5e3e219b...).
+
+@loca SC_COMET_NAME Comet
+@loca SC_COMET_DESC Hurl a falling star at a target, slowing it. A hit fills you with <LSTag Type="Status" Tooltip="STARCHILD_AFTERGLOW">Afterglow</LSTag>.
+@loca SC_COMET_STARS_NAME Shooting Star
+@loca SC_COMET_STARS_DESC The star strikes harder.
+@loca SC_COMET_SUN_NAME Sunspark
+@loca SC_COMET_SUN_DESC Radiant sparks scatter onto enemies nearby.
+@loca SC_COMET_MOON_NAME Crescent Dart
+@loca SC_COMET_MOON_DESC The target's movement speed is halved for longer.
+@loca SC_AFTERGLOW_NAME Afterglow
+@loca SC_AFTERGLOW_DESC Regains hit points at the end of each turn. The next Outpouring costs no hit points.
+
+@file Spell_Target
+@section Target_STARCHILD SPELLS
+
+new entry "Target_Arcana_Drawn_Gen_Comet"
+type "SpellData"
+data "SpellType" "Target"
+data "Level" "1"
+data "SpellSchool" "Evocation"
+data "ContainerSpells" "Projectile_Arcana_Created_Spell_Comet_ShootingStar;Projectile_Arcana_Created_Spell_Comet_Sunspark;Projectile_Arcana_Created_Spell_Comet_CrescentDart"
+data "TargetRadius" "18"
+data "TargetConditions" "not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)"
+data "Icon" "Spell_Evocation_GuidingBolt"
+data "DisplayName" "{{SC_COMET_NAME}}"
+data "Description" "{{SC_COMET_DESC}}"
+data "CastTextEvent" "Cast"
+data "CycleConditions" "Enemy() and not Dead()"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:1"
+data "SpellAnimation" "3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,,"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "IsHarmful;IsLinkedSpellContainer"
+
+@file Spell_Projectile
+@section Projectile_STARCHILD SPELLS
+
+new entry "Projectile_Arcana_Created_Spell_Comet_ShootingStar"
+type "SpellData"
+data "SpellType" "Projectile"
+using "Projectile_GuidingBolt"
+data "Level" "1"
+data "SpellContainerID" "Target_Arcana_Drawn_Gen_Comet"
+data "ContainerSpells" ""
+data "SpellSuccess" "DealDamage(2d8,Radiant,Magical);ApplyStatus(STARCHILD_COMET_SLOW,100,1);IF(StarchildMarkedAllyNear()):ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,3);IF(not StarchildMarkedAllyNear()):ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)"
+data "TargetConditions" "not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)"
+data "Icon" "Spell_Evocation_GuidingBolt"
+data "DisplayName" "{{SC_COMET_STARS_NAME}}"
+data "Description" "{{SC_COMET_STARS_DESC}}"
+data "ExtraDescription" "{{SC_COMET_DESC}}"
+data "TooltipDamageList" "DealDamage(2d8,Radiant)"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_COMET_SLOW,100,1);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)"
+data "TooltipUpcastDescription" ""
+data "TooltipUpcastDescriptionParams" ""
+data "CastTextEvent" "Cast"
+data "SpellAnimation" "3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,,"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:1"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_STARS')"
+
+new entry "Projectile_Arcana_Created_Spell_Comet_Sunspark"
+type "SpellData"
+data "SpellType" "Projectile"
+using "Projectile_Arcana_Created_Spell_Comet_ShootingStar"
+data "Level" "1"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:1"
+data "AreaRadius" "2"
+data "ExplodeRadius" "2"
+data "SpellSuccess" "TARGET:DealDamage(1d8,Radiant,Magical);TARGET:ApplyStatus(STARCHILD_COMET_SLOW,100,1);TARGET:AOE:IF(Enemy() and not Dead()):DealDamage(1d4,Radiant,Magical);IF(StarchildMarkedAllyNear()):ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,3);IF(not StarchildMarkedAllyNear()):ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)"
+data "DisplayName" "{{SC_COMET_SUN_NAME}}"
+data "Description" "{{SC_COMET_SUN_DESC}}"
+data "TooltipDamageList" "DealDamage(1d8,Radiant);DealDamage(1d4,Radiant)"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_SUN')"
+
+new entry "Projectile_Arcana_Created_Spell_Comet_CrescentDart"
+type "SpellData"
+data "SpellType" "Projectile"
+using "Projectile_Arcana_Created_Spell_Comet_ShootingStar"
+data "Level" "1"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:1"
+data "SpellSuccess" "DealDamage(1d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);IF(StarchildMarkedAllyNear()):ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,3);IF(not StarchildMarkedAllyNear()):ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)"
+data "DisplayName" "{{SC_COMET_MOON_NAME}}"
+data "Description" "{{SC_COMET_MOON_DESC}}"
+data "TooltipDamageList" "DealDamage(1d8,Radiant)"
+data "TooltipStatusApply" "ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_MOON')"
+
+@file Status_BOOST
+@section STARCHILD STATUS
+
+new entry "STARCHILD_COMET_SLOW"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "h1b414996gb9a5g471dgaa85gbbe2657548b0;2"
+data "Description" "h5e3e219bg43acg457dg964dgfcf5f3ddf5ba;2"
+data "DescriptionParams" "30%"
+data "Icon" "Spell_Transmutation_Slow"
+data "StackId" "STARCHILD_COMET_SLOW"
+data "StackType" "Overwrite"
+data "Boosts" "ActionResourceMultiplier(Movement,70,0)"
+data "StatusPropertyFlags" "ForceOverhead"
+data "ManagedStatusEffectType" "Negative"
+
+new entry "STARCHILD_AFTERGLOW"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_AFTERGLOW_NAME}}"
+data "Description" "{{SC_AFTERGLOW_DESC}}"
+data "Icon" "Spell_Evocation_CureWounds"
+data "StackId" "STARCHILD_AFTERGLOW"
+data "StackType" "Overwrite"
+data "TickType" "EndTurn"
+data "TickFunctors" "RegainHitPoints(SpellCastingAbilityModifier)"
+data "StatusPropertyFlags" "ForceOverhead"
+data "ManagedStatusEffectType" "Positive"
+

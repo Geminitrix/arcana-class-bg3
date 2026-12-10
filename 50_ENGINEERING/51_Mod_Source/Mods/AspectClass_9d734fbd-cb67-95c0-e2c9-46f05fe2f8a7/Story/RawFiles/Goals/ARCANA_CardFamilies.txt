@@ -26,6 +26,24 @@ NOT DB_ARCANA_CardFamily(_Spell, _Card);
 PROC
 PROC_ARCANA_CardFamilies()
 THEN
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_CrescentDart", "Projectile_Arcana_Created_Spell_Comet_CrescentDart");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_CrescentDart_2", "Projectile_Arcana_Created_Spell_Comet_CrescentDart");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_CrescentDart_3", "Projectile_Arcana_Created_Spell_Comet_CrescentDart");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_CrescentDart_4", "Projectile_Arcana_Created_Spell_Comet_CrescentDart");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_CrescentDart_5", "Projectile_Arcana_Created_Spell_Comet_CrescentDart");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_CrescentDart_6", "Projectile_Arcana_Created_Spell_Comet_CrescentDart");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_ShootingStar", "Projectile_Arcana_Created_Spell_Comet_ShootingStar");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_ShootingStar_2", "Projectile_Arcana_Created_Spell_Comet_ShootingStar");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_ShootingStar_3", "Projectile_Arcana_Created_Spell_Comet_ShootingStar");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_ShootingStar_4", "Projectile_Arcana_Created_Spell_Comet_ShootingStar");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_ShootingStar_5", "Projectile_Arcana_Created_Spell_Comet_ShootingStar");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_ShootingStar_6", "Projectile_Arcana_Created_Spell_Comet_ShootingStar");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_Sunspark", "Projectile_Arcana_Created_Spell_Comet_Sunspark");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_Sunspark_2", "Projectile_Arcana_Created_Spell_Comet_Sunspark");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_Sunspark_3", "Projectile_Arcana_Created_Spell_Comet_Sunspark");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_Sunspark_4", "Projectile_Arcana_Created_Spell_Comet_Sunspark");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_Sunspark_5", "Projectile_Arcana_Created_Spell_Comet_Sunspark");
+DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_Comet_Sunspark_6", "Projectile_Arcana_Created_Spell_Comet_Sunspark");
 DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_PounceShelter_Pounce", "Projectile_Arcana_Created_Spell_PounceShelter_Pounce");
 DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_PounceShelter_Pounce_2", "Projectile_Arcana_Created_Spell_PounceShelter_Pounce");
 DB_ARCANA_CardFamily("Projectile_Arcana_Created_Spell_PounceShelter_Pounce_3", "Projectile_Arcana_Created_Spell_PounceShelter_Pounce");
@@ -63,6 +81,9 @@ DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_RoarSeal_Roar_4", "Shout_Arcana
 DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_RoarSeal_Roar_5", "Shout_Arcana_Created_Spell_RoarSeal_Roar");
 DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_RoarSeal_Roar_6", "Shout_Arcana_Created_Spell_RoarSeal_Roar");
 DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_RotaFortunae", "Shout_Arcana_Created_Spell_RotaFortunae");
+DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_SingAHymn_Moon", "Shout_Arcana_Created_Spell_SingAHymn_Moon");
+DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_SingAHymn_Stars", "Shout_Arcana_Created_Spell_SingAHymn_Stars");
+DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_SingAHymn_Sun", "Shout_Arcana_Created_Spell_SingAHymn_Sun");
 DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_TheCalm", "Shout_Arcana_Created_Spell_TheCalm");
 DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_TwiceTold_Withdraw", "Shout_Arcana_Created_Spell_TwiceTold_Withdraw");
 DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_Withdraw", "Shout_Arcana_Created_Spell_Withdraw");
@@ -312,6 +333,12 @@ DB_ARCANA_CardFamily("Target_Arcana_Created_Spell_WeaveSurge_Trust_5", "Target_A
 DB_ARCANA_CardFamily("Target_Arcana_Created_Spell_WeaveSurge_Trust_6", "Target_Arcana_Created_Spell_WeaveSurge_Trust");
 DB_ARCANA_CardFamily("Target_Arcana_Created_Spell_ZephyrStrike", "Target_Arcana_Created_Spell_ZephyrStrike");
 DB_ARCANA_CardFamily("Target_Arcana_Drawn_Gen_ClawGrip", "Target_Arcana_Drawn_Gen_ClawGrip");
+DB_ARCANA_CardFamily("Target_Arcana_Drawn_Gen_Comet", "Target_Arcana_Drawn_Gen_Comet");
+DB_ARCANA_CardFamily("Target_Arcana_Drawn_Gen_Comet_2", "Target_Arcana_Drawn_Gen_Comet");
+DB_ARCANA_CardFamily("Target_Arcana_Drawn_Gen_Comet_3", "Target_Arcana_Drawn_Gen_Comet");
+DB_ARCANA_CardFamily("Target_Arcana_Drawn_Gen_Comet_4", "Target_Arcana_Drawn_Gen_Comet");
+DB_ARCANA_CardFamily("Target_Arcana_Drawn_Gen_Comet_5", "Target_Arcana_Drawn_Gen_Comet");
+DB_ARCANA_CardFamily("Target_Arcana_Drawn_Gen_Comet_6", "Target_Arcana_Drawn_Gen_Comet");
 DB_ARCANA_CardFamily("Target_Arcana_Drawn_Gen_Command", "Target_Arcana_Drawn_Gen_Command");
 DB_ARCANA_CardFamily("Target_Arcana_Drawn_Gen_Command_2", "Target_Arcana_Drawn_Gen_Command");
 DB_ARCANA_CardFamily("Target_Arcana_Drawn_Gen_Command_3", "Target_Arcana_Drawn_Gen_Command");

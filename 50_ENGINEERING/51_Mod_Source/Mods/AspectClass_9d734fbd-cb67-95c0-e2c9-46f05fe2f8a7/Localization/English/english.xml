@@ -1834,4 +1834,14 @@
   <content contentuid="ha6ff5215g3ce5gee58g8ad6gdbe64b899f81" version="1">Dusk falls on this ally. The Starchild's next heal answers it.</content>
   <content contentuid="hdcf306ccg64f8ga34dg6d6cg5b08e5bb06ce" version="1">Nightfall</content>
   <content contentuid="hba42f652ge0b0g153agdfbbg74bdf675a94a" version="1">Night has fallen on this ally. The Starchild's next heal brings the Dawn.</content>
+  <content contentuid="hee76f288g90e0g870cgd8a1g57dd3182f5b1" version="1">Comet</content>
+  <content contentuid="hbae0ab9fg868dgcfd5gbd69g6e2783b4005b" version="1">Hurl a falling star at a target, slowing it. A hit fills you with &lt;LSTag Type="Status" Tooltip="STARCHILD_AFTERGLOW"&gt;Afterglow&lt;/LSTag&gt;.</content>
+  <content contentuid="h3b4f35e0g2953gadffg1350g1583d9a2d47b" version="1">Shooting Star</content>
+  <content contentuid="h7ba51869gba20gef90g9250g041b72827a9f" version="1">The star strikes harder.</content>
+  <content contentuid="h9ea8b749gaf97g141eg05bdg0a511b564b68" version="1">Sunspark</content>
+  <content contentuid="h6e58dc2bge1d5g5865gf273gf174ef51215f" version="1">Radiant sparks scatter onto enemies nearby.</content>
+  <content contentuid="hc5ecffb9g720eg2b12g96d7gda5c47fe694b" version="1">Crescent Dart</content>
+  <content contentuid="h7a290924g5150g99f6g2c1fge59e66a746ee" version="1">The target's movement speed is halved for longer.</content>
+  <content contentuid="h5042b149gcd25g90dagb2d4g0810ce54b476" version="1">Afterglow</content>
+  <content contentuid="h65e872ccga367g9ac8g13feg1d53a303606e" version="1">Regains hit points at the end of each turn. The next Outpouring costs no hit points.</content>
 </contentList>

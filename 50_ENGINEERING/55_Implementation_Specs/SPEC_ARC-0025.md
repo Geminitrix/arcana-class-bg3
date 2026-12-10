@@ -96,7 +96,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 0 | Remove the 3.1 kit — **done 2026-12-09** | — | −91 entries | Stats, goal, lists, progression, Lua |
 | 1 | *Sing a Hymn* — the Hymns, Unsung — **done 2026-12-09** | 1 | 4 spells + 4 statuses + goal | Stats + Osiris |
 | 2 | *Dusk* — the marks — **done 2026-12-09** | 1 | 1 passive + 4 statuses + goal | Stats + Osiris |
-| 3 | Card · *Comet* | 1 | 4 + 20 variants + 1 status | Stats |
+| 3 | Card · *Comet* — **done 2026-12-09** | 1 | 4 + 20 variants + 2 statuses + 1 Khonsu function | Stats + Khonsu |
 | 4 | Card · *Outpouring* (rank I) | 1 | 4 + 20 variants + 7 statuses | Stats |
 | 5 | *Lantern* | 2 | 4 spells + 3 statuses + goal | Stats + Osiris |
 | 6 | Card · *Hesperus* | 2 | 4 + 20 variants + 3 interrupts + 1 status | Stats |
@@ -189,6 +189,8 @@ the list above; `check_cards` and the Story compile with 0 errors.
 | Sunspark | `GROUND:` / `ExplodeRadius 2` N×1d4 Radiant to enemies | N×1d4, 2 m | — |
 | Crescent Dart | half movement 2 turns (`ActionResourceMultiplier(Movement,50,0)`) | 2 turns | vanilla `HAMSTRING` |
 | `STARCHILD_AFTERGLOW` | BOOST, `ForceOverhead`; `TickType "EndTurn"`, `TickFunctors "RegainHitPoints(SpellCastingAbilityModifier)"`; read by Outpouring's cost | mod per turn end | vanilla `TickFunctors` (BURNING) |
+
+**Built 2026-12-09** (`_wip/Starchild/arc0025/30_comet.patch`; variants by `gen_upcast_variants.pl` from `SPL_Starchild_Comet.yaml`, `upcast_die: each`). As built: the children are `Projectile` and `using "Projectile_GuidingBolt"` (attack roll, trajectory, effects); Shooting Star is written whole with the animation and `CastTextEvent` (`check_castable` does not follow `using`), Sunspark and Crescent Dart are `using` it and repeat `Level` and `UseCosts` (the generator reads the level from the entry's own `UseCosts`; without it the dice started one level too high). Shooting Star is written `2d8`, so the generator gives N×1d8 + 1d8. Damage is the R3 size (N×1d8, SC35), not the 1d6 the master data still had. The slow is `STARCHILD_COMET_SLOW` (`ActionResourceMultiplier(Movement,70,0)` = −30%; the 3.1 entry had 30, i.e. −70%), named with the vanilla "Slowed" texts. Sunspark follows `Projectile_IceKnife`: `TARGET:` for the target, `TARGET:AOE:IF(Enemy() and not Dead())` with `ExplodeRadius 2` for the sparks. Crescent Dart applies vanilla `HAMSTRING` for 2 turns in place of the slow. **P5 → plan A:** the +1 turn is `IF(StarchildMarkedAllyNear())`, a new `ArcanaHelpers.khn` function built like vanilla `HasAllyWithinRange` (`GetAlliesWithinRange(1.5, target, source)`, then Dusk or Nightfall on any of them); to be confirmed in QA. Afterglow's free Outpouring is read by §4. The Hymn lock is `RequirementConditions "HasStatus('STARCHILD_HYMN_<X>')"` on each child (P2, QA). Icon `Spell_Evocation_GuidingBolt` on every node; Afterglow `Spell_Evocation_CureWounds`, the slow `Spell_Transmutation_Slow`. The generator now puts each variant right after its base and keeps a variant's text when it says the same thing (before, every run moved all variants to the end of the file).
 
 ### 4 · Card · *Outpouring* (rank I, level 1, Bonus Action)
 

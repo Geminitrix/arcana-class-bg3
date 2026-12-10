@@ -99,3 +99,20 @@ function UseSpellSlot()
     & HasSpellFlag(SpellFlags.Spell)
     & (HasUseCosts('SpellSlotsGroup') | HasUseCosts('SpellSlot') | HasUseCosts('WarlockSpellSlot'))
 end
+-- ===== StarchildMarkedAllyNear =====
+-- Comet (ARC-0025, probe P5): an ally of the Starchild in Dusk or Nightfall stands within `distance` (1.5 m) of the
+-- target, so Afterglow lasts one turn longer. In Comet's SpellSuccess, context.Source is the Starchild and
+-- context.Target the enemy hit. Built like HasAllyWithinRange in the vanilla CommonConditions.khn
+-- (GetAlliesWithinRange(distance, target, source): the source's allies around the target), as IsIsolatedFoe.
+function StarchildMarkedAllyNear(distance)
+    distance = distance or 1.5
+    local allies = GetAlliesWithinRange(distance, context.Target, context.Source)
+    if allies ~= nil then
+        for _, entity in ipairs(allies.Allies) do
+            if HasStatus('STARCHILD_DUSK', entity).Result or HasStatus('STARCHILD_NIGHTFALL', entity).Result then
+                return ConditionResult(true)
+            end
+        end
+    end
+    return ConditionResult(false)
+end

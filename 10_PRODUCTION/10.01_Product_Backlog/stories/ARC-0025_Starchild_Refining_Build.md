@@ -136,3 +136,19 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   Star tier rows). Counts: Passive +1, Status_BOOST +4 on both sides, same order; selftest 1262 equal; check_osiris
   42 goals 0 errors; check_cards and validate OK (4 old warnings: vanilla handles of other subclasses); sync_data.
   **The Owner compiles the Story** (new goal).
+- 2026-12-09 — Story compiled by the Owner after feature 2: 0 errors.
+- 2026-12-09 — **Stage 5, feature 3 applied** (*Comet*). Backup `94_Safety_Backups/ARC-0025_2026-12-09_f3/`.
+  `30_comet.patch`: `Target_Arcana_Drawn_Gen_Comet`, the Projectile children Shooting Star / Sunspark / Crescent Dart
+  (`using "Projectile_GuidingBolt"`, Hymn lock P2), `STARCHILD_COMET_SLOW`, `STARCHILD_AFTERGLOW`, 10 English strings
+  (texts D1–D3); 20 variants from `gen_upcast_variants.pl` (`SPL_Starchild_Comet.yaml`: `game_ids`, `upcast_die: each`;
+  `STA_Starchild_Afterglow.yaml` moved from `pending_build`). Damage is R3 (N×1d8, SC35), not the 1d6 the YAML had.
+  **P5 → plan A**: `StarchildMarkedAllyNear()` added to `ArcanaHelpers.khn` (vanilla `HasAllyWithinRange` pattern); QA L1.16.
+  **Tool fix:** `gen_upcast_variants.pl` appended every variant of every subclass to the end of its file and rewrote
+  their field order on each run (OR-61). Now each variant goes right after its base, in level order, and a variant
+  that says the same thing keeps its old text; tested on a copy of Data: a second run changes nothing, and removing the
+  Comet variants and running again gives the same bytes. Still open, outside this ticket: the generator also wants
+  `Shout_Arcana_Drawn_Passive_MirroredSelf_5`, `…MirroredSpell_5`, `…Reaction_WhichOne_4/5/6` (Veilwalker), which the
+  game does not have; they were removed again after the run (stats and `ARCANA_CardFamilies`), so Veilwalker is unchanged.
+  Counts: Spell_Target +1+5, Spell_Projectile +3+15, Status_BOOST +2 on both sides, same order; outside Comet the four
+  Spell files are byte-identical to the backup; selftest 1288 equal; check_castable 4 OK; check_osiris 42 goals 0
+  errors; check_cards and validate OK (4 old warnings); sync_data. No new goal; the Owner reloads stats (Khonsu changed).

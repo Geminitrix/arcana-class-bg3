@@ -186,7 +186,10 @@ for my $f (bsd_glob("$base/Editor/Mods/$mod/Stats/SpellData/*.stats")) {
 my %pending;
 my $removed = 0;
 my (%keepTxt, %keepStats, %generated, %generatedKey);
-my %OWN_TXT   = map { $_ => 1 } qw(SpellType RootSpellID PowerLevel UseCosts ContainerSpells SpellContainerID);
+# ARC-0025 (2026-12-09): the old text of each variant, to write it back as it was when the new one says the same
+# thing (same lines, any order) -- a run that changes nothing must leave the files as they are (OR-61).
+my (%oldTxt, %oldStats);
+my %OWN_TXT  = map { $_ => 1 } qw(SpellType RootSpellID PowerLevel UseCosts ContainerSpells SpellContainerID);
 my %OWN_STATS = map { $_ => 1 } qw(UUID Name Using RootSpellID PowerLevel UseCosts ContainerSpells SpellContainerID);
 for my $f (bsd_glob("$base/Public/$mod/Stats/Generated/Data/Spell_*.txt")) {
     open my $fh,'<:raw',$f or die $!; local $/; my $s=<$fh>; close $fh; my $o=$s;
@@ -197,6 +200,7 @@ for my $f (bsd_glob("$base/Public/$mod/Stats/Generated/Data/Spell_*.txt")) {
         if (defined $v && $v =~ $IS_VARIANT && $b =~ /data "RootSpellID"/) {
             my @extra = grep { /^data "(\w+)"/ && !$OWN_TXT{$1} } map { s/\r$//r } split /\n/, $b;
             $keepTxt{$v} = \@extra if @extra;
+            $oldTxt{$v} = $b;
             $removed++; next;
         }
         push @keep, $b;
@@ -217,6 +221,7 @@ for my $f (bsd_glob("$base/Editor/Mods/$mod/Stats/SpellData/*.stats")) {
         if (defined $v && "_$v" =~ $IS_VARIANT && $b =~ /name="RootSpellID"/) {
             my @extra = grep { /<field name="(\w+)"/ && !$OWN_STATS{$1} } map { s/\r$//r } split /\n/, $b;
             $keepStats{$v} = \@extra if @extra;
+            $oldStats{$v} = $b;
             next;
         }
         push @keep, $b;
@@ -280,16 +285,20 @@ sub emit_variant { my ($n, $L, $cost, @extra) = @_;
     unless ($baseUuid{$key}) { push @warn, "  $n sem UUID no Editor -- variante so no .txt"; }
     # O SpellType vai explicito e antes do `using`, como o vanilla escreve em 2276 de 2276
     # variantes. Herdar pelo `using` parece funcionar, mas nenhuma variante do jogo base faz isso.
-    $txtAdd{$fileAny{$n}} .= join("\n",
+    # Each variant is kept under its base card ($txtAdd{file}{base} / $statsAdd{file}{key}), so step 5 can put it
+    # right after the base, in level order, instead of at the end of the file (OR-61).
+    my $t = join("\n",
         qq{new entry "${n}_$L"}, q{type "SpellData"}, qq{data "SpellType" "$sptype"},
         qq{using "$n"},
         (map { qq{data "$_->[0]" "$_->[1]"} } @extra),
         qq{data "RootSpellID" "$n"}, qq{data "PowerLevel" "$L"},
         qq{data "UseCosts" "$cost"}, (map { qq{data "$_->[0]" "$_->[1]"} } @sc), @ktxt) . "\n\n";
+    $t = ($oldTxt{"${n}_$L"} =~ s/\s+\z//r) . "\n\n" if same_lines($oldTxt{"${n}_$L"}, $t);
+    push @{ $txtAdd{$fileAny{$n}}{$n} }, $t;
     $generated{"${n}_$L"} = 1;
     if (my $bu = $baseUuid{$key}) {
         my $sf = $statsFileOf{$key};
-        $statsAdd{$sf} .=
+        my $o =
             qq{    <stat_object is_substat="false">\n      <fields>\n}
           . qq{        <field name="UUID" type="IdTableFieldDefinition" value="}.uuid("${key}_$L").qq{" />\n}
           . qq{        <field name="Name" type="NameTableFieldDefinition" value="${key}_$L" />\n}
@@ -301,6 +310,8 @@ sub emit_variant { my ($n, $L, $cost, @extra) = @_;
           . join('', map { qq{        <field name="$_->[0]" type="StringTableFieldDefinition" value="} . xml_attr($_->[1]) . qq{" />\n} } @sc)
           . join('', map { "$_\n" } grep { !(/<field name="(\w+)"/ && @sc && $SCALED{$1}) } @{ $keepStats{"${key}_$L"} || [] })
           . qq{      </fields>\n    </stat_object>\n};
+        $o = '    ' . ($oldStats{"${key}_$L"} =~ s/\s+\z//r) . "\n" if same_lines($oldStats{"${key}_$L"}, $o);
+        push @{ $statsAdd{$sf}{$key} }, $o;
         $generatedKey{"${key}_$L"} = 1;
     }
     push @log, sprintf("  %-50s nivel %s", "${n}_$L", $L);
@@ -387,12 +398,32 @@ sub current { my $f = shift;
     return $pending{$f} if exists $pending{$f};
     open my $h,'<:raw',$f or die "$f: $!"; local $/; my $s=<$h>; close $h; $s;
 }
-for my $f (keys %txtAdd)   { $pending{$f} = current($f) . "\n" . $txtAdd{$f} }
+# Variants go right after their base card, in level order (OR-61: card, its variants, then what it uses). Until
+# ARC-0025 they were appended at the end of the file and the order had to be fixed by hand after every run.
+sub same_lines { my ($old, $new) = @_; return 0 unless defined $old;
+    my $k = sub { join "\n", sort grep { /\S/ && !/^<stat_object\b/ } map { s/^\s+|\s+$//gr } split /\r?\n/, $_[0] };
+    $k->($old) eq $k->($new) }
+sub place_txt { my ($s, $add) = @_; my %left = %$add; my $out = '';
+    for my $b (split /(?=^new entry ")/m, $s) {
+        my ($n) = $b =~ /^new entry "([^"]+)"/;
+        my $v = defined $n ? delete $left{$n} : undef;
+        $out .= $v ? ($b =~ s/\s*\z/\n\n/r) . join('', @$v) : $b }
+    $out = ($out =~ s/\s*\z/\n\n/r) . join('', map { @{ $left{$_} } } sort keys %left) if %left;   # base not found
+    $out }
+sub place_stats { my ($s, $add) = @_; my %left = %$add;
+    my ($head, $body, $tail) = $s =~ m{\A(.*?<stat_objects>)(.*?)(\s*</stat_objects>.*)\z}s or return undef;
+    my $out = $head;
+    for my $o ($body =~ /(\s*<stat_object\b.*?<\/stat_object>)/sg) {
+        $out .= $o;
+        my ($n) = $o =~ /<field name="Name"[^>]*value="([^"]+)"/;
+        my $v = defined $n ? delete $left{$n} : undef;
+        $out .= join '', map { "\n" . s/\s+\z//r } @$v if $v }
+    $out .= join '', map { "\n" . s/\s+\z//r } map { @{ $left{$_} } } sort keys %left;
+    $out . $tail }
+for my $f (keys %txtAdd)   { $pending{$f} = place_txt(current($f), $txtAdd{$f}) }
 for my $f (keys %statsAdd) {
-    my $s = current($f);
-    $s =~ s{(\s*</stat_objects>)}{$statsAdd{$f}$1}
-        or push @warn, "  $f: fechamento </stat_objects> nao encontrado";
-    $pending{$f} = $s;
+    my $s = place_stats(current($f), $statsAdd{$f});
+    if (defined $s) { $pending{$f} = $s } else { push @warn, "  $f: fechamento </stat_objects> nao encontrado" }
 }
 # Arrumacao de espaco em branco. Os arquivos sao CRLF e as variantes eram montadas com LF, e cada
 # execucao deixava para tras uma linha em branco no .txt e uma linha so de espacos no .stats -- ja
