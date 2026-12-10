@@ -1,145 +1,425 @@
 ---
 id: SPEC_ARC-0025
 ticket: ARC-0025
-status: in_progress
+status: ready
 implementation: claude
 author: Mod Engineer
-updated: 2026-10-17
+updated: 2026-12-09
 ---
 
-# SPEC_ARC-0025 · Starchild refining build — implementation plan
+# SPEC_ARC-0025 · The Starchild, refining build — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: superpowers:executing-plans. **One `[fechado] ARC-0025` message = one
-> stage**; stage 0 writes only project files. Lean execution: no subagents, dry runs read as counts, reports ≤ 10 lines.
+> Technical source for building the Starchild (XVII · The Star) **from the approved design** (SC0–SC46; Design and
+> Narrative gates passed, SC45). The Owner decided (2026-12-09) that **Claude implements the whole build** and there is
+> **no `TOOLKIT_ARC-0025`** (OR-3 entry in the ticket log): Claude writes the Stats, lists, progression, level map and
+> goals straight into the mod, one `[fechado] ARC-0025` message at a time, in the order below (OR-5), and the Owner
+> reloads the project in the Toolkit before saving anything there. The tests, level by level, are
+> **`61.02/Starchild/QA_ARC-0025.md`**.
 
-**Intent:** the game plays the Starchild as `21.04/Starchild/DESIGN.md` describes it (SC0–SC32), in both editions.
+**Intent** (ARC-0025): *the Starchild sings one light a day and answers allies in their darkest hour — Dusk, Nightfall,
+and the Dawn her heal brings.*
 
 **Design:** `21.04/Starchild/DESIGN.md` · **Decisions:** `21.04/Starchild/DECISIONS.md` · **Numbers:** `25`
-(`*_Starchild_*.yaml`, blocks `pending_build`) · **Prepared files:** `55/_wip/Starchild/arc0025/` · **Tests:**
-`61.02/Starchild/`.
+(`25.01/SPL_Starchild_*`, `25.02/FEAT_Starchild_*`, `25.03/STA_Starchild_*`) — **`25` wins** over the stage-0 tables of the
+appendix (SC37–SC44 moved levels and Flare's base after them) · **Texts:** `55/_wip/Starchild/arc0025/01_texts.md`
+(Narrative gate `32.04/ARC-0025_Starchild.md`) · **Balance:** `22.05/Starchild.md` · **Ids:** DESIGN §12.5.
 
 ## Global constraints
 
-The constraints and the apply chain of `SPEC_ARC-0020.md` apply unchanged (stats through `stats_add.pl` patches,
-structure scripts with dry runs, English loca only, internal ids keep their names, lines ≤ 3900, no repeated field,
-goals CRLF/ASCII and compiled by the Owner, every function anchored, probes before uncertain pieces).
+- Everything in Stats / LSX / Osiris; **no Script Extender** in the mechanic (console edition, OR-14). The PC deck
+  entries (`CardDB.lua`) are the last feature.
+- **Stats order (OR-61):** every new entry goes in the Starchild block of the file of its type (`STARCHILD SPELLS`,
+  `STARCHILD STATUS`, `STARCHILD PASSIVES`, `STARCHILD INTERRUPTS` — the last is new, opened before `VANILLA
+  MODIFICATIONS` in `Interrupt.txt`), in the order of this spec's features (the level the player receives it); each card
+  is container → container variants → each child → its variants; a status follows the feature that creates it, the
+  Awakening's last; a parent comes before its `using` children. The `.stats` copy keeps the same order.
+- **Old entries (OR-62, SC46):** the 3.1 kit is deleted, not kept (feature 0).
+- **Two copies and a backup (OR-12)** for every write: `.txt` + `.stats`, `.lsx` + `.tbl`; back up first in
+  `94_Safety_Backups/ARC-0025_<date>/`, then `sync_data`. Count entries before and after each write (a repeated field, a
+  bad enum or a decimal in an Integer field makes the Toolkit drop every entry after it).
+- Ids exactly as DESIGN §12.5 (SC45, OR-59). An id this spec needs beyond that table is listed under **New ids** and is
+  not written before the Owner's OK.
+- **Card pattern** (mod): `TargetConditions` carries `not HasPassive('ARCANA_IS_CARD', context.Source)`. Every card is a
+  **container** on the `Target_Arcana_Drawn_Gen_PounceShelter` pattern: the container holds `Level`, `UseCosts`
+  (`<ActionPoint|BonusActionPoint>:1;SpellSlotsGroup:1:1:<level>`), `ContainerSpells "<Stars>;<Sun>;<Moon>"` and
+  `SpellFlags "…;IsLinkedSpellContainer"`; each child has `using "<container>"`, `SpellContainerID "<container>"`,
+  `ContainerSpells ""` and its own type (a `Shout` or `Projectile` child of a `Target` container, as *Pounce* is —
+  **P1** for `Shout`). The cost sits on the container (Hemoplague and Pounce / Shelter both do; DESIGN §12.2 said "on
+  the children" — corrected).
+- **Hymn lock:** each child carries `RequirementConditions "HasStatus('STARCHILD_HYMN_<X>')"` — greyed out without its
+  Hymn (vanilla rage-only spells: `RequirementConditions "HasStatus('SG_Rage')"`, 7×) — **P2**.
+- Every value traces to `25`; every vanilla function or field cites its anchor (Stats read from Shared / Gustav /
+  GustavX on 2026-12-09 with `Divine.exe`; Osiris signatures `story_header.div`, line numbers `:n`). Where there is none,
+  the item is a **probe** (P#) with a plan B and a QA test.
+- Generated, never written by hand: upcast variants (`gen_upcast_variants.pl`, containers and children); the Awakening
+  countdown (`gen_awakening_progress.pl`).
+- Project rules: visible statuses `ForceOverhead`; visible passives `Properties "Highlighted"`; every player-cast spell
+  has `SpellAnimation` and `CastTextEvent` (`check_castable.pl` before `--apply`); effect fields take **MultiEffectInfo**
+  UUIDs; custom Khonsu functions never in `BoostConditions`; level checks `ClassLevelHigherOrEqualThan(N,'Arcana')`.
+- **Osiris: one goal per feature** (OR-16): header with what it runs, its DBs, what it reads and the PROCs it calls;
+  goals answer one event in alphabetical order, so a rule that must follow another goal's work runs through a PROC.
+  CRLF, ASCII; the Owner compiles (OR-15), Claude reads `Story/log.txt`.
 
-## Stages (detailed tasks are written in stage 0, one stage at a time)
+## Osiris goals — one per feature
 
-| Stage | What | Decisions | Writes the game? | Gate |
+| Goal | Feature | What it runs | DBs | Hooks |
 |---|---|---|---|---|
-| **0** | Sizes (rounds R1–R4); patches, scripts and goal drafts | all | No | Owner approves each round; dry runs clean |
-| **1** | Probes P1–P6 on a test entry | — | Yes (throwaway) | Each probe answered; plan B chosen where needed |
-| **2** | The Hymns and the core: Sing a Hymn, Unsung, Hymn statuses, containers for Comet and Outpouring, Afterglow, Dusk (Osiris) | SC1–SC10, SC21–SC24, SC32 | Yes (+ goal) | A level-1 Starchild sings, answers Dusk |
-| **3** | Levels 2–6: Lantern, Hesperus, Cleansing Rain, Rekindle, Halo, Guiding Light; Nightfall, Dawn, Outpouring II | SC10, SC20, SC25, SC27, SC28 | Yes (+ goal) | Nightfall replaces Dusk; Downed clears it |
-| **4** | The Awakening (answered marks, Tier I Great Star + Undying Hope, Tier II conditions, first-heal gate) and Elpis' Jar | SC13, SC16–SC19 | Yes (+ goals) | Count Dusk 1 / Nightfall 2; one empowered heal per round |
-| **5** | Levels 9–12: Tether, Stillness, Long Twilight, Flare, Dawnbringer, Light in the Dark, Eclipse; removals; the map | SC12, SC26, SC29, SC30 | Yes (+ goals, lsx) | Level-up shows `DESIGN.md` §9.1 |
-| **6** | Close: `25`, `05.02`, catalogs, docs | — | No | `check_propagation` OK |
+| `ARCANA_Starchild_Hymns` | *Sing a Hymn* (§1) | Unsung after a long rest; singing removes it | — | `LongRestFinished()` (:1250), `StatusApplied` (:1169) |
+| `ARCANA_Starchild_Dusk` | *Dusk* / *Nightfall* (§2, §9, §14) | The marks on downward crossings; rising steps back or clears; Downed clears; her own mark from *Light in the Dark*; the count of each answer | `DB_ARCANA_Starchild_HP(Char, Pct)` (last %), `DB_ARCANA_Starchild_Owner(SC)` | `HitpointsChanged` (:1163), `DownedChanged` (:391); defines `PROC_ARCANA_Starchild_Answered(SC, Ally, Mark)`; calls `PROC_ARCANA_Aspect_Progress` |
+| `ARCANA_Starchild_Lantern` | *Lantern* (§5) | The light off in combat, back after it | `DB_ARCANA_Starchild_Lantern(SC, Status)` | `EnteredCombat` (:1194), `CombatEnded` (:1199) |
+| `ARCANA_Starchild_TheGreatStar` | *The Great Star* (§20) | While the star shines: on the cast and at her turn start, the marked ally with the lowest HP gets the hidden heal | `DB_ARCANA_Starchild_Best(SC, Ally, Pct)` (transient) | `StatusApplied`, `TurnStarted` (:1205), `UseSpell` (:1060) |
+| `ARCANA_Aspect_Star` | The Awakening (§20) | **Rewritten**: the COUNT goal (Dusk 1, Nightfall 2), the tiers, *Undying Hope*'s mark by level | the `ARCANA_Aspect_Common` rows | answers `PROC_ARCANA_Starchild_Answered`; `PROC_ARCANA_Aspect_OnTier` |
 
-### Probes (stage 1)
+Whole in Stats, no goal: every card, *Hesperus*'s reactions, *Afterglow*, the tide, *Starfall* / *Eclipse* (the
+first-heal gate).
 
-| P# | Question | Anchor | Plan B |
-|---|---|---|---|
-| P1 | A container child greyed out by `HasStatus('<HYMN>', context.Source)` | Hemoplague container (mod) | One spell with `IF(HasStatus(...))` branches and a three-line tooltip |
-| P2 | Osiris sees a downward crossing of ½ and ¼ (HitpointsChanged) | `ARCANA_Aspect_Star.txt` | A status `TickFunctors` check at turn start |
-| P3 | The first-heal gate: duration 1 with `TickType StartTurn` lasts until her next turn | Wind Whispers (mod, 2026-09-30) | Osiris clears the gate on her TurnStarted |
-| P4 | `Force(-3, OriginToEntity, …)` pulls an ally | Thorn Whip (vanilla) | Teleport the ally next to her |
-| P5 | Lantern off in combat (status removed on combat start) | `RemoveEvents OnCombatEnded` (mod) | Boosts with an out-of-combat condition |
-| P6 | Undying Hope leaves the ally at 1 HP and Osiris can apply Nightfall right after | current Undying Hope (Death Ward pattern) | Apply Nightfall from the status's `OnApplyFunctors` |
+**How a heal tells Osiris it answered a mark:** the child's functor, under `IF(HasStatus('STARCHILD_DUSK'))` or
+`IF(HasStatus('STARCHILD_NIGHTFALL'))`, applies `STARCHILD_ANSWERED_DUSK_TECH` / `_NIGHTFALL_TECH` to the target (duration
+0, source the Starchild) **before** `RemoveStatus`; `ARCANA_Starchild_Dusk` answers `StatusApplied(_Ally,
+"STARCHILD_ANSWERED_<M>_TECH", _SC, _)` and calls `PROC_ARCANA_Starchild_Answered` (the Lionheart's `_TECH` → ledger
+pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Jar and The Great Star.
+
+## New ids (extension of DESIGN §12.5) — for the Owner's OK
+
+| Rule | Id | Why |
+|---|---|---|
+| A heal reports its answer to Osiris | `STARCHILD_ANSWERED_DUSK_TECH`, `STARCHILD_ANSWERED_NIGHTFALL_TECH` | the count and the step back need an event; the `_TECH` pattern of the Lionheart's Courage |
+| The Moon's tide, by size | `STARCHILD_TIDE_1`…`_6` (one per slot level) and `STARCHILD_TIDE_GREAT` | a tide's `TickFunctors` carry fixed dice; one status per slot, like `LIONHEART_POUNCE_N` (DESIGN had one `STARCHILD_TIDE`) |
+| Halo's AC and Starshield | `STARCHILD_HALO`, `STARCHILD_HALO_STARSHIELD`, `STARCHILD_HALO_CORONA` | three different boosts on the ally |
+| Statuses the design named only by their card | `STARCHILD_COMET_SLOW`, `STARCHILD_MOONDEW`, `STARCHILD_STARLINE`, `STARCHILD_STILLNESS`, `STARCHILD_STILLNESS_AURA`, `STARCHILD_LONG_TWILIGHT_BLUE` | one carrier per effect (Comet's slow, Moondew, Starline, the zone, Blue Hour) |
+| The Great Star's level-map table | `Starchild_GreatStar` (`Levelmaps/LevelMapValues.lsx`) | DESIGN §12.3 put it in `Data.txt`; the mod's tables live in `LevelMapValues.lsx` (`Heartsong_Die4`, `Catharsis_Damage`) |
+
+## Implementation order — feature by feature
+
+| # | Feature | Level | Entries (approx.) | Kind |
+|---|---|---|---|---|
+| 0 | Remove the 3.1 kit | — | −93 entries | Stats, goal, lists, progression, Lua |
+| 1 | *Sing a Hymn* — the Hymns, Unsung | 1 | 4 spells + 4 statuses + goal | Stats + Osiris |
+| 2 | *Dusk* — the marks | 1 | 1 passive + 4 statuses + goal | Stats + Osiris |
+| 3 | Card · *Comet* | 1 | 4 + 20 variants + 1 status | Stats |
+| 4 | Card · *Outpouring* (rank I) | 1 | 4 + 20 variants + 7 statuses | Stats |
+| 5 | *Lantern* | 2 | 4 spells + 3 statuses + goal | Stats + Osiris |
+| 6 | Card · *Hesperus* | 2 | 4 + 20 variants + 3 interrupts + 1 status | Stats |
+| 7 | Card · *Cleansing Rain* | 3 | 4 + 16 variants + 1 status | Stats |
+| 8 | *Nightfall* — Outpouring rank II | 4 | 1 passive | Stats (the goal reads it) |
+| 9 | Card · *Rekindle* | 5 | 4 + 12 variants | Stats |
+| 10 | Card · *Halo* | 6 | 4 + 16 variants + 3 statuses | Stats |
+| 11 | Card · *Guiding Light* | 6 | 4 + 12 variants + 1 status | Stats |
+| 12 | Card · *Elpis' Jar* (ultimate) | 7 | 4 + 8 variants | Stats |
+| 13 | *Light in the Dark* — Outpouring rank III | 8 | 1 passive | Stats + Osiris (goal of §2) |
+| 14 | Card · *Tether* | 9 | 4 + 8 variants + 1 status | Stats |
+| 15 | Card · *Stillness* | 9 | 4 + 4 variants + 2 statuses | Stats |
+| 16 | Card · *Long Twilight* | 10 | 4 + 4 variants + 1 status | Stats |
+| 17 | Card · *Flare* | 10 | 4 + 4 variants | Stats |
+| 18 | Card · *Dawnbringer* (capstone) | 11 | 4 + 1 status | Stats |
+| 19 | The Awakening — 17 · The Star: *First Star* (*Undying Hope*, *The Great Star*), *Starfall*, *Eclipse* | 3 · 7 · 12 | ~22 + 2 goals | Stats + Osiris |
+| 20 | Lists, progression, level map | — | — | LSX |
+| 21 | PC edition: `CardDB.lua`, `ARCANA_CardFamilies` | — | — | Lua + Osiris |
+
+The engine first (1–2), then each piece in the level it arrives; the Awakening last, as in the Lionheart (it reads
+every heal). A level is playable once the lists and the progression (20) are in; until then the QA plays nothing.
 
 ---
 
-## Stage 0 — sizes (balance pass, `game-balance`)
+### 0 · Remove the 3.1 kit (OR-62, SC46)
 
-Rounds, each approved by the Owner before the next: **R1** the heal core (Outpouring, the marks) · **R2** the
-Awakening and the conditions · **R3** the cards · **R4** utilities (Lantern, Hesperus charges). Currency and
-parameters: `22.06` §1–§2, §7 (1 HP healed in combat = 0.6; ×0.8 on a hurt ally, ×0.5 on a healthy one; healing over
-time ×0.7). Vanilla anchors (Shared `Spell_Target.txt`): Healing Word `1d4+SpellCastingAbilityModifier` (+1d4 per
-level), Cure Wounds `1d8+SpellCastingAbilityModifier` (+1d8 per level), Mass Healing Word `1d4+modifier` each.
+Delete from both copies, after the backup. Kept: `Arcana_Passive_Aspect_Star_Awakening`, `_I`, `_II`, `_III`,
+`ASPECT_AWAKENED_STAR`, `_I`, `_II`, `_III`, `ASPECT_PROGRESS_STAR`, `_I`, `_II`, `_III` (rewritten in §19).
 
-### R1 · the heal core — approved 2026-10-17 (SC33)
+| File | Entries deleted |
+|---|---|
+| `Passive.txt` | `Arcana_Passive_StellarAnchor`, `Arcana_Passive_LunarWisp`, `Arcana_Passive_Aspect_Star_Awakened_Heal`, `Arcana_Passive_Aspect_Star_Awakened_III`, `Arcana_Passive_Star_Moonlit`, `_Moonlit_II`, `Arcana_Passive_Star_Sunlit`, `_Sunlit_II` |
+| `Spell_Projectile.txt` | `Projectile_Arcana_Drawn_Spell_Starcall` + `_2`…`_6`, `Projectile_DEBUG_Starcall` |
+| `Spell_Shout.txt` | `Shout_Arcana_Drawn_Passive_LunarWisp` + `_2`…`_6`, `Shout_Arcana_Drawn_Spell_StarRadiance` + `_4`…`_6`, `Shout_Arcana_Drawn_Spell_Wish` + `_5`, `_6`, `Shout_Arcana_Drawn_Spell_AstralFortitude` + `_6`, `Shout_Arcana_Drawn_Spell_StellarGrace`, `Shout_Arcana_Created_Spell_Aspect_WishUponAStar` |
+| `Spell_Target.txt` | `Target_Arcana_Drawn_Spell_AstralInfusion` + `_2`…`_6`, `Target_DEBUG_AstralInfusion`, `…_LunarAegis` + `_3`…`_6`, `…_SolarPurge` + `_3`…`_6`, `…_LucentSingularity` + `_4`…`_6`, `…_MoonGravity` + `_5`, `_6`, `…_Equinox` + `_6`, `…_SolarFlare` |
+| `Spell_Teleportation.txt` | `Teleportation_Arcana_Drawn_Spell_Starbreath` + `_4`…`_6` |
+| `Spell_Zone.txt` | `Zone_Arcana_Drawn_Spell_FinalSpark`, `Zone_Arcana_Created_Spell_FinalSpark_Recreate` |
+| `Status_BOOST.txt` | `REJUVENATION`, `REJUVENATION_HELPER`, `STARCALL_SLOW`, `LUNAR_WISP_BLESSING`, `LUNAR_WISP`, `LUNAR_WISP_TECHNICAL`, `LUNAR_AEGIS`, `STAR_RADIANCE`, `STAR_RADIANCE_AURA`, `LUCENT_SINGULARITY_GROUND`, `MOON_GRAVITY`, `ASTRAL_FORTITUDE`, `EQUINOX`, `EQUINOX_AURA`, `FINAL_SPARK`, `FINAL_SPARK_OWNER`, `STELLAR_GRACE`, `BEACON_HEAL_TECH`, `UNDYING_HOPE`, `STAR_ECLIPSE`, `STAR_MOONLIT`, `_II`, `STAR_SUNLIT`, `_II`, `WISH_UPON_A_STAR` |
+| `Status_DOWNED.txt` | `UNDYING_HOPE_DOWNED` |
+| References | `ARCANA_Aspect_Star.txt` (rewritten in §19; until then its rows on deleted statuses are cut), `ARCANA_CardFamilies.txt` (Starchild rows), `Lists/SpellLists.lsx` and `Progressions/Progressions.lsx` (Starchild rows; the progression nodes stay, emptied), `CardDB.lua` (Starchild rows, lines 39–170 today) |
+| Strings | every handle of a deleted entry that no other entry uses (checked with a grep of the handle over the Stats and the lsx) |
+
+No entry outside the Starchild blocks names a deleted id (grep, 2026-12-09). **Check:** entry counts per file drop by
+the list above; `check_cards` and the Story compile with 0 errors.
+
+### 1 · *Sing a Hymn* — the Hymns, Unsung (level 1)
+
+`Target_Arcana_Util_Gen_SingAHymn` → `Shout_Arcana_Created_Spell_SingAHymn_Stars`, `_Sun`, `_Moon`; `STARCHILD_HYMN_STARS`,
+`_SUN`, `_MOON`, `STARCHILD_UNSUNG`; goal `ARCANA_Starchild_Hymns`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| Container | Utility, no card marker, no slot; `UseCosts "ActionPoint:1"`; `Cooldown "OncePerRest"` (long rest) | once per long rest | vanilla `Cooldown "OncePerRest"` 80× |
+| In combat while Unsung: bonus action | A second cost path is not possible on one spell: the children cost `BonusActionPoint:1` when `HasStatus('STARCHILD_UNSUNG')`, through `UseCosts` on the container `BonusActionPoint:1` and `Requirements` none — **P3** (plan B: the container is always a bonus action; it is once per long rest anyway) | — | — |
+| A child | `SpellProperties "RemoveStatus(SELF,STARCHILD_HYMN_STARS);RemoveStatus(SELF,STARCHILD_HYMN_SUN);RemoveStatus(SELF,STARCHILD_HYMN_MOON);ApplyStatus(SELF,STARCHILD_HYMN_<X>,100,-1);RemoveStatus(SELF,STARCHILD_UNSUNG)"` | until long rest | `ApplyStatus(…,100,-1)` vanilla `Target_DeathWard` |
+| Hymn status | BOOST, `ForceOverhead`, `StackId "STARCHILD_HYMN"` (one Hymn at a time), no boosts; removed by the long rest (no `IgnoreResting`) | — | — |
+| Unsung | BOOST, `ForceOverhead`, `StackId "STARCHILD_UNSUNG"`; `ARCANA_Starchild_Hymns` applies it to every Starchild on `LongRestFinished()` and on her first `LearnedSpell` of the container | — | :1250, :317 |
+
+### 2 · *Dusk* — the marks (level 1)
+
+`Arcana_Passive_Dusk`, `STARCHILD_DUSK`, `STARCHILD_NIGHTFALL`, `STARCHILD_ANSWERED_DUSK_TECH`,
+`STARCHILD_ANSWERED_NIGHTFALL_TECH`; goal `ARCANA_Starchild_Dusk`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| Who is a Starchild | `HasPassive(_SC,"Arcana_Passive_Dusk",1)`; allies = `IsAlly`, in combat with her (the shared roster `DB_ARCANA_Aspect_InCombat`) | — | :866, the Lionheart goal |
+| Downward crossing | `HitpointsChanged(_X,_Pct)` (:1163) with the last value in `DB_ARCANA_Starchild_HP`: last ≥ 50 and now < 50 → Dusk; last ≥ 25 and now < 25 → Nightfall if `HasPassive(_SC,"Arcana_Passive_Nightfall",1)`, else Dusk; `_Pct` > 0 only | ½ and ¼ | the current `ARCANA_Aspect_Star.txt` keeps the last HP per combatant on `HitpointsChanged` (proven in game) |
+| Long Twilight's thresholds | while the ally has `STARCHILD_LONG_TWILIGHT`: Dusk at 66.7; with `STARCHILD_LONG_TWILIGHT_BLUE`: Nightfall at 33.3 | ⅔, ⅓ | §16 |
+| Rising | now ≥ 50 → remove both; Nightfall and now ≥ 25 → Dusk | — | DESIGN §4.1 |
+| Downed clears | `DownedChanged(_X,1)` (:391) → remove both | — | — |
+| One mark | Dusk and Nightfall share `StackId "STARCHILD_MARK"`; BOOST, `ForceOverhead`, duration −1, source the Starchild; removed at `CombatEnded` | — | — |
+| Answer | `StatusApplied(_A,"STARCHILD_ANSWERED_<M>_TECH",_SC,_)` → `PROC_ARCANA_Starchild_Answered(_SC,_A,<M>)`: progress +1 (Dusk) / +2 (Nightfall) | 1 / 2 | the Lionheart's `_TECH` |
+| The answer itself | in each heal child: `IF(HasStatus('STARCHILD_NIGHTFALL')):<Dawn bonus>;IF(HasStatus('STARCHILD_DUSK')):<Dusk bonus>;…ApplyStatus(STARCHILD_ANSWERED_<M>_TECH,100,0);RemoveStatus(STARCHILD_<M>)` — the bonus reads the mark before it is removed (functors run in order) — **P4** | + N×1d4 / + N×1d8 | vanilla `IF(HasStatus(…)):` in `SpellProperties` |
+| Passive | `Arcana_Passive_Dusk`: `Properties "Highlighted"`, the rule text | — | — |
+
+### 3 · Card · *Comet* (level 1, Action)
+
+`Target_Arcana_Drawn_Gen_Comet` (+ `_2`…`_6`) → `Projectile_Arcana_Created_Spell_Comet_ShootingStar`, `_Sunspark`,
+`_CrescentDart` (+ `_2`…`_6`); `STARCHILD_AFTERGLOW`
+
+| Side | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| Container | Level 1, `UseCosts "ActionPoint:1;SpellSlotsGroup:1:1:1"`, 18 m | — | Pounce / Shelter |
+| Base (every child) | `SpellRoll "Attack(AttackType.RangedSpellAttack)"`, `SpellSuccess "DealDamage(<N>d8,Radiant,Magical);ApplyStatus(STARCHILD_COMET_SLOW,100,1);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)"`; +1 turn of Afterglow `IF(<target next to a marked ally>)` — **P5** (plan B: no +1) | N×1d8; −30% speed 1 turn; Afterglow 2 (+1) | vanilla `Projectile_GuidingBolt` spell attack |
+| Shooting Star | + 1d8 | +1d8 | — |
+| Sunspark | `GROUND:` / `ExplodeRadius 2` N×1d4 Radiant to enemies | N×1d4, 2 m | — |
+| Crescent Dart | half movement 2 turns (`ActionResourceMultiplier(Movement,50,0)`) | 2 turns | vanilla `HAMSTRING` |
+| `STARCHILD_AFTERGLOW` | BOOST, `ForceOverhead`; `TickType "EndTurn"`, `TickFunctors "RegainHitPoints(SpellCastingAbilityModifier)"`; read by Outpouring's cost | mod per turn end | vanilla `TickFunctors` (BURNING) |
+
+### 4 · Card · *Outpouring* (rank I, level 1, Bonus Action)
+
+`Target_Arcana_Drawn_Gen_Outpouring` (+ `_2`…`_6`) → `Target_Arcana_Created_Spell_Outpouring_LodestarBalm`,
+`_NoondayPour`, `_RisingTide` (+ `_2`…`_6`); `STARCHILD_TIDE_1`…`_6`; `STARCHILD_FIRST_HEAL_TECH`
+
+| Side | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| Container | Level 1, `UseCosts "BonusActionPoint:1;SpellSlotsGroup:1:1:1"`, 9 m, `TargetConditions "Ally() and not Dead() and …"`; `RequirementConditions` her HP > 11% | — | Healing Word: `BonusActionPoint:1;SpellSlotsGroup:1:1:1` |
+| HP cost | `SpellProperties "IF(not HasStatus('STARCHILD_AFTERGLOW',context.Source)):DealDamage(SELF,…)"` — 10% of her max HP — **P6** (plan B: a fixed `LevelMapValue` per level) | 10% / Afterglow free | — |
+| Lodestar Balm (Stars) | `RegainHitPoints(<N>d10+SpellCastingAbilityModifier)` + the answer (§2) | N×1d10 + mod | `Target_HealingWord` `RegainHitPoints(1d4+SpellCastingAbilityModifier)` |
+| Noonday Pour (Sun) | target N×1d6 + mod; `AreaRadius`-style spill on allies within 3 m N×1d4 (spill never answers); 1d4 Fire on enemies next to the target (2d4 from level 7); Dawn doubles the spill | — | `Shout_HealingWord_Mass` (`AreaRadius 18`, `Ally()`) |
+| Rising Tide (Moon) | now N×1d4 + mod; `ApplyStatus(STARCHILD_TIDE_<N>,100,2)`; attackers of the ally −3 m (status on the ally with `OnAttacked`); Dawn doubles the pulses | — | `TickType "StartTurn"` 195× |
+| First heal | every heal child applies `STARCHILD_FIRST_HEAL_TECH` to SELF (hidden, duration 1, `TickType "StartTurn"`) after its Starfall / Eclipse branch (§19) — **P7** | — | — |
+
+### 5 · *Lantern* (level 2, cantrip)
+
+`Target_Arcana_Util_Gen_Lantern` → `Shout_Arcana_Created_Spell_Lantern_Wayfinder`, `_Noonlight`, `_Moonshadow`;
+`STARCHILD_LANTERN_STARS`, `_SUN`, `_MOON`; goal `ARCANA_Starchild_Lantern`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| The light | status `Boosts "GameplayLight(<r>,false,0.1);Skill(<A>,1);Skill(<B>,1)"`, aura to allies within 6 m; `Requirements "!Combat"` on the children | radius by light; +1 | vanilla `LIGHT` `GameplayLight(7.5,false,0.1)`; `Requirements "!Combat"` 61× |
+| Off in combat | goal: `EnteredCombat` removes it and keeps a row; `CombatEnded` gives it back — **P8** (plan B: `IF(not InCombat())` around the boosts) | — | :1194, :1199 |
+
+### 6 · Card · *Hesperus* (level 2, card-passive)
+
+`Target_Arcana_Drawn_Gen_Hesperus` (+ `_2`…`_6`) → `Shout_Arcana_Created_Spell_Hesperus_Hesperus`, `_LastRay`,
+`_Moonrise` (+ variants); `Interrupt_Arcana_Inner_Reaction_Hesperus_Hesperus`, `_LastRay`, `_Moonrise`;
+`STARCHILD_HESPERUS`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| The card | applies `STARCHILD_HESPERUS` to SELF until long rest or combat end, 2 charges (the Gale Deflection charge pattern) | 2 charges | mod `Arcana_Passive_GaleDeflection` |
+| The reaction | interrupt on a mark being applied to an ally within 18 m (`InterruptContext "OnStatusApplied"`, 3× vanilla) — **P9** (plan B: Osiris casts the heal through `UseSpell` when the mark lands and spends a charge) | 1d6 + mod (2d6 / 3d6 at 5 / 9) | mod interrupts in `Interrupt.txt` |
+| The heal | answers the mark (§2) with no answer bonus; Hesperus +1d6; Last Ray allies within 3 m 1d4; Moonrise half now, half at their turn start | — | — |
+
+### 7 · Card · *Cleansing Rain* (level 3, Action, short-rest cooldown, Unique)
+
+`Target_Arcana_Drawn_Gen_CleansingRain` (+ `_3`…`_6`) → `…_Starwater`, `…_Sunshower`, `…_Moondew` (+ variants);
+`STARCHILD_MOONDEW`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| Unmarked | one condition off | 1 | `Target_LesserRestoration` `RemoveStatus(SG_Poisoned);…` |
+| Marked | the whole list + N×1d4 + mod; answers the mark | — | the old Solar Purge list |
+| Starwater / Sunshower / Moondew | N×1d8 + mod / one condition off allies within 3 m / `STARCHILD_MOONDEW` `StatusImmunity` of the removed groups, 2 turns | — | vanilla `StatusImmunity(SG_…)` |
+
+### 8 · *Nightfall* — Outpouring rank II (level 4)
+
+`Arcana_Passive_Nightfall`: `Properties "Highlighted"`, the rule text. No boost: `ARCANA_Starchild_Dusk` reads it
+(§2), and every heal's Dawn branch already exists from §4.
+
+### 9 · Card · *Rekindle* (level 5, card level 3, Action, long-rest cooldown, Unique)
+
+`Target_Arcana_Drawn_Gen_Rekindle` (+ `_4`…`_6`) → `…_Nova`, `…_PhoenixLight`, `…_NewMoon` (+ variants)
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| Revive | `TargetConditions "Dead() and Ally()"`, `SpellProperties "RegainHitPoints(1);Resurrect(100,<pct>);ApplyStatus(STARCHILD_NIGHTFALL,100,-1)"` | 10 / 15 / 20 / 24% at slots 3–6 | vanilla `Teleportation_Revivify_Deva` `RegainHitPoints(1); Resurrect(100,10)` |
+| Nova / Phoenix Light / New Moon | +5% (cap 24) / N×1d4 to allies within 3 m / a tide 2 turns | — | — |
+
+### 10 · Card · *Halo* (level 6, card level 2, Bonus Action)
+
+`Target_Arcana_Drawn_Gen_Halo` (+ `_3`…`_6`) → `…_Starshield`, `…_Corona`, `…_MoonRing`; `STARCHILD_HALO`,
+`_STARSHIELD`, `_CORONA`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| AC while marked | `Boosts "IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.Source)):AC(3)"` — the context inside a status boost is **P10** | +3 (+4), 3 turns (5) | vanilla `HasAnyStatus({…},{},{},context.Source)` |
+| Corona | a status with `StatsFunctorContext "OnAttacked"` and a hit condition applies `BURNING` 2 turns to the attacker (the attacker side of the functor is **P10**) | 2 turns | vanilla `OnAttacked` 49× |
+
+### 11 · Card · *Guiding Light* (level 6, card level 3, Action)
+
+`Target_Arcana_Drawn_Gen_GuidingLight` (+ `_4`…`_6`) → `…_Polaris`, `…_SunDog`, `…_Moonpath`; `STARCHILD_GUIDING_LIGHT`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| Mark | status on the enemy, 3 turns, no Concentration; `OnAttacked`: if the attacker is in Dusk / Nightfall and hits → `RegainHitPoints` on the attacker | 1d6 + mod (2d6) | `OnAttacked` |
+| Sun Dog | on the enemy's death the mark moves to the nearest enemy, keeping the turns — **P11** (plan B: Osiris on `Died`) | — | — |
+| Moonpath | 5 turns, −3 m | — | — |
+
+### 12 · Card · *Elpis' Jar* (ultimate, level 7, card level 4, Bonus Action, once per combat, Unique)
+
+`Target_Arcana_Drawn_Gen_ElpisJar` (+ `_5`, `_6`) → `Shout_…_WishingStar`, `_Midsummer`, `_HarvestMoon`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| The heal | `AreaRadius 18`, `Ally()`: N×1d4 + mod, plus the answer on each marked ally (§2) | — | `Shout_HealingWord_Mass` |
+| Once per combat | `Cooldown "OncePerCombat"` | — | vanilla, 107× |
+| Wishing Star / Midsummer / Harvest Moon | +N×1d4 on marked / radius 30 m, N×1d6 + mod unmarked / a 1d6 tide 2 turns | — | — |
+
+### 13 · *Light in the Dark* — Outpouring rank III (level 8)
+
+`Arcana_Passive_LightInTheDark`: `Properties "Highlighted"`; the goal of §2 reads her own HP too when she has it (her
+mark is never answered: heals don't carry `ANSWERED` on SELF); the heal children add `+SpellCastingAbilityModifier`
+under `IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.Source) and not <Dawn>)`.
+
+### 14 · Card · *Tether* (level 9, card level 4, Action)
+
+`Target_Arcana_Drawn_Gen_Tether` (+ `_5`, `_6`) → `…_Starline`, `…_SolarWake`, `…_Undertow`; `STARCHILD_STARLINE`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| Pull | `Force(-9,OriginToEntity,Neutral,false,true)` on the ally, 18 m, no opportunity attacks; a marked ally `RemoveStatus(SG_Stunned);RemoveStatus(SG_Restrained);RemoveStatus(SG_Paralyzed)` | 9 m | `Target_ThornWhip` `Force(-3, OriginToEntity, Neutral, false, true)`; a negative `Force` on an ally proven by *Maiden's Shelter* (LH94) |
+| Starline / Solar Wake / Undertow | +2 AC until their turn / Burning 2 turns on enemies next to the start / half movement 2 turns | — | — |
+
+### 15 · Card · *Stillness* (level 9, card level 5, Action)
+
+`Target_Arcana_Drawn_Gen_Stillness` (+ `_6`) → `…_FixedStars`, `…_HighNoon`, `…_Midnight`; `STARCHILD_STILLNESS`,
+`STARCHILD_STILLNESS_AURA`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| The zone | 18 m, 6 m, 1 turn: `SILENCED` inside; at the end still inside → `RESTRAINED` (save); Disadvantage on attacks at marked allies | — | `Target_Silence` (`Summon(…,SILENCED_AURA)`, `AreaRadius 6`); the old Equinox aura |
+
+### 16 · Card · *Long Twilight* (level 10, card level 5, Action)
+
+`Target_Arcana_Drawn_Gen_LongTwilight` (+ `_6`) → `Shout_…_BlueHour`, `_GoldenHour`, `_LongNight`;
+`STARCHILD_LONG_TWILIGHT` (+ `_BLUE` for Blue Hour, New id) — the goal of §2 reads them.
+
+### 17 · Card · *Flare* (level 10, card level 5, Action, 3 copies)
+
+`Target_Arcana_Drawn_Gen_Flare` (+ `_6`) → `…_Supernova`, `…_SolarFlare`, `…_Moonburn`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| The fire | 18 m, radius 3 m, `SpellRoll "not SavingThrow(Ability.Dexterity, SourceSpellDC())"`, `DealDamage(5d6,Fire,Magical)` / half; `BURNING` 2 turns; marked allies in the area answered with 5d4 + mod (`_6`: 6d6 / 6d4 + mod, SC43) | — | `Projectile_Fireball` |
+
+### 18 · Card · *Dawnbringer* (capstone, level 11, card level 6, Action, long-rest cooldown, Unique)
+
+`Target_Arcana_Drawn_Gen_Dawnbringer` → `Shout_…_Daystar`, `_Sunrise`, `_Moonset`; `STARCHILD_DAWNBRINGER` — the heal
+children's Dawn branch reads `IF(HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and
+HasStatus('STARCHILD_DAWNBRINGER',context.Source)))`.
+
+### 19 · The Awakening — 17 · The Star
+
+`Arcana_Passive_Aspect_Star_Awakening`, `_I`, `_II`, `_III` (kept, rewritten); `ASPECT_AWAKENED_STAR*`,
+`ASPECT_PROGRESS_STAR*` (kept, regenerated); `FIRST_STAR`, `STARFALL`, `ECLIPSE`; `STARCHILD_UNDYING_HOPE` (+ its
+`DOWNED` status), `STARCHILD_STARFALL_STARS`, `_SUN`, `_MOON`, `STARCHILD_DAZZLED`, `STARCHILD_GREAT_STAR`;
+`Shout_Arcana_Created_Spell_Aspect_TheGreatStar`, `Target_Arcana_Inner_Spell_TheGreatStar_Answer`; goals
+`ARCANA_Aspect_Star` (rewritten), `ARCANA_Starchild_TheGreatStar`
+
+| Rule | How it is built | Value (25) | Anchor |
+|---|---|---|---|
+| Count | `PROC_ARCANA_Starchild_Answered` → `PROC_ARCANA_Aspect_Progress` (COUNT type) | 3 / 5 / 8 | `ARCANA_Aspect_Common` |
+| Named tiers | hidden statuses (`DisableOverhead;DisableCombatlog;DisablePortraitIndicator`), LSTags in the Awakening passive (`_SUBCLASS_STANDARD` §7.1, the Windborn) | — | `Arcana_Passive_Aspect_Fool_*` |
+| Undying Hope | `STARCHILD_UNDYING_HOPE` on each ally at Tier I, once per fight: `Boosts "DownedStatus(STARCHILD_UNDYING_HOPE_DOWNED,…)"`; the goal applies Dusk (level 3) or Nightfall (with `Arcana_Passive_Nightfall`) at 1 HP — **P12** | 1 HP | vanilla `DEATH_WARD` `DownedStatus(DEATH_WARD_DOWNED,10)` |
+| The Great Star | card applies `STARCHILD_GREAT_STAR` 2 turns; the goal casts `UseSpell(_SC,"Target_Arcana_Inner_Spell_TheGreatStar_Answer",_Ally,_Ally,1)` on the lowest-HP marked ally on the cast and at her turn start; the inner spell has no cost and `RegainHitPoints(LevelMapValue(Starchild_GreatStar)+SpellCastingAbilityModifier)` and answers (§2) — **P13** | Lodestar Balm at her highest slot | `UseSpell` (:1060); `LevelMapValue(D6Cantrip)` in Thorn Whip |
+| Starfall | in each heal child: `IF(HasStatus('STARFALL',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_<HYMN>,100,2)` on the ally; that status passes the condition on its `OnAttack` hit and removes itself (`RemoveEvents "OnAttack"`) | Dazzled 1 / half movement 2 / Burning 2; +1 at 12 | vanilla `RemoveEvents "OnAttack"` 26×; `BANE` `RollBonus(Attack,-1d4)` |
+| Eclipse | the same branch with `ECLIPSE`: the three shapes and the three conditions | — | — |
+
+### 20 · Lists, progression, level map
+
+| Piece | Content |
+|---|---|
+| `SpellLists.lsx` | one list per level that grants something (DESIGN §9): containers and utilities |
+| `Progressions.lsx` | the Starchild nodes 1–12: passives `Arcana_Passive_Dusk` (1), `_Nightfall` (4), `_LightInTheDark` (8), the Awakening passive (3) and tiers (3, 7, 12); the spell lists by level |
+| `LevelMapValues.lsx` | `Starchild_GreatStar`: Lodestar Balm's dice by level (slot L1 at 1–2 … L6 at 11–12) |
+
+What each level grants is DESIGN §9 exactly; the QA checks the level-up screen against it.
+
+### 21 · PC edition
+
+`CardDB.lua`: the 13 containers (`aspect = "Starchild"`, `keywords = { Choose = true }`; Unique where the design says),
+The Great Star in the Aspect map; `ARCANA_CardFamilies`: the Starchild rows. `CardDBTest.lua` passes.
+
+## Probes
+
+| P# | Question | Plan B | QA |
+|---|---|---|---|
+| P1 | A `Shout` child of a `Target` container casts | `Shout` container for those cards | L2 Hesperus |
+| P2 | `RequirementConditions "HasStatus('STARCHILD_HYMN_<X>')"` greys a child | `IF(HasStatus)` branches in one spell | L1 |
+| P3 | Sing a Hymn as a bonus action only while Unsung | always a bonus action | L1 |
+| P4 | A heal reads the mark before its own `RemoveStatus` | the `_TECH` status carries the bonus | L1 |
+| P5 | Afterglow +1 turn next to a marked ally | no +1 | L1 |
+| P6 | 10% of her max HP as a self-cost | a fixed `LevelMapValue` per level | L1 |
+| P7 | `STARCHILD_FIRST_HEAL_TECH` (1, `StartTurn`) lasts until her next turn | Osiris clears it on `TurnStarted` | L7 |
+| P8 | Lantern off in combat | `IF(not InCombat())` in the boosts | L2 |
+| P9 | A reaction on a status landing on an ally | Osiris `UseSpell` on the mark | L2 |
+| P10 | `context.Source` in a status boost condition is the carrier | `context.Target` | L6 |
+| P11 | Sun Dog moves the mark on death | Osiris on `Died` | L6 |
+| P12 | Undying Hope at 1 HP, then a mark | apply the mark in the Downed status's functors | L3 |
+| P13 | `UseSpell` from Osiris casts a hidden cost-free heal | the card heals once on cast, no second turn | L3 |
+
+## Tests
+
+`61.02/Starchild/QA_ARC-0025.md`, level by level (OR-5), with each probe at the level it lands.
+
+---
+
+## Appendix — stage 0 sizes (approved 2026-10-17, SC33–SC36)
+
+The tables below are the history of the balance rounds; **`25` holds the current values** (SC37–SC44 moved the levels:
+Outpouring II 4, Light in the Dark 8, Rekindle 5, Halo and Guiding Light 6, Elpis' Jar 7, Tether and Stillness 9, Long
+Twilight and Flare 10 — Flare a level-5 card, 5d6 / 5d4 + mod, SC43 —, Dawnbringer 11).
+
+### R1 · the heal core (SC33)
 
 N = the slot level; mod = her spellcasting modifier.
 
 | Knob | Proposal | Average at slot 3, mod +4 |
 |---|---|---|
 | Lodestar Balm (Stars) | N × 1d10 + mod | 20.5 on the target |
-| Noonday Pour (Sun) | target N × 1d6 + mod; allies within ‹3› m N × 1d4; enemies next to the target 1d4 Fire (2d4 from level 7) | 14.5 + 7.5 per ally nearby |
+| Noonday Pour (Sun) | target N × 1d6 + mod; allies within 3 m N × 1d4; enemies next to the target 1d4 Fire (2d4 from level 7) | 14.5 + 7.5 per ally nearby |
 | Rising Tide (Moon) | now N × 1d4 + mod; then N × 1d4 at the start of each of the next 2 turns; attackers of the ally −3 m movement, 1 turn | 11.5 now + 15 later |
 | Dusk answer | + N × 1d4 | +7.5 |
 | Dawn answer (Nightfall) | + N × 1d8, and the Hymn's part doubled (Sun spill N × 2d4; Moon pulses N × 2d4) | +13.5 |
-| HP cost / minimum | 10% of her max HP unless Afterglow / not at ≤ 11% (unchanged) | — |
-| Afterglow | 2 turns (+1 next to a marked ally); regain mod HP at each turn end (unchanged: WIS mod today → spellcasting mod) | — |
+| HP cost / minimum | 10% of her max HP unless Afterglow / not at ≤ 11% | — |
+| Afterglow | 2 turns (+1 next to a marked ally); regain mod HP at each turn end | — |
 
-Value per cast (one ally nearby): Stars 9.8 · Sun 10.8 · Moon 10.8 points — within 10% (SC4). Stars has the largest
-single heal (20.5 vs 14.5 vs 11.5), Sun the largest total with allies close, Moon the largest total over time.
-Waiting check (B3), level 5: an ally at 40% of ~44 HP has ~18 HP; one enemy round on them is ~16 (`22.06`: 2A) — about
-an even chance of being Downed; the payoff of waiting for Dawn over Dusk is +6 HP. Waiting stays a gamble, not the
-default.
+### R2 · the Awakening and the conditions (SC34)
 
-**Finding for the Owner:** with one ally nearby the Sun's total (22) passes the Stars' single heal (20.5); with two it
-is 29.5. The SC6 brake as written ("the Sun total over several allies must not beat the Stars on one ally") would force
-the Sun's heals down to ~1d4 per level and break SC4.
+Goals 3 / 5 / 8 · Dazzled −1d4, 1 turn · half movement 2 turns · Burning 2 turns · the ally's window 2 turns · +1 turn at
+level 12 · The Great Star 2 turns, one marked ally (lowest HP) per turn with Lodestar Balm at her highest slot · Undying
+Hope once per fight, 1 HP · first-heal gate 1 turn, `StartTurn`.
 
-### R2 · the Awakening and the conditions — approved 2026-10-17 (SC34)
-
-Reference fight `22.06` §1: T = 4 turns. Goals are cumulative (as today).
-
-| Knob | Proposal | Why |
-|---|---|---|
-| Goals (Dusk 1, Nightfall 2) | **3 / 5 / 8** (Tier I / II / III) | In a hard fight she answers about one mark a turn, plus Hesperus on enemy turns; Elpis' Jar (7) answers several at once — Tier I by turn 2, II by turn 3, III by turn 4. Same steps as the Kingmaker's Crossings (3/5/8). Easy fights don't awaken, by design (SC17) |
-| Tier II Dazzled (Stars) | −1d4 to attack rolls, **1 turn** | −2.5 on the d20 ≈ 12.5% fewer hits on one enemy turn (2A) ≈ **3** points |
-| Tier II half movement (Moon) | **2 turns** | weaker per turn than Dazzled; two turns ≈ **3.5** |
-| Tier II Burning (Sun) | vanilla Burning (1d4 Fire a turn), **2 turns** | ≈ 5 damage, less vs fire resistance ≈ **4** |
-| The ally's window | the condition rides the ally's next hit within **2 turns** (as Moonlit / Sunlit did) | |
-| Growth (DM-B6) | at level 12 each condition lasts **+1 turn** | the late game keeps the bonus alive |
-| The Great Star (Aspect card) | **2 turns**; at the start of each of her turns it answers **one** marked ally (the lowest HP) with Lodestar Balm at her highest slot level, no slot spent; counts for the Awakening | answers over time, unlike the jar; level 5 ≈ 2 × 20.5 HP ≈ 20 points; level 12 ≈ 2 × 38 HP ≈ 36 points (≈ 3A) for a once-per-combat 0-Thread card |
-| Undying Hope | once per fight, 1 HP, Nightfall | (rule) |
-| First-heal gate | 1 turn, `TickType StartTurn` | (rule) |
-
-### R3 · the cards — approved 2026-10-17 (SC35)
-
-N = slot level, mod = spellcasting modifier. "Answer" = the Dusk / Dawn bonus of R1 (+N×1d4 / +N×1d8) unless the
-row says otherwise. Durations kept at or below the reference fight (T = 4, DM-B6).
+### R3 · the cards (SC35)
 
 | Card | Base | Stars | Sun | Moon |
 |---|---|---|---|---|
-| **Comet** (L1) | spell attack **N×1d8** Radiant (was 1d6); −30% speed 1 turn; Afterglow 2 turns (+1 next to a marked ally) | Shooting Star: **+1d8** | Sunspark: **N×1d4** Radiant to enemies within 2 m | Crescent Dart: half movement **2 turns** |
-| **Hesperus** (L1 card-passive) | **2 reaction charges** per play; the reaction heal is **1d6 + mod** (2d6 from 5, 3d6 from 9) and answers the mark (no answer bonus — it is the quick, small answer) | Hesperus: **+1d6** | Last Ray: allies within 3 m **1d4** | Moonrise: the same heal, half now, half at the ally's next turn start |
-| **Cleansing Rain** (L2) | unmarked: **1** condition; marked: the whole list + **N×1d4 + mod** | Starwater: **N×1d8 + mod** | Sunshower: **1** condition off allies within 3 m | Moondew: the removed conditions can't return for **2 turns** |
-| **Rekindle** (L3) | revive at **10%** of max HP (slot 3), 15% / 20% / 24% at slots 4 / 5 / 6 — always below ¼, so in Nightfall | Nova: **+5%** (capped at 24%) | Phoenix Light: allies within 3 m **N×1d4** | New Moon: a tide **N×1d4** for 2 turns |
-| **Halo** (L2, bonus action) | **+3 AC** while in Dusk / Nightfall, **3 turns** | Starshield: **+4** | Corona: an attacker that hits is set Burning (2 turns) | Moon Ring: **5 turns** |
-| **Guiding Light** (L3, action) | mark **3 turns**; an ally in Dusk / Nightfall who hits it regains **1d6 + mod** per hit | Polaris: **2d6 + mod** | Sun Dog: jumps on death (keeps the turns left) | Moonpath: **5 turns**, the enemy −3 m |
-| **Elpis' Jar** (L4, ultimate) | every ally within 18 m: **N×1d4 + mod**, plus the answer bonus on each marked ally | Wishing Star: **+N×1d4** more on marked allies | Midsummer: radius **30 m**, unmarked heal **N×1d6 + mod** | Harvest Moon: every ally healed gets a tide **1d6** for 2 turns |
-| **Tether** (L4, action) | range **18 m**, pull **9 m**; a marked ally ends Stun / Restrained / Paralysed | Starline: **+2 AC** until their turn | Solar Wake: Burning **2 turns** on enemies next to the start | Undertow: half movement **2 turns** |
-| **Stillness** (L5) | as Equinox today (18 m, 6 m zone, 1 turn; Silence, then Restrained 1 turn) + Disadvantage on attacks at marked allies | Fixed Stars: **Disadvantage** on the Restrain save | High Noon: zone **9 m** | Midnight: Silence **+1 turn** |
-| **Long Twilight** (L5) | allies within **6 m**, **3 turns**: Dusk at **⅔** | Blue Hour: Nightfall at **⅓** | Golden Hour: **9 m** | Long Night: **4 turns** |
-| **Flare** (L6, 3 copies) | DEX save, **6d6** Fire (half on a save; was 8d6 + Stun), Burning 2 turns; marked allies in the area are answered with **6d4 + mod** | Supernova: **+3d6** on the centre target | Solar Flare: radius **5 m** | Moonburn: Burning **3 turns** and half movement 1 turn |
-| **Dawnbringer** (L6) | **3 turns**, no Concentration: a heal on Dusk answers as Nightfall | Daystar: Dawn **+N×1d4** | Sunrise: the Sun's spill **6 m** | Moonset: **4 turns** |
+| Comet | spell attack N×1d8 Radiant; −30% speed 1 turn; Afterglow 2 turns (+1 next to a marked ally) | +1d8 | N×1d4 Radiant within 2 m | half movement 2 turns |
+| Hesperus | 2 reaction charges; 1d6 + mod (2d6 from 5, 3d6 from 9); answers, no bonus | +1d6 | allies within 3 m 1d4 | half now, half at the ally's next turn |
+| Cleansing Rain | unmarked 1 condition; marked the whole list + N×1d4 + mod | N×1d8 + mod | 1 condition off allies within 3 m | can't return 2 turns |
+| Rekindle | 10% (slot 3), 15 / 20 / 24% at slots 4–6, in Nightfall | +5% (cap 24) | allies within 3 m N×1d4 | tide N×1d4, 2 turns |
+| Halo | +3 AC while marked, 3 turns | +4 | attacker Burning 2 turns | 5 turns |
+| Guiding Light | mark 3 turns; marked allies who hit it regain 1d6 + mod | 2d6 + mod | jumps on death | 5 turns, −3 m |
+| Elpis' Jar | allies within 18 m N×1d4 + mod + the answer | +N×1d4 on marked | 30 m, unmarked N×1d6 + mod | tide 1d6, 2 turns |
+| Tether | 18 m, pull 9 m; marked ally ends Stun / Restrained / Paralysed | +2 AC until their turn | Burning 2 turns next to the start | half movement 2 turns |
+| Stillness | 18 m, 6 m zone, 1 turn; Silence, then Restrained 1 turn; Disadvantage on attacks at marked allies | Disadvantage on the save | zone 9 m | Silence +1 turn |
+| Long Twilight | allies within 6 m, 3 turns: Dusk at ⅔ | Nightfall at ⅓ | 9 m | 4 turns |
+| Flare | see SC43 in `25` | +3d6 on the centre | radius 5 m | Burning 3 turns, half movement 1 turn |
+| Dawnbringer | 3 turns: Dusk answered as Nightfall | Dawn +N×1d4 | Sun spill 6 m | 4 turns |
 
-Checks. **Elpis' Jar** at level 7 (slot 4, mod +4), four allies — one Nightfall, one Dusk, two unmarked: 32 + 24 + 14 +
-14 = 84 HP ≈ 40 points ≈ 5A once per combat: the strongest single turn of the kit, as an ultimate should be.
-**Flare** 6d6 (21) on ~3 targets with Burning ≈ vanilla Fireball at slot 3 — below the band at slot 6, on purpose
-(a healer; SC26). **Halo**: +3 AC on an ally being focused for 3 turns ≈ 0.7A — weak by the `22.06` formula, but a
-level-2 bonus action with no Concentration; watch. **Rekindle**: a revive ≈ 3A (`22.06` §7) plus the Dawn it sets up.
+### R4 · the last sizes (SC36)
 
-### R4 · the last sizes — approved 2026-10-17 (SC36)
-
-| Knob | Proposal | Why |
-|---|---|---|
-| Lantern skill bonus | **+1** to its two skills, for her and allies within 6 m | below Weaver Hand: Guide (+1d4 ≈ 2.5 on one check of one target, Concentration) — broader, smaller |
-| Light in the Dark (level 10) | the heals she gives are **+ spellcasting modifier** while she is in Dusk / Nightfall; **not added to a Dawn** | cap ≤ Dawn (SC12): at slot 5, Dusk +12.5 + 5 = 17.5 < Dawn +22.5 |
-
-## Stage 1 — probes P1–P6 (`[fechado] ARC-0025`) — prepared 2026-10-17
-
-**Files:** `_wip/Starchild/arc0025/00_probes.patch` (27 strings, 18 entries, all in the DEBUG sections; dry run clean)
-and `_wip/Starchild/arc0025/ARCANA_Probe_ARC0025.txt` (new goal, CRLF, ASCII: grants the 7 probe spells to every
-player on SavegameLoaded; P2's marks on HitpointsChanged). **Test:** `61.02/Starchild/QA_ARC-0025.md` (probes), ticket
-`QA_ARC-0025`.
-
-**Apply:** the chain of `SPEC_ARC-0020.md` steps 1–3, 6–7, 9–13 (no generator or sort: no card added) — `sync_data`,
-backup, `stats_add 00_probes.patch --apply`, `check_cards`, `stats_add --selftest`, copy the goal into
-`Story/RawFiles/Goals/`, counts, `sync_data`, commit + push; the Owner compiles the Story and plays `QA_ARC-0025`.
-
-**Cleanup (first task of stage 2):** `@remove` every `PROBE_ARC0025_*` status and `*_PROBE_*` spell, delete the goal,
-and a one-off `RemoveSpell` on SavegameLoaded for the 7 spells (AddSpell persists in the save).
+Lantern +1 to its two skills, her and allies within 6 m · Light in the Dark + spellcasting modifier while she is marked,
+not added to a Dawn.

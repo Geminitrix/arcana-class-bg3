@@ -96,3 +96,8 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   block in level order, card → variants → children, parents first, same order in `.txt` and `.stats`.
 - 2026-12-09 — Rulebook (Owner: "Sim, registre"; OR-58): **OR-61** Stats organized by subclass block and level, **OR-62**
   3.1 entries that leave are deleted until 4.0 ships (OR-10 points to it). SC46 now follows OR-61 / OR-62.
+- 2026-12-09 — Stage 4 (build kit): `SPEC_ARC-0025` rewritten on the Lionheart's layout (OR-5): feature 0 removes the
+  3.1 kit (93 entries, the goal rows, lists, progression, CardDB), features 1–19 in level order with anchors from the
+  vanilla Stats (read with Divine, 2026-12-09) and the mod, 13 probes inline with plan B, lists / progression / level map,
+  the PC deck. New ids beyond DESIGN §12.5 listed for the Owner's OK. DESIGN §12.2 / §12.3 corrected (cost on the
+  container; the level map in `LevelMapValues.lsx`). Next: `QA_ARC-0025` level by level.

@@ -398,7 +398,7 @@ The Kingmaker's pattern: each feature that needs Osiris has its own goal, named 
 
 | Effect | Pattern |
 |---|---|
-| Child locked by Hymn | `RequirementConditions` / conditions on `HasStatus('<HYMN>', context.Source)` — the Hemoplague container (cost on the children; CardDB maps child → parent); probe in `SPEC_ARC-0025` |
+| Child locked by Hymn | `RequirementConditions` / conditions on `HasStatus('<HYMN>', context.Source)` — the Hemoplague container (cost on the container, as Hemoplague and Pounce / Shelter; CardDB maps child → parent); `RequirementConditions` as the vanilla rage-only spells; probe in `SPEC_ARC-0025` |
 | One mark at a time | Dusk and Nightfall share one `StackId` |
 | Heal answers a mark | `IF(HasStatus('<DUSK/NIGHTFALL>'))` in the child's `SpellProperties` + `RemoveStatus` |
 | First-heal gate | a hidden status, `TickType StartTurn`, duration 1; the empowered branch requires its absence (SC19) |
@@ -412,7 +412,7 @@ The Kingmaker's pattern: each feature that needs Osiris has its own goal, named 
 ### 12.3 Generator
 
 Cards' upcast variants come from `gen_upcast_variants.pl` (containers handled: `ContainerSpells` /
-`SpellContainerID`). The `LevelMapValue(Starchild_GreatStar)` table is written once in `Data.txt`, from the R1 size.
+`SpellContainerID`). The `LevelMapValue(Starchild_GreatStar)` table is written once in `Levelmaps/LevelMapValues.lsx` (both copies), from the R1 size.
 
 ### 12.4 Master data (25)
 
