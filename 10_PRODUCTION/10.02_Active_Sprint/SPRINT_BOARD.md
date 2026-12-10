@@ -1,6 +1,6 @@
 # Sprint board — S01
 
-*Generated 2026-12-09 by `82_Automation/update_board.pl` — do not edit.*
+*Generated 2026-12-10 by `82_Automation/update_board.pl` — do not edit.*
 
 ## To Do (0)
 
@@ -8,8 +8,9 @@
 ## In Progress (0)
 
 
-## In Review (0)
+## In Review (1)
 
+- **ARC-0045** "Veilwalker: only her own spells burst her Seed (another Arcana's never do)"
 
 ## Spec Ready (0)
 

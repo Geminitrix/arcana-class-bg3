@@ -1,0 +1,172 @@
+diff -ruN a/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/SpellData/Projectile.stats b/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/SpellData/Projectile.stats
+--- a/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/SpellData/Projectile.stats	2026-12-10 16:25:14.329859700 -0300
++++ b/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/SpellData/Projectile.stats	2026-12-10 16:25:14.339761500 -0300
+@@ -651,7 +651,6 @@
+       <fields>
+         <field name="UUID" type="IdTableFieldDefinition" value="9a21d774-c597-4bcb-8e72-9d90cf817a7b" />
+         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_GaleDeflection" />
+-        <field name="TargetConditions" type="StringTableFieldDefinition" value="not HasPassive('ARCANA_IS_SPELL', context.Source)" />
+         <field name="SpellProperties" type="StringTableFieldDefinition" value="GROUND:DealDamage(1,Bludgeoning)" />
+         <field name="TargetFloor" type="StringTableFieldDefinition" value="-1" />
+         <field name="TargetRadius" type="StringTableFieldDefinition" value="18" />
+@@ -831,7 +830,7 @@
+         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier)/2,Bludgeoning,Magical)" />
+         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="2" />
+         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
+-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
++        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')" />
+         <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
+         <field name="Trajectories" type="StringTableFieldDefinition" value="a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514" />
+         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
+@@ -852,7 +851,7 @@
+         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier*2)/2,Bludgeoning,Magical)" />
+         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="2" />
+         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
+-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
++        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')" />
+         <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
+         <field name="Trajectories" type="StringTableFieldDefinition" value="a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514" />
+         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
+@@ -873,7 +872,7 @@
+         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier*3)/2,Bludgeoning,Magical)" />
+         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="2" />
+         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
+-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
++        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')" />
+         <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
+         <field name="Trajectories" type="StringTableFieldDefinition" value="a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514" />
+         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
+@@ -894,7 +893,7 @@
+         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier*4)/2,Bludgeoning,Magical)" />
+         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="2" />
+         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
+-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
++        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')" />
+         <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
+         <field name="Trajectories" type="StringTableFieldDefinition" value="a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514" />
+         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
+@@ -915,7 +914,7 @@
+         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier*5)/2,Bludgeoning,Magical)" />
+         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="2" />
+         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
+-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
++        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')" />
+         <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
+         <field name="Trajectories" type="StringTableFieldDefinition" value="a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514" />
+         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
+@@ -936,7 +935,7 @@
+         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier*6)/2,Bludgeoning,Magical)" />
+         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="2" />
+         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
+-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
++        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')" />
+         <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
+         <field name="Trajectories" type="StringTableFieldDefinition" value="a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514" />
+         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
+diff -ruN a/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/SpellData/Target.stats b/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/SpellData/Target.stats
+--- a/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/SpellData/Target.stats	2026-12-10 16:25:14.343291100 -0300
++++ b/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/SpellData/Target.stats	2026-12-10 16:25:14.376233400 -0300
+@@ -2845,7 +2845,7 @@
+         <field name="SpellProperties" type="StringTableFieldDefinition" value="TARGET:ApplyStatus(SPEAK_WITH_DEAD,100,0);" />
+         <field name="TargetRadius" type="StringTableFieldDefinition" value="9" />
+         <field name="Requirements" type="StringTableFieldDefinition" value="!Combat;" />
+-        <field name="TargetConditions" type="StringTableFieldDefinition" value="(not Tagged('CORPSE_SPOKEN') and not Tagged('BLOCK_SPEAK_WITH_DEAD') and ((FreshCorpse() and not Tagged('BEAST') and not Tagged('UNDEAD') and not Player()) or Tagged('ALLOW_SPEAK_WITH_DEAD')) and not HasStatus('SILENCED')) and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
++        <field name="TargetConditions" type="StringTableFieldDefinition" value="(not Tagged('CORPSE_SPOKEN') and not Tagged('BLOCK_SPEAK_WITH_DEAD') and ((FreshCorpse() and not Tagged('BEAST') and not Tagged('UNDEAD') and not Player()) or Tagged('ALLOW_SPEAK_WITH_DEAD')) and not HasStatus('SILENCED'))" />
+         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Necromancy_SpeakWithDead" />
+         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h202e0218g0ecbgdbc9g3a3cg066f57b5e6a5" version="1" />
+         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4c06a80egc3cfg1039geac5g4428834988db" version="1" />
+@@ -3764,7 +3764,7 @@
+         <field name="SpellRoll" type="StringTableFieldDefinition" value="not SavingThrow(Ability.Wisdom, SourceSpellDC())" />
+         <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(HasStatus('FEELING_AGGRESSIVENESS')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_AGGRESSIVENESS')):RemoveStatus(FEELING_AGGRESSIVENESS);IF(HasStatus('FEELING_ANXIETY')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_ANXIETY')):RemoveStatus(FEELING_ANXIETY);IF(HasStatus('FEELING_AWE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_AWE')):RemoveStatus(FEELING_AWE);IF(HasStatus('FEELING_CONTEMPT')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_CONTEMPT')):RemoveStatus(FEELING_CONTEMPT);IF(HasStatus('FEELING_CURIOSITY')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_CURIOSITY')):RemoveStatus(FEELING_CURIOSITY);IF(HasStatus('FEELING_CYNICISM')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_CYNICISM')):RemoveStatus(FEELING_CYNICISM);IF(HasStatus('FEELING_DELIGHT')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_DELIGHT')):RemoveStatus(FEELING_DELIGHT);IF(HasStatus('FEELING_DESPAIR')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_DESPAIR')):RemoveStatus(FEELING_DESPAIR);IF(HasStatus('FEELING_DISAPPROVAL')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_DISAPPROVAL')):RemoveStatus(FEELING_DISAPPROVAL);IF(HasStatus('FEELING_DOMINANCE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_DOMINANCE')):RemoveStatus(FEELING_DOMINANCE);IF(HasStatus('FEELING_ENVY')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_ENVY')):RemoveStatus(FEELING_ENVY);IF(HasStatus('FEELING_GUILT')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_GUILT')):RemoveStatus(FEELING_GUILT);IF(HasStatus('FEELING_HOPE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_HOPE')):RemoveStatus(FEELING_HOPE);IF(HasStatus('FEELING_LOVE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_LOVE')):RemoveStatus(FEELING_LOVE);IF(HasStatus('FEELING_MORBIDNESS')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_MORBIDNESS')):RemoveStatus(FEELING_MORBIDNESS);IF(HasStatus('FEELING_OPTIMISM')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_OPTIMISM')):RemoveStatus(FEELING_OPTIMISM);IF(HasStatus('FEELING_OUTRAGE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_OUTRAGE')):RemoveStatus(FEELING_OUTRAGE);IF(HasStatus('FEELING_PESSIMISM')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_PESSIMISM')):RemoveStatus(FEELING_PESSIMISM);IF(HasStatus('FEELING_PRIDE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_PRIDE')):RemoveStatus(FEELING_PRIDE);IF(HasStatus('FEELING_REMORSE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_REMORSE')):RemoveStatus(FEELING_REMORSE);IF(HasStatus('FEELING_SENTIMENTALITY')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_SENTIMENTALITY')):RemoveStatus(FEELING_SENTIMENTALITY);IF(HasStatus('FEELING_SHAME')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_SHAME')):RemoveStatus(FEELING_SHAME);IF(HasStatus('FEELING_SUBMISSION')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_SUBMISSION')):RemoveStatus(FEELING_SUBMISSION);IF(HasStatus('FEELING_UNBELIEF')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_UNBELIEF')):RemoveStatus(FEELING_UNBELIEF);IF(not HasStatus('ASPECT_AWAKENED_TEMPERANCE_III', context.Source)):ApplyStatus(IRRESISTIBLE_DANCE,100,1);IF(HasStatus('ASPECT_AWAKENED_TEMPERANCE_III', context.Source)):ApplyStatus(IRRESISTIBLE_DANCE,100,2);ApplyStatus(HEARTSONG_FATIGUE_TECH,100,0);ApplyStatus(SELF,HEARTSONG_OVERLOAD_SPENT_TECH,100,0)" />
+         <field name="SpellFail" type="StringTableFieldDefinition" value="IF(HasStatus('FEELING_AGGRESSIVENESS')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_AGGRESSIVENESS')):RemoveStatus(FEELING_AGGRESSIVENESS);IF(HasStatus('FEELING_ANXIETY')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_ANXIETY')):RemoveStatus(FEELING_ANXIETY);IF(HasStatus('FEELING_AWE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_AWE')):RemoveStatus(FEELING_AWE);IF(HasStatus('FEELING_CONTEMPT')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_CONTEMPT')):RemoveStatus(FEELING_CONTEMPT);IF(HasStatus('FEELING_CURIOSITY')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_CURIOSITY')):RemoveStatus(FEELING_CURIOSITY);IF(HasStatus('FEELING_CYNICISM')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_CYNICISM')):RemoveStatus(FEELING_CYNICISM);IF(HasStatus('FEELING_DELIGHT')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_DELIGHT')):RemoveStatus(FEELING_DELIGHT);IF(HasStatus('FEELING_DESPAIR')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_DESPAIR')):RemoveStatus(FEELING_DESPAIR);IF(HasStatus('FEELING_DISAPPROVAL')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_DISAPPROVAL')):RemoveStatus(FEELING_DISAPPROVAL);IF(HasStatus('FEELING_DOMINANCE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_DOMINANCE')):RemoveStatus(FEELING_DOMINANCE);IF(HasStatus('FEELING_ENVY')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_ENVY')):RemoveStatus(FEELING_ENVY);IF(HasStatus('FEELING_GUILT')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_GUILT')):RemoveStatus(FEELING_GUILT);IF(HasStatus('FEELING_HOPE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_HOPE')):RemoveStatus(FEELING_HOPE);IF(HasStatus('FEELING_LOVE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_LOVE')):RemoveStatus(FEELING_LOVE);IF(HasStatus('FEELING_MORBIDNESS')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_MORBIDNESS')):RemoveStatus(FEELING_MORBIDNESS);IF(HasStatus('FEELING_OPTIMISM')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_OPTIMISM')):RemoveStatus(FEELING_OPTIMISM);IF(HasStatus('FEELING_OUTRAGE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_OUTRAGE')):RemoveStatus(FEELING_OUTRAGE);IF(HasStatus('FEELING_PESSIMISM')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_PESSIMISM')):RemoveStatus(FEELING_PESSIMISM);IF(HasStatus('FEELING_PRIDE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_PRIDE')):RemoveStatus(FEELING_PRIDE);IF(HasStatus('FEELING_REMORSE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_REMORSE')):RemoveStatus(FEELING_REMORSE);IF(HasStatus('FEELING_SENTIMENTALITY')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_SENTIMENTALITY')):RemoveStatus(FEELING_SENTIMENTALITY);IF(HasStatus('FEELING_SHAME')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_SHAME')):RemoveStatus(FEELING_SHAME);IF(HasStatus('FEELING_SUBMISSION')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_SUBMISSION')):RemoveStatus(FEELING_SUBMISSION);IF(HasStatus('FEELING_UNBELIEF')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_UNBELIEF')):RemoveStatus(FEELING_UNBELIEF);ApplyStatus(HEARTSONG_FATIGUE_TECH,100,0);ApplyStatus(SELF,HEARTSONG_OVERLOAD_SPENT_TECH,100,0)" />
+-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Dead() and not Ally() and not Self() and not Tagged('CONSTRUCT') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
++        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Dead() and not Ally() and not Self() and not Tagged('CONSTRUCT')" />
+         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('HEARTSONG_OVERLOAD_FULL')" />
+         <field name="Icon" type="StringTableFieldDefinition" value="Spell_IntellectDevourer_SynapticDischarge" />
+         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf1822c5bg0a2eg2107gadc6g0cc7b38071af" version="1" />
+diff -ruN a/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Spell_Projectile.txt b/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Spell_Projectile.txt
+--- a/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Spell_Projectile.txt	2026-12-10 16:25:14.380557100 -0300
++++ b/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Spell_Projectile.txt	2026-12-10 16:25:14.387019700 -0300
+@@ -554,7 +554,6 @@
+ data "TargetRadius" "18"
+ data "SpellRoll" "Attack(AttackType.MeleeUnarmedAttack)"
+ data "SpellSuccess" "DealDamage(UnarmedDamage,Bludgeoning);"
+-data "TargetConditions" "not HasPassive('ARCANA_IS_SPELL', context.Source)"
+ data "ProjectileCount" "1"
+ data "Trajectories" "e5f96de3-7ad6-4478-b2a6-b942e15bb71c,ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142"
+ data "Icon" "Action_Monk_DeflectMissile"
+@@ -705,7 +704,7 @@
+ data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
+ data "SpellSuccess" "DealDamage(StrengthModifier,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"
+ data "SpellFail" "DealDamage((StrengthModifier)/2,Bludgeoning,Magical)"
+-data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
++data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')"
+ data "ProjectileCount" "1"
+ data "Trajectories" "a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514"
+ data "Icon" "Action_Shove"
+@@ -724,7 +723,7 @@
+ data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
+ data "SpellSuccess" "DealDamage(StrengthModifier*2,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"
+ data "SpellFail" "DealDamage((StrengthModifier*2)/2,Bludgeoning,Magical)"
+-data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
++data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')"
+ data "ProjectileCount" "1"
+ data "Trajectories" "a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514"
+ data "Icon" "Action_Shove"
+@@ -743,7 +742,7 @@
+ data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
+ data "SpellSuccess" "DealDamage(StrengthModifier*3,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"
+ data "SpellFail" "DealDamage((StrengthModifier*3)/2,Bludgeoning,Magical)"
+-data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
++data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')"
+ data "ProjectileCount" "1"
+ data "Trajectories" "a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514"
+ data "Icon" "Action_Shove"
+@@ -762,7 +761,7 @@
+ data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
+ data "SpellSuccess" "DealDamage(StrengthModifier*4,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"
+ data "SpellFail" "DealDamage((StrengthModifier*4)/2,Bludgeoning,Magical)"
+-data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
++data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')"
+ data "ProjectileCount" "1"
+ data "Trajectories" "a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514"
+ data "Icon" "Action_Shove"
+@@ -781,7 +780,7 @@
+ data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
+ data "SpellSuccess" "DealDamage(StrengthModifier*5,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"
+ data "SpellFail" "DealDamage((StrengthModifier*5)/2,Bludgeoning,Magical)"
+-data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
++data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')"
+ data "ProjectileCount" "1"
+ data "Trajectories" "a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514"
+ data "Icon" "Action_Shove"
+@@ -800,7 +799,7 @@
+ data "SpellRoll" "not SavingThrow(Ability.Strength, SourceSpellDC())"
+ data "SpellSuccess" "DealDamage(StrengthModifier*6,Bludgeoning,Magical);ApplyStatus(PRONE,100,1)"
+ data "SpellFail" "DealDamage((StrengthModifier*6)/2,Bludgeoning,Magical)"
+-data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
++data "TargetConditions" "Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')"
+ data "ProjectileCount" "1"
+ data "Trajectories" "a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514"
+ data "Icon" "Action_Shove"
+diff -ruN a/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Spell_Target.txt b/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Spell_Target.txt
+--- a/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Spell_Target.txt	2026-12-10 16:25:14.389033500 -0300
++++ b/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Spell_Target.txt	2026-12-10 16:25:14.404744200 -0300
+@@ -2495,7 +2495,7 @@
+ data "SpellProperties" "TARGET:ApplyStatus(SPEAK_WITH_DEAD,100,0);"
+ data "TargetRadius" "9"
+ data "Requirements" "!Combat;"
+-data "TargetConditions" "(not Tagged('CORPSE_SPOKEN') and not Tagged('BLOCK_SPEAK_WITH_DEAD') and ((FreshCorpse() and not Tagged('BEAST') and not Tagged('UNDEAD') and not Player()) or Tagged('ALLOW_SPEAK_WITH_DEAD')) and not HasStatus('SILENCED')) and not HasPassive('ARCANA_IS_SPELL', context.Source)"
++data "TargetConditions" "(not Tagged('CORPSE_SPOKEN') and not Tagged('BLOCK_SPEAK_WITH_DEAD') and ((FreshCorpse() and not Tagged('BEAST') and not Tagged('UNDEAD') and not Player()) or Tagged('ALLOW_SPEAK_WITH_DEAD')) and not HasStatus('SILENCED'))"
+ data "Icon" "Spell_Necromancy_SpeakWithDead"
+ data "DisplayName" "h202e0218g0ecbgdbc9g3a3cg066f57b5e6a5;1"
+ data "Description" "h4c06a80egc3cfg1039geac5g4428834988db;1"
+@@ -3302,7 +3302,7 @@
+ data "SpellRoll" "not SavingThrow(Ability.Wisdom, SourceSpellDC())"
+ data "SpellSuccess" "IF(HasStatus('FEELING_AGGRESSIVENESS')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_AGGRESSIVENESS')):RemoveStatus(FEELING_AGGRESSIVENESS);IF(HasStatus('FEELING_ANXIETY')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_ANXIETY')):RemoveStatus(FEELING_ANXIETY);IF(HasStatus('FEELING_AWE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_AWE')):RemoveStatus(FEELING_AWE);IF(HasStatus('FEELING_CONTEMPT')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_CONTEMPT')):RemoveStatus(FEELING_CONTEMPT);IF(HasStatus('FEELING_CURIOSITY')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_CURIOSITY')):RemoveStatus(FEELING_CURIOSITY);IF(HasStatus('FEELING_CYNICISM')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_CYNICISM')):RemoveStatus(FEELING_CYNICISM);IF(HasStatus('FEELING_DELIGHT')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_DELIGHT')):RemoveStatus(FEELING_DELIGHT);IF(HasStatus('FEELING_DESPAIR')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_DESPAIR')):RemoveStatus(FEELING_DESPAIR);IF(HasStatus('FEELING_DISAPPROVAL')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_DISAPPROVAL')):RemoveStatus(FEELING_DISAPPROVAL);IF(HasStatus('FEELING_DOMINANCE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_DOMINANCE')):RemoveStatus(FEELING_DOMINANCE);IF(HasStatus('FEELING_ENVY')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_ENVY')):RemoveStatus(FEELING_ENVY);IF(HasStatus('FEELING_GUILT')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_GUILT')):RemoveStatus(FEELING_GUILT);IF(HasStatus('FEELING_HOPE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_HOPE')):RemoveStatus(FEELING_HOPE);IF(HasStatus('FEELING_LOVE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_LOVE')):RemoveStatus(FEELING_LOVE);IF(HasStatus('FEELING_MORBIDNESS')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_MORBIDNESS')):RemoveStatus(FEELING_MORBIDNESS);IF(HasStatus('FEELING_OPTIMISM')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_OPTIMISM')):RemoveStatus(FEELING_OPTIMISM);IF(HasStatus('FEELING_OUTRAGE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_OUTRAGE')):RemoveStatus(FEELING_OUTRAGE);IF(HasStatus('FEELING_PESSIMISM')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_PESSIMISM')):RemoveStatus(FEELING_PESSIMISM);IF(HasStatus('FEELING_PRIDE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_PRIDE')):RemoveStatus(FEELING_PRIDE);IF(HasStatus('FEELING_REMORSE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_REMORSE')):RemoveStatus(FEELING_REMORSE);IF(HasStatus('FEELING_SENTIMENTALITY')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_SENTIMENTALITY')):RemoveStatus(FEELING_SENTIMENTALITY);IF(HasStatus('FEELING_SHAME')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_SHAME')):RemoveStatus(FEELING_SHAME);IF(HasStatus('FEELING_SUBMISSION')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_SUBMISSION')):RemoveStatus(FEELING_SUBMISSION);IF(HasStatus('FEELING_UNBELIEF')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_UNBELIEF')):RemoveStatus(FEELING_UNBELIEF);IF(not HasStatus('ASPECT_AWAKENED_TEMPERANCE_III', context.Source)):ApplyStatus(IRRESISTIBLE_DANCE,100,1);IF(HasStatus('ASPECT_AWAKENED_TEMPERANCE_III', context.Source)):ApplyStatus(IRRESISTIBLE_DANCE,100,2);ApplyStatus(HEARTSONG_FATIGUE_TECH,100,0);ApplyStatus(SELF,HEARTSONG_OVERLOAD_SPENT_TECH,100,0)"
+ data "SpellFail" "IF(HasStatus('FEELING_AGGRESSIVENESS')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_AGGRESSIVENESS')):RemoveStatus(FEELING_AGGRESSIVENESS);IF(HasStatus('FEELING_ANXIETY')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_ANXIETY')):RemoveStatus(FEELING_ANXIETY);IF(HasStatus('FEELING_AWE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_AWE')):RemoveStatus(FEELING_AWE);IF(HasStatus('FEELING_CONTEMPT')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_CONTEMPT')):RemoveStatus(FEELING_CONTEMPT);IF(HasStatus('FEELING_CURIOSITY')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_CURIOSITY')):RemoveStatus(FEELING_CURIOSITY);IF(HasStatus('FEELING_CYNICISM')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_CYNICISM')):RemoveStatus(FEELING_CYNICISM);IF(HasStatus('FEELING_DELIGHT')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_DELIGHT')):RemoveStatus(FEELING_DELIGHT);IF(HasStatus('FEELING_DESPAIR')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_DESPAIR')):RemoveStatus(FEELING_DESPAIR);IF(HasStatus('FEELING_DISAPPROVAL')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_DISAPPROVAL')):RemoveStatus(FEELING_DISAPPROVAL);IF(HasStatus('FEELING_DOMINANCE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_DOMINANCE')):RemoveStatus(FEELING_DOMINANCE);IF(HasStatus('FEELING_ENVY')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_ENVY')):RemoveStatus(FEELING_ENVY);IF(HasStatus('FEELING_GUILT')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_GUILT')):RemoveStatus(FEELING_GUILT);IF(HasStatus('FEELING_HOPE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_HOPE')):RemoveStatus(FEELING_HOPE);IF(HasStatus('FEELING_LOVE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_LOVE')):RemoveStatus(FEELING_LOVE);IF(HasStatus('FEELING_MORBIDNESS')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_MORBIDNESS')):RemoveStatus(FEELING_MORBIDNESS);IF(HasStatus('FEELING_OPTIMISM')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_OPTIMISM')):RemoveStatus(FEELING_OPTIMISM);IF(HasStatus('FEELING_OUTRAGE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_OUTRAGE')):RemoveStatus(FEELING_OUTRAGE);IF(HasStatus('FEELING_PESSIMISM')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_PESSIMISM')):RemoveStatus(FEELING_PESSIMISM);IF(HasStatus('FEELING_PRIDE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_PRIDE')):RemoveStatus(FEELING_PRIDE);IF(HasStatus('FEELING_REMORSE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_REMORSE')):RemoveStatus(FEELING_REMORSE);IF(HasStatus('FEELING_SENTIMENTALITY')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_SENTIMENTALITY')):RemoveStatus(FEELING_SENTIMENTALITY);IF(HasStatus('FEELING_SHAME')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_SHAME')):RemoveStatus(FEELING_SHAME);IF(HasStatus('FEELING_SUBMISSION')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_SUBMISSION')):RemoveStatus(FEELING_SUBMISSION);IF(HasStatus('FEELING_UNBELIEF')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_UNBELIEF')):RemoveStatus(FEELING_UNBELIEF);ApplyStatus(HEARTSONG_FATIGUE_TECH,100,0);ApplyStatus(SELF,HEARTSONG_OVERLOAD_SPENT_TECH,100,0)"
+-data "TargetConditions" "Character() and not Dead() and not Ally() and not Self() and not Tagged('CONSTRUCT') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
++data "TargetConditions" "Character() and not Dead() and not Ally() and not Self() and not Tagged('CONSTRUCT')"
+ data "AmountOfTargets" "1"
+ data "Icon" "Spell_IntellectDevourer_SynapticDischarge"
+ data "DisplayName" "hf1822c5bg0a2eg2107gadc6g0cc7b38071af;1"

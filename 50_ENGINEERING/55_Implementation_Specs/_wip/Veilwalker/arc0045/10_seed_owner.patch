@@ -1,0 +1,71 @@
+diff -ruN a/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/StatusData/Status_BOOST.stats b/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/StatusData/Status_BOOST.stats
+--- a/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/StatusData/Status_BOOST.stats	2026-12-10 16:25:14.022517200 -0300
++++ b/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/StatusData/Status_BOOST.stats	2026-12-10 16:25:14.029294000 -0300
+@@ -396,7 +396,7 @@
+         <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
+         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnDamage;OnStatusApplied" enumeration_type_name="StatusEvent" version="1" />
+         <field name="ApplyEffect" type="GuidObjectTableFieldDefinition" value="54d3e1a2-7513-4f46-bb46-53dec4e83b8d" />
+-        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="(IsArcanaSpell() or HasAnyStatus({'BINDING_FALSEHOOD','BINDING_FALSEHOOD_3','BINDING_FALSEHOOD_4','BINDING_FALSEHOOD_5','BINDING_FALSEHOOD_6','TWICE_TOLD_BINDING_FALSEHOOD','TWICE_TOLD_BINDING_FALSEHOOD_3','TWICE_TOLD_BINDING_FALSEHOOD_4','TWICE_TOLD_BINDING_FALSEHOOD_5','TWICE_TOLD_BINDING_FALSEHOOD_6'})) and (HasStatus('SEED', context.Target, context.Source) or HasStatus('SEED', context.Target, GetSummoner(context.Source)))" />
++        <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="(IsArcanaSpell() or HasAnyStatus({'BINDING_FALSEHOOD','BINDING_FALSEHOOD_3','BINDING_FALSEHOOD_4','BINDING_FALSEHOOD_5','BINDING_FALSEHOOD_6','TWICE_TOLD_BINDING_FALSEHOOD','TWICE_TOLD_BINDING_FALSEHOOD_3','TWICE_TOLD_BINDING_FALSEHOOD_4','TWICE_TOLD_BINDING_FALSEHOOD_5','TWICE_TOLD_BINDING_FALSEHOOD_6'})) and IsSeedOwnerHit() and (HasStatus('SEED', context.Target, context.Source) or HasStatus('SEED', context.Target, GetSummoner(context.Source)))" />
+         <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="IF(RemoveCause(StatusRemoveCause.Condition)):ApplyStatus(SEED_BURST_TECH,100,0);IF(RemoveCause(StatusRemoveCause.Condition) and not IsKillingBlow()):DealDamage(Cause.LevelMapValue(Seed_BurstDamage),Psychic,Magical)" />
+       </fields>
+     </stat_object>
+diff -ruN a/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Scripts/thoth/helpers/ArcanaHelpers.khn b/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Scripts/thoth/helpers/ArcanaHelpers.khn
+--- a/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Scripts/thoth/helpers/ArcanaHelpers.khn	2026-12-10 16:25:14.034310300 -0300
++++ b/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Scripts/thoth/helpers/ArcanaHelpers.khn	2026-12-10 16:25:14.039308600 -0300
+@@ -29,11 +29,25 @@
+ -- Cards carry ARCANA_IS_CARD in their TargetConditions (see IsCardSpell); the others carry
+ -- ARCANA_IS_SPELL, the same way. Reading a marker instead of listing names keeps every upcast
+ -- variant in: SpellId() compares the exact name, so a list missed the "..._3" of every card.
+--- Used by the SEED mark (what detonates it) and by IsMirroredSelfSpell.
++-- Used by the SEED (what bursts it, with IsSeedOwnerHit) and by IsMirroredSelfSpell.
+ function IsArcanaSpell()
+     return HasStringInSpellConditions('ARCANA_IS_CARD') | HasStringInSpellConditions('ARCANA_IS_SPELL')
+ end
+ 
++-- ===== IsSeedOwnerHit =====
++-- What may burst a SEED (ARC-0045): damage from the Veilwalker whose Seed it is, or from one of her Doubles -- never
++-- another Arcana's (Owner, 2026-12-10). In a status's RemoveConditions context.Source is the status's source (the
++-- Veilwalker the Seed was laid for, ARCANA_Veilwalker_SeedOfDoubt), not whoever deals the damage: that one is
++-- context.HitDescription.InflicterObject. Built like the vanilla IsInflicterEqualToSource (CommonConditions.khn), which
++-- ENTROPIC_WARD's RemoveConditions uses for the same question. A Double is a summon, so GetSummoner names its owner.
++function IsSeedOwnerHit()
++    local inflicter = context.HitDescription.InflicterObject
++    if inflicter == context.Source then
++        return ConditionResult(true)
++    end
++    return ConditionResult(GetSummoner(inflicter) == context.Source)
++end
++
+ -- ===== IsArcanaAttackSpell =====
+ function IsArcanaAttackSpell()
+     return IsCardSpell() & HasStringInSpellRoll('Attack')
+diff -ruN a/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Story/RawFiles/Goals/ARCANA_Veilwalker_SeedOfDoubt.txt b/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Story/RawFiles/Goals/ARCANA_Veilwalker_SeedOfDoubt.txt
+--- a/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Story/RawFiles/Goals/ARCANA_Veilwalker_SeedOfDoubt.txt	2026-12-10 16:25:14.042409000 -0300
++++ b/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Story/RawFiles/Goals/ARCANA_Veilwalker_SeedOfDoubt.txt	2026-12-10 16:25:14.043920700 -0300
+@@ -7,9 +7,10 @@
+ KBSECTION
+ // Seed of Doubt (Veilwalker): lays her Seed (status SEED, a published id) in her name and turns its burst into one stack
+ // of Doubt.
+-// The mark only detonates on damage from whoever applied it or a summon of theirs (HasStatus('SEED',
+-// context.Target, context.Source) in its RemoveConditions). A Double marks in its owner's name, so the two can
+-// detonate each other's marks: the Veilwalker as the mark's source, the Double through GetSummoner.
++// The mark only detonates on damage from whoever it was laid for or a summon of theirs (IsSeedOwnerHit in its
++// RemoveConditions, ARC-0045: it compares the damage's inflicter with the status's source). A Double marks in its
++// owner's name, so the two can detonate each other's marks: the Veilwalker as the inflicter, the Double through
++// GetSummoner.
+ //
+ // DBs:
+ //   DB_ARCANA_SeedDoubtOwner(Foe, Owner)   the Veilwalker whose mark the foe carries (the latest one applied).
+diff -ruN a/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Status_BOOST.txt b/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Status_BOOST.txt
+--- a/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Status_BOOST.txt	2026-12-10 16:25:14.049028500 -0300
++++ b/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Status_BOOST.txt	2026-12-10 16:25:14.052967700 -0300
+@@ -323,7 +323,7 @@
+ data "Icon" "Spell_Necromancy_BestowCurse"
+ data "StackId" "SEED"
+ data "StackType" "Ignore"
+-data "RemoveConditions" "(IsArcanaSpell() or HasAnyStatus({'BINDING_FALSEHOOD','BINDING_FALSEHOOD_3','BINDING_FALSEHOOD_4','BINDING_FALSEHOOD_5','BINDING_FALSEHOOD_6','TWICE_TOLD_BINDING_FALSEHOOD','TWICE_TOLD_BINDING_FALSEHOOD_3','TWICE_TOLD_BINDING_FALSEHOOD_4','TWICE_TOLD_BINDING_FALSEHOOD_5','TWICE_TOLD_BINDING_FALSEHOOD_6'})) and (HasStatus('SEED', context.Target, context.Source) or HasStatus('SEED', context.Target, GetSummoner(context.Source)))"
++data "RemoveConditions" "(IsArcanaSpell() or HasAnyStatus({'BINDING_FALSEHOOD','BINDING_FALSEHOOD_3','BINDING_FALSEHOOD_4','BINDING_FALSEHOOD_5','BINDING_FALSEHOOD_6','TWICE_TOLD_BINDING_FALSEHOOD','TWICE_TOLD_BINDING_FALSEHOOD_3','TWICE_TOLD_BINDING_FALSEHOOD_4','TWICE_TOLD_BINDING_FALSEHOOD_5','TWICE_TOLD_BINDING_FALSEHOOD_6'})) and IsSeedOwnerHit() and (HasStatus('SEED', context.Target, context.Source) or HasStatus('SEED', context.Target, GetSummoner(context.Source)))"
+ data "RemoveEvents" "OnDamage;OnStatusApplied"
+ data "OnRemoveFunctors" "IF(RemoveCause(StatusRemoveCause.Condition)):ApplyStatus(SEED_BURST_TECH,100,0);IF(RemoveCause(StatusRemoveCause.Condition) and not IsKillingBlow()):DealDamage(Cause.LevelMapValue(Seed_BurstDamage),Psychic,Magical)"
+ data "ApplyEffect" "54d3e1a2-7513-4f46-bb46-53dec4e83b8d"
