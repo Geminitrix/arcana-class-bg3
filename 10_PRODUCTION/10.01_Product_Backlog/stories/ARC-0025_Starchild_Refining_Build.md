@@ -173,3 +173,6 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   `not HasPassive('ARCANA_IS_SPELL', context.Source)` so its damage detonates SIGIL. The patch file has it; the game
   copy gets it as a copy-paste block or under the next `[fechado]`. **The Owner compiles the Story** (a goal changed)
   and reloads stats.
+- 2026-12-10 — Feature 4 fix under `[fechado]`: the Sunburn's `TargetConditions` now carries
+  `not HasPassive('ARCANA_IS_SPELL', context.Source)` (both copies; backup `94_Safety_Backups/ARC-0025_2026-12-10_f4fix/`);
+  check_cards OK; selftest equal; sync_data.
