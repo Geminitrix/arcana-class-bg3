@@ -208,6 +208,50 @@
     </stat_object>
     <stat_object color="#FF000000" is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c23576b8-215a-02ae-4213-703707b0d456" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD INTERRUPTS" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="4527559b-1b7b-8f71-0d54-e70a540dd167" />
+        <field name="Name" type="NameTableFieldDefinition" value="Interrupt_Arcana_Inner_Reaction_Hesperus_Hesperus" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h1f2a7edfgb02ag2456g04feg0204c194c5f6" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hceff548dgd26cg3776g2332g590b2be1e0b2" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_StarryForm_Chalice" />
+        <field name="InterruptContext" type="EnumerationListTableFieldDefinition" value="OnStatusApplied" enumeration_type_name="InterruptContext" version="1" />
+        <field name="InterruptContextScope" type="EnumerationListTableFieldDefinition" value="Nearby" enumeration_type_name="InterruptContextScope" version="1" />
+        <field name="Container" type="StringTableFieldDefinition" value="YesNoDecision" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="IsAbleToReact(context.Observer) and (StatusId('STARCHILD_DUSK') or StatusId('STARCHILD_NIGHTFALL')) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not Dead(context.Target) and not DistanceToEntityGreaterThan(18, context.ObserverPosition, context.Target)" />
+        <field name="Properties" type="StringTableFieldDefinition" value="IF(HasStatus('STARCHILD_HESPERUS_SPENT',context.Observer)):RemoveStatus(OBSERVER_OBSERVER,STARCHILD_HESPERUS);IF(HasStatus('STARCHILD_HESPERUS',context.Observer)):ApplyStatus(OBSERVER_OBSERVER,STARCHILD_HESPERUS_SPENT,100,-1);UseSpell(OBSERVER_TARGET,Target_Arcana_Inner_Spell_Hesperus_Hesperus,true,true,true)" />
+        <field name="Cost" type="StringTableFieldDefinition" value="ReactionActionPoint:1;ArcanaReactHesperus:1" />
+        <field name="InterruptDefaultValue" type="EnumerationListTableFieldDefinition" value="Ask;Enabled" enumeration_type_name="InterruptDefaultValue" version="1" />
+        <field name="EnableCondition" type="StringTableFieldDefinition" value="HasActionResource('ArcanaReactHesperus', 1, 0, false, false, context.Source)" />
+        <field name="EnableContext" type="EnumerationListTableFieldDefinition" value="OnActionResourcesChanged;OnStatusApplied;OnStatusRemoved" enumeration_type_name="StatsFunctorContext" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="27e3e7e3-fb99-fc41-1b38-0a5970beb4b2" />
+        <field name="Name" type="NameTableFieldDefinition" value="Interrupt_Arcana_Inner_Reaction_Hesperus_LastRay" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="4527559b-1b7b-8f71-0d54-e70a540dd167" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0020af62g146eg33feg4c6fg427ec1ca5d97" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="ha0bf4f37gb8c4g17abgcd8fgf5193dee17e6" version="1" />
+        <field name="Properties" type="StringTableFieldDefinition" value="IF(HasStatus('STARCHILD_HESPERUS_SPENT',context.Observer)):RemoveStatus(OBSERVER_OBSERVER,STARCHILD_HESPERUS);IF(HasStatus('STARCHILD_HESPERUS',context.Observer)):ApplyStatus(OBSERVER_OBSERVER,STARCHILD_HESPERUS_SPENT,100,-1);UseSpell(OBSERVER_TARGET,Target_Arcana_Inner_Spell_Hesperus_LastRay,true,true,true)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5b2c0cf8-d9f0-e157-f3e2-90ab60e97003" />
+        <field name="Name" type="NameTableFieldDefinition" value="Interrupt_Arcana_Inner_Reaction_Hesperus_Moonrise" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="4527559b-1b7b-8f71-0d54-e70a540dd167" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h067b0151geba8g59c9g2d57gb31864055513" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h008e3951ge381g32e6g03ccg889e7d352ad4" version="1" />
+        <field name="Properties" type="StringTableFieldDefinition" value="IF(HasStatus('STARCHILD_HESPERUS_SPENT',context.Observer)):RemoveStatus(OBSERVER_OBSERVER,STARCHILD_HESPERUS);IF(HasStatus('STARCHILD_HESPERUS',context.Observer)):ApplyStatus(OBSERVER_OBSERVER,STARCHILD_HESPERUS_SPENT,100,-1);UseSpell(OBSERVER_TARGET,Target_Arcana_Inner_Spell_Hesperus_Moonrise,true,true,true)" />
+      </fields>
+    </stat_object>
+    <stat_object color="#FF000000" is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="bf1beeb5-702e-4612-a02d-7a54e22384b9" />
         <field name="Name" type="NameTableFieldDefinition" value="VANILLA MODIFICATIONS" />
       </fields>
@@ -229,5 +273,6 @@
         <field name="EnableCondition" type="StringTableFieldDefinition" value="not HasStatus('SG_Blinded') and not HasStatus('WINDSWEPT');" />
         <field name="EnableContext" type="EnumerationListTableFieldDefinition" value="OnStatusApplied;OnStatusRemoved" enumeration_type_name="StatsFunctorContext" version="1" />
       </fields>
-    </stat_object></stat_objects>
+    </stat_object>
+</stat_objects>
 </stats>

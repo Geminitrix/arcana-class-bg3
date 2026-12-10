@@ -1868,4 +1868,17 @@
   <content contentuid="hb9892537g90acg9b81g49ecg41501713492b" version="1">Has a +1 bonus to Perception and Investigation checks while near the Wayfinder's light.</content>
   <content contentuid="h46a0c937g99e9g739dgc0acg0b15f41f2b11" version="1">Has a +1 bonus to Insight and Persuasion checks while near the Noonlight.</content>
   <content contentuid="h7610114bg995cg46a0gf478g74b18b4f3b18" version="1">Has a +1 bonus to Deception and Sleight of Hand checks while near the Moonshadow.</content>
+  <content contentuid="h48cf8a22g233bg2df0g98aeg876bf950f200" version="1">Hesperus</content>
+  <content contentuid="hd27eccf3g3885gffaegf9e6g3b2ae4f8f018" version="1">Light the evening star. Until your next Long Rest or combat ends, when an ally falls into Dusk or Nightfall, you can use your reaction to heal them a little and answer it.</content>
+  <content contentuid="hdc44468bg1a11g3c50g523cgd5fe3b1b58f5" version="1">You can answer twice, and no more than once per round.</content>
+  <content contentuid="h1f2a7edfgb02ag2456g04feg0204c194c5f6" version="1">Hesperus</content>
+  <content contentuid="h3218def4g99a4g0aadg791eg44f3a78363a2" version="1">The heal is larger.</content>
+  <content contentuid="h0020af62g146eg33feg4c6fg427ec1ca5d97" version="1">Last Ray</content>
+  <content contentuid="ha8086536gc2e8g6faag462cgc277ed9e6092" version="1">Allies beside them are healed a little too.</content>
+  <content contentuid="h067b0151geba8g59c9g2d57gb31864055513" version="1">Moonrise</content>
+  <content contentuid="h9da887c6gb58ag0e92g4a36gfd4c9697242f" version="1">The heal comes as a tide.</content>
+  <content contentuid="heec7ceedg9e21gef11g6188g25f4dd122b7f" version="1">When an ally within [1] falls into &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt;, you can use your reaction to heal them and answer it.</content>
+  <content contentuid="hceff548dgd26cg3776g2332g590b2be1e0b2" version="1">Heal an ally who has just fallen into Dusk or Nightfall and answer it. The heal is larger.</content>
+  <content contentuid="ha0bf4f37gb8c4g17abgcd8fgf5193dee17e6" version="1">Heal an ally who has just fallen into Dusk or Nightfall and answer it. Allies beside them are healed a little too.</content>
+  <content contentuid="h008e3951ge381g32e6g03ccg889e7d352ad4" version="1">Heal an ally who has just fallen into Dusk or Nightfall and answer it. More healing comes at the start of their next turn.</content>
 </contentList>

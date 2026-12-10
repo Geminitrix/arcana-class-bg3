@@ -1609,6 +1609,35 @@
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="ab0a7f24-a47b-6e69-7eec-1a61e8f95e03" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HESPERUS" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h48cf8a22g233bg2df0g98aeg876bf950f200" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="heec7ceedg9e21gef11g6188g25f4dd122b7f" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(18)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_StarryForm_Chalice" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_HESPERUS" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="IF(HasStatus('STARCHILD_HYMN_STARS')):UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_Hesperus_Hesperus);IF(HasStatus('STARCHILD_HYMN_SUN')):UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_Hesperus_LastRay);IF(HasStatus('STARCHILD_HYMN_MOON')):UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_Hesperus_Moonrise);ActionResource(ArcanaReactHesperus,1,0)" />
+        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(STARCHILD_HESPERUS_SPENT)" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="RemoveOnLongRest;ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="f06c6035-b5d8-8cf1-f9cd-d7973a9c6795" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HESPERUS_SPENT" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_StarryForm_Chalice" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_HESPERUS_SPENT" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0ad2c4dd-f4a7-4b44-ae18-7dde502971e3" />

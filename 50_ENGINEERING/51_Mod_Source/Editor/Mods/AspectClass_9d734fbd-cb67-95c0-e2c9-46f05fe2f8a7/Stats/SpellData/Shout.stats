@@ -2151,6 +2151,227 @@
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_LANTERN_MOON,100,-1)" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="377e8b63-a223-402c-2d21-db49f1fdb694" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_Hesperus" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="1" />
+        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Evocation" enumeration_type_name="SpellSchool" version="1" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="RemoveStatus(SELF,STARCHILD_HESPERUS_SPENT);ApplyStatus(SELF,STARCHILD_HESPERUS,100,-1)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Self() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_STARS') and not HasStatus('STARCHILD_HESPERUS',context.Source)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_StarryForm_Chalice" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h1f2a7edfgb02ag2456g04feg0204c194c5f6" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3218def4g99a4g0aadg791eg44f3a78363a2" version="1" />
+        <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="hdc44468bg1a11g3c50g523cgd5fe3b1b58f5" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_HESPERUS,100,-1)" />
+        <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Healing_MassHealingWord_L1to3" />
+        <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Healing_MassHealingWord_L1to3" />
+        <field name="VocalComponentSound" type="StringTableFieldDefinition" value="Vocal_Component_HealingHPMass" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:1" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;7abe77ed-9c77-4eac-872c-5b8caed070b6,,;cb171bda-f065-4520-b470-e447f678ba1f,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;,,;,," />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Buff" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="88532675-7be6-4a54-b750-90e6a8f2c012" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="47f3994a-396b-40ac-a063-aa9ed71dc523" />
+        <field name="TargetEffect" type="GuidObjectTableFieldDefinition" value="3c7b783e-d2ee-4125-9f94-0d48d44fe3e8" />
+        <field name="Sheathing" type="EnumerationTableFieldDefinition" value="Sheathed" enumeration_type_name="SpellSheathing" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="9a02e1ba-052e-4d33-b3f7-6a752cbe1e3a" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_Hesperus_2" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="377e8b63-a223-402c-2d21-db49f1fdb694" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_2" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_Hesperus" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="2" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:2" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="89c886f7-e26a-4d0b-8448-1cbe12ac9ece" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_Hesperus_3" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="377e8b63-a223-402c-2d21-db49f1fdb694" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_3" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_Hesperus" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:3" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="6bca29c9-8e85-40bf-a54d-bf4fea6aa8ce" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_Hesperus_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="377e8b63-a223-402c-2d21-db49f1fdb694" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_Hesperus" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="48d234f0-b70c-4688-8936-2cb0abefadcf" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_Hesperus_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="377e8b63-a223-402c-2d21-db49f1fdb694" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_Hesperus" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b87a2698-5205-4e6f-afe9-7f6144e0dcb2" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_Hesperus_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="377e8b63-a223-402c-2d21-db49f1fdb694" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_Hesperus" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="81be679d-e58b-5377-7f88-5c591248dd95" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_LastRay" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="377e8b63-a223-402c-2d21-db49f1fdb694" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="1" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:1" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_SUN') and not HasStatus('STARCHILD_HESPERUS',context.Source)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0020af62g146eg33feg4c6fg427ec1ca5d97" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="ha8086536gc2e8g6faag462cgc277ed9e6092" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d281a056-ac6e-4656-a166-17faa66129a5" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_LastRay_2" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="81be679d-e58b-5377-7f88-5c591248dd95" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_2" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_LastRay" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="2" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:2" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="1b5100bf-8100-47e5-b15d-2ba3dee14fc0" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_LastRay_3" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="81be679d-e58b-5377-7f88-5c591248dd95" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_3" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_LastRay" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:3" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="9d2a69f7-d630-46ad-9fbd-bb74c81b99aa" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_LastRay_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="81be679d-e58b-5377-7f88-5c591248dd95" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_LastRay" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="32439861-46e1-4aa3-804d-fe78f7af8985" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_LastRay_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="81be679d-e58b-5377-7f88-5c591248dd95" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_LastRay" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="1a14679f-adb7-48da-9feb-481b0a8193ea" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_LastRay_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="81be679d-e58b-5377-7f88-5c591248dd95" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_LastRay" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="12992bd6-5966-2d85-783f-d630a3589e42" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_Moonrise" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="377e8b63-a223-402c-2d21-db49f1fdb694" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="1" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:1" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_MOON') and not HasStatus('STARCHILD_HESPERUS',context.Source)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h067b0151geba8g59c9g2d57gb31864055513" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h9da887c6gb58ag0e92g4a36gfd4c9697242f" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="4601b4f8-db55-4513-a1b2-e1958498a66b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_Moonrise_2" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="12992bd6-5966-2d85-783f-d630a3589e42" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_2" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_Moonrise" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="2" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:2" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="32d7ea10-5345-490b-8dc0-cd43893d17dc" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_Moonrise_3" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="12992bd6-5966-2d85-783f-d630a3589e42" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_3" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_Moonrise" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:3" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="9159b923-94b8-4cd8-a830-55579172ecf1" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_Moonrise_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="12992bd6-5966-2d85-783f-d630a3589e42" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_Moonrise" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7fc7eaff-de3e-47db-bca7-4febe547a35b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_Moonrise_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="12992bd6-5966-2d85-783f-d630a3589e42" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_Moonrise" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="07a89551-336f-4f42-aec4-3cd61233684b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Hesperus_Moonrise_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="12992bd6-5966-2d85-783f-d630a3589e42" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Hesperus_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_Hesperus_Moonrise" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="b37cc3de-777a-488f-b4a1-f9da4665ae08" />

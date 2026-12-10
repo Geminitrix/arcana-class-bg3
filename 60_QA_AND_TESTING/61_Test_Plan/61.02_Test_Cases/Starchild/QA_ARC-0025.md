@@ -208,28 +208,28 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L2.4 · Hesperus lights the evening star with 2 charges
 - **Rule:** SC35; SPEC §6 (P1)
 - **Steps:** In a fight, cast Hesperus (the child of the day).
-- **Expected:** the card casts (a `Shout` child of a container); *Hesperus* shows on her with 2 charges until combat ends.
+- **Expected:** the card casts (a `Shout` child of a container); *Hesperus* shows on her until combat ends (2 uses, no more than 1 a round; the count is the hidden `STARCHILD_HESPERUS_SPENT`, so no number shows). The card is greyed out while *Hesperus* is on. Cast out of combat, it stays until a fight ends or a long rest.
 - **Fails if:** the child can't be cast, or no status.
 - **Result:** —
 
 ### L2.5 · An ally falling into Dusk offers the reaction, and it answers the mark
 - **Rule:** SC35; SPEC §6 (P9)
 - **Steps:** With *Hesperus*, let an ally within 18 m fall below half on an enemy's turn; accept the reaction.
-- **Expected:** 1d6 + modifier on the ally; *Dusk* consumed; one charge left.
+- **Expected:** 1d6 + modifier on the ally; *Dusk* consumed; one charge left. The reaction is offered only when the mark lands, not when another status lands on an ally already marked; not when she herself is marked. **Check the modifier:** the heal is cast by `UseSpell` from the reaction; if it comes without the modifier, plan B is `IntelligenceModifier`. The reaction does not take her first heal of the turn (Starfall / Eclipse, L7).
 - **Fails if:** no reaction offered, or the mark stays.
 - **Result:** —
 
 ### L2.6 · After two answers Hesperus has no more charges
 - **Rule:** SC35; SPEC §6
-- **Steps:** Let a third ally fall into Dusk.
-- **Expected:** no reaction offered.
+- **Steps:** Two allies fall into Dusk in the same round, then a third in a later round, then a fourth.
+- **Expected:** one reaction in the first round (1 a round); the third fall is answered (second use) and *Hesperus* leaves her; the fourth gets no reaction. Casting the card again gives 2 new uses.
 - **Fails if:** a third reaction.
 - **Result:** —
 
 ### L2.7 · Hesperus, Last Ray and Moonrise
 - **Rule:** SC35; SPEC §6
 - **Steps:** One day each Hymn, trigger the reaction.
-- **Expected:** Hesperus 2d6 + modifier; Last Ray also heals allies within 3 m 1d4; Moonrise heals half now, half at the ally's next turn start.
+- **Expected:** Hesperus 2d6 + modifier; Last Ray also heals allies within 3 m 1d4; Moonrise heals 1d6 + modifier now and 1d4 at the ally's next turn start (a 1-turn tide, `STARCHILD_TIDE_1`; 2 / 3 from levels 5 / 9; Owner 2026-12-10), and a hit on the ally chills the attacker meanwhile. From level 5 / 9 the base is 2d6 / 3d6.
 - **Fails if:** a child does another's effect.
 - **Result:** —
 

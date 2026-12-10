@@ -90,6 +90,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | The Great Star's level-map table | `Starchild_GreatStar` (`Levelmaps/LevelMapValues.lsx`) | DESIGN §12.3 put it in `Data.txt`; the mod's tables live in `LevelMapValues.lsx` (`Heartsong_Die4`, `Catharsis_Damage`) |
 | Outpouring (§4), Owner 2026-12-09 | `Arcana_Passive_RisingTideChill` (hidden, `OnAttacked`, on every tide); `Projectile_Arcana_Inner_Spell_Outpouring_Sunburn` (the burn, 1.5 m); `STARCHILD_SPILL_TECH` (keeps the target out of its own spill; on her, marks a Dawn spill) | the chill needs an `OnAttacked` passive; a `Target` spell has one area radius; the vanilla Horde Breaker technical-status pattern |
 | Lantern (§5), Owner 2026-12-10 | `STARCHILD_LANTERN_STARS_ALLY`, `_SUN_ALLY`, `_MOON_ALLY` | the aura needs its own status for the allies (the same status would make every ally another lantern); the vanilla aura pattern |
+| Hesperus (§6), Owner 2026-12-10 | `Target_Arcana_Inner_Spell_Hesperus_Hesperus`, `_LastRay`, `_Moonrise` (the heals the reactions cast); `ArcanaReactHesperus` (resource, `Turn`); `STARCHILD_HESPERUS_SPENT` (hidden, the first use) | a reaction casts its effect through `UseSpell` (Compassion); the card-passive rule's resource; 2 uses a fight with 1 a round |
 
 ## Implementation order — feature by feature
 
@@ -101,7 +102,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 3 | Card · *Comet* — **done 2026-12-09** | 1 | 4 + 20 variants + 2 statuses + 1 Khonsu function | Stats + Khonsu |
 | 4 | Card · *Outpouring* (rank I) — **done 2026-12-09** | 1 | 4 + 20 variants + 14 statuses + 1 passive + 1 explosion | Stats |
 | 5 | *Lantern* — **done 2026-12-10** | 2 | 4 spells + 6 statuses + goal | Stats + Osiris |
-| 6 | Card · *Hesperus* | 2 | 4 + 20 variants + 3 interrupts + 1 status | Stats |
+| 6 | Card · *Hesperus* — **done 2026-12-10** | 2 | 4 + 20 variants + 3 heals + 3 interrupts + 2 statuses + 1 resource | Stats + LSX |
 | 7 | Card · *Cleansing Rain* | 3 | 4 + 16 variants + 1 status | Stats |
 | 8 | *Nightfall* — Outpouring rank II | 4 | 1 passive | Stats (the goal reads it) |
 | 9 | Card · *Rekindle* | 5 | 4 + 12 variants | Stats |
@@ -233,6 +234,8 @@ the list above; `check_cards` and the Story compile with 0 errors.
 | The card | applies `STARCHILD_HESPERUS` to SELF until long rest or combat end, 2 charges (the Gale Deflection charge pattern) | 2 charges | mod `Arcana_Passive_GaleDeflection` |
 | The reaction | interrupt on a mark being applied to an ally within 18 m (`InterruptContext "OnStatusApplied"`, 3× vanilla) — **P9** (plan B: Osiris casts the heal through `UseSpell` when the mark lands and spends a charge) | 1d6 + mod (2d6 / 3d6 at 5 / 9) | mod interrupts in `Interrupt.txt` |
 | The heal | answers the mark (§2) with no answer bonus; Hesperus +1d6; Last Ray allies within 3 m 1d4; Moonrise half now, half at their turn start | — | — |
+
+**Built 2026-12-10** (`_wip/Starchild/arc0025/60_hesperus.patch`; the resource in `ActionResourceDefinitions` `.lsx` + `.tbl`; 20 variants from `gen_upcast_variants.pl`, which change only the slot: upcasting does nothing, as Gale Deflection, Owner 2026-12-10). As built, on the Compassion card-passive rule: the card (container + Shout children, P1; bonus action + slot; greyed out while *Hesperus* is on) applies `STARCHILD_HESPERUS` (until a long rest, `RemoveEvents "OnCombatEnded"`, `RemoveOnLongRest`), whose `Boosts` unlock the reaction of the Hymn sung (`IF(HasStatus('STARCHILD_HYMN_<X>')):UnlockInterrupt(...)`, the Gale Deflection form) and give `ActionResource(ArcanaReactHesperus,1,0)`. **P9, plan A:** `Interrupt_Arcana_Inner_Reaction_Hesperus_<X>`, `InterruptContext "OnStatusApplied"`, `Nearby`, `(StatusId('STARCHILD_DUSK') or StatusId('STARCHILD_NIGHTFALL'))` on an ally within 18 m, not her; cost reaction + resource; `Properties`: on the second use `RemoveStatus` of *Hesperus* (its `OnRemoveFunctors` clear the counter), on the first `STARCHILD_HESPERUS_SPENT`, then `UseSpell(OBSERVER_TARGET,Target_Arcana_Inner_Spell_Hesperus_<X>,true,true,true)`; the card also clears the counter when cast. The heals: base 1d6 / 2d6 / 3d6 by Arcana level (`ClassLevelHigherOrEqualThan(5|9,'Arcana',context.Source)`) + `SpellCastingAbilityModifier` (QA: cast through `UseSpell`; plan B `IntelligenceModifier`); Hesperus one die more; Last Ray the Noonday Pour spill (`AreaRadius 3`, `STARCHILD_SPILL_TECH` keeps the target out, 1d4, answers nothing); Moonrise **(Owner 2026-12-10)** the base heal and `STARCHILD_TIDE_1|2|3` for 1 turn (pulse at the ally's next turn start, the tide's chill), not "half now, half later". Each answers the mark with the `_ANSWERED_<M>_TECH` + `RemoveStatus` pair and applies no `STARCHILD_FIRST_HEAL_TECH` (a reaction on the enemy's turn must not take her first heal). Status and reaction texts are drafts.
 
 ### 7 · Card · *Cleansing Rain* (level 3, Action, short-rest cooldown, Unique)
 

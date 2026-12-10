@@ -110,5 +110,14 @@
         <field name="IsHidden" type="BoolTableFieldDefinition" value="True" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="Name" type="NameTableFieldDefinition" value="ArcanaReactHesperus" />
+        <field name="UUID" type="IdTableFieldDefinition" value="f5069423-f2a7-4dab-b048-fa4e244b520f" />
+        <field name="NameFS" type="FixedStringTableFieldDefinition" value="ArcanaReactHesperus" />
+        <field name="ReplenishType" type="FixedStringTableFieldDefinition" value="Turn" />
+        <field name="IsHidden" type="BoolTableFieldDefinition" value="True" />
+      </fields>
+    </stat_object>
   </stat_objects>
 </stats>

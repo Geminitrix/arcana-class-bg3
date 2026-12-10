@@ -1,0 +1,225 @@
+# ARC-0025 feature 6 -- Hesperus (level 2, card-passive): the card, its three Shout children, STARCHILD_HESPERUS and
+# its counter, the three reactions and the three heals they cast (SPEC_ARC-0025 §6). The reaction resource
+# ArcanaReactHesperus goes in ActionResourceDefinitions (.lsx + .tbl), outside this patch.
+# Texts: 01_texts.md D6-D7 (Narrative gate passed, SC45); the card's ExtraDescription, the status, the reactions are
+# drafts for the English review.
+# Sizes: R3 (SC35) -- 2 reaction charges; 1d6 + mod (2d6 from level 5, 3d6 from 9); answers the mark, no answer bonus.
+# Hesperus +1d6; Last Ray allies within 3 m 1d4; Moonrise (Owner 2026-12-10) the base heal now and a 1-turn tide
+# STARCHILD_TIDE_N at the ally's next turn start (N = 1 / 2 / 3 with the dice).
+# Owner 2026-12-10: new ids Target_Arcana_Inner_Spell_Hesperus_Hesperus / _LastRay / _Moonrise, the resource
+# ArcanaReactHesperus, the counter STARCHILD_HESPERUS_SPENT; 2 uses a fight, 1 a round (the first use marks SPENT, the
+# second removes Hesperus); upcasting changes nothing (as Gale Deflection).
+# Anchors: Shout_Arcana_Drawn_Reaction_Compassion / COMPASSION_READY / Interrupt_Arcana_Inner_Reaction_Compassion (the
+# card-passive rule: the status unlocks the interrupt and gives a Turn resource, RemoveEvents OnCombatEnded,
+# RemoveOnLongRest; Cost ReactionActionPoint + resource; EnableCondition HasActionResource; UseSpell(OBSERVER_TARGET,
+# heal,true,true,true)); Arcana_Passive_GaleDeflection (IF(...):UnlockInterrupt in Boosts); Interrupt_Eyebeam_Wounding /
+# Interrupt_LOW_Cazador_BatSwarm (InterruptContext OnStatusApplied, Scope Nearby); StatusId('...') in an OnStatusApplied
+# condition (vanilla Passive / StatusDoesNotInvokeOnStatusApply); Target_Arcana_Util_Gen_SingAHymn (Target container,
+# Self(), Shout children); Target_HealingWord (heal presentation); the Noonday Pour spill (AreaRadius 3, TARGET:,
+# STARCHILD_SPILL_TECH keeps the target out); Lodestar Balm's answer functors.
+
+@loca SC_HESPERUS_NAME Hesperus
+@loca SC_HESPERUS_DESC Light the evening star. Until your next Long Rest or combat ends, when an ally falls into Dusk or Nightfall, you can use your reaction to heal them a little and answer it.
+@loca SC_HESPERUS_EXTRA You can answer twice, and no more than once per round.
+@loca SC_HESPERUS_STARS_NAME Hesperus
+@loca SC_HESPERUS_STARS_DESC The heal is larger.
+@loca SC_HESPERUS_SUN_NAME Last Ray
+@loca SC_HESPERUS_SUN_DESC Allies beside them are healed a little too.
+@loca SC_HESPERUS_MOON_NAME Moonrise
+@loca SC_HESPERUS_MOON_DESC The heal comes as a tide.
+@loca SC_HESPERUS_STATUS When an ally within [1] falls into <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> or <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag>, you can use your reaction to heal them and answer it.
+@loca SC_HESPERUS_REACT_STARS Heal an ally who has just fallen into Dusk or Nightfall and answer it. The heal is larger.
+@loca SC_HESPERUS_REACT_SUN Heal an ally who has just fallen into Dusk or Nightfall and answer it. Allies beside them are healed a little too.
+@loca SC_HESPERUS_REACT_MOON Heal an ally who has just fallen into Dusk or Nightfall and answer it. More healing comes at the start of their next turn.
+
+@file Spell_Target
+@section Target_STARCHILD SPELLS
+
+new entry "Target_Arcana_Drawn_Gen_Hesperus"
+type "SpellData"
+data "SpellType" "Target"
+data "Level" "1"
+data "SpellSchool" "Evocation"
+data "ContainerSpells" "Shout_Arcana_Created_Spell_Hesperus_Hesperus;Shout_Arcana_Created_Spell_Hesperus_LastRay;Shout_Arcana_Created_Spell_Hesperus_Moonrise"
+data "TargetRadius" "1.5"
+data "TargetConditions" "Self() and not HasPassive('ARCANA_IS_CARD', context.Source)"
+data "RequirementConditions" "not HasStatus('STARCHILD_HESPERUS',context.Source)"
+data "Icon" "Action_StarryForm_Chalice"
+data "DisplayName" "{{SC_HESPERUS_NAME}}"
+data "Description" "{{SC_HESPERUS_DESC}}"
+data "ExtraDescription" "{{SC_HESPERUS_EXTRA}}"
+data "CastSound" "Spell_Cast_Healing_MassHealingWord_L1to3"
+data "VocalComponentSound" "Vocal_Component_HealingHPMass"
+data "CastTextEvent" "Cast"
+data "UseCosts" "BonusActionPoint:1;SpellSlotsGroup:1:1:1"
+data "SpellAnimation" "414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;7abe77ed-9c77-4eac-872c-5b8caed070b6,,;cb171bda-f065-4520-b470-e447f678ba1f,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;,,;,,"
+data "VerbalIntent" "Buff"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "IsSpell;HasVerbalComponent;IsLinkedSpellContainer"
+data "HitAnimationType" "MagicalNonDamage"
+data "PrepareEffect" "88532675-7be6-4a54-b750-90e6a8f2c012"
+data "CastEffect" "47f3994a-396b-40ac-a063-aa9ed71dc523"
+data "Sheathing" "Sheathed"
+
+new entry "Target_Arcana_Inner_Spell_Hesperus_Hesperus"
+type "SpellData"
+data "SpellType" "Target"
+data "Level" "1"
+data "SpellSchool" "Evocation"
+data "SpellProperties" "IF(not ClassLevelHigherOrEqualThan(5,'Arcana',context.Source)):RegainHitPoints(2d6+SpellCastingAbilityModifier);IF(ClassLevelHigherOrEqualThan(5,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):RegainHitPoints(3d6+SpellCastingAbilityModifier);IF(ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):RegainHitPoints(4d6+SpellCastingAbilityModifier);IF(HasStatus('STARCHILD_NIGHTFALL')):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(HasStatus('STARCHILD_NIGHTFALL')):RemoveStatus(STARCHILD_NIGHTFALL);IF(HasStatus('STARCHILD_DUSK')):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(HasStatus('STARCHILD_DUSK')):RemoveStatus(STARCHILD_DUSK)"
+data "TargetRadius" "18"
+data "TargetConditions" "Character() and Ally() and not Dead()"
+data "Icon" "Action_StarryForm_Chalice"
+data "DisplayName" "{{SC_HESPERUS_STARS_NAME}}"
+data "Description" "{{SC_HESPERUS_REACT_STARS}}"
+data "TooltipDamageList" "RegainHitPoints(2d6+SpellCastingAbilityModifier)"
+data "CastSound" "Spell_Cast_Healing_HealingWord_L1to3"
+data "TargetSound" "Spell_Impact_Healing_HealingWord_L1to3"
+data "CastTextEvent" "Cast"
+data "SpellAnimation" "414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;2f893fad-98eb-47cf-a524-dd4efd42bc2a,,;ca3147a8-2cf6-45a8-ac9a-1ce0fc11305f,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;4156d364-d2c0-4a01-908c-3552f78f434d,,;6f0a29b6-0ae8-4ebf-a1e4-8069c4a6ad16,,"
+data "VerbalIntent" "Healing"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "IsSpell;HasVerbalComponent;RangeIgnoreVerticalThreshold"
+data "HitAnimationType" "MagicalNonDamage"
+data "PrepareEffect" "96a51ac8-2e7e-4718-bb62-dcfd18964a02"
+data "CastEffect" "7a73fa11-81e8-44bc-8653-a0d0ebbecf4b"
+data "TargetEffect" "70319a43-6342-4996-811d-dd50df8b3fa1"
+data "Sheathing" "Sheathed"
+
+new entry "Target_Arcana_Inner_Spell_Hesperus_LastRay"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Inner_Spell_Hesperus_Hesperus"
+data "SpellProperties" "TARGET:ApplyStatus(STARCHILD_SPILL_TECH,100,1);TARGET:IF(not ClassLevelHigherOrEqualThan(5,'Arcana',context.Source)):RegainHitPoints(1d6+SpellCastingAbilityModifier);TARGET:IF(ClassLevelHigherOrEqualThan(5,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):RegainHitPoints(2d6+SpellCastingAbilityModifier);TARGET:IF(ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):RegainHitPoints(3d6+SpellCastingAbilityModifier);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(1d4);TARGET:IF(HasStatus('STARCHILD_NIGHTFALL')):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);TARGET:IF(HasStatus('STARCHILD_NIGHTFALL')):RemoveStatus(STARCHILD_NIGHTFALL);TARGET:IF(HasStatus('STARCHILD_DUSK')):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);TARGET:IF(HasStatus('STARCHILD_DUSK')):RemoveStatus(STARCHILD_DUSK);TARGET:RemoveStatus(STARCHILD_SPILL_TECH)"
+data "AreaRadius" "3"
+data "DisplayName" "{{SC_HESPERUS_SUN_NAME}}"
+data "Description" "{{SC_HESPERUS_REACT_SUN}}"
+data "TooltipDamageList" "RegainHitPoints(1d6+SpellCastingAbilityModifier);RegainHitPoints(1d4)"
+
+new entry "Target_Arcana_Inner_Spell_Hesperus_Moonrise"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Inner_Spell_Hesperus_Hesperus"
+data "SpellProperties" "IF(not ClassLevelHigherOrEqualThan(5,'Arcana',context.Source)):RegainHitPoints(1d6+SpellCastingAbilityModifier);IF(ClassLevelHigherOrEqualThan(5,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):RegainHitPoints(2d6+SpellCastingAbilityModifier);IF(ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):RegainHitPoints(3d6+SpellCastingAbilityModifier);IF(not ClassLevelHigherOrEqualThan(5,'Arcana',context.Source)):ApplyStatus(STARCHILD_TIDE_1,100,1);IF(ClassLevelHigherOrEqualThan(5,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):ApplyStatus(STARCHILD_TIDE_2,100,1);IF(ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):ApplyStatus(STARCHILD_TIDE_3,100,1);IF(HasStatus('STARCHILD_NIGHTFALL')):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(HasStatus('STARCHILD_NIGHTFALL')):RemoveStatus(STARCHILD_NIGHTFALL);IF(HasStatus('STARCHILD_DUSK')):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(HasStatus('STARCHILD_DUSK')):RemoveStatus(STARCHILD_DUSK)"
+data "DisplayName" "{{SC_HESPERUS_MOON_NAME}}"
+data "Description" "{{SC_HESPERUS_REACT_MOON}}"
+data "TooltipDamageList" "RegainHitPoints(1d6+SpellCastingAbilityModifier)"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_TIDE_1,100,1)"
+
+@file Spell_Shout
+@section Shout_STARCHILD SPELLS
+
+new entry "Shout_Arcana_Created_Spell_Hesperus_Hesperus"
+type "SpellData"
+data "SpellType" "Shout"
+data "Level" "1"
+data "SpellSchool" "Evocation"
+data "SpellContainerID" "Target_Arcana_Drawn_Gen_Hesperus"
+data "ContainerSpells" ""
+data "SpellProperties" "RemoveStatus(SELF,STARCHILD_HESPERUS_SPENT);ApplyStatus(SELF,STARCHILD_HESPERUS,100,-1)"
+data "TargetConditions" "Self() and not HasPassive('ARCANA_IS_CARD', context.Source)"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_STARS') and not HasStatus('STARCHILD_HESPERUS',context.Source)"
+data "Icon" "Action_StarryForm_Chalice"
+data "DisplayName" "{{SC_HESPERUS_STARS_NAME}}"
+data "Description" "{{SC_HESPERUS_STARS_DESC}}"
+data "ExtraDescription" "{{SC_HESPERUS_EXTRA}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_HESPERUS,100,-1)"
+data "CastSound" "Spell_Cast_Healing_MassHealingWord_L1to3"
+data "TargetSound" "Spell_Impact_Healing_MassHealingWord_L1to3"
+data "VocalComponentSound" "Vocal_Component_HealingHPMass"
+data "CastTextEvent" "Cast"
+data "UseCosts" "BonusActionPoint:1;SpellSlotsGroup:1:1:1"
+data "SpellAnimation" "414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;7abe77ed-9c77-4eac-872c-5b8caed070b6,,;cb171bda-f065-4520-b470-e447f678ba1f,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;,,;,,"
+data "VerbalIntent" "Buff"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "IsSpell;HasVerbalComponent"
+data "HitAnimationType" "MagicalNonDamage"
+data "PrepareEffect" "88532675-7be6-4a54-b750-90e6a8f2c012"
+data "CastEffect" "47f3994a-396b-40ac-a063-aa9ed71dc523"
+data "TargetEffect" "3c7b783e-d2ee-4125-9f94-0d48d44fe3e8"
+data "Sheathing" "Sheathed"
+
+new entry "Shout_Arcana_Created_Spell_Hesperus_LastRay"
+type "SpellData"
+data "SpellType" "Shout"
+using "Shout_Arcana_Created_Spell_Hesperus_Hesperus"
+data "Level" "1"
+data "UseCosts" "BonusActionPoint:1;SpellSlotsGroup:1:1:1"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_SUN') and not HasStatus('STARCHILD_HESPERUS',context.Source)"
+data "DisplayName" "{{SC_HESPERUS_SUN_NAME}}"
+data "Description" "{{SC_HESPERUS_SUN_DESC}}"
+
+new entry "Shout_Arcana_Created_Spell_Hesperus_Moonrise"
+type "SpellData"
+data "SpellType" "Shout"
+using "Shout_Arcana_Created_Spell_Hesperus_Hesperus"
+data "Level" "1"
+data "UseCosts" "BonusActionPoint:1;SpellSlotsGroup:1:1:1"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_MOON') and not HasStatus('STARCHILD_HESPERUS',context.Source)"
+data "DisplayName" "{{SC_HESPERUS_MOON_NAME}}"
+data "Description" "{{SC_HESPERUS_MOON_DESC}}"
+
+@file Status_BOOST
+@section STARCHILD STATUS
+
+new entry "STARCHILD_HESPERUS"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_HESPERUS_NAME}}"
+data "Description" "{{SC_HESPERUS_STATUS}}"
+data "DescriptionParams" "Distance(18)"
+data "Icon" "Action_StarryForm_Chalice"
+data "StackId" "STARCHILD_HESPERUS"
+data "StackType" "Overwrite"
+data "Boosts" "IF(HasStatus('STARCHILD_HYMN_STARS')):UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_Hesperus_Hesperus);IF(HasStatus('STARCHILD_HYMN_SUN')):UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_Hesperus_LastRay);IF(HasStatus('STARCHILD_HYMN_MOON')):UnlockInterrupt(Interrupt_Arcana_Inner_Reaction_Hesperus_Moonrise);ActionResource(ArcanaReactHesperus,1,0)"
+data "OnRemoveFunctors" "RemoveStatus(STARCHILD_HESPERUS_SPENT)"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "RemoveOnLongRest;ForceOverhead"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "STARCHILD_HESPERUS_SPENT"
+type "StatusData"
+data "StatusType" "BOOST"
+data "Icon" "Action_StarryForm_Chalice"
+data "StackId" "STARCHILD_HESPERUS_SPENT"
+data "StackType" "Overwrite"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+@file Interrupt
+@section LIONHEART INTERRUPTS
+
+new entry "STARCHILD INTERRUPTS"
+type "InterruptData"
+
+@section STARCHILD INTERRUPTS
+
+new entry "Interrupt_Arcana_Inner_Reaction_Hesperus_Hesperus"
+type "InterruptData"
+data "DisplayName" "{{SC_HESPERUS_STARS_NAME}}"
+data "Description" "{{SC_HESPERUS_REACT_STARS}}"
+data "Icon" "Action_StarryForm_Chalice"
+data "InterruptContext" "OnStatusApplied"
+data "InterruptContextScope" "Nearby"
+data "Container" "YesNoDecision"
+data "Conditions" "IsAbleToReact(context.Observer) and (StatusId('STARCHILD_DUSK') or StatusId('STARCHILD_NIGHTFALL')) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not Dead(context.Target) and not DistanceToEntityGreaterThan(18, context.ObserverPosition, context.Target)"
+data "Properties" "IF(HasStatus('STARCHILD_HESPERUS_SPENT',context.Observer)):RemoveStatus(OBSERVER_OBSERVER,STARCHILD_HESPERUS);IF(HasStatus('STARCHILD_HESPERUS',context.Observer)):ApplyStatus(OBSERVER_OBSERVER,STARCHILD_HESPERUS_SPENT,100,-1);UseSpell(OBSERVER_TARGET,Target_Arcana_Inner_Spell_Hesperus_Hesperus,true,true,true)"
+data "Cost" "ReactionActionPoint:1;ArcanaReactHesperus:1"
+data "InterruptDefaultValue" "Ask;Enabled"
+data "EnableCondition" "HasActionResource('ArcanaReactHesperus', 1, 0, false, false, context.Source)"
+data "EnableContext" "OnActionResourcesChanged;OnStatusApplied;OnStatusRemoved"
+
+new entry "Interrupt_Arcana_Inner_Reaction_Hesperus_LastRay"
+type "InterruptData"
+using "Interrupt_Arcana_Inner_Reaction_Hesperus_Hesperus"
+data "DisplayName" "{{SC_HESPERUS_SUN_NAME}}"
+data "Description" "{{SC_HESPERUS_REACT_SUN}}"
+data "Properties" "IF(HasStatus('STARCHILD_HESPERUS_SPENT',context.Observer)):RemoveStatus(OBSERVER_OBSERVER,STARCHILD_HESPERUS);IF(HasStatus('STARCHILD_HESPERUS',context.Observer)):ApplyStatus(OBSERVER_OBSERVER,STARCHILD_HESPERUS_SPENT,100,-1);UseSpell(OBSERVER_TARGET,Target_Arcana_Inner_Spell_Hesperus_LastRay,true,true,true)"
+
+new entry "Interrupt_Arcana_Inner_Reaction_Hesperus_Moonrise"
+type "InterruptData"
+using "Interrupt_Arcana_Inner_Reaction_Hesperus_Hesperus"
+data "DisplayName" "{{SC_HESPERUS_MOON_NAME}}"
+data "Description" "{{SC_HESPERUS_REACT_MOON}}"
+data "Properties" "IF(HasStatus('STARCHILD_HESPERUS_SPENT',context.Observer)):RemoveStatus(OBSERVER_OBSERVER,STARCHILD_HESPERUS);IF(HasStatus('STARCHILD_HESPERUS',context.Observer)):ApplyStatus(OBSERVER_OBSERVER,STARCHILD_HESPERUS_SPENT,100,-1);UseSpell(OBSERVER_TARGET,Target_Arcana_Inner_Spell_Hesperus_Moonrise,true,true,true)"

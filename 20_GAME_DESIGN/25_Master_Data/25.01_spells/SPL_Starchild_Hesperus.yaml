@@ -1,23 +1,18 @@
 id: SPL_Starchild_Hesperus
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R3 sizes approved (SC35)"
+reviewed: "2026-12-10 ARC-0025 — built (feature 6): values moved from pending_build to the game; R3 sizes (SC35); Owner 2026-12-10: 2 uses a fight and 1 a round (STARCHILD_HESPERUS_SPENT), Moonrise = the base heal + a 1-turn tide, upcasting changes nothing"
 kind: spell
 subclass: Starchild
-ticket: ARC-0023
+ticket: ARC-0025
 design: "21.04/Starchild/DESIGN.md §5, §4.8"
 balance_report: "22.05/Starchild.md"
-game_ids: [Shout_Arcana_Drawn_Passive_LunarWisp, Arcana_Passive_LunarWisp]
+game_ids: [Shout_Arcana_Created_Spell_Hesperus_Hesperus, Shout_Arcana_Created_Spell_Hesperus_LastRay, Shout_Arcana_Created_Spell_Hesperus_Moonrise]
 values:
-  temp_hp:  { value: "Arcana level + 2 x Wisdom modifier", unit: temp_hp, note: "on each of her heals (Lunar Wisp today)" }
-  duration: { value: "until a long rest or combat ends", note: "card-passive, Unique, Unravel" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  name_next:       { value: "Hesperus (Hesperus · Last Ray · Moonrise)", note: "SC25, SC32" }
-  trigger_range:   { value: "18", unit: metres, note: "an ally falls into Dusk or Nightfall" }
-  reaction_heal:   { value: "1d6 + spellcasting modifier (2d6 from level 5, 3d6 from level 9); answers the mark, no answer bonus", unit: healing, note: "answers the mark; counts for the Awakening" }
-  reaction_charges: { value: "2", unit: count, note: "refilled by the card" }
-  stars_heal_next: { value: "+1d6", unit: healing }
-  sun_splash_heal: { value: "1d4", unit: healing, note: "Last Ray: allies within 3 m" }
-  moon_tide_turns: { value: "1 (half now, half at the ally's next turn start)", unit: turns, note: "Moonrise" }
-  retires:         { value: "temp_hp", note: "the temporary hit points leave" }
+  name:            { value: "Hesperus (Hesperus · Last Ray · Moonrise)", note: "SC25, SC32; card-passive, container Target_Arcana_Drawn_Gen_Hesperus; the card applies STARCHILD_HESPERUS (until a long rest or combat ends), which unlocks the reaction of the Hymn sung" }
+  cost:            { value: "bonus action + slot", note: "the card pattern of the SPEC; the reaction costs the reaction and ArcanaReactHesperus" }
+  trigger_range:   { value: 18, unit: metres, note: "an ally (not her) falls into Dusk or Nightfall: the reaction fires when the mark is applied (P9)" }
+  reaction_heal:   { value: "1d6 + spellcasting modifier (2d6 from level 5, 3d6 from level 9)", unit: healing, note: "answers the mark, no answer bonus; counts for the Awakening; not a first heal" }
+  reaction_charges: { value: 2, unit: count, note: "a fight, no more than 1 a round (ArcanaReactHesperus, Turn); the first marks STARCHILD_HESPERUS_SPENT, the second removes Hesperus" }
+  stars_heal_next: { value: "+1d6", unit: healing, note: "Hesperus" }
+  sun_splash_heal: { value: "1d4", unit: healing, note: "Last Ray: other allies within 3 m of the target; answers no mark" }
+  moon_tide:       { value: "STARCHILD_TIDE_N, 1 turn", unit: healing, note: "Moonrise: the base heal now and N x 1d4 at the ally's next turn start (N = the dice: 1 / 2 / 3), with the tide's chill (Owner 2026-12-10, replaces 'half now, half later')" }
+  upcast:          { value: "none", note: "the variants exist for the deck and change only the slot (as Gale Deflection, Owner 2026-12-10)" }

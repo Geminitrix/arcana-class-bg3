@@ -196,3 +196,17 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   is byte-identical to the backup; selftest 1338 equal; check_castable 4 OK; check_cards OK; check_osiris 43 goals
   0 errors; validate 0 errors, 6 warnings (as before); sync_data. No upcast variants (a cantrip). **The Owner compiles
   the Story** (a new goal) and reloads stats.
+- 2026-12-10 — Story compiled by the Owner after feature 5: 0 errors.
+- 2026-12-10 — Owner decisions for feature 6: new ids `Target_Arcana_Inner_Spell_Hesperus_Hesperus` / `_LastRay` /
+  `_Moonrise`, resource `ArcanaReactHesperus`, counter `STARCHILD_HESPERUS_SPENT`; 2 uses a fight, 1 a round; Moonrise =
+  the base heal + a 1-turn tide (`STARCHILD_TIDE_N`); upcasting changes nothing (as Gale Deflection).
+- 2026-12-10 — **Stage 5, feature 6 applied** (*Hesperus*). Backup `94_Safety_Backups/ARC-0025_2026-12-10_f6/`.
+  `60_hesperus.patch`: the card and its three Shout children, the three heals, `STARCHILD_HESPERUS` and
+  `STARCHILD_HESPERUS_SPENT`, the new `STARCHILD INTERRUPTS` block (before `VANILLA MODIFICATIONS`) with the three
+  reactions; 13 new English strings (status, reactions and the card's ExtraDescription are drafts). `ArcanaReactHesperus`
+  (`Turn`, hidden) in `ActionResourceDefinitions.lsx` + `.tbl`. 20 variants from `gen_upcast_variants.pl` (+20 rows in
+  `ARCANA_CardFamilies`, +3 for Lantern's children, as Sing a Hymn's; the Veilwalker extras removed again). Counts:
+  Spell_Target +9, Spell_Shout +18, Status_BOOST +2, Interrupt +4 on both sides, same order; outside the new entries
+  every file is byte-identical to the backup; selftest 1371 equal; check_castable 7 OK; check_cards OK; check_osiris
+  43 goals 0 errors; validate 0 errors, 6 warnings (as before); sync_data. **The Owner compiles the Story**
+  (`ARCANA_CardFamilies` changed) and reloads stats.
