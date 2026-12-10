@@ -4,43 +4,10 @@
   <content contentuid="h6b9b470bg80f2ga862g4fefgc1fa06fec406" version="2">Arcana</content>
   <content contentuid="h8bcf3e57gbc72gd8bbg1503g0762e93077a9" version="5">The Windborn</content>
   <content contentuid="h17e10ddcg8d37gee2bgee13g1b721edc0e1d" version="4">The Starchild</content>
-  <content contentuid="h9977b07fg8a24ge934g93a5gdf8f23333ac1" version="2">Astral Infusion</content>
-  <content contentuid="he9e90fb4g4e50g8850g39ceg8935a7a7e0cb" version="18">Transfuse a portion of your own life force through an astral bond. If you don't have &lt;LSTag Type="Status" Tooltip="REJUVENATION"&gt;Rejuvenation&lt;/LSTag&gt;, sacrifice 10% of your own maximum &lt;LSTag Tooltip="HitPoints"&gt;hit points&lt;/LSTag&gt; to heal an ally.</content>
-  <content contentuid="h894ce09fg4c14ga414g8e3cg9e8cc21aa41f" version="3">Starbreath</content>
-  <content contentuid="hc794a392g942age43cg6f1cg9906a442e207" version="12">Channel a spark of stellar power into a fallen ally. They return to life with &lt;LSTag Tooltip="HitPoints"&gt;[1]% of their maximum hit points&lt;/LSTag&gt;.</content>
-  <content contentuid="h5786ee66g8df9g2a6fg7b61g6008d5af6a3b" version="1">Starcall</content>
-  <content contentuid="hb7218eb2gc770g110ag4f3ege5159a7e07dd" version="16">Hurl a radiant star at a target. The target's &lt;LSTag Tooltip="MovementSpeed"&gt;movement speed&lt;/LSTag&gt; is reduced by 30% for 1 turn. You gain &lt;LSTag Type="Status" Tooltip="REJUVENATION"&gt;Rejuvenation&lt;/LSTag&gt;.</content>
-  <content contentuid="ha0b7512fgf0ffg48b6ga85bga6f41b12c1aa" version="1">Silenced</content>
-  <content contentuid="h63b86b59g8ecbgb058g92efg50feec44593a" version="4">You can't speak or cast spells with a verbal component, and are &lt;LSTag Tooltip="Immune"&gt;Immune&lt;/LSTag&gt; to [1].</content>
-  <content contentuid="h62ec9c14g48a6g04feg39c8g9688252a1204" version="1">Equinox Aura</content>
-  <content contentuid="habc64bdcgc349gfbfag904agf5a4000a950b" version="4">While it remains in the zone, the affected enemy is &lt;LSTag Type="Status" Tooltip="SILENCED"&gt;Silenced&lt;/LSTag&gt;.</content>
-  <content contentuid="hb1ed6bbagccfeg22b9g65e0g9dc9cf02dfd4" version="1">Equinox</content>
-  <content contentuid="ha503216age4dbg9da4gf79bg3f0254166340" version="13">Manifest a zone of celestial equilibrium. Enemies within the area are &lt;LSTag Type="Status" Tooltip="SILENCED"&gt;Silenced&lt;/LSTag&gt;. When the field dissipates after 1 turn, any enemies still inside become &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restrained&lt;/LSTag&gt;.</content>
-  <content contentuid="hc9c5b556g9949g4386gd81eg0a8a76b3d16b" version="1">Wish</content>
-  <content contentuid="h3a017519g8cd2g60e6g973ag5484edd5458a" version="7">Call upon the stars to heal yourself and nearby allies.</content>
-  <content contentuid="hf9d22151g4c43gde01g86efg3e8eb1ea8e06" version="1">Rejuvenation</content>
-  <content contentuid="hc5c06288g5d6fg29fcgd0a9gd4e42eef10a8" version="10">Your &lt;LSTag Tooltip="MovementSpeed"&gt;movement speed&lt;/LSTag&gt; is increased by 30%, and you regain [1] at the end of each turn.</content>
-  <content contentuid="h99b4e6fbgd121g2dadgcdbega0865d4f75af" version="2">Slowed</content>
-  <content contentuid="hf87bf80ag4c48g051bgf620g171b53c8f274" version="3">The affected entity's &lt;LSTag Tooltip="MovementSpeed"&gt;movement speed&lt;/LSTag&gt; is decreased by 30%.</content>
-  <content contentuid="hf8219083g6cb4gb9fdg03b0g4b24d8fd6ff5" version="3">Lunar Wisp</content>
-  <content contentuid="hcbf1a97cgc4bbg8eb9gc917gc68c2b0a693f" version="11">Infuse your healing with a protective lunar glow. When you heal an ally, they also gain &lt;LSTag Tooltip="TemporaryHitPoints"&gt;[1]&lt;/LSTag&gt;.</content>
-  <content contentuid="hb52a4413g4e2ag6094ga648gd1f61d96db59" version="3">Lunar Wisp</content>
-  <content contentuid="hb33ae590gae47gde31g9b6cg0ff23d30f1c2" version="4">Lunar Wisp</content>
-  <content contentuid="hc5c847f0gd0ecg3892geacega4f16f8e7f92" version="5">Gain &lt;LSTag Tooltip="TemporaryHitPoints"&gt;temporary hit points&lt;/LSTag&gt;.</content>
-  <content contentuid="h08f0e50eg29dfg347bg2b83ga4b1795dc6f0" version="5">Solar Purge</content>
-  <content contentuid="h62d04cf4gdae4g1ca7gf625g344125bf869c" version="11">Channel the purifying heat of the sun to purge negative effects and conditions including &lt;LSTag Type="Status" Tooltip="CHARMED"&gt;Charm&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="FEARED"&gt;Fear&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="FRIGHTENED"&gt;Fright&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="SLEEPING"&gt;Sleep&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="CONFUSION"&gt;Confusion&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="PETRIFIED"&gt;Petrification&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="PARALYZED"&gt;Paralysis&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="STUNNED"&gt;Stun&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burn&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="POISONED"&gt;Poison&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="CHILLED"&gt;Chill&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="FROZEN"&gt;Frozen&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="SHOCKED"&gt;Shock&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="BLEEDING"&gt;Bleeding&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="BLINDED"&gt;Blindness&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restraint&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="POLYMORPHED"&gt;Polymorph&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="DAZED"&gt;Daze&lt;/LSTag&gt;, Disease or Curse.</content>
   <content contentuid="hb81e98eega13fg6615g76c0g3efacc02c3f3" version="3">The Veilwalker</content>
-  <content contentuid="h27b8c57dgb514g9be6g886cged6de78bc4fc" version="1">Lucent Singularity</content>
-  <content contentuid="h23fb83d6ga7fcgba6eg4c4ag360bc335c7c8" version="10">Condense radiant light into a gravitational point that dispels magical darkness. The singularity's pull creates &lt;LSTag Type="Status" Tooltip="DIFFICULT_TERRAIN"&gt;Difficult Terrain&lt;/LSTag&gt;, while its brilliance encases enemies in &lt;LSTag Type="Status" Tooltip="FAERIE_FIRE"&gt;Faerie Fire&lt;/LSTag&gt;.</content>
-  <content contentuid="h099f8fcbgeff8gac06gca86g55cb21fa8d29" version="2">Singularity</content>
-  <content contentuid="h99445d09gd1cdg56c1gc003g8ab311b4904a" version="3">Shining with the light of a star. Dispels darkness in a [1] radius. Enemies within are revealed and caught in &lt;LSTag Type="Status" Tooltip="DIFFICULT_TERRAIN"&gt;Difficult Terrain&lt;/LSTag&gt;, and &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt; against them have &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
-  <content contentuid="hdf4c6ec8gf2e0g1821g8215g020deb935959" version="1">Solar Flare</content>
-  <content contentuid="he742e437gc26eg20d9g11f8g3162a96fa3d3" version="11">Call down a pillar of solar fire that may &lt;LSTag Type="Status" Tooltip="STUNNED"&gt;Stun&lt;/LSTag&gt; and &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burn&lt;/LSTag&gt; enemies in the area.</content>
   <content contentuid="h8fb2e85cg662ag5f4bg13d4g97fe5e00a44d" version="2">Lucent Singularity</content>
   <content contentuid="hbf042947g78d1g6378g53ceg7edae93506ed" version="2">Dispels darkness in a [1] radius.</content>
   <content contentuid="h1bf3b9ecg8389g9771g2d2dg6bbefab12c4c" version="2">A sphere of powerful light, bright as the sun.</content>
-  <content contentuid="h33176909g769eg05e5g9450g23c4ed9c7073" version="1">Final Spark</content>
-  <content contentuid="h6bbf7c26gd27cg4d5fg4e6dge1d4fd9d8928" version="10">Release a concentrated beam of pure radiant energy. All creatures caught in its path are &lt;LSTag Type="Status" Tooltip="FINAL_SPARK"&gt;Blinded&lt;/LSTag&gt; and encased in &lt;LSTag Type="Status" Tooltip="FAERIE_FIRE"&gt;Faerie Fire&lt;/LSTag&gt;.</content>
   <content contentuid="hba7df2c8gc7c1gedf4g6be8g6d60752f43fd" version="3">Friends</content>
   <content contentuid="h5d0c74dag8bfbgd0fege79bgbd32c751cb1a" version="5">Gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Charisma &lt;LSTag Tooltip="AbilityCheck"&gt;Checks&lt;/LSTag&gt; against a non-hostile creature.</content>
   <content contentuid="h9dd95e32gd1f4g9b57g9df7g7706c0b3938e" version="4">This spell can be cast while you are &lt;LSTag Type="Status" Tooltip="SILENCED"&gt;Silenced&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;At level 6, it doesn't require &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt;, the target won't know you've enchanted them and it doesn't change in higher difficulty modes.</content>
@@ -185,8 +152,6 @@
   <content contentuid="h200724afg96c5gcdcegbc15g5d898fa0a99e" version="4">The affected entity is bound by weakened ethereal chains that deal [1] twice and cause it to become &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restrained&lt;/LSTag&gt; at the end of its turn.</content>
   <content contentuid="h98433cefgd6dfg3e06g3791g33bdfcb25951" version="6">Recast &lt;LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Spell_BindingFalsehood"&gt;Binding Falsehood&lt;/LSTag&gt; on a creature. At the end of its turn, it becomes &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restrained&lt;/LSTag&gt;.</content>
   <content contentuid="ha88ea3afg2012g59e5g8455gb13b526c3109" version="2">Twice-Told: Withdraw</content>
-  <content contentuid="ha9ab263dg2d5ag59d8ge6ebg41fd212787aa" version="3">Stellar Grace</content>
-  <content contentuid="h9c380e04gfe24g4f57gbb0fg8e317ec95eae" version="3">Bind your companions' fates to the enduring light of the cosmos. Your allies will regain the maximum &lt;LSTag Tooltip="HitPoints"&gt;hit points&lt;/LSTag&gt; possible when healed. They also gain &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Wisdom &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; and Death Saving Throws.</content>
   <content contentuid="h8a752a2dg2e98gcdfdgb6b2g180b20a39076" version="5">Empty State</content>
   <content contentuid="h3b8e85c6gcf8ag4de0g5897gcfc8734a7cba" version="10">When a &lt;LSTag Type="Status" Tooltip="WINDSWEPT"&gt;Windswept&lt;/LSTag&gt; enemy hits you with an attack, you take only half damage. If they force you to make a Dexterity &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throw&lt;/LSTag&gt;, you take no damage on a successful save, and only half damage on a failed one.</content>
   <content contentuid="h6693458aga404g29cdg6025g75ddd2960218" version="1">You can &lt;LSTag Type="Spell" Tooltip="Target_HypnoticGaze_Maintain"&gt;Maintain&lt;/LSTag&gt; your Hypnotic Gaze each turn to extend its duration.</content>
@@ -273,37 +238,8 @@
   <content contentuid="h7858fb35g1643g3030g4ea1g1bde82728935" version="1">Weightless III</content>
   <content contentuid="h50317eb2gad44g2122gfc50gc9f7609c39aa" version="1">Weightless IV</content>
   <content contentuid="h6b87442cgc995ge003g1ccbg00a4be080962" version="1">Weightless V</content>
-  <content contentuid="hcb3c0979gdff9g160fgb5eegbd64bc413b80" version="2">Stellar Anchor</content>
-  <content contentuid="h38e9c179g6dddg1fd0g04cfg1c3f6df231aa" version="2">Your consciousness is anchored to the unchanging positions of the stars. You have &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; to maintain &lt;LSTag Tooltip="Concentration"&gt;Concentration&lt;/LSTag&gt; on a spell.</content>
-  <content contentuid="hc99b54acgaf93g4dc9g9c0dg5bf465ed59ed" version="1">Lunar Aegis</content>
-  <content contentuid="h29cfccefg84c4g5665gac96g39f0a25d1e55" version="4">Gain a +2 bonus to your &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt;.</content>
-  <content contentuid="h14c4d491g3813g9a20g0925gc51acaebc42b" version="1">Lunar Aegis</content>
-  <content contentuid="h8445f20fg0212g6d50g6358ga1717ad0fbde" version="1">Manifest a resilient lunar aura around an ally, increasing their &lt;LSTag Tooltip="ArmourClass"&gt;Armour Class&lt;/LSTag&gt; by 2.</content>
-  <content contentuid="h88149281g5bcdg485ag5226g7ed29bfeafd2" version="1">Star Radiance Aura</content>
-  <content contentuid="hd1a7ca51g35e4g4491g6095g49c39585fb92" version="2">Emitting a brilliant starlight aura. Your weapon attacks and those of nearby allies deal an additional [1].</content>
-  <content contentuid="hdaf9fcafg58f2gdd06g5533gf2d70d167bea" version="1">Star Radiance</content>
-  <content contentuid="hcb30e5aeg8dddgce8bg5a74g165ac8673c84" version="3">You are bathed in the Starchild's brilliant starlight aura. Your weapon attacks deal an additional [1].</content>
-  <content contentuid="h7603ad1dg50c4g41f3g3c46g5776a872aef4" version="1">Star Radiance</content>
-  <content contentuid="hcb12ce17g46eeg2e8bgdd40g7011751e3672" version="1">Emit a brilliant aura of starlight that empowers you and nearby allies. Your weapon attacks and those of your allies deal an additional [1].</content>
-  <content contentuid="h035b114dg0843g0528gfa1fg473507d22d44" version="1">Moon Gravity</content>
-  <content contentuid="h5822c1b0g5b87gec6bg2914gfb5c281653d8" version="1">Manipulate gravity to grant an ally total freedom of movement. Instantly remove &lt;LSTag Type="Status" Tooltip="STUNNED"&gt;Stun&lt;/LSTag&gt;. The target is unaffected by &lt;LSTag Type="Status" Tooltip="DIFFICULT_TERRAIN"&gt;Difficult Terrain&lt;/LSTag&gt; and cannot be magically &lt;LSTag Type="Status" Tooltip="PARALYZED"&gt;Paralysed&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restrained&lt;/LSTag&gt;.</content>
-  <content contentuid="h8d8836e2g9682ga824gb292g1fac60338fbc" version="1">Non-magical restraints can be escaped by spending [1] of movement.</content>
-  <content contentuid="h63ab1200g95f3g14dcgd0fagf6a77575101e" version="1">Moon Gravity</content>
-  <content contentuid="h2f5c886ag21c9g1111g4c50gb24dbbe4b619" version="3">Your &lt;LSTag Tooltip="MovementSpeed"&gt;movement speed&lt;/LSTag&gt; can't be reduced by &lt;LSTag Type="Status" Tooltip="DIFFICULT_TERRAIN"&gt;Difficult Terrain&lt;/LSTag&gt;, spells, or magical effects. Additionally, you can't be &lt;LSTag Type="Status" Tooltip="PARALYZED"&gt;Paralysed&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restrained&lt;/LSTag&gt;.</content>
-  <content contentuid="h258cb18bg6203gefdcg4a77gb1bc2cf69a88" version="1">Astral Fortitude</content>
-  <content contentuid="h4da8ddebgf92fgcc86g8f10g3016eec36a03" version="4">Your &lt;LSTag Tooltip="HitPoints"&gt;hit point maximum&lt;/LSTag&gt; is increased by the caster's Arcana level.</content>
-  <content contentuid="h2e8d2eaag1698g31b4g57d9g1a725571a841" version="1">Astral Fortitude</content>
-  <content contentuid="hdca4f038gd1fdg32a6g1364g118707c3d893" version="5">Bolster your allies within [1] with celestial energy to increase their &lt;LSTag Tooltip="HitPoints"&gt;hit point maximum&lt;/LSTag&gt; by an amount equal to your Arcana level.</content>
-  <content contentuid="he3844060gb03cg37c2g9b2agb69b0d7ca3e3" version="1">Stellar Grace</content>
-  <content contentuid="h2af540ceg3270g135dgfac9gb0872364a141" version="2">You have &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Wisdom &lt;LSTag Tooltip="SavingThrow"&gt;Saving Throws&lt;/LSTag&gt; and Death Saving Throws, and regain the maximum &lt;LSTag Tooltip="HitPoints"&gt;hit points&lt;/LSTag&gt; possible when healed.</content>
-  <content contentuid="h5296a561g6657gcebfg01c3gec467e5b2184" version="3">The affected entity has &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on &lt;LSTag Tooltip="AttackRoll"&gt;Attack Rolls&lt;/LSTag&gt;. Range of attacks and spells reduced to [1].&lt;br&gt;&lt;br&gt;Attack Rolls against Blinded creatures have &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt;.</content>
-  <content contentuid="hdbb31595g0281g9e7bg1712g83c20871fd72" version="1">Final Spark</content>
-  <content contentuid="h16b813eegcb5agd60bg8e29gae9496f7d05c" version="1">Can &lt;LSTag Type="Spell" Tooltip="Zone_Arcana_Created_Spell_FinalSpark_Recreate"&gt;Recast Final Spark&lt;/LSTag&gt;.</content>
   <content contentuid="h3e550559g7fedg8941g3cdfg7fde0c29c41b" version="1">Arcane Recovery</content>
   <content contentuid="h73964a1ag6fb8gf74cg4e8bg869c1c2ead5f" version="10">In the stillness, the Weave draws itself taut again. Regain 1 &lt;LStag Tooltip="ArcanaSpellSlot"&gt;Woven spell slot&lt;/LSTag&gt;.</content>
-  <content contentuid="h09199a5cgad67gfd29gefbeg8d703eeece16" version="5">Until the spell ends, you can &lt;LSTag Type="Spell" Tooltip="Zone_Arcana_Created_Spell_FinalSpark_Recreate"&gt;Recast Final Spark&lt;/LSTag&gt;.</content>
-  <content contentuid="hd726110ega7a4g12edgd5fcgd40ea4f34da9" version="1">Recast Final Spark</content>
-  <content contentuid="h5f437c8cgbae1g20dag761bg9934569dad1d" version="1">Release another concentrated beam of pure radiant energy. All creatures caught in its path are &lt;LSTag Type="Status" Tooltip="FINAL_SPARK"&gt;Blinded&lt;/LSTag&gt; and encased in &lt;LSTag Type="Status" Tooltip="FAERIE_FIRE"&gt;Faerie Fire&lt;/LSTag&gt;. If a creature is killed by this arcane power, all your ability cooldowns are reset.</content>
   <content contentuid="h75d3c039g8f97g2447gebeeg60b248ba98bf" version="3">Third Eye</content>
   <content contentuid="h82b6b111ge219gc8b0gafd1ge0f59813a411" version="5">Unveil secrets hidden within the gloom and the veil. You gain the ability to see normally in darkness, both magical and non-magical, to a distance of [1], and also the ability to see &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt; creatures and objects.</content>
   <content contentuid="hb219f10eg73cfg5fc6gad9egabed7b0400f0" version="5">Weave Knowledge: Supernatural</content>
@@ -432,7 +368,6 @@
   <content contentuid="h0bf84725gae98g47e3gaf1agc98d598233fb" version="1">Vulnerable to Necrotic</content>
   <content contentuid="h6e872746gde88g4642g586cg42196ec3c5e0" version="2">Arcane Cards</content>
   <content contentuid="hacc6b7bcga552g9088g1254g9c359074a2c4" version="3">Drawn from the primordial threads of the Weave, Arcane Cards carry a mystical echo that fuels your gifts, adapting their power to the Arcana's chosen path.</content>
-  <content contentuid="he2c1dcf5gd5ebgc59bgc26fg8baf4f7c70ea" version="2">Gain &lt;LSTag Tooltip="TemporaryHitPoints"&gt;temporary hit points&lt;/LSTag&gt;.</content>
   <content contentuid="hf756bce1g79bag5985ga624gb4cc6e843978" version="4">Mystra wove the Windborn from the first step of every journey, a thread that answers only to curiosity and the open road. They wear no armour and strike with open hands and moving air, carried from one foe to the next until the winds they gather break loose.</content>
   <content contentuid="hcf1e5160g3e20g0953g6e16gd8b38b0e15f7" version="4">Mystra wove the Veilwalker from the veil between what is and what seems, a thread that no one watching can follow. They scatter Doubles that splinter when struck, plant seeds of doubt until enemies can't trust their own eyes, and bind them with woven lies.</content>
   <content contentuid="h759e0860g058eg3b3cg9db9g676e24da5bbc" version="3">Mystra wove the Starchild from the light that remains after disaster, a thread of hope that never stops shining. They mend wounds that should have been fatal, shelter their allies beneath solar and lunar wards, and call the fallen back from the edge of death.</content>
@@ -848,7 +783,6 @@
   <content contentuid="hda8d6191gc26fg186fge7e6g6beda78d5af5" version="1">You gain two &lt;LSTag Tooltip="ArcanaSpellSlot"&gt;Arcana Spell Slots&lt;/LSTag&gt;. Additionally, most of your Arcana spells have become stronger.</content>
   <content contentuid="hbf96ee53g1ac2g4ec1gb730g8d495bf1a00c" version="3">Every spell woven near you leaves its reflection on Mystra's Weave. Until your next &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt; or until combat ends, whenever someone casts a spell within [1], its reflection joins your own spells for [2] turns. Cast it once and the reflection fades.</content>
   <content contentuid="he90aacc4g6866g4063gb0c8g54dc6d444509" version="1">When someone casts a spell within [1], its reflection joins your own spells for 3 turns. Cast it once and the reflection fades.</content>
-  <content contentuid="h843fe5ebg87b1g4a71gbfe2g02adfaa7ae98" version="2">Call a sliver of moonlight to follow your healing. Until your next &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt; or until combat ends, you gain &lt;LSTag Type="Status" Tooltip="LUNAR_WISP_BLESSING"&gt;Lunar Wisp&lt;/LSTag&gt;.</content>
   <content contentuid="h4b3a5e58g5849g4dd5gbcc1gb5492eec9246" version="1">Let death's patience settle in your veins. Until your next &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt; or until combat ends, you gain &lt;LSTag Type="Status" Tooltip="IMMORTAL_BLOOD_ACTIVE"&gt;Immortal Blood&lt;/LSTag&gt;.</content>
   <content contentuid="h799f0d95g7fa2g4203g9cc7gbd696821bb4f" version="1">Bind your necrotic power to the end of all things. Until your next &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt; or until combat ends, you gain &lt;LSTag Type="Status" Tooltip="INESCAPABLE_DESTRUCTION_ACTIVE"&gt;Inescapable Destruction&lt;/LSTag&gt;.</content>
   <content contentuid="h87f50234g8afbg4df4g989fg24482af824e6" version="1">Call the dark to gather around you. Until your next &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt; or until combat ends, you gain &lt;LSTag Type="Status" Tooltip="DARKNESS_RISE_ACTIVE"&gt;Darkness Rise&lt;/LSTag&gt;.</content>
@@ -896,15 +830,6 @@
   <content contentuid="h60bdf991g89d4gc4c0g257fg214a46a3e291" version="1">Awakened as the Aspect of Hope until combat ends.</content>
   <content contentuid="h234eb2e8gccb0g7a38g71edgde5fde284760" version="2">Awakening Progress</content>
   <content contentuid="hc8c497e6gb5d3ged95gb7dfg0b6310de4a9d" version="3">Progress towards your next Awakening tier, in percent.</content>
-  <content contentuid="hffe6447eg98f8gc354g53d1g161a67945c7d" version="1">Moonlit</content>
-  <content contentuid="hb367f588g9bc8gbe13g258bg18911e4376f6" version="2">The next attack that hits deals an additional [1] and reduces the target's &lt;LSTag Tooltip="MovementSpeed"&gt;movement speed&lt;/LSTag&gt;.</content>
-  <content contentuid="hecb7b6b5g5b66g5b53g6b57g4b7d7ba22d07" version="1">Sunlit</content>
-  <content contentuid="hd4f4c26eg52c3gf79cgb63cg5b7832456723" version="2">The next attack that hits deals an additional [1] and sets the target &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burning&lt;/LSTag&gt;.</content>
-  <content contentuid="h1b8c9e72gf189g71aag3590g31aeb014d92f" version="1">Wish Upon a Star</content>
-  <content contentuid="h1cc7361bg04a5g6975gf7b6g703f2f85ff7e" version="1">Grant your allies within [1] &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on their next &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt;.</content>
-  <content contentuid="hc7127ea1g8b32ga914gf138g571a8886d1e4" version="1">Has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on the next &lt;LSTag Tooltip="AttackRoll"&gt;Attack Roll&lt;/LSTag&gt;.</content>
-  <content contentuid="h8a9f36e7g5542g4ec9g04ebg02771fc0170a" version="1">Undying Hope</content>
-  <content contentuid="h42f5613ag8db1g706bg9cc5gf96fc0c211e4" version="1">The first time this creature would be downed during this fight, it instead regains half its &lt;LSTag Tooltip="HitPoints"&gt;hit points&lt;/LSTag&gt;.</content>
   <content contentuid="h6b98accbg3983g8615gfdffg9cb654bb68b1" version="2">Sorrow</content>
   <content contentuid="hcebefee5g56c3g772bg303bgb34908d8a5f1" version="3">You emanate &lt;LSTag Type="Status" Tooltip="DARKNESS_RISE_AURA"&gt;Darkness Rise&lt;/LSTag&gt;.</content>
   <content contentuid="h8f0b7828g2addgd1e4g4ebcgd46221e8a7f1" version="2">Mourning</content>
@@ -927,8 +852,6 @@
   <content contentuid="h0eb3ff71g7764g42e4g4d31g1721338680fa" version="1">Blood Offering</content>
   <content contentuid="h672c4b9ag0affgb13dg0da1g286225b9f58d" version="1">Open your veins to the dark. Lose a tenth of your hit point maximum, and your Arcane spells deal an additional [1] until the end of your turn.</content>
   <content contentuid="hff6efa9egd816g6da4g56c9g47e3f744537e" version="1">Arcane spells deal an additional [1].</content>
-  <content contentuid="ha845ac87g590bge87bg060fga6805d483621" version="1">Eclipse</content>
-  <content contentuid="h8147f3aeg0edcg4cdfg4fcegb2569916d479" version="1">&lt;LSTag Tooltip="Resistant"&gt;Resistant&lt;/LSTag&gt; to Cold and Fire damage.</content>
   <content contentuid="hf752f80bg6313gc9b9g078eg85420c62c54a" version="1">0 - The Fool: Awakening</content>
   <content contentuid="h76abef56g542egceedg9549gf86ef239edc5" version="17">Release &lt;LSTag Type="Status" Tooltip="WINDSWEPT"&gt;Windswept&lt;/LSTag&gt; marks with the wind to awaken the Aspect of Curiosity until combat ends. Every mark the wind sweeps away counts - when you open the bag, at the start of each turn it blows, and with The Calm. Each goal you reach awakens one more tier.&lt;br&gt;&lt;br&gt;Level 3: release 3 marks to awaken &lt;LSTag Type="Status" Tooltip="THE_FIRST_STEP"&gt;The First Step&lt;/LSTag&gt; and &lt;LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_TheCalm"&gt;The Calm&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Level 7: release 5 marks to also awaken &lt;LSTag Type="Status" Tooltip="FELLOW_TRAVELLERS"&gt;Fellow Travellers&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;Level 12: release 8 marks to awaken &lt;LSTag Type="Status" Tooltip="INTO_THE_STORM"&gt;Into the Storm&lt;/LSTag&gt;.&lt;br&gt;&lt;br&gt;The &lt;LSTag Type="Status" Tooltip="ASPECT_PROGRESS_FOOL"&gt;Awakening Progress&lt;/LSTag&gt; status shows how much is left to the next tier.</content>
   <content contentuid="h62f64796g34edg43a1g847fg57470a1fe8b0" version="2">2 - The High Priestess: Awakening</content>

@@ -27,7 +27,6 @@ return {
             T.eq(D.CostOf("Projectile_Arcana_Drawn_Spell_SeedOfDoubt"), 1)
             T.eq(D.CostOf("Target_Arcana_Drawn_Spell_BindingFalsehood"), 2)
             T.eq(D.CostOf("Target_Arcana_Drawn_Spell_Veilstep"), 3)
-            T.eq(D.CostOf("Zone_Arcana_Drawn_Spell_FinalSpark"), 6, "level 6, once per short rest")
             T.eq(D.CostOf("Shout_Arcana_Created_Spell_Withdraw"), 1)
             T.eq(D.CostOf("Target_Arcana_Created_Spell_TwiceTold_Veilstep"), 2)
         end,

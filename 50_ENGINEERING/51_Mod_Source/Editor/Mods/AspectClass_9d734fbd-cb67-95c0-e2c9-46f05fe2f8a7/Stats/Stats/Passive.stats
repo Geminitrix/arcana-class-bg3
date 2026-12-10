@@ -368,32 +368,6 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="8b2876bc-0fb2-47f1-9898-dee0881b69c8" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_StellarAnchor" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hcb3c0979gdff9g160fgb5eegbd64bc413b80" version="2" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h38e9c179g6dddg1fd0g04cfg1c3f6df231aa" version="2" />
-        <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_TwinklingConstellations" />
-        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="Advantage(Concentration)" />
-        <field name="BoostContext" type="EnumerationListTableFieldDefinition" value="OnCreate" enumeration_type_name="StatsFunctorContext" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="40562f3e-154b-469d-b8b0-f722cfe957d9" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_LunarWisp" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf8219083g6cb4gb9fdg03b0g4b24d8fd6ff5" version="3" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hcbf1a97cgc4bbg8eb9gc917gc68c2b0a693f" version="11" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
-        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnHeal" enumeration_type_name="StatsFunctorContext" version="1" />
-        <field name="Conditions" type="StringTableFieldDefinition" value="not Self() and HealDoneGreaterThan(0);" />
-        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(LUNAR_WISP,100,ClassLevel(Arcana)+(WisdomModifier*2));ApplyStatus(LUNAR_WISP_TECHNICAL,100,1)" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="GainTemporaryHitPoints(ClassLevel(Arcana)+(WisdomModifier*2))" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="dd6366af-20f1-4b2d-eb7c-cb8285a1e4d3" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Aspect_Star_Awakening" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h5ca03c24g920ag6606g7be6g456ac9a299c2" version="1" />
@@ -413,7 +387,6 @@
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnHeal" enumeration_type_name="StatsFunctorContext" version="1" />
         <field name="Conditions" type="StringTableFieldDefinition" value="Combat() and not Self() and HealDoneGreaterThan(0);" />
-        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(BEACON_HEAL_TECH,100,1)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -436,76 +409,6 @@
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="3;DealDamage(2d4,Fire)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="93389212-3cb0-edb4-c1c6-df76a577ef91" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Aspect_Star_Awakened_Heal" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95ce766cg71afg0445gaf80gb9dafd5680da" version="2" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
-        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnHeal" enumeration_type_name="StatsFunctorContext" version="1" />
-        <field name="Conditions" type="StringTableFieldDefinition" value="not Self() and HealDoneGreaterThan(0);" />
-        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="IF(not (HasStatus('ASPECT_AWAKENED_STAR_II', context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III', context.Source))):ApplyStatus(STAR_MOONLIT,100,2);IF((HasStatus('ASPECT_AWAKENED_STAR_II', context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III', context.Source))):ApplyStatus(STAR_MOONLIT_II,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_II', context.Source)):ApplyStatus(STAR_SUNLIT,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III', context.Source)):ApplyStatus(STAR_SUNLIT_II,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III', context.Source)):ApplyStatus(STAR_ECLIPSE,100,2)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="5ed7cb5f-1d0f-43bb-dd81-e452211501e0" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Aspect_Star_Awakened_III" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h803ce401g2ae7g213eg9797gaf9cf7a4a991" version="2" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
-        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="Ability(Wisdom,3);" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="66ce2134-a997-0d8b-266f-9114d2ac715c" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Star_Moonlit" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hffe6447eg98f8gc354g53d1g161a67945c7d" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
-        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack" enumeration_type_name="StatsFunctorContext" version="1" />
-        <field name="Conditions" type="StringTableFieldDefinition" value="IsHit();" />
-        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1d4,Cold,Magical);ApplyStatus(RAY_OF_FROST,100,1);RemoveStatus(SELF,STAR_MOONLIT)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="7a29228a-1463-1658-ee40-08dbb9cddb48" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Star_Moonlit_II" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hffe6447eg98f8gc354g53d1g161a67945c7d" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
-        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack" enumeration_type_name="StatsFunctorContext" version="1" />
-        <field name="Conditions" type="StringTableFieldDefinition" value="IsHit();" />
-        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(2d4,Cold,Magical);ApplyStatus(RAY_OF_FROST,100,1);RemoveStatus(SELF,STAR_MOONLIT_II)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="50c19d5d-a2b2-1d1e-6610-1148058c55ae" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Star_Sunlit" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hecb7b6b5g5b66g5b53g6b57g4b7d7ba22d07" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
-        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack" enumeration_type_name="StatsFunctorContext" version="1" />
-        <field name="Conditions" type="StringTableFieldDefinition" value="IsHit();" />
-        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(1d4,Fire,Magical);ApplyStatus(BURNING,100,2);RemoveStatus(SELF,STAR_SUNLIT)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="6d76fdcb-4c0d-e5e4-2f68-6993ad7cad81" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Star_Sunlit_II" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hecb7b6b5g5b66g5b53g6b57g4b7d7ba22d07" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
-        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
-        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack" enumeration_type_name="StatsFunctorContext" version="1" />
-        <field name="Conditions" type="StringTableFieldDefinition" value="IsHit();" />
-        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="DealDamage(2d4,Fire,Magical);ApplyStatus(BURNING,100,2);RemoveStatus(SELF,STAR_SUNLIT_II)" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">

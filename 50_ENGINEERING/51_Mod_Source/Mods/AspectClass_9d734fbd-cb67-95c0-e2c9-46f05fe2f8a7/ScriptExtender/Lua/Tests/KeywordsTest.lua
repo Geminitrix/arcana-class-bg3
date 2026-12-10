@@ -107,7 +107,6 @@ return {
                 ASPECT_AWAKENED_FOOL = "Shout_Arcana_Created_Spell_TheCalm",
                 ASPECT_AWAKENED_HIGHPRIESTESS = "Shout_Arcana_Created_Spell_Aspect_VeilLifts",
                 ASPECT_AWAKENED_HIGHPRIESTESS_III = "Shout_Arcana_Drawn_Reaction_WhichOne",
-                ASPECT_AWAKENED_STAR = "Shout_Arcana_Created_Spell_Aspect_WishUponAStar",
                 ASPECT_AWAKENED_DEATH = "Target_Arcana_Created_Spell_Aspect_FinalToll",
             }
             for status, card in pairs(cards) do

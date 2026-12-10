@@ -93,7 +93,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 
 | # | Feature | Level | Entries (approx.) | Kind |
 |---|---|---|---|---|
-| 0 | Remove the 3.1 kit | — | −93 entries | Stats, goal, lists, progression, Lua |
+| 0 | Remove the 3.1 kit — **done 2026-12-09** | — | −91 entries | Stats, goal, lists, progression, Lua |
 | 1 | *Sing a Hymn* — the Hymns, Unsung | 1 | 4 spells + 4 statuses + goal | Stats + Osiris |
 | 2 | *Dusk* — the marks | 1 | 1 passive + 4 statuses + goal | Stats + Osiris |
 | 3 | Card · *Comet* | 1 | 4 + 20 variants + 1 status | Stats |
@@ -136,7 +136,7 @@ Delete from both copies, after the backup. Kept: `Arcana_Passive_Aspect_Star_Awa
 | `Spell_Zone.txt` | `Zone_Arcana_Drawn_Spell_FinalSpark`, `Zone_Arcana_Created_Spell_FinalSpark_Recreate` |
 | `Status_BOOST.txt` | `REJUVENATION`, `REJUVENATION_HELPER`, `STARCALL_SLOW`, `LUNAR_WISP_BLESSING`, `LUNAR_WISP`, `LUNAR_WISP_TECHNICAL`, `LUNAR_AEGIS`, `STAR_RADIANCE`, `STAR_RADIANCE_AURA`, `LUCENT_SINGULARITY_GROUND`, `MOON_GRAVITY`, `ASTRAL_FORTITUDE`, `EQUINOX`, `EQUINOX_AURA`, `FINAL_SPARK`, `FINAL_SPARK_OWNER`, `STELLAR_GRACE`, `BEACON_HEAL_TECH`, `UNDYING_HOPE`, `STAR_ECLIPSE`, `STAR_MOONLIT`, `_II`, `STAR_SUNLIT`, `_II`, `WISH_UPON_A_STAR` |
 | `Status_DOWNED.txt` | `UNDYING_HOPE_DOWNED` |
-| References | `ARCANA_Aspect_Star.txt` (rewritten in §19; until then its rows on deleted statuses are cut), `ARCANA_CardFamilies.txt` (Starchild rows), `Lists/SpellLists.lsx` and `Progressions/Progressions.lsx` (Starchild rows; the progression nodes stay, emptied), `CardDB.lua` (Starchild rows, lines 39–170 today) |
+| References | `ARCANA_Aspect_Star.txt` (left as it is until §19 rewrites it: its rows name statuses that no longer exist, inert, the goal compiles), the Lua tests `CardDBTest`, `DestinationTest`, `KeywordsTest` (Starchild cases dropped), `ARCANA_CardFamilies.txt` (Starchild rows), `Lists/SpellLists.lsx` and `Progressions/Progressions.lsx` (Starchild rows; the progression nodes stay, emptied), `CardDB.lua` (Starchild rows, lines 39–170 today) |
 | Strings | every handle of a deleted entry that no other entry uses (checked with a grep of the handle over the Stats and the lsx) |
 
 No entry outside the Starchild blocks names a deleted id (grep, 2026-12-09). **Check:** entry counts per file drop by

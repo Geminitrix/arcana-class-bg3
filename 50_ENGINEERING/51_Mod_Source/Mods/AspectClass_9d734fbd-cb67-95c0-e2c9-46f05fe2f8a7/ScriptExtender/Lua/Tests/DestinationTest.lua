@@ -68,17 +68,11 @@ return {
             for _, id in ipairs({
                 "Target_Arcana_Drawn_Spell_VeiledPrison", "Target_Arcana_Drawn_Spell_Marionette",
                 "Shout_Arcana_Drawn_Spell_GrandDeception",
-                "Target_Arcana_Drawn_Spell_SolarPurge", "Teleportation_Arcana_Drawn_Spell_Starbreath",
-                "Shout_Arcana_Drawn_Spell_StellarGrace", "Shout_Arcana_Drawn_Spell_Wish",
             }) do T.eq(L.MaxCopies(id), 1, id) end
-        end,
-        ["Solar Flare and Final Spark, with no cooldown, can run three copies"] = function()
-            T.eq(L.MaxCopies("Target_Arcana_Drawn_Spell_SolarFlare"), 3)
-            T.eq(L.MaxCopies("Zone_Arcana_Drawn_Spell_FinalSpark"), 3)
         end,
         ["Passive cards whose status lasts past the fight: Unique, and straight to the exile"] = function()
             for _, id in ipairs({
-                "Shout_Arcana_Drawn_Passive_LunarWisp", "Shout_Arcana_Drawn_Passive_MirroredSpell",
+                "Shout_Arcana_Drawn_Passive_MirroredSpell",
                 "Shout_Arcana_Drawn_Passive_ImmortalBlood", "Shout_Arcana_Drawn_Passive_InescapableDestruction",
                 "Shout_Arcana_Drawn_Passive_Unbroken",
                 "Shout_Arcana_Drawn_Passive_InuredToUndeath",

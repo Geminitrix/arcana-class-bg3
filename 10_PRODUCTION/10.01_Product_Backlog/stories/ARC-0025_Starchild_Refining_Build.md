@@ -105,3 +105,14 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   tests L1.1–L12.3 and 10 full-run tests from the SPEC (probes P1–P13 in the Rule lines); the earlier drafts moved to
   its appendix; `playtests.pl check` OK. Stage 4 (build kit) done; next: stage 5, the build, one `[fechado] ARC-0025`
   message per step, starting with feature 0 (remove the 3.1 kit).
+- 2026-12-09 — **Stage 5, feature 0 applied** (`[fechado] ARC-0025`; OR-62, SC46). Backup
+  `94_Safety_Backups/ARC-0025_2026-12-09/` (Public and Editor Stats, english.xml, the two goals, lists, progression,
+  CardDB and the three Lua tests). `stats_add` removed the 91 entries of the Starchild blocks from both copies (counts
+  match per file: Passive −8, Projectile −7, Shout −17, Target −27, Teleportation −4, Zone −2, Status_BOOST −25,
+  Status_DOWNED −1; selftest 1249 equal) and unset four dangling fields of the kept Awakening entries (`_Star_I`
+  StatsFunctors, `ASPECT_AWAKENED_STAR` Boosts and Passives, `_III` Passives). Seven Starchild spell lists emptied and
+  Stellar Anchor out of the level-1 progression (lsx + tbl); 55 family rows out of `ARCANA_CardFamilies` (edited, not
+  regenerated: the generator would also add 5 variants elsewhere); CardDB's Starchild rows and their Lua test cases
+  removed; 77 unused English strings deleted (3 still used elsewhere kept; other languages wait for ARC-0013).
+  `ARCANA_Aspect_Star` left for §19. check_cards OK, check_osiris 40 goals 0 errors, validate 0 errors, sync_data.
+  **The Owner compiles the Story** (the families goal changed); the Lua tests were not run here (no Lua on this machine).

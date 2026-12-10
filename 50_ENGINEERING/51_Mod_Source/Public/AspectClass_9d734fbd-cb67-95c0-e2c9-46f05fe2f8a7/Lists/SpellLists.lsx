@@ -51,37 +51,37 @@
                 </node>
                 <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Starchild Level 1"/>
-                    <attribute id="Spells" type="LSString" value="Projectile_Arcana_Drawn_Spell_Starcall;Target_Arcana_Drawn_Spell_AstralInfusion;Target_Light"/>
+                    <attribute id="Spells" type="LSString" value=""/>
                     <attribute id="UUID" type="guid" value="06cf51c4-651d-4959-947d-82e8b8ea9d32"/>
                 </node>
                 <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Starchild Level 3"/>
-                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Spell_SolarPurge;Target_Arcana_Drawn_Spell_LunarAegis;Shout_Arcana_Drawn_Passive_LunarWisp"/>
+                    <attribute id="Spells" type="LSString" value=""/>
                     <attribute id="UUID" type="guid" value="dc0de737-2953-465d-9407-9f58e7391280"/>
                 </node>
                 <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Starchild Level 5"/>
-                    <attribute id="Spells" type="LSString" value="Teleportation_Arcana_Drawn_Spell_Starbreath;Target_Arcana_Drawn_Spell_LucentSingularity;Shout_Arcana_Drawn_Spell_StarRadiance"/>
+                    <attribute id="Spells" type="LSString" value=""/>
                     <attribute id="UUID" type="guid" value="a8369c4e-5383-4680-85b0-3c5cd21f01a7"/>
                 </node>
                 <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Starchild Level 7"/>
-                    <attribute id="Spells" type="LSString" value="Shout_Arcana_Drawn_Spell_Wish;Target_Arcana_Drawn_Spell_MoonGravity"/>
+                    <attribute id="Spells" type="LSString" value=""/>
                     <attribute id="UUID" type="guid" value="37a31021-566b-4a78-a713-0eadc65c0fcb"/>
                 </node>
                 <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Starchild Level 9"/>
-                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Spell_Equinox;Shout_Arcana_Drawn_Spell_AstralFortitude"/>
+                    <attribute id="Spells" type="LSString" value=""/>
                     <attribute id="UUID" type="guid" value="30032bd8-7c3b-4ac5-a1df-88480ba61c29"/>
                 </node>
                 <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Starchild Level 11"/>
-                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Spell_SolarFlare;Zone_Arcana_Drawn_Spell_FinalSpark"/>
+                    <attribute id="Spells" type="LSString" value=""/>
                     <attribute id="UUID" type="guid" value="b544d37a-e65d-4cd4-8b33-6145ab1ef5ad"/>
                 </node>
                 <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Starchild Level 12"/>
-                    <attribute id="Spells" type="LSString" value="Shout_Arcana_Drawn_Spell_StellarGrace"/>
+                    <attribute id="Spells" type="LSString" value=""/>
                     <attribute id="UUID" type="guid" value="c411afc3-58b2-4288-82d0-f4aaf951f543"/>
                 </node>
                 <node id="SpellList">

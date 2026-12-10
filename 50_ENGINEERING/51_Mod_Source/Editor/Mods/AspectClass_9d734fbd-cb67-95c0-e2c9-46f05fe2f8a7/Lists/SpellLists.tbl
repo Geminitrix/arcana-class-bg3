@@ -68,49 +68,49 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="06cf51c4-651d-4959-947d-82e8b8ea9d32" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 1" />
-        <field name="Spells" type="StringTableFieldDefinition" value="Projectile_Arcana_Drawn_Spell_Starcall;Target_Arcana_Drawn_Spell_AstralInfusion;Target_Light" />
+        <field name="Spells" type="StringTableFieldDefinition" value="" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="dc0de737-2953-465d-9407-9f58e7391280" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 3" />
-        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_SolarPurge;Target_Arcana_Drawn_Spell_LunarAegis;Shout_Arcana_Drawn_Passive_LunarWisp" />
+        <field name="Spells" type="StringTableFieldDefinition" value="" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="a8369c4e-5383-4680-85b0-3c5cd21f01a7" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 5" />
-        <field name="Spells" type="StringTableFieldDefinition" value="Teleportation_Arcana_Drawn_Spell_Starbreath;Target_Arcana_Drawn_Spell_LucentSingularity;Shout_Arcana_Drawn_Spell_StarRadiance" />
+        <field name="Spells" type="StringTableFieldDefinition" value="" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="37a31021-566b-4a78-a713-0eadc65c0fcb" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 7" />
-        <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_Wish;Target_Arcana_Drawn_Spell_MoonGravity" />
+        <field name="Spells" type="StringTableFieldDefinition" value="" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="30032bd8-7c3b-4ac5-a1df-88480ba61c29" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 9" />
-        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_Equinox;Shout_Arcana_Drawn_Spell_AstralFortitude" />
+        <field name="Spells" type="StringTableFieldDefinition" value="" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="b544d37a-e65d-4cd4-8b33-6145ab1ef5ad" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 11" />
-        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Spell_SolarFlare;Zone_Arcana_Drawn_Spell_FinalSpark" />
+        <field name="Spells" type="StringTableFieldDefinition" value="" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="c411afc3-58b2-4288-82d0-f4aaf951f543" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 12" />
-        <field name="Spells" type="StringTableFieldDefinition" value="Shout_Arcana_Drawn_Spell_StellarGrace" />
+        <field name="Spells" type="StringTableFieldDefinition" value="" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">

@@ -35,11 +35,6 @@ D.cards = {
         cost = 2,
         conjures = { { id = "Target_Arcana_Created_Spell_TwiceTold_BindingFalsehood", lasts = 1 } },
     },
-    ["Zone_Arcana_Drawn_Spell_FinalSpark"] = {
-        aspect = "Starchild",
-        cost = 6,
-        conjures = { { id = "Zone_Arcana_Created_Spell_FinalSpark_Recreate", lasts = 2 } },
-    },
     -- Choose: the engine's own spell container shows the 6 diseases, so there is no Lua for it.
     -- The children carry the cost (they inherit the parent's UseCosts) and are Created, so they
     -- never enter the deck; parentOf keeps them lit while the card itself is in hand.
@@ -54,8 +49,6 @@ D.cards = {
     ["Target_Arcana_Created_Spell_TwiceTold_BindingFalsehood"] = { aspect = "Veilwalker", cost = 1 },
     ["Shout_Arcana_Created_Spell_Withdraw"] = { aspect = "Veilwalker", cost = 1 },
     ["Shout_Arcana_Created_Spell_TwiceTold_Withdraw"] = { aspect = "Veilwalker", cost = 1 },
-    -- level 1 and no slot since 2026-09-27: one Thread in combat, free outside
-    ["Zone_Arcana_Created_Spell_FinalSpark_Recreate"] = { aspect = "Starchild", cost = 1 },
     ["Target_Arcana_Created_Spell_ZephyrStrike"] = { aspect = "Windborn", cost = 1 },
     ["Rush_Arcana_Created_Spell_ZephyrRush"] = { aspect = "Windborn", cost = 1 },
     ["Shout_Arcana_Created_Spell_Reweave"] = { cost = 0 },
@@ -77,21 +70,11 @@ D.cards = {
     ["Target_Arcana_Drawn_Spell_VeiledPrison"] = { aspect = "Veilwalker", keywords = { Unique = true } },
     ["Target_Arcana_Drawn_Spell_Marionette"] = { aspect = "Veilwalker", keywords = { Unique = true } },
     ["Shout_Arcana_Drawn_Spell_GrandDeception"] = { aspect = "Veilwalker", keywords = { Unique = true } },
-    ["Target_Arcana_Drawn_Spell_SolarPurge"] = { aspect = "Starchild", keywords = { Unique = true } },
-    ["Teleportation_Arcana_Drawn_Spell_Starbreath"] = { aspect = "Starchild", keywords = { Unique = true } },
-    ["Shout_Arcana_Drawn_Spell_StellarGrace"] = { aspect = "Starchild", keywords = { Unique = true } },
-    -- once per combat, not per rest: still a dead second copy in the same fight
-    ["Shout_Arcana_Drawn_Spell_Wish"] = { aspect = "Starchild", keywords = { Unique = true } },
-    -- Solar Flare and Final Spark lost their cooldowns on 2026-09-27 so they can run three copies;
-    -- their damage is to be tuned down for it.
 
     -- Their status lasts until the next long rest, so once played they have nothing left to do in
     -- this fight: straight to the exile.
     ["Shout_Arcana_Drawn_Passive_MirroredSpell"] = {
         aspect = "Veilwalker", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
-    },
-    ["Shout_Arcana_Drawn_Passive_LunarWisp"] = {
-        aspect = "Starchild", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
     },
     ["Shout_Arcana_Drawn_Passive_ImmortalBlood"] = {
         aspect = "Palerider", keywords = { Unique = true }, destination = D.PILE_UNRAVEL,
@@ -118,7 +101,6 @@ D.cards = {
     -- D.statusConjures), no slot, no Thread -- otherwise the lock of non-cards would keep it out of combat.
     ["Shout_Arcana_Created_Gen_AeolusBag"] = { aspect = "Windborn", cost = 0 },
     ["Shout_Arcana_Created_Spell_Aspect_VeilLifts"] = { aspect = "Veilwalker" },
-    ["Shout_Arcana_Created_Spell_Aspect_WishUponAStar"] = { aspect = "Starchild" },
     ["Target_Arcana_Created_Spell_Aspect_FinalToll"] = { aspect = "Palerider" },
     ["Shout_Arcana_Created_Spell_Aspect_TwoCups"] = { aspect = "Heartsong" },
 
@@ -167,7 +149,6 @@ D.statusConjures = {
     ASPECT_AWAKENED_FOOL = { id = "Shout_Arcana_Created_Spell_TheCalm", lasts = 99 },
     ASPECT_AWAKENED_HIGHPRIESTESS = { id = "Shout_Arcana_Created_Spell_Aspect_VeilLifts", lasts = 99 },
     ASPECT_AWAKENED_HIGHPRIESTESS_III = { id = "Shout_Arcana_Drawn_Reaction_WhichOne", lasts = 99 },
-    ASPECT_AWAKENED_STAR = { id = "Shout_Arcana_Created_Spell_Aspect_WishUponAStar", lasts = 99 },
     ASPECT_AWAKENED_DEATH = { id = "Target_Arcana_Created_Spell_Aspect_FinalToll", lasts = 99 },
     ASPECT_AWAKENED_TEMPERANCE = { id = "Shout_Arcana_Created_Spell_Aspect_TwoCups", lasts = 99 },
     ASPECT_AWAKENED_STRENGTH = { id = "Shout_Arcana_Created_Spell_Aspect_Infinity", lasts = 99 },
