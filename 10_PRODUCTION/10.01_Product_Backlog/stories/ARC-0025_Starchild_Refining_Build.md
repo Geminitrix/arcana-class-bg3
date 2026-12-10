@@ -154,3 +154,22 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   errors; check_cards and validate OK (4 old warnings); sync_data. `ARCANA_CardFamilies` gained 27 rows (Comet and its
   variants; the three Hymns, missing since feature 1 because the generator had not run). **The Owner compiles the Story**
   (a goal changed) and reloads stats (Khonsu changed).
+- 2026-12-09 — Story compiled by the Owner after feature 3: 0 errors.
+- 2026-12-09 — Owner decisions for feature 4 (new ids approved): the tide's chill is a hidden `OnAttacked` passive
+  `Arcana_Passive_RisingTideChill` giving vanilla `RAY_OF_FROST`; Noonday Pour's fire is an inner explosion
+  `Projectile_Arcana_Inner_Spell_Outpouring_Sunburn` (1.5 m); the Dawn tide uses `STARCHILD_TIDE_7`…`_12`; Afterglow is
+  not consumed (Outpouring free while it lasts, text D3 changed); `STARCHILD_SPILL_TECH` keeps the target out of its spill.
+- 2026-12-09 — **Stage 5, feature 4 applied** (*Outpouring*, rank I). Backup `94_Safety_Backups/ARC-0025_2026-12-09_f4/`.
+  `40_outpouring.patch`: the container, Lodestar Balm / Noonday Pour / Rising Tide (Hymn lock, 10% cost unless Afterglow,
+  11% lock, Dusk and Dawn answers, first-heal tech), the Sunburn explosion, the chill passive, `STARCHILD_TIDE_1`…`_12`,
+  `STARCHILD_SPILL_TECH`, `STARCHILD_FIRST_HEAL_TECH`; 10 new English strings and Afterglow's text (version 2). 20 variants
+  from `gen_upcast_variants.pl`, which now also scales a status number (`upcast_status: STARCHILD_TIDE`: `_1` -> `_N`,
+  Dawn `_2` -> `_2N`). `check_castable.pl` now exempts the Inner origin (taxonomy v2). Counts: Spell_Target +4+20,
+  Spell_Projectile +1, Passive +1, Status_BOOST +14 on both sides, same order; outside the new entries every file is
+  byte-identical to the backup except Afterglow's text handle; selftest 1328 equal; check_castable 5 OK; check_osiris
+  42 goals 0 errors; validate 0 errors, 6 warnings (the 4 old ones + the two vanilla "Slowed" texts of Comet's slow);
+  `ARCANA_CardFamilies` +24 rows; sync_data. The Veilwalker extras were removed again after the run.
+  **Open (gate opened mid-step, 2026-12-10):** `check_cards` flags the Sunburn: its `TargetConditions` needs
+  `not HasPassive('ARCANA_IS_SPELL', context.Source)` so its damage detonates SIGIL. The patch file has it; the game
+  copy gets it as a copy-paste block or under the next `[fechado]`. **The Owner compiles the Story** (a goal changed)
+  and reloads stats.

@@ -1843,5 +1843,15 @@
   <content contentuid="hc5ecffb9g720eg2b12g96d7gda5c47fe694b" version="1">Crescent Dart</content>
   <content contentuid="h7a290924g5150g99f6g2c1fge59e66a746ee" version="1">The target's movement speed is halved for longer.</content>
   <content contentuid="h5042b149gcd25g90dagb2d4g0810ce54b476" version="1">Afterglow</content>
-  <content contentuid="h65e872ccga367g9ac8g13feg1d53a303606e" version="1">Regains hit points at the end of each turn. The next Outpouring costs no hit points.</content>
+  <content contentuid="h65e872ccga367g9ac8g13feg1d53a303606e" version="2">Regains hit points at the end of each turn. While it lasts, Outpouring costs no hit points.</content>
+  <content contentuid="hd0d2ee44gedd4g38f1g0bf1g4c7dc0ce043e" version="1">Outpouring</content>
+  <content contentuid="h2076dbdag1592g5c9bg1cf8g5fe994b98f47" version="1">Pour starlight into an ally to heal them, at the cost of some of your own hit points.</content>
+  <content contentuid="h845507bagbbe6g4262g58e8g4b82265acf8e" version="1">Costs [1] of your maximum hit points unless you have &lt;LSTag Type="Status" Tooltip="STARCHILD_AFTERGLOW"&gt;Afterglow&lt;/LSTag&gt;. Can't be cast at [2] hit points or fewer.</content>
+  <content contentuid="haacdb3e4g093cgfa9cg518cg8a52bf4d4203" version="1">Lodestar Balm</content>
+  <content contentuid="hcd73fba1g765fg9ffcg3940g1ea737d86569" version="1">A focused heal, all of it on one ally.</content>
+  <content contentuid="h17e2b908g3d46g740fg9aa2ge31fd0e75a5c" version="1">Noonday Pour</content>
+  <content contentuid="h7fa0d260gd2cbg49dbgd383ga6f94627babe" version="1">Heal an ally; the light spills onto allies nearby and burns enemies beside them.</content>
+  <content contentuid="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1">Rising Tide</content>
+  <content contentuid="h0d168230g9107gdd3eg61fcg3a69b1434f35" version="1">Heal an ally now and again at the start of the next 2 turns; those who strike them are chilled.</content>
+  <content contentuid="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1">Regains [1] hit points at the start of each turn. Enemies that hit this character have their movement speed reduced by [2].</content>
 </contentList>

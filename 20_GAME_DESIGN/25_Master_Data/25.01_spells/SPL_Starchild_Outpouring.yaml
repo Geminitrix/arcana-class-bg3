@@ -1,29 +1,26 @@
 id: SPL_Starchild_Outpouring
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R1 sizes approved (SC33); 2026-10-17 ARC-0025 — R1 sizes approved (SC33)"
+reviewed: "2026-12-09 ARC-0025 — built (feature 4, rank I): values moved from pending_build to the game; R1 sizes (SC33); Owner 2026-12-09: free while Afterglow lasts, burn within 1.5 m (Sunburn), Dawn tide TIDE_2N, attackers chilled by vanilla RAY_OF_FROST"
 kind: spell
 subclass: Starchild
-ticket: ARC-0023
+ticket: ARC-0025
 design: "21.04/Starchild/DESIGN.md §5, §9.2, §4.2"
 balance_report: "22.05/Starchild.md"
-game_ids: [Target_Arcana_Drawn_Spell_AstralInfusion]
+game_ids: [Target_Arcana_Created_Spell_Outpouring_LodestarBalm, Target_Arcana_Created_Spell_Outpouring_NoondayPour, Target_Arcana_Created_Spell_Outpouring_RisingTide]
 values:
-  range:   { value: 9, unit: metres }
-  healing: { value: "1d10 per slot level", unit: healing, by_level: { 1: 1d10, 2: 2d10, 3: 3d10, 4: 4d10, 5: 5d10, 6: 6d10 }, note: "keys are slot levels (Astral Infusion today)" }
-  hp_cost: { value: "10% of her maximum hit points", unit: points, note: "not paid while she has Rejuvenation" }
-  min_hp:  { value: "11%", note: "can't be cast at or below" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  name_next:          { value: "Outpouring (Lodestar Balm · Noonday Pour · Rising Tide)", note: "SC32; signature, ranks I (1) / II (4) / III (8) (SC37)" }
-  hp_cost_next:       { value: "10% of her maximum hit points", note: "free with Afterglow" }
-  min_hp_next:        { value: "11%" }
-  dusk_bonus:         { value: "+1d4 per slot level", unit: healing, note: "rank I: answers Dusk" }
-  dawn_bonus:         { value: "+1d8 per slot level", unit: healing, note: "rank II: answers Nightfall with Dawn; the Hymn part doubles (Sun spill 2d4 per slot level, Moon pulses 2d4 per slot level)" }
-  stars_focus:        { value: "1d10 per slot level + spellcasting modifier", unit: healing, note: "Lodestar Balm: the largest single heal" }
-  sun_spill_share:    { value: "1d4 per slot level", unit: healing, note: "Noonday Pour: each ally nearby; the target heals 1d6 per slot level + spellcasting modifier, below the Stars (SC33); answers no mark" }
-  sun_spill_radius:   { value: 3, unit: metres }
-  sun_burn:           { value: "1d4 (2d4 from character level 7)", unit: damage, type: Fire, note: "enemies next to the target" }
-  moon_now_share:     { value: "1d4 per slot level + spellcasting modifier", unit: healing, note: "Rising Tide: part now; then 1d4 per slot level at the start of each of the next 2 turns" }
-  moon_tide_turns:    { value: 2, unit: turns, note: "the rest at the start of each turn; STA_Starchild_Tide" }
-  moon_chill:         { value: "-3 m movement, 1 turn", unit: penalty, note: "attackers of the ally are chilled and slowed" }
+  name:       { value: "Outpouring (Lodestar Balm · Noonday Pour · Rising Tide)", note: "SC32; container Target_Arcana_Drawn_Gen_Outpouring; signature, ranks I (1) / II (4, Nightfall) / III (8, Light in the Dark) (SC37)" }
+  range:      { value: 9, unit: metres }
+  upcast_die: { value: each, unit: healing, note: "every term gains one die of its own size per slot level above 1 (gen_upcast_variants.pl); a doubled part is written 1d4+1d4" }
+  upcast_status: { value: STARCHILD_TIDE, note: "STARCHILD_TIDE_m becomes _(m x slot level) in the variants (TIDE_1 -> _N, Dawn TIDE_2 -> _2N)" }
+  hp_cost:    { value: "10% of her maximum hit points", unit: points, note: "not paid while she has Afterglow (any number of casts, Owner 2026-12-09)" }
+  min_hp:     { value: "11%", note: "can't be cast at or below (HP without temporary HP)" }
+  stars_focus:  { value: "1d10 per slot level + spellcasting modifier", unit: healing, note: "Lodestar Balm" }
+  sun_target:   { value: "1d6 per slot level + spellcasting modifier", unit: healing, note: "Noonday Pour, the target" }
+  sun_spill_share:  { value: "1d4 per slot level", unit: healing, note: "each other ally within 3 m; answers no mark (STARCHILD_SPILL_TECH keeps the target out)" }
+  sun_spill_radius: { value: 3, unit: metres }
+  sun_burn:     { value: "1d4 (2d4 from character level 7)", unit: damage, type: Fire, note: "enemies within 1.5 m of the target (Projectile_Arcana_Inner_Spell_Outpouring_Sunburn); does not grow with the slot" }
+  sun_burn_radius:  { value: 1.5, unit: metres }
+  moon_now_share:   { value: "1d4 per slot level + spellcasting modifier", unit: healing, note: "Rising Tide: part now" }
+  moon_tide_turns:  { value: 2, unit: turns, note: "1d4 per slot level at the start of each of the next 2 turns; STA_Starchild_Tide" }
+  moon_chill:       { value: "-3 m movement, 1 turn", unit: penalty, note: "whoever hits the ally (vanilla RAY_OF_FROST through Arcana_Passive_RisingTideChill)" }
+  dusk_bonus:   { value: "+1d4 per slot level", unit: healing, note: "answers Dusk (rank I)" }
+  dawn_bonus:   { value: "+1d8 per slot level", unit: healing, note: "answers Nightfall with Dawn (rank II gives the Nightfall mark); the Hymn part doubles: Sun spill 2d4 per slot level, Moon pulses 2d4 per slot level (TIDE_2N)" }

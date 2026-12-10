@@ -131,11 +131,11 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Fails if:** any part is missing.
 - **Result:** —
 
-### L1.15 · Afterglow makes the next Outpouring free of HP
-- **Rule:** SC33; SPEC §3–§4
-- **Steps:** With *Afterglow*, cast Outpouring.
-- **Expected:** she loses no HP.
-- **Fails if:** the 10% is paid.
+### L1.15 · Outpouring is free of HP while Afterglow lasts
+- **Rule:** SC33; SPEC §3–§4 (Owner 2026-12-09: free while it lasts, not only the next)
+- **Steps:** With *Afterglow*, cast Outpouring; next turn, still in *Afterglow*, cast it again.
+- **Expected:** she loses no HP either time, and *Afterglow* stays (it still heals her at the end of the turn).
+- **Fails if:** the 10% is paid, or *Afterglow* is removed by the cast.
 - **Result:** —
 
 ### L1.16 · Afterglow lasts a turn longer when the target stood next to a marked ally
@@ -155,15 +155,15 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L1.18 · Noonday Pour spills on allies and burns enemies, and the spill answers no mark
 - **Rule:** SC6, SC33, SC42; SPEC §4
 - **Steps:** Hymn of the Sun; an ally in *Dusk* within 3 m of the target, an enemy next to the target; cast Noonday Pour.
-- **Expected:** target 1d6 + modifier; the nearby ally 1d4 and keeps *Dusk*; the enemy next to the target takes 1d4 Fire.
-- **Fails if:** the spill answers the mark, or misses the ally, or no fire.
+- **Expected:** target 1d6 + modifier; the nearby ally 1d4 and keeps *Dusk*; the enemy next to the target takes 1d4 Fire. The target is not healed a second time by the spill; she is not in the spill; an enemy 2–3 m from the target takes no fire (the burn is 1.5 m). From character level 7 the fire is 2d4.
+- **Fails if:** the spill answers the mark, misses the ally, heals the target twice, or no fire. *Built with `STARCHILD_SPILL_TECH` and `Projectile_Arcana_Inner_Spell_Outpouring_Sunburn` (Owner 2026-12-09).*
 - **Result:** —
 
 ### L1.19 · Rising Tide heals now and over two turns, and chills attackers
 - **Rule:** SC6, SC33; SPEC §4
 - **Steps:** Hymn of the Moon; cast Rising Tide on an ally; let an enemy attack them.
-- **Expected:** 1d4 + modifier now, 1d4 at the start of each of the next 2 turns; the attacker loses 3 m of movement for 1 turn; the pulses never answer a mark.
-- **Fails if:** no tide, a pulse consumes a mark, or the attacker isn't slowed.
+- **Expected:** 1d4 + modifier now, 1d4 at the start of each of the next 2 turns; the attacker loses 3 m of movement for 1 turn; the pulses never answer a mark. The attacker shows *Ray of Frost* (vanilla) and has 3 m less on its next turn.
+- **Fails if:** no tide, a pulse consumes a mark, or the attacker isn't slowed on its next turn. *If the slow ends before the attacker's next turn, plan B: apply it for 2 turns.*
 - **Result:** —
 
 ### L1.20 · She carries no mark herself before level 8

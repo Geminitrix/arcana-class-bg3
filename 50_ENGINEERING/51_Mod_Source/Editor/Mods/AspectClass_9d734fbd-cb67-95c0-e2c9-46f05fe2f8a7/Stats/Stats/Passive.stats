@@ -422,6 +422,20 @@
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="05e76d2f-e51c-9556-34f4-e33122d3d7f1" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(1d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttacked" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="IsAttack() and HasDamageEffectFlag(DamageFlags.Hit)" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(SELF,RAY_OF_FROST,100,1)" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0e2efcb6-17d6-452c-b051-50f930367c5c" />

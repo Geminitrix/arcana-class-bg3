@@ -1,15 +1,12 @@
 id: STA_Starchild_Tide
-reviewed: "2026-10-16 ARC-0023 — not in the game yet; SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R1 sizes approved (SC33)"
+reviewed: "2026-12-09 ARC-0025 — built (feature 4): STARCHILD_TIDE_1..12 (Owner 2026-12-09: 12 sizes for the Dawn)"
 kind: status
 subclass: Starchild
-ticket: ARC-0023
+ticket: ARC-0025
 design: "21.04/Starchild/DESIGN.md §4.1, §7"
 balance_report: "22.05/Starchild.md"
-game_ids: []
-values: {}   # not in the game
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
+game_ids: [STARCHILD_TIDE_1, STARCHILD_TIDE_2, STARCHILD_TIDE_3, STARCHILD_TIDE_4, STARCHILD_TIDE_5, STARCHILD_TIDE_6, STARCHILD_TIDE_7, STARCHILD_TIDE_8, STARCHILD_TIDE_9, STARCHILD_TIDE_10, STARCHILD_TIDE_11, STARCHILD_TIDE_12]
+values:
   turns:  { value: 2, unit: turns, note: "pulses at the start of the ally's turn; never answer a mark or count as the first heal" }
-  pulse:  { value: "set per card", unit: healing, note: "Outpouring 1d4 per slot level (Dawn 2d4), Hesperus half the heal, Rekindle 1d4 per slot level, Elpis' Jar 1d6" }
+  pulse:  { value: "k x 1d4 (STARCHILD_TIDE_k)", unit: healing, note: "Outpouring N (Dawn 2N); Hesperus, Rekindle and Elpis' Jar set theirs when they are built (TIDE_GREAT later)" }
+  chill:  { value: "-3 m movement, 1 turn", unit: penalty, note: "the tide carries Arcana_Passive_RisingTideChill: whoever hits the ally gets RAY_OF_FROST" }

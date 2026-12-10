@@ -245,6 +245,7 @@ my $TYPES = qr/^(Target|Shout|Projectile|Zone|Teleportation)_/;
 my @SCALED = qw(SpellSuccess SpellFail SpellProperties TooltipDamageList DescriptionParams ExtraDescriptionParams);
 my %SCALED = map { $_ => 1 } @SCALED;
 my %UPCAST;   # carta -> [quantos dados por nivel, tamanho do dado]
+my %UPSTATUS; # carta -> prefixo do status que escala com o nivel (upcast_status)
 {
     my $md = $ENV{ARCANA_ROOT} // 'C:/Lumox Studios/Arcana Class';
     for my $y (bsd_glob("$md/20_GAME_DESIGN/25_Master_Data/25.01_spells/*.yaml")) {
@@ -253,7 +254,11 @@ my %UPCAST;   # carta -> [quantos dados por nivel, tamanho do dado]
         my ($ids) = $s =~ /^game_ids:\s*\[([^\]]*)\]/m;
         unless ($ids) { push @warn, "  $y: upcast_die sem game_ids -- ignorado"; next }
         my ($cnt, $size) = $die eq 'each' ? ('', 0) : $die =~ /^(\d*)d(\d+)$/;   # size 0 = each term, its own die
-        $UPCAST{$_} = [ ($cnt eq '' ? 1 : $cnt), $size ] for grep { length } map { s/^\s+|\s+$//gr } split /,/, $ids;
+        my @g = grep { length } map { s/^\s+|\s+$//gr } split /,/, $ids;
+        $UPCAST{$_} = [ ($cnt eq '' ? 1 : $cnt), $size ] for @g;
+        # `upcast_status: { value: PREFIX }` (ARC-0025, the Starchild's tide): a status PREFIX_<m> written for the card's
+        # level scales with the slot like the dice -- PREFIX_<m * slot / card level> (STARCHILD_TIDE_1 -> _3, _2 -> _6).
+        if (my ($p) = $s =~ /^\s*upcast_status:\s*\{\s*value:\s*"?(\w+)"?/m) { $UPSTATUS{$_} = $p for @g }
     }
 }
 sub field_of { my ($n, $k) = @_; my $i = 0;
@@ -269,6 +274,10 @@ sub scaled_fields { my ($n, $L) = @_;
         my $w = $v;
         if ($size) { $w =~ s/\b(\d+)d$size\b/($1 + $k) . "d$size"/ge }
         else       { $w =~ s/\b(\d+)d(\d+)\b/($1 + $k) . "d$2"/ge }
+        if (my $p = $UPSTATUS{$n}) {
+            my $lv = $plan{$n}{level};
+            $w =~ s/\b(\Q$p\E_)(\d+)\b/ ($2 * $L) % $lv ? do { push @warn, "  $n: ${p}_$2 x $L \/ $lv nao e inteiro"; "$1$2" } : $1 . ($2 * $L \/ $lv) /ge;
+        }
         push @out, [$f, $w] if $w ne $v;
     }
     push @warn, "  $n: upcast_die d$size nao achou nenhum termo d$size para escalar" unless @out;

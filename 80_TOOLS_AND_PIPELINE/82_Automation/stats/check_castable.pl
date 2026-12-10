@@ -2,7 +2,7 @@
 # check_castable — every spell a patch creates must be castable by the player: after following its `using` chain
 # (the patch's own entries first, then the mod, then vanilla Shared/Gustav), it must have a SpellAnimation and a
 # CastTextEvent. Without them the game shows the spell but never enters targeting (ARC-0026, Probe: Mark).
-# Explosions cast only through CreateExplosion are exempt: name them *Inner or *_Explosion.
+# Explosions cast only through CreateExplosion are exempt: name them *Inner or *_Explosion, or give them the origin Inner (..._Arcana_Inner_...).
 #   perl 80_TOOLS_AND_PIPELINE/82_Automation/stats/check_castable.pl <patch> [patch ...]     (exit 1 on a failure)
 use strict; use warnings; use File::Glob qw(bsd_glob);   # paths with spaces
 my $G = $ENV{BG3_DATA} // 'C:/Program Files (x86)/Steam/steamapps/common/Baldurs Gate 3/Data';
@@ -29,7 +29,7 @@ sub resolved { my ($e, $k, $seen) = @_; $seen //= {};
 my @bad;
 for my $e (sort keys %new) {
     next unless exists $field{$e}{SpellType} || defined resolved($e, 'SpellType');
-    next if $e =~ /(Inner|_Explosion)$/;
+    next if $e =~ /(Inner|_Explosion)$/ || $e =~ /_Arcana_Inner_/;   # taxonomy v2 (ARC-0037): origin Inner = never cast by the player
     my @miss = grep { !length(resolved($e, $_) // '') } qw(SpellAnimation CastTextEvent);
     push @bad, "$e: no " . join(' / ', @miss) if @miss;
 }

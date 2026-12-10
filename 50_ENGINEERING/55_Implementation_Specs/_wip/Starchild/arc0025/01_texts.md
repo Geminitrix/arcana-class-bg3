@@ -52,7 +52,7 @@ answer bonus, from `25`.
 |---|---|---|
 | D1 | **Comet** | Hurl a falling star at a target, slowing it. A hit fills you with `<LSTag Type="Status" Tooltip="STARCHILD_AFTERGLOW">`Afterglow`</LSTag>`. |
 | D2 | Shooting Star · Sunspark · Crescent Dart | Shooting Star: the star strikes harder. · Sunspark: radiant sparks scatter onto enemies nearby. · Crescent Dart: the target's movement speed is halved for longer. |
-| D3 | `STARCHILD_AFTERGLOW` | Afterglow · Regains hit points at the end of each turn. The next Outpouring costs no hit points. |
+| D3 | `STARCHILD_AFTERGLOW` | Afterglow · Regains hit points at the end of each turn. While it lasts, Outpouring costs no hit points. *(Owner 2026-12-09: free while it lasts; was "The next Outpouring costs no hit points.")* |
 | D4 | **Outpouring** | Pour starlight into an ally to heal them, at the cost of some of your own hit points. ExtraDescription: Costs [1] of your maximum hit points unless you have Afterglow. Can't be cast at [2] hit points or fewer. |
 | D5 | Lodestar Balm · Noonday Pour · Rising Tide | Lodestar Balm: a focused heal, all of it on one ally. · Noonday Pour: heal an ally; the light spills onto allies nearby and burns enemies beside them. · Rising Tide: heal an ally now and again at the start of the next 2 turns; those who strike them are chilled. |
 | D6 | **Hesperus** | Light the evening star. Until your next Long Rest or combat ends, when an ally falls into Dusk or Nightfall, you can use your reaction to heal them a little and answer it. |

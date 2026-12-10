@@ -84,10 +84,11 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | Rule | Id | Why |
 |---|---|---|
 | A heal reports its answer to Osiris | `STARCHILD_ANSWERED_DUSK_TECH`, `STARCHILD_ANSWERED_NIGHTFALL_TECH` | the count and the step back need an event; the `_TECH` pattern of the Lionheart's Courage |
-| The Moon's tide, by size | `STARCHILD_TIDE_1`…`_6` (one per slot level) and `STARCHILD_TIDE_GREAT` | a tide's `TickFunctors` carry fixed dice; one status per slot, like `LIONHEART_POUNCE_N` (DESIGN had one `STARCHILD_TIDE`) |
+| The Moon's tide, by size | `STARCHILD_TIDE_1`…`_6` (one per slot level) and `STARCHILD_TIDE_GREAT`; **`_7`…`_12`** for the Dawn (pulses doubled, Owner 2026-12-09) | a tide's `TickFunctors` carry fixed dice; one status per slot, like `LIONHEART_POUNCE_N` (DESIGN had one `STARCHILD_TIDE`) |
 | Halo's AC and Starshield | `STARCHILD_HALO`, `STARCHILD_HALO_STARSHIELD`, `STARCHILD_HALO_CORONA` | three different boosts on the ally |
 | Statuses the design named only by their card | `STARCHILD_COMET_SLOW`, `STARCHILD_MOONDEW`, `STARCHILD_STARLINE`, `STARCHILD_STILLNESS`, `STARCHILD_STILLNESS_AURA`, `STARCHILD_LONG_TWILIGHT_BLUE` | one carrier per effect (Comet's slow, Moondew, Starline, the zone, Blue Hour) |
 | The Great Star's level-map table | `Starchild_GreatStar` (`Levelmaps/LevelMapValues.lsx`) | DESIGN §12.3 put it in `Data.txt`; the mod's tables live in `LevelMapValues.lsx` (`Heartsong_Die4`, `Catharsis_Damage`) |
+| Outpouring (§4), Owner 2026-12-09 | `Arcana_Passive_RisingTideChill` (hidden, `OnAttacked`, on every tide); `Projectile_Arcana_Inner_Spell_Outpouring_Sunburn` (the burn, 1.5 m); `STARCHILD_SPILL_TECH` (keeps the target out of its own spill; on her, marks a Dawn spill) | the chill needs an `OnAttacked` passive; a `Target` spell has one area radius; the vanilla Horde Breaker technical-status pattern |
 
 ## Implementation order — feature by feature
 
@@ -97,7 +98,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 1 | *Sing a Hymn* — the Hymns, Unsung — **done 2026-12-09** | 1 | 4 spells + 4 statuses + goal | Stats + Osiris |
 | 2 | *Dusk* — the marks — **done 2026-12-09** | 1 | 1 passive + 4 statuses + goal | Stats + Osiris |
 | 3 | Card · *Comet* — **done 2026-12-09** | 1 | 4 + 20 variants + 2 statuses + 1 Khonsu function | Stats + Khonsu |
-| 4 | Card · *Outpouring* (rank I) | 1 | 4 + 20 variants + 7 statuses | Stats |
+| 4 | Card · *Outpouring* (rank I) — **done 2026-12-09** | 1 | 4 + 20 variants + 14 statuses + 1 passive + 1 explosion | Stats |
 | 5 | *Lantern* | 2 | 4 spells + 3 statuses + goal | Stats + Osiris |
 | 6 | Card · *Hesperus* | 2 | 4 + 20 variants + 3 interrupts + 1 status | Stats |
 | 7 | Card · *Cleansing Rain* | 3 | 4 + 16 variants + 1 status | Stats |
@@ -205,6 +206,8 @@ the list above; `check_cards` and the Story compile with 0 errors.
 | Noonday Pour (Sun) | target N×1d6 + mod; `AreaRadius`-style spill on allies within 3 m N×1d4 (spill never answers); 1d4 Fire on enemies next to the target (2d4 from level 7); Dawn doubles the spill | — | `Shout_HealingWord_Mass` (`AreaRadius 18`, `Ally()`) |
 | Rising Tide (Moon) | now N×1d4 + mod; `ApplyStatus(STARCHILD_TIDE_<N>,100,2)`; attackers of the ally −3 m (status on the ally with `OnAttacked`); Dawn doubles the pulses | — | `TickType "StartTurn"` 195× |
 | First heal | every heal child applies `STARCHILD_FIRST_HEAL_TECH` to SELF (hidden, duration 1, `TickType "StartTurn"`) after its Starfall / Eclipse branch (§19) — **P7** | — | — |
+
+**Built 2026-12-09** (`_wip/Starchild/arc0025/40_outpouring.patch`; variants by `gen_upcast_variants.pl` from `SPL_Starchild_Outpouring.yaml`, `upcast_die: each` and the new `upcast_status: STARCHILD_TIDE`). As built: the container carries Healing Word's animation, sounds and effects, 9 m, `not Self()` (as the 3.1 Astral Infusion: she does not pay HP to heal herself), the cost rule in `ExtraDescription`; the Target children are `using` it (Lodestar Balm) or Lodestar Balm (Noonday Pour, Rising Tide), each repeating `Level` and `UseCosts`. **P6:** the cost is the 3.1 form played in game, `IF(not HasStatus('STARCHILD_AFTERGLOW',context.Source)):DealDamage(SELF,MaxHP/10,,)`, and the lock `not HasHPPercentageWithoutTemporaryHPEqualOrLessThan(11, context.Source)` on the container and each child. **Afterglow is not consumed** (Owner 2026-12-09): every Outpouring is free while it lasts; text D3 now reads "While it lasts, Outpouring costs no hit points.". Each heal is one `RegainHitPoints` per case (Nightfall: + 1d8, Dusk: + 1d4, none), read before the answer's `ApplyStatus(..._ANSWERED_<M>_TECH,100,0)` and `RemoveStatus` (P4); a doubled part is written `1d4+1d4` so the generator gives N×2d4. **Noonday Pour** follows `Target_BurstingSinew` (`AreaRadius 3`, every functor `TARGET:`): `STARCHILD_SPILL_TECH` on the target keeps it out of the spill (the Horde Breaker pattern) and, on her, tells the spill it is a Dawn; both are removed at the end; the spill skips her (`not Self()`); the burn is `TARGET:GROUND:CreateExplosion(Projectile_Arcana_Inner_Spell_Outpouring_Sunburn)`, 1.5 m, enemies, 1d4 Fire or 2d4 from Arcana level 7, not upcast. **Rising Tide** applies `STARCHILD_TIDE_1` (Dawn `_2`), which the generator turns into `_N` / `_2N`; `STARCHILD_TIDE_1`…`_12`: `TickType "StartTurn"`, `TickFunctors "RegainHitPoints(<k>d4)"`, `Passives "Arcana_Passive_RisingTideChill"` (`OnAttacked`, a hit: `ApplyStatus(SELF,RAY_OF_FROST,100,1)` — `SELF` there is the attacker, as Fire Shield). Every child ends with `ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)` (P7, read by §19). Icons: `Spell_Evocation_HealingWord`; the tide `statIcons_RunningWater`. Texts of the tide status and the hidden passive are drafts (not in `01_texts.md`), for the English review. **Open:** `check_cards` asks for `not HasPassive('ARCANA_IS_SPELL', context.Source)` on the Sunburn (its damage must detonate SIGIL); the patch has it, the game copy waits for the next `[fechado]`.
 
 ### 5 · *Lantern* (level 2, cantrip)
 

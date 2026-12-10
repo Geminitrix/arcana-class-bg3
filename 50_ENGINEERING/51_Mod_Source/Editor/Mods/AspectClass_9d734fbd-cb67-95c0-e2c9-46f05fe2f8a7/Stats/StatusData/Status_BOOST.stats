@@ -1295,7 +1295,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="7d6ff578-f7d4-324e-fd9d-5450fcbae406" />
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_AFTERGLOW" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h5042b149gcd25g90dagb2d4g0810ce54b476" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h65e872ccga367g9ac8g13feg1d53a303606e" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h65e872ccga367g9ac8g13feg1d53a303606e" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_CureWounds" />
         <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_AFTERGLOW" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
@@ -1303,6 +1303,229 @@
         <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(SpellCastingAbilityModifier)" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b676ed0f-a3a1-fe57-0e69-67cccf8cc7f4" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_1" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(1d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_TIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(1d4)" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="88f363f3-9dcf-26b4-c7fa-0f46350e1613" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_2" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(2d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_TIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(2d4)" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c33f5484-5df7-66d3-6843-2bd14a5bdd32" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_3" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(3d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_TIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(3d4)" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7fbd6707-8666-bc4b-b42a-91f0057b41c3" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_4" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(4d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_TIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(4d4)" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="8734a02f-e70d-6c42-f622-ab73acdcd3a7" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_5" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(5d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_TIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(5d4)" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c7a33a33-5bc4-daea-5d3a-59256fd285eb" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_6" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(6d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_TIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(6d4)" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="789a3d31-a40c-974a-a156-f4453e1d0a38" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_7" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(7d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_TIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(7d4)" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="6a6f1d05-175d-cf29-6d6f-f966a124e568" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_8" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(8d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_TIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(8d4)" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="80c542b9-9e78-4d5f-f11f-58a82bec894e" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_9" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(9d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_TIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(9d4)" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b67bd2a5-9b6f-ef91-a566-b915ac77bf73" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_10" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(10d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_TIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(10d4)" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="55de8347-7bb5-9462-edd7-105c0a9815cf" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_11" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(11d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_TIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(11d4)" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7f1708cc-2b63-f3f4-e8b5-e36c58d45116" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_12" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(12d4);Distance(3)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_RunningWater" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_TIDE" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(12d4)" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_RisingTideChill" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="eb77a327-9eea-76fc-348c-b4c7f8014669" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_SPILL_TECH" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_SPILL_TECH" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="69033530-7a3a-d2f5-331c-b928be7ae398" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_FIRST_HEAL_TECH" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_FIRST_HEAL_TECH" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
