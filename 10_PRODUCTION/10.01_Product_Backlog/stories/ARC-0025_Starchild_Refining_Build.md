@@ -151,4 +151,6 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   game does not have; they were removed again after the run (stats and `ARCANA_CardFamilies`), so Veilwalker is unchanged.
   Counts: Spell_Target +1+5, Spell_Projectile +3+15, Status_BOOST +2 on both sides, same order; outside Comet the four
   Spell files are byte-identical to the backup; selftest 1288 equal; check_castable 4 OK; check_osiris 42 goals 0
-  errors; check_cards and validate OK (4 old warnings); sync_data. No new goal; the Owner reloads stats (Khonsu changed).
+  errors; check_cards and validate OK (4 old warnings); sync_data. `ARCANA_CardFamilies` gained 27 rows (Comet and its
+  variants; the three Hymns, missing since feature 1 because the generator had not run). **The Owner compiles the Story**
+  (a goal changed) and reloads stats (Khonsu changed).
