@@ -165,3 +165,4 @@ the build kit.
 - 2026-10-17 — QA_ARC created (ARC-0027, Owner: one QA file per playtest): sources QA-0003, GUIDE_ARC-0025_probes, TC_ARC-0023 merged; nothing removed.
 - 2026-12-09 — ARC-0025 standards pass: draft additions D1–D8, V5, V6 for SC37–SC44.
 - 2026-12-09 — SC45: Design and Narrative gates passed; the level-by-level tests come with the build kit.
+- 2026-12-09 — SC46: old 3.1 entries deleted; the build kit tests that none of them is left in the spellbook or lists.

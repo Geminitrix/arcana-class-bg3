@@ -452,8 +452,8 @@ check (OR-13) ran on 2026-12-09 against the Stats of Shared, Gustav and GustavX:
 | Vanilla, reused | `BURNING`, `SILENCED`, `RESTRAINED` | — |
 | Osiris | goals `ARCANA_Starchild_Hymns`, `ARCANA_Starchild_Dusk`, `ARCANA_Starchild_Lantern`, `ARCANA_Starchild_TheGreatStar`, `ARCANA_Aspect_Star` · `LevelMapValue(Starchild_GreatStar)` | — |
 
-**Removed from the game** (OR-10: published entries are never deleted — they leave the lists and progressions and stay
-as unused entries): Final Spark and Recast, Cosmic Omen (3 passives), Stellar Anchor, Lucent Singularity, `Target_Light`,
+**Removed from the game** (SC46: deleted from both copies of the game files, with every reference and their strings; the
+backup of `94_Safety_Backups` keeps them): Final Spark and Recast, Cosmic Omen (3 passives), Stellar Anchor, Lucent Singularity, `Target_Light`,
 Wish Upon a Star (`WISH_UPON_A_STAR`), Lunar Wisp, Star Radiance (`STAR_RADIANCE`, `_AURA`), Astral Fortitude, Moon
 Gravity, Lunar Aegis, Solar Purge, Starbreath, Stellar Grace, Starcall (`STARCALL_SLOW`), Moonlit / Sunlit
 (`STAR_MOONLIT`, `STAR_SUNLIT`, `_II`) and the old Eclipse (`STAR_ECLIPSE`), `Arcana_Passive_Aspect_Star_Awakened_Heal`,

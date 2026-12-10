@@ -4,7 +4,7 @@ Source: names SC32, SC38; rules `21.04/Starchild/DESIGN.md` §4–§8 (SC0–SC4
 `31.03` and the measured Larian corpus — British spelling, no em dash, single quotes, `[n]` as a noun phrase, the first
 mention tagged. A spell `Description` is one imperative line; the fine print goes to `ExtraDescription`. Each child's
 tooltip speaks for its own light only (SC22). Ids from DESIGN §12.5 (approved with the Design gate); old entries
-stay unused (OR-10). `[n]` values come from `25` through `DescriptionParams`, never typed by hand.
+are deleted (SC46). `[n]` values come from `25` through `DescriptionParams`, never typed by hand.
 
 **Vanilla name check** (`english.xml` and the Stats of Shared, Gustav and GustavX, read 2026-12-09; 4,982 display
 names): no Starchild spell, passive or status name matches a vanilla one except **Comet** (vanilla weapon action
@@ -94,7 +94,7 @@ answer bonus, from `25`.
 | E8 | `STARCHILD_DAZZLED` | Name · Description | Dazzled · Blinded by starlight. Attack rolls are reduced by [1]. |
 | E9 | `STARCHILD_TIDE` | Name · Description | Tide · Healing comes in a tide. Regains hit points at the start of each turn. |
 
-## F · Left as they are
+## F · Deleted
 
-Every text of the 3.1 kit's entries that leave (DESIGN §12.5 "Removed from the game"): the entries stay unused and
-leave the lists and progressions; their strings stay for the cleanup of `10.06`.
+Every string of the 3.1 kit's entries that leave (DESIGN §12.5 "Removed from the game") is deleted with its entry
+(SC46), unless another entry still uses it.

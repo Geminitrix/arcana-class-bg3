@@ -91,3 +91,6 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   approved, texts `01_texts.md` approved (`32.04/ARC-0025_Starchild.md`), Comet and Lantern keep their names. Stage 3
   closed; next: the build kit (stage 4) — `SPEC_ARC-0025` rewritten in implementation order and `QA_ARC-0025` level by
   level (no TOOLKIT_ARC, Owner exception above).
+- 2026-12-09 — SC46 (Owner): the 3.1 entries that leave are **deleted** from both copies with every reference and
+  their unused strings (an Owner exception to OR-10; backup in `94`), and the new entries go in each file's Starchild
+  block in level order, card → variants → children, parents first, same order in `.txt` and `.stats`.
