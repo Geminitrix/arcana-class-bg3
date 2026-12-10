@@ -1528,6 +1528,87 @@
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="de1e2f05-10f1-8bfb-e0d4-6693caff760c" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_LANTERN_STARS" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hdf60e3a4gf887g46ffg02a9g83dc6778a325" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hca84e040gd452g5cb9gd04cg8790cc7c8a19" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(6)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Light" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_LANTERN" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="GameplayLight(7.5,false,0.1);Skill(Perception,1);Skill(Investigation,1)" />
+        <field name="AuraRadius" type="IntegerTableFieldDefinition" value="6" />
+        <field name="AuraStatuses" type="StringTableFieldDefinition" value="TARGET:IF(Character() and Ally() and not Self() and not Dead()):ApplyStatus(STARCHILD_LANTERN_STARS_ALLY,100,-1)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="2fc7cd1b-0631-db48-49aa-ee9ca6b3d7bc" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_LANTERN_SUN" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd2ea9ec6g4a4dgab25gac1fg6e9ed5dc69be" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h9b5adda2gf206gb4eeg98adge53fcf49e434" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(6)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Daylight" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_LANTERN" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="GameplayLight(15,false,0.1);Skill(Insight,1);Skill(Persuasion,1)" />
+        <field name="AuraRadius" type="IntegerTableFieldDefinition" value="6" />
+        <field name="AuraStatuses" type="StringTableFieldDefinition" value="TARGET:IF(Character() and Ally() and not Self() and not Dead()):ApplyStatus(STARCHILD_LANTERN_SUN_ALLY,100,-1)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="2c6c7a12-bf77-c704-ecd0-5d912ec406b8" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_LANTERN_MOON" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7b89de81ga0fegddc3g37fdg092a2fed8130" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4481d92cg3c34ga7d3gfc09g922afe728f4c" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(6)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_FaerieFire" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_LANTERN" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="GameplayLight(3,false,0.1);Skill(Deception,1);Skill(SleightOfHand,1)" />
+        <field name="AuraRadius" type="IntegerTableFieldDefinition" value="6" />
+        <field name="AuraStatuses" type="StringTableFieldDefinition" value="TARGET:IF(Character() and Ally() and not Self() and not Dead()):ApplyStatus(STARCHILD_LANTERN_MOON_ALLY,100,-1)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="995d7894-e7d5-64a2-80e4-a589c2eaf9c6" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_LANTERN_STARS_ALLY" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hdf60e3a4gf887g46ffg02a9g83dc6778a325" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb9892537g90acg9b81g49ecg41501713492b" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Light" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_LANTERN_ALLY" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="Skill(Perception,1);Skill(Investigation,1)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d9d1120b-f388-70ce-ffbd-6c4cda3e2924" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_LANTERN_SUN_ALLY" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd2ea9ec6g4a4dgab25gac1fg6e9ed5dc69be" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h46a0c937g99e9g739dgc0acg0b15f41f2b11" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Daylight" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_LANTERN_ALLY" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="Skill(Insight,1);Skill(Persuasion,1)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="da000292-3bbd-4556-55e4-1a33c691523f" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_LANTERN_MOON_ALLY" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7b89de81ga0fegddc3g37fdg092a2fed8130" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7610114bg995cg46a0gf478g74b18b4f3b18" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_FaerieFire" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_LANTERN_ALLY" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="Skill(Deception,1);Skill(SleightOfHand,1)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0ad2c4dd-f4a7-4b44-ae18-7dde502971e3" />

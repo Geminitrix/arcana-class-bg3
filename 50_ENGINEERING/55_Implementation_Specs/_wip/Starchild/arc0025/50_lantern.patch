@@ -1,0 +1,186 @@
+# ARC-0025 feature 5 -- Lantern (level 2, cantrip): the container, Wayfinder / Noonlight / Moonshadow, her three light
+# statuses and the three ally statuses of the aura (SPEC_ARC-0025 §5). The goal ARCANA_Starchild_Lantern is a separate
+# file (Story/RawFiles/Goals): off in combat, back when she leaves it (P8).
+# Texts: 01_texts.md D28-D29 (Narrative gate passed, SC45); the six status descriptions are drafts for the English
+# review (not in 01_texts.md).
+# Sizes: SC36 -- +1 to two skills for her and allies within 6 m; light radius (Owner 2026-12-10): Wayfinder 7.5 m
+# (vanilla LIGHT), Noonlight 15 m (vanilla DAYLIGHT), Moonshadow 3 m (vanilla FAERIE_FIRE / STARRYFORM_LIGHT); the
+# vanilla GameplayLight has no confirmed "dim" parameter, so Moonshadow is only small.
+# New ids (Owner 2026-12-10): STARCHILD_LANTERN_STARS_ALLY, _SUN_ALLY, _MOON_ALLY -- the aura needs its own status, or
+# every ally would become another lantern.
+# Anchors: Target_Arcana_Util_Gen_SingAHymn (Target container, Self(), Shout children, the first child full and the
+# others `using` it); Target_Light (animation, sounds, effects, icon, IsSpell;HasVerbalComponent, ActionPoint:1);
+# LIGHT / DAYLIGHT / FAERIE_FIRE (GameplayLight(r,false,0.1)); MAG_CHARGED_LIGHTNING_AURA (AuraRadius 6 + AuraStatuses
+# TARGET:IF(...):ApplyStatus(X,100,-1)); Requirements "!Combat" (61x vanilla); the Hymn lock as every Starchild child
+# (P2); ApplyStatus(SELF,...,100,-1) with no IgnoreResting = until the long rest (Hymns, feature 1). One StackId for
+# the three lights: a new Lantern replaces the old one.
+
+@loca SC_LANTERN_NAME Lantern
+@loca SC_LANTERN_DESC Become the light until your next Long Rest. You and allies nearby gain a bonus to two skills outside combat.
+@loca SC_LANTERN_STARS_NAME Wayfinder
+@loca SC_LANTERN_STARS_DESC A steady light; Perception and Investigation.
+@loca SC_LANTERN_SUN_NAME Noonlight
+@loca SC_LANTERN_SUN_DESC The brightest light; Insight and Persuasion.
+@loca SC_LANTERN_MOON_NAME Moonshadow
+@loca SC_LANTERN_MOON_DESC A dim, small light; Deception and Sleight of Hand.
+@loca SC_LANTERN_STARS_STATUS Sheds a steady light. This character and allies within [1] have a +1 bonus to Perception and Investigation checks. No effect in combat.
+@loca SC_LANTERN_SUN_STATUS Sheds the brightest light. This character and allies within [1] have a +1 bonus to Insight and Persuasion checks. No effect in combat.
+@loca SC_LANTERN_MOON_STATUS Sheds a dim, small light. This character and allies within [1] have a +1 bonus to Deception and Sleight of Hand checks. No effect in combat.
+@loca SC_LANTERN_STARS_ALLY Has a +1 bonus to Perception and Investigation checks while near the Wayfinder's light.
+@loca SC_LANTERN_SUN_ALLY Has a +1 bonus to Insight and Persuasion checks while near the Noonlight.
+@loca SC_LANTERN_MOON_ALLY Has a +1 bonus to Deception and Sleight of Hand checks while near the Moonshadow.
+
+@file Spell_Target
+@section Target_STARCHILD SPELLS
+
+new entry "Target_Arcana_Util_Gen_Lantern"
+type "SpellData"
+data "SpellType" "Target"
+data "Level" "0"
+data "SpellSchool" "Evocation"
+data "ContainerSpells" "Shout_Arcana_Created_Spell_Lantern_Wayfinder;Shout_Arcana_Created_Spell_Lantern_Noonlight;Shout_Arcana_Created_Spell_Lantern_Moonshadow"
+data "TargetRadius" "1.5"
+data "TargetConditions" "Self()"
+data "Icon" "Spell_Evocation_Light"
+data "DisplayName" "{{SC_LANTERN_NAME}}"
+data "Description" "{{SC_LANTERN_DESC}}"
+data "CastSound" "Spell_Cast_Utility_Light_L0"
+data "VocalComponentSound" "Vocal_Component_Light"
+data "CastTextEvent" "Cast"
+data "UseCosts" "ActionPoint:1"
+data "SpellAnimation" "dd86aa43-8189-4d9f-9a5c-454b5fe4a197,,;,,;94ad1609-9862-499a-8337-5e6a7d9487f9,c8f325f3-9d7d-4387-af85-b3b4257e26cc,f4b7eabd-2875-46fa-bae3-9f4d0a51c955;8373f3da-2368-4a51-98b1-146ec3586660,12971987-e66c-45dd-9843-b4784c30d9a2,279cd9eb-1d9c-4e4c-a44e-e751ae0eae66;cc5b0caf-3ed1-4711-a50d-11dc3f1fdc6a,,;,,;1715b877-4512-472e-9bd0-fd568a112e90,,;499b7945-9eff-40a2-9911-73b8963108e4,,;1d3a29f0-9409-462e-81cd-3f24944f63ca,,"
+data "VerbalIntent" "Utility"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "IsSpell;HasVerbalComponent;IsLinkedSpellContainer"
+data "HitAnimationType" "MagicalNonDamage"
+data "PrepareEffect" "7121a488-7c9a-4ba1-a585-f79aaa77e97c"
+data "CastEffect" "0198563f-c48b-45e0-afb5-46ef9576adff"
+data "Requirements" "!Combat"
+data "Sheathing" "Sheathed"
+
+@file Spell_Shout
+@section Shout_STARCHILD SPELLS
+
+new entry "Shout_Arcana_Created_Spell_Lantern_Wayfinder"
+type "SpellData"
+data "SpellType" "Shout"
+data "Level" "0"
+data "SpellSchool" "Evocation"
+data "SpellContainerID" "Target_Arcana_Util_Gen_Lantern"
+data "ContainerSpells" ""
+data "SpellProperties" "ApplyStatus(SELF,STARCHILD_LANTERN_STARS,100,-1)"
+data "TargetConditions" "Self()"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_STARS')"
+data "Icon" "Spell_Evocation_Light"
+data "DisplayName" "{{SC_LANTERN_STARS_NAME}}"
+data "Description" "{{SC_LANTERN_STARS_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_LANTERN_STARS,100,-1)"
+data "CastSound" "Spell_Cast_Utility_Light_L0"
+data "TargetSound" "Spell_Impact_Utility_Light_L0"
+data "VocalComponentSound" "Vocal_Component_Light"
+data "CastTextEvent" "Cast"
+data "UseCosts" "ActionPoint:1"
+data "SpellAnimation" "dd86aa43-8189-4d9f-9a5c-454b5fe4a197,,;,,;94ad1609-9862-499a-8337-5e6a7d9487f9,c8f325f3-9d7d-4387-af85-b3b4257e26cc,f4b7eabd-2875-46fa-bae3-9f4d0a51c955;8373f3da-2368-4a51-98b1-146ec3586660,12971987-e66c-45dd-9843-b4784c30d9a2,279cd9eb-1d9c-4e4c-a44e-e751ae0eae66;cc5b0caf-3ed1-4711-a50d-11dc3f1fdc6a,,;,,;1715b877-4512-472e-9bd0-fd568a112e90,,;499b7945-9eff-40a2-9911-73b8963108e4,,;1d3a29f0-9409-462e-81cd-3f24944f63ca,,"
+data "VerbalIntent" "Utility"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "IsSpell;HasVerbalComponent"
+data "HitAnimationType" "MagicalNonDamage"
+data "PrepareEffect" "7121a488-7c9a-4ba1-a585-f79aaa77e97c"
+data "CastEffect" "0198563f-c48b-45e0-afb5-46ef9576adff"
+data "TargetEffect" "b94fcfde-d824-4e7d-b9c5-833a50b66537"
+data "Requirements" "!Combat"
+data "Sheathing" "Sheathed"
+
+new entry "Shout_Arcana_Created_Spell_Lantern_Noonlight"
+type "SpellData"
+data "SpellType" "Shout"
+using "Shout_Arcana_Created_Spell_Lantern_Wayfinder"
+data "SpellProperties" "ApplyStatus(SELF,STARCHILD_LANTERN_SUN,100,-1)"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_SUN')"
+data "Icon" "Spell_Evocation_Daylight"
+data "DisplayName" "{{SC_LANTERN_SUN_NAME}}"
+data "Description" "{{SC_LANTERN_SUN_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_LANTERN_SUN,100,-1)"
+
+new entry "Shout_Arcana_Created_Spell_Lantern_Moonshadow"
+type "SpellData"
+data "SpellType" "Shout"
+using "Shout_Arcana_Created_Spell_Lantern_Wayfinder"
+data "SpellProperties" "ApplyStatus(SELF,STARCHILD_LANTERN_MOON,100,-1)"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_MOON')"
+data "Icon" "Spell_Evocation_FaerieFire"
+data "DisplayName" "{{SC_LANTERN_MOON_NAME}}"
+data "Description" "{{SC_LANTERN_MOON_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_LANTERN_MOON,100,-1)"
+
+@file Status_BOOST
+@section STARCHILD STATUS
+
+new entry "STARCHILD_LANTERN_STARS"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_LANTERN_STARS_NAME}}"
+data "Description" "{{SC_LANTERN_STARS_STATUS}}"
+data "DescriptionParams" "Distance(6)"
+data "Icon" "Spell_Evocation_Light"
+data "StackId" "STARCHILD_LANTERN"
+data "Boosts" "GameplayLight(7.5,false,0.1);Skill(Perception,1);Skill(Investigation,1)"
+data "AuraRadius" "6"
+data "AuraStatuses" "TARGET:IF(Character() and Ally() and not Self() and not Dead()):ApplyStatus(STARCHILD_LANTERN_STARS_ALLY,100,-1)"
+data "StatusPropertyFlags" "ForceOverhead"
+
+new entry "STARCHILD_LANTERN_SUN"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_LANTERN_SUN_NAME}}"
+data "Description" "{{SC_LANTERN_SUN_STATUS}}"
+data "DescriptionParams" "Distance(6)"
+data "Icon" "Spell_Evocation_Daylight"
+data "StackId" "STARCHILD_LANTERN"
+data "Boosts" "GameplayLight(15,false,0.1);Skill(Insight,1);Skill(Persuasion,1)"
+data "AuraRadius" "6"
+data "AuraStatuses" "TARGET:IF(Character() and Ally() and not Self() and not Dead()):ApplyStatus(STARCHILD_LANTERN_SUN_ALLY,100,-1)"
+data "StatusPropertyFlags" "ForceOverhead"
+
+new entry "STARCHILD_LANTERN_MOON"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_LANTERN_MOON_NAME}}"
+data "Description" "{{SC_LANTERN_MOON_STATUS}}"
+data "DescriptionParams" "Distance(6)"
+data "Icon" "Spell_Evocation_FaerieFire"
+data "StackId" "STARCHILD_LANTERN"
+data "Boosts" "GameplayLight(3,false,0.1);Skill(Deception,1);Skill(SleightOfHand,1)"
+data "AuraRadius" "6"
+data "AuraStatuses" "TARGET:IF(Character() and Ally() and not Self() and not Dead()):ApplyStatus(STARCHILD_LANTERN_MOON_ALLY,100,-1)"
+data "StatusPropertyFlags" "ForceOverhead"
+
+new entry "STARCHILD_LANTERN_STARS_ALLY"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_LANTERN_STARS_NAME}}"
+data "Description" "{{SC_LANTERN_STARS_ALLY}}"
+data "Icon" "Spell_Evocation_Light"
+data "StackId" "STARCHILD_LANTERN_ALLY"
+data "Boosts" "Skill(Perception,1);Skill(Investigation,1)"
+data "StatusPropertyFlags" "ForceOverhead"
+
+new entry "STARCHILD_LANTERN_SUN_ALLY"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_LANTERN_SUN_NAME}}"
+data "Description" "{{SC_LANTERN_SUN_ALLY}}"
+data "Icon" "Spell_Evocation_Daylight"
+data "StackId" "STARCHILD_LANTERN_ALLY"
+data "Boosts" "Skill(Insight,1);Skill(Persuasion,1)"
+data "StatusPropertyFlags" "ForceOverhead"
+
+new entry "STARCHILD_LANTERN_MOON_ALLY"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_LANTERN_MOON_NAME}}"
+data "Description" "{{SC_LANTERN_MOON_ALLY}}"
+data "Icon" "Spell_Evocation_FaerieFire"
+data "StackId" "STARCHILD_LANTERN_ALLY"
+data "Boosts" "Skill(Deception,1);Skill(SleightOfHand,1)"
+data "StatusPropertyFlags" "ForceOverhead"

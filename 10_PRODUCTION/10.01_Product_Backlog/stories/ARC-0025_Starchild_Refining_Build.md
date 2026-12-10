@@ -184,3 +184,15 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
 - 2026-12-10 — Under `[fechado]`: the Sunburn's `TargetConditions` is back to `not Dead()` in both copies (backup
   `94_Safety_Backups/ARC-0025_2026-12-10_f4unmark/`); both files are byte-identical to the state before the mark;
   check_cards OK (4 warnings, outside this ticket); selftest equal; sync_data.
+- 2026-12-10 — Story compiled by the Owner after feature 4: 0 errors.
+- 2026-12-10 — Owner decisions for feature 5: the aura gives the allies their own status (new ids
+  `STARCHILD_LANTERN_STARS_ALLY`, `_SUN_ALLY`, `_MOON_ALLY`); light radii 7.5 / 15 / 3 m (vanilla Light, Daylight, Faerie Fire).
+- 2026-12-10 — **Stage 5, feature 5 applied** (*Lantern*). Backup `94_Safety_Backups/ARC-0025_2026-12-10_f5/`.
+  `50_lantern.patch`: the container `Target_Arcana_Util_Gen_Lantern`, Wayfinder / Noonlight / Moonshadow (Shout, Hymn
+  lock, `Requirements "!Combat"`, vanilla Light's presentation), `STARCHILD_LANTERN_STARS/SUN/MOON` (light, two skills
+  +1, aura 6 m) and the three `_ALLY` statuses; 14 new English strings (the six status texts are drafts). New goal
+  `ARCANA_Starchild_Lantern` (P8 plan A): off on her `EnteredCombat`, back on her `LeftCombat`, `Dying` drops it.
+  Counts: Spell_Target +1, Spell_Shout +3, Status_BOOST +6 on both sides, same order; outside the new entries every file
+  is byte-identical to the backup; selftest 1338 equal; check_castable 4 OK; check_cards OK; check_osiris 43 goals
+  0 errors; validate 0 errors, 6 warnings (as before); sync_data. No upcast variants (a cantrip). **The Owner compiles
+  the Story** (a new goal) and reloads stats.

@@ -1,0 +1,59 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_Starchild_Lantern((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "");
+NOT DB_ARCANA_Starchild_Lantern((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "");
+
+KBSECTION
+// Lantern (ARC-0025 feature 5, SPEC P8): the light is off in combat and back after it. When the Starchild enters a
+// fight with a Lantern on, the goal keeps which one and removes it (her light, her skills and the aura on her allies go
+// with it); when she leaves the fight, it gives it back until the long rest. A death in the fight fires Dying before
+// LeftCombat, so Dying drops the row and a fallen Starchild gets no light back.
+// The return hooks LeftCombat, not CombatEnded (the SPEC's line): CombatEnded carries only the combat, not who was in it.
+//
+// DBs: DB_ARCANA_Starchild_Lantern(SC, Status) -- the Lantern she had when the fight began.
+// Calls nothing outside this goal.
+
+//REGION Off in combat
+IF
+EnteredCombat((CHARACTER)_SC, _)
+AND
+HasActiveStatus(_SC, "STARCHILD_LANTERN_STARS", 1)
+THEN
+DB_ARCANA_Starchild_Lantern(_SC, "STARCHILD_LANTERN_STARS");
+RemoveStatus(_SC, "STARCHILD_LANTERN_STARS", _SC);
+
+IF
+EnteredCombat((CHARACTER)_SC, _)
+AND
+HasActiveStatus(_SC, "STARCHILD_LANTERN_SUN", 1)
+THEN
+DB_ARCANA_Starchild_Lantern(_SC, "STARCHILD_LANTERN_SUN");
+RemoveStatus(_SC, "STARCHILD_LANTERN_SUN", _SC);
+
+IF
+EnteredCombat((CHARACTER)_SC, _)
+AND
+HasActiveStatus(_SC, "STARCHILD_LANTERN_MOON", 1)
+THEN
+DB_ARCANA_Starchild_Lantern(_SC, "STARCHILD_LANTERN_MOON");
+RemoveStatus(_SC, "STARCHILD_LANTERN_MOON", _SC);
+
+IF
+Dying(_SC)
+AND
+DB_ARCANA_Starchild_Lantern(_SC, _Status)
+THEN
+NOT DB_ARCANA_Starchild_Lantern(_SC, _Status);
+
+IF
+LeftCombat((CHARACTER)_SC, _)
+AND
+DB_ARCANA_Starchild_Lantern(_SC, _Status)
+THEN
+NOT DB_ARCANA_Starchild_Lantern(_SC, _Status);
+ApplyStatus(_SC, _Status, -1.0, 1, _SC);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

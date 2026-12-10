@@ -187,14 +187,14 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L2.1 · Lantern gives its light and +1 to two skills
 - **Rule:** SC27, SC36; SPEC §5
 - **Steps:** Out of combat, one day each Hymn: cast Wayfinder, Noonlight, Moonshadow; check the skills of her and an ally within 6 m.
-- **Expected:** Wayfinder medium light, +1 Perception and Investigation; Noonlight the largest light, +1 Insight and Persuasion; Moonshadow a dim small light, +1 Deception and Sleight of Hand; until a long rest.
-- **Fails if:** wrong skills, no light, or the ally doesn't get it.
+- **Expected:** Wayfinder medium light, +1 Perception and Investigation; Noonlight the largest light, +1 Insight and Persuasion; Moonshadow a dim small light, +1 Deception and Sleight of Hand; until a long rest. Light radius 7.5 m / 15 m / 3 m (Owner 2026-12-10). The ally shows the light's name (`STARCHILD_LANTERN_<X>_ALLY`) only within 6 m, and loses it on walking away. Each light is greyed out without its Hymn; a second Lantern replaces the first.
+- **Fails if:** wrong skills, no light, the ally doesn't get it (or keeps it far away), or the ally becomes a light too. *Watch the overhead text on the ally when walking in and out of the 6 m: if it repeats too often, drop `ForceOverhead` from the ally status.*
 - **Result:** —
 
 ### L2.2 · Lantern goes out in combat and comes back after
 - **Rule:** SC27; SPEC §5 (P8)
 - **Steps:** With Lantern on, start a fight; end it.
-- **Expected:** the light and the bonus are gone during the fight and back when it ends.
+- **Expected:** the light and the bonus are gone during the fight and back when it ends. Built with `ARCANA_Starchild_Lantern`: removed on her `EnteredCombat`, back on her `LeftCombat`, the same light. Also: let her fall in the fight (Downed or dead) and end it; the light comes back only if she is alive and left the fight standing or revived. Long rest after: the light is gone.
 - **Fails if:** the bonus works in combat, or doesn't come back.
 - **Result:** —
 

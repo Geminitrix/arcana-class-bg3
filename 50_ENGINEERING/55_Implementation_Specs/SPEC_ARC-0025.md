@@ -89,6 +89,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | Statuses the design named only by their card | `STARCHILD_COMET_SLOW`, `STARCHILD_MOONDEW`, `STARCHILD_STARLINE`, `STARCHILD_STILLNESS`, `STARCHILD_STILLNESS_AURA`, `STARCHILD_LONG_TWILIGHT_BLUE` | one carrier per effect (Comet's slow, Moondew, Starline, the zone, Blue Hour) |
 | The Great Star's level-map table | `Starchild_GreatStar` (`Levelmaps/LevelMapValues.lsx`) | DESIGN §12.3 put it in `Data.txt`; the mod's tables live in `LevelMapValues.lsx` (`Heartsong_Die4`, `Catharsis_Damage`) |
 | Outpouring (§4), Owner 2026-12-09 | `Arcana_Passive_RisingTideChill` (hidden, `OnAttacked`, on every tide); `Projectile_Arcana_Inner_Spell_Outpouring_Sunburn` (the burn, 1.5 m); `STARCHILD_SPILL_TECH` (keeps the target out of its own spill; on her, marks a Dawn spill) | the chill needs an `OnAttacked` passive; a `Target` spell has one area radius; the vanilla Horde Breaker technical-status pattern |
+| Lantern (§5), Owner 2026-12-10 | `STARCHILD_LANTERN_STARS_ALLY`, `_SUN_ALLY`, `_MOON_ALLY` | the aura needs its own status for the allies (the same status would make every ally another lantern); the vanilla aura pattern |
 
 ## Implementation order — feature by feature
 
@@ -99,7 +100,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 2 | *Dusk* — the marks — **done 2026-12-09** | 1 | 1 passive + 4 statuses + goal | Stats + Osiris |
 | 3 | Card · *Comet* — **done 2026-12-09** | 1 | 4 + 20 variants + 2 statuses + 1 Khonsu function | Stats + Khonsu |
 | 4 | Card · *Outpouring* (rank I) — **done 2026-12-09** | 1 | 4 + 20 variants + 14 statuses + 1 passive + 1 explosion | Stats |
-| 5 | *Lantern* | 2 | 4 spells + 3 statuses + goal | Stats + Osiris |
+| 5 | *Lantern* — **done 2026-12-10** | 2 | 4 spells + 6 statuses + goal | Stats + Osiris |
 | 6 | Card · *Hesperus* | 2 | 4 + 20 variants + 3 interrupts + 1 status | Stats |
 | 7 | Card · *Cleansing Rain* | 3 | 4 + 16 variants + 1 status | Stats |
 | 8 | *Nightfall* — Outpouring rank II | 4 | 1 passive | Stats (the goal reads it) |
@@ -218,6 +219,8 @@ the list above; `check_cards` and the Story compile with 0 errors.
 |---|---|---|---|
 | The light | status `Boosts "GameplayLight(<r>,false,0.1);Skill(<A>,1);Skill(<B>,1)"`, aura to allies within 6 m; `Requirements "!Combat"` on the children | radius by light; +1 | vanilla `LIGHT` `GameplayLight(7.5,false,0.1)`; `Requirements "!Combat"` 61× |
 | Off in combat | goal: `EnteredCombat` removes it and keeps a row; `CombatEnded` gives it back — **P8** (plan B: `IF(not InCombat())` around the boosts) | — | :1194, :1199 |
+
+**Built 2026-12-10** (`_wip/Starchild/arc0025/50_lantern.patch`, goal `ARCANA_Starchild_Lantern`). As built: the container is the *Sing a Hymn* pattern (`Target`, `Self()`, Shout children; Wayfinder full, the other two `using` it), with vanilla *Light*'s animation, sounds, effects and cost (1 action, `IsSpell;HasVerbalComponent`); container and children carry `Requirements "!Combat"`, each child its Hymn lock. A child applies its light `ApplyStatus(SELF,STARCHILD_LANTERN_<X>,100,-1)` (no `IgnoreResting`: until the long rest); the three share `StackId STARCHILD_LANTERN`, so a new Lantern replaces the old. Her status: `GameplayLight(<r>,false,0.1)` and the two `Skill(<A>,1)`, `AuraRadius 6`, `AuraStatuses "TARGET:IF(Character() and Ally() and not Self() and not Dead()):ApplyStatus(STARCHILD_LANTERN_<X>_ALLY,100,-1)"` (vanilla `MAG_CHARGED_LIGHTNING_AURA`); the ally status has only the skills. Radii (Owner 2026-12-10): 7.5 m (vanilla `LIGHT`), 15 m (`DAYLIGHT`), 3 m (`FAERIE_FIRE`); `GameplayLight` has no confirmed "dim" parameter, so Moonshadow is only small. **P8, plan A:** the goal removes her light on `EnteredCombat` and keeps a row `DB_ARCANA_Starchild_Lantern(SC, Status)`, and gives it back on her `LeftCombat` (not `CombatEnded`, which names no character); `Dying` drops the row first, so a fallen Starchild gets no light back. Status texts are drafts (not in `01_texts.md`), for the English review.
 
 ### 6 · Card · *Hesperus* (level 2, card-passive)
 

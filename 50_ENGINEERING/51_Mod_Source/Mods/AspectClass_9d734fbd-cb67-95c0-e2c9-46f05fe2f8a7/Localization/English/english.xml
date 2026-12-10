@@ -1854,4 +1854,18 @@
   <content contentuid="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1">Rising Tide</content>
   <content contentuid="h0d168230g9107gdd3eg61fcg3a69b1434f35" version="1">Heal an ally now and again at the start of the next 2 turns; those who strike them are chilled.</content>
   <content contentuid="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1">Regains [1] hit points at the start of each turn. Enemies that hit this character have their movement speed reduced by [2].</content>
+  <content contentuid="h26a96855geed2g3d17g7c0bg125fbdaae03e" version="1">Lantern</content>
+  <content contentuid="h6e9ac8edg94d0g81dfg176dg3de75aa6ecc2" version="1">Become the light until your next Long Rest. You and allies nearby gain a bonus to two skills outside combat.</content>
+  <content contentuid="hdf60e3a4gf887g46ffg02a9g83dc6778a325" version="1">Wayfinder</content>
+  <content contentuid="h09907c0ag448ageb4cg7f24g884c9349b0c8" version="1">A steady light; Perception and Investigation.</content>
+  <content contentuid="hd2ea9ec6g4a4dgab25gac1fg6e9ed5dc69be" version="1">Noonlight</content>
+  <content contentuid="hafc2cf7agd755g3593gc698g518d460669fa" version="1">The brightest light; Insight and Persuasion.</content>
+  <content contentuid="h7b89de81ga0fegddc3g37fdg092a2fed8130" version="1">Moonshadow</content>
+  <content contentuid="h0d8059a4g7ef6g7e0cgc83eg3a7b3632465a" version="1">A dim, small light; Deception and Sleight of Hand.</content>
+  <content contentuid="hca84e040gd452g5cb9gd04cg8790cc7c8a19" version="1">Sheds a steady light. This character and allies within [1] have a +1 bonus to Perception and Investigation checks. No effect in combat.</content>
+  <content contentuid="h9b5adda2gf206gb4eeg98adge53fcf49e434" version="1">Sheds the brightest light. This character and allies within [1] have a +1 bonus to Insight and Persuasion checks. No effect in combat.</content>
+  <content contentuid="h4481d92cg3c34ga7d3gfc09g922afe728f4c" version="1">Sheds a dim, small light. This character and allies within [1] have a +1 bonus to Deception and Sleight of Hand checks. No effect in combat.</content>
+  <content contentuid="hb9892537g90acg9b81g49ecg41501713492b" version="1">Has a +1 bonus to Perception and Investigation checks while near the Wayfinder's light.</content>
+  <content contentuid="h46a0c937g99e9g739dgc0acg0b15f41f2b11" version="1">Has a +1 bonus to Insight and Persuasion checks while near the Noonlight.</content>
+  <content contentuid="h7610114bg995cg46a0gf478g74b18b4f3b18" version="1">Has a +1 bonus to Deception and Sleight of Hand checks while near the Moonshadow.</content>
 </contentList>

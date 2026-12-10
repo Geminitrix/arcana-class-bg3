@@ -1,24 +1,17 @@
 id: SPL_Starchild_Lantern
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R4 sizes approved (SC36)"
+reviewed: "2026-12-10 ARC-0025 — built (feature 5): values moved from pending_build to the game; SC27, SC36; Owner 2026-12-10: light radii 7.5 / 15 / 3 m, the aura's ally statuses STARCHILD_LANTERN_<X>_ALLY"
 kind: spell
 subclass: Starchild
-ticket: ARC-0023
+ticket: ARC-0025
 design: "21.04/Starchild/DESIGN.md §5.1, §13"
 balance_report: "22.05/Starchild.md"
-game_ids: [Target_Arcana_Drawn_Spell_LucentSingularity]
+game_ids: [Shout_Arcana_Created_Spell_Lantern_Wayfinder, Shout_Arcana_Created_Spell_Lantern_Noonlight, Shout_Arcana_Created_Spell_Lantern_Moonshadow]
 values:
-  range:    { value: 18, unit: metres }
-  radius:   { value: 15, unit: metres, note: "Daylight surface; dispels magical darkness; Difficult Terrain and Faerie Fire on enemies" }
-  duration: { value: 2, unit: turns, note: "Concentration (Lucent Singularity today)" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  name_next:    { value: "Lantern (Wayfinder · Noonlight · Moonshadow)", note: "SC27, SC28, SC32; cantrip, outside the PC deck; replaces the vanilla Light" }
-  duration_next: { value: "until a long rest", note: "no effect in combat (probe)" }
-  skill_bonus:  { value: "+1", unit: bonus, note: "below Weaver Hand: Guide" }
-  ally_radius:  { value: "6", unit: metres }
-  stars_light:  { value: "medium", note: "Wayfinder: Perception, Investigation" }
-  sun_light:    { value: "the largest, bright", note: "Noonlight: Insight, Persuasion" }
-  moon_light:   { value: "dim, small", note: "Moonshadow: Deception, Sleight of Hand" }
-  retires:      { value: "range, radius, duration" }
+  name:        { value: "Lantern (Wayfinder · Noonlight · Moonshadow)", note: "SC27, SC28, SC32; cantrip (level 2), outside the PC deck, replaces the vanilla Light (lists, feature 20); container Target_Arcana_Util_Gen_Lantern; each light locked to its Hymn" }
+  duration:    { value: "until a long rest", note: "can't be cast in combat; ARCANA_Starchild_Lantern removes it when she enters a fight and gives it back when she leaves (P8)" }
+  skill_bonus: { value: "+1", unit: bonus, note: "two skills, for her and allies within 6 m (aura); below Weaver Hand: Guide (SC36)" }
+  ally_radius: { value: 6, unit: metres }
+  stars_light: { value: 7.5, unit: metres, note: "Wayfinder (STARCHILD_LANTERN_STARS): Perception, Investigation; vanilla LIGHT's radius" }
+  sun_light:   { value: 15, unit: metres, note: "Noonlight (STARCHILD_LANTERN_SUN): Insight, Persuasion; vanilla DAYLIGHT's radius" }
+  moon_light:  { value: 3, unit: metres, note: "Moonshadow (STARCHILD_LANTERN_MOON): Deception, Sleight of Hand; vanilla FAERIE_FIRE's radius; GameplayLight has no confirmed 'dim' parameter, so only small" }
+  cost:        { value: "1 action", note: "vanilla Light" }
