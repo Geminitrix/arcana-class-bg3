@@ -1,7 +1,7 @@
 ---
 id: 00.01/Operating_Rules
 owner: Owner (changes need the Owner's OK)
-updated: 2026-12-07 (OR-16 one Osiris goal per feature — Owner, ARC-0009; OR-59 v2: origin + kind, debug `<Type>_DEBUG_` — Owner, ARC-0037; OR-59 subclass words = display names — Owner, ARC-0038)
+updated: 2026-12-09 (OR-61 Stats organized by subclass and level, OR-62 3.1 entries deleted until 4.0 ships — Owner, ARC-0025; OR-16 one Osiris goal per feature — Owner, ARC-0009; OR-59 v2: origin + kind, debug `<Type>_DEBUG_` — Owner, ARC-0037; OR-59 subclass words = display names — Owner, ARC-0038)
 replaces: Studio_Architecture_and_Agile_Flow_v0.4_PT.md (archived 2026-10-17, 93), 00.07 Implementation_Policy, the rule sections of AGENTS.md
 ---
 
@@ -54,7 +54,7 @@ is the ticket's `status:` field; the board (`/sync-board`) shows it.
   copy filled only by `sync_data`. Nothing but the mod lives in `Data`: documents, backups and outputs go to the
   project. Vanilla data is packed there (no loose files) — read the local extraction or use `Divine.exe` with absolute
   paths (`57.06/Environment_and_Workflows.md`). The folder name and the `ARCANA_` / `Arcana_` / `<Type>_Arcana_*` prefixes are fixed
-  (ADR-0002); a published entry is never renamed or deleted.
+  (ADR-0002); a published entry is never renamed or deleted (until 4.0 ships, see OR-62).
 - **OR-11** **The Owner implements everything in the Toolkit.** Claude writes in the game copy only to fix a divergence
   found in verification (stage 5) or when the Owner asks for a specific change — and only when the message starts with
   **`[fechado]`** and names the ticket (`ARC-####`, `implementation: owner`). `[aberto]` or no tag = game or Toolkit open
@@ -74,6 +74,16 @@ is the ticket's `status:` field; the board (`/sync-board`) shows it.
   what it reads from other goals and the PROCs it calls. A feature whole in Stats has no goal. Goals answer one event
   in alphabetical order, so a rule that must follow another goal's work runs through a PROC hook, never through its
   own copy of the event.
+- **OR-61** **The Stats stay organized by subclass and level** (Owner, 2026-12-09, ARC-0025). In every Stats file each subclass
+  has its own block, opened by a separator entry (`STARCHILD SPELLS`, `STARCHILD STATUS`, `STARCHILD PASSIVES`,
+  `STARCHILD INTERRUPTS`). A new entry goes in its subclass's block of the file of its type, in the order of the level the
+  player receives it; each card is followed by its variants (`_2`…`_6`) and then its children; a status follows the feature
+  that creates it, the Awakening's last; a parent comes before the entries that inherit from it (`using`). Both copies
+  (`.txt` and `.stats`) keep the same order.
+- **OR-62** **Until 4.0 ships, a 3.1 entry that leaves a subclass is deleted** (Owner, 2026-12-09, ARC-0025; an exception to
+  OR-10's "never deleted"). 4.0 already breaks 3.1 saves (ARC-0037 renamed every id), so a leaving entry is deleted from
+  both copies with every reference to it (lists, progressions, Osiris, `CardDB.lua`) and its strings when no other entry
+  uses them; the OR-12 backup keeps it. Once 4.0 is published, OR-10 holds again for every published entry.
 
 ## 3. Where each truth lives (write it once)
 

@@ -94,3 +94,5 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
 - 2026-12-09 — SC46 (Owner): the 3.1 entries that leave are **deleted** from both copies with every reference and
   their unused strings (an Owner exception to OR-10; backup in `94`), and the new entries go in each file's Starchild
   block in level order, card → variants → children, parents first, same order in `.txt` and `.stats`.
+- 2026-12-09 — Rulebook (Owner: "Sim, registre"; OR-58): **OR-61** Stats organized by subclass block and level, **OR-62**
+  3.1 entries that leave are deleted until 4.0 ships (OR-10 points to it). SC46 now follows OR-61 / OR-62.
