@@ -1828,4 +1828,10 @@
   <content contentuid="hd54b5d1dgfcebgde13ged6eg2dbaa7f575f2" version="1">Your light comes in a tide: part of each heal now, the rest over the next turns, and those who strike the healed are chilled.</content>
   <content contentuid="hba5377bagff36gf7ffgbe8ag69d9b28017d6" version="1">Unsung</content>
   <content contentuid="h33ec9318gc995ge1a5gac1ag3591f70bb6c2" version="1">Your light flickers, dim and waiting. Sing a Hymn to choose your light.</content>
+  <content contentuid="h3c1c8c04gd9e2g4116g6195ga11a038404fb" version="1">Dusk</content>
+  <content contentuid="h5ce985c4gc714g0171gca35gc6e24657afe7" version="1">When an ally falls below half their hit points, &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; falls on them. Your next heal on them answers it and heals more.</content>
+  <content contentuid="h1cfd4a03gdb8fgf159ge19ag43352d08ea61" version="1">A mark appears each time an ally drops past the threshold. Healing them back above it, from any source, lifts it. A Downed ally carries no mark.</content>
+  <content contentuid="ha6ff5215g3ce5gee58g8ad6gdbe64b899f81" version="1">Dusk falls on this ally. The Starchild's next heal answers it.</content>
+  <content contentuid="hdcf306ccg64f8ga34dg6d6cg5b08e5bb06ce" version="1">Nightfall</content>
+  <content contentuid="hba42f652ge0b0g153agdfbbg74bdf675a94a" version="1">Night has fallen on this ally. The Starchild's next heal brings the Dawn.</content>
 </contentList>

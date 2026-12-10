@@ -1,0 +1,260 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+
+KBSECTION
+// Dusk and Nightfall (ARC-0025 features 2, 8, 13, 16): the Starchild's marks. A mark appears on each downward crossing
+// of a line (Dusk below 1/2; below 1/4 Nightfall once she has Nightfall, Dusk before it); rising above 1/4 steps
+// Nightfall back to Dusk, rising above 1/2 lifts either, from any source; Downed clears them. Long Twilight moves the
+// Dusk line to 2/3, Blue Hour the Nightfall line to 1/3. Only her allies carry marks, herself too once she has Light
+// in the Dark. The marks also end with the fight (RemoveEvents OnCombatEnded) and on the reset below.
+// Her heals answer a mark with STARCHILD_ANSWERED_DUSK_TECH / _NIGHTFALL_TECH; the answer runs
+// PROC_ARCANA_Starchild_Answered(SC, Ally, "DUSK" | "NIGHTFALL"), which ARCANA_Aspect_Star also answers (the count).
+//
+// DBs: DB_ARCANA_Starchild_HP(Char, Pct)          the last HP percentage of every combatant; deleted on the reset.
+//      DB_ARCANA_Starchild_Lines(Char, Dusk, Night) transient, the lines of one HP change.
+// Reads DB_ARCANA_Aspect_InCombat (ARCANA_Aspect_Common.txt); answers PROC_ARCANA_Aspect_Reset.
+// Defines PROC_ARCANA_Starchild_Answered.
+
+//REGION Who marks whom
+// a Starchild marks an ally; herself only with Light in the Dark
+QRY
+QRY_ARCANA_Starchild_Marks((CHARACTER)_SC, (CHARACTER)_X)
+AND
+_SC != _X
+AND
+HasPassive(_SC, "Arcana_Passive_Dusk", 1)
+AND
+IsAlly(_SC, _X, 1)
+THEN
+DB_NOOP(1);
+
+QRY
+QRY_ARCANA_Starchild_Marks((CHARACTER)_SC, (CHARACTER)_X)
+AND
+_SC == _X
+AND
+HasPassive(_SC, "Arcana_Passive_LightInTheDark", 1)
+THEN
+DB_NOOP(1);
+//END_REGION
+
+//REGION The lines
+PROC
+PROC_ARCANA_Starchild_Lines((CHARACTER)_X)
+THEN
+DB_ARCANA_Starchild_Lines(_X, 50.0, 25.0);
+
+PROC
+PROC_ARCANA_Starchild_Lines((CHARACTER)_X)
+AND
+HasActiveStatus(_X, "STARCHILD_LONG_TWILIGHT", 1)
+AND
+DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night)
+THEN
+NOT DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night);
+DB_ARCANA_Starchild_Lines(_X, 66.7, _Night);
+
+PROC
+PROC_ARCANA_Starchild_Lines((CHARACTER)_X)
+AND
+HasActiveStatus(_X, "STARCHILD_LONG_TWILIGHT_BLUE", 1)
+AND
+DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night)
+THEN
+NOT DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night);
+DB_ARCANA_Starchild_Lines(_X, 66.7, 33.3);
+
+PROC
+PROC_ARCANA_Starchild_ClearLines((CHARACTER)_X)
+AND
+DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night)
+THEN
+NOT DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night);
+//END_REGION
+
+//REGION HP changes
+// the first reading of a fight: on entering it, or on the first change if the entry came first
+IF
+EnteredCombat((CHARACTER)_X, _)
+AND
+NOT DB_ARCANA_Starchild_HP(_X, _)
+AND
+GetHitpointsPercentage(_X, _Pct)
+THEN
+DB_ARCANA_Starchild_HP(_X, _Pct);
+
+IF
+HitpointsChanged((CHARACTER)_X, _New)
+AND
+DB_ARCANA_Aspect_InCombat(_X, _Combat)
+AND
+DB_ARCANA_Starchild_HP(_X, _Old)
+THEN
+PROC_ARCANA_Starchild_Lines(_X);
+PROC_ARCANA_Starchild_Cross(_X, _Combat, _Old, _New);
+PROC_ARCANA_Starchild_ClearLines(_X);
+NOT DB_ARCANA_Starchild_HP(_X, _Old);
+DB_ARCANA_Starchild_HP(_X, _New);
+
+IF
+HitpointsChanged((CHARACTER)_X, _New)
+AND
+DB_ARCANA_Aspect_InCombat(_X, _)
+AND
+NOT DB_ARCANA_Starchild_HP(_X, _)
+THEN
+DB_ARCANA_Starchild_HP(_X, _New);
+//END_REGION
+
+//REGION Crossings
+// Rules run in file order: Nightfall last, so it wins over a Dusk from a Starchild without it.
+// Down past the Dusk line, staying above the Nightfall line
+PROC
+PROC_ARCANA_Starchild_Cross((CHARACTER)_X, (GUIDSTRING)_Combat, (REAL)_Old, (REAL)_New)
+AND
+DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night)
+AND
+_Old >= _Dusk
+AND
+_New < _Dusk
+AND
+_New >= _Night
+AND
+DB_ARCANA_Aspect_InCombat(_SC, _Combat)
+AND
+QRY_ARCANA_Starchild_Marks(_SC, _X)
+THEN
+RemoveStatus(_X, "STARCHILD_NIGHTFALL", _SC);
+ApplyStatus(_X, "STARCHILD_DUSK", -1.0, 1, _SC);
+
+// Down past the Nightfall line, for a Starchild without Nightfall yet: Dusk
+PROC
+PROC_ARCANA_Starchild_Cross((CHARACTER)_X, (GUIDSTRING)_Combat, (REAL)_Old, (REAL)_New)
+AND
+_New > 0.0
+AND
+DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night)
+AND
+_Old >= _Night
+AND
+_New < _Night
+AND
+DB_ARCANA_Aspect_InCombat(_SC, _Combat)
+AND
+QRY_ARCANA_Starchild_Marks(_SC, _X)
+AND
+HasPassive(_SC, "Arcana_Passive_Nightfall", 0)
+THEN
+ApplyStatus(_X, "STARCHILD_DUSK", -1.0, 1, _SC);
+
+// Down past the Nightfall line, for a Starchild with Nightfall
+PROC
+PROC_ARCANA_Starchild_Cross((CHARACTER)_X, (GUIDSTRING)_Combat, (REAL)_Old, (REAL)_New)
+AND
+_New > 0.0
+AND
+DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night)
+AND
+_Old >= _Night
+AND
+_New < _Night
+AND
+DB_ARCANA_Aspect_InCombat(_SC, _Combat)
+AND
+QRY_ARCANA_Starchild_Marks(_SC, _X)
+AND
+HasPassive(_SC, "Arcana_Passive_Nightfall", 1)
+THEN
+RemoveStatus(_X, "STARCHILD_DUSK", _SC);
+ApplyStatus(_X, "STARCHILD_NIGHTFALL", -1.0, 1, _SC);
+
+// Up past the Nightfall line, still below the Dusk line: Nightfall steps back to Dusk
+PROC
+PROC_ARCANA_Starchild_Cross((CHARACTER)_X, (GUIDSTRING)_Combat, (REAL)_Old, (REAL)_New)
+AND
+DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night)
+AND
+_Old < _Night
+AND
+_New >= _Night
+AND
+_New < _Dusk
+AND
+HasActiveStatus(_X, "STARCHILD_NIGHTFALL", 1)
+AND
+DB_ARCANA_Aspect_InCombat(_SC, _Combat)
+AND
+QRY_ARCANA_Starchild_Marks(_SC, _X)
+THEN
+RemoveStatus(_X, "STARCHILD_NIGHTFALL", _SC);
+ApplyStatus(_X, "STARCHILD_DUSK", -1.0, 1, _SC);
+
+// Up past the Dusk line: either mark lifts
+PROC
+PROC_ARCANA_Starchild_Cross((CHARACTER)_X, (GUIDSTRING)_Combat, (REAL)_Old, (REAL)_New)
+AND
+DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night)
+AND
+_New >= _Dusk
+THEN
+PROC_ARCANA_Starchild_Lift(_X);
+
+PROC
+PROC_ARCANA_Starchild_Lift((CHARACTER)_X)
+AND
+HasActiveStatus(_X, "STARCHILD_DUSK", 1)
+THEN
+RemoveStatus(_X, "STARCHILD_DUSK", _X);
+
+PROC
+PROC_ARCANA_Starchild_Lift((CHARACTER)_X)
+AND
+HasActiveStatus(_X, "STARCHILD_NIGHTFALL", 1)
+THEN
+RemoveStatus(_X, "STARCHILD_NIGHTFALL", _X);
+
+// Downed clears the mark
+IF
+DownedChanged(_X, 1)
+THEN
+PROC_ARCANA_Starchild_Lift(_X);
+//END_REGION
+
+//REGION Answers
+IF
+StatusApplied((CHARACTER)_Ally, "STARCHILD_ANSWERED_DUSK_TECH", (CHARACTER)_SC, _)
+THEN
+PROC_ARCANA_Starchild_Answered(_SC, _Ally, "DUSK");
+
+IF
+StatusApplied((CHARACTER)_Ally, "STARCHILD_ANSWERED_NIGHTFALL_TECH", (CHARACTER)_SC, _)
+THEN
+PROC_ARCANA_Starchild_Answered(_SC, _Ally, "NIGHTFALL");
+
+// The heal removes the mark in its own functors; this makes sure of it. Her own mark (Light in the Dark) is never
+// consumed by a heal.
+PROC
+PROC_ARCANA_Starchild_Answered((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Mark)
+AND
+_SC != _Ally
+THEN
+PROC_ARCANA_Starchild_Lift(_Ally);
+//END_REGION
+
+//REGION Reset
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Starchild_HP(_Char, _Pct)
+THEN
+NOT DB_ARCANA_Starchild_HP(_Char, _Pct);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+THEN
+PROC_ARCANA_Starchild_Lift(_Char);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

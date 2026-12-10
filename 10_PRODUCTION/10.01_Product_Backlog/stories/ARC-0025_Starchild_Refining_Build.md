@@ -127,3 +127,12 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   of the file; now siblings keep the patch order and each new object goes next to its `.txt` neighbour. Feature 1 was
   removed and reapplied with the fixed tool; all 19 stats files now list their entries in the same order on both
   sides. **The Owner compiles the Story** (new goal).
+- 2026-12-09 — The Story compiled with 0 errors after feature 1 (Owner, `[fechado] ARC-0025`).
+- 2026-12-09 — **Stage 5, feature 2 applied** (*Dusk*). Backup `94_Safety_Backups/ARC-0025_2026-12-09_f2/`.
+  `20_dusk.patch`: `Arcana_Passive_Dusk`, `STARCHILD_DUSK`, `STARCHILD_NIGHTFALL`, `STARCHILD_ANSWERED_DUSK_TECH`,
+  `STARCHILD_ANSWERED_NIGHTFALL_TECH`, 6 English strings (texts C1–C3, C5); goal `ARCANA_Starchild_Dusk` (marks on
+  downward crossings, step back, lift, Downed, the answer event; already reads Nightfall, Light in the Dark and Long
+  Twilight / Blue Hour, so features 8, 13 and 16 need no goal change). The answer count moves to §19 (it needs the new
+  Star tier rows). Counts: Passive +1, Status_BOOST +4 on both sides, same order; selftest 1262 equal; check_osiris
+  42 goals 0 errors; check_cards and validate OK (4 old warnings: vanilla handles of other subclasses); sync_data.
+  **The Owner compiles the Story** (new goal).

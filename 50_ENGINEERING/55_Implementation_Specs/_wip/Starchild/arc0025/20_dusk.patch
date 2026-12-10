@@ -1,0 +1,66 @@
+# ARC-0025 feature 2 -- Dusk: the passive, the two marks, the two answer statuses (SPEC_ARC-0025 §2)
+# Texts: 01_texts.md C1, C2, C3, C5 (Narrative gate passed, SC45). Nightfall's passive (C4) comes with feature 8.
+# The marks are placed, stepped back and cleared by the goal ARCANA_Starchild_Dusk; the heals (features 3+) answer
+# them with STARCHILD_ANSWERED_<M>_TECH (SPEC "How a heal tells Osiris it answered a mark", SC47).
+# Anchors: the mod's hidden _TECH statuses (LIONHEART_COURAGE_FILL_TECH: StackType Additive, hidden flags);
+# RemoveEvents "OnCombatEnded" (BAG_READY); visible statuses ForceOverhead, visible passive Properties "Highlighted".
+
+@loca SC_DUSK_NAME Dusk
+@loca SC_DUSK_PASSIVE_DESC When an ally falls below half their hit points, <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> falls on them. Your next heal on them answers it and heals more.
+@loca SC_DUSK_PASSIVE_EXTRA A mark appears each time an ally drops past the threshold. Healing them back above it, from any source, lifts it. A Downed ally carries no mark.
+@loca SC_DUSK_DESC Dusk falls on this ally. The Starchild's next heal answers it.
+@loca SC_NIGHTFALL_NAME Nightfall
+@loca SC_NIGHTFALL_DESC Night has fallen on this ally. The Starchild's next heal brings the Dawn.
+
+@file Passive
+@section STARCHILD PASSIVES
+
+new entry "Arcana_Passive_Dusk"
+type "PassiveData"
+data "DisplayName" "{{SC_DUSK_NAME}}"
+data "Description" "{{SC_DUSK_PASSIVE_DESC}}"
+data "ExtraDescription" "{{SC_DUSK_PASSIVE_EXTRA}}"
+data "Icon" "PassiveFeature_Generic_Darkness"
+data "Properties" "Highlighted"
+
+@file Status_BOOST
+@section STARCHILD STATUS
+
+new entry "STARCHILD_DUSK"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_DUSK_NAME}}"
+data "Description" "{{SC_DUSK_DESC}}"
+data "Icon" "Action_Mag_MoonlightButterfly"
+data "StackId" "STARCHILD_MARK"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "ForceOverhead"
+
+new entry "STARCHILD_NIGHTFALL"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_NIGHTFALL_NAME}}"
+data "Description" "{{SC_NIGHTFALL_DESC}}"
+data "Icon" "Spell_Evocation_Darkness"
+data "StackId" "STARCHILD_MARK"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "ForceOverhead"
+
+new entry "STARCHILD_ANSWERED_DUSK_TECH"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_DUSK_NAME}}"
+data "Icon" "Action_Mag_MoonlightButterfly"
+data "StackId" "STARCHILD_ANSWERED_DUSK_TECH"
+data "StackType" "Additive"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+
+new entry "STARCHILD_ANSWERED_NIGHTFALL_TECH"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_NIGHTFALL_NAME}}"
+data "Icon" "Spell_Evocation_Darkness"
+data "StackId" "STARCHILD_ANSWERED_NIGHTFALL_TECH"
+data "StackType" "Additive"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+

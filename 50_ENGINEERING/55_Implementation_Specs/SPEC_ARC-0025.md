@@ -95,7 +95,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 |---|---|---|---|---|
 | 0 | Remove the 3.1 kit — **done 2026-12-09** | — | −91 entries | Stats, goal, lists, progression, Lua |
 | 1 | *Sing a Hymn* — the Hymns, Unsung — **done 2026-12-09** | 1 | 4 spells + 4 statuses + goal | Stats + Osiris |
-| 2 | *Dusk* — the marks | 1 | 1 passive + 4 statuses + goal | Stats + Osiris |
+| 2 | *Dusk* — the marks — **done 2026-12-09** | 1 | 1 passive + 4 statuses + goal | Stats + Osiris |
 | 3 | Card · *Comet* | 1 | 4 + 20 variants + 1 status | Stats |
 | 4 | Card · *Outpouring* (rank I) | 1 | 4 + 20 variants + 7 statuses | Stats |
 | 5 | *Lantern* | 2 | 4 spells + 3 statuses + goal | Stats + Osiris |
@@ -173,6 +173,8 @@ the list above; `check_cards` and the Story compile with 0 errors.
 | Answer | `StatusApplied(_A,"STARCHILD_ANSWERED_<M>_TECH",_SC,_)` → `PROC_ARCANA_Starchild_Answered(_SC,_A,<M>)`: progress +1 (Dusk) / +2 (Nightfall) | 1 / 2 | the Lionheart's `_TECH` |
 | The answer itself | in each heal child: `IF(HasStatus('STARCHILD_NIGHTFALL')):<Dawn bonus>;IF(HasStatus('STARCHILD_DUSK')):<Dusk bonus>;…ApplyStatus(STARCHILD_ANSWERED_<M>_TECH,100,0);RemoveStatus(STARCHILD_<M>)` — the bonus reads the mark before it is removed (functors run in order) — **P4** | + N×1d4 / + N×1d8 | vanilla `IF(HasStatus(…)):` in `SpellProperties` |
 | Passive | `Arcana_Passive_Dusk`: `Properties "Highlighted"`, the rule text | — | — |
+
+**Built 2026-12-09** (`_wip/Starchild/arc0025/20_dusk.patch`, goal `ARCANA_Starchild_Dusk`). As built: who marks whom is `QRY_ARCANA_Starchild_Marks` (an ally with `Arcana_Passive_Dusk`; herself only with `Arcana_Passive_LightInTheDark`, so §13 needs no goal change); the Starchild and the ally must share the fight (`DB_ARCANA_Aspect_InCombat` with the same combat); the lines (½, ¼; Long Twilight ⅔, Blue Hour ⅓) sit in a transient `DB_ARCANA_Starchild_Lines`, so §16 needs no goal change either; the first HP reading is taken on `EnteredCombat` (`GetHitpointsPercentage`, :696), so the first blow of a fight can already mark; `HitpointsChanged` is 0–100 (vanilla compares `< 25.0`). No `DB_ARCANA_Starchild_Owner`: the roster and the passive are enough. The marks end with the fight in Stats (`RemoveEvents "OnCombatEnded"`) and on `PROC_ARCANA_Aspect_Reset`. `PROC_ARCANA_Starchild_Answered` is defined here and only makes sure the mark is gone (never her own); **the count (Dusk 1, Nightfall 2) is left to §19**, which rewrites the Star tier rows — a call to `PROC_ARCANA_Aspect_Progress` now would run against the 3.1 thresholds. `_TECH` statuses follow `LIONHEART_COURAGE_FILL_TECH` (hidden, `StackType "Additive"`).
 
 ### 3 · Card · *Comet* (level 1, Action)
 
