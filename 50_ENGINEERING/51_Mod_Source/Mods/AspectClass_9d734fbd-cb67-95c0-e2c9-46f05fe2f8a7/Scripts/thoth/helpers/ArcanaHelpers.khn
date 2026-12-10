@@ -29,9 +29,23 @@ end
 -- Cards carry ARCANA_IS_CARD in their TargetConditions (see IsCardSpell); the others carry
 -- ARCANA_IS_SPELL, the same way. Reading a marker instead of listing names keeps every upcast
 -- variant in: SpellId() compares the exact name, so a list missed the "..._3" of every card.
--- Used by the SEED mark (what detonates it) and by IsMirroredSelfSpell.
+-- Used by the SEED (what bursts it, with IsSeedOwnerHit) and by IsMirroredSelfSpell.
 function IsArcanaSpell()
     return HasStringInSpellConditions('ARCANA_IS_CARD') | HasStringInSpellConditions('ARCANA_IS_SPELL')
+end
+
+-- ===== IsSeedOwnerHit =====
+-- What may burst a SEED (ARC-0045): damage from the Veilwalker whose Seed it is, or from one of her Doubles -- never
+-- another Arcana's (Owner, 2026-12-10). In a status's RemoveConditions context.Source is the status's source (the
+-- Veilwalker the Seed was laid for, ARCANA_Veilwalker_SeedOfDoubt), not whoever deals the damage: that one is
+-- context.HitDescription.InflicterObject. Built like the vanilla IsInflicterEqualToSource (CommonConditions.khn), which
+-- ENTROPIC_WARD's RemoveConditions uses for the same question. A Double is a summon, so GetSummoner names its owner.
+function IsSeedOwnerHit()
+    local inflicter = context.HitDescription.InflicterObject
+    if inflicter == context.Source then
+        return ConditionResult(true)
+    end
+    return ConditionResult(GetSummoner(inflicter) == context.Source)
 end
 
 -- ===== IsArcanaAttackSpell =====

@@ -87,7 +87,8 @@ The engine is **The Veil**: **Doubles** (1-HP illusions of her) on the field and
 ### The Seed
 
 Seed of Doubt marks for 6 turns; the next Arcane spell damage from her (or a Double's Mirror spell) detonates it for
-`Seed_BurstDamage` Psychic and 1 Doubt. Applying a status never detonates. Malicious Whispers on a marked target also
+`Seed_BurstDamage` Psychic and 1 Doubt; another Arcana's spells never do (DV47: `IsSeedOwnerHit()`, the damage's
+inflicter is her or her Double, ARC-0045). Applying a status never detonates. Malicious Whispers on a marked target also
 gives **Paranoia** (`WHISPERED_PARANOIA`: no reactions).
 
 ---

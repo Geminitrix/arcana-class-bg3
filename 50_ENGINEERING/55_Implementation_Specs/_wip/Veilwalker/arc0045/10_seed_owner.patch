@@ -1,6 +1,6 @@
 diff -ruN a/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/StatusData/Status_BOOST.stats b/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/StatusData/Status_BOOST.stats
---- a/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/StatusData/Status_BOOST.stats	2026-12-10 16:25:14.022517200 -0300
-+++ b/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/StatusData/Status_BOOST.stats	2026-12-10 16:25:14.029294000 -0300
+--- a/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/StatusData/Status_BOOST.stats	2026-12-10 16:30:24.889190100 -0300
++++ b/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/StatusData/Status_BOOST.stats	2026-12-10 16:30:24.894202800 -0300
 @@ -396,7 +396,7 @@
          <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
          <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnDamage;OnStatusApplied" enumeration_type_name="StatusEvent" version="1" />
@@ -11,8 +11,8 @@ diff -ruN a/Editor/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/S
        </fields>
      </stat_object>
 diff -ruN a/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Scripts/thoth/helpers/ArcanaHelpers.khn b/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Scripts/thoth/helpers/ArcanaHelpers.khn
---- a/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Scripts/thoth/helpers/ArcanaHelpers.khn	2026-12-10 16:25:14.034310300 -0300
-+++ b/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Scripts/thoth/helpers/ArcanaHelpers.khn	2026-12-10 16:25:14.039308600 -0300
+--- a/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Scripts/thoth/helpers/ArcanaHelpers.khn	2026-12-10 16:30:24.897207100 -0300
++++ b/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Scripts/thoth/helpers/ArcanaHelpers.khn	2026-12-10 16:30:24.900203500 -0300
 @@ -29,11 +29,25 @@
  -- Cards carry ARCANA_IS_CARD in their TargetConditions (see IsCardSpell); the others carry
  -- ARCANA_IS_SPELL, the same way. Reading a marker instead of listing names keeps every upcast
@@ -41,8 +41,8 @@ diff -ruN a/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Scripts/thoth/
  function IsArcanaAttackSpell()
      return IsCardSpell() & HasStringInSpellRoll('Attack')
 diff -ruN a/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Story/RawFiles/Goals/ARCANA_Veilwalker_SeedOfDoubt.txt b/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Story/RawFiles/Goals/ARCANA_Veilwalker_SeedOfDoubt.txt
---- a/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Story/RawFiles/Goals/ARCANA_Veilwalker_SeedOfDoubt.txt	2026-12-10 16:25:14.042409000 -0300
-+++ b/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Story/RawFiles/Goals/ARCANA_Veilwalker_SeedOfDoubt.txt	2026-12-10 16:25:14.043920700 -0300
+--- a/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Story/RawFiles/Goals/ARCANA_Veilwalker_SeedOfDoubt.txt	2026-12-10 16:30:24.903203300 -0300
++++ b/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Story/RawFiles/Goals/ARCANA_Veilwalker_SeedOfDoubt.txt	2026-12-10 16:30:24.904291700 -0300
 @@ -7,9 +7,10 @@
  KBSECTION
  // Seed of Doubt (Veilwalker): lays her Seed (status SEED, a published id) in her name and turns its burst into one stack
@@ -58,8 +58,8 @@ diff -ruN a/Mods/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Story/RawFiles
  // DBs:
  //   DB_ARCANA_SeedDoubtOwner(Foe, Owner)   the Veilwalker whose mark the foe carries (the latest one applied).
 diff -ruN a/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Status_BOOST.txt b/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Status_BOOST.txt
---- a/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Status_BOOST.txt	2026-12-10 16:25:14.049028500 -0300
-+++ b/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Status_BOOST.txt	2026-12-10 16:25:14.052967700 -0300
+--- a/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Status_BOOST.txt	2026-12-10 16:30:24.908543700 -0300
++++ b/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data/Status_BOOST.txt	2026-12-10 16:30:24.911546600 -0300
 @@ -323,7 +323,7 @@
  data "Icon" "Spell_Necromancy_BestowCurse"
  data "StackId" "SEED"

@@ -2,7 +2,7 @@
 id: 21.04/Veilwalker/DESIGN
 owner: Lead Class Designer
 state: implemented — done (DV1–DV46); built in the game by ARC-0020 and ARC-0036, QA_ARC-0020 played whole 2026-12-09 (89 done: 87 pass, 2 skipped); English only
-reviewed: 2026-10-16 ARC-0019 — written from DECISIONS.md (DV1–DV32) and REFINE_Deceiver.md; replaces 2026-10-06-deceiver-veil-design.md (archived); 2026-10-16 ARC-0020 — sizes approved, now in 25 (placeholders removed); 2026-10-16 ARC-0021 — display name *Veilwalker* (DV33); 2026-10-16 ARC-0020 — Task 0.5 prepared (Splinter on Command), no change; 2026-10-16 ARC-0020 — Tasks 0.6–0.7 prepared, no change; 2026-10-16 ARC-0020 — stage 1 applied (names in game), no change; 2026-11-25 ARC-0020 — level map v2 (DV35): §4.2, §5, §6, §9; 2026-11-25 ARC-0020 — build kit: §13.2 burst path, §14 ids kept and DV25 deferred; 2026-11-25 ARC-0020 — DV36 Osiris goals (§13.1); 2026-12-08 ARC-0020 — DV38–DV45 (one Double per Eidolon, Twice-Told: Eidolon and Whispers, Telepathy back, The Veil in two, Veiled vs Doubles, Splinter 4 m, Pomegranates): §4–§9, §11–§14; 2026-12-09 ARC-0020 — DV46 (Twice-Told: Eidolon counts on OnCast), the audit fixes (AC layer timing, Mirrored Spell skips the Doubles), QA passed: state, §13.2, §15
+reviewed: 2026-10-16 ARC-0019 — written from DECISIONS.md (DV1–DV32) and REFINE_Deceiver.md; replaces 2026-10-06-deceiver-veil-design.md (archived); 2026-10-16 ARC-0020 — sizes approved, now in 25 (placeholders removed); 2026-10-16 ARC-0021 — display name *Veilwalker* (DV33); 2026-10-16 ARC-0020 — Task 0.5 prepared (Splinter on Command), no change; 2026-10-16 ARC-0020 — Tasks 0.6–0.7 prepared, no change; 2026-10-16 ARC-0020 — stage 1 applied (names in game), no change; 2026-11-25 ARC-0020 — level map v2 (DV35): §4.2, §5, §6, §9; 2026-11-25 ARC-0020 — build kit: §13.2 burst path, §14 ids kept and DV25 deferred; 2026-11-25 ARC-0020 — DV36 Osiris goals (§13.1); 2026-12-08 ARC-0020 — DV38–DV45 (one Double per Eidolon, Twice-Told: Eidolon and Whispers, Telepathy back, The Veil in two, Veiled vs Doubles, Splinter 4 m, Pomegranates): §4–§9, §11–§14; 2026-12-09 ARC-0020 — DV46 (Twice-Told: Eidolon counts on OnCast), the audit fixes (AC layer timing, Mirrored Spell skips the Doubles), QA passed: state, §13.2, §15; 2026-12-10 ARC-0045 — DV47 (another Arcana's spells never burst her Seed): §4.4 one sentence
 ---
 
 # The Veilwalker — II · The High Priestess · Aspect of Doubt
@@ -151,7 +151,7 @@ and *Malicious Whispers* on a Seeded target. No card carries its own exception.
 ### 4.4 The Seed
 
 *Seed of Doubt* lays a **Seed** on its target for 6 turns. Her next Arcane spell damage on that target (or a
-Double's *Reflected* spell) bursts it for Psychic damage *(25)* and 1 Doubt. Applying a status never bursts a Seed.
+Double's *Reflected* spell) bursts it for Psychic damage *(25)* and 1 Doubt. Another Arcana's spells never burst it (DV47). Applying a status never bursts a Seed.
 *Malicious Whispers* on a Seeded target also gives **Paranoia** (no reactions) and its own Doubt (DV15).
 
 ### 4.5 Both sides of the field

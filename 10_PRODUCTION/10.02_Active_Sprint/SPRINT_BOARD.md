@@ -8,15 +8,15 @@
 ## In Progress (0)
 
 
-## In Review (1)
+## In Review (0)
 
-- **ARC-0045** "Veilwalker: only her own spells burst her Seed (another Arcana's never do)"
 
 ## Spec Ready (0)
 
 
-## In QA (0)
+## In QA (1)
 
+- **ARC-0045** "Veilwalker: only her own spells burst her Seed (another Arcana's never do)"
 
 ## Done (16)
 

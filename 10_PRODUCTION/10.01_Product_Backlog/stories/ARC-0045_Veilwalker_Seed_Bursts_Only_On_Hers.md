@@ -4,15 +4,15 @@ title: "Veilwalker: only her own spells burst her Seed (another Arcana's never d
 type: bug
 epic: EPIC_Rework_Subclasses
 subclass: deceiver
-status: in_review
+status: in_qa
 owner: Mod Engineer
 implementation: owner
 priority: should
 value: 3
 effort: 2
 inputs: [21.04/Veilwalker/DESIGN.md §4.4, 21.04/Veilwalker/DECISIONS.md DV47, ARC-0025 log 2026-12-10 (the Owner's rule), game Status_BOOST.txt/.stats SEED, ArcanaHelpers.khn (IsArcanaSpell, IsMirroredSelfSpell), ARCANA_Veilwalker_SeedOfDoubt.txt, 82/stats/check_cards.pl, vanilla Shared.pak (SharedDev Status_BOOST.txt, CommonConditions.khn)]
-outputs: [55/_wip/Veilwalker/arc0045/ (make_patch.pl, 10_seed_owner.patch, 20_marks_out.patch), 21.04/Veilwalker/DECISIONS.md DV47]
-blocked_by: [Owner approval]
+outputs: [ 61.02/Veilwalker/QA_ARC-0045.md, game files (8, both copies: Status_BOOST, Spell_Projectile, Spell_Target, ArcanaHelpers.khn, the SeedOfDoubt goal comment), 94_Safety_Backups/ARC-0045_2026-12-10/, 57.03/KHONSU.md, 05.02/Veilwalker.md, 55/_wip/Veilwalker/arc0045/ (make_patch.pl, 10_seed_owner.patch, 20_marks_out.patch), 21.04/Veilwalker/DECISIONS.md DV47]
+blocked_by: []
 sprint: S01
 created: 2026-12-10
 ---
@@ -105,11 +105,11 @@ Owner types the two lines in the Toolkit and Claude applies the rest.
 
 ## Acceptance criteria
 
-- [ ] The Owner picks an option (A recommended) and, for A, keeps or drops part 2.
-- [ ] P1 run before the patch (confirms the cause).
-- [ ] Patch applied under `[fechado]` (or typed), both copies, backup, `check_cards` OK with no warnings, `sync_data`.
+- [x] The Owner picks an option: **A**, both parts (2026-12-10).
+- [ ] ~~P1 run before the patch~~ — skipped: the Owner sent `[fechado]` with option A before P1 (OR-3); P2 now carries the proof.
+- [x] Patch applied under `[fechado]`, both copies, backup, `check_cards` OK with no warnings, `sync_data`.
 - [ ] P2–P5 pass.
-- [ ] Propagation: `57.03/KHONSU.md` helper table (`IsSeedOwnerHit`, `IsArcanaSpell` row), `05_LIVE_CONTEXT`
+- [x] Propagation: `57.03/KHONSU.md` helper table (`IsSeedOwnerHit`, `IsArcanaSpell` row), `05_LIVE_CONTEXT`
       Veilwalker page; `check_propagation` OK.
 
 ## Gates
@@ -120,3 +120,13 @@ Owner types the two lines in the Toolkit and Claude applies the rest.
 
 - 2026-12-10 — created from the Owner's rule logged in ARC-0025 (DV47 now). Investigation, options and patch above;
   waiting for the Owner's choice. Nothing written in `Data`.
+- 2026-12-10 — **`[fechado] ARC-0045`, option A (Owner).** `make_patch.pl` rerun on the live files (only line offsets moved:
+  ARC-0025 entries); the 8 files backed up in `94_Safety_Backups/ARC-0045_2026-12-10/`; both patches applied with
+  `patch -p1 --binary` (dry run first). Checked in the game copy: `IsSeedOwnerHit()` in both SEED copies and the helper;
+  `ARCANA_IS_SPELL` left on 7 entries × 2 copies (Veilwalker + ARCANA blocks); the three `.stats` parse as XML;
+  `check_cards` OK with no warnings; `sync_data` (5 files). Story: comment only, no compile needed. P1 skipped (OR-3).
+  Propagated: `57.03/KHONSU.md`, `05.02/Veilwalker.md`. **Now `in_qa`:** the Owner reloads the Stats (Toolkit
+  *Reload Stats* or a fresh game load) and plays P2–P5.
+- 2026-12-10 — Propagation (DV47): `DESIGN.md` §4.4 (one sentence); `QA_ARC-0045` written (A.1–A.5 = P2–P5, `playtests.pl check` OK);
+  `reviewed:` refreshed, no change: 21.03, 21.08, 23.02 SPL_SeedOfDoubt, 25.01 SPL_Veilwalker_SeedOfDoubt.yaml, 22.05, 26.01, 31.02,
+  32.01, 33.03 MOD_TERMINOLOGY, 42.04. `check_propagation Veilwalker`: OK.

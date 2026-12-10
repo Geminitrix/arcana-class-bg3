@@ -651,7 +651,6 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="9a21d774-c597-4bcb-8e72-9d90cf817a7b" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_GaleDeflection" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="not HasPassive('ARCANA_IS_SPELL', context.Source)" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="GROUND:DealDamage(1,Bludgeoning)" />
         <field name="TargetFloor" type="StringTableFieldDefinition" value="-1" />
         <field name="TargetRadius" type="StringTableFieldDefinition" value="18" />
@@ -831,7 +830,7 @@
         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier)/2,Bludgeoning,Magical)" />
         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="2" />
         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')" />
         <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
         <field name="Trajectories" type="StringTableFieldDefinition" value="a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
@@ -852,7 +851,7 @@
         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier*2)/2,Bludgeoning,Magical)" />
         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="2" />
         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')" />
         <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
         <field name="Trajectories" type="StringTableFieldDefinition" value="a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
@@ -873,7 +872,7 @@
         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier*3)/2,Bludgeoning,Magical)" />
         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="2" />
         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')" />
         <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
         <field name="Trajectories" type="StringTableFieldDefinition" value="a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
@@ -894,7 +893,7 @@
         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier*4)/2,Bludgeoning,Magical)" />
         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="2" />
         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')" />
         <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
         <field name="Trajectories" type="StringTableFieldDefinition" value="a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
@@ -915,7 +914,7 @@
         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier*5)/2,Bludgeoning,Magical)" />
         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="2" />
         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')" />
         <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
         <field name="Trajectories" type="StringTableFieldDefinition" value="a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
@@ -936,7 +935,7 @@
         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((StrengthModifier*6)/2,Bludgeoning,Magical)" />
         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="2" />
         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH') and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasStatus('LIONHEART_THROWN_TECH')" />
         <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
         <field name="Trajectories" type="StringTableFieldDefinition" value="a50cd248-2f39-43e5-8435-940bf7f790f7,3399e560-bd40-9655-a18f-cdd71e844080,78a7660b-23dc-6718-4ffa-a77cf6ea0514" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Shove" />
