@@ -1892,4 +1892,13 @@
   <content contentuid="h56fdd403g8c02gb040g2b46g9953d1953e81" version="1">Washed conditions can't return for 2 turns.</content>
   <content contentuid="h3815529bg3459g7842gf5b3gcedcf5e15613" version="1">Can't be poisoned, diseased, paralysed or blinded.</content>
   <content contentuid="h2dc5ac11gbcbeg65beg46dbg5fd580a169a5" version="1">Immune to every condition Cleansing Rain washed away.</content>
+  <content contentuid="hd06de75bg9153g2802gb3d2g1e4feee5f389" version="1">Below a quarter of their hit points, an ally falls into &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt; instead. Your heal answers it with Dawn: your strongest heal, your Hymn at its peak.</content>
+  <content contentuid="hd7ee9e24ged00g06daga452gbf2ac55a1368" version="1">Rekindle</content>
+  <content contentuid="h4b82afa2g8d10g1cd5gc828g4c49a676e686" version="1">Relight the spark of a fallen ally. They return to life in Nightfall.</content>
+  <content contentuid="h025efdbegc0e1gb276g753dg45c4f3ef1238" version="1">Nova</content>
+  <content contentuid="h7e649311g73fdgc86eg3101gd1affb56f1fa" version="1">They return with more hit points.</content>
+  <content contentuid="h333a50eegca43gee2dg7916g8e79bead8783" version="1">Phoenix Light</content>
+  <content contentuid="h708d301dg591dg287bg6a6fg347e421726e6" version="1">A burst heals allies nearby.</content>
+  <content contentuid="h0828a36dg9028gec53g264cg0c11e1c35fd4" version="1">New Moon</content>
+  <content contentuid="h3bf95a8fgfbb2g4aa6g4f4eg1263d9269c02" version="1">They keep a tide of healing for 2 turns.</content>
 </contentList>

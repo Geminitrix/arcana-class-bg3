@@ -246,6 +246,7 @@ my @SCALED = qw(SpellSuccess SpellFail SpellProperties TooltipDamageList Descrip
 my %SCALED = map { $_ => 1 } @SCALED;
 my %UPCAST;   # carta -> [quantos dados por nivel, tamanho do dado]
 my %UPSTATUS; # carta -> prefixo do status que escala com o nivel (upcast_status)
+my %UPRES;    # carta -> [passo, teto] do Resurrect(chance,pct) que sobe com o nivel (upcast_resurrect)
 {
     my $md = $ENV{ARCANA_ROOT} // 'C:/Lumox Studios/Arcana Class';
     for my $y (bsd_glob("$md/20_GAME_DESIGN/25_Master_Data/25.01_spells/*.yaml")) {
@@ -259,6 +260,9 @@ my %UPSTATUS; # carta -> prefixo do status que escala com o nivel (upcast_status
         # `upcast_status: { value: PREFIX }` (ARC-0025, the Starchild's tide): a status PREFIX_<m> written for the card's
         # level scales with the slot like the dice -- PREFIX_<m * slot / card level> (STARCHILD_TIDE_1 -> _3, _2 -> _6).
         if (my ($p) = $s =~ /^\s*upcast_status:\s*\{\s*value:\s*"?(\w+)"?/m) { $UPSTATUS{$_} = $p for @g }
+        # `upcast_resurrect: { value: STEP, cap: MAX }` (ARC-0025, Rekindle): every Resurrect(chance,P) gets STEP more per slot
+        # level above the card's, never above MAX (10% at slot 3 -> 15 / 20 / 24).
+        if (my ($st, $cap) = $s =~ /^\s*upcast_resurrect:\s*\{\s*value:\s*(\d+)\s*,\s*cap:\s*(\d+)/m) { $UPRES{$_} = [$st, $cap] for @g }
     }
 }
 sub field_of { my ($n, $k) = @_; my $i = 0;
@@ -277,6 +281,10 @@ sub scaled_fields { my ($n, $L) = @_;
         if (my $p = $UPSTATUS{$n}) {
             my $lv = $plan{$n}{level};
             $w =~ s/\b(\Q$p\E_)(\d+)\b/ ($2 * $L) % $lv ? do { push @warn, "  $n: ${p}_$2 x $L \/ $lv nao e inteiro"; "$1$2" } : $1 . ($2 * $L \/ $lv) /ge;
+        }
+        if (my $r = $UPRES{$n}) {
+            my $up = $L - $plan{$n}{level};
+            $w =~ s/\bResurrect\((\d+),(\d+)\)/ my $pc = $2 + $r->[0] * $up; "Resurrect($1," . ($pc > $r->[1] ? $r->[1] : $pc) . ")" /ge;
         }
         push @out, [$f, $w] if $w ne $v;
     }

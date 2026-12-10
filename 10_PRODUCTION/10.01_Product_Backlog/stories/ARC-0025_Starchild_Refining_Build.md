@@ -222,3 +222,14 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   byte-identical to the backup; selftest 1393 equal; check_castable 4 OK; check_cards OK; check_osiris 43 goals
   0 errors; validate 0 errors, 6 warnings (as before); sync_data. **The Owner compiles the Story**
   (`ARCANA_CardFamilies` changed) and reloads stats.
+- 2026-12-10 — Story compiled by the Owner after feature 7: 0 errors. Owner: features two at a time from now on.
+- 2026-12-10 — **Stage 5, features 8 and 9 applied** (*Nightfall*, *Rekindle*). Backup
+  `94_Safety_Backups/ARC-0025_2026-12-10_f8f9/`. `80_nightfall.patch`: `Arcana_Passive_Nightfall` (text C4; the name
+  reuses the Nightfall status's string). `90_rekindle.patch`: the container and Nova / Phoenix Light / New Moon, a
+  `Target` spell on a dead ally (vanilla `Target_RiseUndead_DeathShepherd`; plan B the 3.1 Teleportation form);
+  8 new English strings. `gen_upcast_variants.pl` learned `upcast_resurrect` (the revive percentage per slot, capped);
+  12 variants (+12 rows in `ARCANA_CardFamilies`, nothing else changed there; the Veilwalker extras removed again).
+  Counts: Spell_Target +16, Passive +1 on both sides, same order; outside the new entries every file is
+  byte-identical to the backup; variants checked (Nova_4 20%, PhoenixLight_5 5d4 + 20%, NewMoon_6 24% + TIDE_6);
+  selftest 1410 equal; check_castable 4 OK; check_cards OK; check_osiris 43 goals 0 errors; validate 0 errors,
+  6 warnings (as before); sync_data. **The Owner compiles the Story** (`ARCANA_CardFamilies` changed) and reloads stats.

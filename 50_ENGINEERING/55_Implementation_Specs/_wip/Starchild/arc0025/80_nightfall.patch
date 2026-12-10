@@ -1,0 +1,16 @@
+# ARC-0025 feature 8 -- Nightfall, Outpouring rank II (level 4): the passive only (SPEC_ARC-0025 §8).
+# No boost: ARCANA_Starchild_Dusk already reads HasPassive(_SC,"Arcana_Passive_Nightfall") (built in §2), and every
+# heal's Dawn branch exists since §4. The progression grants it at level 4 (feature 20).
+# Text: 01_texts.md C4 (Narrative gate passed, SC45); the name reuses the Nightfall status's string (SC_NIGHTFALL_NAME, 20_dusk.patch). Icon: the Nightfall status's.
+
+@loca SC_NIGHTFALL_PASSIVE_DESC Below a quarter of their hit points, an ally falls into <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag> instead. Your heal answers it with Dawn: your strongest heal, your Hymn at its peak.
+
+@file Passive
+@section STARCHILD PASSIVES
+
+new entry "Arcana_Passive_Nightfall"
+type "PassiveData"
+data "DisplayName" "hdcf306ccg64f8ga34dg6d6cg5b08e5bb06ce;1"
+data "Description" "{{SC_NIGHTFALL_PASSIVE_DESC}}"
+data "Icon" "Spell_Evocation_Darkness"
+data "Properties" "Highlighted"

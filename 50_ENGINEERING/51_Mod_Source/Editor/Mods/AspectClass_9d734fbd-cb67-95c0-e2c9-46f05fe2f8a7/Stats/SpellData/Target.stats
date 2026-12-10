@@ -3077,6 +3077,224 @@
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="RegainHitPoints(6d4+SpellCastingAbilityModifier)" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="a07a575f-06ab-6355-cbf2-db426d8dbfe3" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_Rekindle" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="3" />
+        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Necromancy" enumeration_type_name="SpellSchool" version="1" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_Nova;Target_Arcana_Created_Spell_Rekindle_PhoenixLight;Target_Arcana_Created_Spell_Rekindle_NewMoon" />
+        <field name="TargetRadius" type="StringTableFieldDefinition" value="9" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Tagged('BLOCK_RESURRECTION') and not Self() and not Item() and Dead() and Ally() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Necromancy_Revivify" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd7ee9e24ged00g06daga452gbf2ac55a1368" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4b82afa2g8d10g1cd5gc828g4c49a676e686" version="1" />
+        <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Healing_Revivify_L1to3" />
+        <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Healing_Revivify_L1to3" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="CycleConditions" type="StringTableFieldDefinition" value="not Tagged('BLOCK_RESURRECTION') and not Self() and not Item() and Dead() and Ally()" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;7abe77ed-9c77-4eac-872c-5b8caed070b6,,;cb171bda-f065-4520-b470-e447f678ba1f,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;,,;,," />
+        <field name="Cooldown" type="EnumerationTableFieldDefinition" value="OncePerRest" enumeration_type_name="CooldownType" version="1" />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Healing" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsLinkedSpellContainer" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="None" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="1162f3ba-ed65-4cd0-9e1f-5882414c0097" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="ab2e7fd5-7785-41ba-84b0-5d0c0b115757" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="4d04d6a1-dd35-4d83-ba78-73d33ed63027" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_Rekindle_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a07a575f-06ab-6355-cbf2-db426d8dbfe3" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_Nova_4;Target_Arcana_Created_Spell_Rekindle_PhoenixLight_4;Target_Arcana_Created_Spell_Rekindle_NewMoon_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="2e217e47-2839-4207-b384-4d1ac386141a" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_Rekindle_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a07a575f-06ab-6355-cbf2-db426d8dbfe3" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_Nova_5;Target_Arcana_Created_Spell_Rekindle_PhoenixLight_5;Target_Arcana_Created_Spell_Rekindle_NewMoon_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="747d2296-187a-4844-b7ab-7dc349dceed1" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_Rekindle_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a07a575f-06ab-6355-cbf2-db426d8dbfe3" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_Nova_6;Target_Arcana_Created_Spell_Rekindle_PhoenixLight_6;Target_Arcana_Created_Spell_Rekindle_NewMoon_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c2c80dbe-628b-9c24-0b3b-0eca78cea554" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Rekindle_Nova" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a07a575f-06ab-6355-cbf2-db426d8dbfe3" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="3" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,15);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h025efdbegc0e1gb276g753dg45c4f3ef1238" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7e649311g73fdgc86eg3101gd1affb56f1fa" version="1" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
+        <field name="Cooldown" type="EnumerationTableFieldDefinition" value="OncePerRest" enumeration_type_name="CooldownType" version="1" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_STARS')" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;RangeIgnoreVerticalThreshold;CannotTargetItems" enumeration_type_name="SpellFlagList" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="1ca2b040-e502-4662-b2bf-c77d5b875fbe" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Rekindle_Nova_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c2c80dbe-628b-9c24-0b3b-0eca78cea554" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_Nova" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,20);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="8bf65a09-2565-4849-87a8-a82fa29973de" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Rekindle_Nova_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c2c80dbe-628b-9c24-0b3b-0eca78cea554" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_Nova" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,24);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5f5832db-29e7-4580-8bf0-bc9862633b1f" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Rekindle_Nova_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c2c80dbe-628b-9c24-0b3b-0eca78cea554" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_Nova" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,24);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="179515e2-770d-801e-8c7f-c25e1fe58779" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Rekindle_PhoenixLight" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c2c80dbe-628b-9c24-0b3b-0eca78cea554" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="3" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="TARGET:RegainHitPoints(1);TARGET:Resurrect(100,10);TARGET:RestoreResource(Movement,100%,0);TARGET:UseActionResource(ActionPoint,100%,0);TARGET:UseActionResource(BonusActionPoint,100%,0);TARGET:ApplyStatus(RESURRECTING,100,1);TARGET:ApplyStatus(STARCHILD_NIGHTFALL,100,-1);TARGET:ApplyStatus(STARCHILD_SPILL_TECH,100,1);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(3d4);TARGET:RemoveStatus(STARCHILD_SPILL_TECH)" />
+        <field name="AreaRadius" type="IntegerTableFieldDefinition" value="3" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h333a50eegca43gee2dg7916g8e79bead8783" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h708d301dg591dg287bg6a6fg347e421726e6" version="1" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="RegainHitPoints(3d4)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_SUN')" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="9c2ddf85-a5ad-4b0a-9b50-4fe69ff52b00" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Rekindle_PhoenixLight_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="179515e2-770d-801e-8c7f-c25e1fe58779" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_PhoenixLight" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="TARGET:RegainHitPoints(1);TARGET:Resurrect(100,15);TARGET:RestoreResource(Movement,100%,0);TARGET:UseActionResource(ActionPoint,100%,0);TARGET:UseActionResource(BonusActionPoint,100%,0);TARGET:ApplyStatus(RESURRECTING,100,1);TARGET:ApplyStatus(STARCHILD_NIGHTFALL,100,-1);TARGET:ApplyStatus(STARCHILD_SPILL_TECH,100,1);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(4d4);TARGET:RemoveStatus(STARCHILD_SPILL_TECH)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="RegainHitPoints(4d4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="20a7d57e-b988-4842-a43b-4edb0fd3a5e0" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Rekindle_PhoenixLight_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="179515e2-770d-801e-8c7f-c25e1fe58779" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_PhoenixLight" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="TARGET:RegainHitPoints(1);TARGET:Resurrect(100,20);TARGET:RestoreResource(Movement,100%,0);TARGET:UseActionResource(ActionPoint,100%,0);TARGET:UseActionResource(BonusActionPoint,100%,0);TARGET:ApplyStatus(RESURRECTING,100,1);TARGET:ApplyStatus(STARCHILD_NIGHTFALL,100,-1);TARGET:ApplyStatus(STARCHILD_SPILL_TECH,100,1);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(5d4);TARGET:RemoveStatus(STARCHILD_SPILL_TECH)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="RegainHitPoints(5d4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="af5c1b27-be48-4f53-8432-a227211e89a0" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Rekindle_PhoenixLight_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="179515e2-770d-801e-8c7f-c25e1fe58779" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_PhoenixLight" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="TARGET:RegainHitPoints(1);TARGET:Resurrect(100,24);TARGET:RestoreResource(Movement,100%,0);TARGET:UseActionResource(ActionPoint,100%,0);TARGET:UseActionResource(BonusActionPoint,100%,0);TARGET:ApplyStatus(RESURRECTING,100,1);TARGET:ApplyStatus(STARCHILD_NIGHTFALL,100,-1);TARGET:ApplyStatus(STARCHILD_SPILL_TECH,100,1);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(6d4);TARGET:RemoveStatus(STARCHILD_SPILL_TECH)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="RegainHitPoints(6d4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d4e866f4-4c74-f21c-bbf5-3226e682f189" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Rekindle_NewMoon" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c2c80dbe-628b-9c24-0b3b-0eca78cea554" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="3" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,10);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_TIDE_3,100,2)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0828a36dg9028gec53g264cg0c11e1c35fd4" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3bf95a8fgfbb2g4aa6g4f4eg1263d9269c02" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_TIDE_3,100,2)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_MOON')" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="593aadd3-83f2-4984-8dd5-85eb2b02282c" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Rekindle_NewMoon_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="d4e866f4-4c74-f21c-bbf5-3226e682f189" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_NewMoon" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,15);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_TIDE_4,100,2)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="da75fb1d-f70f-49c3-aa68-c40593002415" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Rekindle_NewMoon_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="d4e866f4-4c74-f21c-bbf5-3226e682f189" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_NewMoon" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,20);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_TIDE_5,100,2)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="36068fc1-32f5-4058-bba5-a8299fa55b04" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Rekindle_NewMoon_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="d4e866f4-4c74-f21c-bbf5-3226e682f189" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Rekindle_NewMoon" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,24);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_TIDE_6,100,2)" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="1097a34e-918f-4f94-8ec6-bff111ed79bd" />

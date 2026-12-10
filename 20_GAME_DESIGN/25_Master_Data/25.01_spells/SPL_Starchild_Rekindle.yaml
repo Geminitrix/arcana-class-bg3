@@ -1,20 +1,19 @@
 id: SPL_Starchild_Rekindle
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R3 sizes approved (SC35)"
+reviewed: "2026-12-10 ARC-0025 — built (feature 9): values moved from pending_build to the game; R3 sizes (SC35); a Target spell (as vanilla Target_RiseUndead_DeathShepherd), not the 3.1 Teleportation"
 kind: spell
 subclass: Starchild
-ticket: ARC-0023
+ticket: ARC-0025
 design: "21.04/Starchild/DESIGN.md §5, §4.8"
 balance_report: "22.05/Starchild.md"
-game_ids: [Teleportation_Arcana_Drawn_Spell_Starbreath]
+game_ids: [Target_Arcana_Created_Spell_Rekindle_Nova, Target_Arcana_Created_Spell_Rekindle_PhoenixLight, Target_Arcana_Created_Spell_Rekindle_NewMoon]
 values:
-  revive_hp: { value: "a share of maximum hit points", by_level: { 3: "10%", 4: "30%", 5: "60%", 6: "100%" }, note: "keys are slot levels (Starbreath today)" }
-  cooldown:  { value: "long rest", note: "Unique" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  name_next:       { value: "Rekindle (Nova · Phoenix Light · New Moon)", note: "SC20, SC32" }
-  revive_hp_next:  { value: "10% / 15% / 20% / 24% at slots 3 / 4 / 5 / 6 (always below a quarter: Nightfall)", note: "the ally rises in Nightfall" }
-  stars_hp_next:   { value: "+5% (cap 24%)", note: "Nova" }
-  sun_burst_heal:  { value: "1d4 per slot level", unit: healing, note: "Phoenix Light: allies within 3 m" }
-  moon_tide_turns: { value: "2 (1d4 per slot level a pulse)", unit: turns, note: "New Moon" }
+  name:      { value: "Rekindle (Nova · Phoenix Light · New Moon)", note: "SC20, SC32; container Target_Arcana_Drawn_Gen_Rekindle; learned at level 5, slot 3, Action, Unique" }
+  range:     { value: 9, unit: metres, note: "Revivify's" }
+  cooldown:  { value: "long rest", note: "OncePerRest" }
+  revive_hp: { value: "a share of maximum hit points", by_level: { 3: "10%", 4: "15%", 5: "20%", 6: "24%" }, note: "keys are slot levels; always below a quarter, so the ally rises in Nightfall" }
+  stars_hp:  { value: "+5% (cap 24%)", by_level: { 3: "15%", 4: "20%", 5: "24%", 6: "24%" }, note: "Nova" }
+  sun_burst_heal:  { value: "1d4 per slot level", unit: healing, note: "Phoenix Light: the other allies within 3 m; answers no mark" }
+  moon_tide_turns: { value: 2, unit: turns, note: "New Moon: STARCHILD_TIDE_<slot> (1d4 per slot level a pulse)" }
+  upcast_die:       { value: each, note: "the burst" }
+  upcast_status:    { value: STARCHILD_TIDE, note: "the tide" }
+  upcast_resurrect: { value: 5, cap: 24, note: "the revive percentage (gen_upcast_variants.pl, ARC-0025)" }

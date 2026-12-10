@@ -1,0 +1,90 @@
+# ARC-0025 feature 9 -- Rekindle (level 5, card level 3, Action, long-rest cooldown, Unique): the container and
+# Nova / Phoenix Light / New Moon (SPEC_ARC-0025 §9).
+# Texts: 01_texts.md D10-D11 (Narrative gate passed, SC45).
+# Sizes: R3 (SC35) -- the ally rises with 10% of their hit points at slot 3 (15 / 20 / 24% at slots 4-6), always
+# below a quarter, so in Nightfall; Nova +5% (cap 24); Phoenix Light N x 1d4 to the other allies within 3 m (the
+# Noonday Pour spill: answers nothing); New Moon the tide STARCHILD_TIDE_N (N x 1d4 a pulse) for 2 turns.
+# Variants: gen_upcast_variants.pl with upcast_die each (the burst), upcast_status STARCHILD_TIDE (the tide) and
+# upcast_resurrect { value: 5, cap: 24 } (new, ARC-0025: the percentage).
+# Anchors: vanilla Teleportation_Revivify_Deva (RegainHitPoints(1); Resurrect(100,10)), the 3.1 Starbreath (Revivify's
+# functors after Resurrect: Movement back, actions spent, RESURRECTING; OncePerRest; Revivify's sounds and icon);
+# Target_RiseUndead_DeathShepherd (a Target spell that resurrects a Dead() target); Teleportation_Resurrection's
+# animation and effects; Cleansing Rain (container + Hymn-locked children).
+
+@loca SC_REKINDLE_NAME Rekindle
+@loca SC_REKINDLE_DESC Relight the spark of a fallen ally. They return to life in Nightfall.
+@loca SC_REKINDLE_STARS_NAME Nova
+@loca SC_REKINDLE_STARS_DESC They return with more hit points.
+@loca SC_REKINDLE_SUN_NAME Phoenix Light
+@loca SC_REKINDLE_SUN_DESC A burst heals allies nearby.
+@loca SC_REKINDLE_MOON_NAME New Moon
+@loca SC_REKINDLE_MOON_DESC They keep a tide of healing for 2 turns.
+
+@file Spell_Target
+@section Target_STARCHILD SPELLS
+
+new entry "Target_Arcana_Drawn_Gen_Rekindle"
+type "SpellData"
+data "SpellType" "Target"
+data "Level" "3"
+data "SpellSchool" "Necromancy"
+data "ContainerSpells" "Target_Arcana_Created_Spell_Rekindle_Nova;Target_Arcana_Created_Spell_Rekindle_PhoenixLight;Target_Arcana_Created_Spell_Rekindle_NewMoon"
+data "TargetRadius" "9"
+data "TargetConditions" "not Tagged('BLOCK_RESURRECTION') and not Self() and not Item() and Dead() and Ally() and not HasPassive('ARCANA_IS_CARD', context.Source)"
+data "Icon" "Spell_Necromancy_Revivify"
+data "DisplayName" "{{SC_REKINDLE_NAME}}"
+data "Description" "{{SC_REKINDLE_DESC}}"
+data "CastSound" "Spell_Cast_Healing_Revivify_L1to3"
+data "TargetSound" "Spell_Impact_Healing_Revivify_L1to3"
+data "CastTextEvent" "Cast"
+data "CycleConditions" "not Tagged('BLOCK_RESURRECTION') and not Self() and not Item() and Dead() and Ally()"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:3"
+data "SpellAnimation" "414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;7abe77ed-9c77-4eac-872c-5b8caed070b6,,;cb171bda-f065-4520-b470-e447f678ba1f,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;,,;,,"
+data "Cooldown" "OncePerRest"
+data "VerbalIntent" "Healing"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "IsLinkedSpellContainer"
+data "HitAnimationType" "None"
+data "PrepareEffect" "1162f3ba-ed65-4cd0-9e1f-5882414c0097"
+data "CastEffect" "ab2e7fd5-7785-41ba-84b0-5d0c0b115757"
+
+new entry "Target_Arcana_Created_Spell_Rekindle_Nova"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Drawn_Gen_Rekindle"
+data "Level" "3"
+data "SpellContainerID" "Target_Arcana_Drawn_Gen_Rekindle"
+data "ContainerSpells" ""
+data "SpellProperties" "RegainHitPoints(1);Resurrect(100,15);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1)"
+data "DisplayName" "{{SC_REKINDLE_STARS_NAME}}"
+data "Description" "{{SC_REKINDLE_STARS_DESC}}"
+data "CastTextEvent" "Cast"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:3"
+data "Cooldown" "OncePerRest"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_STARS')"
+data "SpellFlags" "HasVerbalComponent;HasSomaticComponent;IsSpell;RangeIgnoreVerticalThreshold;CannotTargetItems"
+
+new entry "Target_Arcana_Created_Spell_Rekindle_PhoenixLight"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Created_Spell_Rekindle_Nova"
+data "Level" "3"
+data "SpellProperties" "TARGET:RegainHitPoints(1);TARGET:Resurrect(100,10);TARGET:RestoreResource(Movement,100%,0);TARGET:UseActionResource(ActionPoint,100%,0);TARGET:UseActionResource(BonusActionPoint,100%,0);TARGET:ApplyStatus(RESURRECTING,100,1);TARGET:ApplyStatus(STARCHILD_NIGHTFALL,100,-1);TARGET:ApplyStatus(STARCHILD_SPILL_TECH,100,1);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(3d4);TARGET:RemoveStatus(STARCHILD_SPILL_TECH)"
+data "AreaRadius" "3"
+data "DisplayName" "{{SC_REKINDLE_SUN_NAME}}"
+data "Description" "{{SC_REKINDLE_SUN_DESC}}"
+data "TooltipDamageList" "RegainHitPoints(3d4)"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:3"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_SUN')"
+
+new entry "Target_Arcana_Created_Spell_Rekindle_NewMoon"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Created_Spell_Rekindle_Nova"
+data "Level" "3"
+data "SpellProperties" "RegainHitPoints(1);Resurrect(100,10);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_TIDE_3,100,2)"
+data "DisplayName" "{{SC_REKINDLE_MOON_NAME}}"
+data "Description" "{{SC_REKINDLE_MOON_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_TIDE_3,100,2)"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:3"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_MOON')"

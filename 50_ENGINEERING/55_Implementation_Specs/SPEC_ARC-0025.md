@@ -105,8 +105,8 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 5 | *Lantern* — **done 2026-12-10** | 2 | 4 spells + 6 statuses + goal | Stats + Osiris |
 | 6 | Card · *Hesperus* — **done 2026-12-10** | 2 | 4 + 20 variants + 3 heals + 3 interrupts + 2 statuses + 1 resource | Stats + LSX |
 | 7 | Card · *Cleansing Rain* — **done 2026-12-10** | 3 | 4 + 16 variants + 2 statuses | Stats |
-| 8 | *Nightfall* — Outpouring rank II | 4 | 1 passive | Stats (the goal reads it) |
-| 9 | Card · *Rekindle* | 5 | 4 + 12 variants | Stats |
+| 8 | *Nightfall* — Outpouring rank II — **done 2026-12-10** | 4 | 1 passive | Stats (the goal reads it) |
+| 9 | Card · *Rekindle* — **done 2026-12-10** | 5 | 4 + 12 variants | Stats + generator |
 | 10 | Card · *Halo* | 6 | 4 + 16 variants + 3 statuses | Stats |
 | 11 | Card · *Guiding Light* | 6 | 4 + 12 variants + 1 status | Stats |
 | 12 | Card · *Elpis' Jar* (ultimate) | 7 | 4 + 8 variants | Stats |
@@ -256,6 +256,8 @@ the list above; `check_cards` and the Story compile with 0 errors.
 `Arcana_Passive_Nightfall`: `Properties "Highlighted"`, the rule text. No boost: `ARCANA_Starchild_Dusk` reads it
 (§2), and every heal's Dawn branch already exists from §4.
 
+**Built 2026-12-10** (`_wip/Starchild/arc0025/80_nightfall.patch`): the passive in `STARCHILD PASSIVES`, text C4, the name reusing the Nightfall status's string, its icon (`Spell_Evocation_Darkness`). The progression grants it at level 4 (§20).
+
 ### 9 · Card · *Rekindle* (level 5, card level 3, Action, long-rest cooldown, Unique)
 
 `Target_Arcana_Drawn_Gen_Rekindle` (+ `_4`…`_6`) → `…_Nova`, `…_PhoenixLight`, `…_NewMoon` (+ variants)
@@ -264,6 +266,8 @@ the list above; `check_cards` and the Story compile with 0 errors.
 |---|---|---|---|
 | Revive | `TargetConditions "Dead() and Ally()"`, `SpellProperties "RegainHitPoints(1);Resurrect(100,<pct>);ApplyStatus(STARCHILD_NIGHTFALL,100,-1)"` | 10 / 15 / 20 / 24% at slots 3–6 | vanilla `Teleportation_Revivify_Deva` `RegainHitPoints(1); Resurrect(100,10)` |
 | Nova / Phoenix Light / New Moon | +5% (cap 24) / N×1d4 to allies within 3 m / a tide 2 turns | — | — |
+
+**Built 2026-12-10** (`_wip/Starchild/arc0025/90_rekindle.patch`; 12 variants). As built: a `Target` spell, as the SPEC names it (vanilla `Target_RiseUndead_DeathShepherd` resurrects a `Dead()` target; the 3.1 Starbreath was a `Teleportation` spell with `OriginSpellProperties`, plan B if QA shows the corpse can't be picked); `TargetConditions` Revivify's corpse test (`not Tagged('BLOCK_RESURRECTION') and not Self() and not Item() and Dead()`) + `Ally()`; 9 m (Revivify's), `OncePerRest`, Revivify's icon, sounds, animation and effects; the functors Revivify_Deva's `RegainHitPoints(1);Resurrect(100,<pct>)` then the 3.1 Starbreath's (Movement back, actions spent, `RESURRECTING`), then `ApplyStatus(STARCHILD_NIGHTFALL,100,-1)`. Hymn locks: Nova Stars, Phoenix Light Sun, New Moon Moon. Phoenix Light is the Noonday Pour spill (`AreaRadius 3`, every functor `TARGET:`, `STARCHILD_SPILL_TECH`, answers nothing); New Moon `STARCHILD_TIDE_3` for 2 turns. The percentage climbs with the slot through a new generator rule, `upcast_resurrect: { value: 5, cap: 24 }` in the card's 25.01 file (`gen_upcast_variants.pl`): 10 / 15 / 20 / 24%, Nova 15 / 20 / 24 / 24%; the burst by `upcast_die each`, the tide by `upcast_status`.
 
 ### 10 · Card · *Halo* (level 6, card level 2, Bonus Action)
 

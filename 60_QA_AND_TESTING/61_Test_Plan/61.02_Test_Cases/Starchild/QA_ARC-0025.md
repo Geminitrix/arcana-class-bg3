@@ -314,7 +314,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L4.1 · Below a quarter, Nightfall replaces Dusk
 - **Rule:** SC10, SC37 (D1); SPEC §2, §8
 - **Steps:** Let an ally drop below 25%.
-- **Expected:** *Nightfall* replaces *Dusk*; never both.
+- **Expected:** *Nightfall* replaces *Dusk*; never both. Needs `Arcana_Passive_Nightfall` (built 2026-12-10, highlighted in her passives; the progression grants it at level 4 from feature 20, until then add it by hand).
 - **Fails if:** both, or still Dusk.
 - **Result:** —
 
@@ -352,8 +352,8 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 
 ### L5.1 · Rekindle revives a dead ally at 10% in Nightfall
 - **Rule:** SC35; SPEC §9
-- **Steps:** Let an ally die (fail the death saves); cast Rekindle at slot 3.
-- **Expected:** alive with 10% of maximum HP, carrying *Nightfall*.
+- **Steps:** Let an ally die (fail the death saves); cast Rekindle at slot 3 with the Sun or Moon Hymn (Nova is 15%).
+- **Expected:** the card can target the corpse within 9 m (a `Target` spell, as vanilla `Target_RiseUndead_DeathShepherd`; if it can't, plan B is the 3.1 Starbreath form, a `Teleportation` spell with `OriginSpellProperties`); alive with 10% of maximum HP, carrying *Nightfall* (applied after `Resurrect` in the same functors: if the mark is missing, the order is the suspect), with no actions left this turn (Revivify's).
 - **Fails if:** another amount, or no mark.
 - **Result:** —
 
@@ -367,7 +367,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L5.3 · Rekindle: long-rest cooldown and its three children
 - **Rule:** SC35; SPEC §9
 - **Steps:** Try a second cast; one day each Hymn.
-- **Expected:** once per long rest; Nova revives at 15%; Phoenix Light also heals allies within 3 m 3d4; New Moon gives a 3d4 tide for 2 turns.
+- **Expected:** once per long rest; Nova revives at 15%; Phoenix Light also heals the other allies within 3 m 3d4 (answers no mark); New Moon gives a 3d4 tide (`STARCHILD_TIDE_3`) for 2 turns. At slot 4 / 6: 15% / 24% (Nova 20% / 24%), Phoenix Light 4d4 / 6d4, New Moon `_TIDE_4` / `_TIDE_6`.
 - **Fails if:** castable twice, or a child does another's effect.
 - **Result:** —
 
