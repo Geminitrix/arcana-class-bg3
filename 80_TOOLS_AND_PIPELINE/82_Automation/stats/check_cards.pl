@@ -20,9 +20,14 @@ sub strip_prefix { my $x = shift; $x =~ s/^(?:Target|Shout|Projectile|Zone|Telep
 sub slurp { open my $h,'<:raw',$_[0] or die "$_[0]: $!"; local $/; my $s=<$h>; close $h; $s }
 
 # ---------- Public ----------
-my %e;
+my (%e, %grp);   # %grp: the subclass block (divider "<Type>_<GROUP> SPELLS") each entry sits in
 for my $f (bsd_glob("$D/Public/$M/Stats/Generated/Data/Spell_*.txt")) {
-    for my $b (split /(?=new entry )/, slurp($f)) { $e{$1} = $b if $b =~ /^new entry "([^"]+)"/ }
+    my $g = '';
+    for my $b (split /(?=new entry )/, slurp($f)) {
+        next unless $b =~ /^new entry "([^"]+)"/; my $n = $1;
+        $g = $1 if $n =~ /^[A-Za-z]+_([A-Z][A-Z ]*?) SPELLS$/;
+        $e{$n} = $b; $grp{$n} = $g;
+    }
 }
 sub tc  { my $x = shift; return undef unless $e{$x}; $e{$x} =~ /data "TargetConditions" "([^"]*)"/ ? $1 : undef }
 sub par { my $x = shift; return undef unless $e{$x}; $e{$x} =~ /^using "([^"]+)"/m ? $1 : undef }
@@ -53,15 +58,22 @@ for my $x (sort keys %e) {
     next if $x =~ /_[1-9]$/;                                   # variantes herdam da base
     my $r = resolved($x); my $marked = defined $r && $r =~ $MARKRE;
 
-    # magia da classe que causa dano precisa de uma marca, carta ou ARCANA_IS_SPELL: e por ela que o
-    # IsArcanaSpell() reconhece o dano, e a marca SIGIL so detona com IsArcanaSpell() (2026-09-26)
+    # magia do Veilwalker que causa dano precisa de uma marca, carta ou ARCANA_IS_SPELL: e por ela que o
+    # IsArcanaSpell() reconhece o dano, e a SEED (ex-SIGIL, ARC-0036) so detona com IsArcanaSpell() (2026-09-26).
+    # So o bloco VEILWALKER: as magias das outras subclasses NAO detonam a SEED (Owner, 2026-12-10). Ate entao a regra
+    # valia para todo _Arcana_ e levou ARCANA_IS_SPELL a magias de outras subclasses (aviso abaixo).
     # excecao de design: o Splinter dos Doubles e a sua explosao do Tier III (ARC-0020, DV21) nao levam marca,
     # de proposito -- um Splinter nunca detona a Seed (21.04/Veilwalker/DESIGN.md §4.4)
-    if ($x =~ /_Arcana_|^Projectile_Veilwalker_Clone_|^Target_Veilwalker_Clone_|^Zone_Veilwalker_Clone_/ && $x ne 'Projectile_Arcana_Inner_Spell_Splinter_Explosion') {
+    if ((($grp{$x} // '') eq 'VEILWALKER' || $x =~ /^(?:Projectile|Target|Zone)_Veilwalker_Clone_/) && $x ne 'Projectile_Arcana_Inner_Spell_Splinter_Explosion') {
         my $sp = join ';', grep { defined } map { field($x, $_) } qw(SpellProperties SpellSuccess SpellFail);
         if ($sp =~ /DealDamage/ && !$marked && !(defined $r && $r =~ /not HasPassive\('ARCANA_IS_SPELL', context\.Source\)/)) {
-            push @err, "dano sem marca da Arcana   $x (nao detona o SIGIL: ponha ARCANA_IS_SPELL no TargetConditions)";
+            push @err, "dano sem marca da Arcana   $x (nao detona a SEED: ponha ARCANA_IS_SPELL no TargetConditions)";
         }
+    }
+    # o contrario: fora dos blocos VEILWALKER e ARCANA, ARCANA_IS_SPELL faz a magia detonar a SEED. Aviso, nao erro:
+    # as que ja estavam la ficam para o Veilwalker decidir (Owner, 2026-12-10).
+    if (($grp{$x} // '') !~ /^(?:VEILWALKER|ARCANA|DEBUG|)$/ && defined $r && $r =~ /not HasPassive\('ARCANA_IS_SPELL', context\.Source\)/) {
+        push @note, "ARCANA_IS_SPELL fora do Veilwalker  $x ($grp{$x}: detona a SEED)";
     }
 
     if ($x =~ /_Arcana_Drawn_(?:Spell|Gen|Passive|Reaction)_/ && !$marked) { push @err, "carta sem a marca          $x" }
@@ -143,6 +155,7 @@ push @err, "SpellSlotsGroup com UUID trocado (o Toolkit recria a linha com UUID 
 
 my $cards = grep { !/_[1-9]$/ && do { my $r = resolved($_); defined $r && $r =~ $MARKRE } } keys %e;
 print "raizes marcadas: $cards\n";
+print "avisos:\n", map {"  $_\n"} @note if @note;
 if (@err) { print "== ", scalar @err, " PROBLEMA(S) ==\n", map {"  $_\n"} @err; exit 1 }
 print "OK -- nenhum problema\n";
 exit 0;

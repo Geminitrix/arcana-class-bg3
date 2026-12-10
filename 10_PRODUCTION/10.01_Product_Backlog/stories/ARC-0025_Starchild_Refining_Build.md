@@ -176,3 +176,8 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
 - 2026-12-10 — Feature 4 fix under `[fechado]`: the Sunburn's `TargetConditions` now carries
   `not HasPassive('ARCANA_IS_SPELL', context.Source)` (both copies; backup `94_Safety_Backups/ARC-0025_2026-12-10_f4fix/`);
   check_cards OK; selftest equal; sync_data.
+- 2026-12-10 — **Correction (Owner):** SIGIL is now SEED (ARC-0036), and other subclasses' spells must not burst it.
+  The `check_cards` rule was stale (it asked every `_Arcana_` damage spell for `ARCANA_IS_SPELL`); it now asks only the
+  VEILWALKER block, and warns when the mark sits outside it. The Sunburn's mark is undone in the patch file; the game copy
+  goes back to `not Dead()` as a copy-paste block (gate open), or under the next `[fechado]`. The warning also lists four
+  older spells with the mark, outside this ticket: Gale Deflection, Rend Throw landing, Emotional Overload, Dead Whispers.
