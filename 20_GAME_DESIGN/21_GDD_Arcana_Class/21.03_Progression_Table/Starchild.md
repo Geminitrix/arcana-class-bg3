@@ -2,7 +2,7 @@
 id: 21.03/Starchild
 owner: Lead Class Designer
 source: 21.04_Subclasses/Starchild/DESIGN.md §9 (SC29, SC32, SC37–SC42)
-reviewed: 2026-10-16 ARC-0023 — written from the approved map (SC29) and names (SC32); build pending; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): no change; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — level map v2 (SC37): Outpouring ranks at 4 and 8; tiers named (SC38); Dawnbringer the capstone at 11, Flare at 10 (SC40); SC43 Flare a level-5 card; SC44 Tether and Dawnbringer Actions; 2026-12-09 ARC-0025 — SC45 (Design and Narrative gates passed) checked, no change; 2026-12-09 ARC-0025 — SC46 (old entries deleted, stats order) checked, no change
+reviewed: 2026-10-16 ARC-0023 — written from the approved map (SC29) and names (SC32); build pending; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): no change; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — level map v2 (SC37): Outpouring ranks at 4 and 8; tiers named (SC38); Dawnbringer the capstone at 11, Flare at 10 (SC40); SC43 Flare a level-5 card; SC44 Tether and Dawnbringer Actions; 2026-12-09 ARC-0025 — SC45 (Design and Narrative gates passed) checked, no change; 2026-12-09 ARC-0025 — SC46 (old entries deleted, stats order) checked, no change; 2026-12-09 ARC-0025 — SC47 (build ids) checked, no change
 ---
 
 # 21.03 · Progression — The Starchild (levels 1–12)

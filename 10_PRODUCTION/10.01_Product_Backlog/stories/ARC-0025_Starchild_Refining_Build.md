@@ -101,3 +101,7 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   vanilla Stats (read with Divine, 2026-12-09) and the mod, 13 probes inline with plan B, lists / progression / level map,
   the PC deck. New ids beyond DESIGN §12.5 listed for the Owner's OK. DESIGN §12.2 / §12.3 corrected (cost on the
   container; the level map in `LevelMapValues.lsx`). Next: `QA_ARC-0025` level by level.
+- 2026-12-09 — SC47 (Owner: "Aprovo os ids"): the SPEC's extra ids approved. `QA_ARC-0025` status `ready`: 77 level
+  tests L1.1–L12.3 and 10 full-run tests from the SPEC (probes P1–P13 in the Rule lines); the earlier drafts moved to
+  its appendix; `playtests.pl check` OK. Stage 4 (build kit) done; next: stage 5, the build, one `[fechado] ARC-0025`
+  message per step, starting with feature 0 (remove the 3.1 kit).

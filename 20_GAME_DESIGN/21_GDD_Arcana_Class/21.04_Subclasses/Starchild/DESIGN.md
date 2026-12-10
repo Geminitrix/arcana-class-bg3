@@ -449,6 +449,7 @@ check (OR-13) ran on 2026-12-09 against the Stats of Shared, Gustav and GustavX:
 | Awakening | `Arcana_Passive_Aspect_Star_Awakening`, `_I`, `_II`, `_III` · `ASPECT_AWAKENED_STAR`, `_I`, `_II`, `_III` · `ASPECT_PROGRESS_STAR` · named tier statuses `FIRST_STAR`, `STARFALL`, `ECLIPSE` | — |
 | The Hymns and the marks | `STARCHILD_HYMN_STARS`, `_SUN`, `_MOON` · `STARCHILD_UNSUNG` · `STARCHILD_DUSK`, `STARCHILD_NIGHTFALL` · `STARCHILD_FIRST_HEAL_TECH` | — |
 | Other statuses | `STARCHILD_AFTERGLOW`, `STARCHILD_DAZZLED`, `STARCHILD_TIDE`, `STARCHILD_HALO`, `STARCHILD_GUIDING_LIGHT`, `STARCHILD_LONG_TWILIGHT`, `STARCHILD_DAWNBRINGER`, `STARCHILD_GREAT_STAR`, `STARCHILD_UNDYING_HOPE`, `STARCHILD_HESPERUS`, `STARCHILD_LANTERN_STARS`, `_SUN`, `_MOON`, `STARCHILD_STARFALL_STARS`, `_SUN`, `_MOON` (the condition carried to the ally's next hit) | — |
+| Added at the build kit (SC47) | `STARCHILD_ANSWERED_DUSK_TECH`, `_NIGHTFALL_TECH` · `STARCHILD_TIDE_1`…`_6`, `_GREAT` (replace `STARCHILD_TIDE`) · `STARCHILD_HALO_STARSHIELD`, `_CORONA` · `STARCHILD_COMET_SLOW`, `STARCHILD_MOONDEW`, `STARCHILD_STARLINE`, `STARCHILD_STILLNESS`, `_AURA`, `STARCHILD_LONG_TWILIGHT_BLUE` · level map `Starchild_GreatStar` | — |
 | Vanilla, reused | `BURNING`, `SILENCED`, `RESTRAINED` | — |
 | Osiris | goals `ARCANA_Starchild_Hymns`, `ARCANA_Starchild_Dusk`, `ARCANA_Starchild_Lantern`, `ARCANA_Starchild_TheGreatStar`, `ARCANA_Aspect_Star` · `LevelMapValue(Starchild_GreatStar)` | — |
 

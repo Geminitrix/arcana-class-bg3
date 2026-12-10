@@ -2,7 +2,7 @@
 id: 32.01/Starchild
 owner: Lore Writer
 source: game loca (51 Mods/…/Localization/English/english.xml) + Stats ids, extracted 2026-10-16 with dossier_texts.pl; 21.04/Starchild/DESIGN.md §5, §11; DECISIONS.md SC5, SC9, SC15, SC32; REFINE_Starchild.md §9
-reviewed: 2026-10-16 ARC-0023 — created (propagation, 00.08); names of the build (SC32) at the end; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): no change; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-09 ARC-0025 — SC37–SC44: tier names First Star and Starfall added, Light in the Dark at 8; 2026-12-09 ARC-0025 — SC45: Narrative gate passed, texts in 55/_wip/Starchild/arc0025/01_texts.md; 2026-12-09 ARC-0025 — SC46: old entries' strings deleted with them (texts F)
+reviewed: 2026-10-16 ARC-0023 — created (propagation, 00.08); names of the build (SC32) at the end; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36): no change; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-09 ARC-0025 — SC37–SC44: tier names First Star and Starfall added, Light in the Dark at 8; 2026-12-09 ARC-0025 — SC45: Narrative gate passed, texts in 55/_wip/Starchild/arc0025/01_texts.md; 2026-12-09 ARC-0025 — SC46: old entries' strings deleted with them (texts F); 2026-12-09 ARC-0025 — SC47 (build ids) checked, no change
 ---
 
 # 32.01 · Player-facing text — The Starchild

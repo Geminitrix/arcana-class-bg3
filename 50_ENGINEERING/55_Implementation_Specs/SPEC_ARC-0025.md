@@ -79,7 +79,7 @@ first-heal gate).
 "STARCHILD_ANSWERED_<M>_TECH", _SC, _)` and calls `PROC_ARCANA_Starchild_Answered` (the Lionheart's `_TECH` → ledger
 pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Jar and The Great Star.
 
-## New ids (extension of DESIGN §12.5) — for the Owner's OK
+## New ids (extension of DESIGN §12.5) — approved by the Owner 2026-12-09 (SC47)
 
 | Rule | Id | Why |
 |---|---|---|
