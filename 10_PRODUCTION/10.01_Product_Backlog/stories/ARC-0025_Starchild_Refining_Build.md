@@ -181,3 +181,6 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   VEILWALKER block, and warns when the mark sits outside it. The Sunburn's mark is undone in the patch file; the game copy
   goes back to `not Dead()` as a copy-paste block (gate open), or under the next `[fechado]`. The warning also lists four
   older spells with the mark, outside this ticket: Gale Deflection, Rend Throw landing, Emotional Overload, Dead Whispers.
+- 2026-12-10 — Under `[fechado]`: the Sunburn's `TargetConditions` is back to `not Dead()` in both copies (backup
+  `94_Safety_Backups/ARC-0025_2026-12-10_f4unmark/`); both files are byte-identical to the state before the mark;
+  check_cards OK (4 warnings, outside this ticket); selftest equal; sync_data.

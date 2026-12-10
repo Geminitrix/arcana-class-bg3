@@ -632,7 +632,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Outpouring_Sunburn" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not ClassLevelHigherOrEqualThan(7,'Arcana',context.Source)):DealDamage(1d4,Fire,Magical);AOE:IF(Enemy() and not Dead() and ClassLevelHigherOrEqualThan(7,'Arcana',context.Source)):DealDamage(2d4,Fire,Magical)" />
         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="1.5" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead() and not HasPassive('ARCANA_IS_SPELL', context.Source)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead()" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h17e2b908g3d46g740fg9aa2ge31fd0e75a5c" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
         <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
