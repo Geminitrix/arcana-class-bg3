@@ -1,23 +1,17 @@
 id: SPL_Starchild_LongTwilight
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R3 sizes approved (SC35)"
+reviewed: "2026-12-11 ARC-0025 — built (feature 16): values moved from pending_build to the game; R3 sizes (SC35); Astral Fortitude's max_hp retired; the goal of §2 reads both statuses"
 kind: spell
 subclass: Starchild
-ticket: ARC-0023
-design: "21.04/Starchild/DESIGN.md §5, §4.8"
+ticket: ARC-0025
+design: "21.04/Starchild/DESIGN.md §5"
 balance_report: "22.05/Starchild.md"
-game_ids: [Shout_Arcana_Drawn_Spell_AstralFortitude]
+game_ids: [Shout_Arcana_Created_Spell_LongTwilight_BlueHour, Shout_Arcana_Created_Spell_LongTwilight_GoldenHour, Shout_Arcana_Created_Spell_LongTwilight_LongNight]
 values:
-  radius: { value: 6, unit: metres }
-  max_hp: { value: "Arcana level", unit: points, note: "allies' maximum hit points (Astral Fortitude today)" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  name_next:        { value: "Long Twilight (Blue Hour · Golden Hour · Long Night)", note: "SC20, SC32" }
-  radius_next:      { value: "6", unit: metres }
-  duration:         { value: "3", unit: turns }
-  dusk_threshold:   { value: "2/3", note: "of the ally's maximum hit points" }
-  stars_nightfall:  { value: "1/3", note: "Blue Hour" }
-  sun_radius_next:  { value: "9", unit: metres, note: "Golden Hour" }
-  moon_turns:       { value: "4", unit: turns, note: "Long Night" }
-  retires:          { value: "max_hp" }
+  name:            { value: "Long Twilight (Blue Hour · Golden Hour · Long Night)", note: "SC20, SC32; container Target_Arcana_Drawn_Gen_LongTwilight; learned at level 10, slot 5, Action" }
+  radius:          { value: 6, unit: metres, note: "allies, she too" }
+  duration:        { value: 3, unit: turns, note: "STARCHILD_LONG_TWILIGHT" }
+  dusk_threshold:  { value: "2/3", note: "of the ally's maximum hit points" }
+  stars_nightfall: { value: "1/3", note: "Blue Hour: STARCHILD_LONG_TWILIGHT_BLUE" }
+  sun_radius:      { value: 9, unit: metres, note: "Golden Hour" }
+  moon_turns:      { value: 4, unit: turns, note: "Long Night" }
+  upcast:          { value: none, note: "variants change only the slot" }

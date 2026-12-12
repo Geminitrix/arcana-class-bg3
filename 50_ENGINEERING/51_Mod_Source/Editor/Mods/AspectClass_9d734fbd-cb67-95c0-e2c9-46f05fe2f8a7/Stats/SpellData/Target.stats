@@ -4085,6 +4085,179 @@
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c4be056c-e5b9-20e1-1d06-97a703df805b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_LongTwilight" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="5" />
+        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Abjuration" enumeration_type_name="SpellSchool" version="1" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_LongTwilight_BlueHour;Shout_Arcana_Created_Spell_LongTwilight_GoldenHour;Shout_Arcana_Created_Spell_LongTwilight_LongNight" />
+        <field name="TargetRadius" type="StringTableFieldDefinition" value="1.5" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Self() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_BeaconOfHope" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h050f6778gfe3ag1c09gd3dbg994860325c75" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h02fb46fag80dag29ddg318fg6b7940b3b617" version="1" />
+        <field name="PrepareSound" type="StringTableFieldDefinition" value="Spell_Prepare_Buff_Gen_L1to3_01" />
+        <field name="PrepareLoopSound" type="StringTableFieldDefinition" value="Spell_Prepare_Buff_Gen_L1to3_01_Loop" />
+        <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Buff_BeaconOfHope_L1to3" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="03496c4a-49e0-4132-b585-3e5ecd1ad8e5,,;,,;5e7e63e1-0e69-46e7-ade7-fe3dadcc9184,,;e9ad50df-e7f1-43a0-b782-4c08f92b0f5a,,;a9682ef9-5d9e-4ac0-8144-2c7fe6eb868c,,;,,;32fb4d91-7fde-4b05-9144-ea87b9a4284a,,;,,;,," />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Buff" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;IsLinkedSpellContainer" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="9a056bd7-3c73-4cf6-94c5-13ecc9952a77" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="559f907f-c8fd-49ae-87ad-90e89f060e73" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="616ca536-7075-4c36-a666-b19b900f6654" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_LongTwilight_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c4be056c-e5b9-20e1-1d06-97a703df805b" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_LongTwilight_BlueHour_6;Shout_Arcana_Created_Spell_LongTwilight_GoldenHour_6;Shout_Arcana_Created_Spell_LongTwilight_LongNight_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_LongTwilight" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c9d71485-c229-a660-d7bb-eae2555fa9e7" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_Flare" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="5" />
+        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Evocation" enumeration_type_name="SpellSchool" version="1" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Flare_Supernova;Target_Arcana_Created_Spell_Flare_SolarFlare;Target_Arcana_Created_Spell_Flare_Moonburn" />
+        <field name="TargetRadius" type="StringTableFieldDefinition" value="18" />
+        <field name="AreaRadius" type="IntegerTableFieldDefinition" value="3" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_FlameStrike" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h936ea0a8g2f8cg627ag5523g85934ba40fde" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h73fe19fbgd5d3g4247gdd54g7adc69a023e9" version="1" />
+        <field name="PrepareSound" type="StringTableFieldDefinition" value="Spell_Prepare_Damage_FlameStrike_L4to5" />
+        <field name="PrepareLoopSound" type="StringTableFieldDefinition" value="Spell_Loop_Damage_FlameStrike_L4to5" />
+        <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Damage_FlameStrike_L4to5" />
+        <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Damage_FlameStrike_L4to5" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="CycleConditions" type="StringTableFieldDefinition" value="Enemy() and not Dead()" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;39daf365-ec06-49a8-81f3-9032640699d7,,;5c400e93-0266-499c-a2e1-75d53358460f,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Damage" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsLinkedSpellContainer" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_External" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="f2cc8572-ef49-414a-bc5d-0002e9f9fae3" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="bcdbef29-f309-4d72-b12b-aa264e676786" />
+        <field name="TargetEffect" type="GuidObjectTableFieldDefinition" value="02511b69-2ccd-4fa6-a251-b4ee3437bcf0" />
+        <field name="PositionEffect" type="GuidObjectTableFieldDefinition" value="5e97b8fc-680a-4155-b105-948be46f0f26" />
+        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d33c2b73-db61-42bd-a4f1-c6dad2229666" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_Flare_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c9d71485-c229-a660-d7bb-eae2555fa9e7" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Flare_Supernova_6;Target_Arcana_Created_Spell_Flare_SolarFlare_6;Target_Arcana_Created_Spell_Flare_Moonburn_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Flare" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5fe17467-b88e-0368-e403-f685bf20fe97" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Flare_Supernova" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c9d71485-c229-a660-d7bb-eae2555fa9e7" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="5" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Flare" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="GROUND:CreateExplosion(Projectile_Arcana_Inner_Spell_FlareCore)" />
+        <field name="SpellRoll" type="StringTableFieldDefinition" value="not SavingThrow(Ability.Dexterity, SourceSpellDC())" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(Enemy()):DealDamage(5d6,Fire,Magical);IF(Enemy()):ApplyStatus(BURNING,100,2);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(5d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_DUSK')):RegainHitPoints(5d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK)" />
+        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(Enemy()):DealDamage(5d6/2,Fire,Magical);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(5d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_DUSK')):RegainHitPoints(5d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd2e08a96g53eaga6e1g8978ga22c711bf91a" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3e6a8c5fg5b5bg985bg2192g9b65bf264056" version="1" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(5d6,Fire)" />
+        <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="Dexterity" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(BURNING,100,2)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_STARS')" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;IsHarmful;CanAreaDamageEvade" enumeration_type_name="SpellFlagList" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="73f10902-5e95-4732-a4b1-c1b52f186b68" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Flare_Supernova_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5fe17467-b88e-0368-e403-f685bf20fe97" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Flare_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Flare_Supernova" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(Enemy()):DealDamage(6d6,Fire,Magical);IF(Enemy()):ApplyStatus(BURNING,100,2);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(6d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_DUSK')):RegainHitPoints(6d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK)" />
+        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(Enemy()):DealDamage(6d6/2,Fire,Magical);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(6d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_DUSK')):RegainHitPoints(6d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(6d6,Fire)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="efdefa9a-e7ad-b759-1265-70d7c99a6c59" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Flare_SolarFlare" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5fe17467-b88e-0368-e403-f685bf20fe97" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="5" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="AreaRadius" type="IntegerTableFieldDefinition" value="5" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="he3b2ffa9gf2e0g816dg5349g974ca706e314" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3319f207gd0d2gdba5g768cge3c4851c901f" version="1" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_SUN')" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="98f705bd-fa35-4d49-ada2-4577679ba4eb" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Flare_SolarFlare_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="efdefa9a-e7ad-b759-1265-70d7c99a6c59" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Flare_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Flare_SolarFlare" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(Enemy()):DealDamage(6d6,Fire,Magical);IF(Enemy()):ApplyStatus(BURNING,100,2);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(6d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_DUSK')):RegainHitPoints(6d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK)" />
+        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(Enemy()):DealDamage(6d6/2,Fire,Magical);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(6d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_DUSK')):RegainHitPoints(6d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(6d6,Fire)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c777e30a-0ab3-7a77-6af4-c812f3888fb8" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Flare_Moonburn" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5fe17467-b88e-0368-e403-f685bf20fe97" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="5" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(Enemy()):DealDamage(5d6,Fire,Magical);IF(Enemy()):ApplyStatus(BURNING,100,3);IF(Enemy()):ApplyStatus(STARCHILD_UNDERTOW,100,1);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(5d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_DUSK')):RegainHitPoints(5d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="he203f443g1dd4ga161g7a7eg1acaf0eb947e" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hab2880bfg228fgdb0eg05ffgcf6ccc1f9708" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(BURNING,100,3);ApplyStatus(STARCHILD_UNDERTOW,100,1)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_MOON')" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="330c07e7-a962-46f7-9abd-3897f81c59d3" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Flare_Moonburn_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c777e30a-0ab3-7a77-6af4-c812f3888fb8" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Flare_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Flare_Moonburn" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="IF(Enemy()):DealDamage(6d6,Fire,Magical);IF(Enemy()):ApplyStatus(BURNING,100,3);IF(Enemy()):ApplyStatus(STARCHILD_UNDERTOW,100,1);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(6d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_DUSK')):RegainHitPoints(6d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK)" />
+        <field name="SpellFail" type="StringTableFieldDefinition" value="IF(Enemy()):DealDamage(6d6/2,Fire,Magical);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(6d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_DUSK')):RegainHitPoints(6d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(6d6,Fire)" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="1097a34e-918f-4f94-8ec6-bff111ed79bd" />

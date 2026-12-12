@@ -534,7 +534,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L10.1 · Long Twilight brings Dusk at two thirds
 - **Rule:** SC35; SPEC §2, §16
 - **Steps:** Cast Long Twilight; an ally within 6 m drops from 70% to 60%.
-- **Expected:** *Dusk* at 60%; an ally outside the area at 60% has none; 3 turns.
+- **Expected:** *Dusk* at 60%; an ally outside the area at 60% has none; 3 turns. She is in the area too (`Ally()`); the goal reads the status at each HP change (66.7%).
 - **Fails if:** no mark, or the area is ignored.
 - **Result:** —
 
@@ -548,14 +548,14 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L10.3 · Flare burns enemies and answers marked allies in the area
 - **Rule:** SC35, SC43 (D7); SPEC §17
 - **Steps:** At slot 5, cast Flare on enemies with a marked ally inside the 3 m radius.
-- **Expected:** enemies 5d6 Fire (half on a DEX save) and Burning for 2 turns; the marked ally 5d4 + modifier, mark answered and counted; the ally takes no fire.
+- **Expected:** enemies 5d6 Fire (half on a DEX save) and Burning for 2 turns; the marked ally 5d4 + modifier, mark answered and counted; the ally takes no fire. As built (Flame Strike's form): Burning only on a failed save ("possibly", D24); the marked ally rolls the save too (the area rolls for everyone) but is healed either way; Light in the Dark adds nothing here (an area answer). At level 11 the `_6`: 6d6 / 6d4 + modifier.
 - **Fails if:** the ally is burned, or not answered.
 - **Result:** —
 
 ### L10.4 · Supernova, Solar Flare, Moonburn
 - **Rule:** SC35; SPEC §17
 - **Steps:** One day each Hymn.
-- **Expected:** Supernova +3d6 on the centre target; Solar Flare radius 5 m; Moonburn Burning 3 turns and half movement 1 turn.
+- **Expected:** Supernova +3d6 on the centre target; Solar Flare radius 5 m; Moonburn Burning 3 turns and half movement 1 turn. Supernova's +3d6 is an inner explosion of 1 m at the point (its own DEX save): aim it at a creature. Moonburn's slow is `STARCHILD_UNDERTOW`, on the burnt only.
 - **Fails if:** a child does another's effect.
 - **Result:** —
 

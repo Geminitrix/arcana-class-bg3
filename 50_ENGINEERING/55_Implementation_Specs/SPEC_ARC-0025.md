@@ -95,6 +95,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | Halo, Guiding Light (§10, §11), Owner 2026-12-11 | `Arcana_Passive_HaloCorona`; `STARCHILD_GUIDING_LIGHT_POLARIS`, `_SUNDOG`, `_MOONPATH`; `Arcana_Passive_GuidingLight`, `_Polaris`; goal `ARCANA_Starchild_GuidingLight` | "when attacked" exists only on a passive, so a status carries a hidden one; one status per child (the heal and the jump differ); P11 plan B |
 | Elpis' Jar (§12), Owner 2026-12-11 | `STARCHILD_TIDE_HARVEST` | Harvest Moon's 1d6 tide (the tides pulse N×1d4) |
 | Tether, Stillness (§14, §15), Owner 2026-12-11 | `STARCHILD_UNDERTOW`; `STARCHILD_STILLNESS_FIXED`, `STARCHILD_STILLNESS_AURA_FIXED`, `STARCHILD_STILLNESS_AURA_WIDE` | Undertow's slow (vanilla HAMSTRING ends on a heal and counts as Restrained); Fixed Stars' harder save and High Noon's 9 m zone need their own aura and status |
+| Flare (§17), Owner 2026-12-11 | `Projectile_Arcana_Inner_Spell_FlareCore` | Supernova's +3d6 on the centre creature only, with its own save (the approved per-child explosions and the generator change proved unnecessary with Flame Strike's form) |
 
 ## Implementation order — feature by feature
 
@@ -116,8 +117,8 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 13 | *Light in the Dark* — Outpouring rank III — **done 2026-12-11** | 8 | 1 passive + 9 heals edited | Stats (the goal of §2 needed no change) |
 | 14 | Card · *Tether* — **done 2026-12-11** | 9 | 4 + 8 variants + 2 statuses | Stats |
 | 15 | Card · *Stillness* — **done 2026-12-11** | 9 | 4 + 4 variants + 5 statuses | Stats |
-| 16 | Card · *Long Twilight* | 10 | 4 + 4 variants + 1 status | Stats |
-| 17 | Card · *Flare* | 10 | 4 + 4 variants | Stats |
+| 16 | Card · *Long Twilight* — **done 2026-12-11** | 10 | 4 + 4 variants + 2 statuses | Stats |
+| 17 | Card · *Flare* — **done 2026-12-11** | 10 | 4 + 4 variants + 1 inner explosion | Stats |
 | 18 | Card · *Dawnbringer* (capstone) | 11 | 4 + 1 status | Stats |
 | 19 | The Awakening — 17 · The Star: *First Star* (*Undying Hope*, *The Great Star*), *Starfall*, *Eclipse* | 3 · 7 · 12 | ~22 + 2 goals | Stats + Osiris |
 | 20 | Lists, progression, level map | — | — | LSX |
@@ -343,6 +344,8 @@ under `IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.So
 `Target_Arcana_Drawn_Gen_LongTwilight` (+ `_6`) → `Shout_…_BlueHour`, `_GoldenHour`, `_LongNight`;
 `STARCHILD_LONG_TWILIGHT` (+ `_BLUE` for Blue Hour, New id) — the goal of §2 reads them.
 
+**Built 2026-12-11** (`_wip/Starchild/arc0025/160_long_twilight.patch`; 4 variants, slot only). As built: a `Target` container on herself with `Shout` children (Elpis' Jar's form, P1), action + slot 5, Beacon of Hope's presentation and area without Concentration (`AreaRadius 6`, `Ally() and not Dead()`, so she is in it). Blue Hour `STARCHILD_LONG_TWILIGHT_BLUE` 3 turns; Golden Hour `STARCHILD_LONG_TWILIGHT` 3 turns, `AreaRadius 9`; Long Night `STARCHILD_LONG_TWILIGHT` 4 turns. No goal change: `PROC_ARCANA_Starchild_Lines` already reads both (66.7 / 33.3). Status texts are drafts.
+
 ### 17 · Card · *Flare* (level 10, card level 5, Action, 3 copies)
 
 `Target_Arcana_Drawn_Gen_Flare` (+ `_6`) → `…_Supernova`, `…_SolarFlare`, `…_Moonburn`
@@ -350,6 +353,8 @@ under `IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.So
 | Rule | How it is built | Value (25) | Anchor |
 |---|---|---|---|
 | The fire | 18 m, radius 3 m, `SpellRoll "not SavingThrow(Ability.Dexterity, SourceSpellDC())"`, `DealDamage(5d6,Fire,Magical)` / half; `BURNING` 2 turns; marked allies in the area answered with 5d4 + mod (`_6`: 6d6 / 6d4 + mod, SC43) | — | `Projectile_Fireball` |
+
+**Built 2026-12-11** (`_wip/Starchild/arc0025/170_flare.patch`; 4 variants, `upcast_die each`: `_6` 6d6 / 6d4 + mod). As built: Flame Strike's form (`Target_FlameStrike`: a `Target` spell on a point, `AreaRadius 3`, every creature in the area rolls the DEX save; its presentation). `SpellSuccess` (failed save) `IF(Enemy()):DealDamage(5d6,Fire,Magical);IF(Enemy()):ApplyStatus(BURNING,100,2)`, `SpellFail` `IF(Enemy()):DealDamage(5d6/2,Fire,Magical)`; both branches end with the answer for `Ally()` in Dusk or Nightfall (5d4 + mod, then the answer pair with `not Self()`), so a marked ally is healed whatever it rolls. Burning only on a failed save ("possibly", D24). No ground fire; no Light in the Dark (an area answer, as the Sun's spill). Supernova `GROUND:CreateExplosion(Projectile_Arcana_Inner_Spell_FlareCore)` (**new, Owner 2026-12-11**: 1 m, its own DEX save, 3d6 / half, enemies, no upcast); Solar Flare `AreaRadius 5`; Moonburn `BURNING` 3 turns + `STARCHILD_UNDERTOW` 1 turn on a failed save. The 3 copies are a deck matter (not in the stats).
 
 ### 18 · Card · *Dawnbringer* (capstone, level 11, card level 6, Action, long-rest cooldown, Unique)
 

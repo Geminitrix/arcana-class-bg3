@@ -1,0 +1,123 @@
+# ARC-0025 feature 17 -- Flare (level 10, card level 5, Action, 3 copies): the container, Supernova / Solar Flare /
+# Moonburn, and Projectile_Arcana_Inner_Spell_FlareCore (SPEC_ARC-0025 §17; FlareCore approved by the Owner 2026-12-11).
+# Texts: 01_texts.md D24-D25 (Narrative gate passed, SC45).
+# Sizes: SC43 -- 18 m, radius 3 m, Dexterity save: 5d6 Fire, half on a save; a failed save also Burning 2 turns;
+# allies in the area in Dusk or Nightfall answered with 5d4 + mod (_6: 6d6 / 6d4 + mod, upcast_die each). Supernova
+# +3d6 on the creature at the centre (an inner explosion of 1 m, its own save, no upcast); Solar Flare radius 5 m;
+# Moonburn Burning 3 turns and STARCHILD_UNDERTOW (half movement, from §14) 1 turn on the burnt.
+# As built: Flame Strike's form (a Target spell on a point; the area makes every creature in it roll the save; same
+# level, dice, range and radius). The fire hits enemies only (IF(Enemy())); a marked ally still rolls the save, then
+# is healed in either branch. Her mark is never answered (not Self()). Light in the Dark is not added (an area answer,
+# as the Sun's spill). No ground fire (it would burn allies).
+# The approved plan had per-child explosions (Flare_5/_6, FlareWide_5/_6, FlareMoon_5/_6) and a generator change; Flame
+# Strike's form makes them unnecessary: only FlareCore is new.
+
+@loca SC_FLARE_NAME Flare
+@loca SC_FLARE_DESC Call down stellar fire on the area, damaging enemies and possibly setting them Burning. Allies in the area in Dusk or Nightfall are answered.
+@loca SC_FLARE_STARS_NAME Supernova
+@loca SC_FLARE_STARS_DESC The target at the centre takes more damage.
+@loca SC_FLARE_SUN_NAME Solar Flare
+@loca SC_FLARE_SUN_DESC The area is larger.
+@loca SC_FLARE_MOON_NAME Moonburn
+@loca SC_FLARE_MOON_DESC Burning lasts longer, and the burnt are slowed.
+
+@file Spell_Target
+@section Target_STARCHILD SPELLS
+
+new entry "Target_Arcana_Drawn_Gen_Flare"
+type "SpellData"
+data "SpellType" "Target"
+data "Level" "5"
+data "SpellSchool" "Evocation"
+data "ContainerSpells" "Target_Arcana_Created_Spell_Flare_Supernova;Target_Arcana_Created_Spell_Flare_SolarFlare;Target_Arcana_Created_Spell_Flare_Moonburn"
+data "TargetRadius" "18"
+data "AreaRadius" "3"
+data "TargetConditions" "not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)"
+data "Icon" "Spell_Evocation_FlameStrike"
+data "DisplayName" "{{SC_FLARE_NAME}}"
+data "Description" "{{SC_FLARE_DESC}}"
+data "PrepareSound" "Spell_Prepare_Damage_FlameStrike_L4to5"
+data "PrepareLoopSound" "Spell_Loop_Damage_FlameStrike_L4to5"
+data "CastSound" "Spell_Cast_Damage_FlameStrike_L4to5"
+data "TargetSound" "Spell_Impact_Damage_FlameStrike_L4to5"
+data "CastTextEvent" "Cast"
+data "CycleConditions" "Enemy() and not Dead()"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:5"
+data "SpellAnimation" "3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;39daf365-ec06-49a8-81f3-9032640699d7,,;5c400e93-0266-499c-a2e1-75d53358460f,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,,"
+data "VerbalIntent" "Damage"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "IsLinkedSpellContainer"
+data "HitAnimationType" "MagicalDamage_External"
+data "PrepareEffect" "f2cc8572-ef49-414a-bc5d-0002e9f9fae3"
+data "CastEffect" "bcdbef29-f309-4d72-b12b-aa264e676786"
+data "TargetEffect" "02511b69-2ccd-4fa6-a251-b4ee3437bcf0"
+data "PositionEffect" "5e97b8fc-680a-4155-b105-948be46f0f26"
+data "DamageType" "Fire"
+
+new entry "Target_Arcana_Created_Spell_Flare_Supernova"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Drawn_Gen_Flare"
+data "Level" "5"
+data "SpellContainerID" "Target_Arcana_Drawn_Gen_Flare"
+data "ContainerSpells" ""
+data "SpellProperties" "GROUND:CreateExplosion(Projectile_Arcana_Inner_Spell_FlareCore)"
+data "SpellRoll" "not SavingThrow(Ability.Dexterity, SourceSpellDC())"
+data "SpellSuccess" "IF(Enemy()):DealDamage(5d6,Fire,Magical);IF(Enemy()):ApplyStatus(BURNING,100,2);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(5d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_DUSK')):RegainHitPoints(5d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK)"
+data "SpellFail" "IF(Enemy()):DealDamage(5d6/2,Fire,Magical);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(5d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_DUSK')):RegainHitPoints(5d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK)"
+data "DisplayName" "{{SC_FLARE_STARS_NAME}}"
+data "Description" "{{SC_FLARE_STARS_DESC}}"
+data "TooltipDamageList" "DealDamage(5d6,Fire)"
+data "TooltipAttackSave" "Dexterity"
+data "TooltipStatusApply" "ApplyStatus(BURNING,100,2)"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:5"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_STARS')"
+data "SpellFlags" "HasVerbalComponent;HasSomaticComponent;IsSpell;IsHarmful;CanAreaDamageEvade"
+
+new entry "Target_Arcana_Created_Spell_Flare_SolarFlare"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Created_Spell_Flare_Supernova"
+data "Level" "5"
+data "SpellProperties" ""
+data "AreaRadius" "5"
+data "DisplayName" "{{SC_FLARE_SUN_NAME}}"
+data "Description" "{{SC_FLARE_SUN_DESC}}"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:5"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_SUN')"
+
+new entry "Target_Arcana_Created_Spell_Flare_Moonburn"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Created_Spell_Flare_Supernova"
+data "Level" "5"
+data "SpellProperties" ""
+data "SpellSuccess" "IF(Enemy()):DealDamage(5d6,Fire,Magical);IF(Enemy()):ApplyStatus(BURNING,100,3);IF(Enemy()):ApplyStatus(STARCHILD_UNDERTOW,100,1);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(5d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_DUSK')):RegainHitPoints(5d4+SpellCastingAbilityModifier);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(Ally() and HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK)"
+data "DisplayName" "{{SC_FLARE_MOON_NAME}}"
+data "Description" "{{SC_FLARE_MOON_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(BURNING,100,3);ApplyStatus(STARCHILD_UNDERTOW,100,1)"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:5"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_MOON')"
+
+@file Spell_Projectile
+@section Projectile_STARCHILD SPELLS
+
+new entry "Projectile_Arcana_Inner_Spell_FlareCore"
+type "SpellData"
+data "SpellType" "Projectile"
+data "Level" "5"
+data "SpellSchool" "Evocation"
+data "AreaRadius" "1"
+data "ExplodeRadius" "1"
+data "SpellRoll" "not SavingThrow(Ability.Dexterity, SourceSpellDC())"
+data "SpellSuccess" "DealDamage(3d6,Fire,Magical)"
+data "SpellFail" "DealDamage(3d6/2,Fire,Magical)"
+data "TargetConditions" "Enemy() and not Dead()"
+data "ProjectileCount" "1"
+data "Icon" "Spell_Evocation_FlameStrike"
+data "DisplayName" "{{SC_FLARE_STARS_NAME}}"
+data "CastTextEvent" "Cast"
+data "VerbalIntent" "Damage"
+data "SpellFlags" "IsHarmful;IsSpell"
+data "HitAnimationType" "MagicalDamage_External"
+data "DamageType" "Fire"

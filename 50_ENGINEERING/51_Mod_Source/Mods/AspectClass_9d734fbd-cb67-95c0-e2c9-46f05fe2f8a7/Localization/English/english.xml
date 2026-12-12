@@ -1953,4 +1953,22 @@
   <content contentuid="h79c912a3ge14bg0d7cgd1e1g39fdb8220701" version="1">Midnight</content>
   <content contentuid="hc6de1123gc846ga3f8ge7d9ge7e682800830" version="1">The Silence lasts a turn longer.</content>
   <content contentuid="h28c303a2g7534g59edg9bdege84f0fd71e20" version="1">The field is still. This creature is Silenced and has Disadvantage on attacks against allies in Dusk or Nightfall. When the stillness leaves it, it must succeed a Strength saving throw or be Restrained.</content>
+  <content contentuid="h050f6778gfe3ag1c09gd3dbg994860325c75" version="1">Long Twilight</content>
+  <content contentuid="h02fb46fag80dag29ddg318fg6b7940b3b617" version="1">Hold the hour at dusk. Allies nearby fall into Dusk below two thirds of their hit points.</content>
+  <content contentuid="h6748da8fg5db3g069bg2f6bg694d563edf27" version="1">Blue Hour</content>
+  <content contentuid="h6b4b607bgf101g7ed5g15f2g7cfdcf5129df" version="1">Nightfall begins below a third.</content>
+  <content contentuid="h67de7479g63a2g210dgf751g5b5323ab5c1c" version="1">Golden Hour</content>
+  <content contentuid="h17c03501g718fg1a31gfa90ga6e92c0a0fa0" version="1">The twilight reaches farther.</content>
+  <content contentuid="h95e07570gb1d1ge494g8b16g2b3679828a92" version="1">Long Night</content>
+  <content contentuid="h1076da1ag176agba0fg239cgdc9eab9bd5c1" version="1">It lasts longer.</content>
+  <content contentuid="h656e65eag36dcg6294g0f66geca681ff0218" version="1">The hour is held at dusk. This creature falls into Dusk below two thirds of its hit points.</content>
+  <content contentuid="h0a028ad0g637fg0947g7bb4gddc91e0fea7f" version="1">The hour is held at dusk. This creature falls into Dusk below two thirds of its hit points, and into Nightfall below a third.</content>
+  <content contentuid="h936ea0a8g2f8cg627ag5523g85934ba40fde" version="1">Flare</content>
+  <content contentuid="h73fe19fbgd5d3g4247gdd54g7adc69a023e9" version="1">Call down stellar fire on the area, damaging enemies and possibly setting them Burning. Allies in the area in Dusk or Nightfall are answered.</content>
+  <content contentuid="hd2e08a96g53eaga6e1g8978ga22c711bf91a" version="1">Supernova</content>
+  <content contentuid="h3e6a8c5fg5b5bg985bg2192g9b65bf264056" version="1">The target at the centre takes more damage.</content>
+  <content contentuid="he3b2ffa9gf2e0g816dg5349g974ca706e314" version="1">Solar Flare</content>
+  <content contentuid="h3319f207gd0d2gdba5g768cge3c4851c901f" version="1">The area is larger.</content>
+  <content contentuid="he203f443g1dd4ga161g7a7eg1acaf0eb947e" version="1">Moonburn</content>
+  <content contentuid="hab2880bfg228fgdb0eg05ffgcf6ccc1f9708" version="1">Burning lasts longer, and the burnt are slowed.</content>
 </contentList>

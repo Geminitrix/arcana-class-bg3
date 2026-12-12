@@ -2512,6 +2512,100 @@
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="RegainHitPoints(6d4+SpellCastingAbilityModifier)" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b55779c0-babe-eb8e-078a-2a8e2daef07e" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_LongTwilight_BlueHour" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="5" />
+        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Abjuration" enumeration_type_name="SpellSchool" version="1" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_LongTwilight" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_LONG_TWILIGHT_BLUE,100,3)" />
+        <field name="AreaRadius" type="IntegerTableFieldDefinition" value="6" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Ally() and not Dead()" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_STARS')" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_BeaconOfHope" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h6748da8fg5db3g069bg2f6bg694d563edf27" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h6b4b607bgf101g7ed5g15f2g7cfdcf5129df" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_LONG_TWILIGHT_BLUE,100,3)" />
+        <field name="PrepareSound" type="StringTableFieldDefinition" value="Spell_Prepare_Buff_Gen_L1to3_01" />
+        <field name="PrepareLoopSound" type="StringTableFieldDefinition" value="Spell_Prepare_Buff_Gen_L1to3_01_Loop" />
+        <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Buff_BeaconOfHope_L1to3" />
+        <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Buff_BeaconOfHope_L1to3" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="03496c4a-49e0-4132-b585-3e5ecd1ad8e5,,;,,;5e7e63e1-0e69-46e7-ade7-fe3dadcc9184,,;e9ad50df-e7f1-43a0-b782-4c08f92b0f5a,,;a9682ef9-5d9e-4ac0-8144-2c7fe6eb868c,,;,,;32fb4d91-7fde-4b05-9144-ea87b9a4284a,,;,,;,," />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Buff" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsSpell;HasVerbalComponent;HasSomaticComponent" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="9a056bd7-3c73-4cf6-94c5-13ecc9952a77" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="559f907f-c8fd-49ae-87ad-90e89f060e73" />
+        <field name="TargetEffect" type="GuidObjectTableFieldDefinition" value="d005f744-7c9b-4e48-bbab-822020b826fc" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5f503ce7-4fe2-4855-ab1c-d3df07f3f0d1" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_LongTwilight_BlueHour_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="b55779c0-babe-eb8e-078a-2a8e2daef07e" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_LongTwilight_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_LongTwilight_BlueHour" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="cb566258-1ab7-5ec8-5f2c-c1617478ed3f" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_LongTwilight_GoldenHour" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="b55779c0-babe-eb8e-078a-2a8e2daef07e" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="5" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_LONG_TWILIGHT,100,3)" />
+        <field name="AreaRadius" type="IntegerTableFieldDefinition" value="9" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_SUN')" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h67de7479g63a2g210dgf751g5b5323ab5c1c" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h17c03501g718fg1a31gfa90ga6e92c0a0fa0" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_LONG_TWILIGHT,100,3)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7fd0a94f-f321-4f79-b70b-cde96f065806" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_LongTwilight_GoldenHour_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="cb566258-1ab7-5ec8-5f2c-c1617478ed3f" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_LongTwilight_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_LongTwilight_GoldenHour" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="10f70288-7156-ad81-c0ce-6600f28a3cb1" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_LongTwilight_LongNight" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="b55779c0-babe-eb8e-078a-2a8e2daef07e" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="5" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_LONG_TWILIGHT,100,4)" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_MOON')" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95e07570gb1d1ge494g8b16g2b3679828a92" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1076da1ag176agba0fg239cgdc9eab9bd5c1" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_LONG_TWILIGHT,100,4)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="8a01812d-ffd0-4527-a9d2-d7537383cb5c" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_LongTwilight_LongNight_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="10f70288-7156-ad81-c0ce-6600f28a3cb1" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_LongTwilight_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Shout_Arcana_Created_Spell_LongTwilight_LongNight" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="b37cc3de-777a-488f-b4a1-f9da4665ae08" />

@@ -1834,6 +1834,28 @@
         <field name="AuraRadius" type="IntegerTableFieldDefinition" value="9" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7e189e34-806c-c591-1674-9f048fc11ff4" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_LONG_TWILIGHT" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h050f6778gfe3ag1c09gd3dbg994860325c75" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h656e65eag36dcg6294g0f66geca681ff0218" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_BeaconOfHope" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_LONG_TWILIGHT" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="2b1ca2c8-fa5e-48da-984b-5d733df6449d" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="a3a835f7-1290-458b-5610-e279a5a47bca" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_LONG_TWILIGHT_BLUE" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="7e189e34-806c-c591-1674-9f048fc11ff4" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h0a028ad0g637fg0947g7bb4gddc91e0fea7f" version="1" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_LONG_TWILIGHT_BLUE" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0ad2c4dd-f4a7-4b44-ae18-7dde502971e3" />

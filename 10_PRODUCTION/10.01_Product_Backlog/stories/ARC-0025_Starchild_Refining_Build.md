@@ -272,3 +272,17 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   outside the new entries every file is byte-identical to the backup; VerbalIntent `Utility` checked against the enums;
   selftest 1497 equal; check_castable 8 OK; check_cards OK; check_osiris 44 goals 0 errors; validate 0 errors,
   6 warnings (as before); sync_data. **The Owner compiles the Story** (`ARCANA_CardFamilies` changed) and reloads stats.
+- 2026-12-11 — Owner decision for feature 17: the Flare's inner explosions approved (`Projectile_Arcana_Inner_Spell_FlareCore`
+  and per-child explosions, with a generator change). As built only FlareCore was needed: Flame Strike's form (a Target
+  spell on a point whose area rolls the save per creature) carries the dice in the children, so `upcast_die each`
+  scales them and the generator is unchanged.
+- 2026-12-11 — **Stage 5, features 16 and 17 applied** (*Long Twilight*, *Flare*). Backup
+  `94_Safety_Backups/ARC-0025_2026-12-11_f16f17/`. `160_long_twilight.patch`: the card (Target on herself) and its three
+  Shout children, `STARCHILD_LONG_TWILIGHT` (+ `_BLUE`); no goal change. `170_flare.patch`: the card and its three
+  children (Flame Strike's form, the answer in both save branches), `Projectile_Arcana_Inner_Spell_FlareCore`.
+  18 new English strings (status texts are drafts). 8 variants (+8 rows in `ARCANA_CardFamilies`, nothing else changed
+  there; the Veilwalker extras removed again); Moonburn_6 checked (6d6, 6d4 + mod). Counts: Spell_Target +10,
+  Spell_Shout +6, Spell_Projectile +1, Status_BOOST +2 on both sides, same order; outside the new entries every file is
+  byte-identical to the backup; selftest 1516 equal; check_castable 9 OK; check_cards OK; check_osiris 44 goals
+  0 errors; validate 0 errors, 6 warnings (as before); sync_data. Open: the 3 copies of Flare are a deck matter.
+  **The Owner compiles the Story** (`ARCANA_CardFamilies` changed) and reloads stats.
