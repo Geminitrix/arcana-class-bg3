@@ -1,24 +1,19 @@
 id: SPL_Starchild_ElpisJar
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R3 sizes approved (SC35)"
+reviewed: "2026-12-11 ARC-0025 — built (feature 12): values moved from pending_build to the game; R3 sizes (SC35); Owner 2026-12-11: Midsummer's d6 is everyone's base, Harvest Moon's tide is the new STARCHILD_TIDE_HARVEST, she is healed but never answered"
 kind: spell
 subclass: Starchild
-ticket: ARC-0023
+ticket: ARC-0025
 design: "21.04/Starchild/DESIGN.md §5, §4.3"
 balance_report: "22.05/Starchild.md"
-game_ids: [Shout_Arcana_Drawn_Spell_Wish]
+game_ids: [Shout_Arcana_Created_Spell_ElpisJar_WishingStar, Shout_Arcana_Created_Spell_ElpisJar_Midsummer, Shout_Arcana_Created_Spell_ElpisJar_HarvestMoon]
 values:
-  radius:  { value: 18, unit: metres }
-  healing: { value: "4d4 to 6d4", unit: healing, by_level: { 4: 4d4, 5: 5d4, 6: 6d4 }, note: "keys are slot levels; her and allies (Wish today)" }
-  uses:    { value: 1, unit: count, note: "once per combat, Unique" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  name_next:        { value: "Elpis' Jar (Wishing Star · Midsummer · Harvest Moon)", note: "SC13, SC32" }
-  radius_next:      { value: "18", unit: metres }
-  plain_heal:       { value: "1d4 per slot level + spellcasting modifier", unit: healing, note: "an unmarked ally" }
-  dusk_heal:        { value: "plain + 1d4 per slot level", unit: healing, note: "every Dusk answered" }
-  dawn_heal:        { value: "plain + 1d8 per slot level", unit: healing, note: "every Nightfall answered" }
+  name:       { value: "Elpis' Jar (Wishing Star · Midsummer · Harvest Moon)", note: "SC13, SC32; container Target_Arcana_Drawn_Gen_ElpisJar; the ultimate, learned at level 7, slot 4, Bonus Action, Unique" }
+  radius:     { value: 18, unit: metres }
+  uses:       { value: 1, unit: count, note: "OncePerCombat" }
+  plain_heal: { value: "1d4 per slot level + spellcasting modifier", unit: healing, note: "an unmarked ally, and herself" }
+  dusk_heal:  { value: "plain + 1d4 per slot level", unit: healing, note: "every Dusk answered (not hers)" }
+  dawn_heal:  { value: "plain + 1d8 per slot level", unit: healing, note: "every Nightfall answered (not hers)" }
   stars_marked_bonus: { value: "+1d4 per slot level on marked allies", unit: healing, note: "Wishing Star" }
-  sun_radius_next:  { value: "30 (unmarked heal 1d6 per slot level + modifier)", unit: metres, note: "Midsummer" }
-  moon_tide_turns:  { value: "2 (1d6 a pulse, every ally healed)", unit: turns, note: "Harvest Moon: every ally healed" }
+  sun_radius: { value: "30 (the plain heal 1d6 per slot level + modifier)", unit: metres, note: "Midsummer" }
+  moon_tide:  { value: "1d6 a pulse, 2 turns, every ally healed", note: "Harvest Moon: STARCHILD_TIDE_HARVEST" }
+  upcast_die: { value: each }

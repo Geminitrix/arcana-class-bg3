@@ -1924,4 +1924,14 @@
   <content contentuid="h21ff6952gab33gac0eg9af8g38816031ce65" version="1">A guiding star marks this creature. Allies in Dusk or Nightfall who hit it regain more hit points.</content>
   <content contentuid="h4bc1c9a9gf0bcg543fgc7f3ga79d2a69b195" version="1">A guiding star marks this creature. Allies in Dusk or Nightfall who hit it regain hit points. When it dies, the star moves to the nearest enemy.</content>
   <content contentuid="h77ad07a3gf9f8ga3a2g1c20gc27303c4361f" version="1">A guiding star marks this creature. Allies in Dusk or Nightfall who hit it regain hit points. Its movement speed is reduced by 3m.</content>
+  <content contentuid="h1c4d1b05g5334g3147g270dg6fe154ccf4ba" version="1">Elpis' Jar</content>
+  <content contentuid="h943f20d2gd9d0g4523g5dbeg8aa7df24dac2" version="1">Open the jar where Hope remained. Heal every ally nearby and answer every Dusk and Nightfall at once.</content>
+  <content contentuid="h1c246a04g7259g7c52g1e2aga3c1a8822b62" version="1">Wishing Star</content>
+  <content contentuid="h9ad95d45ga7e8g6904g8929g7e8ff014923c" version="1">Allies in Dusk or Nightfall heal more.</content>
+  <content contentuid="ha3a5535eg187bg81aeg062dgf92311392676" version="1">Midsummer</content>
+  <content contentuid="hcaffc4d4gcd42g86dcgbcc7gaa94eb8506a9" version="1">The light reaches farther.</content>
+  <content contentuid="hd1d30cbcg9afcg1e04gc71egc6c93b77aeea" version="1">Harvest Moon</content>
+  <content contentuid="h7ad96944g1628g4d91g8710g2ce16c3ce126" version="1">Every ally healed keeps a tide.</content>
+  <content contentuid="h0a380bbegaa9cg7031ga899gde5dabf79d20" version="1">Light in the Dark</content>
+  <content contentuid="he6c2b038gc884g16b6gae59gc7ad77c623ac" version="1">You can fall into Dusk and Nightfall yourself. While you do, your heals restore an additional [1].</content>
 </contentList>

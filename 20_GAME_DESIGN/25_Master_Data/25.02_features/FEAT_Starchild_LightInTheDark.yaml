@@ -1,18 +1,12 @@
 id: FEAT_Starchild_LightInTheDark
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R4 sizes approved (SC36)"
+reviewed: "2026-12-11 ARC-0025 — built (feature 13): Arcana_Passive_LightInTheDark; the +mod on the main heal of Outpouring, Hesperus, Cleansing Rain and Elpis' Jar (Owner 2026-12-11); Stellar Anchor retired in feature 0"
 kind: feature
 subclass: Starchild
-ticket: ARC-0023
+ticket: ARC-0025
 design: "21.04/Starchild/DESIGN.md §4.2, §6"
 balance_report: "22.05/Starchild.md"
-game_ids: [Arcana_Passive_StellarAnchor]
+game_ids: [Arcana_Passive_LightInTheDark]
 values:
-  stellar_anchor: { value: "Advantage on Concentration saves", note: "Stellar Anchor today, level 3; leaves (SC26)" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
   level:      { value: 8, note: "SC37: Outpouring rank III at level 8" }
-  self_bonus: { value: "+ spellcasting modifier", unit: healing, note: "the heals she gives while she is in Dusk or Nightfall; not added to a Dawn (cap SC12)" }
-  cap:        { value: "her bonus + the target's mark ≤ Dawn", note: "SC12 brake" }
-  retires:    { value: "stellar_anchor" }
+  self_mark:  { value: "she can carry Dusk / Nightfall", note: "ARCANA_Starchild_Dusk reads her with this passive; her mark is never answered" }
+  self_bonus: { value: "+ spellcasting modifier", unit: healing, note: "the main heal of each heal she gives while she is in Dusk or Nightfall; not on a Dawn (SC12); not on the Sun's spill, the tides or Phoenix Light's burst" }

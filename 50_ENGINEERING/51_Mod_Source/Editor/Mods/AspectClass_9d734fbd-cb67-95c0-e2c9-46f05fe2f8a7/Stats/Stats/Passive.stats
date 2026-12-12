@@ -482,6 +482,17 @@
         <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(SELF,2d6+SpellCastingAbilityModifier)" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7813f248-998d-e978-8e04-da6320f8b4f3" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_LightInTheDark" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0a380bbegaa9cg7031ga899gde5dabf79d20" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he6c2b038gc884g16b6gae59gc7ad77c623ac" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(SpellCastingAbilityModifier)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_Generic_Darkness" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0e2efcb6-17d6-452c-b051-50f930367c5c" />

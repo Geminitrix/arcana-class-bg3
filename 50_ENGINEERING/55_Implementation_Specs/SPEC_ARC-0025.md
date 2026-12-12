@@ -93,6 +93,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | Hesperus (§6), Owner 2026-12-10 | `Target_Arcana_Inner_Spell_Hesperus_Hesperus`, `_LastRay`, `_Moonrise` (the heals the reactions cast); `ArcanaReactHesperus` (resource, `Turn`); `STARCHILD_HESPERUS_SPENT` (hidden, the first use) | a reaction casts its effect through `UseSpell` (Compassion); the card-passive rule's resource; 2 uses a fight with 1 a round |
 | Cleansing Rain (§7), Owner 2026-12-10 | `STARCHILD_MOONDEW_FULL` | Moondew is immune to the list the cast removed: `STARCHILD_MOONDEW` the short list, `_FULL` the whole one |
 | Halo, Guiding Light (§10, §11), Owner 2026-12-11 | `Arcana_Passive_HaloCorona`; `STARCHILD_GUIDING_LIGHT_POLARIS`, `_SUNDOG`, `_MOONPATH`; `Arcana_Passive_GuidingLight`, `_Polaris`; goal `ARCANA_Starchild_GuidingLight` | "when attacked" exists only on a passive, so a status carries a hidden one; one status per child (the heal and the jump differ); P11 plan B |
+| Elpis' Jar (§12), Owner 2026-12-11 | `STARCHILD_TIDE_HARVEST` | Harvest Moon's 1d6 tide (the tides pulse N×1d4) |
 
 ## Implementation order — feature by feature
 
@@ -110,8 +111,8 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 9 | Card · *Rekindle* — **done 2026-12-10** | 5 | 4 + 12 variants | Stats + generator |
 | 10 | Card · *Halo* — **done 2026-12-11** | 6 | 4 + 16 variants + 3 statuses + 1 passive | Stats |
 | 11 | Card · *Guiding Light* — **done 2026-12-11** | 6 | 4 + 12 variants + 4 statuses + 2 passives + goal | Stats + Osiris |
-| 12 | Card · *Elpis' Jar* (ultimate) | 7 | 4 + 8 variants | Stats |
-| 13 | *Light in the Dark* — Outpouring rank III | 8 | 1 passive | Stats + Osiris (goal of §2) |
+| 12 | Card · *Elpis' Jar* (ultimate) — **done 2026-12-11** | 7 | 4 + 8 variants + 1 status | Stats |
+| 13 | *Light in the Dark* — Outpouring rank III — **done 2026-12-11** | 8 | 1 passive + 9 heals edited | Stats (the goal of §2 needed no change) |
 | 14 | Card · *Tether* | 9 | 4 + 8 variants + 1 status | Stats |
 | 15 | Card · *Stillness* | 9 | 4 + 4 variants + 2 statuses | Stats |
 | 16 | Card · *Long Twilight* | 10 | 4 + 4 variants + 1 status | Stats |
@@ -304,11 +305,15 @@ the list above; `check_cards` and the Story compile with 0 errors.
 | Once per combat | `Cooldown "OncePerCombat"` | — | vanilla, 107× |
 | Wishing Star / Midsummer / Harvest Moon | +N×1d4 on marked / radius 30 m, N×1d6 + mod unmarked / a 1d6 tide 2 turns | — | — |
 
+**Built 2026-12-11** (`_wip/Starchild/arc0025/120_elpis_jar.patch`, written by `120_mk_elpis_litd.pl`; 8 variants, `upcast_die each`). As built: a `Target` container on herself (Hesperus's form, P1; bonus action + slot 4, `OncePerCombat` on it and each child) with `Shout` children, Mass Healing Word's area and presentation (`AreaRadius 18`, `Ally()`, so she is healed too). Per ally, three branches: Nightfall `4d4+4d8+mod`, Dusk `4d4+4d4+mod`, unmarked or herself `4d4+mod` (written at slot 4; the generator gives N dice), then Light in the Dark's +mod (§13), then the answer pair; the answer and its bonus carry `not Self()` (**Owner 2026-12-11:** she is healed, never answered). Wishing Star adds `+4d4` to both marked branches; Midsummer `AreaRadius 30` and the base `4d6` for everyone (**Owner 2026-12-11**); Harvest Moon `ApplyStatus(STARCHILD_TIDE_HARVEST,100,2)` on everyone healed (new, `using STARCHILD_TIDE_1`, pulse 1d6). An area heal: no `STARCHILD_FIRST_HEAL_TECH`.
+
 ### 13 · *Light in the Dark* — Outpouring rank III (level 8)
 
 `Arcana_Passive_LightInTheDark`: `Properties "Highlighted"`; the goal of §2 reads her own HP too when she has it (her
 mark is never answered: heals don't carry `ANSWERED` on SELF); the heal children add `+SpellCastingAbilityModifier`
 under `IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.Source) and not <Dawn>)`.
+
+**Built 2026-12-11** (`_wip/Starchild/arc0025/130_light_in_the_dark.patch`, `` lines written by `120_mk_elpis_litd.pl` from the live entries). The passive (C6, `[1]` = `RegainHitPoints(SpellCastingAbilityModifier)`). No goal change: §2 already reads her with the passive. **Owner 2026-12-11:** the main heal of Outpouring (3), Hesperus (3) and Cleansing Rain (3) gets, right before the answer, `IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)) and not HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(SpellCastingAbilityModifier)` (Cleansing Rain heals only a marked ally: `and HasStatus('STARCHILD_DUSK')`); Elpis' Jar carries it from §12; not the Sun's spill, the tides or Phoenix Light. Her mark is never answered: Outpouring and Hesperus never target her; Cleansing Rain's answer pair gained `not Self()`. The variants were regenerated (only those 9 heals and their variants changed).
 
 ### 14 · Card · *Tether* (level 9, card level 4, Action)
 

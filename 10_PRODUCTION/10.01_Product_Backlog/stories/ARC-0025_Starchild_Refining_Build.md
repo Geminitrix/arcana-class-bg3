@@ -246,3 +246,17 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   order; outside the new entries every file is byte-identical to the backup; selftest 1456 equal; check_castable 8 OK;
   check_cards OK; check_osiris 44 goals 0 errors; validate 0 errors, 6 warnings (as before); sync_data. **The Owner
   compiles the Story** (new goal, `ARCANA_CardFamilies` changed) and reloads stats.
+- 2026-12-11 — Owner decisions for features 12–13: new id `STARCHILD_TIDE_HARVEST` (Harvest Moon's 1d6 tide);
+  Midsummer's d6 is everyone's base heal; Light in the Dark on the main heal of Outpouring, Hesperus, Cleansing Rain
+  (Dusk ally) and Elpis' Jar, not on spills, tides or Phoenix Light; Elpis' Jar heals her but never answers her mark,
+  and Cleansing Rain on herself never answers it.
+- 2026-12-11 — **Stage 5, features 12 and 13 applied** (*Elpis' Jar*, *Light in the Dark*). Backup
+  `94_Safety_Backups/ARC-0025_2026-12-11_f12f13/`. `120_elpis_jar.patch` and `130_light_in_the_dark.patch`, both written
+  by `120_mk_elpis_litd.pl`: the card (Target container on herself, three Shout children), `STARCHILD_TIDE_HARVEST`,
+  `Arcana_Passive_LightInTheDark`, and `@set` on the nine heals (the +mod branch; Cleansing Rain's answer `not Self()`).
+  10 new English strings. 8 variants (+8 rows in `ARCANA_CardFamilies`, nothing else changed there; the Veilwalker
+  extras removed again); the Outpouring and Cleansing Rain variants regenerated with the new functors. Counts:
+  Spell_Target +3, Spell_Shout +9, Passive +1, Status_BOOST +1 on both sides, same order; outside the new entries only
+  the nine heals and their variants differ from the backup; selftest 1470 equal; check_castable 4 OK; check_cards OK;
+  check_osiris 44 goals 0 errors; validate 0 errors, 6 warnings (as before); sync_data. **The Owner compiles the Story**
+  (`ARCANA_CardFamilies` changed) and reloads stats. The previous message did not say whether features 10–11 compiled.

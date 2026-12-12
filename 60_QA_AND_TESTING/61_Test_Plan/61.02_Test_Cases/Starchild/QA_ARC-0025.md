@@ -445,14 +445,14 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L7.5 · Elpis' Jar heals every ally within 18 m and answers every mark
 - **Rule:** SC35; SPEC §12
 - **Steps:** One ally in *Nightfall*, one in *Dusk*, one unmarked; cast the jar at slot 4 (bonus action).
-- **Expected:** each 4d4 + modifier; the Nightfall ally + 4d8, the Dusk ally + 4d4; both marks consumed; the countdown counts 3.
+- **Expected:** each 4d4 + modifier; the Nightfall ally + 4d8, the Dusk ally + 4d4; both marks consumed; the countdown counts 3. She is healed too (4d4 + modifier) and, if marked herself (level 8), keeps her mark (Owner 2026-12-11). An area heal: it passes no Hymn condition (L7.4). The card is cast on herself (a container of `Shout` children, as Hesperus).
 - **Fails if:** a mark stays, or the bonuses are wrong.
 - **Result:** —
 
 ### L7.6 · Elpis' Jar: once per combat and its three children
 - **Rule:** SC35; SPEC §12
 - **Steps:** Try a second cast; one day each Hymn.
-- **Expected:** once per combat; Wishing Star +4d4 on marked allies; Midsummer reaches 30 m and heals unmarked allies 4d6 + modifier; Harvest Moon leaves a 1d6 tide for 2 turns on every ally healed.
+- **Expected:** once per combat; Wishing Star +4d4 on marked allies; Midsummer reaches 30 m and its base heal is 4d6 + modifier for everyone, marked allies adding their answer on top (Owner 2026-12-11); Harvest Moon leaves a 1d6 tide (`STARCHILD_TIDE_HARVEST`, the tide's chill included) for 2 turns on every ally healed. At slot 6 each N is 6.
 - **Fails if:** castable twice, or a child does another's effect.
 - **Result:** —
 
@@ -469,8 +469,8 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 
 ### L8.2 · While she is marked her heals add her modifier, and her own mark stays
 - **Rule:** SC12, SC36; SPEC §13
-- **Steps:** Marked, she heals an unmarked ally, then herself.
-- **Expected:** the ally's heal is + her modifier; healing herself never consumes her mark (only rising above the threshold clears it).
+- **Steps:** Marked, she heals an unmarked ally (Outpouring), then herself (Elpis' Jar or Cleansing Rain; Outpouring can't target her).
+- **Expected:** the ally's heal is + her modifier (a second number, `RegainHitPoints(SpellCastingAbilityModifier)`; on Outpouring, Hesperus, Cleansing Rain on a Dusk ally and Elpis' Jar, not on the Sun's spill, the tides or Phoenix Light, Owner 2026-12-11); healing herself never consumes her mark (only rising above the threshold clears it).
 - **Fails if:** no bonus, or her mark is consumed by her heal.
 - **Result:** —
 

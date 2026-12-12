@@ -1324,6 +1324,15 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="75b7f0fc-63da-0634-c834-135c7eeb1eba" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_HARVEST" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="b676ed0f-a3a1-fe57-0e69-67cccf8cc7f4" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(1d6);Distance(3)" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(1d6)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="88f363f3-9dcf-26b4-c7fa-0f46350e1613" />
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_TIDE_2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1" />
