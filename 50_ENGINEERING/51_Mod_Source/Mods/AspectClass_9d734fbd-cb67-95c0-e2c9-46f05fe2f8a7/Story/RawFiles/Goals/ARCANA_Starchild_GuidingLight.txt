@@ -1,0 +1,107 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_Starchild_SunDog((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_Starchild_SunDog((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+DB_ARCANA_Starchild_SunDogBest((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0.0);
+NOT DB_ARCANA_Starchild_SunDogBest((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0.0);
+
+KBSECTION
+// Guiding Light, Sun Dog (ARC-0025 feature 11, SPEC P11 plan B): when the enemy carrying the Sun Dog star dies, the
+// star moves to the nearest living enemy of its Starchild in the same fight, keeping its turns. The moved star is the
+// plain STARCHILD_GUIDING_LIGHT, so it moves once. The nearest is chosen as in the Veilwalker's Two Pillars
+// (ARCANA_Aspect_HighPriestess.txt). Dying is the first death event (Dying -> LeftCombat -> Died), so the star and the
+// roster row are still there.
+//
+// DBs: DB_ARCANA_Starchild_SunDog(Foe, SC)            who lit the Sun Dog star on this enemy. Dropped at its Dying
+//                                                     and by the reset.
+//      DB_ARCANA_Starchild_SunDogBest(Foe, Cand, Dist) transient: the nearest enemy for the star.
+// Reads DB_ARCANA_Aspect_InCombat (ARCANA_Aspect_Common.txt). Hooks PROC_ARCANA_Aspect_Reset.
+
+//REGION The star moves
+IF
+StatusApplied((CHARACTER)_Foe, "STARCHILD_GUIDING_LIGHT_SUNDOG", (CHARACTER)_SC, _)
+AND
+NOT DB_ARCANA_Starchild_SunDog(_Foe, _SC)
+THEN
+DB_ARCANA_Starchild_SunDog(_Foe, _SC);
+
+IF
+Dying(_Foe)
+AND
+DB_ARCANA_Starchild_SunDog(_Foe, _SC)
+AND
+HasActiveStatus(_Foe, "STARCHILD_GUIDING_LIGHT_SUNDOG", 1)
+AND
+GetStatusTurns(_Foe, "STARCHILD_GUIDING_LIGHT_SUNDOG", _Turns)
+AND
+_Turns > 0
+AND
+DB_ARCANA_Aspect_InCombat(_Foe, _Combat)
+THEN
+PROC_ARCANA_Starchild_SunDog_Consider(_Foe, _SC, _Combat);
+PROC_ARCANA_Starchild_SunDog_Move(_Foe, _SC, _Turns);
+
+IF
+Dying(_Foe)
+AND
+DB_ARCANA_Starchild_SunDog(_Foe, _SC)
+THEN
+NOT DB_ARCANA_Starchild_SunDog(_Foe, _SC);
+
+PROC
+PROC_ARCANA_Starchild_SunDog_Consider((CHARACTER)_Foe, (CHARACTER)_SC, (GUIDSTRING)_Combat)
+AND
+DB_ARCANA_Aspect_InCombat(_Cand, _Combat)
+AND
+_Cand != _Foe
+AND
+IsEnemy(_SC, _Cand, 1)
+AND
+IsDead(_Cand, 0)
+AND
+GetDistanceTo(_Foe, _Cand, _Dist)
+THEN
+PROC_ARCANA_Starchild_SunDog_Offer(_Foe, _Cand, _Dist);
+
+PROC
+PROC_ARCANA_Starchild_SunDog_Offer((CHARACTER)_Foe, (CHARACTER)_Cand, (REAL)_Dist)
+AND
+DB_ARCANA_Starchild_SunDogBest(_Foe, _Old, _OldDist)
+AND
+_Dist < _OldDist
+THEN
+NOT DB_ARCANA_Starchild_SunDogBest(_Foe, _Old, _OldDist);
+DB_ARCANA_Starchild_SunDogBest(_Foe, _Cand, _Dist);
+
+PROC
+PROC_ARCANA_Starchild_SunDog_Offer((CHARACTER)_Foe, (CHARACTER)_Cand, (REAL)_Dist)
+AND
+NOT DB_ARCANA_Starchild_SunDogBest(_Foe, _, _)
+THEN
+DB_ARCANA_Starchild_SunDogBest(_Foe, _Cand, _Dist);
+
+PROC
+PROC_ARCANA_Starchild_SunDog_Move((CHARACTER)_Foe, (CHARACTER)_SC, (INTEGER)_Turns)
+AND
+DB_ARCANA_Starchild_SunDogBest(_Foe, _Cand, _Dist)
+AND
+IntegerProduct(_Turns, 6, _Secs)
+AND
+IntegerToReal(_Secs, _Dur)
+THEN
+NOT DB_ARCANA_Starchild_SunDogBest(_Foe, _Cand, _Dist);
+ApplyStatus(_Cand, "STARCHILD_GUIDING_LIGHT", _Dur, 1, _SC);
+//END_REGION
+
+//REGION Reset
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Starchild_SunDog(_Foe, _Char)
+THEN
+NOT DB_ARCANA_Starchild_SunDog(_Foe, _Char);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

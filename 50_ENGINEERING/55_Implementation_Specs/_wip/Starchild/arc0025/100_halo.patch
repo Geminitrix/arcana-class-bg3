@@ -1,0 +1,138 @@
+# ARC-0025 feature 10 -- Halo (level 6, card level 2, Bonus Action): the container, Starshield / Corona / Moon Ring,
+# STARCHILD_HALO, _STARSHIELD, _CORONA and the hidden Arcana_Passive_HaloCorona (SPEC_ARC-0025 §10).
+# Texts: 01_texts.md D12-D13 (Narrative gate passed, SC45); the status texts are drafts for the English review.
+# Sizes: R3 (SC35) -- 18 m, no Concentration; +3 AC while the ally is in Dusk or Nightfall, 3 turns; Starshield +4;
+# Corona: an enemy that hits the ally is set Burning for 2 turns, all the Halo long (Owner 2026-12-11: as D13 says,
+# marked or not); Moon Ring 5 turns. Upcasting changes nothing (variants change only the slot).
+# P10, plan A: the AC sits in the status's Boosts behind IF(HasStatus('STARCHILD_DUSK',context.Source) or ...): in a
+# status boost context.Source is the one who carries it (vanilla IF(Tagged('BRANDED',context.Source)):Advantage(...)).
+# Corona: "when attacked" exists only on a passive (StatsFunctorContext "OnAttacked"), so the status carries a hidden
+# passive (the tide's Arcana_Passive_RisingTideChill form; new id Arcana_Passive_HaloCorona, Owner 2026-12-11) whose
+# functor is the vanilla burn on the attacker, ApplyStatus(SWAP,BURNING,100,N).
+# Anchors: Target_ShieldOfFaith (18 m, an ally, its animation, sounds and effects; SHIELD_OF_FAITH's StatusEffect);
+# Cleansing Rain (container + Hymn-locked children).
+
+@loca SC_HALO_NAME Halo
+@loca SC_HALO_DESC Crown an ally with light. While they are in Dusk or Nightfall, their Armour Class increases.
+@loca SC_HALO_STARS_NAME Starshield
+@loca SC_HALO_STARS_DESC The bonus is larger.
+@loca SC_HALO_SUN_NAME Corona
+@loca SC_HALO_SUN_DESC Enemies that hit them are set Burning.
+@loca SC_HALO_MOON_NAME Moon Ring
+@loca SC_HALO_MOON_DESC Lasts 2 turns longer.
+@loca SC_HALO_STATUS_DESC Crowned with light. While in Dusk or Nightfall, Armour Class increases by 3.
+@loca SC_HALO_STARSHIELD_DESC Crowned with light. While in Dusk or Nightfall, Armour Class increases by 4.
+@loca SC_HALO_CORONA_DESC Crowned with light. While in Dusk or Nightfall, Armour Class increases by 3. Enemies that hit this creature are set Burning.
+
+@file Spell_Target
+@section Target_STARCHILD SPELLS
+
+new entry "Target_Arcana_Drawn_Gen_Halo"
+type "SpellData"
+data "SpellType" "Target"
+data "Level" "2"
+data "SpellSchool" "Abjuration"
+data "ContainerSpells" "Target_Arcana_Created_Spell_Halo_Starshield;Target_Arcana_Created_Spell_Halo_Corona;Target_Arcana_Created_Spell_Halo_MoonRing"
+data "TargetRadius" "18"
+data "TargetConditions" "Character() and Ally() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)"
+data "Icon" "Spell_Abjuration_ShieldOfFaith"
+data "DisplayName" "{{SC_HALO_NAME}}"
+data "Description" "{{SC_HALO_DESC}}"
+data "PrepareSound" "Spell_Prepare_Damage_Radiant_Gen_L1to3"
+data "PrepareLoopSound" "Spell_Prepare_Damage_Radiant_Gen_L1to3_Loop"
+data "CastSound" "Spell_Cast_Buff_ShieldOfFaith_L1to3"
+data "TargetSound" "Spell_Impact_Buff_ShieldOfFaith_L1to3"
+data "CastTextEvent" "Cast"
+data "CycleConditions" "Ally() and not Dead()"
+data "UseCosts" "BonusActionPoint:1;SpellSlotsGroup:1:1:2"
+data "SpellAnimation" "03496c4a-49e0-4132-b585-3e5ecd1ad8e5,,;,,;7abe77ed-9c77-4eac-872c-5b8caed070b6,,;cb171bda-f065-4520-b470-e447f678ba1f,,;a9682ef9-5d9e-4ac0-8144-2c7fe6eb868c,,;,,;32fb4d91-7fde-4b05-9144-ea87b9a4284a,,;2f5d8e0b-35f3-416f-99e9-1cc9d942204e,,;f2ec369f-4a3b-451e-b954-2ab0a53d51d6,,"
+data "VerbalIntent" "Buff"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "IsLinkedSpellContainer"
+data "HitAnimationType" "MagicalNonDamage"
+data "PrepareEffect" "60ec0a2d-1b72-4fb2-9eaf-571638aca25d"
+data "CastEffect" "1c5d1c5b-d8ff-42b5-8586-99aeaf901192"
+data "TargetEffect" "b76f528c-3b42-4283-a10d-d0217baf3c7c"
+
+new entry "Target_Arcana_Created_Spell_Halo_Starshield"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Drawn_Gen_Halo"
+data "Level" "2"
+data "SpellContainerID" "Target_Arcana_Drawn_Gen_Halo"
+data "ContainerSpells" ""
+data "SpellProperties" "ApplyStatus(STARCHILD_HALO_STARSHIELD,100,3)"
+data "DisplayName" "{{SC_HALO_STARS_NAME}}"
+data "Description" "{{SC_HALO_STARS_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_HALO_STARSHIELD,100,3)"
+data "UseCosts" "BonusActionPoint:1;SpellSlotsGroup:1:1:2"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_STARS')"
+data "SpellFlags" "HasVerbalComponent;HasSomaticComponent;IsSpell"
+
+new entry "Target_Arcana_Created_Spell_Halo_Corona"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Created_Spell_Halo_Starshield"
+data "Level" "2"
+data "SpellProperties" "ApplyStatus(STARCHILD_HALO_CORONA,100,3)"
+data "DisplayName" "{{SC_HALO_SUN_NAME}}"
+data "Description" "{{SC_HALO_SUN_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_HALO_CORONA,100,3)"
+data "UseCosts" "BonusActionPoint:1;SpellSlotsGroup:1:1:2"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_SUN')"
+
+new entry "Target_Arcana_Created_Spell_Halo_MoonRing"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Created_Spell_Halo_Starshield"
+data "Level" "2"
+data "SpellProperties" "ApplyStatus(STARCHILD_HALO,100,5)"
+data "DisplayName" "{{SC_HALO_MOON_NAME}}"
+data "Description" "{{SC_HALO_MOON_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_HALO,100,5)"
+data "UseCosts" "BonusActionPoint:1;SpellSlotsGroup:1:1:2"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_MOON')"
+
+@file Status_BOOST
+@section STARCHILD STATUS
+
+new entry "STARCHILD_HALO"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_HALO_NAME}}"
+data "Description" "{{SC_HALO_STATUS_DESC}}"
+data "Icon" "Spell_Abjuration_ShieldOfFaith"
+data "StackId" "STARCHILD_HALO"
+data "Boosts" "IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source))):AC(3)"
+data "StatusEffect" "87356553-5bed-4e2b-86eb-f0697e5ec648"
+data "StatusPropertyFlags" "ForceOverhead"
+data "ManagedStatusEffectType" "Positive"
+
+new entry "STARCHILD_HALO_STARSHIELD"
+type "StatusData"
+data "StatusType" "BOOST"
+using "STARCHILD_HALO"
+data "DisplayName" "{{SC_HALO_STARS_NAME}}"
+data "Description" "{{SC_HALO_STARSHIELD_DESC}}"
+data "Boosts" "IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source))):AC(4)"
+
+new entry "STARCHILD_HALO_CORONA"
+type "StatusData"
+data "StatusType" "BOOST"
+using "STARCHILD_HALO"
+data "DisplayName" "{{SC_HALO_SUN_NAME}}"
+data "Description" "{{SC_HALO_CORONA_DESC}}"
+data "Passives" "Arcana_Passive_HaloCorona"
+
+@file Passive
+@section STARCHILD PASSIVES
+
+new entry "Arcana_Passive_HaloCorona"
+type "PassiveData"
+data "DisplayName" "{{SC_HALO_SUN_NAME}}"
+data "Description" "{{SC_HALO_SUN_DESC}}"
+data "Icon" "Spell_Abjuration_ShieldOfFaith"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnAttacked"
+data "Conditions" "IsAttack() and HasDamageEffectFlag(DamageFlags.Hit)"
+data "StatsFunctors" "ApplyStatus(SWAP,BURNING,100,2)"

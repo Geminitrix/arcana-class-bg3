@@ -1662,6 +1662,82 @@
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="e08ccec7-1d6d-bed5-563f-f1f5627c1a5b" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HALO" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3ec3e853g55fag3126g2a0fg6f008528c766" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h048beaf0gccb7g4065g331ag37a46d6ed519" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_HALO" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source))):AC(3)" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="87356553-5bed-4e2b-86eb-f0697e5ec648" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="0b88c6e7-cf48-c9fd-5394-1a374d7248df" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HALO_STARSHIELD" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="e08ccec7-1d6d-bed5-563f-f1f5627c1a5b" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h286754edgc346g469fgde4fg85f4da0560b6" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h05223d02gf8f9g42a5gde1dgaf782dd510a6" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source))):AC(4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="36bb40da-250a-ab4b-46b9-834b42978366" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HALO_CORONA" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="e08ccec7-1d6d-bed5-563f-f1f5627c1a5b" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3d589622gd4b1gd7f8ge1a9gf97f40d04f26" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h57226cebgd56eg6627g15eega0e181280622" version="1" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_HaloCorona" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="111ea12c-6948-a1f5-d2d5-b6c5ca381b57" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_GUIDING_LIGHT" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h817b7a42g89a7gf8dbg8a82gb45b0d8a9a0b" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hdeec59b3g527agf2bbg6091g74868f4bfd82" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_GuidingBolt" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_GUIDING_LIGHT" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_GuidingLight" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Negative" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="89110944-27a1-ea95-08bf-1f5d9b793638" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_GUIDING_LIGHT_POLARIS" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="111ea12c-6948-a1f5-d2d5-b6c5ca381b57" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="heef9294egfe62gbec6g5937gabb4d2554876" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h21ff6952gab33gac0eg9af8g38816031ce65" version="1" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_GuidingLight_Polaris" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="eefbfdf5-14ed-1bef-a684-096788a99e86" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_GUIDING_LIGHT_SUNDOG" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="111ea12c-6948-a1f5-d2d5-b6c5ca381b57" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h06a031a0g8418g76f2gfdc4g43eee97928e3" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4bc1c9a9gf0bcg543fgc7f3ga79d2a69b195" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="f8309c12-7fd8-c21d-3366-dcfe2eb3298d" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_GUIDING_LIGHT_MOONPATH" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="111ea12c-6948-a1f5-d2d5-b6c5ca381b57" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="he2e0bc1cg73c5g749bg17f7g9ae82bd7f42d" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h77ad07a3gf9f8ga3a2g1c20gc27303c4361f" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(Movement,-3,0)" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0ad2c4dd-f4a7-4b44-ae18-7dde502971e3" />

@@ -385,28 +385,28 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L6.1 · Halo gives +3 AC only while the ally is marked
 - **Rule:** SC35; SPEC §10 (P10)
 - **Steps:** Cast Halo (bonus action) on an ally above half; let them fall into *Dusk*; heal them above half.
-- **Expected:** no AC bonus above half; +3 AC while in Dusk; gone again above half; lasts 3 turns; no Concentration.
+- **Expected:** no AC bonus above half; +3 AC while in Dusk; gone again above half; lasts 3 turns; no Concentration. **P10:** the bonus sits behind `IF(HasStatus('STARCHILD_DUSK',context.Source) or ...)` in the status's Boosts; if it never shows (or shows above half), the context is the suspect.
 - **Fails if:** the bonus ignores the mark, or Concentration is used.
 - **Result:** —
 
 ### L6.2 · Starshield, Corona, Moon Ring
 - **Rule:** SC35; SPEC §10
 - **Steps:** One day each Hymn.
-- **Expected:** Starshield +4 AC; Corona sets an enemy that hits the ally Burning for 2 turns; Moon Ring lasts 5 turns.
+- **Expected:** Starshield +4 AC; Corona sets an enemy that hits the ally Burning for 2 turns; Moon Ring lasts 5 turns. Corona burns whether the ally is marked or not (Owner 2026-12-11), and the attacker burns, not the ally (`ApplyStatus(SWAP,BURNING,100,2)` from the hidden `Arcana_Passive_HaloCorona`). A second Halo replaces the first (one StackId).
 - **Fails if:** a child does another's effect.
 - **Result:** —
 
 ### L6.3 · Guiding Light heals a marked ally who hits the target
 - **Rule:** SC35, SC42; SPEC §11
 - **Steps:** Cast Guiding Light (action) on an enemy; a marked ally and an unmarked ally hit it.
-- **Expected:** the marked ally regains 1d6 + modifier per hit; the unmarked ally nothing; 3 turns; no Concentration.
+- **Expected:** the marked ally regains 1d6 + modifier per hit; the unmarked ally nothing; 3 turns; no Concentration. No roll to mark. The heal goes to the ally who hit, not the enemy (`RegainHitPoints(SELF,...)` in the hidden `Arcana_Passive_GuidingLight`). **Check the modifier:** whose spellcasting modifier is added (hers, the ally's, or the enemy's); Owner 2026-12-11: test, then decide.
 - **Fails if:** both heal, or neither.
 - **Result:** —
 
 ### L6.4 · Polaris, Sun Dog, Moonpath
 - **Rule:** SC35; SPEC §11 (P11)
 - **Steps:** One day each Hymn; for Sun Dog, kill the marked enemy.
-- **Expected:** Polaris 2d6 + modifier; Sun Dog's mark moves to the nearest enemy with the turns left; Moonpath lasts 5 turns and the enemy loses 3 m.
+- **Expected:** Polaris 2d6 + modifier; Sun Dog's mark moves to the nearest living enemy with the turns left, and only once (the moved star is the plain *Guiding Light*; goal `ARCANA_Starchild_GuidingLight`, P11 plan B); Moonpath lasts 5 turns and the enemy loses 3 m.
 - **Fails if:** a child does another's effect, or the mark doesn't move.
 - **Result:** —
 

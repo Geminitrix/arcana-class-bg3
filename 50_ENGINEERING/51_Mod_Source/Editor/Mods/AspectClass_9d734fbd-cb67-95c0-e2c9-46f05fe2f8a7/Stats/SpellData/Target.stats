@@ -3295,6 +3295,461 @@
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,24);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_TIDE_6,100,2)" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="6615b12a-1ac8-2092-38de-e0718605b604" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_Halo" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="2" />
+        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Abjuration" enumeration_type_name="SpellSchool" version="1" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Starshield;Target_Arcana_Created_Spell_Halo_Corona;Target_Arcana_Created_Spell_Halo_MoonRing" />
+        <field name="TargetRadius" type="StringTableFieldDefinition" value="18" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and Ally() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3ec3e853g55fag3126g2a0fg6f008528c766" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3f77c67cge0b1g8e7dg5da6gd7b57bd9c175" version="1" />
+        <field name="PrepareSound" type="StringTableFieldDefinition" value="Spell_Prepare_Damage_Radiant_Gen_L1to3" />
+        <field name="PrepareLoopSound" type="StringTableFieldDefinition" value="Spell_Prepare_Damage_Radiant_Gen_L1to3_Loop" />
+        <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Buff_ShieldOfFaith_L1to3" />
+        <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Buff_ShieldOfFaith_L1to3" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="CycleConditions" type="StringTableFieldDefinition" value="Ally() and not Dead()" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:2" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="03496c4a-49e0-4132-b585-3e5ecd1ad8e5,,;,,;7abe77ed-9c77-4eac-872c-5b8caed070b6,,;cb171bda-f065-4520-b470-e447f678ba1f,,;a9682ef9-5d9e-4ac0-8144-2c7fe6eb868c,,;,,;32fb4d91-7fde-4b05-9144-ea87b9a4284a,,;2f5d8e0b-35f3-416f-99e9-1cc9d942204e,,;f2ec369f-4a3b-451e-b954-2ab0a53d51d6,," />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Buff" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsLinkedSpellContainer" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="60ec0a2d-1b72-4fb2-9eaf-571638aca25d" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="1c5d1c5b-d8ff-42b5-8586-99aeaf901192" />
+        <field name="TargetEffect" type="GuidObjectTableFieldDefinition" value="b76f528c-3b42-4283-a10d-d0217baf3c7c" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="407a0a8e-82f3-44f1-a339-efa13bc9df8e" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_Halo_3" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="6615b12a-1ac8-2092-38de-e0718605b604" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Starshield_3;Target_Arcana_Created_Spell_Halo_Corona_3;Target_Arcana_Created_Spell_Halo_MoonRing_3" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:3" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="fc03c915-dd2a-4412-b88f-3fbb9c2a24c3" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_Halo_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="6615b12a-1ac8-2092-38de-e0718605b604" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Starshield_4;Target_Arcana_Created_Spell_Halo_Corona_4;Target_Arcana_Created_Spell_Halo_MoonRing_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="8fa8f66a-47c6-4bdc-8be9-2de58db079fe" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_Halo_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="6615b12a-1ac8-2092-38de-e0718605b604" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Starshield_5;Target_Arcana_Created_Spell_Halo_Corona_5;Target_Arcana_Created_Spell_Halo_MoonRing_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="a5e3eb75-1a34-4905-8ecd-eefad83efa3f" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_Halo_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="6615b12a-1ac8-2092-38de-e0718605b604" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Starshield_6;Target_Arcana_Created_Spell_Halo_Corona_6;Target_Arcana_Created_Spell_Halo_MoonRing_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="3f022e39-80e7-2e02-a6e7-24362e4557aa" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_Starshield" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="6615b12a-1ac8-2092-38de-e0718605b604" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="2" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_HALO_STARSHIELD,100,3)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h286754edgc346g469fgde4fg85f4da0560b6" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h90519464gb65egd0f2g1569g83a017e0f232" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_HALO_STARSHIELD,100,3)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:2" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_STARS')" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell" enumeration_type_name="SpellFlagList" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="ace83f2d-03b6-43d1-9cf6-d729b1363975" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_Starshield_3" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="3f022e39-80e7-2e02-a6e7-24362e4557aa" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo_3" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Starshield" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:3" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="778ff301-7197-41c4-9ab8-4b15d831839b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_Starshield_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="3f022e39-80e7-2e02-a6e7-24362e4557aa" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Starshield" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="e5b0ced3-948b-494c-9917-cca4769a7edc" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_Starshield_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="3f022e39-80e7-2e02-a6e7-24362e4557aa" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Starshield" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b8f360a6-ac8c-48a0-8355-86e2cb4e1ad8" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_Starshield_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="3f022e39-80e7-2e02-a6e7-24362e4557aa" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Starshield" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b35c8e79-e40f-d779-173f-b708cf719d1e" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_Corona" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="3f022e39-80e7-2e02-a6e7-24362e4557aa" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="2" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_HALO_CORONA,100,3)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3d589622gd4b1gd7f8ge1a9gf97f40d04f26" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf5da9b3ege24eg723dg1dfag546e992968bb" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_HALO_CORONA,100,3)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:2" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_SUN')" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d246cf33-dd58-4508-bd65-81e9892b1950" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_Corona_3" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="b35c8e79-e40f-d779-173f-b708cf719d1e" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo_3" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Corona" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:3" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="a4d0606b-c45c-469f-b16a-e7f75f3947dc" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_Corona_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="b35c8e79-e40f-d779-173f-b708cf719d1e" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Corona" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5a0c8b07-9519-4541-af04-070b8e655c59" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_Corona_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="b35c8e79-e40f-d779-173f-b708cf719d1e" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Corona" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="e89a1f20-688e-405f-9e2d-0bb624de006e" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_Corona_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="b35c8e79-e40f-d779-173f-b708cf719d1e" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_Corona" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="e030f4ca-615e-22df-7372-67dff86547ce" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_MoonRing" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="3f022e39-80e7-2e02-a6e7-24362e4557aa" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="2" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_HALO,100,5)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hfab03046gd4efge04bg8b2cg1558cc4eeef1" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h090066d8g1776g168fgc2e4gc6cde8e23b96" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_HALO,100,5)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:2" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_MOON')" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="09959d8a-9749-4e8c-9c80-41fc355e049c" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_MoonRing_3" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="e030f4ca-615e-22df-7372-67dff86547ce" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo_3" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_MoonRing" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:3" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="641c566b-02ca-4624-af6f-40f7a40e3960" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_MoonRing_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="e030f4ca-615e-22df-7372-67dff86547ce" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_MoonRing" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c71362ee-b79f-46e8-ae6f-d4050b14c12f" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_MoonRing_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="e030f4ca-615e-22df-7372-67dff86547ce" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_MoonRing" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="fdab3635-2276-4cd5-8c5e-6416a54d6550" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Halo_MoonRing_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="e030f4ca-615e-22df-7372-67dff86547ce" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_Halo_MoonRing" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="BonusActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="a50ea956-b4f8-cf23-51ac-1cc790fa393b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_GuidingLight" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="3" />
+        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Evocation" enumeration_type_name="SpellSchool" version="1" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_Polaris;Target_Arcana_Created_Spell_GuidingLight_SunDog;Target_Arcana_Created_Spell_GuidingLight_Moonpath" />
+        <field name="TargetRadius" type="StringTableFieldDefinition" value="18" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and Enemy() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_GuidingBolt" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h817b7a42g89a7gf8dbg8a82gb45b0d8a9a0b" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf9e93e0eg0cecg942cgaa00gec9488680fd1" version="1" />
+        <field name="PrepareSound" type="StringTableFieldDefinition" value="Spell_Prepare_Damage_Radiant_Gen_L1to3" />
+        <field name="PrepareLoopSound" type="StringTableFieldDefinition" value="Spell_Prepare_Damage_Radiant_Gen_L1to3_Loop" />
+        <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Damage_Radiant_GuidingBolt_L1to3" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="CycleConditions" type="StringTableFieldDefinition" value="Enemy() and not Dead()" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="03496c4a-49e0-4132-b585-3e5ecd1ad8e5,,;,,;7abe77ed-9c77-4eac-872c-5b8caed070b6,,;cb171bda-f065-4520-b470-e447f678ba1f,,;a9682ef9-5d9e-4ac0-8144-2c7fe6eb868c,,;,,;32fb4d91-7fde-4b05-9144-ea87b9a4284a,,;2f5d8e0b-35f3-416f-99e9-1cc9d942204e,,;f2ec369f-4a3b-451e-b954-2ab0a53d51d6,," />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Debuff" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsLinkedSpellContainer" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalNonDamage" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="60ec0a2d-1b72-4fb2-9eaf-571638aca25d" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="1c5d1c5b-d8ff-42b5-8586-99aeaf901192" />
+        <field name="TargetEffect" type="GuidObjectTableFieldDefinition" value="b76f528c-3b42-4283-a10d-d0217baf3c7c" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="99011c15-d68b-44c5-91d5-ec0dc10239c0" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_GuidingLight_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a50ea956-b4f8-cf23-51ac-1cc790fa393b" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_Polaris_4;Target_Arcana_Created_Spell_GuidingLight_SunDog_4;Target_Arcana_Created_Spell_GuidingLight_Moonpath_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="3437aab2-0fb8-4a52-a54c-6bc13ad914e4" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_GuidingLight_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a50ea956-b4f8-cf23-51ac-1cc790fa393b" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_Polaris_5;Target_Arcana_Created_Spell_GuidingLight_SunDog_5;Target_Arcana_Created_Spell_GuidingLight_Moonpath_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c9ee5cfa-479e-4d51-bfc8-9c04f4a09efc" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Drawn_Gen_GuidingLight_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a50ea956-b4f8-cf23-51ac-1cc790fa393b" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_Polaris_6;Target_Arcana_Created_Spell_GuidingLight_SunDog_6;Target_Arcana_Created_Spell_GuidingLight_Moonpath_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="422a982b-9922-b99b-c9b9-8a168003a6aa" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_GuidingLight_Polaris" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a50ea956-b4f8-cf23-51ac-1cc790fa393b" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="3" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight" />
+        <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_GUIDING_LIGHT_POLARIS,100,3)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="heef9294egfe62gbec6g5937gabb4d2554876" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf6c54577g11e0gb061g1464g046b013745a3" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_GUIDING_LIGHT_POLARIS,100,3)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_STARS')" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasVerbalComponent;HasSomaticComponent;IsSpell;IsHarmful;RangeIgnoreVerticalThreshold" enumeration_type_name="SpellFlagList" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c756832f-d110-400d-9fe3-cb54b2088317" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_GuidingLight_Polaris_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="422a982b-9922-b99b-c9b9-8a168003a6aa" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_Polaris" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="47bf74cd-39a5-4290-90e8-a8d8532164ad" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_GuidingLight_Polaris_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="422a982b-9922-b99b-c9b9-8a168003a6aa" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_Polaris" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="66062d7f-5584-49ed-b206-a217e383f2f2" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_GuidingLight_Polaris_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="422a982b-9922-b99b-c9b9-8a168003a6aa" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_Polaris" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d7441a18-7e85-7ad3-84b8-3080216cc23e" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_GuidingLight_SunDog" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="422a982b-9922-b99b-c9b9-8a168003a6aa" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="3" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_GUIDING_LIGHT_SUNDOG,100,3)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h06a031a0g8418g76f2gfdc4g43eee97928e3" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h72638a33g76d8g1ad6gddf2g6c307bf541c7" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_GUIDING_LIGHT_SUNDOG,100,3)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_SUN')" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="92b633a6-b4f6-429f-b14b-5b98746a5c07" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_GuidingLight_SunDog_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="d7441a18-7e85-7ad3-84b8-3080216cc23e" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_SunDog" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="f2747bf1-0fe4-458f-b6e0-a238904e159d" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_GuidingLight_SunDog_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="d7441a18-7e85-7ad3-84b8-3080216cc23e" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_SunDog" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="8460abc6-1adc-4e4a-9d12-3a01f119d98b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_GuidingLight_SunDog_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="d7441a18-7e85-7ad3-84b8-3080216cc23e" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_SunDog" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c0feaac9-612f-636a-fabc-97ed2f6f55b3" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_GuidingLight_Moonpath" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="422a982b-9922-b99b-c9b9-8a168003a6aa" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="3" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_GUIDING_LIGHT_MOONPATH,100,5)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="he2e0bc1cg73c5g749bg17f7g9ae82bd7f42d" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="heb403badg3108g51f6g05c8geffadcd46217" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_GUIDING_LIGHT_MOONPATH,100,5)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_MOON')" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="eff991cd-a26c-452a-ade8-b66485926d1e" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_GuidingLight_Moonpath_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c0feaac9-612f-636a-fabc-97ed2f6f55b3" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_Moonpath" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="650e22b2-cdf8-4be6-8a2d-421c5b28eae3" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_GuidingLight_Moonpath_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c0feaac9-612f-636a-fabc-97ed2f6f55b3" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_Moonpath" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="faf39601-471f-4043-9192-224d0c8d4407" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_GuidingLight_Moonpath_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c0feaac9-612f-636a-fabc-97ed2f6f55b3" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_GuidingLight_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Target_Arcana_Created_Spell_GuidingLight_Moonpath" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="1097a34e-918f-4f94-8ec6-bff111ed79bd" />

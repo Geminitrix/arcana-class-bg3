@@ -233,3 +233,16 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   byte-identical to the backup; variants checked (Nova_4 20%, PhoenixLight_5 5d4 + 20%, NewMoon_6 24% + TIDE_6);
   selftest 1410 equal; check_castable 4 OK; check_cards OK; check_osiris 43 goals 0 errors; validate 0 errors,
   6 warnings (as before); sync_data. **The Owner compiles the Story** (`ARCANA_CardFamilies` changed) and reloads stats.
+- 2026-12-11 — Story compiled by the Owner after features 8–9: 0 errors.
+- 2026-12-11 — Owner decisions for features 10–11: new ids `Arcana_Passive_HaloCorona`, `STARCHILD_GUIDING_LIGHT_POLARIS`
+  / `_SUNDOG` / `_MOONPATH`, `Arcana_Passive_GuidingLight` / `_Polaris`, goal `ARCANA_Starchild_GuidingLight` (Sun Dog,
+  P11 plan B); Corona burns all the Halo long, marked or not; the Guiding Light heal's modifier is checked in QA.
+- 2026-12-11 — **Stage 5, features 10 and 11 applied** (*Halo*, *Guiding Light*). Backup
+  `94_Safety_Backups/ARC-0025_2026-12-11_f10f11/`. `100_halo.patch`: the card and its three children,
+  `STARCHILD_HALO` / `_STARSHIELD` / `_CORONA`, `Arcana_Passive_HaloCorona`. `110_guiding_light.patch`: the card and its
+  three children, the four statuses and two heal passives. New goal `ARCANA_Starchild_GuidingLight` (Sun Dog's jump).
+  23 new English strings (status texts are drafts). 28 variants (+28 rows in `ARCANA_CardFamilies`, nothing else changed
+  there; the Veilwalker extras removed again). Counts: Spell_Target +36, Status_BOOST +7, Passive +3 on both sides, same
+  order; outside the new entries every file is byte-identical to the backup; selftest 1456 equal; check_castable 8 OK;
+  check_cards OK; check_osiris 44 goals 0 errors; validate 0 errors, 6 warnings (as before); sync_data. **The Owner
+  compiles the Story** (new goal, `ARCANA_CardFamilies` changed) and reloads stats.

@@ -446,6 +446,42 @@
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="2251c829-b56c-fffa-0fa3-342f48259d8c" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_HaloCorona" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3d589622gd4b1gd7f8ge1a9gf97f40d04f26" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf5da9b3ege24eg723dg1dfag546e992968bb" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttacked" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="IsAttack() and HasDamageEffectFlag(DamageFlags.Hit)" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(SWAP,BURNING,100,2)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="38eaac99-35d4-fb95-2c83-e0db74264a2e" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_GuidingLight" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h817b7a42g89a7gf8dbg8a82gb45b0d8a9a0b" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hdeec59b3g527agf2bbg6091g74868f4bfd82" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_GuidingBolt" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttacked" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="IsAttack() and HasDamageEffectFlag(DamageFlags.Hit) and (HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source))" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(SELF,1d6+SpellCastingAbilityModifier)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="9bf65d26-a9f0-cada-3050-2e5135acacf4" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_GuidingLight_Polaris" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="38eaac99-35d4-fb95-2c83-e0db74264a2e" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="heef9294egfe62gbec6g5937gabb4d2554876" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h21ff6952gab33gac0eg9af8g38816031ce65" version="1" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(SELF,2d6+SpellCastingAbilityModifier)" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0e2efcb6-17d6-452c-b051-50f930367c5c" />

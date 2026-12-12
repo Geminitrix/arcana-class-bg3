@@ -1901,4 +1901,27 @@
   <content contentuid="h708d301dg591dg287bg6a6fg347e421726e6" version="1">A burst heals allies nearby.</content>
   <content contentuid="h0828a36dg9028gec53g264cg0c11e1c35fd4" version="1">New Moon</content>
   <content contentuid="h3bf95a8fgfbb2g4aa6g4f4eg1263d9269c02" version="1">They keep a tide of healing for 2 turns.</content>
+  <content contentuid="h3ec3e853g55fag3126g2a0fg6f008528c766" version="1">Halo</content>
+  <content contentuid="h3f77c67cge0b1g8e7dg5da6gd7b57bd9c175" version="1">Crown an ally with light. While they are in Dusk or Nightfall, their Armour Class increases.</content>
+  <content contentuid="h286754edgc346g469fgde4fg85f4da0560b6" version="1">Starshield</content>
+  <content contentuid="h90519464gb65egd0f2g1569g83a017e0f232" version="1">The bonus is larger.</content>
+  <content contentuid="h3d589622gd4b1gd7f8ge1a9gf97f40d04f26" version="1">Corona</content>
+  <content contentuid="hf5da9b3ege24eg723dg1dfag546e992968bb" version="1">Enemies that hit them are set Burning.</content>
+  <content contentuid="hfab03046gd4efge04bg8b2cg1558cc4eeef1" version="1">Moon Ring</content>
+  <content contentuid="h090066d8g1776g168fgc2e4gc6cde8e23b96" version="1">Lasts 2 turns longer.</content>
+  <content contentuid="h048beaf0gccb7g4065g331ag37a46d6ed519" version="1">Crowned with light. While in Dusk or Nightfall, Armour Class increases by 3.</content>
+  <content contentuid="h05223d02gf8f9g42a5gde1dgaf782dd510a6" version="1">Crowned with light. While in Dusk or Nightfall, Armour Class increases by 4.</content>
+  <content contentuid="h57226cebgd56eg6627g15eega0e181280622" version="1">Crowned with light. While in Dusk or Nightfall, Armour Class increases by 3. Enemies that hit this creature are set Burning.</content>
+  <content contentuid="h817b7a42g89a7gf8dbg8a82gb45b0d8a9a0b" version="1">Guiding Light</content>
+  <content contentuid="hf9e93e0eg0cecg942cgaa00gec9488680fd1" version="1">Mark an enemy with a guiding star. Allies in Dusk or Nightfall who hit it regain hit points.</content>
+  <content contentuid="heef9294egfe62gbec6g5937gabb4d2554876" version="1">Polaris</content>
+  <content contentuid="hf6c54577g11e0gb061g1464g046b013745a3" version="1">They regain more.</content>
+  <content contentuid="h06a031a0g8418g76f2gfdc4g43eee97928e3" version="1">Sun Dog</content>
+  <content contentuid="h72638a33g76d8g1ad6gddf2g6c307bf541c7" version="1">When the target dies, the star moves to the nearest enemy.</content>
+  <content contentuid="he2e0bc1cg73c5g749bg17f7g9ae82bd7f42d" version="1">Moonpath</content>
+  <content contentuid="heb403badg3108g51f6g05c8geffadcd46217" version="1">Lasts 2 turns longer, and the target is slowed.</content>
+  <content contentuid="hdeec59b3g527agf2bbg6091g74868f4bfd82" version="1">A guiding star marks this creature. Allies in Dusk or Nightfall who hit it regain hit points.</content>
+  <content contentuid="h21ff6952gab33gac0eg9af8g38816031ce65" version="1">A guiding star marks this creature. Allies in Dusk or Nightfall who hit it regain more hit points.</content>
+  <content contentuid="h4bc1c9a9gf0bcg543fgc7f3ga79d2a69b195" version="1">A guiding star marks this creature. Allies in Dusk or Nightfall who hit it regain hit points. When it dies, the star moves to the nearest enemy.</content>
+  <content contentuid="h77ad07a3gf9f8ga3a2g1c20gc27303c4361f" version="1">A guiding star marks this creature. Allies in Dusk or Nightfall who hit it regain hit points. Its movement speed is reduced by 3m.</content>
 </contentList>

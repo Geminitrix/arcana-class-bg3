@@ -1,23 +1,17 @@
 id: SPL_Starchild_GuidingLight
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R3 sizes approved (SC35)"
+reviewed: "2026-12-11 ARC-0025 — built (feature 11): values moved from pending_build to the game; R3 sizes (SC35); Owner 2026-12-11: one status and heal passive per child, Sun Dog by Osiris (P11 plan B), the heal's modifier checked in QA"
 kind: spell
 subclass: Starchild
-ticket: ARC-0023
+ticket: ARC-0025
 design: "21.04/Starchild/DESIGN.md §5"
 balance_report: "22.05/Starchild.md"
-game_ids: [Shout_Arcana_Drawn_Spell_StarRadiance, STAR_RADIANCE, STAR_RADIANCE_AURA]
+game_ids: [Target_Arcana_Created_Spell_GuidingLight_Polaris, Target_Arcana_Created_Spell_GuidingLight_SunDog, Target_Arcana_Created_Spell_GuidingLight_Moonpath]
 values:
-  aura_radius:   { value: 9, unit: metres }
-  duration:      { value: 10, unit: turns, note: "Concentration (Star Radiance today)" }
-  weapon_damage: { value: 1d4, unit: damage, type: Radiant, note: "her and allies' weapon attacks" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  name_next:       { value: "Guiding Light (Polaris · Sun Dog · Moonpath)", note: "SC20, SC32; an enemy mark, no Concentration" }
-  mark_turns:      { value: "3", unit: turns }
-  heal_on_hit:     { value: "1d6 + spellcasting modifier per hit", unit: healing, note: "allies in Dusk or Nightfall who hit the marked enemy" }
-  stars_heal_next: { value: "2d6 + spellcasting modifier", unit: healing, note: "Polaris" }
-  sun_jump:        { value: 1, unit: count, note: "Sun Dog: to the nearest enemy when the target dies" }
-  moon_turns:      { value: "5 (the enemy -3 m)", unit: turns, note: "Moonpath; the enemy is slowed -3 m" }
-  retires:         { value: "aura_radius, weapon_damage", note: "the aura leaves" }
+  name:        { value: "Guiding Light (Polaris · Sun Dog · Moonpath)", note: "SC20, SC32; container Target_Arcana_Drawn_Gen_GuidingLight; learned at level 6, slot 3, Action (SC42), an enemy mark, no Concentration, no roll" }
+  range:       { value: 18, unit: metres }
+  mark_turns:  { value: 3, unit: turns }
+  heal_on_hit: { value: "1d6 + spellcasting modifier per hit", unit: healing, note: "allies in Dusk or Nightfall who hit the marked enemy (Arcana_Passive_GuidingLight)" }
+  stars_heal:  { value: "2d6 + spellcasting modifier", unit: healing, note: "Polaris" }
+  sun_jump:    { value: 1, unit: count, note: "Sun Dog: to the nearest enemy when the target dies, keeping the turns (goal ARCANA_Starchild_GuidingLight)" }
+  moon_turns:  { value: "5 (the enemy -3 m)", unit: turns, note: "Moonpath" }
+  upcast:      { value: none, note: "variants change only the slot" }

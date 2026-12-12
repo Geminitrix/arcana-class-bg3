@@ -92,6 +92,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | Lantern (§5), Owner 2026-12-10 | `STARCHILD_LANTERN_STARS_ALLY`, `_SUN_ALLY`, `_MOON_ALLY` | the aura needs its own status for the allies (the same status would make every ally another lantern); the vanilla aura pattern |
 | Hesperus (§6), Owner 2026-12-10 | `Target_Arcana_Inner_Spell_Hesperus_Hesperus`, `_LastRay`, `_Moonrise` (the heals the reactions cast); `ArcanaReactHesperus` (resource, `Turn`); `STARCHILD_HESPERUS_SPENT` (hidden, the first use) | a reaction casts its effect through `UseSpell` (Compassion); the card-passive rule's resource; 2 uses a fight with 1 a round |
 | Cleansing Rain (§7), Owner 2026-12-10 | `STARCHILD_MOONDEW_FULL` | Moondew is immune to the list the cast removed: `STARCHILD_MOONDEW` the short list, `_FULL` the whole one |
+| Halo, Guiding Light (§10, §11), Owner 2026-12-11 | `Arcana_Passive_HaloCorona`; `STARCHILD_GUIDING_LIGHT_POLARIS`, `_SUNDOG`, `_MOONPATH`; `Arcana_Passive_GuidingLight`, `_Polaris`; goal `ARCANA_Starchild_GuidingLight` | "when attacked" exists only on a passive, so a status carries a hidden one; one status per child (the heal and the jump differ); P11 plan B |
 
 ## Implementation order — feature by feature
 
@@ -107,8 +108,8 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 7 | Card · *Cleansing Rain* — **done 2026-12-10** | 3 | 4 + 16 variants + 2 statuses | Stats |
 | 8 | *Nightfall* — Outpouring rank II — **done 2026-12-10** | 4 | 1 passive | Stats (the goal reads it) |
 | 9 | Card · *Rekindle* — **done 2026-12-10** | 5 | 4 + 12 variants | Stats + generator |
-| 10 | Card · *Halo* | 6 | 4 + 16 variants + 3 statuses | Stats |
-| 11 | Card · *Guiding Light* | 6 | 4 + 12 variants + 1 status | Stats |
+| 10 | Card · *Halo* — **done 2026-12-11** | 6 | 4 + 16 variants + 3 statuses + 1 passive | Stats |
+| 11 | Card · *Guiding Light* — **done 2026-12-11** | 6 | 4 + 12 variants + 4 statuses + 2 passives + goal | Stats + Osiris |
 | 12 | Card · *Elpis' Jar* (ultimate) | 7 | 4 + 8 variants | Stats |
 | 13 | *Light in the Dark* — Outpouring rank III | 8 | 1 passive | Stats + Osiris (goal of §2) |
 | 14 | Card · *Tether* | 9 | 4 + 8 variants + 1 status | Stats |
@@ -279,6 +280,8 @@ the list above; `check_cards` and the Story compile with 0 errors.
 | AC while marked | `Boosts "IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.Source)):AC(3)"` — the context inside a status boost is **P10** | +3 (+4), 3 turns (5) | vanilla `HasAnyStatus({…},{},{},context.Source)` |
 | Corona | a status with `StatsFunctorContext "OnAttacked"` and a hit condition applies `BURNING` 2 turns to the attacker (the attacker side of the functor is **P10**) | 2 turns | vanilla `OnAttacked` 49× |
 
+**Built 2026-12-11** (`_wip/Starchild/arc0025/100_halo.patch`; 16 variants, slot only). As built: the container is Shield of Faith's presentation (18 m, an ally, bonus action + slot 2); Starshield `STARCHILD_HALO_STARSHIELD` (AC 4), Corona `STARCHILD_HALO_CORONA`, Moon Ring `STARCHILD_HALO` for 5 turns; the three share `StackId "STARCHILD_HALO"` and the two children `using` the base. **P10, plan A:** `Boosts "IF(HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)):AC(3)"` (in a status boost `context.Source` is the carrier: vanilla `IF(Tagged('BRANDED',context.Source)):Advantage(DeathSavingThrow)`). Corona: `StatsFunctorContext` lives only on passives, so `STARCHILD_HALO_CORONA` carries the hidden `Arcana_Passive_HaloCorona` (`OnAttacked`, `IsAttack() and HasDamageEffectFlag(DamageFlags.Hit)`, `ApplyStatus(SWAP,BURNING,100,2)`, the vanilla attacker burn); **Owner 2026-12-11:** it burns all the Halo long, marked or not (D13). Status texts are drafts.
+
 ### 11 · Card · *Guiding Light* (level 6, card level 3, Action)
 
 `Target_Arcana_Drawn_Gen_GuidingLight` (+ `_4`…`_6`) → `…_Polaris`, `…_SunDog`, `…_Moonpath`; `STARCHILD_GUIDING_LIGHT`
@@ -288,6 +291,8 @@ the list above; `check_cards` and the Story compile with 0 errors.
 | Mark | status on the enemy, 3 turns, no Concentration; `OnAttacked`: if the attacker is in Dusk / Nightfall and hits → `RegainHitPoints` on the attacker | 1d6 + mod (2d6) | `OnAttacked` |
 | Sun Dog | on the enemy's death the mark moves to the nearest enemy, keeping the turns — **P11** (plan B: Osiris on `Died`) | — | — |
 | Moonpath | 5 turns, −3 m | — | — |
+
+**Built 2026-12-11** (`_wip/Starchild/arc0025/110_guiding_light.patch`, goal `ARCANA_Starchild_GuidingLight`; 12 variants, slot only). As built: an enemy within 18 m, no roll, action + slot 3; one status per child sharing `StackId "STARCHILD_GUIDING_LIGHT"` (`_POLARIS`, `_SUNDOG`, `_MOONPATH` `using` the base; Moonpath `ActionResource(Movement,-3,0)`, Ray of Frost's), each carrying a hidden heal passive (`Arcana_Passive_GuidingLight`, `_Polaris`): `OnAttacked`, a hit by an attacker in Dusk / Nightfall (`context.Source`), `RegainHitPoints(SELF,1d6|2d6+SpellCastingAbilityModifier)` (SELF the attacker). QA: whose modifier it reads (Owner 2026-12-11: test, then decide). **P11, plan B:** the goal keeps who lit the Sun Dog star (`StatusApplied`), and at `Dying` moves it to her nearest living enemy in the same fight (`DB_ARCANA_Aspect_InCombat`, `GetDistanceTo`, the Two Pillars pattern) with `GetStatusTurns` × 6 s, as the plain `STARCHILD_GUIDING_LIGHT`, so it moves once. Status texts are drafts.
 
 ### 12 · Card · *Elpis' Jar* (ultimate, level 7, card level 4, Bonus Action, once per combat, Unique)
 
