@@ -94,6 +94,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | Cleansing Rain (§7), Owner 2026-12-10 | `STARCHILD_MOONDEW_FULL` | Moondew is immune to the list the cast removed: `STARCHILD_MOONDEW` the short list, `_FULL` the whole one |
 | Halo, Guiding Light (§10, §11), Owner 2026-12-11 | `Arcana_Passive_HaloCorona`; `STARCHILD_GUIDING_LIGHT_POLARIS`, `_SUNDOG`, `_MOONPATH`; `Arcana_Passive_GuidingLight`, `_Polaris`; goal `ARCANA_Starchild_GuidingLight` | "when attacked" exists only on a passive, so a status carries a hidden one; one status per child (the heal and the jump differ); P11 plan B |
 | Elpis' Jar (§12), Owner 2026-12-11 | `STARCHILD_TIDE_HARVEST` | Harvest Moon's 1d6 tide (the tides pulse N×1d4) |
+| Tether, Stillness (§14, §15), Owner 2026-12-11 | `STARCHILD_UNDERTOW`; `STARCHILD_STILLNESS_FIXED`, `STARCHILD_STILLNESS_AURA_FIXED`, `STARCHILD_STILLNESS_AURA_WIDE` | Undertow's slow (vanilla HAMSTRING ends on a heal and counts as Restrained); Fixed Stars' harder save and High Noon's 9 m zone need their own aura and status |
 
 ## Implementation order — feature by feature
 
@@ -113,8 +114,8 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 11 | Card · *Guiding Light* — **done 2026-12-11** | 6 | 4 + 12 variants + 4 statuses + 2 passives + goal | Stats + Osiris |
 | 12 | Card · *Elpis' Jar* (ultimate) — **done 2026-12-11** | 7 | 4 + 8 variants + 1 status | Stats |
 | 13 | *Light in the Dark* — Outpouring rank III — **done 2026-12-11** | 8 | 1 passive + 9 heals edited | Stats (the goal of §2 needed no change) |
-| 14 | Card · *Tether* | 9 | 4 + 8 variants + 1 status | Stats |
-| 15 | Card · *Stillness* | 9 | 4 + 4 variants + 2 statuses | Stats |
+| 14 | Card · *Tether* — **done 2026-12-11** | 9 | 4 + 8 variants + 2 statuses | Stats |
+| 15 | Card · *Stillness* — **done 2026-12-11** | 9 | 4 + 4 variants + 5 statuses | Stats |
 | 16 | Card · *Long Twilight* | 10 | 4 + 4 variants + 1 status | Stats |
 | 17 | Card · *Flare* | 10 | 4 + 4 variants | Stats |
 | 18 | Card · *Dawnbringer* (capstone) | 11 | 4 + 1 status | Stats |
@@ -324,6 +325,8 @@ under `IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.So
 | Pull | `Force(-9,OriginToEntity,Neutral,false,true)` on the ally, 18 m, no opportunity attacks; a marked ally `RemoveStatus(SG_Stunned);RemoveStatus(SG_Restrained);RemoveStatus(SG_Paralyzed)` | 9 m | `Target_ThornWhip` `Force(-3, OriginToEntity, Neutral, false, true)`; a negative `Force` on an ally proven by *Maiden's Shelter* (LH94) |
 | Starline / Solar Wake / Undertow | +2 AC until their turn / Burning 2 turns on enemies next to the start / half movement 2 turns | — | — |
 
+**Built 2026-12-11** (`_wip/Starchild/arc0025/140_tether.patch`; 8 variants, slot only). As built: an ally within 18 m, action + slot 4, Thorn Whip's presentation; the pull is the Lionheart's Shelter form, `Force(-9,OriginToEntity,Friendly)` (proven in game, LH94), not the Neutral form written above; a marked ally loses `SG_Stunned`, `SG_Restrained`, `SG_Paralyzed` before the pull; no answer. Starline `STARCHILD_STARLINE` (`AC(2)`, 1 turn, `TickType "StartTurn"`); Solar Wake and Undertow read the enemies within 2 m of the start before the pull (`AreaRadius 2`, every functor `TARGET:`, `TARGET:AOE:IF(Enemy() and not Dead())`): `BURNING` 2 turns, or `STARCHILD_UNDERTOW` (**new, Owner 2026-12-11**: `ActionResourceMultiplier(Movement,50,0)`, 2 turns). Status texts are drafts.
+
 ### 15 · Card · *Stillness* (level 9, card level 5, Action)
 
 `Target_Arcana_Drawn_Gen_Stillness` (+ `_6`) → `…_FixedStars`, `…_HighNoon`, `…_Midnight`; `STARCHILD_STILLNESS`,
@@ -332,6 +335,8 @@ under `IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.So
 | Rule | How it is built | Value (25) | Anchor |
 |---|---|---|---|
 | The zone | 18 m, 6 m, 1 turn: `SILENCED` inside; at the end still inside → `RESTRAINED` (save); Disadvantage on attacks at marked allies | — | `Target_Silence` (`Summon(…,SILENCED_AURA)`, `AreaRadius 6`); the old Equinox aura |
+
+**Built 2026-12-11** (`_wip/Starchild/arc0025/150_stillness.patch`; 4 variants, slot only). As built: the Silence spell's form (`GROUND:Summon(edca6656-…,1,Projectile_AiHelper_Silence,,,STARCHILD_STILLNESS_AURA)`, 1 turn, no Concentration; Midnight 2 turns) and the 3.1 Equinox's: the aura gives enemies `STARCHILD_STILLNESS` (`SILENCED`'s Boosts + `IF(HasStatus('STARCHILD_DUSK',context.Target) or HasStatus('STARCHILD_NIGHTFALL',context.Target)):Disadvantage(AttackRoll)`), whose `OnRemoveFunctors` are `IF(not Dead() and not SavingThrow(Ability.Strength, SourceSpellDC())):ApplyStatus(RESTRAINED,100,1)`. **Owner 2026-12-11:** as the 3.1 Equinox, an enemy who walks out early also makes the save. Fixed Stars: `STARCHILD_STILLNESS_AURA_FIXED` gives `STARCHILD_STILLNESS_FIXED` (the save with Disadvantage); High Noon: `STARCHILD_STILLNESS_AURA_WIDE` (`AuraRadius 9`, the child `AreaRadius 9`) (all three new, Owner 2026-12-11). QA: the DC, read from the summoned zone. Status texts are drafts.
 
 ### 16 · Card · *Long Twilight* (level 10, card level 5, Action)
 

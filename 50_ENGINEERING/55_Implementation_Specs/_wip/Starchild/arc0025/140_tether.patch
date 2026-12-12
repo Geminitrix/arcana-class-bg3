@@ -1,0 +1,120 @@
+# ARC-0025 feature 14 -- Tether (level 9, card level 4, Action): the container, Starline / Solar Wake / Undertow,
+# STARCHILD_STARLINE and STARCHILD_UNDERTOW (SPEC_ARC-0025 §14; STARCHILD_UNDERTOW new, Owner 2026-12-11).
+# Texts: 01_texts.md D18-D19 (Narrative gate passed, SC45); the status texts are drafts for the English review.
+# Sizes: R3 (SC35) -- an ally within 18 m pulled 9 m toward her, no opportunity attacks (forced movement); a marked ally
+# also ends Stunned, Restrained and Paralysed (removed before the pull); no answer. Starline +2 AC until the ally's next
+# turn (TickType StartTurn, 1 turn); Solar Wake vanilla Burning 2 turns, Undertow half movement 2 turns, on the enemies
+# within 2 m of the ally's start (read before the pull: every functor TARGET:, AOE: at the target, AreaRadius 2, the
+# Noonday Pour form). Upcasting changes nothing (variants change only the slot).
+# As built: the pull is the Lionheart's Shelter form, Force(-N,OriginToEntity,Friendly) on an ally (proven in game,
+# LH94), not the SPEC's Neutral form (Thorn Whip, an enemy).
+# Anchors: Target_ThornWhip (a pull toward the caster; its icon, sounds, animation and effects), the Shelter
+# (Target_Arcana_Created_Spell_PounceShelter_Shelter), HAMSTRING (ActionResourceMultiplier(Movement,50,0)), SHIELD (AC).
+
+@loca SC_TETHER_NAME Tether
+@loca SC_TETHER_DESC Pull an ally to you along a thread of the Weave, without provoking Opportunity Attacks. An ally in Dusk or Nightfall is freed from being Stunned, Restrained and Paralysed.
+@loca SC_TETHER_STARS_NAME Starline
+@loca SC_TETHER_STARS_DESC The ally's Armour Class increases until their turn.
+@loca SC_TETHER_SUN_NAME Solar Wake
+@loca SC_TETHER_SUN_DESC Enemies they leave behind are set Burning.
+@loca SC_TETHER_MOON_NAME Undertow
+@loca SC_TETHER_MOON_DESC Enemies they leave behind have their movement speed halved.
+@loca SC_STARLINE_DESC Drawn along a starline. Armour Class increased by 2 until the start of this creature's turn.
+@loca SC_UNDERTOW_DESC Caught in the undertow. Movement speed halved.
+
+@file Spell_Target
+@section Target_STARCHILD SPELLS
+
+new entry "Target_Arcana_Drawn_Gen_Tether"
+type "SpellData"
+data "SpellType" "Target"
+data "Level" "4"
+data "SpellSchool" "Conjuration"
+data "ContainerSpells" "Target_Arcana_Created_Spell_Tether_Starline;Target_Arcana_Created_Spell_Tether_SolarWake;Target_Arcana_Created_Spell_Tether_Undertow"
+data "TargetRadius" "18"
+data "TargetConditions" "Character() and Ally() and not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)"
+data "Icon" "Spell_Transmutation_ThornWhip"
+data "DisplayName" "{{SC_TETHER_NAME}}"
+data "Description" "{{SC_TETHER_DESC}}"
+data "CastSound" "Spell_Cast_Damage_ThornWhip_L0"
+data "TargetSound" "Spell_Impact_Damage_ThornWhip_L0"
+data "CastTextEvent" "Cast"
+data "CycleConditions" "Ally() and not Self() and not Dead()"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:4"
+data "SpellAnimation" "3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;ad12e2fa-1b15-4fcd-884f-38ba82d7e50e,,;5ee4c893-0149-4d08-a1f7-c4fe633530ba,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,,"
+data "VerbalIntent" "Utility"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "IsLinkedSpellContainer"
+data "HitAnimationType" "MagicalNonDamage"
+data "PrepareEffect" "613e61ed-610d-4380-89f4-6c977a85b4df"
+data "CastEffect" "f9eb379f-108c-443d-bf29-886774d0fb63"
+data "TargetEffect" "037dc8e8-15e0-439f-ae4d-ad6a93e85cfd"
+data "BeamEffect" "32b12e6c-7b91-4dab-aeb6-061578dbdf51"
+
+new entry "Target_Arcana_Created_Spell_Tether_Starline"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Drawn_Gen_Tether"
+data "Level" "4"
+data "SpellContainerID" "Target_Arcana_Drawn_Gen_Tether"
+data "ContainerSpells" ""
+data "SpellProperties" "IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):RemoveStatus(SG_Stunned);IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):RemoveStatus(SG_Restrained);IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):RemoveStatus(SG_Paralyzed);Force(-9,OriginToEntity,Friendly);ApplyStatus(STARCHILD_STARLINE,100,1)"
+data "DisplayName" "{{SC_TETHER_STARS_NAME}}"
+data "Description" "{{SC_TETHER_STARS_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_STARLINE,100,1)"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:4"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_STARS')"
+data "SpellFlags" "HasVerbalComponent;HasSomaticComponent;IsSpell;RangeIgnoreVerticalThreshold"
+
+new entry "Target_Arcana_Created_Spell_Tether_SolarWake"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Created_Spell_Tether_Starline"
+data "Level" "4"
+data "SpellProperties" "TARGET:AOE:IF(Enemy() and not Dead()):ApplyStatus(BURNING,100,2);TARGET:IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):RemoveStatus(SG_Stunned);TARGET:IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):RemoveStatus(SG_Restrained);TARGET:IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):RemoveStatus(SG_Paralyzed);TARGET:Force(-9,OriginToEntity,Friendly)"
+data "AreaRadius" "2"
+data "DisplayName" "{{SC_TETHER_SUN_NAME}}"
+data "Description" "{{SC_TETHER_SUN_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(BURNING,100,2)"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:4"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_SUN')"
+
+new entry "Target_Arcana_Created_Spell_Tether_Undertow"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Created_Spell_Tether_Starline"
+data "Level" "4"
+data "SpellProperties" "TARGET:AOE:IF(Enemy() and not Dead()):ApplyStatus(STARCHILD_UNDERTOW,100,2);TARGET:IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):RemoveStatus(SG_Stunned);TARGET:IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):RemoveStatus(SG_Restrained);TARGET:IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):RemoveStatus(SG_Paralyzed);TARGET:Force(-9,OriginToEntity,Friendly)"
+data "AreaRadius" "2"
+data "DisplayName" "{{SC_TETHER_MOON_NAME}}"
+data "Description" "{{SC_TETHER_MOON_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_UNDERTOW,100,2)"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:4"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_MOON')"
+
+@file Status_BOOST
+@section STARCHILD STATUS
+
+new entry "STARCHILD_STARLINE"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_TETHER_STARS_NAME}}"
+data "Description" "{{SC_STARLINE_DESC}}"
+data "Icon" "Spell_Shield"
+data "StackId" "STARCHILD_STARLINE"
+data "TickType" "StartTurn"
+data "Boosts" "AC(2)"
+data "StatusEffect" "19c84d1e-8de6-4361-88ec-0f64c15d52b1"
+data "StatusPropertyFlags" "ForceOverhead"
+data "ManagedStatusEffectType" "Positive"
+
+new entry "STARCHILD_UNDERTOW"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_TETHER_MOON_NAME}}"
+data "Description" "{{SC_UNDERTOW_DESC}}"
+data "Icon" "statIcons_Hamstring"
+data "StackId" "STARCHILD_UNDERTOW"
+data "Boosts" "ActionResourceMultiplier(Movement,50,0)"
+data "StatusPropertyFlags" "ForceOverhead"
+data "ManagedStatusEffectType" "Negative"

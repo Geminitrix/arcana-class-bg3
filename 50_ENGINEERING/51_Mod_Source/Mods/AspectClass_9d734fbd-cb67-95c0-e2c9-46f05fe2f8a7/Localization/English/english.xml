@@ -1934,4 +1934,23 @@
   <content contentuid="h7ad96944g1628g4d91g8710g2ce16c3ce126" version="1">Every ally healed keeps a tide.</content>
   <content contentuid="h0a380bbegaa9cg7031ga899gde5dabf79d20" version="1">Light in the Dark</content>
   <content contentuid="he6c2b038gc884g16b6gae59gc7ad77c623ac" version="1">You can fall into Dusk and Nightfall yourself. While you do, your heals restore an additional [1].</content>
+  <content contentuid="h0e4fac97gdc51g0642g7ddeg0c61b795a701" version="1">Tether</content>
+  <content contentuid="h34819c38g58cdg3166g7c7ag12e0f9622c83" version="1">Pull an ally to you along a thread of the Weave, without provoking Opportunity Attacks. An ally in Dusk or Nightfall is freed from being Stunned, Restrained and Paralysed.</content>
+  <content contentuid="h7ad2a9a0g89d5g98edg3a66gd81e53abf9f3" version="1">Starline</content>
+  <content contentuid="h06c1af06g58c2g2e78gbaa7gcb200698db3a" version="1">The ally's Armour Class increases until their turn.</content>
+  <content contentuid="he08cd6afgf1f1g5f3dg4c55g98b24a55ff01" version="1">Solar Wake</content>
+  <content contentuid="hfdd76c5eg3169gf95dgd846gd2e56af94923" version="1">Enemies they leave behind are set Burning.</content>
+  <content contentuid="h8d8dc0a3g658bgc8c7ged61g0b4f517c00f1" version="1">Undertow</content>
+  <content contentuid="he6ce8afcg975agacf0gb7f5gb076cc03d02c" version="1">Enemies they leave behind have their movement speed halved.</content>
+  <content contentuid="he8c29313g0d6fg2c7bg9419g6a6f854374e6" version="1">Drawn along a starline. Armour Class increased by 2 until the start of this creature's turn.</content>
+  <content contentuid="haadff075gb1c0ga1ddg7e53g7ab2a9e71775" version="1">Caught in the undertow. Movement speed halved.</content>
+  <content contentuid="h0691688bg9978g2bcdgb418g2f32554b263a" version="1">Stillness</content>
+  <content contentuid="h02c74a8egafafg397bg430cg951e052f0ff2" version="1">Hush the field. Enemies inside are Silenced, and those still inside at the end are Restrained. Enemies inside have Disadvantage on attacks against allies in Dusk or Nightfall.</content>
+  <content contentuid="hbe273f3eg76e2g0c4egd467gd8621ce56d17" version="1">Fixed Stars</content>
+  <content contentuid="h988ce27fg645eg0e04gd9c8g5a9892a01c27" version="1">The Restraint is harder to resist.</content>
+  <content contentuid="h94ef9871g60eegfa44gc066gb927711138d8" version="1">High Noon</content>
+  <content contentuid="h9b46d2bcga452g2355ga1degb0c025ac4450" version="1">The zone is larger.</content>
+  <content contentuid="h79c912a3ge14bg0d7cgd1e1g39fdb8220701" version="1">Midnight</content>
+  <content contentuid="hc6de1123gc846ga3f8ge7d9ge7e682800830" version="1">The Silence lasts a turn longer.</content>
+  <content contentuid="h28c303a2g7534g59edg9bdege84f0fd71e20" version="1">The field is still. This creature is Silenced and has Disadvantage on attacks against allies in Dusk or Nightfall. When the stillness leaves it, it must succeed a Strength saving throw or be Restrained.</content>
 </contentList>

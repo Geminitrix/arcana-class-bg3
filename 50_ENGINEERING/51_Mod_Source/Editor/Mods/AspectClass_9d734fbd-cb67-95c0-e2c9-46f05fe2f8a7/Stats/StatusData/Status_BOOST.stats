@@ -1747,6 +1747,93 @@
         <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(Movement,-3,0)" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="4ce5278d-e132-e347-4538-4fa463c93f83" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STARLINE" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7ad2a9a0g89d5g98edg3a66gd81e53abf9f3" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he8c29313g0d6fg2c7bg9419g6a6f854374e6" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Shield" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_STARLINE" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="AC(2)" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="19c84d1e-8de6-4361-88ec-0f64c15d52b1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="97c211ac-0a2c-7606-23fc-10e7b7d73e35" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_UNDERTOW" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h8d8dc0a3g658bgc8c7ged61g0b4f517c00f1" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="haadff075gb1c0ga1ddg7e53g7ab2a9e71775" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="statIcons_Hamstring" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_UNDERTOW" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResourceMultiplier(Movement,50,0)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Negative" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="518d4628-1661-543c-cee6-89a2ee1d197a" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STILLNESS" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0691688bg9978g2bcdgb418g2f32554b263a" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h28c303a2g7534g59edg9bdege84f0fd71e20" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Illusion_Silence" />
+        <field name="SoundStart" type="StringTableFieldDefinition" value="Misc_Status_Silence_Gameobject_Mute" />
+        <field name="SoundStop" type="StringTableFieldDefinition" value="Misc_Status_Silence_Gameobject_Unmute" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_STILLNESS" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="BlockVerbalComponent();Resistance(Thunder, Immune);DialogueBlock();SoundsBlocked();IF(HasStatus('STARCHILD_DUSK',context.Target) or HasStatus('STARCHILD_NIGHTFALL',context.Target)):Disadvantage(AttackRoll)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ApplyToDead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(LURING_SONG_AURA);RemoveStatus(LURING_SONG);" />
+        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="IF(not Dead() and not SavingThrow(Ability.Strength, SourceSpellDC())):ApplyStatus(RESTRAINED,100,1)" />
+        <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_Condition;SG_DropForNonMutingDialog" enumeration_type_name="StatusGroupFlags" version="1" />
+        <field name="ApplyEffect" type="GuidObjectTableFieldDefinition" value="0d1f50f9-b164-499a-9829-2ab46810597d" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Negative" enumeration_type_name="ManagedStatusEffectType" version="1" />
+        <field name="ManagedStatusEffectGroup" type="GuidObjectTableFieldDefinition" value="6435c10a-c67d-4f79-8813-b84b0762f92b" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c039f720-7133-bedd-5efd-eaf7b2840cf9" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STILLNESS_FIXED" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="518d4628-1661-543c-cee6-89a2ee1d197a" />
+        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="IF(not Dead() and not SavingThrow(Ability.Strength, SourceSpellDC(), false, true)):ApplyStatus(RESTRAINED,100,1)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="898580d3-3231-1b7b-02e2-1af4e9ce0c1a" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STILLNESS_AURA" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0691688bg9978g2bcdgb418g2f32554b263a" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h02c74a8egafafg397bg430cg951e052f0ff2" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Illusion_Silence" />
+        <field name="SoundStart" type="StringTableFieldDefinition" value="Misc_Status_Silence_Gameobject_Mute" />
+        <field name="SoundStop" type="StringTableFieldDefinition" value="Misc_Status_Silence_Gameobject_Unmute" />
+        <field name="AuraRadius" type="IntegerTableFieldDefinition" value="6" />
+        <field name="AuraStatuses" type="StringTableFieldDefinition" value="IF(Enemy() and not Dead()):ApplyStatus(STARCHILD_STILLNESS)" />
+        <field name="ApplyEffect" type="GuidObjectTableFieldDefinition" value="004bb348-d674-416c-a67e-366fd63e1ff1" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="bb24db0e-f040-4e1d-8c04-aa8046018b69" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="26e2bdd9-5052-7c3d-13ad-f134020d8b40" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STILLNESS_AURA_FIXED" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="898580d3-3231-1b7b-02e2-1af4e9ce0c1a" />
+        <field name="AuraStatuses" type="StringTableFieldDefinition" value="IF(Enemy() and not Dead()):ApplyStatus(STARCHILD_STILLNESS_FIXED)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="9b89bc33-730d-0f3e-d9cc-48cf20554854" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STILLNESS_AURA_WIDE" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="898580d3-3231-1b7b-02e2-1af4e9ce0c1a" />
+        <field name="AuraRadius" type="IntegerTableFieldDefinition" value="9" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0ad2c4dd-f4a7-4b44-ae18-7dde502971e3" />

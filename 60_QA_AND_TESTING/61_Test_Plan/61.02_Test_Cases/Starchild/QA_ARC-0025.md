@@ -488,7 +488,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L9.1 · Tether pulls an ally 9 m toward her without opportunity attacks
 - **Rule:** SC35, SC44; SPEC §14
 - **Steps:** An ally 15 m away next to an enemy; cast Tether (action).
-- **Expected:** the ally slides 9 m toward her; the enemy gets no opportunity attack.
+- **Expected:** the ally slides 9 m toward her; the enemy gets no opportunity attack. The pull is the Shelter's form (`Force(-9,OriginToEntity,Friendly)`, proven in game for 5 m); a Large ally may move less.
 - **Fails if:** no pull, or an opportunity attack.
 - **Result:** —
 
@@ -509,14 +509,14 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L9.4 · Starline, Solar Wake, Undertow
 - **Rule:** SC35; SPEC §14
 - **Steps:** One day each Hymn.
-- **Expected:** Starline +2 AC until the ally's turn; Solar Wake sets enemies next to the start Burning for 2 turns; Undertow halves their movement for 2 turns.
+- **Expected:** Starline +2 AC until the ally's turn; Solar Wake sets enemies next to the start Burning for 2 turns; Undertow halves their movement for 2 turns. "Next to the start" is 2 m around the ally before the pull; the ally and other allies are never burnt or slowed.
 - **Fails if:** a child does another's effect.
 - **Result:** —
 
 ### L9.5 · Stillness silences, then restrains, and shields marked allies
 - **Rule:** SC35; SPEC §15
 - **Steps:** Cast Stillness on a group of enemies, one of them next to a marked ally.
-- **Expected:** enemies inside are Silenced; those still inside at the end are Restrained for 1 turn unless they save; attacks from inside at a marked ally have Disadvantage.
+- **Expected:** enemies inside are Silenced; those still inside at the end are Restrained for 1 turn unless they save; attacks from inside at a marked ally have Disadvantage. Owner 2026-12-11: an enemy who walks out early also makes the save (the 3.1 Equinox form). **Check the save DC:** it comes from the summoned zone (`SourceSpellDC()`); if it is not hers, decide a plan B. The zone lasts 1 turn without Concentration.
 - **Fails if:** any part is missing.
 - **Result:** —
 

@@ -260,3 +260,15 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   the nine heals and their variants differ from the backup; selftest 1470 equal; check_castable 4 OK; check_cards OK;
   check_osiris 44 goals 0 errors; validate 0 errors, 6 warnings (as before); sync_data. **The Owner compiles the Story**
   (`ARCANA_CardFamilies` changed) and reloads stats. The previous message did not say whether features 10–11 compiled.
+- 2026-12-11 — Owner decisions for features 14–15: new ids `STARCHILD_UNDERTOW`, `STARCHILD_STILLNESS_FIXED`,
+  `STARCHILD_STILLNESS_AURA_FIXED`, `STARCHILD_STILLNESS_AURA_WIDE`; Stillness restrains as the 3.1 Equinox (an enemy who
+  walks out early also makes the save).
+- 2026-12-11 — **Stage 5, features 14 and 15 applied** (*Tether*, *Stillness*). Backup
+  `94_Safety_Backups/ARC-0025_2026-12-11_f14f15/`. `140_tether.patch`: the card and its three children (the pull in the
+  Shelter's proven form), `STARCHILD_STARLINE`, `STARCHILD_UNDERTOW`. `150_stillness.patch`: the card and its three
+  children (the Silence summon), `STARCHILD_STILLNESS` (+ `_FIXED`), `STARCHILD_STILLNESS_AURA` (+ `_FIXED`, `_WIDE`).
+  19 new English strings (status texts are drafts). 12 variants (+12 rows in `ARCANA_CardFamilies`, nothing else changed
+  there; the Veilwalker extras removed again). Counts: Spell_Target +20, Status_BOOST +7 on both sides, same order;
+  outside the new entries every file is byte-identical to the backup; VerbalIntent `Utility` checked against the enums;
+  selftest 1497 equal; check_castable 8 OK; check_cards OK; check_osiris 44 goals 0 errors; validate 0 errors,
+  6 warnings (as before); sync_data. **The Owner compiles the Story** (`ARCANA_CardFamilies` changed) and reloads stats.

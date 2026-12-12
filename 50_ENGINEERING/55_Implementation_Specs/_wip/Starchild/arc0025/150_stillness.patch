@@ -1,0 +1,151 @@
+# ARC-0025 feature 15 -- Stillness (level 9, card level 5, Action): the container, Fixed Stars / High Noon / Midnight,
+# STARCHILD_STILLNESS (+ _FIXED) and STARCHILD_STILLNESS_AURA (+ _FIXED, _WIDE) (SPEC_ARC-0025 §15; the _FIXED pair and
+# _AURA_WIDE are new, Owner 2026-12-11).
+# Texts: 01_texts.md D20-D21 (Narrative gate passed, SC45); the status texts are drafts for the English review.
+# Sizes: R3 (SC35) -- a 6 m zone within 18 m for 1 turn: enemies inside Silenced; when the Silence leaves them, a
+# Strength save or Restrained 1 turn; an enemy inside has Disadvantage on attacks against an ally in Dusk or Nightfall.
+# Fixed Stars the save with Disadvantage; High Noon a 9 m zone; Midnight the zone 2 turns. Upcasting changes nothing.
+# As built: the Silence spell's form (GROUND:Summon of the Silence helper carrying the aura status, 1 turn instead of
+# Concentration) and the 3.1 Equinox's (the aura's status restrains on removal). Owner 2026-12-11: as the 3.1 Equinox,
+# an enemy who walks out early also makes the save (the removal can't tell the zone ending from leaving it).
+# The Disadvantage reads the attacked ally in the boost: IF(HasStatus('STARCHILD_DUSK',context.Target) or ...)
+# (vanilla IF(HasStatus('MAG_CHARGED_LIGHTNING', context.Source) and HasMetalArmor(context.Target))). QA: the save's DC
+# (SourceSpellDC() from an aura status whose source is the summoned helper).
+# Anchors: Target_Silence, SILENCED_AURA, SILENCED (presentation, Boosts, effects, sounds); the 3.1 Equinox (git
+# c23ed4d~1: the summon for 1 turn, EQUINOX_AURA, EQUINOX's OnRemoveFunctors RESTRAINED).
+
+@loca SC_STILL_NAME Stillness
+@loca SC_STILL_DESC Hush the field. Enemies inside are Silenced, and those still inside at the end are Restrained. Enemies inside have Disadvantage on attacks against allies in Dusk or Nightfall.
+@loca SC_STILL_STARS_NAME Fixed Stars
+@loca SC_STILL_STARS_DESC The Restraint is harder to resist.
+@loca SC_STILL_SUN_NAME High Noon
+@loca SC_STILL_SUN_DESC The zone is larger.
+@loca SC_STILL_MOON_NAME Midnight
+@loca SC_STILL_MOON_DESC The Silence lasts a turn longer.
+@loca SC_STILLNESS_DESC The field is still. This creature is Silenced and has Disadvantage on attacks against allies in Dusk or Nightfall. When the stillness leaves it, it must succeed a Strength saving throw or be Restrained.
+
+@file Spell_Target
+@section Target_STARCHILD SPELLS
+
+new entry "Target_Arcana_Drawn_Gen_Stillness"
+type "SpellData"
+data "SpellType" "Target"
+data "Level" "5"
+data "SpellSchool" "Illusion"
+data "ContainerSpells" "Target_Arcana_Created_Spell_Stillness_FixedStars;Target_Arcana_Created_Spell_Stillness_HighNoon;Target_Arcana_Created_Spell_Stillness_Midnight"
+data "TargetRadius" "18"
+data "AreaRadius" "6"
+data "TargetConditions" "not HasPassive('ARCANA_IS_CARD', context.Source)"
+data "Icon" "Spell_Illusion_Silence"
+data "DisplayName" "{{SC_STILL_NAME}}"
+data "Description" "{{SC_STILL_DESC}}"
+data "PrepareSound" "Spell_Prepare_Debuff_Gen_L1to3_01"
+data "PrepareLoopSound" "Spell_Prepare_Debuff_Gen_L1to3_01_Loop"
+data "CastSound" "Spell_Cast_Debuff_Silence_L1to3"
+data "TargetSound" "Spell_Impact_Debuff_Silence_L1to3"
+data "VocalComponentSound" "Vocal_Component_Silence"
+data "CastTextEvent" "Cast"
+data "CycleConditions" "Enemy() and not Dead()"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:5"
+data "SpellAnimation" "9313094a-bae2-454f-9701-f920d0e8e98d,,;,,;4148823a-6dbc-4692-a8ff-71520315a10f,,;1b8cdb9d-6f8e-4161-901c-1fd7a7787c7c,,;808fdfab-2e6c-472e-b3c4-19ce4a719d9d,,;,,;ea745d30-eb87-447f-b190-c81298e27d9c,,;,,;,,"
+data "VerbalIntent" "Debuff"
+data "SpellStyleGroup" "Class"
+data "SpellFlags" "IsLinkedSpellContainer"
+data "HitAnimationType" "None"
+data "PrepareEffect" "556fd141-698d-4c08-9322-ad155821260a"
+data "CastEffect" "38776222-db33-4b53-9e23-ca3b47ab58cb"
+data "TargetEffect" "b5b72f72-297b-4a96-b215-b5611359555a"
+data "PositionEffect" "7db045f9-83ac-4768-88c8-48563b685a9d"
+data "HighlightConditions" "Enemy() and not Dead()"
+
+new entry "Target_Arcana_Created_Spell_Stillness_FixedStars"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Drawn_Gen_Stillness"
+data "Level" "5"
+data "SpellContainerID" "Target_Arcana_Drawn_Gen_Stillness"
+data "ContainerSpells" ""
+data "SpellProperties" "GROUND:Summon(edca6656-dc8c-410b-9f16-fcc02d5ed803,1,Projectile_AiHelper_Silence,,,STARCHILD_STILLNESS_AURA_FIXED)"
+data "DisplayName" "{{SC_STILL_STARS_NAME}}"
+data "Description" "{{SC_STILL_STARS_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_STILLNESS_FIXED,100,1);ApplyStatus(RESTRAINED,100,1)"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:5"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_STARS')"
+data "SpellFlags" "HasVerbalComponent;HasSomaticComponent;CannotTargetItems;IsSpell"
+
+new entry "Target_Arcana_Created_Spell_Stillness_HighNoon"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Created_Spell_Stillness_FixedStars"
+data "Level" "5"
+data "SpellProperties" "GROUND:Summon(edca6656-dc8c-410b-9f16-fcc02d5ed803,1,Projectile_AiHelper_Silence,,,STARCHILD_STILLNESS_AURA_WIDE)"
+data "AreaRadius" "9"
+data "DisplayName" "{{SC_STILL_SUN_NAME}}"
+data "Description" "{{SC_STILL_SUN_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_STILLNESS,100,1);ApplyStatus(RESTRAINED,100,1)"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:5"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_SUN')"
+
+new entry "Target_Arcana_Created_Spell_Stillness_Midnight"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Arcana_Created_Spell_Stillness_FixedStars"
+data "Level" "5"
+data "SpellProperties" "GROUND:Summon(edca6656-dc8c-410b-9f16-fcc02d5ed803,2,Projectile_AiHelper_Silence,,,STARCHILD_STILLNESS_AURA)"
+data "DisplayName" "{{SC_STILL_MOON_NAME}}"
+data "Description" "{{SC_STILL_MOON_DESC}}"
+data "TooltipStatusApply" "ApplyStatus(STARCHILD_STILLNESS,100,2);ApplyStatus(RESTRAINED,100,1)"
+data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:5"
+data "RequirementConditions" "HasStatus('STARCHILD_HYMN_MOON')"
+
+@file Status_BOOST
+@section STARCHILD STATUS
+
+new entry "STARCHILD_STILLNESS"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_STILL_NAME}}"
+data "Description" "{{SC_STILLNESS_DESC}}"
+data "Icon" "Spell_Illusion_Silence"
+data "SoundStart" "Misc_Status_Silence_Gameobject_Mute"
+data "SoundStop" "Misc_Status_Silence_Gameobject_Unmute"
+data "StackId" "STARCHILD_STILLNESS"
+data "Boosts" "BlockVerbalComponent();Resistance(Thunder, Immune);DialogueBlock();SoundsBlocked();IF(HasStatus('STARCHILD_DUSK',context.Target) or HasStatus('STARCHILD_NIGHTFALL',context.Target)):Disadvantage(AttackRoll)"
+data "StatusPropertyFlags" "ApplyToDead"
+data "OnApplyFunctors" "RemoveStatus(LURING_SONG_AURA);RemoveStatus(LURING_SONG);"
+data "OnRemoveFunctors" "IF(not Dead() and not SavingThrow(Ability.Strength, SourceSpellDC())):ApplyStatus(RESTRAINED,100,1)"
+data "StatusGroups" "SG_Condition;SG_DropForNonMutingDialog"
+data "ApplyEffect" "0d1f50f9-b164-499a-9829-2ab46810597d"
+data "ManagedStatusEffectType" "Negative"
+data "ManagedStatusEffectGroup" "6435c10a-c67d-4f79-8813-b84b0762f92b"
+
+new entry "STARCHILD_STILLNESS_FIXED"
+type "StatusData"
+data "StatusType" "BOOST"
+using "STARCHILD_STILLNESS"
+data "OnRemoveFunctors" "IF(not Dead() and not SavingThrow(Ability.Strength, SourceSpellDC(), false, true)):ApplyStatus(RESTRAINED,100,1)"
+
+new entry "STARCHILD_STILLNESS_AURA"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_STILL_NAME}}"
+data "Description" "{{SC_STILL_DESC}}"
+data "Icon" "Spell_Illusion_Silence"
+data "SoundStart" "Misc_Status_Silence_Gameobject_Mute"
+data "SoundStop" "Misc_Status_Silence_Gameobject_Unmute"
+data "AuraRadius" "6"
+data "AuraStatuses" "IF(Enemy() and not Dead()):ApplyStatus(STARCHILD_STILLNESS)"
+data "ApplyEffect" "004bb348-d674-416c-a67e-366fd63e1ff1"
+data "StatusEffect" "bb24db0e-f040-4e1d-8c04-aa8046018b69"
+
+new entry "STARCHILD_STILLNESS_AURA_FIXED"
+type "StatusData"
+data "StatusType" "BOOST"
+using "STARCHILD_STILLNESS_AURA"
+data "AuraStatuses" "IF(Enemy() and not Dead()):ApplyStatus(STARCHILD_STILLNESS_FIXED)"
+
+new entry "STARCHILD_STILLNESS_AURA_WIDE"
+type "StatusData"
+data "StatusType" "BOOST"
+using "STARCHILD_STILLNESS_AURA"
+data "AuraRadius" "9"
