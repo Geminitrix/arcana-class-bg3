@@ -364,3 +364,13 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   Backup `ARC-0025_2026-12-13_dusk_fix`. check_osiris 45 goals 0 errors; validate 0 errors / 6 warnings; check_enums
   OK; check_cards OK; sync_data run. New test QA L1.22; L1.6 to replay. DESIGN §4.1, SPEC §2 updated. Story compile:
   Owner (OR-15).
+- 2026-12-13 — **Dusk second pass (Owner retest: no mark in or out of combat)**. Cause from the osirislog (15:42, the
+  Toolkit test level): `DB_Players` held only Karlach, never the created characters, so the reworked goal found no
+  Starchild. Fix: the goal keeps its own `DB_ARCANA_Starchild_Known` (seen with `Arcana_Passive_Dusk` on joining the
+  party, gaining control, levelling, entering a fight, loading, or any HP change); `ARCANA_Starchild_Hymns` (Unsung
+  after a long rest) had the same gap and reads it too. Review of the subclass: the 6 goals read, every STARCHILD_ /
+  Arcana spell / passive / loca reference resolves (scripted cross-check, 0 missing), check_castable fails only the old
+  PROBE spells (no longer in the game), validate's 2 Starchild warnings are STARCHILD_COMET_SLOW's vanilla texts (by
+  design). Backup `ARC-0025_2026-12-13_dusk_fix2`; check_osiris 45 goals 0 errors / 0 warnings; validate 0 errors.
+  Outside ARC-0025, left for its own ticket: `ARCANA_Heartsong_Overload` reads `DB_Players` the same way. Story
+  compile: Owner (OR-15); L1.6 and L1.22 to replay.

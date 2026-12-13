@@ -195,6 +195,14 @@ the goal no longer answers `PROC_ARCANA_Aspect_Reset`; `STARCHILD_DUSK` / `_NIGH
 "OnCombatEnded"` (`.txt` + `.stats`). The Awakening count still moves only in combat (`PROC_ARCANA_Aspect_Step`
 reads `IsInCombat`). Hesperus, an interrupt on the mark, can now fire out of combat too.
 
+**Fixed 2026-12-13, second pass** (backup `ARC-0025_2026-12-13_dusk_fix2`): the Owner's test showed no mark in or out
+of combat. Cause (osirislog 15:42, Toolkit test level `Basic_Level_A`): `DB_Players` held only Karlach, not the
+created characters, so no Starchild was ever found. The goal now keeps `DB_ARCANA_Starchild_Known(SC)` (type pinned in
+its INITSECTION), filled by `PROC_ARCANA_Starchild_Learn` on CharacterJoinedParty, GainedControl, LeveledUp,
+EnteredCombat, SavegameLoaded (DB_Players) and any HitpointsChanged of a character with `Arcana_Passive_Dusk`; readings
+are also seeded on GainedControl. `ARCANA_Starchild_Hymns` (Unsung after a long rest) reads the same DB, `DB_Players`
+only as a fallback. Not ARC-0025: `ARCANA_Heartsong_Overload` also reads `DB_Players` (same Toolkit-only gap).
+
 ### 3 · Card · *Comet* (level 1, Action)
 
 `Target_Arcana_Drawn_Gen_Comet` (+ `_2`…`_6`) → `Projectile_Arcana_Created_Spell_Comet_ShootingStar`, `_Sunspark`,

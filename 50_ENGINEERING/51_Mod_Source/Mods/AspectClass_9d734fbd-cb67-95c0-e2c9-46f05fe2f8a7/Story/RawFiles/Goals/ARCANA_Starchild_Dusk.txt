@@ -1,6 +1,8 @@
 Version 1
 SubGoalCombiner SGC_AND
 INITSECTION
+DB_ARCANA_Starchild_Known((CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_Starchild_Known((CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
 
 KBSECTION
 // Dusk and Nightfall (ARC-0025 features 2, 8, 13, 16): the Starchild's marks, in and out of combat. A mark
@@ -15,8 +17,55 @@ KBSECTION
 //
 // DBs: DB_ARCANA_Starchild_HP(Char, Pct)          the last HP percentage of every character a Starchild marks; kept.
 //      DB_ARCANA_Starchild_Lines(Char, Dusk, Night) transient, the lines of one HP change.
-// Reads DB_Players (the party: who can be a Starchild).
+//      DB_ARCANA_Starchild_Known(SC)              every character seen with Arcana_Passive_Dusk; kept. (DB_Players
+//                                                 is not enough: in the Toolkit test level it lacks the created
+//                                                 characters -- osirislog 2026-12-13 15:42.)
 // Defines PROC_ARCANA_Starchild_Answered.
+
+//REGION Who is a Starchild
+PROC
+PROC_ARCANA_Starchild_Learn((CHARACTER)_C)
+AND
+NOT DB_ARCANA_Starchild_Known(_C)
+AND
+HasPassive(_C, "Arcana_Passive_Dusk", 1)
+THEN
+DB_ARCANA_Starchild_Known(_C);
+
+IF
+CharacterJoinedParty(_C)
+THEN
+PROC_ARCANA_Starchild_Learn(_C);
+
+IF
+GainedControl(_C)
+THEN
+PROC_ARCANA_Starchild_Learn(_C);
+
+IF
+LeveledUp(_C)
+THEN
+PROC_ARCANA_Starchild_Learn(_C);
+
+IF
+EnteredCombat((CHARACTER)_C, _)
+THEN
+PROC_ARCANA_Starchild_Learn(_C);
+
+IF
+SavegameLoaded()
+AND
+DB_Players(_C)
+THEN
+PROC_ARCANA_Starchild_Learn(_C);
+
+IF
+HitpointsChanged((CHARACTER)_C, _)
+AND
+IsCharacter(_C, 1)
+THEN
+PROC_ARCANA_Starchild_Learn(_C);
+//END_REGION
 
 //REGION Who marks whom
 // a Starchild marks an ally; herself only with Light in the Dark
@@ -40,13 +89,13 @@ HasPassive(_SC, "Arcana_Passive_LightInTheDark", 1)
 THEN
 DB_NOOP(1);
 
-// a character some Starchild of the party marks (items fire HitpointsChanged too)
+// a character some known Starchild marks (items fire HitpointsChanged too)
 QRY
 QRY_ARCANA_Starchild_Watched((CHARACTER)_X)
 AND
 IsCharacter(_X, 1)
 AND
-DB_Players(_SC)
+DB_ARCANA_Starchild_Known(_SC)
 AND
 QRY_ARCANA_Starchild_Marks(_SC, _X)
 THEN
@@ -88,7 +137,7 @@ NOT DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night);
 //END_REGION
 
 //REGION HP changes
-// the first reading: on entering a fight, on joining the party, on loading a save, or on the first change
+// the first reading: on entering a fight, joining the party, loading a save, gaining control, or the first change
 IF
 EnteredCombat((CHARACTER)_X, _)
 AND
@@ -115,6 +164,17 @@ IF
 SavegameLoaded()
 AND
 DB_Players(_X)
+AND
+NOT DB_ARCANA_Starchild_HP(_X, _)
+AND
+QRY_ARCANA_Starchild_Watched(_X)
+AND
+GetHitpointsPercentage(_X, _Pct)
+THEN
+DB_ARCANA_Starchild_HP(_X, _Pct);
+
+IF
+GainedControl(_X)
 AND
 NOT DB_ARCANA_Starchild_HP(_X, _)
 AND
@@ -161,7 +221,7 @@ _New <= _Dusk
 AND
 _New > _Night
 AND
-DB_Players(_SC)
+DB_ARCANA_Starchild_Known(_SC)
 AND
 QRY_ARCANA_Starchild_Marks(_SC, _X)
 THEN
@@ -180,7 +240,7 @@ _Old > _Night
 AND
 _New <= _Night
 AND
-DB_Players(_SC)
+DB_ARCANA_Starchild_Known(_SC)
 AND
 QRY_ARCANA_Starchild_Marks(_SC, _X)
 AND
@@ -200,7 +260,7 @@ _Old > _Night
 AND
 _New <= _Night
 AND
-DB_Players(_SC)
+DB_ARCANA_Starchild_Known(_SC)
 AND
 QRY_ARCANA_Starchild_Marks(_SC, _X)
 AND
@@ -223,7 +283,7 @@ _New <= _Dusk
 AND
 HasActiveStatus(_X, "STARCHILD_NIGHTFALL", 1)
 AND
-DB_Players(_SC)
+DB_ARCANA_Starchild_Known(_SC)
 AND
 QRY_ARCANA_Starchild_Marks(_SC, _X)
 THEN
