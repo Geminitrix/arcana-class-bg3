@@ -10,7 +10,7 @@ KBSECTION
 // Dusk before it; a line counts as reached, QA L1.6 2026-12-13); rising above 1/4 steps Nightfall back to Dusk, rising
 // above 1/2 lifts either, from any source; Downed clears them. Long Twilight moves the Dusk line to 2/3, Blue Hour the
 // Nightfall line to 1/3. Only her allies carry marks, herself too once she has Light in the Dark. Any Starchild in the
-// party marks every ally, wherever they are; a mark outlives the fight and ends only by rising, Downed or her heal
+// party marks every ally, wherever they are; a mark outlives the fight and ends only by rising or Downed; her heal answers it and leaves it
 // (Owner, 2026-12-13).
 // Her heals answer a mark with STARCHILD_ANSWERED_DUSK_TECH / _NIGHTFALL_TECH; the answer runs
 // PROC_ARCANA_Starchild_Answered(SC, Ally, "DUSK" | "NIGHTFALL"), which ARCANA_Aspect_Star also answers (the count).
@@ -332,14 +332,8 @@ StatusApplied((CHARACTER)_Ally, "STARCHILD_ANSWERED_NIGHTFALL_TECH", (CHARACTER)
 THEN
 PROC_ARCANA_Starchild_Answered(_SC, _Ally, "NIGHTFALL");
 
-// The heal removes the mark in its own functors; this makes sure of it. Her own mark (Light in the Dark) is never
-// consumed by a heal.
-PROC
-PROC_ARCANA_Starchild_Answered((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Mark)
-AND
-_SC != _Ally
-THEN
-PROC_ARCANA_Starchild_Lift(_Ally);
+// An answer no longer takes the mark off (Owner 2026-12-13: the marks stay while the ally is below the line, and
+// every heal answers). The crossings above move it: up past 1/4 Nightfall steps back to Dusk, up past 1/2 either lifts.
 //END_REGION
 
 EXITSECTION

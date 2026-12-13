@@ -21,14 +21,14 @@ my $mark = qr/(?:AOE:)?IF\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\):RemoveStatus\(
 my %count;
 for my $file (qw(Spell_Target Spell_Shout Spell_Projectile Interrupt)) {
     my ($E, $O) = entries($file); my @sets;
-    for my $n (@$O) { my $sp = $E->{$n}{SpellProperties} // next; next unless $sp =~ $mark;
+    for my $n (@$O) { for my $fld (qw(SpellProperties SpellSuccess SpellFail)) { my $sp = $E->{$n}{$fld} // next; next unless $sp =~ $mark;
         my @f = split /;/, $sp; my $before = @f;
         # a functor never holds a ';' inside its IF(...) in these entries; check the split is clean
         die "$n: unbalanced functor\n" if grep { (() = /\(/g) != (() = /\)/g) } @f;
         @f = grep { !/^$mark$/ } @f; $count{$file} += $before - @f;
         die "$n: a mark removal left behind\n" if join(';', @f) =~ /RemoveStatus\(STARCHILD_(?:DUSK|NIGHTFALL)\)/;
-        push @sets, [$n, join(';', @f)] }
-    next unless @sets; push @out, "\@file $file"; push @out, "\@set $_->[0] SpellProperties \"$_->[1]\"" for @sets }
+        push @sets, [$n, join(';', @f), $fld] } }
+    next unless @sets; push @out, "\@file $file"; push @out, "\@set $_->[0] $_->[2] \"$_->[1]\"" for @sets }
 
 # Sunshower: mark her when the target is marked, before the spill status goes on
 my ($T) = entries('Spell_Target'); my ($P) = entries('Spell_Projectile');

@@ -485,3 +485,10 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   `MinimumRollResult(SkillCheck,20,X)` fail to parse (expects 2 parameters); the `ArcanaReactHesperus` action resource
   icon is missing (`Assets/Shared/Resources/ArcanaReactHesperus.png`); stale loca versions in Veilwalker and Kingmaker
   descriptions (the game falls back).
+- 2026-12-13 — **QA round 4 applied** (`[fechado] ARC-0025`; backup `90_ARCHIVE/94_Safety_Backups/ARC-0025_2026-12-13_marks_stay`).
+  The first dry run left 18 removals in Flare's `SpellSuccess`/`SpellFail`; the generator now reads those fields too:
+  74 mark functors removed in all (0 left), Sunshower ×5 + spill ×5, `STARCHILD_RAIN_FULL_TECH`; goal `ARCANA_Starchild_Dusk`
+  without the Answered -> Lift rule. Checks: check_enums OK (4484), check_cards OK, check_osiris 46 goals 0 errors,
+  validate 0 errors (6 old warnings), selftest 1600/1 (the known label), no line over 4095, the 4 .stats parse.
+  The Owner's Toolkit edits (debug spells Target_DEBUG_Poison/Petrify, Last Ray preview) kept. Story recompile needed.
+  DESIGN §4.1/§6, FEAT/STA Dusk and Nightfall, SPL_CleansingRain, SPEC §2/§7, QA L1.11 (reset), L3.5, L3.11 (rewritten), B1.

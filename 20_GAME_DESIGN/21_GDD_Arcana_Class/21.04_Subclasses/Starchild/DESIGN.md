@@ -114,13 +114,14 @@ set. The ability preset belongs to the class chassis (`10.06` row 12, SC42).
   ½ removes it, whatever the healing source (SC10).
 - A line counts as reached: exactly ½ is Dusk, exactly ¼ Nightfall (QA L1.6, 2026-12-13).
 - **In and out of combat** (Owner, 2026-12-13): any Starchild in the party marks every ally, wherever they are, and
-  a mark outlives the fight; it ends only by rising, Downed or her heal (a rest that heals lifts it by rising).
-- **Her heal answers the mark** and consumes it: a heal on Dusk is stronger; on Nightfall it brings **Dawn** — the
-  strongest heal and the Hymn's effect at its peak (SC8, SC10). After an answer, no new mark until the next downward
-  crossing.
+  a mark outlives the fight; it ends only by rising or Downed (a rest that heals lifts it by rising).
+- **Her heal answers the mark** and leaves it: a heal on Dusk is stronger; on Nightfall it brings **Dawn** — the
+  strongest heal and the Hymn's effect at its peak (SC8, SC10). The mark stays while the ally is still below its line,
+  so every heal on a marked ally answers (Owner, 2026-12-13); only rising moves it (above ¼ Nightfall becomes Dusk,
+  above ½ it lifts).
 - **Downed clears the mark** (SC11). Raising a Downed ally is a plain heal; reviving the dead is Rekindle's job.
 - **Only allies** carry marks until level 8. From level 8 (**Light in the Dark**, Outpouring III) she can fall into
-  Dusk / Nightfall herself: her own mark is **not** consumed by heals, and while she carries it **the heals she gives
+  Dusk / Nightfall herself: her own mark is never answered by her heals, and while she carries it **the heals she gives
   are + her spellcasting modifier**, never added to a Dawn (SC12, SC36).
 
 ### 4.2 The first heal of the turn
@@ -147,7 +148,7 @@ Stillness, and receive the Tier II conditions through her allies' hits. No rule 
    any mark.
 2. A downward crossing applies Dusk or Nightfall.
 3. Her heal resolves: the mark's bonus → the Hymn's shape → the first-heal gate (Tier II condition / Eclipse) → the
-   mark is consumed → the Awakening counts it (Dusk 1, Nightfall 2).
+   Awakening counts it (Dusk 1, Nightfall 2). The mark stays unless the healed HP rise past its line.
 4. The healed HP never re-applies a mark (marks come only from downward crossings).
 
 ### 4.6 Edge cases
@@ -163,7 +164,7 @@ Stillness, and receive the Tier II conditions through her allies' hits. No rule 
 
 The Fighter takes a hit and drops to 20% — **Nightfall**. The Rogue is at 40% — **Dusk**. On her turn the Starchild
 casts **Noonday Pour** (Outpouring, Sun) on the Fighter: Dawn, the strongest heal; a share spills to the Rogue (no
-answer — a spill doesn't consume marks); the goblins next to the Fighter burn; it is her first heal of the turn, so the
+answer — a spill never answers a mark); the goblins next to the Fighter burn; it is her first heal of the turn, so the
 Fighter's next hit sets **Burning** (Starfall). The Awakening counts 2. She keeps her action for Comet, or for
 **Cleansing Rain** on the Rogue to answer the Dusk too (+1).
 
@@ -200,7 +201,7 @@ All cards are containers (§5.2). The level is the card level (slot level); *gai
 | **Comet** | 1 · 1 | Action | 18 m radiant spell attack; target slowed 1 turn; on a hit she gains **Afterglow** (regain HP each turn end; her next Outpouring costs no HP) for 2 turns | **Shooting Star** — more damage | **Sunspark** — radiant splash on enemies within 2 m | **Crescent Dart** — half movement for 2 turns |
 | **Outpouring** (signature) | 1 · 1 | Bonus Action | 9 m heal on an ally; costs 10% of her max HP (at least 1) unless she has Afterglow; not castable at ≤ 11% HP, nor at 1 HP. One ally only. Ranks in §6.1 | **Lodestar Balm** — focused | **Noonday Pour** — radiant | **Rising Tide** — tidal |
 | **Hesperus** | 1 · 2 | card-passive, Unique, Unravel | Until long rest or combat ends: when an ally within 18 m falls into Dusk or Nightfall, **reaction**: a small heal that answers the mark. 2 charges | **Evening Star** — bigger | **Last Ray** — also heals allies within 3 m a little | **Moonrise** — comes as a tide |
-| **Cleansing Rain** | 2 · 3 | Action, short-rest cooldown, Unique | Remove one condition from an ally; on a marked ally answer the mark, remove every condition of the Solar Purge list and heal a little | **Starwater** — the heal bigger | **Sunshower** — also one condition off allies within 3 m | **Moondew** — the removed conditions can't return for 2 turns |
+| **Cleansing Rain** | 2 · 3 | Action, short-rest cooldown, Unique | Remove one condition from an ally; on a marked ally answer the mark, remove every condition of the Solar Purge list and heal a little | **Starwater** — the heal bigger | **Sunshower** — allies within 3 m lose what the target lost: on a marked target the Solar Purge list, otherwise one condition | **Moondew** — the removed conditions can't return for 2 turns |
 | **Rekindle** | 3 · 5 | Action, long-rest cooldown, Unique | Revive a dead ally at low HP **in Nightfall** | **Nova** — more HP | **Phoenix Light** — a burst heals allies within 3 m a little | **New Moon** — a tide for 2 turns |
 | **Halo** | 2 · 6 | Bonus Action | 18 m, 3 turns, no Concentration: +AC to an ally **while in Dusk or Nightfall** | **Starshield** — +1 more | **Corona** — an enemy that hits the ally is set Burning | **Moon Ring** — 2 turns longer |
 | **Guiding Light** | 3 · 6 | **Action** (SC42) | Mark an enemy for 3 turns, no Concentration; allies in Dusk / Nightfall who hit it regain HP | **Polaris** — bigger | **Sun Dog** — jumps to the nearest enemy when it dies | **Moonpath** — 2 turns longer, the enemy is slowed |

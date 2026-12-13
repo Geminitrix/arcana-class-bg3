@@ -103,12 +103,12 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Fails if:** the potion consumes the mark.
 - **Result:** pass
 
-### L1.11 · Outpouring on Dusk heals more and consumes the mark
-- **Rule:** SC8, SC33; SPEC §2 and §4 (P4)
-- **Steps:** With Hymn of the Stars, cast Lodestar Balm on an unmarked ally, later on an ally in *Dusk*.
-- **Expected:** unmarked: 1d10 + her modifier; on Dusk: 1d10 + modifier + 1d4, and *Dusk* is gone.
-- **Fails if:** no bonus on Dusk, the bonus on an unmarked ally, or the mark stays.
-- **Result:** pass
+### L1.11 · Outpouring on Dusk heals more and the mark stays below the line
+- **Rule:** SC8, SC33; SPEC §2 and §4 (P4); Owner 2026-12-13 (round 4): the marks persist, every heal answers
+- **Steps:** With Hymn of the Stars, cast Lodestar Balm on an unmarked ally, later on an ally in *Dusk* deep enough that the heal leaves them below ½; heal them again; then heal them above ½.
+- **Expected:** unmarked: 1d10 + her modifier; on Dusk: 1d10 + modifier + 1d4 each time, and *Dusk* stays on without flickering off and on; each heal counts for the Awakening from level 3; the heal that lifts them above ½ answers too and *Dusk* goes.
+- **Fails if:** no bonus on Dusk, the bonus on an unmarked ally, *Dusk* vanishes (or vanishes and comes back) while the ally is still below ½, or it stays above ½.
+- **Result:** —
 
 ### L1.12 · Outpouring costs 10% of her maximum HP
 - **Rule:** SC33; SPEC §4 (P6)
@@ -304,7 +304,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L3.5 · The Great Star heals the lowest marked ally on the cast and on her next turn
 - **Rule:** SC41 (D4); SPEC §19 (P13)
 - **Steps:** Two allies marked at different HP; cast The Great Star; pass to her next turn.
-- **Expected:** on the cast, the ally with fewer HP is healed with Lodestar Balm at slot 2 (2d10 + modifier) and the mark is consumed; at her next turn start, the lowest marked ally again; no slot spent; the countdown counts each; her action and bonus action stay free. As built (19a): casting the card takes her **action** (SC44: set-up cards on the action) — **Owner: confirm, or make the cast free**; the answers take nothing. **P13**: the answer is cast by the goal with `UseSpell` at her turn start; check it lands, heals with her modifier and counts. "Fewest hit points" is absolute HP.
+- **Expected:** on the cast, the ally with fewer HP is healed with Lodestar Balm at slot 2 (2d10 + modifier) and answered (the mark stays while that ally is still below ½); at her next turn start, the lowest marked ally again; no slot spent; the countdown counts each; her action and bonus action stay free. As built (19a): casting the card takes her **action** (SC44: set-up cards on the action) — **Owner: confirm, or make the cast free**; the answers take nothing. **P13**: the answer is cast by the goal with `UseSpell` at her turn start; check it lands, heals with her modifier and counts. "Fewest hit points" is absolute HP.
 - **Fails if:** the wrong ally, a slot spent, no second heal, or it uses another Hymn's heal.
 - **Result:** —
 
@@ -343,11 +343,11 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Fails if:** one die each.
 - **Result:** —
 
-### L3.11 · Sunshower lifts the marked ally once and spills once
-- **Rule:** SC35; SPEC §7 (2026-12-13: `AreaRadius` removed, the spill moves to the Story)
-- **Steps:** Hymn of the Sun; two allies within 3 m, both Poisoned, one in Dusk; cast Sunshower on the marked one.
-- **Expected:** the marked ally is cleansed, healed once and answered; the other is cleansed of Poisoned (the short list) but keeps any mark and gets no main heal; the Star count rises by one (one answer).
-- **Fails if:** the other ally is healed or answered, or the count rises by two.
+### L3.11 · Sunshower cleanses the neighbours like the target and answers once
+- **Rule:** SC35; SPEC §7 (2026-12-13: `AreaRadius` removed, the spill moves to the Story); Owner 2026-12-13 (round 4): "Igual ao alvo"
+- **Steps:** Hymn of the Sun; (a) two allies within 3 m, both Poisoned, neither marked: cast Sunshower on one. (b) Two allies within 3 m, both Petrified (debug spell), one in Dusk: cast Sunshower on the marked one.
+- **Expected:** (a) both lose Poisoned (the short list). (b) the marked ally is cleansed of every condition, healed once and answered; the other also loses Petrified (the Solar Purge list) but keeps any mark and gets no main heal; the Star count rises by one (one answer).
+- **Fails if:** (b) the other ally stays Petrified; (a) the other ally loses a condition outside the short list; the other ally is healed or answered, or the count rises by two.
 - **Result:** —
 
 ## Level 4 — Nightfall and Dawn (Outpouring rank II)
@@ -788,7 +788,7 @@ test (DESIGN §15).
 
 | # | Rule | Expected | Plan B if not |
 |---|---|---|---|
-| B1 | Her heal answers the mark | Outpouring on Dusk: stronger than unmarked; the mark is consumed; rank II on Nightfall: Dawn | — |
+| B1 | Her heal answers the mark | Outpouring on Dusk: stronger than unmarked; the mark stays while the ally is below ½ and the next heal answers again; rank II on Nightfall: Dawn | — |
 | B2 | Another healer never answers (DESIGN §4.8) | A potion or another caster's heal on a marked ally moves the thresholds only | — |
 | B3 | The Sun's spill answers no mark (DESIGN §14 call) | Noonday Pour on the Fighter in Nightfall, the Rogue in Dusk nearby gets the spill and keeps Dusk | — |
 | B4 | The Moon's tide pulses (DESIGN §4.3) | Pulses never answer a mark and never count as the first heal | — |
