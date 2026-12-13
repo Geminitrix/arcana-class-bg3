@@ -337,3 +337,10 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   §9 (`dump_progression.pl`). No level map (19a). Checks: longest line under 3900, check_enums 4402 valid, selftest 1551,
   check_cards OK, check_osiris 45 goals 0 errors, validate 0 errors / 6 warnings, the four LSX / TBL parse; sync_data.
   Open: P14 (status cleanse on apply; spill target), the Great Star's cost (SC44), P12, P13; feature 21 (PC edition).
+- 2026-12-13 — **Stage 5, feature 21 applied (last feature).** `CardDB.lua`: the 13 container cards (Unique: Cleansing
+  Rain, Rekindle, Elpis' Jar, Dawnbringer), their 39 children, The Great Star (card + `ASPECT_AWAKENED_STAR` conjure);
+  Sing a Hymn kept out of the combat lock (`D.skipPrefixes`, deviation noted in the SPEC); `CardDBTest.lua` +1 case.
+  `ARCANA_CardFamilies` already complete (generated); `gen_upcast_variants.pl` dry run: no Starchild variant changes
+  after feature 20. Backup `ARC-0025_2026-12-13_f21`. Checks: every CardDB id exists in the stats, check_cards OK,
+  check_osiris 45 goals 0 errors, validate 0 errors / 6 warnings, sync_data. Not run here (no Lua on this machine):
+  `!arcanatest` in game. Next: the Owner's playtest of QA_ARC-0025 (levels 1-12, both editions).

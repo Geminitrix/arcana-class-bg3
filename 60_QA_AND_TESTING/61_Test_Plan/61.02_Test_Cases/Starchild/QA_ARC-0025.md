@@ -629,7 +629,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 | Eclipse (V4) | 12 | Feels like the peak; doesn't decide the fight alone | pending |
 | Texts | all | Every name and tooltip matches `01_texts.md`; no 3.1 name | pending |
 | Console edition | all | Every rule above without Script Extender | pending |
-| PC deck | all | The 13 containers enter the deck as one card each; The Great Star at Tier I | pending |
+| PC deck | all | The 13 containers enter the deck as one card each (Cleansing Rain, Rekindle, Elpis' Jar and Dawnbringer one copy, the others three); a container in hand lights the child of the Hymn she sings; The Great Star comes to the hand at Tier I; Sing a Hymn is never locked in combat (bonus action while Unsung), Lantern is; `!arcanatest` passes | pending |
 
 **Qualitative questions** after each session (`27.06`): *Which Hymn did you sing, and why that day? When did you wait
 for Nightfall instead of answering Dusk? Did a fallen ally ever cost you the mark? What would you call its signature?*

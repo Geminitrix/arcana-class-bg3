@@ -123,7 +123,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 18 | Card · *Dawnbringer* (capstone) — **done 2026-12-13** | 11 | 4 + 3 statuses + 15 heals edited | Stats |
 | 19 | The Awakening — 17 · The Star: *First Star* (*Undying Hope*, *The Great Star*), *Starfall*, *Eclipse* — **done 2026-12-13** (19a count, tiers, First Star; 19b Starfall, Eclipse) | 3 · 7 · 12 | ~22 + 2 goals | Stats + Osiris |
 | 20 | Lists, progression, level map — **done 2026-12-13** (no level map: 19a sizes by class level) | — | — | LSX |
-| 21 | PC edition: `CardDB.lua`, `ARCANA_CardFamilies` | — | — | Lua + Osiris |
+| 21 | PC edition: `CardDB.lua`, `ARCANA_CardFamilies` — **done 2026-12-13** | — | — | Lua + Osiris |
 
 The engine first (1–2), then each piece in the level it arrives; the Awakening last, as in the Lionheart (it reads
 every heal). A level is playable once the lists and the progression (20) are in; until then the QA plays nothing.
@@ -402,6 +402,8 @@ What each level grants is DESIGN §9 exactly; the QA checks the level-up screen 
 
 `CardDB.lua`: the 13 containers (`aspect = "Starchild"`, `keywords = { Choose = true }`; Unique where the design says),
 The Great Star in the Aspect map; `ARCANA_CardFamilies`: the Starchild rows. `CardDBTest.lua` passes.
+
+**Built 2026-12-13** (game copy edited in place; backup `ARC-0025_2026-12-13_f21`). `CardDB.lua`: the 13 containers (`Choose`; `Unique` on the four with a cooldown of their own: Cleansing Rain, Rekindle, Elpis' Jar, Dawnbringer), their 39 children in `D.containers`, The Great Star as a card and in `D.statusConjures` (`ASPECT_AWAKENED_STAR`, the status that unlocks it, as the Lionheart's). **Deviation:** Sing a Hymn and its three children join `D.skipPrefixes`, so the deck never locks them in combat (the design keeps it a bonus action while Unsung, DESIGN §5.1; every utility is locked in combat otherwise); Lantern stays locked (no effect in combat). `ARCANA_CardFamilies` already carried the Starchild rows (rewritten by `gen_upcast_variants.pl` on every `--apply`); a dry run after feature 20's lists changes no Starchild variant. `CardDBTest.lua`: one Starchild case; no Lua interpreter on this machine, so the suite runs in game (`!arcanatest`).
 
 ## Probes
 

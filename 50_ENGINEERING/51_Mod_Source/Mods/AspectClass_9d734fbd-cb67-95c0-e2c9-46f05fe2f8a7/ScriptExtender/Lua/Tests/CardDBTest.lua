@@ -72,6 +72,24 @@ return {
                 T.eq(D.Get(id).aspect, "Heartsong", id)
             end
         end,
+        ["The Starchild (ARC-0025): 13 container cards, Unique where a cooldown is, the Aspect card, Sing a Hymn unlocked"] = function()
+            local cards = { "Comet", "Outpouring", "Hesperus", "CleansingRain", "Rekindle", "Halo", "GuidingLight", "ElpisJar",
+                "Tether", "Stillness", "LongTwilight", "Flare", "Dawnbringer" }
+            local unique = { CleansingRain = true, Rekindle = true, ElpisJar = true, Dawnbringer = true }
+            for _, name in ipairs(cards) do
+                local id = "Target_Arcana_Drawn_Gen_" .. name
+                T.eq(D.Get(id).aspect, "Starchild", id)
+                T.eq(D.Has(id, "Choose"), true, id .. " is a container")
+                T.eq(D.Has(id, "Unique"), unique[name] == true, id .. " Unique")
+                T.eq(#(D.containers[id] or {}), 3, id .. " has the three children")
+            end
+            T.eq(D.parentOf["Target_Arcana_Created_Spell_Outpouring_NoondayPour"], "Target_Arcana_Drawn_Gen_Outpouring")
+            T.eq(D.statusConjures.ASPECT_AWAKENED_STAR.id, "Shout_Arcana_Created_Spell_Aspect_TheGreatStar", "the Aspect card at Tier I")
+            T.eq(D.Get("Shout_Arcana_Created_Spell_Aspect_TheGreatStar").aspect, "Starchild")
+            T.eq(D.Skipped("Target_Arcana_Util_Gen_SingAHymn"), true, "Sing a Hymn works in combat (DESIGN 5.1)")
+            T.eq(D.Skipped("Shout_Arcana_Created_Spell_SingAHymn_Moon"), true)
+            T.eq(D.Skipped("Target_Arcana_Util_Gen_Lantern"), false, "Lantern does nothing in combat: locked as any utility")
+        end,
         ["Has reads keyword flags"] = function()
             T.eq(D.Has("Shout_DEBUG_Fated", "Fated"), true)
             T.eq(D.Has("Shout_DEBUG_Fated", "Unique"), false)

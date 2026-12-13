@@ -132,6 +132,25 @@ D.cards = {
     -- The capstone, once per long rest: one copy.
     ["Target_Arcana_Drawn_Spell_LionsJudgement"] = { aspect = "Lionheart", keywords = { Unique = true } },
     ["Shout_Arcana_Created_Spell_Aspect_Infinity"] = { aspect = "Lionheart" },
+    -- The Starchild (ARC-0025). Every card is a container (Choose: Stars / Sun / Moon; the children are Created, greyed
+    -- out by the Hymn she sings, and listed in D.containers); every card costs its level. The cards with a cooldown of
+    -- their own are Unique: a second copy would only ever be drawn dead.
+    ["Target_Arcana_Drawn_Gen_Comet"] = { aspect = "Starchild", keywords = { Choose = true } },
+    ["Target_Arcana_Drawn_Gen_Outpouring"] = { aspect = "Starchild", keywords = { Choose = true } },
+    ["Target_Arcana_Drawn_Gen_Hesperus"] = { aspect = "Starchild", keywords = { Choose = true } },
+    ["Target_Arcana_Drawn_Gen_CleansingRain"] = { aspect = "Starchild", keywords = { Choose = true, Unique = true } },
+    ["Target_Arcana_Drawn_Gen_Rekindle"] = { aspect = "Starchild", keywords = { Choose = true, Unique = true } },
+    ["Target_Arcana_Drawn_Gen_Halo"] = { aspect = "Starchild", keywords = { Choose = true } },
+    ["Target_Arcana_Drawn_Gen_GuidingLight"] = { aspect = "Starchild", keywords = { Choose = true } },
+    -- the ultimate, once per combat
+    ["Target_Arcana_Drawn_Gen_ElpisJar"] = { aspect = "Starchild", keywords = { Choose = true, Unique = true } },
+    ["Target_Arcana_Drawn_Gen_Tether"] = { aspect = "Starchild", keywords = { Choose = true } },
+    ["Target_Arcana_Drawn_Gen_Stillness"] = { aspect = "Starchild", keywords = { Choose = true } },
+    ["Target_Arcana_Drawn_Gen_LongTwilight"] = { aspect = "Starchild", keywords = { Choose = true } },
+    ["Target_Arcana_Drawn_Gen_Flare"] = { aspect = "Starchild", keywords = { Choose = true } },
+    -- the capstone, once per long rest
+    ["Target_Arcana_Drawn_Gen_Dawnbringer"] = { aspect = "Starchild", keywords = { Choose = true, Unique = true } },
+    ["Shout_Arcana_Created_Spell_Aspect_TheGreatStar"] = { aspect = "Starchild" },
 
     ["Shout_DEBUG_Fated"] = { keywords = { Fated = true } },
     ["Shout_DEBUG_Fleeting"] = { keywords = { Fleeting = true } },
@@ -152,6 +171,7 @@ D.statusConjures = {
     ASPECT_AWAKENED_DEATH = { id = "Target_Arcana_Created_Spell_Aspect_FinalToll", lasts = 99 },
     ASPECT_AWAKENED_TEMPERANCE = { id = "Shout_Arcana_Created_Spell_Aspect_TwoCups", lasts = 99 },
     ASPECT_AWAKENED_STRENGTH = { id = "Shout_Arcana_Created_Spell_Aspect_Infinity", lasts = 99 },
+    ASPECT_AWAKENED_STAR = { id = "Shout_Arcana_Created_Spell_Aspect_TheGreatStar", lasts = 99 },
     -- the Heartsong's ultimate: in hand while Overloaded; its RequirementConditions grey it out after
     HEARTSONG_OVERLOAD_FULL = { id = "Target_Arcana_Created_Spell_EmotionalOverload", lasts = 99 },
 }
@@ -206,6 +226,20 @@ D.containers = {
     ["Target_Arcana_Drawn_Gen_RendThrow"] = { "Target_Arcana_Created_Spell_RendThrow_Rend", "Target_Arcana_Created_Spell_RendThrow_Throw" },
     ["Target_Arcana_Drawn_Gen_RoarSeal"] = { "Shout_Arcana_Created_Spell_RoarSeal_Roar", "Target_Arcana_Created_Spell_RoarSeal_Seal" },
     ["Target_Arcana_Drawn_Gen_FangPalm"] = { "Target_Arcana_Created_Spell_FangPalm_Fang", "Target_Arcana_Created_Spell_FangPalm_Palm" },
+    -- the Starchild's cards: the Stars' child, the Sun's, the Moon's
+    ["Target_Arcana_Drawn_Gen_Comet"] = { "Projectile_Arcana_Created_Spell_Comet_ShootingStar", "Projectile_Arcana_Created_Spell_Comet_Sunspark", "Projectile_Arcana_Created_Spell_Comet_CrescentDart" },
+    ["Target_Arcana_Drawn_Gen_Outpouring"] = { "Target_Arcana_Created_Spell_Outpouring_LodestarBalm", "Target_Arcana_Created_Spell_Outpouring_NoondayPour", "Target_Arcana_Created_Spell_Outpouring_RisingTide" },
+    ["Target_Arcana_Drawn_Gen_Hesperus"] = { "Shout_Arcana_Created_Spell_Hesperus_Hesperus", "Shout_Arcana_Created_Spell_Hesperus_LastRay", "Shout_Arcana_Created_Spell_Hesperus_Moonrise" },
+    ["Target_Arcana_Drawn_Gen_CleansingRain"] = { "Target_Arcana_Created_Spell_CleansingRain_Starwater", "Target_Arcana_Created_Spell_CleansingRain_Sunshower", "Target_Arcana_Created_Spell_CleansingRain_Moondew" },
+    ["Target_Arcana_Drawn_Gen_Rekindle"] = { "Target_Arcana_Created_Spell_Rekindle_Nova", "Target_Arcana_Created_Spell_Rekindle_PhoenixLight", "Target_Arcana_Created_Spell_Rekindle_NewMoon" },
+    ["Target_Arcana_Drawn_Gen_Halo"] = { "Target_Arcana_Created_Spell_Halo_Starshield", "Target_Arcana_Created_Spell_Halo_Corona", "Target_Arcana_Created_Spell_Halo_MoonRing" },
+    ["Target_Arcana_Drawn_Gen_GuidingLight"] = { "Target_Arcana_Created_Spell_GuidingLight_Polaris", "Target_Arcana_Created_Spell_GuidingLight_SunDog", "Target_Arcana_Created_Spell_GuidingLight_Moonpath" },
+    ["Target_Arcana_Drawn_Gen_ElpisJar"] = { "Shout_Arcana_Created_Spell_ElpisJar_WishingStar", "Shout_Arcana_Created_Spell_ElpisJar_Midsummer", "Shout_Arcana_Created_Spell_ElpisJar_HarvestMoon" },
+    ["Target_Arcana_Drawn_Gen_Tether"] = { "Target_Arcana_Created_Spell_Tether_Starline", "Target_Arcana_Created_Spell_Tether_SolarWake", "Target_Arcana_Created_Spell_Tether_Undertow" },
+    ["Target_Arcana_Drawn_Gen_Stillness"] = { "Target_Arcana_Created_Spell_Stillness_FixedStars", "Target_Arcana_Created_Spell_Stillness_HighNoon", "Target_Arcana_Created_Spell_Stillness_Midnight" },
+    ["Target_Arcana_Drawn_Gen_LongTwilight"] = { "Shout_Arcana_Created_Spell_LongTwilight_BlueHour", "Shout_Arcana_Created_Spell_LongTwilight_GoldenHour", "Shout_Arcana_Created_Spell_LongTwilight_LongNight" },
+    ["Target_Arcana_Drawn_Gen_Flare"] = { "Target_Arcana_Created_Spell_Flare_Supernova", "Target_Arcana_Created_Spell_Flare_SolarFlare", "Target_Arcana_Created_Spell_Flare_Moonburn" },
+    ["Target_Arcana_Drawn_Gen_Dawnbringer"] = { "Shout_Arcana_Created_Spell_Dawnbringer_Daystar", "Shout_Arcana_Created_Spell_Dawnbringer_Sunrise", "Shout_Arcana_Created_Spell_Dawnbringer_Moonset" },
 }
 
 -- A container and its children are one card: whichever side is in hand lights the other.
@@ -224,6 +258,10 @@ D.skipPrefixes = {
     -- Familiars are out of the deck entirely and now carry Requirements "!Combat" in stats, so the
     -- game blocks them by itself, on console too. A lock boost on top would be redundant.
     "Target_Arcana_Util_Spell_ArcaneFamiliar_",
+    -- Sing a Hymn (the Starchild, ARC-0025): a utility, not a card, that the design keeps usable in combat (a bonus
+    -- action while she is Unsung, DESIGN 5.1). Its own once-per-rest cooldown limits it; a lock would only take it away.
+    "Target_Arcana_Util_Gen_SingAHymn",
+    "Shout_Arcana_Created_Spell_SingAHymn_",
 }
 
 -- Magias do jogo base que as listas da classe concedem. Nao sao cartas -- nao tem a marca
