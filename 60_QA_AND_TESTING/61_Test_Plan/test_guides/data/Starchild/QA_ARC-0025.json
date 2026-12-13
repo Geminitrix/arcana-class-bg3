@@ -109,12 +109,12 @@
                "title" : "Outpouring costs 10% of her maximum HP"
             },
             {
-               "expected" : "greyed out.",
-               "fails" : "castable.",
+               "expected" : "at 11% or below: greyed out. Below 10 maximum HP: the cast costs 1 HP, and at 1 HP Outpouring is greyed out. The tooltip says \"at least 1\" and \"or at 1 hit point\".",
+               "fails" : "castable at 11% or below, a cost of 0, or castable at 1 HP.",
                "id" : "L1.13",
-               "rule" : "SC33; SPEC §4",
-               "steps" : "Bring her to 11% HP or below; open Outpouring.",
-               "title" : "Outpouring can't be cast at 11% HP or less"
+               "rule" : "SC33; SPEC §4 (Owner 2026-12-13: below 10 maximum HP the cost is at least 1 and 1 HP locks it)",
+               "steps" : "Bring her to 11% HP or below; open Outpouring. Then, with a maximum HP below 10 (level 1, e.g. 7): cast Outpouring without Afterglow at full HP; bring her to 1 HP and open it again.",
+               "title" : "Outpouring can't be cast at 11% HP or less, and costs at least 1"
             },
             {
                "expected" : "1d8 Radiant (+ the child's part); the target's movement is reduced by 30% for 1 turn; she gains *Afterglow* for 2 turns and regains her modifier in HP at the end of each turn.",
@@ -133,15 +133,15 @@
                "title" : "Outpouring is free of HP while Afterglow lasts"
             },
             {
-               "expected" : "*Afterglow* for 3 turns. Again with the ally in *Nightfall*: 3 turns. With the marked ally more than 1.5 m from the target: 2 turns.",
-               "fails" : "2 turns next to the marked ally, or 3 turns with no marked ally near. *Built as plan A (`StarchildMarkedAllyNear()`, 1.5 m, 2026-12-09); if it never fires, plan B (no extra turn) is the fallback the Owner decides on.*",
+               "expected" : "*Afterglow* for 2 turns every time.",
+               "fails" : "3 turns, or no Afterglow on a hit.",
                "id" : "L1.16",
-               "rule" : "SC35; SPEC §3 (P5)",
-               "steps" : "Hit an enemy standing next to an ally in *Dusk* with Comet.",
-               "title" : "Afterglow lasts a turn longer when the target stood next to a marked ally"
+               "rule" : "SC35; SPEC §3 (Owner 2026-12-13: the extra turn near a marked ally is cut)",
+               "steps" : "Hit an enemy with each Comet; once with the target next to an ally in *Dusk*, once with no marked ally near.",
+               "title" : "Afterglow always lasts 2 turns"
             },
             {
-               "expected" : "Shooting Star 2d8; Sunspark 1d4 Radiant to each enemy within 2 m; Crescent Dart halves the target's movement for 2 turns.",
+               "expected" : "Shooting Star 2d8; Sunspark 1d8 on the target and 1d4 Radiant to each other enemy within 2 m (L1.25); Crescent Dart halves the target's movement for 2 turns.",
                "fails" : "a child does another child's effect, or nothing.",
                "id" : "L1.17",
                "rule" : "SC35; SPEC §3",
@@ -187,6 +187,30 @@
                "rule" : "SC8, SC10; SPEC §2 (Owner 2026-12-13)",
                "steps" : "Out of combat, let an ally lose HP to below half (a fall, a trap, a hostile surface). Then mark an ally in a fight and end the fight with them still below half. Then heal one of them above half out of combat.",
                "title" : "Marks out of combat, and a mark outlives the fight"
+            },
+            {
+               "expected" : "each cast heals the chosen ally once (Noonday Pour also spills on the other, L1.18); her HP drops by 10% once per cast; Rising Tide's tide is only on the chosen ally.",
+               "fails" : "the other ally gets the main heal or the tide, or the cost is paid twice.",
+               "id" : "L1.23",
+               "rule" : "SC33; SPEC §4 (QA notes 2026-12-13: two allies healed, 10% taken twice)",
+               "steps" : "Two allies side by side, both hurt. Without Afterglow, cast each Outpouring (one Hymn a day: Lodestar Balm, Noonday Pour, Rising Tide) on one of them, five times each; read the combat log.",
+               "title" : "Every Outpouring heals one ally and costs once"
+            },
+            {
+               "expected" : "the enemy takes 1d4 Fire once (2d4 from level 7); the other ally gets the spill once.",
+               "fails" : "two fire hits on the same enemy, or two spills on the same ally.",
+               "id" : "L1.24",
+               "rule" : "SC6, SC42; SPEC §4 (QA notes 2026-12-13: the fire hit twice)",
+               "steps" : "Hymn of the Sun; two allies within 3 m of each other and an enemy next to the target; cast Noonday Pour on one ally.",
+               "title" : "Noonday Pour burns each enemy once"
+            },
+            {
+               "expected" : "the target takes 1d8 Radiant once and is slowed; the other enemy takes 1d4 Radiant; the ally takes nothing. A miss gives no sparks.",
+               "fails" : "the target is hit two or three times, the ally takes damage, or the enemy beside gets nothing.",
+               "id" : "L1.25",
+               "rule" : "SC35; SPEC §3 (Owner 2026-12-13: never the target again, never allies)",
+               "steps" : "Hymn of the Sun; an enemy with another enemy and an ally within 2 m of it; hit it with Sunspark. Then miss once.",
+               "title" : "Sunspark: 1d8 on the target, sparks only on the enemies beside it"
             }
          ]
       },

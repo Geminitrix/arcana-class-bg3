@@ -197,8 +197,8 @@ All cards are containers (§5.2). The level is the card level (slot level); *gai
 
 | Card (container) | Lvl · gained | Cost | Effect | Stars | Sun | Moon |
 |---|---|---|---|---|---|---|
-| **Comet** | 1 · 1 | Action | 18 m radiant spell attack; target slowed 1 turn; on a hit she gains **Afterglow** (regain HP each turn end; her next Outpouring costs no HP) for 2 turns, +1 turn if the target stands next to a marked ally | **Shooting Star** — more damage | **Sunspark** — radiant splash on enemies within 2 m | **Crescent Dart** — half movement for 2 turns |
-| **Outpouring** (signature) | 1 · 1 | Bonus Action | 9 m heal on an ally; costs 10% of her max HP unless she has Afterglow; not castable at ≤ 11% HP. Ranks in §6.1 | **Lodestar Balm** — focused | **Noonday Pour** — radiant | **Rising Tide** — tidal |
+| **Comet** | 1 · 1 | Action | 18 m radiant spell attack; target slowed 1 turn; on a hit she gains **Afterglow** (regain HP each turn end; her next Outpouring costs no HP) for 2 turns | **Shooting Star** — more damage | **Sunspark** — radiant splash on enemies within 2 m | **Crescent Dart** — half movement for 2 turns |
+| **Outpouring** (signature) | 1 · 1 | Bonus Action | 9 m heal on an ally; costs 10% of her max HP (at least 1) unless she has Afterglow; not castable at ≤ 11% HP, nor at 1 HP. One ally only. Ranks in §6.1 | **Lodestar Balm** — focused | **Noonday Pour** — radiant | **Rising Tide** — tidal |
 | **Hesperus** | 1 · 2 | card-passive, Unique, Unravel | Until long rest or combat ends: when an ally within 18 m falls into Dusk or Nightfall, **reaction**: a small heal that answers the mark. 2 charges | **Hesperus** — bigger | **Last Ray** — also heals allies within 3 m a little | **Moonrise** — comes as a tide |
 | **Cleansing Rain** | 2 · 3 | Action, short-rest cooldown, Unique | Remove one condition from an ally; on a marked ally answer the mark, remove every condition of the Solar Purge list and heal a little | **Starwater** — the heal bigger | **Sunshower** — also one condition off allies within 3 m | **Moondew** — the removed conditions can't return for 2 turns |
 | **Rekindle** | 3 · 5 | Action, long-rest cooldown, Unique | Revive a dead ally at low HP **in Nightfall** | **Nova** — more HP | **Phoenix Light** — a burst heals allies within 3 m a little | **New Moon** — a tide for 2 turns |
@@ -395,6 +395,9 @@ The Kingmaker's pattern: each feature that needs Osiris has its own goal, named 
 - **`ARCANA_Starchild_Lantern`** — the Lantern status is off in combat and back after it.
 - **`ARCANA_Starchild_TheGreatStar`** — while the star shines, on her cast and at her turn start: find the marked ally
   with the lowest HP and cast the hidden heal on them (SC41).
+- **`ARCANA_Starchild_Outpouring`** — Outpouring and Comet Sunspark hit one target; this goal answers Outpouring's mark,
+  adds the Tier II / III riders, Noonday Pour's spill and Sunburn, the Eclipse spill, the first-heal gate and Sunspark's
+  splash (2026-12-13, QA notes).
 - **`ARCANA_Aspect_Star`** — the count (COUNT type), the tiers, *Undying Hope*'s mark (Dusk or Nightfall by level).
 
 ### 12.2 Stats — vanilla patterns

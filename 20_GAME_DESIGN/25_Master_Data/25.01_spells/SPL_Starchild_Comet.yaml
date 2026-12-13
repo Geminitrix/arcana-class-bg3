@@ -13,8 +13,7 @@ values:
   upcast_die: { value: each, unit: damage, note: "every term gains one die of its own size per slot level above 1 (gen_upcast_variants.pl); Shooting Star is written 2d8 = N x 1d8 + 1d8" }
   slow:       { value: "-30% movement speed", unit: penalty, note: "1 turn (STARCHILD_COMET_SLOW)" }
   afterglow_on:    { value: "on a hit", note: "STARCHILD_AFTERGLOW, values in STA_Starchild_Afterglow" }
-  afterglow_bonus: { value: "+1 turn", unit: turns, note: "if the target stands next to an ally in Dusk or Nightfall (StarchildMarkedAllyNear, P5)" }
   stars_damage:    { value: "+1d8", unit: damage, note: "Shooting Star" }
-  sun_splash:      { value: "1d4 per slot level", unit: damage, type: Radiant, note: "Sunspark: enemies within 2 m" }
+  sun_splash:      { value: "1d4 per slot level", unit: damage, type: Radiant, note: "Sunspark: the other enemies within 2 m of the target (ARCANA_Starchild_Outpouring, QA 2026-12-13)" }
   sun_splash_radius: { value: "2", unit: metres }
   moon_slow:       { value: "half movement, 2 turns", unit: penalty, note: "Crescent Dart (vanilla HAMSTRING), instead of the base slow" }

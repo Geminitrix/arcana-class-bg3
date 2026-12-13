@@ -113,20 +113,14 @@ function UseSpellSlot()
     & HasSpellFlag(SpellFlags.Spell)
     & (HasUseCosts('SpellSlotsGroup') | HasUseCosts('SpellSlot') | HasUseCosts('WarlockSpellSlot'))
 end
--- ===== StarchildMarkedAllyNear =====
--- Comet (ARC-0025, probe P5): an ally of the Starchild in Dusk or Nightfall stands within `distance` (1.5 m) of the
--- target, so Afterglow lasts one turn longer. In Comet's SpellSuccess, context.Source is the Starchild and
--- context.Target the enemy hit. Built like HasAllyWithinRange in the vanilla CommonConditions.khn
--- (GetAlliesWithinRange(distance, target, source): the source's allies around the target), as IsIsolatedFoe.
-function StarchildMarkedAllyNear(distance)
-    distance = distance or 1.5
-    local allies = GetAlliesWithinRange(distance, context.Target, context.Source)
-    if allies ~= nil then
-        for _, entity in ipairs(allies.Allies) do
-            if HasStatus('STARCHILD_DUSK', entity).Result or HasStatus('STARCHILD_NIGHTFALL', entity).Result then
-                return ConditionResult(true)
-            end
-        end
+-- ===== ArcanaMaxHPLessThan =====
+-- Outpouring (ARC-0025, QA L1.13): the cost is at least 1 below 10 maximum hit points, and the spell can't be cast at
+-- 1 hit point then. `entity` defaults to the caster (context.Source); entity.MaxHP as in the vanilla
+-- MissingHPGreaterThan (CommonConditions.khn).
+function ArcanaMaxHPLessThan(value, entity)
+    entity = entity or context.Source
+    if (entity.IsValid) then
+        return ConditionResult(entity.MaxHP < value)
     end
     return ConditionResult(false)
 end

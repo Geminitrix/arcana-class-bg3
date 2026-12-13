@@ -1,0 +1,393 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_Starchild_PourTarget((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0);
+NOT DB_ARCANA_Starchild_PourTarget((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0);
+DB_ARCANA_Starchild_PourCast((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "", 0, 0);
+NOT DB_ARCANA_Starchild_PourCast((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "", 0, 0);
+DB_ARCANA_Starchild_PourAnswer((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0, "");
+NOT DB_ARCANA_Starchild_PourAnswer((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0, "");
+DB_ARCANA_Starchild_PourFirst((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0);
+NOT DB_ARCANA_Starchild_PourFirst((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0);
+DB_ARCANA_Starchild_Sparking((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "", 0);
+NOT DB_ARCANA_Starchild_Sparking((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "", 0);
+PROC_ARCANA_Starchild_Outpouring_Init();
+
+KBSECTION
+// Outpouring and Comet Sunspark (ARC-0025 features 3, 4, 19b; Owner 2026-12-13). The spells keep the heal, the
+// damage and the cost; this goal does the rest, so each spell hits one target. (An AreaRadius or ExplodeRadius on the
+// spell ran its whole property list on every creature in the area: two allies healed, the 10% paid twice, the
+// Sunburn twice, the Sunspark splash on its own target and on allies -- osirislog 2026-12-13 16:19.)
+//
+// Outpouring, on one ally:
+// - the answer: a heal on an ally in Nightfall (or in Dusk while she shines as Dawnbringer) answers Nightfall,
+//   otherwise in Dusk answers Dusk; PROC_ARCANA_Starchild_Answered counts it and lifts the mark. The marks are read on
+//   CastSpell, before the heal can lift them; the rest runs on CastedSpell, after the heal.
+// - Noonday Pour: the spill heals her other allies within 3 m (doubled when it answered Nightfall) and the Sunburn
+//   burns the enemies within 2 m of the ally.
+// - her first heal of the turn (no STARCHILD_FIRST_HEAL_TECH): Tier II adds the Hymn's Starfall (the _12 status from
+//   level 12, Arcana_Passive_Aspect_Star_III); Tier III adds the other two Starfalls, the Tide (not Rising Tide) and
+//   the Eclipse spill (not Noonday Pour). Every cast then sets STARCHILD_FIRST_HEAL_TECH for the turn. Tier III's
+//   focused heal stays in the spell (a heal), behind the same gate.
+// - the spells put STARCHILD_SPILL_TECH on the ally, so the spills skip them; a 1.5 s timer takes it off.
+// Comet Sunspark: a hit puts STARCHILD_SUNSPARK_TECH on the target; the splash then burns the other enemies within 2 m
+// and a 1.5 s timer takes the status off.
+//
+// DBs: DB_ARCANA_Starchild_Pour(Spell, Hymn, N)                  constant: Outpouring's children.
+//      DB_ARCANA_Starchild_PourShape(N, Tide, Eclipse, Spill, SpillDouble) constant: the shapes at slot level N.
+//      DB_ARCANA_Starchild_Starfall(Hymn, Status, Status12)      constant.
+//      DB_ARCANA_Starchild_Spark(Spell, Splash, N)               constant: Comet Sunspark.
+//      DB_ARCANA_Starchild_PourTarget(SC, Ally, ID)              transient, from UsingSpellOnTarget to CastSpell.
+//      DB_ARCANA_Starchild_PourCast(SC, Ally, Hymn, N, ID)       transient, from CastSpell to CastedSpell.
+//      DB_ARCANA_Starchild_PourAnswer(SC, ID, Mark)              transient, the mark the cast answers.
+//      DB_ARCANA_Starchild_PourFirst(SC, ID)                     transient, the cast is her first heal of the turn.
+//      DB_ARCANA_Starchild_Sparking(SC, Splash, N)               her last Sunspark; replaced by the next.
+// Calls PROC_ARCANA_Starchild_Answered (ARCANA_Starchild_Dusk.txt).
+
+//REGION Tables
+PROC
+PROC_ARCANA_Starchild_Outpouring_Init()
+AND
+DB_ARCANA_Starchild_Pour(_A, _B, _C)
+THEN
+NOT DB_ARCANA_Starchild_Pour(_A, _B, _C);
+
+PROC
+PROC_ARCANA_Starchild_Outpouring_Init()
+AND
+DB_ARCANA_Starchild_PourShape(_A, _B, _C, _D, _E)
+THEN
+NOT DB_ARCANA_Starchild_PourShape(_A, _B, _C, _D, _E);
+
+PROC
+PROC_ARCANA_Starchild_Outpouring_Init()
+AND
+DB_ARCANA_Starchild_Starfall(_A, _B, _C)
+THEN
+NOT DB_ARCANA_Starchild_Starfall(_A, _B, _C);
+
+PROC
+PROC_ARCANA_Starchild_Outpouring_Init()
+AND
+DB_ARCANA_Starchild_Spark(_A, _B, _C)
+THEN
+NOT DB_ARCANA_Starchild_Spark(_A, _B, _C);
+
+PROC
+PROC_ARCANA_Starchild_Outpouring_Init()
+THEN
+// Outpouring's children, by Hymn and slot level
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_LodestarBalm", "STARS", 1);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_LodestarBalm_2", "STARS", 2);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_LodestarBalm_3", "STARS", 3);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_LodestarBalm_4", "STARS", 4);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_LodestarBalm_5", "STARS", 5);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_LodestarBalm_6", "STARS", 6);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_NoondayPour", "SUN", 1);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_NoondayPour_2", "SUN", 2);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_NoondayPour_3", "SUN", 3);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_NoondayPour_4", "SUN", 4);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_NoondayPour_5", "SUN", 5);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_NoondayPour_6", "SUN", 6);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_RisingTide", "MOON", 1);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_RisingTide_2", "MOON", 2);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_RisingTide_3", "MOON", 3);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_RisingTide_4", "MOON", 4);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_RisingTide_5", "MOON", 5);
+DB_ARCANA_Starchild_Pour("Target_Arcana_Created_Spell_Outpouring_RisingTide_6", "MOON", 6);
+// The shapes at slot level N: Tide, Eclipse spill, Noonday Pour's spill (plain, answered at Nightfall)
+DB_ARCANA_Starchild_PourShape(1, "STARCHILD_TIDE_1", "Projectile_Arcana_Inner_Spell_EclipseSpill_1", "Projectile_Arcana_Inner_Spell_Outpouring_Spill", "Projectile_Arcana_Inner_Spell_Outpouring_SpillDouble");
+DB_ARCANA_Starchild_PourShape(2, "STARCHILD_TIDE_2", "Projectile_Arcana_Inner_Spell_EclipseSpill_2", "Projectile_Arcana_Inner_Spell_Outpouring_Spill_2", "Projectile_Arcana_Inner_Spell_Outpouring_SpillDouble_2");
+DB_ARCANA_Starchild_PourShape(3, "STARCHILD_TIDE_3", "Projectile_Arcana_Inner_Spell_EclipseSpill_3", "Projectile_Arcana_Inner_Spell_Outpouring_Spill_3", "Projectile_Arcana_Inner_Spell_Outpouring_SpillDouble_3");
+DB_ARCANA_Starchild_PourShape(4, "STARCHILD_TIDE_4", "Projectile_Arcana_Inner_Spell_EclipseSpill_4", "Projectile_Arcana_Inner_Spell_Outpouring_Spill_4", "Projectile_Arcana_Inner_Spell_Outpouring_SpillDouble_4");
+DB_ARCANA_Starchild_PourShape(5, "STARCHILD_TIDE_5", "Projectile_Arcana_Inner_Spell_EclipseSpill_5", "Projectile_Arcana_Inner_Spell_Outpouring_Spill_5", "Projectile_Arcana_Inner_Spell_Outpouring_SpillDouble_5");
+DB_ARCANA_Starchild_PourShape(6, "STARCHILD_TIDE_6", "Projectile_Arcana_Inner_Spell_EclipseSpill_6", "Projectile_Arcana_Inner_Spell_Outpouring_Spill_6", "Projectile_Arcana_Inner_Spell_Outpouring_SpillDouble_6");
+// Starfall by Hymn: below level 12, from level 12
+DB_ARCANA_Starchild_Starfall("STARS", "STARCHILD_STARFALL_STARS", "STARCHILD_STARFALL_STARS_12");
+DB_ARCANA_Starchild_Starfall("SUN", "STARCHILD_STARFALL_SUN", "STARCHILD_STARFALL_SUN_12");
+DB_ARCANA_Starchild_Starfall("MOON", "STARCHILD_STARFALL_MOON", "STARCHILD_STARFALL_MOON_12");
+// Comet Sunspark: the splash at slot level N
+DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash", 1);
+DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_2", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_2", 2);
+DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_3", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_3", 3);
+DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_4", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_4", 4);
+DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_5", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_5", 5);
+DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_6", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_6", 6);
+
+IF
+SavegameLoaded()
+THEN
+PROC_ARCANA_Starchild_Outpouring_Init();
+//END_REGION
+
+//REGION Outpouring: the target, then the marks before the heal
+IF
+UsingSpellOnTarget((CHARACTER)_SC, _, _Spell, _, _, _)
+AND
+DB_ARCANA_Starchild_Pour(_Spell, _, _)
+AND
+DB_ARCANA_Starchild_PourTarget(_SC, _Old, _OldID)
+THEN
+NOT DB_ARCANA_Starchild_PourTarget(_SC, _Old, _OldID);
+
+IF
+UsingSpellOnTarget((CHARACTER)_SC, (CHARACTER)_Ally, _Spell, _, _, _ID)
+AND
+DB_ARCANA_Starchild_Pour(_Spell, _, _)
+THEN
+DB_ARCANA_Starchild_PourTarget(_SC, _Ally, _ID);
+
+IF
+CastSpell((CHARACTER)_SC, _Spell, _, _, _ID)
+AND
+DB_ARCANA_Starchild_Pour(_Spell, _Hymn, _N)
+AND
+DB_ARCANA_Starchild_PourTarget(_SC, _Ally, _ID)
+THEN
+NOT DB_ARCANA_Starchild_PourTarget(_SC, _Ally, _ID);
+DB_ARCANA_Starchild_PourCast(_SC, _Ally, _Hymn, _N, _ID);
+PROC_ARCANA_Starchild_PourRead(_SC, _Ally, _ID);
+
+PROC
+PROC_ARCANA_Starchild_PourRead((CHARACTER)_SC, (CHARACTER)_Ally, (INTEGER)_ID)
+AND
+HasActiveStatus(_Ally, "STARCHILD_NIGHTFALL", 1)
+THEN
+DB_ARCANA_Starchild_PourAnswer(_SC, _ID, "NIGHTFALL");
+
+PROC
+PROC_ARCANA_Starchild_PourRead((CHARACTER)_SC, (CHARACTER)_Ally, (INTEGER)_ID)
+AND
+HasActiveStatus(_Ally, "STARCHILD_DUSK", 1)
+AND
+HasActiveStatus(_SC, "STARCHILD_DAWNBRINGER", 1)
+THEN
+DB_ARCANA_Starchild_PourAnswer(_SC, _ID, "NIGHTFALL");
+
+PROC
+PROC_ARCANA_Starchild_PourRead((CHARACTER)_SC, (CHARACTER)_Ally, (INTEGER)_ID)
+AND
+HasActiveStatus(_Ally, "STARCHILD_DUSK", 1)
+AND
+HasActiveStatus(_SC, "STARCHILD_DAWNBRINGER", 0)
+THEN
+DB_ARCANA_Starchild_PourAnswer(_SC, _ID, "DUSK");
+
+PROC
+PROC_ARCANA_Starchild_PourRead((CHARACTER)_SC, (CHARACTER)_Ally, (INTEGER)_ID)
+AND
+HasActiveStatus(_SC, "STARCHILD_FIRST_HEAL_TECH", 0)
+THEN
+DB_ARCANA_Starchild_PourFirst(_SC, _ID);
+//END_REGION
+
+//REGION Outpouring: after the heal
+IF
+CastedSpell((CHARACTER)_SC, _, _, _, _ID)
+AND
+DB_ARCANA_Starchild_PourCast(_SC, _Ally, _Hymn, _N, _ID)
+THEN
+NOT DB_ARCANA_Starchild_PourCast(_SC, _Ally, _Hymn, _N, _ID);
+PROC_ARCANA_Starchild_Poured(_SC, _Ally, _Hymn, _N, _ID);
+PROC_ARCANA_Starchild_PourClear(_SC, _ID);
+RealtimeObjectTimerCancel(_Ally, "ARCANA_Starchild_Spill");
+RealtimeObjectTimerLaunch(_Ally, "ARCANA_Starchild_Spill", 1500);
+
+// The answer (the spill never answers)
+PROC
+PROC_ARCANA_Starchild_Poured((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N, (INTEGER)_ID)
+AND
+DB_ARCANA_Starchild_PourAnswer(_SC, _ID, _Mark)
+THEN
+PROC_ARCANA_Starchild_Answered(_SC, _Ally, _Mark);
+
+// Noonday Pour: the spill on her other allies, then the Sunburn on the enemies beside the ally
+PROC
+PROC_ARCANA_Starchild_Poured((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N, (INTEGER)_ID)
+AND
+_Hymn == "SUN"
+AND
+NOT DB_ARCANA_Starchild_PourAnswer(_SC, _ID, "NIGHTFALL")
+AND
+DB_ARCANA_Starchild_PourShape(_N, _, _, _Spill, _)
+THEN
+CreateExplosion(_Ally, _Spill, _N, _SC);
+
+PROC
+PROC_ARCANA_Starchild_Poured((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N, (INTEGER)_ID)
+AND
+_Hymn == "SUN"
+AND
+DB_ARCANA_Starchild_PourAnswer(_SC, _ID, "NIGHTFALL")
+AND
+DB_ARCANA_Starchild_PourShape(_N, _, _, _, _Double)
+THEN
+CreateExplosion(_Ally, _Double, _N, _SC);
+
+PROC
+PROC_ARCANA_Starchild_Poured((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N, (INTEGER)_ID)
+AND
+_Hymn == "SUN"
+THEN
+CreateExplosion(_Ally, "Projectile_Arcana_Inner_Spell_Outpouring_Sunburn", _N, _SC);
+
+// Tier II: the Hymn's Starfall (the level 12 one from level 12)
+PROC
+PROC_ARCANA_Starchild_Poured((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N, (INTEGER)_ID)
+AND
+DB_ARCANA_Starchild_PourFirst(_SC, _ID)
+AND
+QRY_ARCANA_Starchild_TierII(_SC)
+AND
+HasPassive(_SC, "Arcana_Passive_Aspect_Star_III", 0)
+AND
+DB_ARCANA_Starchild_Starfall(_Hymn, _Starfall, _)
+THEN
+ApplyStatus(_Ally, _Starfall, 12.0, 1, _SC);
+
+PROC
+PROC_ARCANA_Starchild_Poured((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N, (INTEGER)_ID)
+AND
+DB_ARCANA_Starchild_PourFirst(_SC, _ID)
+AND
+QRY_ARCANA_Starchild_TierII(_SC)
+AND
+HasPassive(_SC, "Arcana_Passive_Aspect_Star_III", 1)
+AND
+DB_ARCANA_Starchild_Starfall(_Hymn, _, _Starfall)
+THEN
+ApplyStatus(_Ally, _Starfall, 12.0, 1, _SC);
+
+// Tier III (Eclipse): the other two Starfalls, the Tide and the Eclipse spill
+PROC
+PROC_ARCANA_Starchild_Poured((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N, (INTEGER)_ID)
+AND
+DB_ARCANA_Starchild_PourFirst(_SC, _ID)
+AND
+HasActiveStatus(_SC, "ASPECT_AWAKENED_STAR_III", 1)
+AND
+DB_ARCANA_Starchild_Starfall(_Other, _, _Starfall)
+AND
+_Other != _Hymn
+THEN
+ApplyStatus(_Ally, _Starfall, 12.0, 1, _SC);
+
+PROC
+PROC_ARCANA_Starchild_Poured((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N, (INTEGER)_ID)
+AND
+DB_ARCANA_Starchild_PourFirst(_SC, _ID)
+AND
+HasActiveStatus(_SC, "ASPECT_AWAKENED_STAR_III", 1)
+AND
+_Hymn != "MOON"
+AND
+DB_ARCANA_Starchild_PourShape(_N, _Tide, _, _, _)
+THEN
+ApplyStatus(_Ally, _Tide, 12.0, 1, _SC);
+
+PROC
+PROC_ARCANA_Starchild_Poured((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N, (INTEGER)_ID)
+AND
+DB_ARCANA_Starchild_PourFirst(_SC, _ID)
+AND
+HasActiveStatus(_SC, "ASPECT_AWAKENED_STAR_III", 1)
+AND
+_Hymn != "SUN"
+AND
+DB_ARCANA_Starchild_PourShape(_N, _, _Eclipse, _, _)
+THEN
+CreateExplosion(_Ally, _Eclipse, _N, _SC);
+
+// Her first heal of the turn is spent
+PROC
+PROC_ARCANA_Starchild_Poured((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N, (INTEGER)_ID)
+THEN
+ApplyStatus(_SC, "STARCHILD_FIRST_HEAL_TECH", 6.0, 1, _SC);
+
+QRY
+QRY_ARCANA_Starchild_TierII((CHARACTER)_SC)
+AND
+HasActiveStatus(_SC, "ASPECT_AWAKENED_STAR_II", 1)
+THEN
+DB_NOOP(1);
+
+QRY
+QRY_ARCANA_Starchild_TierII((CHARACTER)_SC)
+AND
+HasActiveStatus(_SC, "ASPECT_AWAKENED_STAR_III", 1)
+THEN
+DB_NOOP(1);
+
+PROC
+PROC_ARCANA_Starchild_PourClear((CHARACTER)_SC, (INTEGER)_ID)
+AND
+DB_ARCANA_Starchild_PourAnswer(_SC, _ID, _Mark)
+THEN
+NOT DB_ARCANA_Starchild_PourAnswer(_SC, _ID, _Mark);
+
+PROC
+PROC_ARCANA_Starchild_PourClear((CHARACTER)_SC, (INTEGER)_ID)
+AND
+DB_ARCANA_Starchild_PourFirst(_SC, _ID)
+THEN
+NOT DB_ARCANA_Starchild_PourFirst(_SC, _ID);
+
+// A cast that fails leaves nothing behind
+IF
+CastSpellFailed((CHARACTER)_SC, _, _, _, _ID)
+AND
+DB_ARCANA_Starchild_PourTarget(_SC, _Ally, _ID)
+THEN
+NOT DB_ARCANA_Starchild_PourTarget(_SC, _Ally, _ID);
+
+IF
+CastSpellFailed((CHARACTER)_SC, _, _, _, _ID)
+AND
+DB_ARCANA_Starchild_PourCast(_SC, _Ally, _Hymn, _N, _ID)
+THEN
+NOT DB_ARCANA_Starchild_PourCast(_SC, _Ally, _Hymn, _N, _ID);
+PROC_ARCANA_Starchild_PourClear(_SC, _ID);
+
+IF
+ObjectTimerFinished((CHARACTER)_Ally, "ARCANA_Starchild_Spill")
+THEN
+RemoveStatus(_Ally, "STARCHILD_SPILL_TECH", _Ally);
+//END_REGION
+
+//REGION Comet Sunspark: the splash around the target hit
+IF
+CastSpell((CHARACTER)_SC, _Spell, _, _, _)
+AND
+DB_ARCANA_Starchild_Spark(_Spell, _Splash, _N)
+THEN
+PROC_ARCANA_Starchild_SparkSet(_SC, _Splash, _N);
+
+PROC
+PROC_ARCANA_Starchild_SparkSet((CHARACTER)_SC, (STRING)_Splash, (INTEGER)_N)
+AND
+DB_ARCANA_Starchild_Sparking(_SC, _OldSplash, _OldN)
+THEN
+NOT DB_ARCANA_Starchild_Sparking(_SC, _OldSplash, _OldN);
+
+PROC
+PROC_ARCANA_Starchild_SparkSet((CHARACTER)_SC, (STRING)_Splash, (INTEGER)_N)
+THEN
+DB_ARCANA_Starchild_Sparking(_SC, _Splash, _N);
+
+IF
+StatusApplied((CHARACTER)_Target, "STARCHILD_SUNSPARK_TECH", (CHARACTER)_SC, _)
+AND
+DB_ARCANA_Starchild_Sparking(_SC, _Splash, _N)
+THEN
+CreateExplosion(_Target, _Splash, _N, _SC);
+RealtimeObjectTimerCancel(_Target, "ARCANA_Starchild_Sunspark");
+RealtimeObjectTimerLaunch(_Target, "ARCANA_Starchild_Sunspark", 1500);
+
+IF
+ObjectTimerFinished((CHARACTER)_Target, "ARCANA_Starchild_Sunspark")
+THEN
+RemoveStatus(_Target, "STARCHILD_SUNSPARK_TECH", _Target);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

@@ -341,7 +341,6 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="e4769a3b-19c3-d3aa-9e0b-b1a17252bd6b" />
         <field name="Name" type="NameTableFieldDefinition" value="WANDERLUST_HIT_TECH" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hbde3b28fgfb7fg967cgfb95g98b5d38881cf" version="1" />
         <field name="StackId" type="StringTableFieldDefinition" value="WANDERLUST_HIT_TECH" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
@@ -2046,6 +2045,15 @@
         <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Negative" enumeration_type_name="ManagedStatusEffectType" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d53d7249-7d09-b40e-bf1d-541a9a4ecaad" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_SUNSPARK_TECH" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Damage" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_SUNSPARK_TECH" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0ad2c4dd-f4a7-4b44-ae18-7dde502971e3" />
@@ -3282,7 +3290,6 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="5c87c361-a78b-9b31-6335-24a1f354ebf2" />
         <field name="Name" type="NameTableFieldDefinition" value="PALERIDER_DREAD_AURA" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hbde3b28fgfb7fg967cgfb95g98b5d38881cf" version="1" />
         <field name="StackId" type="StringTableFieldDefinition" value="PALERIDER_DREAD_AURA" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
         <field name="AuraRadius" type="IntegerTableFieldDefinition" value="3" />
@@ -3360,7 +3367,6 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="11c382b2-7500-a5d6-5300-0260bc18c20d" />
         <field name="Name" type="NameTableFieldDefinition" value="HARVEST_SPENT" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hbde3b28fgfb7fg967cgfb95g98b5d38881cf" version="1" />
         <field name="StackId" type="StringTableFieldDefinition" value="HARVEST_SPENT" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
@@ -3435,7 +3441,6 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0a255baf-0037-fcb2-5589-030e03175c79" />
         <field name="Name" type="NameTableFieldDefinition" value="FINAL_TOLL_TECH" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hbde3b28fgfb7fg967cgfb95g98b5d38881cf" version="1" />
         <field name="StackId" type="StringTableFieldDefinition" value="FINAL_TOLL_TECH" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />

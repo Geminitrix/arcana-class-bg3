@@ -374,3 +374,25 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   design). Backup `ARC-0025_2026-12-13_dusk_fix2`; check_osiris 45 goals 0 errors / 0 warnings; validate 0 errors.
   Outside ARC-0025, left for its own ticket: `ARCANA_Heartsong_Overload` reads `DB_Players` the same way. Story
   compile: Owner (OR-15); L1.6 and L1.22 to replay.
+- 2026-12-13 — **QA notes fixed (Owner, `[fechado] ARC-0025`; "Mover para o Story", "Tirar o nome")**. Bugs (OR-11)
+  from the Owner's QA notes and results: (1) Lodestar Balm, Rising Tide and Noonday Pour healed two allies and took
+  10% twice; (2) Noonday Pour burned an enemy twice; (3) Comet Sunspark hit 3 times (target twice, allies too);
+  (4) L1.13: below 10 maximum HP the cost was 0 and 1 HP did not lock the spell; (5) L1.16: Afterglow's extra turn near
+  a marked ally never fired, so the Owner cut it; (6) the Toolkit warned about Gale Deflection's handle. Causes
+  (osirislog 16:19): an `AreaRadius` / `ExplodeRadius` on a spell runs its whole property list on every creature in
+  the area (Noonday Pour, Sunspark); Lodestar Balm / Rising Tide reached a second ally in 12 of 21 casts, the Eclipse
+  `CreateExplosion` in their list the suspect; (6) four hidden statuses of other subclasses (`WANDERLUST_HIT_TECH`,
+  `PALERIDER_DREAD_AURA`, `HARVEST_SPENT`, `FINAL_TOLL_TECH`) carried Gale Deflection's name at version 1 (found under
+  ARC-0025; their DisplayName removed, Public + Editor). Built: new goal `ARCANA_Starchild_Outpouring` (the answer, the
+  Tier II / III riders, Noonday Pour's spill and Sunburn, the Eclipse spill, the first-heal gate, Sunspark's splash);
+  the 18 Outpouring children keep only cost, heal and the spill status (one target, no `AreaRadius`); Sunspark single
+  target + `STARCHILD_SUNSPARK_TECH`; 18 new projectiles (`…_Outpouring_Spill_N`, `_SpillDouble_N`,
+  `…_Comet_SunsparkSplash_N`); `ArcanaMaxHPLessThan` replaces `StarchildMarkedAllyNear` in `ArcanaHelpers.khn`;
+  Afterglow 2 turns on all 18 Comets. `_wip/Starchild/arc0025/202_mk_outpouring_story.pl` →
+  `202_outpouring_story.patch` (stats_add, `.txt` + `.stats`). Backup `ARC-0025_2026-12-13_outpouring_story`.
+  check_osiris 46 goals 0 errors / 0 warnings; validate 0 errors (the 6 old warnings); check_enums, check_cards,
+  check_castable (18) OK; no line over 4096; the XML parses; sync_data run. QA: L1.13 and L1.16 rewritten (to replay),
+  new L1.23–L1.25; L1.17 expected updated. DESIGN, SPEC §3 / §4 / goals, SPL_Comet / SPL_Outpouring and the master data
+  updated. Story compile and Toolkit reload: Owner (OR-15). Left as is: Hesperus, Cleansing Rain and Rekindle still
+  carry their Eclipse `CreateExplosion` in Stats (same suspect, Tier III only, not reported yet); the Owner's test-only
+  edit of Sing a Hymn's cooldown is untouched.

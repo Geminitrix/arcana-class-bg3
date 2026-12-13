@@ -73,118 +73,139 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Steps:** In a fight, let an ally drop from above 50% to below 50% HP. Once with a hit that leaves them at exactly 50% (fixed 2026-12-13: exactly half counts).
 - **Expected:** *Dusk* appears on the ally the moment they cross; no mark while they stay above half.
 - **Fails if:** no mark, or a mark above half.
-- **Result:** FAIL — Não funcionou, não apareceu nenhuma marca no aliado.
+- **Result:** pass
 
 ### L1.7 · Rising above half clears Dusk, and a new fall gives it again
 - **Rule:** SC10; SPEC §2
 - **Steps:** Heal the marked ally above 50% with a potion; let them fall below 50% again.
 - **Expected:** the potion clears the mark (and answers nothing); the second fall gives *Dusk* again.
 - **Fails if:** the mark stays above half, or the second fall gives none.
-- **Result:** —
+- **Result:** pass
 
 ### L1.8 · Before level 4, an ally below a quarter still carries Dusk
 - **Rule:** SC37, SC39 (D1); SPEC §2
 - **Steps:** Let an ally drop below 25% HP.
 - **Expected:** they carry *Dusk*, never *Nightfall*.
 - **Fails if:** *Nightfall* appears before level 4.
-- **Result:** —
+- **Result:** pass
 
 ### L1.9 · A Downed ally carries no mark
 - **Rule:** SC11; SPEC §2
 - **Steps:** Let a marked ally be Downed; raise them with Help or a potion.
 - **Expected:** the mark goes when they are Downed; raised, they carry none.
 - **Fails if:** a Downed ally keeps a mark, or one appears on raising.
-- **Result:** —
+- **Result:** pass
 
 ### L1.10 · Another healer's heal never answers a mark
 - **Rule:** DESIGN §4.6; SPEC §2
 - **Steps:** An ally in *Dusk* drinks a potion that leaves them still below half.
 - **Expected:** *Dusk* stays; the Awakening countdown (from level 3) doesn't move.
 - **Fails if:** the potion consumes the mark.
-- **Result:** —
+- **Result:** pass
 
 ### L1.11 · Outpouring on Dusk heals more and consumes the mark
 - **Rule:** SC8, SC33; SPEC §2 and §4 (P4)
 - **Steps:** With Hymn of the Stars, cast Lodestar Balm on an unmarked ally, later on an ally in *Dusk*.
 - **Expected:** unmarked: 1d10 + her modifier; on Dusk: 1d10 + modifier + 1d4, and *Dusk* is gone.
 - **Fails if:** no bonus on Dusk, the bonus on an unmarked ally, or the mark stays.
-- **Result:** —
+- **Result:** pass
 
 ### L1.12 · Outpouring costs 10% of her maximum HP
 - **Rule:** SC33; SPEC §4 (P6)
 - **Steps:** Without Afterglow, cast Outpouring; read her HP before and after.
 - **Expected:** she loses 10% of her maximum HP (rounded as the game shows).
 - **Fails if:** no cost, or another amount. *Plan B (a fixed amount per level) is a pass if the Owner accepts it.*
-- **Result:** —
+- **Result:** pass
 
-### L1.13 · Outpouring can't be cast at 11% HP or less
-- **Rule:** SC33; SPEC §4
-- **Steps:** Bring her to 11% HP or below; open Outpouring.
-- **Expected:** greyed out.
-- **Fails if:** castable.
-- **Result:** —
+### L1.13 · Outpouring can't be cast at 11% HP or less, and costs at least 1
+- **Rule:** SC33; SPEC §4 (Owner 2026-12-13: below 10 maximum HP the cost is at least 1 and 1 HP locks it)
+- **Steps:** Bring her to 11% HP or below; open Outpouring. Then, with a maximum HP below 10 (level 1, e.g. 7): cast Outpouring without Afterglow at full HP; bring her to 1 HP and open it again.
+- **Expected:** at 11% or below: greyed out. Below 10 maximum HP: the cast costs 1 HP, and at 1 HP Outpouring is greyed out. The tooltip says "at least 1" and "or at 1 hit point".
+- **Fails if:** castable at 11% or below, a cost of 0, or castable at 1 HP.
+- **Result:** FAIL — Como o personagem no começo do jogo geralmente começa com a vida baixa, por exemplo nos testes começando com 7 de HP, 10% de 7 é menor que 1, então o Outpouring está dando 0 de dano, tem que fazer com que se o HP total for menor que 10, dar pelo menos 1 de dano como sacrificio. Além disso, como o HP é menor que 10, por exemplo o 7, os 11% não está sendo validado nem com 1 de HP, então tem que fazer com que quando tiver menos de 10 de HP Total, a habilidade não pode ser usada com 1 de HP. Isso vale apenas para casos específicos em que o HP maximo do personagem é menor que 10.
 
 ### L1.14 · Comet hits, slows and gives Afterglow
 - **Rule:** SC35; SPEC §3
 - **Steps:** Cast Comet (any child) on an enemy and hit.
 - **Expected:** 1d8 Radiant (+ the child's part); the target's movement is reduced by 30% for 1 turn; she gains *Afterglow* for 2 turns and regains her modifier in HP at the end of each turn.
 - **Fails if:** any part is missing.
-- **Result:** —
+- **Result:** pass
 
 ### L1.15 · Outpouring is free of HP while Afterglow lasts
 - **Rule:** SC33; SPEC §3–§4 (Owner 2026-12-09: free while it lasts, not only the next)
 - **Steps:** With *Afterglow*, cast Outpouring; next turn, still in *Afterglow*, cast it again.
 - **Expected:** she loses no HP either time, and *Afterglow* stays (it still heals her at the end of the turn).
 - **Fails if:** the 10% is paid, or *Afterglow* is removed by the cast.
-- **Result:** —
+- **Result:** pass
 
-### L1.16 · Afterglow lasts a turn longer when the target stood next to a marked ally
-- **Rule:** SC35; SPEC §3 (P5)
-- **Steps:** Hit an enemy standing next to an ally in *Dusk* with Comet.
-- **Expected:** *Afterglow* for 3 turns. Again with the ally in *Nightfall*: 3 turns. With the marked ally more than 1.5 m from the target: 2 turns.
-- **Fails if:** 2 turns next to the marked ally, or 3 turns with no marked ally near. *Built as plan A (`StarchildMarkedAllyNear()`, 1.5 m, 2026-12-09); if it never fires, plan B (no extra turn) is the fallback the Owner decides on.*
-- **Result:** —
+### L1.16 · Afterglow always lasts 2 turns
+- **Rule:** SC35; SPEC §3 (Owner 2026-12-13: the extra turn near a marked ally is cut)
+- **Steps:** Hit an enemy with each Comet; once with the target next to an ally in *Dusk*, once with no marked ally near.
+- **Expected:** *Afterglow* for 2 turns every time.
+- **Fails if:** 3 turns, or no Afterglow on a hit.
+- **Result:** FAIL — Não funcionou, e na verdade pode tirar essa funcionalidade.
 
 ### L1.17 · The three Comets
 - **Rule:** SC35; SPEC §3
 - **Steps:** One day each Hymn: Shooting Star, Sunspark (enemies within 2 m of the target), Crescent Dart.
-- **Expected:** Shooting Star 2d8; Sunspark 1d4 Radiant to each enemy within 2 m; Crescent Dart halves the target's movement for 2 turns.
+- **Expected:** Shooting Star 2d8; Sunspark 1d8 on the target and 1d4 Radiant to each other enemy within 2 m (L1.25); Crescent Dart halves the target's movement for 2 turns.
 - **Fails if:** a child does another child's effect, or nothing.
-- **Result:** —
+- **Result:** pass
 
 ### L1.18 · Noonday Pour spills on allies and burns enemies, and the spill answers no mark
 - **Rule:** SC6, SC33, SC42; SPEC §4
 - **Steps:** Hymn of the Sun; an ally in *Dusk* within 3 m of the target, an enemy next to the target; cast Noonday Pour.
 - **Expected:** target 1d6 + modifier; the nearby ally 1d4 and keeps *Dusk*; the enemy next to the target takes 1d4 Fire. The target is not healed a second time by the spill; she is not in the spill; an enemy 2–3 m from the target takes no fire (the burn is 2 m). From character level 7 the fire is 2d4.
 - **Fails if:** the spill answers the mark, misses the ally, heals the target twice, or no fire. *Built with `STARCHILD_SPILL_TECH` and `Projectile_Arcana_Inner_Spell_Outpouring_Sunburn` (Owner 2026-12-09).*
-- **Result:** —
+- **Result:** pass
 
 ### L1.19 · Rising Tide heals now and over two turns, and chills attackers
 - **Rule:** SC6, SC33; SPEC §4
 - **Steps:** Hymn of the Moon; cast Rising Tide on an ally; let an enemy attack them.
 - **Expected:** 1d4 + modifier now, 1d4 at the start of each of the next 2 turns; the attacker loses 3 m of movement for 1 turn; the pulses never answer a mark. The attacker shows *Ray of Frost* (vanilla) and has 3 m less on its next turn.
 - **Fails if:** no tide, a pulse consumes a mark, or the attacker isn't slowed on its next turn. *If the slow ends before the attacker's next turn, plan B: apply it for 2 turns.*
-- **Result:** —
+- **Result:** pass
 
 ### L1.20 · She carries no mark herself before level 8
 - **Rule:** SC12; SPEC §2
 - **Steps:** Let the Starchild drop below half.
 - **Expected:** no *Dusk* on her.
 - **Fails if:** she gets a mark.
-- **Result:** —
+- **Result:** pass
 
 ### L1.21 · Nothing of the 3.1 kit is left
 - **Rule:** SC46, OR-62; SPEC §0
 - **Steps:** Open her spellbook, passives and the level-up screens 1–12 (`dump_progression.pl` for the levels not played).
 - **Expected:** no Starcall, Astral Infusion, Rejuvenation, Lunar Wisp, Lunar Aegis, Solar Purge, Stellar Anchor, Equinox, Star Radiance, Wish, Final Spark, Lucent Singularity, Moon Gravity, Starbreath, Stellar Grace, Astral Fortitude, Moonlit / Sunlit.
 - **Fails if:** any of them appears.
-- **Result:** —
+- **Result:** pass
 
 ### L1.22 · Marks out of combat, and a mark outlives the fight
 - **Rule:** SC8, SC10; SPEC §2 (Owner 2026-12-13)
 - **Steps:** Out of combat, let an ally lose HP to below half (a fall, a trap, a hostile surface). Then mark an ally in a fight and end the fight with them still below half. Then heal one of them above half out of combat.
 - **Expected:** *Dusk* appears out of combat on the downward crossing; the in-combat mark stays after the fight ends; healing above half lifts it, from any source; a long rest (back to full HP) leaves no mark. An ally far from her in the party is marked too.
 - **Fails if:** no mark out of combat, the mark vanishes when the fight ends, or a mark survives a rise above half.
+- **Result:** pass
+
+### L1.23 · Every Outpouring heals one ally and costs once
+- **Rule:** SC33; SPEC §4 (QA notes 2026-12-13: two allies healed, 10% taken twice)
+- **Steps:** Two allies side by side, both hurt. Without Afterglow, cast each Outpouring (one Hymn a day: Lodestar Balm, Noonday Pour, Rising Tide) on one of them, five times each; read the combat log.
+- **Expected:** each cast heals the chosen ally once (Noonday Pour also spills on the other, L1.18); her HP drops by 10% once per cast; Rising Tide's tide is only on the chosen ally.
+- **Fails if:** the other ally gets the main heal or the tide, or the cost is paid twice.
+- **Result:** —
+
+### L1.24 · Noonday Pour burns each enemy once
+- **Rule:** SC6, SC42; SPEC §4 (QA notes 2026-12-13: the fire hit twice)
+- **Steps:** Hymn of the Sun; two allies within 3 m of each other and an enemy next to the target; cast Noonday Pour on one ally.
+- **Expected:** the enemy takes 1d4 Fire once (2d4 from level 7); the other ally gets the spill once.
+- **Fails if:** two fire hits on the same enemy, or two spills on the same ally.
+- **Result:** —
+
+### L1.25 · Sunspark: 1d8 on the target, sparks only on the enemies beside it
+- **Rule:** SC35; SPEC §3 (Owner 2026-12-13: never the target again, never allies)
+- **Steps:** Hymn of the Sun; an enemy with another enemy and an ally within 2 m of it; hit it with Sunspark. Then miss once.
+- **Expected:** the target takes 1d8 Radiant once and is slowed; the other enemy takes 1d4 Radiant; the ally takes nothing. A miss gives no sparks.
+- **Fails if:** the target is hit two or three times, the ally takes damage, or the enemy beside gets nothing.
 - **Result:** —
 
 ## Level 2 — Lantern, Hesperus
