@@ -76,7 +76,7 @@ answer bonus, from `25`.
 | D24 | **Flare** | Call down stellar fire on the area, damaging enemies and possibly setting them Burning. Allies in the area in Dusk or Nightfall are answered. |
 | D25 | Supernova · Solar Flare · Moonburn | Supernova: the target at the centre takes more damage. · Solar Flare: the area is larger. · Moonburn: Burning lasts longer, and the burnt are slowed. |
 | D26 | **Dawnbringer** | Bring the dawn early. For 3 turns, your heals answer Dusk as if it were Nightfall. |
-| D27 | Daystar · Sunrise · Moonset | Daystar: the Dawn heals more. · Sunrise: the Sun's light spills farther. · Moonset: the dawn lasts longer. |
+| D27 | Daystar · Sunrise · Moonset | Daystar: the Dawn heals more. · Sunrise: the Sun's spill heals more (Owner 2026-12-13). · Moonset: the dawn lasts longer. |
 | D28 | **Lantern** | Become the light until your next Long Rest. You and allies nearby gain a bonus to two skills outside combat. |
 | D29 | Wayfinder · Noonlight · Moonshadow | Wayfinder: a steady light; Perception and Investigation. · Noonlight: the brightest light; Insight and Persuasion. · Moonshadow: a dim, small light; Deception and Sleight of Hand. |
 

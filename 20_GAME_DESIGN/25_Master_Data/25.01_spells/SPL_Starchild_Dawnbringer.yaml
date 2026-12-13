@@ -1,21 +1,15 @@
 id: SPL_Starchild_Dawnbringer
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R3 sizes approved (SC35)"
+reviewed: "2026-12-13 ARC-0025 — built (feature 18): values moved from pending_build to the game; R3 sizes (SC35); Owner 2026-12-13: a Dusk answered by a Dawn counts 2, Daystar +N x 1d4, Sunrise the Sun's spill heals +N x 1d4 (not wider), new ids STARCHILD_DAWNBRINGER_DAYSTAR, _SUNRISE"
 kind: spell
 subclass: Starchild
-ticket: ARC-0023
-design: "21.04/Starchild/DESIGN.md §5"
+ticket: ARC-0025
+design: "21.04/Starchild/DESIGN.md §6.2"
 balance_report: "22.05/Starchild.md"
-game_ids: [Shout_Arcana_Drawn_Spell_StellarGrace]
+game_ids: [Shout_Arcana_Created_Spell_Dawnbringer_Daystar, Shout_Arcana_Created_Spell_Dawnbringer_Sunrise, Shout_Arcana_Created_Spell_Dawnbringer_Moonset]
 values:
-  radius:  { value: 18, unit: metres }
-  effects: { value: "healing on allies maximised; Advantage on Wisdom and death saves", note: "Concentration, long-rest cooldown, Unique (Stellar Grace today)" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  name_next:       { value: "Dawnbringer (Daystar · Sunrise · Moonset)", note: "SC25, SC32; capstone at level 11, Action, no Concentration (SC40, SC44)" }
-  duration:        { value: "3 (no Concentration)", unit: turns, note: "a heal on Dusk answers as Nightfall" }
-  stars_dawn_next: { value: "+1d4 per slot level", unit: healing, note: "Daystar" }
-  sun_spill_next:  { value: "6", unit: metres, note: "Sunrise" }
-  moon_turns:      { value: "4", unit: turns, note: "Moonset" }
-  retires:         { value: "radius, effects" }
+  name:       { value: "Dawnbringer (Daystar · Sunrise · Moonset)", note: "SC25, SC32; capstone at level 11, slot 6, Action, long-rest cooldown (OncePerRest), Unique, no Concentration (SC40, SC44); container Target_Arcana_Drawn_Gen_Dawnbringer" }
+  duration:   { value: 3, unit: turns, note: "STARCHILD_DAWNBRINGER: her heals on an ally in Dusk answer as Nightfall (Dawn), counted 2" }
+  stars_dawn: { value: "+1d4 per slot level", unit: healing, note: "Daystar: STARCHILD_DAWNBRINGER_DAYSTAR; Hesperus 4d4" }
+  sun_spill:  { value: "+1d4 per slot level", unit: healing, note: "Sunrise: STARCHILD_DAWNBRINGER_SUNRISE; Noonday Pour, Sunshower, Last Ray (Hesperus 4d4)" }
+  moon_turns: { value: 4, unit: turns, note: "Moonset" }
+  upcast:     { value: none, note: "a level-6 card: no variants" }

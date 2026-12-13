@@ -1856,6 +1856,38 @@
         <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_LONG_TWILIGHT_BLUE" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="aa04cc63-8325-0f1e-3faa-bdedd8367ea1" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_DAWNBRINGER" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h72149ecag553fg0d8fgc270gff5c7eb6b458" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hbe8b63b0ga907g5bf6g54d7g7fbd42c3a2b8" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Daylight" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_DAWNBRINGER" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="e9dc4d69-4fcb-7a42-6d66-5feca86593c3" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_DAWNBRINGER_DAYSTAR" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="aa04cc63-8325-0f1e-3faa-bdedd8367ea1" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h34352208g67fag7c61g1771g2ffe5c76e04b" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he9ed9f62g0e48g8be3g0469g38837792f09d" version="1" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_DAWNBRINGER_DAYSTAR" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b3396a75-145a-51d6-51c0-2b017b335ad0" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_DAWNBRINGER_SUNRISE" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="aa04cc63-8325-0f1e-3faa-bdedd8367ea1" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hb21d001ag19f0gd9edge57cg0e24391f18b0" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4d621204ge88dgb4eeg2882g2ce6cd7f365a" version="1" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_DAWNBRINGER_SUNRISE" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0ad2c4dd-f4a7-4b44-ae18-7dde502971e3" />

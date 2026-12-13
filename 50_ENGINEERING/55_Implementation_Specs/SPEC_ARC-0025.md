@@ -96,6 +96,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | Elpis' Jar (§12), Owner 2026-12-11 | `STARCHILD_TIDE_HARVEST` | Harvest Moon's 1d6 tide (the tides pulse N×1d4) |
 | Tether, Stillness (§14, §15), Owner 2026-12-11 | `STARCHILD_UNDERTOW`; `STARCHILD_STILLNESS_FIXED`, `STARCHILD_STILLNESS_AURA_FIXED`, `STARCHILD_STILLNESS_AURA_WIDE` | Undertow's slow (vanilla HAMSTRING ends on a heal and counts as Restrained); Fixed Stars' harder save and High Noon's 9 m zone need their own aura and status |
 | Flare (§17), Owner 2026-12-11 | `Projectile_Arcana_Inner_Spell_FlareCore` | Supernova's +3d6 on the centre creature only, with its own save (the approved per-child explosions and the generator change proved unnecessary with Flame Strike's form) |
+| Dawnbringer (§18), Owner 2026-12-13 | `STARCHILD_DAWNBRINGER_DAYSTAR`, `STARCHILD_DAWNBRINGER_SUNRISE` | Daystar's and Sunrise's bonuses read their own status on her |
 
 ## Implementation order — feature by feature
 
@@ -119,7 +120,7 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 15 | Card · *Stillness* — **done 2026-12-11** | 9 | 4 + 4 variants + 5 statuses | Stats |
 | 16 | Card · *Long Twilight* — **done 2026-12-11** | 10 | 4 + 4 variants + 2 statuses | Stats |
 | 17 | Card · *Flare* — **done 2026-12-11** | 10 | 4 + 4 variants + 1 inner explosion | Stats |
-| 18 | Card · *Dawnbringer* (capstone) | 11 | 4 + 1 status | Stats |
+| 18 | Card · *Dawnbringer* (capstone) — **done 2026-12-13** | 11 | 4 + 3 statuses + 15 heals edited | Stats |
 | 19 | The Awakening — 17 · The Star: *First Star* (*Undying Hope*, *The Great Star*), *Starfall*, *Eclipse* | 3 · 7 · 12 | ~22 + 2 goals | Stats + Osiris |
 | 20 | Lists, progression, level map | — | — | LSX |
 | 21 | PC edition: `CardDB.lua`, `ARCANA_CardFamilies` | — | — | Lua + Osiris |
@@ -361,6 +362,8 @@ under `IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.So
 `Target_Arcana_Drawn_Gen_Dawnbringer` → `Shout_…_Daystar`, `_Sunrise`, `_Moonset`; `STARCHILD_DAWNBRINGER` — the heal
 children's Dawn branch reads `IF(HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and
 HasStatus('STARCHILD_DAWNBRINGER',context.Source)))`.
+
+**Built 2026-12-13** (`_wip/Starchild/arc0025/180_dawnbringer.patch`, written by `180_mk_dawnbringer.pl` from the live entries; a level-6 card, no variants). As built: a `Target` container on herself with `Shout` children (Elpis' Jar's form, P1), action + slot 6, `OncePerRest`, Daylight's presentation; each child puts `STARCHILD_DAWNBRINGER` on her, 3 turns (Moonset 4). The 15 answering heals (Outpouring 3, Hesperus 3, Cleansing Rain 3, Elpis' Jar 3, Flare 3) read the target's mark as Dawn = `(HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))` and Dusk = `(HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))` in every functor but the `RemoveStatus` of a mark: the Dawn heal, the Hymn's peak and `ANSWERED_NIGHTFALL_TECH` (**Owner 2026-12-13: counted 2**); Light in the Dark stays off a Dawn. **Owner 2026-12-13:** Daystar `STARCHILD_DAWNBRINGER_DAYSTAR`: the Dawn +N×1d4 (N = the heal's slot level, scaled by the variants; Hesperus 4d4, its level-9+ heal); Sunrise `STARCHILD_DAWNBRINGER_SUNRISE`: the Sun's spill heals +N×1d4 (Noonday Pour, Sunshower, Last Ray), not a wider spill (the radius is the spell's `AreaRadius`; D27 changed). Status texts are drafts.
 
 ### 19 · The Awakening — 17 · The Star
 

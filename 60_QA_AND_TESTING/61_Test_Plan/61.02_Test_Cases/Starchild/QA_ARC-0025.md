@@ -566,7 +566,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L11.1 · Dawnbringer: the same turn, Outpouring on Dusk is a Dawn
 - **Rule:** SC40, SC44 (D6); SPEC §18
 - **Steps:** Cast Dawnbringer (action); Outpouring (bonus action) on an ally in *Dusk*.
-- **Expected:** the Dawn bonus (6d8 at slot 6); the mark consumed; record what the countdown counts (1 or 2) for the Owner.
+- **Expected:** the Dawn bonus (6d8 at slot 6); the mark consumed; the countdown counts 2 (Owner 2026-12-13). The Hymn's peak comes too (Noonday Pour's Dawn spill, Rising Tide's TIDE_2N). Also check Hesperus, Cleansing Rain, Elpis' Jar and Flare on a Dusk ally: answered as Nightfall (counted 2); Light in the Dark adds nothing to a Dawn.
 - **Fails if:** the Dusk bonus.
 - **Result:** —
 
@@ -580,7 +580,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L11.3 · Daystar, Sunrise, Moonset
 - **Rule:** SC35; SPEC §18
 - **Steps:** One day each Hymn.
-- **Expected:** Daystar Dawn +6d4; Sunrise: the Sun's spill reaches 6 m; Moonset: 4 turns.
+- **Expected:** Daystar Dawn +6d4 (Hesperus +4d4); Sunrise (Owner 2026-12-13): the Sun's spill heals +N×1d4 (Noonday Pour, Sunshower, Last Ray; same radius); Moonset: 4 turns.
 - **Fails if:** a child does another's effect.
 - **Result:** —
 

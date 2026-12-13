@@ -286,3 +286,15 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   byte-identical to the backup; selftest 1516 equal; check_castable 9 OK; check_cards OK; check_osiris 44 goals
   0 errors; validate 0 errors, 6 warnings (as before); sync_data. Open: the 3 copies of Flare are a deck matter.
   **The Owner compiles the Story** (`ARCANA_CardFamilies` changed) and reloads stats.
+- 2026-12-13 — Owner decisions for features 18–19: Dawnbringer as proposed (the 15 answering heals read Dusk as Nightfall
+  while it lasts, counted 2; Daystar +N×1d4 on the Dawn; new ids `STARCHILD_DAWNBRINGER_DAYSTAR`, `_SUNRISE`); Sunrise:
+  the Sun's spill heals +N×1d4 instead of reaching 6 m (D27 changed); feature 19 split: 19a (count, tiers, Undying
+  Hope, The Great Star) with 18, 19b (Starfall, Eclipse) next.
+- 2026-12-13 — **Stage 5, feature 18 applied** (*Dawnbringer*). Backup `94_Safety_Backups/ARC-0025_2026-12-13_f18/`.
+  `180_dawnbringer.patch` (written by `180_mk_dawnbringer.pl` from the live entries): the card and its three Shout
+  children, `STARCHILD_DAWNBRINGER` (+ `_DAYSTAR`, `_SUNRISE`), and the Dawn branch in the 15 answering heals (their
+  variants regenerated; Noonday Pour_4 checked: Daystar and Sunrise 4d4). 11 new English strings. No variants (level 6);
+  +4 rows in `ARCANA_CardFamilies`, nothing else changed there. Changed outside the new entries: only those 15 heals and
+  their variants (and Solar Flare_6, which writes the inherited fire). Counts: Spell_Target +1, Spell_Shout +3,
+  Status_BOOST +3 on both sides, same order; selftest 1523 equal; check_castable 4 OK; check_cards OK; check_osiris
+  44 goals 0 errors; validate 0 errors, 6 warnings (as before); sync_data.
