@@ -1,0 +1,724 @@
+{
+   "before" : [
+      "The Starchild's Stats, lists, progression, level map and goals are in the game (`[fechado] ARC-0025`), the Toolkit",
+      "A new character: Arcana, subclass Starchild, the class preset (Intelligence first). Two allies at least, one of them a",
+      "\"Dusk\" / \"Nightfall\" are the statuses on an ally's portrait; \"the slot\" is her Arcana spell slot level (L1 at levels",
+      "The reference fight: three or four enemies that hit hard enough to bring an ally below half in a round or two. Lower"
+   ],
+   "sessions" : [
+      {
+         "id" : "L1",
+         "level" : 1,
+         "name" : "Level 1 — Sing a Hymn, Dusk, Comet, Outpouring",
+         "setup" : "the Starchild at level 1 with two allies, after a long rest.",
+         "tests" : [
+            {
+               "expected" : "*Unsung* shows on her; every child inside both containers is greyed out; Sing a Hymn is castable.",
+               "fails" : "no *Unsung*, or a child can be cast.",
+               "id" : "L1.1",
+               "rule" : "SC5, SC23; SPEC §1 (P2)",
+               "steps" : "Take a long rest; open Comet and Outpouring.",
+               "title" : "After a long rest she is Unsung and every card's children are greyed out"
+            },
+            {
+               "expected" : "*Hymn of the Sun* shows on her; *Unsung* is gone; it took her bonus action (P3, plan B: singing is only possible while Unsung, so it is always a bonus action).",
+               "fails" : "both statuses show, or neither, or it cost nothing.",
+               "id" : "L1.2",
+               "rule" : "SC2, SC3; SPEC §1",
+               "steps" : "Out of combat, cast Sing a Hymn and choose Hymn of the Sun.",
+               "title" : "Singing a Hymn gives its status and ends Unsung"
+            },
+            {
+               "expected" : "Sunspark and Noonday Pour are castable; Shooting Star, Crescent Dart, Lodestar Balm and Rising Tide are greyed out.",
+               "fails" : "another Hymn's child can be cast, or the Sun's can't.",
+               "id" : "L1.3",
+               "rule" : "SC22; SPEC Global constraints — Hymn lock (P2)",
+               "steps" : "With Hymn of the Sun, open Comet and Outpouring.",
+               "title" : "The Hymn unlocks only its own child in each card"
+            },
+            {
+               "expected" : "it uses the bonus action; her action is still free.",
+               "fails" : "it uses the action. *Built as plan B (always a bonus action, 2026-12-09): the long-rest cooldown and Unsung return together, so she can only sing while Unsung and the result is the same.*",
+               "id" : "L1.4",
+               "rule" : "SC23; SPEC §1 (P3)",
+               "steps" : "After a long rest, start a fight without singing; on her turn cast Sing a Hymn.",
+               "title" : "In combat, while Unsung, Sing a Hymn takes the bonus action"
+            },
+            {
+               "expected" : "greyed out until the next long rest.",
+               "fails" : "she can sing twice in a day.",
+               "id" : "L1.5",
+               "rule" : "SC2; SPEC §1",
+               "steps" : "After singing, try to cast it again; take a short rest and try again.",
+               "title" : "Sing a Hymn is once per long rest"
+            },
+            {
+               "expected" : "*Dusk* appears on the ally the moment they cross; no mark while they stay above half.",
+               "fails" : "no mark, or a mark above half.",
+               "id" : "L1.6",
+               "rule" : "SC8, SC10; SPEC §2",
+               "steps" : "In a fight, let an ally drop from above 50% to below 50% HP.",
+               "title" : "An ally falling below half gets Dusk"
+            },
+            {
+               "expected" : "the potion clears the mark (and answers nothing); the second fall gives *Dusk* again.",
+               "fails" : "the mark stays above half, or the second fall gives none.",
+               "id" : "L1.7",
+               "rule" : "SC10; SPEC §2",
+               "steps" : "Heal the marked ally above 50% with a potion; let them fall below 50% again.",
+               "title" : "Rising above half clears Dusk, and a new fall gives it again"
+            },
+            {
+               "expected" : "they carry *Dusk*, never *Nightfall*.",
+               "fails" : "*Nightfall* appears before level 4.",
+               "id" : "L1.8",
+               "rule" : "SC37, SC39 (D1); SPEC §2",
+               "steps" : "Let an ally drop below 25% HP.",
+               "title" : "Before level 4, an ally below a quarter still carries Dusk"
+            },
+            {
+               "expected" : "the mark goes when they are Downed; raised, they carry none.",
+               "fails" : "a Downed ally keeps a mark, or one appears on raising.",
+               "id" : "L1.9",
+               "rule" : "SC11; SPEC §2",
+               "steps" : "Let a marked ally be Downed; raise them with Help or a potion.",
+               "title" : "A Downed ally carries no mark"
+            },
+            {
+               "expected" : "*Dusk* stays; the Awakening countdown (from level 3) doesn't move.",
+               "fails" : "the potion consumes the mark.",
+               "id" : "L1.10",
+               "rule" : "DESIGN §4.6; SPEC §2",
+               "steps" : "An ally in *Dusk* drinks a potion that leaves them still below half.",
+               "title" : "Another healer's heal never answers a mark"
+            },
+            {
+               "expected" : "unmarked: 1d10 + her modifier; on Dusk: 1d10 + modifier + 1d4, and *Dusk* is gone.",
+               "fails" : "no bonus on Dusk, the bonus on an unmarked ally, or the mark stays.",
+               "id" : "L1.11",
+               "rule" : "SC8, SC33; SPEC §2 and §4 (P4)",
+               "steps" : "With Hymn of the Stars, cast Lodestar Balm on an unmarked ally, later on an ally in *Dusk*.",
+               "title" : "Outpouring on Dusk heals more and consumes the mark"
+            },
+            {
+               "expected" : "she loses 10% of her maximum HP (rounded as the game shows).",
+               "fails" : "no cost, or another amount. *Plan B (a fixed amount per level) is a pass if the Owner accepts it.*",
+               "id" : "L1.12",
+               "rule" : "SC33; SPEC §4 (P6)",
+               "steps" : "Without Afterglow, cast Outpouring; read her HP before and after.",
+               "title" : "Outpouring costs 10% of her maximum HP"
+            },
+            {
+               "expected" : "greyed out.",
+               "fails" : "castable.",
+               "id" : "L1.13",
+               "rule" : "SC33; SPEC §4",
+               "steps" : "Bring her to 11% HP or below; open Outpouring.",
+               "title" : "Outpouring can't be cast at 11% HP or less"
+            },
+            {
+               "expected" : "1d8 Radiant (+ the child's part); the target's movement is reduced by 30% for 1 turn; she gains *Afterglow* for 2 turns and regains her modifier in HP at the end of each turn.",
+               "fails" : "any part is missing.",
+               "id" : "L1.14",
+               "rule" : "SC35; SPEC §3",
+               "steps" : "Cast Comet (any child) on an enemy and hit.",
+               "title" : "Comet hits, slows and gives Afterglow"
+            },
+            {
+               "expected" : "she loses no HP either time, and *Afterglow* stays (it still heals her at the end of the turn).",
+               "fails" : "the 10% is paid, or *Afterglow* is removed by the cast.",
+               "id" : "L1.15",
+               "rule" : "SC33; SPEC §3–§4 (Owner 2026-12-09: free while it lasts, not only the next)",
+               "steps" : "With *Afterglow*, cast Outpouring; next turn, still in *Afterglow*, cast it again.",
+               "title" : "Outpouring is free of HP while Afterglow lasts"
+            },
+            {
+               "expected" : "*Afterglow* for 3 turns. Again with the ally in *Nightfall*: 3 turns. With the marked ally more than 1.5 m from the target: 2 turns.",
+               "fails" : "2 turns next to the marked ally, or 3 turns with no marked ally near. *Built as plan A (`StarchildMarkedAllyNear()`, 1.5 m, 2026-12-09); if it never fires, plan B (no extra turn) is the fallback the Owner decides on.*",
+               "id" : "L1.16",
+               "rule" : "SC35; SPEC §3 (P5)",
+               "steps" : "Hit an enemy standing next to an ally in *Dusk* with Comet.",
+               "title" : "Afterglow lasts a turn longer when the target stood next to a marked ally"
+            },
+            {
+               "expected" : "Shooting Star 2d8; Sunspark 1d4 Radiant to each enemy within 2 m; Crescent Dart halves the target's movement for 2 turns.",
+               "fails" : "a child does another child's effect, or nothing.",
+               "id" : "L1.17",
+               "rule" : "SC35; SPEC §3",
+               "steps" : "One day each Hymn: Shooting Star, Sunspark (enemies within 2 m of the target), Crescent Dart.",
+               "title" : "The three Comets"
+            },
+            {
+               "expected" : "target 1d6 + modifier; the nearby ally 1d4 and keeps *Dusk*; the enemy next to the target takes 1d4 Fire. The target is not healed a second time by the spill; she is not in the spill; an enemy 2–3 m from the target takes no fire (the burn is 2 m). From character level 7 the fire is 2d4.",
+               "fails" : "the spill answers the mark, misses the ally, heals the target twice, or no fire. *Built with `STARCHILD_SPILL_TECH` and `Projectile_Arcana_Inner_Spell_Outpouring_Sunburn` (Owner 2026-12-09).*",
+               "id" : "L1.18",
+               "rule" : "SC6, SC33, SC42; SPEC §4",
+               "steps" : "Hymn of the Sun; an ally in *Dusk* within 3 m of the target, an enemy next to the target; cast Noonday Pour.",
+               "title" : "Noonday Pour spills on allies and burns enemies, and the spill answers no mark"
+            },
+            {
+               "expected" : "1d4 + modifier now, 1d4 at the start of each of the next 2 turns; the attacker loses 3 m of movement for 1 turn; the pulses never answer a mark. The attacker shows *Ray of Frost* (vanilla) and has 3 m less on its next turn.",
+               "fails" : "no tide, a pulse consumes a mark, or the attacker isn't slowed on its next turn. *If the slow ends before the attacker's next turn, plan B: apply it for 2 turns.*",
+               "id" : "L1.19",
+               "rule" : "SC6, SC33; SPEC §4",
+               "steps" : "Hymn of the Moon; cast Rising Tide on an ally; let an enemy attack them.",
+               "title" : "Rising Tide heals now and over two turns, and chills attackers"
+            },
+            {
+               "expected" : "no *Dusk* on her.",
+               "fails" : "she gets a mark.",
+               "id" : "L1.20",
+               "rule" : "SC12; SPEC §2",
+               "steps" : "Let the Starchild drop below half.",
+               "title" : "She carries no mark herself before level 8"
+            },
+            {
+               "expected" : "no Starcall, Astral Infusion, Rejuvenation, Lunar Wisp, Lunar Aegis, Solar Purge, Stellar Anchor, Equinox, Star Radiance, Wish, Final Spark, Lucent Singularity, Moon Gravity, Starbreath, Stellar Grace, Astral Fortitude, Moonlit / Sunlit.",
+               "fails" : "any of them appears.",
+               "id" : "L1.21",
+               "rule" : "SC46, OR-62; SPEC §0",
+               "steps" : "Open her spellbook, passives and the level-up screens 1–12 (`dump_progression.pl` for the levels not played).",
+               "title" : "Nothing of the 3.1 kit is left"
+            }
+         ]
+      },
+      {
+         "id" : "L2",
+         "level" : 2,
+         "name" : "Level 2 — Lantern, Hesperus",
+         "setup" : "level 2, Hymn sung.",
+         "tests" : [
+            {
+               "expected" : "Wayfinder medium light, +1 Perception and Investigation; Noonlight the largest light, +1 Insight and Persuasion; Moonshadow a dim small light, +1 Deception and Sleight of Hand; until a long rest. Light radius 7.5 m / 15 m / 3 m (Owner 2026-12-10). The ally shows the light's name (`STARCHILD_LANTERN_<X>_ALLY`) only within 6 m, and loses it on walking away. Each light is greyed out without its Hymn; a second Lantern replaces the first.",
+               "fails" : "wrong skills, no light, the ally doesn't get it (or keeps it far away), or the ally becomes a light too. *Watch the overhead text on the ally when walking in and out of the 6 m: if it repeats too often, drop `ForceOverhead` from the ally status.*",
+               "id" : "L2.1",
+               "rule" : "SC27, SC36; SPEC §5",
+               "steps" : "Out of combat, one day each Hymn: cast Wayfinder, Noonlight, Moonshadow; check the skills of her and an ally within 6 m.",
+               "title" : "Lantern gives its light and +1 to two skills"
+            },
+            {
+               "expected" : "the light and the bonus are gone during the fight and back when it ends. Built with `ARCANA_Starchild_Lantern`: removed on her `EnteredCombat`, back on her `LeftCombat`, the same light. Also: let her fall in the fight (Downed or dead) and end it; the light comes back only if she is alive and left the fight standing or revived. Long rest after: the light is gone.",
+               "fails" : "the bonus works in combat, or doesn't come back.",
+               "id" : "L2.2",
+               "rule" : "SC27; SPEC §5 (P8)",
+               "steps" : "With Lantern on, start a fight; end it.",
+               "title" : "Lantern goes out in combat and comes back after"
+            },
+            {
+               "expected" : "greyed out.",
+               "fails" : "castable.",
+               "id" : "L2.3",
+               "rule" : "SC27; SPEC §5",
+               "steps" : "In a fight, open Lantern.",
+               "title" : "Lantern can't be cast in combat"
+            },
+            {
+               "expected" : "the card casts (a `Shout` child of a container); *Hesperus* shows on her until combat ends (2 uses, no more than 1 a round; the count is the hidden `STARCHILD_HESPERUS_SPENT`, so no number shows). The card is greyed out while *Hesperus* is on. Cast out of combat, it stays until a fight ends or a long rest.",
+               "fails" : "the child can't be cast, or no status.",
+               "id" : "L2.4",
+               "rule" : "SC35; SPEC §6 (P1)",
+               "steps" : "In a fight, cast Hesperus (the child of the day).",
+               "title" : "Hesperus lights the evening star with 2 charges"
+            },
+            {
+               "expected" : "1d6 + modifier on the ally; *Dusk* consumed; one charge left. The reaction is offered only when the mark lands, not when another status lands on an ally already marked; not when she herself is marked. **Check the modifier:** the heal is cast by `UseSpell` from the reaction; if it comes without the modifier, plan B is `IntelligenceModifier`. The reaction does not take her first heal of the turn (Starfall / Eclipse, L7).",
+               "fails" : "no reaction offered, or the mark stays.",
+               "id" : "L2.5",
+               "rule" : "SC35; SPEC §6 (P9)",
+               "steps" : "With *Hesperus*, let an ally within 18 m fall below half on an enemy's turn; accept the reaction.",
+               "title" : "An ally falling into Dusk offers the reaction, and it answers the mark"
+            },
+            {
+               "expected" : "one reaction in the first round (1 a round); the third fall is answered (second use) and *Hesperus* leaves her; the fourth gets no reaction. Casting the card again gives 2 new uses.",
+               "fails" : "a third reaction.",
+               "id" : "L2.6",
+               "rule" : "SC35; SPEC §6",
+               "steps" : "Two allies fall into Dusk in the same round, then a third in a later round, then a fourth.",
+               "title" : "After two answers Hesperus has no more charges"
+            },
+            {
+               "expected" : "Hesperus 2d6 + modifier; Last Ray also heals allies within 3 m 1d4; Moonrise heals 1d6 + modifier now and 1d4 at the ally's next turn start (a 1-turn tide, `STARCHILD_TIDE_1`; 2 / 3 from levels 5 / 9; Owner 2026-12-10), and a hit on the ally chills the attacker meanwhile. From level 5 / 9 the base is 2d6 / 3d6.",
+               "fails" : "a child does another's effect.",
+               "id" : "L2.7",
+               "rule" : "SC35; SPEC §6",
+               "steps" : "One day each Hymn, trigger the reaction.",
+               "title" : "Hesperus, Last Ray and Moonrise"
+            }
+         ]
+      },
+      {
+         "id" : "L3",
+         "level" : 3,
+         "name" : "Level 3 — The Awakening, First Star, The Great Star, Cleansing Rain",
+         "setup" : "level 3 (slot L2), Hymn sung, the reference fight.",
+         "tests" : [
+            {
+               "expected" : "the passive names First Star, Starfall, Eclipse and The Great Star; *Awakening Progress* shows 3 to go.",
+               "fails" : "old names, or no countdown.",
+               "id" : "L3.1",
+               "rule" : "SC17, SC38 (D8); SPEC §19",
+               "steps" : "Read *17 - The Star: Awakening*; start a fight.",
+               "title" : "The Awakening passive names the tiers and the countdown starts at 3"
+            },
+            {
+               "expected" : "the countdown drops by 1.",
+               "fails" : "no change, or 2.",
+               "id" : "L3.2",
+               "rule" : "SC17; SPEC §2, §19",
+               "steps" : "Answer one ally's *Dusk* with Outpouring.",
+               "title" : "Answering Dusk counts 1"
+            },
+            {
+               "expected" : "*Awakened I* shows; The Great Star appears among her spells for this fight.",
+               "fails" : "nothing at 3, or it wakes earlier.",
+               "id" : "L3.3",
+               "rule" : "SC16, SC38; SPEC §19",
+               "steps" : "Answer marks until the count reaches 3.",
+               "title" : "Three answered marks wake First Star and create The Great Star"
+            },
+            {
+               "expected" : "they stay at 1 HP carrying *Dusk*; a second ally falling later in the fight is Downed normally. As built (19a): the hope goes to every ally in her fight when Tier I wakes (not her); **P12**: check the mark is still there once the ally stands (if the game reports the catch as Downed, the goal marks again when the ally rises).",
+               "fails" : "Downed, no mark, or it happens twice.",
+               "id" : "L3.4",
+               "rule" : "SC18, SC39 (D2); SPEC §19 (P12)",
+               "steps" : "At Tier I, let an ally take a blow that would drop them to 0.",
+               "title" : "Undying Hope keeps the first falling ally at 1 HP in Dusk"
+            },
+            {
+               "expected" : "on the cast, the ally with fewer HP is healed with Lodestar Balm at slot 2 (2d10 + modifier) and the mark is consumed; at her next turn start, the lowest marked ally again; no slot spent; the countdown counts each; her action and bonus action stay free. As built (19a): casting the card takes her **action** (SC44: set-up cards on the action) — **Owner: confirm, or make the cast free**; the answers take nothing. **P13**: the answer is cast by the goal with `UseSpell` at her turn start; check it lands, heals with her modifier and counts. \"Fewest hit points\" is absolute HP.",
+               "fails" : "the wrong ally, a slot spent, no second heal, or it uses another Hymn's heal.",
+               "id" : "L3.5",
+               "rule" : "SC41 (D4); SPEC §19 (P13)",
+               "steps" : "Two allies marked at different HP; cast The Great Star; pass to her next turn.",
+               "title" : "The Great Star heals the lowest marked ally on the cast and on her next turn"
+            },
+            {
+               "expected" : "no heal; the star still shines for its 2 turns and heals if someone falls into a mark before her next turn.",
+               "fails" : "an unmarked ally is healed.",
+               "id" : "L3.6",
+               "rule" : "SC41; SPEC §19",
+               "steps" : "Cast it with no ally marked.",
+               "title" : "The Great Star does nothing when no ally is marked"
+            },
+            {
+               "expected" : "Poisoned and Blinded removed (the short list: poison, disease, paralysis, blindness, Astarion's weakness); Frightened stays; no heal.",
+               "fails" : "Frightened removed, a short-list condition stays, or a heal.",
+               "id" : "L3.7",
+               "rule" : "SC35; SPEC §7 (Owner 2026-12-10: \"one condition\" = the vanilla Lesser Restoration list)",
+               "steps" : "An unmarked ally Poisoned, Blinded and Frightened; cast Cleansing Rain.",
+               "title" : "Cleansing Rain on an unmarked ally removes the short list only"
+            },
+            {
+               "expected" : "every listed condition removed, 2d4 + modifier healed, *Dusk* consumed, the countdown counts 1. An ally in Wild Shape or disguised keeps the form (SG_Polymorph is off the list, Owner 2026-12-10).",
+               "fails" : "any part is missing.",
+               "id" : "L3.8",
+               "rule" : "SC35; SPEC §7",
+               "steps" : "The same with the ally in *Dusk*.",
+               "title" : "On a marked ally, Cleansing Rain removes every condition, heals and answers"
+            },
+            {
+               "expected" : "greyed out until a short rest; Starwater heals 2d8 + modifier; Sunshower takes the short list off the other allies within 3 m (never their mark); Moondew stops the removed conditions returning for 2 turns (`STARCHILD_MOONDEW` for the short list unmarked, `STARCHILD_MOONDEW_FULL` for the whole list marked: try to re-apply Poisoned and, on the marked one, Frightened).",
+               "fails" : "castable twice, or a child does another's effect.",
+               "id" : "L3.9",
+               "rule" : "SC35; SPEC §7",
+               "steps" : "Cast it twice in a day; one day each Hymn.",
+               "title" : "Cleansing Rain: short-rest cooldown and its three children"
+            },
+            {
+               "expected" : "2d10 + modifier + 2d4.",
+               "fails" : "one die each.",
+               "id" : "L3.10",
+               "rule" : "SC33; SPEC §4",
+               "steps" : "Cast Lodestar Balm at slot 2 on an ally in *Dusk*.",
+               "title" : "Outpouring at slot 2 heals with two dice"
+            }
+         ]
+      },
+      {
+         "id" : "L4",
+         "level" : 4,
+         "name" : "Level 4 — Nightfall and Dawn (Outpouring rank II)",
+         "setup" : "level 4; the level-up shows the feat and *Nightfall*.",
+         "tests" : [
+            {
+               "expected" : "*Nightfall* replaces *Dusk*; never both. Needs `Arcana_Passive_Nightfall` (built 2026-12-10, highlighted in her passives; the progression grants it at level 4 from feature 20, until then add it by hand).",
+               "fails" : "both, or still Dusk.",
+               "id" : "L4.1",
+               "rule" : "SC10, SC37 (D1); SPEC §2, §8",
+               "steps" : "Let an ally drop below 25%.",
+               "title" : "Below a quarter, Nightfall replaces Dusk"
+            },
+            {
+               "expected" : "2d10 + modifier + 2d8; the mark gone; the countdown drops by 2.",
+               "fails" : "the Dusk bonus, or counts 1.",
+               "id" : "L4.2",
+               "rule" : "SC8, SC33; SPEC §2",
+               "steps" : "Lodestar Balm on an ally in *Nightfall* at slot 2.",
+               "title" : "Her heal on Nightfall brings Dawn and counts 2"
+            },
+            {
+               "expected" : "*Dusk*.",
+               "fails" : "Nightfall stays, or no mark.",
+               "id" : "L4.3",
+               "rule" : "SC10; SPEC §2",
+               "steps" : "A potion brings an ally in *Nightfall* to 30%.",
+               "title" : "Rising from Nightfall steps back to Dusk"
+            },
+            {
+               "expected" : "the spill is N×2d4; each tide pulse is N×2d4.",
+               "fails" : "not doubled.",
+               "id" : "L4.4",
+               "rule" : "SC33; SPEC §4",
+               "steps" : "Noonday Pour, then (another day) Rising Tide on an ally in *Nightfall*.",
+               "title" : "Dawn doubles the Sun's spill and the Moon's pulses"
+            },
+            {
+               "expected" : "1 HP and *Nightfall*.",
+               "fails" : "Dusk.",
+               "id" : "L4.5",
+               "rule" : "SC39 (D2); SPEC §19",
+               "steps" : "As L3.4 at level 4.",
+               "title" : "Undying Hope now leaves the ally in Nightfall"
+            }
+         ]
+      },
+      {
+         "id" : "L5",
+         "level" : 5,
+         "name" : "Level 5 — Rekindle",
+         "setup" : "level 5 (slot L3).",
+         "tests" : [
+            {
+               "expected" : "the card can target the corpse within 9 m (a `Target` spell, as vanilla `Target_RiseUndead_DeathShepherd`; if it can't, plan B is the 3.1 Starbreath form, a `Teleportation` spell with `OriginSpellProperties`); alive with 10% of maximum HP, carrying *Nightfall* (applied after `Resurrect` in the same functors: if the mark is missing, the order is the suspect), with no actions left this turn (Revivify's).",
+               "fails" : "another amount, or no mark.",
+               "id" : "L5.1",
+               "rule" : "SC35; SPEC §9",
+               "steps" : "Let an ally die (fail the death saves); cast Rekindle at slot 3 with the Sun or Moon Hymn (Nova is 15%).",
+               "title" : "Rekindle revives a dead ally at 10% in Nightfall"
+            },
+            {
+               "expected" : "the Dawn bonus; counts 2.",
+               "fails" : "plain heal.",
+               "id" : "L5.2",
+               "rule" : "DESIGN §4.6; SPEC §9",
+               "steps" : "Outpouring on them.",
+               "title" : "The next heal on the revived ally is a Dawn"
+            },
+            {
+               "expected" : "once per long rest; Nova revives at 15%; Phoenix Light also heals the other allies within 3 m 3d4 (answers no mark); New Moon gives a 3d4 tide (`STARCHILD_TIDE_3`) for 2 turns. At slot 4 / 6: 15% / 24% (Nova 20% / 24%), Phoenix Light 4d4 / 6d4, New Moon `_TIDE_4` / `_TIDE_6`.",
+               "fails" : "castable twice, or a child does another's effect.",
+               "id" : "L5.3",
+               "rule" : "SC35; SPEC §9",
+               "steps" : "Try a second cast; one day each Hymn.",
+               "title" : "Rekindle: long-rest cooldown and its three children"
+            },
+            {
+               "expected" : "3d8 Radiant (+ the child's part).",
+               "fails" : "fewer dice.",
+               "id" : "L5.4",
+               "rule" : "SC35; SPEC §3",
+               "steps" : "Cast Comet at slot 3.",
+               "title" : "Comet at slot 3 deals 3d8"
+            }
+         ]
+      },
+      {
+         "id" : "L6",
+         "level" : 6,
+         "name" : "Level 6 — Halo, Guiding Light",
+         "setup" : "level 6 (slot L3).",
+         "tests" : [
+            {
+               "expected" : "no AC bonus above half; +3 AC while in Dusk; gone again above half; lasts 3 turns; no Concentration. **P10:** the bonus sits behind `IF(HasStatus('STARCHILD_DUSK',context.Source) or ...)` in the status's Boosts; if it never shows (or shows above half), the context is the suspect.",
+               "fails" : "the bonus ignores the mark, or Concentration is used.",
+               "id" : "L6.1",
+               "rule" : "SC35; SPEC §10 (P10)",
+               "steps" : "Cast Halo (bonus action) on an ally above half; let them fall into *Dusk*; heal them above half.",
+               "title" : "Halo gives +3 AC only while the ally is marked"
+            },
+            {
+               "expected" : "Starshield +4 AC; Corona sets an enemy that hits the ally Burning for 2 turns; Moon Ring lasts 5 turns. Corona burns whether the ally is marked or not (Owner 2026-12-11), and the attacker burns, not the ally (`ApplyStatus(SWAP,BURNING,100,2)` from the hidden `Arcana_Passive_HaloCorona`). A second Halo replaces the first (one StackId).",
+               "fails" : "a child does another's effect.",
+               "id" : "L6.2",
+               "rule" : "SC35; SPEC §10",
+               "steps" : "One day each Hymn.",
+               "title" : "Starshield, Corona, Moon Ring"
+            },
+            {
+               "expected" : "the marked ally regains 1d6 + modifier per hit; the unmarked ally nothing; 3 turns; no Concentration. No roll to mark. The heal goes to the ally who hit, not the enemy (`RegainHitPoints(SELF,...)` in the hidden `Arcana_Passive_GuidingLight`). **Check the modifier:** whose spellcasting modifier is added (hers, the ally's, or the enemy's); Owner 2026-12-11: test, then decide.",
+               "fails" : "both heal, or neither.",
+               "id" : "L6.3",
+               "rule" : "SC35, SC42; SPEC §11",
+               "steps" : "Cast Guiding Light (action) on an enemy; a marked ally and an unmarked ally hit it.",
+               "title" : "Guiding Light heals a marked ally who hits the target"
+            },
+            {
+               "expected" : "Polaris 2d6 + modifier; Sun Dog's mark moves to the nearest living enemy with the turns left, and only once (the moved star is the plain *Guiding Light*; goal `ARCANA_Starchild_GuidingLight`, P11 plan B); Moonpath lasts 5 turns and the enemy loses 3 m.",
+               "fails" : "a child does another's effect, or the mark doesn't move.",
+               "id" : "L6.4",
+               "rule" : "SC35; SPEC §11 (P11)",
+               "steps" : "One day each Hymn; for Sun Dog, kill the marked enemy.",
+               "title" : "Polaris, Sun Dog, Moonpath"
+            }
+         ]
+      },
+      {
+         "id" : "L7",
+         "level" : 7,
+         "name" : "Level 7 — Starfall, Elpis' Jar",
+         "setup" : "level 7 (slot L4); reach Tier II (5 answered) in the fight.",
+         "tests" : [
+            {
+               "expected" : "the enemy is *Dazzled* (−1d4 to attack rolls) for 1 turn; no extra damage.",
+               "fails" : "no condition, or damage.",
+               "id" : "L7.1",
+               "rule" : "SC18, SC34; SPEC §19",
+               "steps" : "At Tier II, Hymn of the Stars: Outpouring on an ally; the ally hits an enemy within 2 turns.",
+               "title" : "Starfall: the first heal of the turn passes the Hymn's condition to the ally's next hit"
+            },
+            {
+               "expected" : "Moon: half movement for 2 turns; Sun: Burning for 2 turns.",
+               "fails" : "another condition.",
+               "id" : "L7.2",
+               "rule" : "SC34; SPEC §19",
+               "steps" : "As L7.1 with the Moon, then the Sun.",
+               "title" : "The Moon slows and the Sun burns"
+            },
+            {
+               "expected" : "only the first heal passes; the next turn's first heal passes again. As built (19b): Outpouring, Hesperus, Cleansing Rain and Rekindle carry it (Owner 2026-12-13); a Hesperus that answers on an enemy's turn spends the gate until her turn starts. Starfall needs the Tier II status (Awakened II), not only level 7: below the goal nothing passes.",
+               "fails" : "both pass, or the next turn's doesn't.",
+               "id" : "L7.3",
+               "rule" : "SC19; SPEC §4, §19 (P7)",
+               "steps" : "Two heals on single allies in one turn (Outpouring, then Cleansing Rain); next turn heal again.",
+               "title" : "Only the first single-ally heal of the turn passes a condition"
+            },
+            {
+               "expected" : "no ally carries a Starfall condition.",
+               "fails" : "one does.",
+               "id" : "L7.4",
+               "rule" : "SC19, SC42; SPEC §19",
+               "steps" : "As the first heal of a turn, cast Elpis' Jar.",
+               "title" : "Area heals never pass a condition"
+            },
+            {
+               "expected" : "each 4d4 + modifier; the Nightfall ally + 4d8, the Dusk ally + 4d4; both marks consumed; the countdown counts 3. She is healed too (4d4 + modifier) and, if marked herself (level 8), keeps her mark (Owner 2026-12-11). An area heal: it passes no Hymn condition (L7.4). The card is cast on herself (a container of `Shout` children, as Hesperus).",
+               "fails" : "a mark stays, or the bonuses are wrong.",
+               "id" : "L7.5",
+               "rule" : "SC35; SPEC §12",
+               "steps" : "One ally in *Nightfall*, one in *Dusk*, one unmarked; cast the jar at slot 4 (bonus action).",
+               "title" : "Elpis' Jar heals every ally within 18 m and answers every mark"
+            },
+            {
+               "expected" : "once per combat; Wishing Star +4d4 on marked allies; Midsummer reaches 30 m and its base heal is 4d6 + modifier for everyone, marked allies adding their answer on top (Owner 2026-12-11); Harvest Moon leaves a 1d6 tide (`STARCHILD_TIDE_HARVEST`, the tide's chill included) for 2 turns on every ally healed. At slot 6 each N is 6.",
+               "fails" : "castable twice, or a child does another's effect.",
+               "id" : "L7.6",
+               "rule" : "SC35; SPEC §12",
+               "steps" : "Try a second cast; one day each Hymn.",
+               "title" : "Elpis' Jar: once per combat and its three children"
+            }
+         ]
+      },
+      {
+         "id" : "L8",
+         "level" : 8,
+         "name" : "Level 8 — Light in the Dark (Outpouring rank III)",
+         "setup" : "level 8; the level-up shows the feat and *Light in the Dark*.",
+         "tests" : [
+            {
+               "expected" : "*Dusk*, then *Nightfall* on her.",
+               "fails" : "no mark on her.",
+               "id" : "L8.1",
+               "rule" : "SC12, SC37 (D3); SPEC §13",
+               "steps" : "Let the Starchild drop below half, then below a quarter.",
+               "title" : "She falls into Dusk herself"
+            },
+            {
+               "expected" : "the ally's heal is + her modifier (a second number, `RegainHitPoints(SpellCastingAbilityModifier)`; on Outpouring, Hesperus, Cleansing Rain on a Dusk ally and Elpis' Jar, not on the Sun's spill, the tides or Phoenix Light, Owner 2026-12-11); healing herself never consumes her mark (only rising above the threshold clears it).",
+               "fails" : "no bonus, or her mark is consumed by her heal.",
+               "id" : "L8.2",
+               "rule" : "SC12, SC36; SPEC §13",
+               "steps" : "Marked, she heals an unmarked ally (Outpouring), then herself (Elpis' Jar or Cleansing Rain; Outpouring can't target her).",
+               "title" : "While she is marked her heals add her modifier, and her own mark stays"
+            },
+            {
+               "expected" : "the Dawn heal only, without + modifier.",
+               "fails" : "both bonuses.",
+               "id" : "L8.3",
+               "rule" : "SC12, SC36; SPEC §13",
+               "steps" : "Marked, she heals an ally in *Nightfall*.",
+               "title" : "The bonus never adds to a Dawn"
+            }
+         ]
+      },
+      {
+         "id" : "L9",
+         "level" : 9,
+         "name" : "Level 9 — Tether, Stillness",
+         "setup" : "level 9 (slot L5).",
+         "tests" : [
+            {
+               "expected" : "the ally slides 9 m toward her; the enemy gets no opportunity attack. The pull is the Shelter's form (`Force(-9,OriginToEntity,Friendly)`, proven in game for 5 m); a Large ally may move less.",
+               "fails" : "no pull, or an opportunity attack.",
+               "id" : "L9.1",
+               "rule" : "SC35, SC44; SPEC §14",
+               "steps" : "An ally 15 m away next to an enemy; cast Tether (action).",
+               "title" : "Tether pulls an ally 9 m toward her without opportunity attacks"
+            },
+            {
+               "expected" : "the condition ends; an unmarked ally keeps it.",
+               "fails" : "the condition stays on a marked ally.",
+               "id" : "L9.2",
+               "rule" : "SC35; SPEC §14",
+               "steps" : "Tether a marked, Restrained ally; another day a Stunned one.",
+               "title" : "A marked ally is freed from Stunned, Restrained and Paralysed"
+            },
+            {
+               "expected" : "both cast in one turn; the heal answers the mark.",
+               "fails" : "Tether takes the bonus action.",
+               "id" : "L9.3",
+               "rule" : "SC44 (D5); SPEC §14",
+               "steps" : "Tether a marked ally (action), then Outpouring on them (bonus action).",
+               "title" : "Tether and Outpouring the same turn"
+            },
+            {
+               "expected" : "Starline +2 AC until the ally's turn; Solar Wake sets enemies next to the start Burning for 2 turns; Undertow halves their movement for 2 turns. \"Next to the start\" is 2 m around the ally before the pull; the ally and other allies are never burnt or slowed.",
+               "fails" : "a child does another's effect.",
+               "id" : "L9.4",
+               "rule" : "SC35; SPEC §14",
+               "steps" : "One day each Hymn.",
+               "title" : "Starline, Solar Wake, Undertow"
+            },
+            {
+               "expected" : "enemies inside are Silenced; those still inside at the end are Restrained for 1 turn unless they save; attacks from inside at a marked ally have Disadvantage. Owner 2026-12-11: an enemy who walks out early also makes the save (the 3.1 Equinox form). **Check the save DC:** it comes from the summoned zone (`SourceSpellDC()`); if it is not hers, decide a plan B. The zone lasts 1 turn without Concentration.",
+               "fails" : "any part is missing.",
+               "id" : "L9.5",
+               "rule" : "SC35; SPEC §15",
+               "steps" : "Cast Stillness on a group of enemies, one of them next to a marked ally.",
+               "title" : "Stillness silences, then restrains, and shields marked allies"
+            },
+            {
+               "expected" : "Fixed Stars gives Disadvantage on the Restrain save; High Noon's zone is 9 m; Midnight's Silence lasts 1 turn longer.",
+               "fails" : "a child does another's effect.",
+               "id" : "L9.6",
+               "rule" : "SC35; SPEC §15",
+               "steps" : "One day each Hymn.",
+               "title" : "Fixed Stars, High Noon, Midnight"
+            }
+         ]
+      },
+      {
+         "id" : "L10",
+         "level" : 10,
+         "name" : "Level 10 — Long Twilight, Flare",
+         "setup" : "level 10 (slot L5).",
+         "tests" : [
+            {
+               "expected" : "*Dusk* at 60%; an ally outside the area at 60% has none; 3 turns. She is in the area too (`Ally()`); the goal reads the status at each HP change (66.7%).",
+               "fails" : "no mark, or the area is ignored.",
+               "id" : "L10.1",
+               "rule" : "SC35; SPEC §2, §16",
+               "steps" : "Cast Long Twilight; an ally within 6 m drops from 70% to 60%.",
+               "title" : "Long Twilight brings Dusk at two thirds"
+            },
+            {
+               "expected" : "Blue Hour: Nightfall below a third; Golden Hour: 9 m; Long Night: 4 turns.",
+               "fails" : "a child does another's effect.",
+               "id" : "L10.2",
+               "rule" : "SC35; SPEC §16",
+               "steps" : "One day each Hymn.",
+               "title" : "Blue Hour, Golden Hour, Long Night"
+            },
+            {
+               "expected" : "enemies 5d6 Fire (half on a DEX save) and Burning for 2 turns; the marked ally 5d4 + modifier, mark answered and counted; the ally takes no fire. As built (Flame Strike's form): Burning only on a failed save (\"possibly\", D24); the marked ally rolls the save too (the area rolls for everyone) but is healed either way; Light in the Dark adds nothing here (an area answer). At level 11 the `_6`: 6d6 / 6d4 + modifier.",
+               "fails" : "the ally is burned, or not answered.",
+               "id" : "L10.3",
+               "rule" : "SC35, SC43 (D7); SPEC §17",
+               "steps" : "At slot 5, cast Flare on enemies with a marked ally inside the 3 m radius.",
+               "title" : "Flare burns enemies and answers marked allies in the area"
+            },
+            {
+               "expected" : "Supernova +3d6 on the centre target; Solar Flare radius 5 m; Moonburn Burning 3 turns and half movement 1 turn. Supernova's +3d6 is an inner explosion of 1 m at the point (its own DEX save): aim it at a creature. Moonburn's slow is `STARCHILD_UNDERTOW`, on the burnt only.",
+               "fails" : "a child does another's effect.",
+               "id" : "L10.4",
+               "rule" : "SC35; SPEC §17",
+               "steps" : "One day each Hymn.",
+               "title" : "Supernova, Solar Flare, Moonburn"
+            }
+         ]
+      },
+      {
+         "id" : "L11",
+         "level" : 11,
+         "name" : "Level 11 — Dawnbringer",
+         "setup" : "level 11 (slot L6).",
+         "tests" : [
+            {
+               "expected" : "the Dawn bonus (6d8 at slot 6); the mark consumed; the countdown counts 2 (Owner 2026-12-13). The Hymn's peak comes too (Noonday Pour's Dawn spill, Rising Tide's TIDE_2N). Also check Hesperus, Cleansing Rain, Elpis' Jar and Flare on a Dusk ally: answered as Nightfall (counted 2); Light in the Dark adds nothing to a Dawn.",
+               "fails" : "the Dusk bonus.",
+               "id" : "L11.1",
+               "rule" : "SC40, SC44 (D6); SPEC §18",
+               "steps" : "Cast Dawnbringer (action); Outpouring (bonus action) on an ally in *Dusk*.",
+               "title" : "Dawnbringer: the same turn, Outpouring on Dusk is a Dawn"
+            },
+            {
+               "expected" : "3 turns; no Concentration; once per long rest.",
+               "fails" : "any differs.",
+               "id" : "L11.2",
+               "rule" : "SC40; SPEC §18",
+               "steps" : "Count its turns; cast a Concentration spell meanwhile; try a second cast.",
+               "title" : "Dawnbringer lasts 3 turns, no Concentration, once per long rest"
+            },
+            {
+               "expected" : "Daystar Dawn +6d4 (Hesperus +4d4); Sunrise (Owner 2026-12-13): the Sun's spill heals +N×1d4 (Noonday Pour, Sunshower, Last Ray; same radius); Moonset: 4 turns.",
+               "fails" : "a child does another's effect.",
+               "id" : "L11.3",
+               "rule" : "SC35; SPEC §18",
+               "steps" : "One day each Hymn.",
+               "title" : "Daystar, Sunrise, Moonset"
+            },
+            {
+               "expected" : "6d6 Fire; the ally 6d4 + modifier.",
+               "fails" : "5 dice.",
+               "id" : "L11.4",
+               "rule" : "SC43 (D7); SPEC §17",
+               "steps" : "Cast Flare at slot 6 with a marked ally inside.",
+               "title" : "Flare at slot 6"
+            }
+         ]
+      },
+      {
+         "id" : "L12",
+         "level" : 12,
+         "name" : "Level 12 — Eclipse",
+         "setup" : "level 12 (slot L6); reach Tier III (8 answered).",
+         "tests" : [
+            {
+               "expected" : "the heal also spills (Sun) and leaves a tide (Moon); the enemy hit is Dazzled, half movement and Burning. As built (19b): the heal gains the shapes of the two Hymns she is not singing, at the card's slot level N (Hesperus 4): Stars +N x 1d4 on the target; Sun N x 1d4 to the allies within 3 m (not the target, not her) and 2d4 Fire to enemies there; Moon the tide (STARCHILD_TIDE_N, 2 turns). **P14:** check the spill skips the target (the explosion may land after the tech status is gone) and that Cleansing Rain still lifts every condition on a marked ally (STARCHILD_RAIN_CLEANSE, a status that cleanses on apply).",
+               "fails" : "a shape or a condition is missing, or it happens on the second heal.",
+               "id" : "L12.1",
+               "rule" : "SC16, SC19; SPEC §19",
+               "steps" : "At Tier III, the first single-ally heal of the turn; the ally hits an enemy.",
+               "title" : "Eclipse: the first heal is focused, radiant and tidal, and passes all three conditions"
+            },
+            {
+               "expected" : "Dazzled 2 turns; half movement and Burning 3 turns.",
+               "fails" : "the level-7 durations.",
+               "id" : "L12.2",
+               "rule" : "SC34; SPEC §19",
+               "steps" : "As L7.1 and L7.2.",
+               "title" : "At level 12 each condition lasts one turn longer"
+            },
+            {
+               "expected" : "Lodestar Balm at slot 6, no spill, no tide.",
+               "fails" : "another Hymn's shape.",
+               "id" : "L12.3",
+               "rule" : "SC16, SC41; SPEC §19",
+               "steps" : "At Tier III with the Hymn of the Sun, cast The Great Star.",
+               "title" : "The Great Star stays the Stars' heal"
+            }
+         ]
+      }
+   ],
+   "ticket" : "ARC-0025",
+   "title" : "The Starchild — rework SC0–SC47 (levels 1–12)"
+}

@@ -1,0 +1,57 @@
+{
+   "before" : [
+      "ARC-0045 is applied; the Stats are reloaded (Toolkit *Reload Stats*, or a fresh load of the game).",
+      "The Veilwalker at level 5 or more, and a second Arcana of another subclass in the party (a respecced companion);"
+   ],
+   "sessions" : [
+      {
+         "id" : "ANY",
+         "name" : "Any level from 5 — full run",
+         "setup" : "The Veilwalker (level 5+) and another Arcana in a fight with two or more enemies.",
+         "tests" : [
+            {
+               "expected" : "The card's damage only: the Seed stays, no Psychic burst, no Doubt",
+               "fails" : "The Seed bursts",
+               "id" : "A.1",
+               "rule" : "DV47",
+               "steps" : "The Veilwalker casts Seed of Doubt on an enemy; the other Arcana hits that enemy with one of its cards",
+               "title" : "Another Arcana's card does not burst her Seed"
+            },
+            {
+               "expected" : "The Seed bursts: Psychic damage and 1 Doubt",
+               "fails" : "The Seed stays",
+               "id" : "A.2",
+               "rule" : "DESIGN §4.4",
+               "steps" : "On the same Seeded enemy, the Veilwalker hits it with Malicious Whispers or another card of hers",
+               "title" : "Her own card still bursts it"
+            },
+            {
+               "expected" : "The Seed bursts: Psychic damage and 1 Doubt",
+               "fails" : "The Seed stays",
+               "id" : "A.3",
+               "rule" : "DESIGN §4.4 (a Double's *Reflected* spell); ARC-0045 (`GetSummoner` path)",
+               "steps" : "Seed an enemy; a Double casts Reflected Falsehood (or Reflected Seed) on it",
+               "title" : "A Double's Reflected spell bursts it"
+            },
+            {
+               "expected" : "The weapon hit leaves the Seed; Binding Falsehood bursts the second Seed",
+               "fails" : "The weapon hit bursts the Seed, or Binding Falsehood no longer does (then plan B in ARC-0045)",
+               "id" : "A.4",
+               "rule" : "DESIGN §4.4; DV47",
+               "steps" : "Seed an enemy and hit it with a companion's weapon attack while it is bound by Binding Falsehood (the Seed",
+               "title" : "Binding Falsehood bursts it; a companion's weapon on a bound enemy does not"
+            },
+            {
+               "expected" : "The Splinter leaves the Seed; Veilstep's explosion bursts it",
+               "fails" : "The Splinter bursts it, or the explosion does not",
+               "id" : "A.5",
+               "rule" : "DESIGN §4.4; ARC-0020 DV21 (a Splinter never bursts a Seed)",
+               "steps" : "Seed an enemy and let a Double's Splinter catch it; then Veilstep beside it",
+               "title" : "Veilstep's explosion bursts it; a Splinter still never does"
+            }
+         ]
+      }
+   ],
+   "ticket" : "ARC-0045",
+   "title" : "The Veilwalker — only her own spells burst her Seed (any level from 5)"
+}
