@@ -15,5 +15,5 @@ values:
   sun_burst_heal:  { value: "1d4 per slot level", unit: healing, note: "Phoenix Light: the other allies within 3 m; answers no mark" }
   moon_tide_turns: { value: 2, unit: turns, note: "New Moon: STARCHILD_TIDE_<slot> (1d4 per slot level a pulse)" }
   upcast_die:       { value: each, note: "the burst" }
-  upcast_status:    { value: STARCHILD_TIDE, note: "the tide" }
+  upcast_status:    { value: "STARCHILD_TIDE Projectile_Arcana_Inner_Spell_EclipseSpill", note: "the tide; the Eclipse spill (19b)" }
   upcast_resurrect: { value: 5, cap: 24, note: "the revive percentage (gen_upcast_variants.pl, ARC-0025)" }

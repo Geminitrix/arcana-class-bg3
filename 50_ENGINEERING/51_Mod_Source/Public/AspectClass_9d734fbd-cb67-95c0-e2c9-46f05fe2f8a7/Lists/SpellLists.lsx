@@ -51,38 +51,48 @@
                 </node>
                 <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Starchild Level 1"/>
-                    <attribute id="Spells" type="LSString" value=""/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Util_Gen_SingAHymn;Target_Arcana_Drawn_Gen_Comet;Target_Arcana_Drawn_Gen_Outpouring"/>
                     <attribute id="UUID" type="guid" value="06cf51c4-651d-4959-947d-82e8b8ea9d32"/>
                 </node>
                 <node id="SpellList">
+                    <attribute id="Name" type="FixedString" value="Starchild Level 2"/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Util_Gen_Lantern;Target_Arcana_Drawn_Gen_Hesperus"/>
+                    <attribute id="UUID" type="guid" value="4b77d306-be5b-4378-96c9-48365fb45dbc"/>
+                </node>
+                <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Starchild Level 3"/>
-                    <attribute id="Spells" type="LSString" value=""/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Gen_CleansingRain"/>
                     <attribute id="UUID" type="guid" value="dc0de737-2953-465d-9407-9f58e7391280"/>
                 </node>
                 <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Starchild Level 5"/>
-                    <attribute id="Spells" type="LSString" value=""/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Gen_Rekindle"/>
                     <attribute id="UUID" type="guid" value="a8369c4e-5383-4680-85b0-3c5cd21f01a7"/>
                 </node>
                 <node id="SpellList">
+                    <attribute id="Name" type="FixedString" value="Starchild Level 6"/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Gen_Halo;Target_Arcana_Drawn_Gen_GuidingLight"/>
+                    <attribute id="UUID" type="guid" value="a9180422-9867-4add-8b1b-ab6e3b62ac69"/>
+                </node>
+                <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Starchild Level 7"/>
-                    <attribute id="Spells" type="LSString" value=""/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Gen_ElpisJar"/>
                     <attribute id="UUID" type="guid" value="37a31021-566b-4a78-a713-0eadc65c0fcb"/>
                 </node>
                 <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Starchild Level 9"/>
-                    <attribute id="Spells" type="LSString" value=""/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Gen_Tether;Target_Arcana_Drawn_Gen_Stillness"/>
                     <attribute id="UUID" type="guid" value="30032bd8-7c3b-4ac5-a1df-88480ba61c29"/>
                 </node>
                 <node id="SpellList">
-                    <attribute id="Name" type="FixedString" value="Starchild Level 11"/>
-                    <attribute id="Spells" type="LSString" value=""/>
-                    <attribute id="UUID" type="guid" value="b544d37a-e65d-4cd4-8b33-6145ab1ef5ad"/>
+                    <attribute id="Name" type="FixedString" value="Starchild Level 10"/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Gen_LongTwilight;Target_Arcana_Drawn_Gen_Flare"/>
+                    <attribute id="UUID" type="guid" value="7e382fdb-7990-4f3f-a7cc-71ea25d93d52"/>
                 </node>
                 <node id="SpellList">
-                    <attribute id="Name" type="FixedString" value="Starchild Level 12"/>
-                    <attribute id="Spells" type="LSString" value=""/>
-                    <attribute id="UUID" type="guid" value="c411afc3-58b2-4288-82d0-f4aaf951f543"/>
+                    <attribute id="Name" type="FixedString" value="Starchild Level 11"/>
+                    <attribute id="Spells" type="LSString" value="Target_Arcana_Drawn_Gen_Dawnbringer"/>
+                    <attribute id="UUID" type="guid" value="b544d37a-e65d-4cd4-8b33-6145ab1ef5ad"/>
                 </node>
                 <node id="SpellList">
                     <attribute id="Name" type="FixedString" value="Veilwalker Level 1"/>

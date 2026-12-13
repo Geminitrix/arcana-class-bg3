@@ -488,6 +488,78 @@
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="626a2007-ef95-f7ec-0381-fe64d13d57af" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Starchild_Starfall_Stars" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h09fa6d46g68dag0a7fg0e42gc9f34973343c" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="IsHit() and Enemy()" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(STARCHILD_DAZZLED,100,1);RemoveStatus(SELF,STARCHILD_STARFALL_STARS)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="3b8fedcd-fea1-56fd-4544-b016131a936c" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Starchild_Starfall_Stars_12" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h09fa6d46g68dag0a7fg0e42gc9f34973343c" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="IsHit() and Enemy()" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(STARCHILD_DAZZLED,100,2);RemoveStatus(SELF,STARCHILD_STARFALL_STARS_12)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="35d10b82-0bb0-8238-14d1-af0d70e29b1d" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Starchild_Starfall_Sun" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h5b42f0b1g3a59gcb3cg8e8cgc4a655de32df" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="IsHit() and Enemy()" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(BURNING,100,2);RemoveStatus(SELF,STARCHILD_STARFALL_SUN)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="e9417a2b-6edf-cc11-fc93-bc6fddda034a" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Starchild_Starfall_Sun_12" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h5b42f0b1g3a59gcb3cg8e8cgc4a655de32df" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="IsHit() and Enemy()" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(BURNING,100,3);RemoveStatus(SELF,STARCHILD_STARFALL_SUN_12)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="22ffb55d-956a-9c99-9632-d80e9dc2cf13" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Starchild_Starfall_Moon" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h57bc1c11gf2e0ge8ffge800gda18ecae5a78" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="IsHit() and Enemy()" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(STARCHILD_UNDERTOW,100,2);RemoveStatus(SELF,STARCHILD_STARFALL_MOON)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5076031c-1347-4915-4937-2cd9edcd364f" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Starchild_Starfall_Moon_12" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h57bc1c11gf2e0ge8ffge800gda18ecae5a78" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
+        <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnAttack" enumeration_type_name="StatsFunctorContext" version="1" />
+        <field name="Conditions" type="StringTableFieldDefinition" value="IsHit() and Enemy()" />
+        <field name="StatsFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(STARCHILD_UNDERTOW,100,3);RemoveStatus(SELF,STARCHILD_STARFALL_MOON_12)" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0e2efcb6-17d6-452c-b051-50f930367c5c" />

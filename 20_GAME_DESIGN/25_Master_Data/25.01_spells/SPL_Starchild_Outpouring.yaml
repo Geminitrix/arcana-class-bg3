@@ -10,7 +10,7 @@ values:
   name:       { value: "Outpouring (Lodestar Balm · Noonday Pour · Rising Tide)", note: "SC32; container Target_Arcana_Drawn_Gen_Outpouring; signature, ranks I (1) / II (4, Nightfall) / III (8, Light in the Dark) (SC37)" }
   range:      { value: 9, unit: metres }
   upcast_die: { value: each, unit: healing, note: "every term gains one die of its own size per slot level above 1 (gen_upcast_variants.pl); a doubled part is written 1d4+1d4" }
-  upcast_status: { value: STARCHILD_TIDE, note: "STARCHILD_TIDE_m becomes _(m x slot level) in the variants (TIDE_1 -> _N, Dawn TIDE_2 -> _2N)" }
+  upcast_status: { value: "STARCHILD_TIDE Projectile_Arcana_Inner_Spell_EclipseSpill", note: "the Eclipse spill _1 -> _N too (19b); STARCHILD_TIDE_m becomes _(m x slot level) in the variants (TIDE_1 -> _N, Dawn TIDE_2 -> _2N)" }
   hp_cost:    { value: "10% of her maximum hit points", unit: points, note: "not paid while she has Afterglow (any number of casts, Owner 2026-12-09)" }
   min_hp:     { value: "11%", note: "can't be cast at or below (HP without temporary HP)" }
   stars_focus:  { value: "1d10 per slot level + spellcasting modifier", unit: healing, note: "Lodestar Balm" }

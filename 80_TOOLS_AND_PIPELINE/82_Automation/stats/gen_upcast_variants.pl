@@ -259,7 +259,8 @@ my %UPRES;    # carta -> [passo, teto] do Resurrect(chance,pct) que sobe com o n
         $UPCAST{$_} = [ ($cnt eq '' ? 1 : $cnt), $size ] for @g;
         # `upcast_status: { value: PREFIX }` (ARC-0025, the Starchild's tide): a status PREFIX_<m> written for the card's
         # level scales with the slot like the dice -- PREFIX_<m * slot / card level> (STARCHILD_TIDE_1 -> _3, _2 -> _6).
-        if (my ($p) = $s =~ /^\s*upcast_status:\s*\{\s*value:\s*"?(\w+)"?/m) { $UPSTATUS{$_} = $p for @g }
+        # Several prefixes, space-separated (ARC-0025 19b: "STARCHILD_TIDE Projectile_Arcana_Inner_Spell_EclipseSpill").
+        if (my ($p) = $s =~ /^\s*upcast_status:\s*\{\s*value:\s*"?(\w+(?: \w+)*)"?/m) { $UPSTATUS{$_} = [split / /, $p] for @g }
         # `upcast_resurrect: { value: STEP, cap: MAX }` (ARC-0025, Rekindle): every Resurrect(chance,P) gets STEP more per slot
         # level above the card's, never above MAX (10% at slot 3 -> 15 / 20 / 24).
         if (my ($st, $cap) = $s =~ /^\s*upcast_resurrect:\s*\{\s*value:\s*(\d+)\s*,\s*cap:\s*(\d+)/m) { $UPRES{$_} = [$st, $cap] for @g }
@@ -278,7 +279,7 @@ sub scaled_fields { my ($n, $L) = @_;
         my $w = $v;
         if ($size) { $w =~ s/\b(\d+)d$size\b/($1 + $k) . "d$size"/ge }
         else       { $w =~ s/\b(\d+)d(\d+)\b/($1 + $k) . "d$2"/ge }
-        if (my $p = $UPSTATUS{$n}) {
+        for my $p (@{ $UPSTATUS{$n} || [] }) {
             my $lv = $plan{$n}{level};
             $w =~ s/\b(\Q$p\E_)(\d+)\b/ ($2 * $L) % $lv ? do { push @warn, "  $n: ${p}_$2 x $L \/ $lv nao e inteiro"; "$1$2" } : $1 . ($2 * $L \/ $lv) /ge;
         }

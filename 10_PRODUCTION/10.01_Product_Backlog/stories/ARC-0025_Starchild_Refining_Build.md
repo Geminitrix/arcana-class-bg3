@@ -325,3 +325,15 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   `190_mk_awakening.pl` write the short forms. Backup `94_Safety_Backups/ARC-0025_2026-12-13_linelen/`.
   `check_enums.pl` now also fails on a line of 4000 characters or more (.stats and .txt; it flags the 32 lines of the
   backup). Selftest 1531 equal; check_cards OK; check_enums OK; validate 0 errors, 6 warnings; sync_data.
+- 2026-12-13 — **Stage 5, features 19b and 20 applied.** Owner: the four single-target cards carry Starfall / Eclipse;
+  Eclipse joins the two missing shapes at the card's slot level; ids approved (Starfall passives and `_12` statuses,
+  `Projectile_Arcana_Inner_Spell_EclipseSpill_1..6` instead of `STARCHILD_ECLIPSE_1..6`, `STARCHILD_RAIN_CLEANSE`).
+  19b: `191b_starfall_eclipse.patch` (by `191_mk_starfall.pl`; backup `ARC-0025_2026-12-13_f19b`): the 12 heal children
+  (48 entries with variants), +6 passives, +8 statuses, +6 projectiles, The Great Star's ExtraDescription, +13 strings.
+  Found while building: the tier passives are also granted by level, so the riders read the tier status (`ASPECT_AWAKENED_STAR_II`
+  / `_III`). `gen_upcast_variants.pl`: `upcast_status` takes several prefixes (Outpouring, Cleansing Rain, Rekindle YAMLs).
+  20: `200_apply_lsx.pl` (backup `ARC-0025_2026-12-13_f20`): lists for 1, 2, 3, 5, 6, 7, 9, 10, 11 (three new), the empty
+  Level 12 list deleted; Dusk at 1 (the CosmicOmen passives leave), Nightfall at 4, Light in the Dark at 8; matches DESIGN
+  §9 (`dump_progression.pl`). No level map (19a). Checks: longest line under 3900, check_enums 4402 valid, selftest 1551,
+  check_cards OK, check_osiris 45 goals 0 errors, validate 0 errors / 6 warnings, the four LSX / TBL parse; sync_data.
+  Open: P14 (status cleanse on apply; spill target), the Great Star's cost (SC44), P12, P13; feature 21 (PC edition).

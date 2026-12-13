@@ -121,8 +121,8 @@ pattern). The same two statuses serve Hesperus, Cleansing Rain, Flare, Elpis' Ja
 | 16 | Card · *Long Twilight* — **done 2026-12-11** | 10 | 4 + 4 variants + 2 statuses | Stats |
 | 17 | Card · *Flare* — **done 2026-12-11** | 10 | 4 + 4 variants + 1 inner explosion | Stats |
 | 18 | Card · *Dawnbringer* (capstone) — **done 2026-12-13** | 11 | 4 + 3 statuses + 15 heals edited | Stats |
-| 19 | The Awakening — 17 · The Star: *First Star* (*Undying Hope*, *The Great Star*), *Starfall*, *Eclipse* — **19a done 2026-12-13** (count, tiers, First Star); 19b (Starfall, Eclipse) next | 3 · 7 · 12 | ~22 + 2 goals | Stats + Osiris |
-| 20 | Lists, progression, level map | — | — | LSX |
+| 19 | The Awakening — 17 · The Star: *First Star* (*Undying Hope*, *The Great Star*), *Starfall*, *Eclipse* — **done 2026-12-13** (19a count, tiers, First Star; 19b Starfall, Eclipse) | 3 · 7 · 12 | ~22 + 2 goals | Stats + Osiris |
+| 20 | Lists, progression, level map — **done 2026-12-13** (no level map: 19a sizes by class level) | — | — | LSX |
 | 21 | PC edition: `CardDB.lua`, `ARCANA_CardFamilies` | — | — | Lua + Osiris |
 
 The engine first (1–2), then each piece in the level it arrives; the Awakening last, as in the Lionheart (it reads
@@ -384,6 +384,8 @@ HasStatus('STARCHILD_DAWNBRINGER',context.Source)))`.
 
 **Built 2026-12-13 — 19a** (`_wip/Starchild/arc0025/190a_awakening.patch`, written by `190_mk_awakening.pl`; goals `ARCANA_Aspect_Star.txt` rewritten and `ARCANA_Starchild_TheGreatStar.txt` new, copies in `_wip`). **Owner 2026-12-13:** feature 19 in two halves; 19b (Starfall, Eclipse) next. As built: `ARCANA_Aspect_Common.txt` STAR rows 3 / 5 / 8, `DB_ARCANA_AspectShow("STAR", "COUNT")`; `gen_awakening_progress.pl` STAR in the Windborn model (`ASPECT_PROGRESS_STAR_I..III` regenerated; its tests updated). The count answers `PROC_ARCANA_Starchild_Answered`: `PROC_ARCANA_Aspect_Step` once, twice for Nightfall (her own mark never counts). The Awakening passive, the tier passives (hidden, no functors) and `ASPECT_AWAKENED_STAR*` keep their ids and handles (texts E1–E5 in place); `ASPECT_AWAKENED_STAR` unlocks The Great Star; `FIRST_STAR`, `STARFALL`, `ECLIPSE` are the hidden named statuses (Starfall's and Eclipse's effects in 19b). Undying Hope: `STARCHILD_UNDYING_HOPE` (vanilla Death Ward, `DownedStatus(STARCHILD_UNDYING_HOPE_DOWNED,10)`; the DOWNED status `using DEATH_WARD_DOWNED` removes the ward and heals 1, Guaranteed) on every ally in her fight at Tier I (not her); the catch marks the ally (Nightfall with `Arcana_Passive_Nightfall`, Dusk before) and spends the others; if the catch shows as Downed (which clears marks), the mark is applied again when the ally rises (P12). The Great Star: an **Action** (SC44; QA asks the Owner), Level 0, `OncePerCombat`, `Temporary`; `STARCHILD_GREAT_STAR` 2 turns, `TickType EndTurn`; the goal answers on the cast and at her turn start with `UseSpell(_SC,"Target_Arcana_Inner_Spell_TheGreatStar_Answer",_Ally,_Ally,1)` on the marked ally with the fewest HP. The answer: Lodestar Balm at her highest slot by class-level branches (2 at 3 … 6 at 11) instead of the `LevelMapValue` table (the Dawn and Dusk dice differ per mark: three tables), with the Dawn rule of §18, Daystar 6d4 and Light in the Dark. Undying Hope's and the star's status texts are drafts.
 
+**Built 2026-12-13 — 19b** (`_wip/Starchild/arc0025/191b_starfall_eclipse.patch`, written by `191_mk_starfall.pl` from the pre-19b backup). **Owner 2026-12-13:** the four single-target cards carry it (Outpouring, Hesperus, Cleansing Rain, Rekindle: 12 children); Eclipse joins the shapes of the two Hymns she is not singing, at the card's slot level N; ids approved, with `Projectile_Arcana_Inner_Spell_EclipseSpill_1..6` in place of `STARCHILD_ECLIPSE_1..6` (a status cannot reach an area) and `STARCHILD_RAIN_CLEANSE`. As built: the tier is read from the tier **status** (`ASPECT_AWAKENED_STAR_II` or `_III`; the tier passives are also granted by level in Progressions, so `HasPassive` would fire without the Awakening) — not from the named statuses of the row above. Starfall: `STARCHILD_STARFALL_<HYMN>` (2 turns) on the ally, `_12` from class level 12; each carries a hidden `OnAttack` passive (`IsHit() and Enemy()`, the old Moonlit pattern) that applies `STARCHILD_DAZZLED` 1 / `STARCHILD_UNDERTOW` 2 / `BURNING` 2 (2 / 3 / 3 at 12) and removes the status. Eclipse: the other two `_12` statuses; focused `RegainHitPoints(Nd4)`; tidal `STARCHILD_TIDE_N`; radiant `CreateExplosion(Projectile_Arcana_Inner_Spell_EclipseSpill_N)` between `STARCHILD_SPILL_TECH` on and off (N x 1d4 to allies, 2d4 Fire to enemies, 3 m). N: Outpouring 1, Cleansing Rain 2, Rekindle 3 (scaled in the variants: `upcast_status` now takes several prefixes), Hesperus 4. Every child applies `STARCHILD_FIRST_HEAL_TECH` after its riders. Lines under the Toolkit's 4096: Cleansing Rain's marked cleanse moved into `STARCHILD_RAIN_CLEANSE` (`OnApplyFunctors`, vanilla pattern); Outpouring's unmarked branch written "not Dusk and not Nightfall". The Great Star got its ExtraDescription (E7). Starfall status texts are drafts. **P14** (QA L12.1).
+
 ### 20 · Lists, progression, level map
 
 | Piece | Content |
@@ -393,6 +395,8 @@ HasStatus('STARCHILD_DAWNBRINGER',context.Source)))`.
 | `LevelMapValues.lsx` | `Starchild_GreatStar`: Lodestar Balm's dice by level (slot L1 at 1–2 … L6 at 11–12) |
 
 What each level grants is DESIGN §9 exactly; the QA checks the level-up screen against it.
+
+**Built 2026-12-13** (`_wip/Starchild/arc0025/200_apply_lsx.pl`, both copies). Lists: Level 1 Sing a Hymn, Comet, Outpouring · 2 Lantern, Hesperus (new) · 3 Cleansing Rain · 5 Rekindle · 6 Halo, Guiding Light (new) · 7 Elpis' Jar · 9 Tether, Stillness · 10 Long Twilight, Flare (new) · 11 Dawnbringer; the empty Level 12 list deleted. Progression: Dusk at 1 (both rows; the 3.1 CosmicOmen passives, deleted in feature 0, leave), Awakening + Tier I at 3, Nightfall at 4, Tier II at 7, Light in the Dark at 8, Tier III at 12. No `LevelMapValues` row (19a sizes The Great Star by class level). New list UUIDs in 52.04.
 
 ### 21 · PC edition
 
@@ -416,6 +420,7 @@ The Great Star in the Aspect map; `ARCANA_CardFamilies`: the Starchild rows. `Ca
 | P11 | Sun Dog moves the mark on death | Osiris on `Died` | L6 |
 | P12 | Undying Hope at 1 HP, then a mark | apply the mark in the Downed status's functors | L3 |
 | P13 | `UseSpell` from Osiris casts a hidden cost-free heal | the card heals once on cast, no second turn | L3 |
+| P14 | A status cleanses on apply (`STARCHILD_RAIN_CLEANSE`, duration 0) and the Eclipse spill skips its target | the cleanse back in the spell (shorter Hymn lines); the target also takes the spill | L12 |
 
 ## Tests
 

@@ -1,0 +1,239 @@
+# ARC-0025 feature 19b -- Tier II Starfall and Tier III Eclipse (SPEC_ARC-0025 §19; DESIGN §4.2, §8.3, §8.4; SC19).
+# Written by 191_mk_starfall.pl from the game's current Spell_Target.txt. Owner 2026-12-13: the four single-target cards
+# count (Outpouring, Hesperus, Cleansing Rain, Rekindle; Elpis' Jar, Flare and The Great Star do not); Eclipse joins the
+# shapes of the two Hymns she isn't singing, at the card's slot level N (focused +N x 1d4; tidal STARCHILD_TIDE_N;
+# radiant: Projectile_Arcana_Inner_Spell_EclipseSpill_N, N x 1d4 to allies within 3 m and 2d4 Fire to enemies).
+# As built:
+# - The gate: every one of the 12 children applies STARCHILD_FIRST_HEAL_TECH to her after its riders (Outpouring did
+#   already); the riders need its absence. Tier II / III read the tier statuses (ASPECT_AWAKENED_STAR_II / _III;
+#   the tier passives are also granted by level, so they cannot tell) instead of the named statuses of the SPEC row.
+# - Starfall: STARCHILD_STARFALL_<HYMN> on the ally for 2 turns (the window), _12 from class level 12 (+1 turn on the
+#   condition); its hidden OnAttack passive (the old Moonlit pattern) passes the condition on the ally's next hit on an
+#   enemy and removes the status. Dazzled 1 / half movement (STARCHILD_UNDERTOW) 2 / Burning 2; 2 / 3 / 3 at 12.
+# - Eclipse (Tier III, so level 12): the other two _12 statuses and the two missing shapes. N: Outpouring 1,
+#   Cleansing Rain 2, Rekindle 3 (the variants scale dice, tide and spill: upcast_status), Hesperus 4 (no upcast; the
+#   Daystar size). The spill target is kept out with STARCHILD_SPILL_TECH around the explosion.
+# - Line length (Toolkit limit 4096): Cleansing Rain's marked cleanse (17 RemoveStatus) moves into STARCHILD_RAIN_CLEANSE
+#   (OnApplyFunctors, the vanilla pattern), and Outpouring's unmarked branch is written "not Dusk and not Nightfall"
+#   (the same logic).
+# - The Great Star gets its ExtraDescription (01_texts E7, missed in 19a).
+# Texts of the Starfall statuses are drafts for the English review.
+
+@loca SC_DAZZLED_NAME Dazzled
+@loca SC_DAZZLED_DESC Blinded by starlight. Attack rolls are reduced by [1].
+@loca SC_ESPILL_NAME Eclipse
+@loca SC_GSTAR_EXTRA It heals with the stars' light whatever Hymn you sang, as strongly as your highest spell slot, and costs no slot.
+@loca SC_SF_STARS_NAME Starfall: Stars
+@loca SC_SF_STARS_DESC Your next hit on an enemy within 2 turns leaves it <LSTag Type="Status" Tooltip="STARCHILD_DAZZLED">Dazzled</LSTag> for 1 turn.
+@loca SC_SF_STARS_12_DESC Your next hit on an enemy within 2 turns leaves it <LSTag Type="Status" Tooltip="STARCHILD_DAZZLED">Dazzled</LSTag> for 2 turns.
+@loca SC_SF_SUN_NAME Starfall: Sun
+@loca SC_SF_SUN_DESC Your next hit on an enemy within 2 turns sets it <LSTag Type="Status" Tooltip="BURNING">Burning</LSTag> for 2 turns.
+@loca SC_SF_SUN_12_DESC Your next hit on an enemy within 2 turns sets it <LSTag Type="Status" Tooltip="BURNING">Burning</LSTag> for 3 turns.
+@loca SC_SF_MOON_NAME Starfall: Moon
+@loca SC_SF_MOON_DESC Your next hit on an enemy within 2 turns halves its movement speed for 2 turns.
+@loca SC_SF_MOON_12_DESC Your next hit on an enemy within 2 turns halves its movement speed for 3 turns.
+
+@file Spell_Target
+@set Target_Arcana_Created_Spell_Outpouring_LodestarBalm SpellProperties "IF(not HasStatus('STARCHILD_AFTERGLOW',context.Source)):DealDamage(SELF,MaxHP/10,,);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):RegainHitPoints(1d10+1d8+SpellCastingAbilityModifier);IF((HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))):RegainHitPoints(1d10+1d4+SpellCastingAbilityModifier);IF(not HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(1d10+SpellCastingAbilityModifier);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source))) and HasStatus('STARCHILD_DAWNBRINGER_DAYSTAR',context.Source)):RegainHitPoints(1d4);IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)) and not (HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):RegainHitPoints(SpellCastingAbilityModifier);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(HasStatus('STARCHILD_NIGHTFALL')):RemoveStatus(STARCHILD_NIGHTFALL);IF((HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(HasStatus('STARCHILD_DUSK')):RemoveStatus(STARCHILD_DUSK);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and not ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS,100,2);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_TIDE_1,100,2);ApplyStatus(STARCHILD_SPILL_TECH,100,1);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):CreateExplosion(Projectile_Arcana_Inner_Spell_EclipseSpill_1);RemoveStatus(STARCHILD_SPILL_TECH);ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)"
+@set Target_Arcana_Created_Spell_Outpouring_NoondayPour SpellProperties "TARGET:IF(not HasStatus('STARCHILD_AFTERGLOW',context.Source)):DealDamage(SELF,MaxHP/10,,);TARGET:IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):ApplyStatus(SELF,STARCHILD_SPILL_TECH,100,1);TARGET:ApplyStatus(STARCHILD_SPILL_TECH,100,1);TARGET:IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):RegainHitPoints(1d6+1d8+SpellCastingAbilityModifier);TARGET:IF((HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))):RegainHitPoints(1d6+1d4+SpellCastingAbilityModifier);TARGET:IF(not HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(1d6+SpellCastingAbilityModifier);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH') and HasStatus('STARCHILD_SPILL_TECH',context.Source)):RegainHitPoints(1d4+1d4);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH') and not HasStatus('STARCHILD_SPILL_TECH',context.Source)):RegainHitPoints(1d4);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH') and HasStatus('STARCHILD_DAWNBRINGER_SUNRISE',context.Source)):RegainHitPoints(1d4);TARGET:GROUND:CreateExplosion(Projectile_Arcana_Inner_Spell_Outpouring_Sunburn);TARGET:IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source))) and HasStatus('STARCHILD_DAWNBRINGER_DAYSTAR',context.Source)):RegainHitPoints(1d4);TARGET:IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)) and not (HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):RegainHitPoints(SpellCastingAbilityModifier);TARGET:IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);TARGET:IF(HasStatus('STARCHILD_NIGHTFALL')):RemoveStatus(STARCHILD_NIGHTFALL);TARGET:IF((HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);TARGET:IF(HasStatus('STARCHILD_DUSK')):RemoveStatus(STARCHILD_DUSK);TARGET:RemoveStatus(STARCHILD_SPILL_TECH);TARGET:RemoveStatus(SELF,STARCHILD_SPILL_TECH);TARGET:IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and not ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN,100,2);TARGET:IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN_12,100,2);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS_12,100,2);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON_12,100,2);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(1d4);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_TIDE_1,100,2);TARGET:ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)"
+@set Target_Arcana_Created_Spell_Outpouring_RisingTide SpellProperties "IF(not HasStatus('STARCHILD_AFTERGLOW',context.Source)):DealDamage(SELF,MaxHP/10,,);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):RegainHitPoints(1d4+1d8+SpellCastingAbilityModifier);IF((HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))):RegainHitPoints(1d4+1d4+SpellCastingAbilityModifier);IF(not HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(1d4+SpellCastingAbilityModifier);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):ApplyStatus(STARCHILD_TIDE_2,100,2);IF(not (HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):ApplyStatus(STARCHILD_TIDE_1,100,2);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source))) and HasStatus('STARCHILD_DAWNBRINGER_DAYSTAR',context.Source)):RegainHitPoints(1d4);IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)) and not (HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):RegainHitPoints(SpellCastingAbilityModifier);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(HasStatus('STARCHILD_NIGHTFALL')):RemoveStatus(STARCHILD_NIGHTFALL);IF((HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(HasStatus('STARCHILD_DUSK')):RemoveStatus(STARCHILD_DUSK);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and not ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON,100,2);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(1d4);ApplyStatus(STARCHILD_SPILL_TECH,100,1);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):CreateExplosion(Projectile_Arcana_Inner_Spell_EclipseSpill_1);RemoveStatus(STARCHILD_SPILL_TECH);ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)"
+@set Target_Arcana_Inner_Spell_Hesperus_Hesperus SpellProperties "IF(not ClassLevelHigherOrEqualThan(5,'Arcana',context.Source)):RegainHitPoints(2d6+SpellCastingAbilityModifier);IF(ClassLevelHigherOrEqualThan(5,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):RegainHitPoints(3d6+SpellCastingAbilityModifier);IF(ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):RegainHitPoints(4d6+SpellCastingAbilityModifier);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source))) and HasStatus('STARCHILD_DAWNBRINGER_DAYSTAR',context.Source)):RegainHitPoints(4d4);IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)) and not (HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):RegainHitPoints(SpellCastingAbilityModifier);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(HasStatus('STARCHILD_NIGHTFALL')):RemoveStatus(STARCHILD_NIGHTFALL);IF((HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(HasStatus('STARCHILD_DUSK')):RemoveStatus(STARCHILD_DUSK);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and not ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS,100,2);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_TIDE_4,100,2);ApplyStatus(STARCHILD_SPILL_TECH,100,1);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):CreateExplosion(Projectile_Arcana_Inner_Spell_EclipseSpill_4);RemoveStatus(STARCHILD_SPILL_TECH);ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)"
+@set Target_Arcana_Inner_Spell_Hesperus_LastRay SpellProperties "TARGET:ApplyStatus(STARCHILD_SPILL_TECH,100,1);TARGET:IF(not ClassLevelHigherOrEqualThan(5,'Arcana',context.Source)):RegainHitPoints(1d6+SpellCastingAbilityModifier);TARGET:IF(ClassLevelHigherOrEqualThan(5,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):RegainHitPoints(2d6+SpellCastingAbilityModifier);TARGET:IF(ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):RegainHitPoints(3d6+SpellCastingAbilityModifier);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(1d4);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH') and HasStatus('STARCHILD_DAWNBRINGER_SUNRISE',context.Source)):RegainHitPoints(4d4);TARGET:IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source))) and HasStatus('STARCHILD_DAWNBRINGER_DAYSTAR',context.Source)):RegainHitPoints(4d4);TARGET:IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)) and not (HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):RegainHitPoints(SpellCastingAbilityModifier);TARGET:IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);TARGET:IF(HasStatus('STARCHILD_NIGHTFALL')):RemoveStatus(STARCHILD_NIGHTFALL);TARGET:IF((HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);TARGET:IF(HasStatus('STARCHILD_DUSK')):RemoveStatus(STARCHILD_DUSK);TARGET:RemoveStatus(STARCHILD_SPILL_TECH);TARGET:IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and not ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN,100,2);TARGET:IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN_12,100,2);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS_12,100,2);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON_12,100,2);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(4d4);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_TIDE_4,100,2);TARGET:ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)"
+@set Target_Arcana_Inner_Spell_Hesperus_Moonrise SpellProperties "IF(not ClassLevelHigherOrEqualThan(5,'Arcana',context.Source)):RegainHitPoints(1d6+SpellCastingAbilityModifier);IF(ClassLevelHigherOrEqualThan(5,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):RegainHitPoints(2d6+SpellCastingAbilityModifier);IF(ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):RegainHitPoints(3d6+SpellCastingAbilityModifier);IF(not ClassLevelHigherOrEqualThan(5,'Arcana',context.Source)):ApplyStatus(STARCHILD_TIDE_1,100,1);IF(ClassLevelHigherOrEqualThan(5,'Arcana',context.Source) and not ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):ApplyStatus(STARCHILD_TIDE_2,100,1);IF(ClassLevelHigherOrEqualThan(9,'Arcana',context.Source)):ApplyStatus(STARCHILD_TIDE_3,100,1);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source))) and HasStatus('STARCHILD_DAWNBRINGER_DAYSTAR',context.Source)):RegainHitPoints(4d4);IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)) and not (HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):RegainHitPoints(SpellCastingAbilityModifier);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(HasStatus('STARCHILD_NIGHTFALL')):RemoveStatus(STARCHILD_NIGHTFALL);IF((HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(HasStatus('STARCHILD_DUSK')):RemoveStatus(STARCHILD_DUSK);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and not ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON,100,2);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(4d4);ApplyStatus(STARCHILD_SPILL_TECH,100,1);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):CreateExplosion(Projectile_Arcana_Inner_Spell_EclipseSpill_4);RemoveStatus(STARCHILD_SPILL_TECH);ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)"
+@set Target_Arcana_Created_Spell_CleansingRain_Starwater SpellProperties "RemoveStatus(SG_Poisoned);RemoveStatus(SG_Disease);RemoveStatus(SG_Paralyzed);RemoveStatus(SG_Blinded);RemoveStatus(ASTARION_WEAK);IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):ApplyStatus(STARCHILD_RAIN_CLEANSE,100,0);IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):RegainHitPoints(2d8+SpellCastingAbilityModifier);IF(not Self() and (HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source))) and HasStatus('STARCHILD_DAWNBRINGER_DAYSTAR',context.Source)):RegainHitPoints(2d4);IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)) and (HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))):RegainHitPoints(SpellCastingAbilityModifier);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source))) and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF((HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source)) and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and not ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS,100,2);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_TIDE_2,100,2);ApplyStatus(STARCHILD_SPILL_TECH,100,1);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):CreateExplosion(Projectile_Arcana_Inner_Spell_EclipseSpill_2);RemoveStatus(STARCHILD_SPILL_TECH);ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)"
+@set Target_Arcana_Created_Spell_CleansingRain_Sunshower SpellProperties "TARGET:ApplyStatus(STARCHILD_SPILL_TECH,100,1);TARGET:RemoveStatus(SG_Poisoned);TARGET:RemoveStatus(SG_Disease);TARGET:RemoveStatus(SG_Paralyzed);TARGET:RemoveStatus(SG_Blinded);TARGET:RemoveStatus(ASTARION_WEAK);TARGET:IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):ApplyStatus(STARCHILD_RAIN_CLEANSE,100,0);TARGET:IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):RegainHitPoints(2d4+SpellCastingAbilityModifier);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Poisoned);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Disease);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Paralyzed);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Blinded);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(ASTARION_WEAK);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH') and HasStatus('STARCHILD_DAWNBRINGER_SUNRISE',context.Source)):RegainHitPoints(2d4);TARGET:IF(not Self() and (HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source))) and HasStatus('STARCHILD_DAWNBRINGER_DAYSTAR',context.Source)):RegainHitPoints(2d4);TARGET:IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)) and (HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))):RegainHitPoints(SpellCastingAbilityModifier);TARGET:IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source))) and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);TARGET:IF(HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);TARGET:IF((HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source)) and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);TARGET:IF(HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK);TARGET:RemoveStatus(STARCHILD_SPILL_TECH);TARGET:IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and not ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN,100,2);TARGET:IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN_12,100,2);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS_12,100,2);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON_12,100,2);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(2d4);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_TIDE_2,100,2);TARGET:ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)"
+@set Target_Arcana_Created_Spell_CleansingRain_Moondew SpellProperties "RemoveStatus(SG_Poisoned);RemoveStatus(SG_Disease);RemoveStatus(SG_Paralyzed);RemoveStatus(SG_Blinded);RemoveStatus(ASTARION_WEAK);IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):ApplyStatus(STARCHILD_RAIN_CLEANSE,100,0);IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):RegainHitPoints(2d4+SpellCastingAbilityModifier);IF((HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):ApplyStatus(STARCHILD_MOONDEW_FULL,100,2);IF(not (HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))):ApplyStatus(STARCHILD_MOONDEW,100,2);IF(not Self() and (HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source))) and HasStatus('STARCHILD_DAWNBRINGER_DAYSTAR',context.Source)):RegainHitPoints(2d4);IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)) and (HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))):RegainHitPoints(SpellCastingAbilityModifier);IF((HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source))) and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0);IF(HasStatus('STARCHILD_NIGHTFALL') and not Self()):RemoveStatus(STARCHILD_NIGHTFALL);IF((HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source)) and not Self()):ApplyStatus(STARCHILD_ANSWERED_DUSK_TECH,100,0);IF(HasStatus('STARCHILD_DUSK') and not Self()):RemoveStatus(STARCHILD_DUSK);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and not ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON,100,2);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(2d4);ApplyStatus(STARCHILD_SPILL_TECH,100,1);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):CreateExplosion(Projectile_Arcana_Inner_Spell_EclipseSpill_2);RemoveStatus(STARCHILD_SPILL_TECH);ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_Nova SpellProperties "RegainHitPoints(1);Resurrect(100,15);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and not ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS,100,2);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_TIDE_3,100,2);ApplyStatus(STARCHILD_SPILL_TECH,100,1);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):CreateExplosion(Projectile_Arcana_Inner_Spell_EclipseSpill_3);RemoveStatus(STARCHILD_SPILL_TECH);ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_PhoenixLight SpellProperties "TARGET:RegainHitPoints(1);TARGET:Resurrect(100,10);TARGET:RestoreResource(Movement,100%,0);TARGET:UseActionResource(ActionPoint,100%,0);TARGET:UseActionResource(BonusActionPoint,100%,0);TARGET:ApplyStatus(RESURRECTING,100,1);TARGET:ApplyStatus(STARCHILD_NIGHTFALL,100,-1);TARGET:ApplyStatus(STARCHILD_SPILL_TECH,100,1);TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(3d4);TARGET:RemoveStatus(STARCHILD_SPILL_TECH);TARGET:IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and not ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN,100,2);TARGET:IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN_12,100,2);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS_12,100,2);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON_12,100,2);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(3d4);TARGET:IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_TIDE_3,100,2);TARGET:ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_NewMoon SpellProperties "RegainHitPoints(1);Resurrect(100,10);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_TIDE_3,100,2);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and not ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON,100,2);IF((HasStatus('ASPECT_AWAKENED_STAR_II',context.Source) or HasStatus('ASPECT_AWAKENED_STAR_III',context.Source)) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source) and ClassLevelHigherOrEqualThan(12,'Arcana',context.Source)):ApplyStatus(STARCHILD_STARFALL_MOON_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_STARS_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):ApplyStatus(STARCHILD_STARFALL_SUN_12,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(3d4);ApplyStatus(STARCHILD_SPILL_TECH,100,1);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):CreateExplosion(Projectile_Arcana_Inner_Spell_EclipseSpill_3);RemoveStatus(STARCHILD_SPILL_TECH);ApplyStatus(SELF,STARCHILD_FIRST_HEAL_TECH,100,1)"
+
+@set Shout_Arcana_Created_Spell_Aspect_TheGreatStar ExtraDescription "{{SC_GSTAR_EXTRA}}"
+
+@file Passive
+@section STARCHILD PASSIVES
+
+new entry "Arcana_Passive_Starchild_Starfall_Stars"
+type "PassiveData"
+data "DisplayName" "{{SC_SF_STARS_NAME}}"
+data "Icon" "Spell_Evocation_DancingLights"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnAttack"
+data "Conditions" "IsHit() and Enemy()"
+data "StatsFunctors" "ApplyStatus(STARCHILD_DAZZLED,100,1);RemoveStatus(SELF,STARCHILD_STARFALL_STARS)"
+
+new entry "Arcana_Passive_Starchild_Starfall_Stars_12"
+type "PassiveData"
+data "DisplayName" "{{SC_SF_STARS_NAME}}"
+data "Icon" "Spell_Evocation_DancingLights"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnAttack"
+data "Conditions" "IsHit() and Enemy()"
+data "StatsFunctors" "ApplyStatus(STARCHILD_DAZZLED,100,2);RemoveStatus(SELF,STARCHILD_STARFALL_STARS_12)"
+
+new entry "Arcana_Passive_Starchild_Starfall_Sun"
+type "PassiveData"
+data "DisplayName" "{{SC_SF_SUN_NAME}}"
+data "Icon" "Spell_Evocation_DancingLights"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnAttack"
+data "Conditions" "IsHit() and Enemy()"
+data "StatsFunctors" "ApplyStatus(BURNING,100,2);RemoveStatus(SELF,STARCHILD_STARFALL_SUN)"
+
+new entry "Arcana_Passive_Starchild_Starfall_Sun_12"
+type "PassiveData"
+data "DisplayName" "{{SC_SF_SUN_NAME}}"
+data "Icon" "Spell_Evocation_DancingLights"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnAttack"
+data "Conditions" "IsHit() and Enemy()"
+data "StatsFunctors" "ApplyStatus(BURNING,100,3);RemoveStatus(SELF,STARCHILD_STARFALL_SUN_12)"
+
+new entry "Arcana_Passive_Starchild_Starfall_Moon"
+type "PassiveData"
+data "DisplayName" "{{SC_SF_MOON_NAME}}"
+data "Icon" "Spell_Evocation_DancingLights"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnAttack"
+data "Conditions" "IsHit() and Enemy()"
+data "StatsFunctors" "ApplyStatus(STARCHILD_UNDERTOW,100,2);RemoveStatus(SELF,STARCHILD_STARFALL_MOON)"
+
+new entry "Arcana_Passive_Starchild_Starfall_Moon_12"
+type "PassiveData"
+data "DisplayName" "{{SC_SF_MOON_NAME}}"
+data "Icon" "Spell_Evocation_DancingLights"
+data "Properties" "IsHidden"
+data "StatsFunctorContext" "OnAttack"
+data "Conditions" "IsHit() and Enemy()"
+data "StatsFunctors" "ApplyStatus(STARCHILD_UNDERTOW,100,3);RemoveStatus(SELF,STARCHILD_STARFALL_MOON_12)"
+
+@file Status_BOOST
+@section STARCHILD STATUS
+
+new entry "STARCHILD_RAIN_CLEANSE"
+type "StatusData"
+data "StatusType" "BOOST"
+data "Icon" "GenericIcon_Intent_Healing"
+data "StackId" "STARCHILD_RAIN_CLEANSE"
+data "OnApplyFunctors" "RemoveStatus(SG_Charmed);RemoveStatus(SG_Dominated);RemoveStatus(SG_Confused);RemoveStatus(SG_Mad);RemoveStatus(SG_Frightened);RemoveStatus(SG_Sleeping);RemoveStatus(SG_Sleeping_Magical);RemoveStatus(SG_Stunned);RemoveStatus(SG_Petrified);RemoveStatus(SG_Restrained);RemoveStatus(SG_Helpable_Condition);RemoveStatus(SG_Condition);RemoveStatus(BURNING);RemoveStatus(CHILLED);RemoveStatus(SHOCKED);RemoveStatus(SG_Cursed)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+
+new entry "STARCHILD_STARFALL_STARS"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_SF_STARS_NAME}}"
+data "Description" "{{SC_SF_STARS_DESC}}"
+data "Icon" "Spell_Evocation_DancingLights"
+data "StackId" "STARCHILD_STARFALL_STARS"
+data "StackType" "Overwrite"
+data "Passives" "Arcana_Passive_Starchild_Starfall_Stars"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "ForceOverhead"
+data "ManagedStatusEffectType" "Positive"
+
+new entry "STARCHILD_STARFALL_STARS_12"
+type "StatusData"
+data "StatusType" "BOOST"
+using "STARCHILD_STARFALL_STARS"
+data "Description" "{{SC_SF_STARS_12_DESC}}"
+data "Passives" "Arcana_Passive_Starchild_Starfall_Stars_12"
+
+new entry "STARCHILD_STARFALL_SUN"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_SF_SUN_NAME}}"
+data "Description" "{{SC_SF_SUN_DESC}}"
+data "Icon" "Spell_Evocation_DancingLights"
+data "StackId" "STARCHILD_STARFALL_SUN"
+data "StackType" "Overwrite"
+data "Passives" "Arcana_Passive_Starchild_Starfall_Sun"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "ForceOverhead"
+data "ManagedStatusEffectType" "Positive"
+
+new entry "STARCHILD_STARFALL_SUN_12"
+type "StatusData"
+data "StatusType" "BOOST"
+using "STARCHILD_STARFALL_SUN"
+data "Description" "{{SC_SF_SUN_12_DESC}}"
+data "Passives" "Arcana_Passive_Starchild_Starfall_Sun_12"
+
+new entry "STARCHILD_STARFALL_MOON"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_SF_MOON_NAME}}"
+data "Description" "{{SC_SF_MOON_DESC}}"
+data "Icon" "Spell_Evocation_DancingLights"
+data "StackId" "STARCHILD_STARFALL_MOON"
+data "StackType" "Overwrite"
+data "Passives" "Arcana_Passive_Starchild_Starfall_Moon"
+data "RemoveEvents" "OnCombatEnded"
+data "StatusPropertyFlags" "ForceOverhead"
+data "ManagedStatusEffectType" "Positive"
+
+new entry "STARCHILD_STARFALL_MOON_12"
+type "StatusData"
+data "StatusType" "BOOST"
+using "STARCHILD_STARFALL_MOON"
+data "Description" "{{SC_SF_MOON_12_DESC}}"
+data "Passives" "Arcana_Passive_Starchild_Starfall_Moon_12"
+
+new entry "STARCHILD_DAZZLED"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{SC_DAZZLED_NAME}}"
+data "Description" "{{SC_DAZZLED_DESC}}"
+data "DescriptionParams" "1d4"
+data "Icon" "Spell_Enchantment_Bane"
+data "StillAnimationType" "Weakened"
+data "StillAnimationPriority" "Weakened"
+data "StackId" "STARCHILD_DAZZLED"
+data "Boosts" "RollBonus(Attack,-1d4)"
+data "StatusPropertyFlags" "ForceOverhead"
+data "StatusEffect" "a15aaf6c-5fcd-4602-a7b5-343c98d49591"
+data "ManagedStatusEffectType" "Negative"
+
+@file Spell_Projectile
+@section Projectile_STARCHILD SPELLS
+
+new entry "Projectile_Arcana_Inner_Spell_EclipseSpill_1"
+type "SpellData"
+data "SpellType" "Projectile"
+data "SpellProperties" "AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(1d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)"
+data "ExplodeRadius" "3"
+data "TargetConditions" "not Dead()"
+data "DisplayName" "{{SC_ESPILL_NAME}}"
+data "Icon" "Spell_Evocation_HealingWord"
+data "Trajectories" "ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142"
+data "DamageType" "Fire"
+data "CastTextEvent" "Cast"
+
+new entry "Projectile_Arcana_Inner_Spell_EclipseSpill_2"
+type "SpellData"
+data "SpellType" "Projectile"
+using "Projectile_Arcana_Inner_Spell_EclipseSpill_1"
+data "SpellProperties" "AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(2d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)"
+
+new entry "Projectile_Arcana_Inner_Spell_EclipseSpill_3"
+type "SpellData"
+data "SpellType" "Projectile"
+using "Projectile_Arcana_Inner_Spell_EclipseSpill_2"
+data "SpellProperties" "AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(3d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)"
+
+new entry "Projectile_Arcana_Inner_Spell_EclipseSpill_4"
+type "SpellData"
+data "SpellType" "Projectile"
+using "Projectile_Arcana_Inner_Spell_EclipseSpill_3"
+data "SpellProperties" "AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(4d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)"
+
+new entry "Projectile_Arcana_Inner_Spell_EclipseSpill_5"
+type "SpellData"
+data "SpellType" "Projectile"
+using "Projectile_Arcana_Inner_Spell_EclipseSpill_4"
+data "SpellProperties" "AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(5d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)"
+
+new entry "Projectile_Arcana_Inner_Spell_EclipseSpill_6"
+type "SpellData"
+data "SpellType" "Projectile"
+using "Projectile_Arcana_Inner_Spell_EclipseSpill_5"
+data "SpellProperties" "AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(6d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)"
+

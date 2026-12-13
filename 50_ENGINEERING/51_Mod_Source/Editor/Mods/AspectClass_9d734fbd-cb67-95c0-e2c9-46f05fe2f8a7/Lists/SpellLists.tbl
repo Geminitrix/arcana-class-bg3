@@ -68,49 +68,63 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="06cf51c4-651d-4959-947d-82e8b8ea9d32" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 1" />
-        <field name="Spells" type="StringTableFieldDefinition" value="" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Util_Gen_SingAHymn;Target_Arcana_Drawn_Gen_Comet;Target_Arcana_Drawn_Gen_Outpouring" />
+      </fields>
+    </stat_object>
+    <stat_object color="#FF800080" is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="4b77d306-be5b-4378-96c9-48365fb45dbc" />
+        <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 2" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Util_Gen_Lantern;Target_Arcana_Drawn_Gen_Hesperus" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="dc0de737-2953-465d-9407-9f58e7391280" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 3" />
-        <field name="Spells" type="StringTableFieldDefinition" value="" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_CleansingRain" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="a8369c4e-5383-4680-85b0-3c5cd21f01a7" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 5" />
-        <field name="Spells" type="StringTableFieldDefinition" value="" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Rekindle" />
+      </fields>
+    </stat_object>
+    <stat_object color="#FF800080" is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="a9180422-9867-4add-8b1b-ab6e3b62ac69" />
+        <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 6" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Halo;Target_Arcana_Drawn_Gen_GuidingLight" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="37a31021-566b-4a78-a713-0eadc65c0fcb" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 7" />
-        <field name="Spells" type="StringTableFieldDefinition" value="" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_ElpisJar" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="30032bd8-7c3b-4ac5-a1df-88480ba61c29" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 9" />
-        <field name="Spells" type="StringTableFieldDefinition" value="" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Tether;Target_Arcana_Drawn_Gen_Stillness" />
+      </fields>
+    </stat_object>
+    <stat_object color="#FF800080" is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7e382fdb-7990-4f3f-a7cc-71ea25d93d52" />
+        <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 10" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_LongTwilight;Target_Arcana_Drawn_Gen_Flare" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="b544d37a-e65d-4cd4-8b33-6145ab1ef5ad" />
         <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 11" />
-        <field name="Spells" type="StringTableFieldDefinition" value="" />
-      </fields>
-    </stat_object>
-    <stat_object color="#FF800080" is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="c411afc3-58b2-4288-82d0-f4aaf951f543" />
-        <field name="Name" type="NameTableFieldDefinition" value="Starchild Level 12" />
-        <field name="Spells" type="StringTableFieldDefinition" value="" />
+        <field name="Spells" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Dawnbringer" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">

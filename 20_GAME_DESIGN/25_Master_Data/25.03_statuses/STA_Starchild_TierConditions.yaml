@@ -1,23 +1,17 @@
 id: STA_Starchild_TierConditions
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — R2 sizes approved (SC34)"
+reviewed: "2026-12-13 ARC-0025 — built (feature 19b): values moved from pending_build to the game; R2 sizes (SC34); Owner 2026-12-13: the four single-target cards carry it, Eclipse joins the two missing shapes at the card's slot level, ids approved; the 3.1 Moonlit / Sunlit / Eclipse retired"
 kind: status
 subclass: Starchild
-ticket: ARC-0023
-design: "21.04/Starchild/DESIGN.md §7, §8"
+ticket: ARC-0025
+design: "21.04/Starchild/DESIGN.md §4.2, §7, §8.3, §8.4"
 balance_report: "22.05/Starchild.md"
-game_ids: [STAR_MOONLIT, STAR_MOONLIT_II, STAR_SUNLIT, STAR_SUNLIT_II, STAR_ECLIPSE, Arcana_Passive_Star_Moonlit, Arcana_Passive_Star_Moonlit_II, Arcana_Passive_Star_Sunlit, Arcana_Passive_Star_Sunlit_II]
+game_ids: [STARCHILD_STARFALL_STARS, STARCHILD_STARFALL_STARS_12, STARCHILD_STARFALL_SUN, STARCHILD_STARFALL_SUN_12, STARCHILD_STARFALL_MOON, STARCHILD_STARFALL_MOON_12, Arcana_Passive_Starchild_Starfall_Stars, Arcana_Passive_Starchild_Starfall_Stars_12, Arcana_Passive_Starchild_Starfall_Sun, Arcana_Passive_Starchild_Starfall_Sun_12, Arcana_Passive_Starchild_Starfall_Moon, Arcana_Passive_Starchild_Starfall_Moon_12, STARCHILD_DAZZLED, Projectile_Arcana_Inner_Spell_EclipseSpill_1, STARCHILD_FIRST_HEAL_TECH]
 values:
-  moonlit:   { value: "1d4 / 2d4", unit: damage, type: Cold, note: "Tier I / II; the next hit also slows" }
-  sunlit:    { value: "1d4 / 2d4", unit: damage, type: Fire, note: "Tier II / III; the next hit also sets Burning 2 turns" }
-  eclipse:   { value: "Resistant to Cold and Fire", note: "Tier III, 2 turns" }
-  duration:  { value: 2, unit: turns, note: "or until the next hit" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  dazzled:       { value: "-1d4", unit: penalty, note: "Stars: attack rolls only (vanilla Bane without the saves)" }
-  moon_slow:     { value: "half movement", unit: penalty, note: "Moon" }
-  sun_burning:   { value: "vanilla Burning", note: "Sun: 1d4 Fire per turn" }
-  duration_next: { value: "Dazzled 1, half movement 2, Burning 2", unit: turns, note: "+1 turn each from level 12 (DM-B6); rides the ally's next hit within 2 turns" }
-  eclipse_next:  { value: "all three", note: "Tier III: from the first heal of the turn" }
-  retires:       { value: "moonlit, sunlit, eclipse", note: "no damage riders (SC18)" }
+  carriers:    { value: "Outpouring, Hesperus, Cleansing Rain, Rekindle (12 children)", note: "the first single-ally heal of her turn (SC19); Elpis' Jar, Flare and The Great Star never carry it" }
+  gate:        { value: 1, unit: turns, note: "STARCHILD_FIRST_HEAL_TECH on her, TickType StartTurn; every one of the 12 children applies it after its riders" }
+  window:      { value: 2, unit: turns, note: "STARCHILD_STARFALL_<HYMN> on the ally; spent by the ally's next hit on an enemy" }
+  dazzled:     { value: "-1d4", unit: penalty, note: "Stars: STARCHILD_DAZZLED, attack rolls only (vanilla Bane without the saves)" }
+  moon_slow:   { value: "half movement", unit: penalty, note: "Moon: STARCHILD_UNDERTOW (Tether's)" }
+  sun_burning: { value: "vanilla Burning", note: "Sun" }
+  duration:    { value: "Dazzled 1, half movement 2, Burning 2", unit: turns, note: "+1 turn each from class level 12 (the _12 statuses)" }
+  eclipse:     { value: "all three conditions + the two missing shapes", note: "Tier III: focused +N x 1d4, tidal STARCHILD_TIDE_N, radiant EclipseSpill_N (N x 1d4 to allies within 3 m, 2d4 Fire to enemies); N = slot level (Hesperus 4)" }

@@ -431,7 +431,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L7.3 · Only the first single-ally heal of the turn passes a condition
 - **Rule:** SC19; SPEC §4, §19 (P7)
 - **Steps:** Two heals on single allies in one turn (Outpouring, then Cleansing Rain); next turn heal again.
-- **Expected:** only the first heal passes; the next turn's first heal passes again.
+- **Expected:** only the first heal passes; the next turn's first heal passes again. As built (19b): Outpouring, Hesperus, Cleansing Rain and Rekindle carry it (Owner 2026-12-13); a Hesperus that answers on an enemy's turn spends the gate until her turn starts. Starfall needs the Tier II status (Awakened II), not only level 7: below the goal nothing passes.
 - **Fails if:** both pass, or the next turn's doesn't.
 - **Result:** —
 
@@ -598,7 +598,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L12.1 · Eclipse: the first heal is focused, radiant and tidal, and passes all three conditions
 - **Rule:** SC16, SC19; SPEC §19
 - **Steps:** At Tier III, the first single-ally heal of the turn; the ally hits an enemy.
-- **Expected:** the heal also spills (Sun) and leaves a tide (Moon); the enemy hit is Dazzled, half movement and Burning.
+- **Expected:** the heal also spills (Sun) and leaves a tide (Moon); the enemy hit is Dazzled, half movement and Burning. As built (19b): the heal gains the shapes of the two Hymns she is not singing, at the card's slot level N (Hesperus 4): Stars +N x 1d4 on the target; Sun N x 1d4 to the allies within 3 m (not the target, not her) and 2d4 Fire to enemies there; Moon the tide (STARCHILD_TIDE_N, 2 turns). **P14:** check the spill skips the target (the explosion may land after the tech status is gone) and that Cleansing Rain still lifts every condition on a marked ally (STARCHILD_RAIN_CLEANSE, a status that cleanses on apply).
 - **Fails if:** a shape or a condition is missing, or it happens on the second heal.
 - **Result:** —
 

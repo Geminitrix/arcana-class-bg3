@@ -1949,6 +1949,105 @@
         <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="2c28ea23-5c63-0c28-ffd6-fa7b09637342" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_RAIN_CLEANSE" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_RAIN_CLEANSE" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(SG_Charmed);RemoveStatus(SG_Dominated);RemoveStatus(SG_Confused);RemoveStatus(SG_Mad);RemoveStatus(SG_Frightened);RemoveStatus(SG_Sleeping);RemoveStatus(SG_Sleeping_Magical);RemoveStatus(SG_Stunned);RemoveStatus(SG_Petrified);RemoveStatus(SG_Restrained);RemoveStatus(SG_Helpable_Condition);RemoveStatus(SG_Condition);RemoveStatus(BURNING);RemoveStatus(CHILLED);RemoveStatus(SHOCKED);RemoveStatus(SG_Cursed)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="9205bd8b-782a-ba03-5d15-e4da2aac0993" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STARFALL_STARS" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h09fa6d46g68dag0a7fg0e42gc9f34973343c" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc5eff09dg8017g6215gfce5g4cca944112d3" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_STARFALL_STARS" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Starchild_Starfall_Stars" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="9ef44294-e072-1cea-bf8a-0a8515c8dddf" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STARFALL_STARS_12" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="9205bd8b-782a-ba03-5d15-e4da2aac0993" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h16a0b301gd30cgcfe5g3dbfga51ba584cb3e" version="1" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Starchild_Starfall_Stars_12" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="47112b4d-c817-ed85-9690-4eaacd0d08c2" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STARFALL_SUN" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h5b42f0b1g3a59gcb3cg8e8cgc4a655de32df" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hcf4bb5e9gdc04g2d54g6d82ge1c47521db8b" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_STARFALL_SUN" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Starchild_Starfall_Sun" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="275a8da4-b335-a44b-9bcd-4067311a9bca" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STARFALL_SUN_12" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="47112b4d-c817-ed85-9690-4eaacd0d08c2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc9ec1718g6827gcb33g4479gc115b8c1dbc0" version="1" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Starchild_Starfall_Sun_12" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5356c21f-5279-bf51-748a-d89392e9a7d5" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STARFALL_MOON" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h57bc1c11gf2e0ge8ffge800gda18ecae5a78" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h427234b8g4f7fg3fa7g9dcfgc7a4024b2ebc" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_STARFALL_MOON" />
+        <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Starchild_Starfall_Moon" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="907ccb05-2dc5-af1d-956b-566d6ee54385" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STARFALL_MOON_12" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5356c21f-5279-bf51-748a-d89392e9a7d5" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3841aff3g7ba3gc8f5g9ecdge68b7826cc75" version="1" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Starchild_Starfall_Moon_12" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="e04224b3-5fc5-5a93-3bf1-1d20f6217143" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_DAZZLED" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="heb74a3e7g7b35gca2eg5d8fg059e27905c39" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h8b216f9eg4203gca2egba6eg3ba7edc1e315" version="1" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="1d4" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Bane" />
+        <field name="StillAnimationType" type="EnumerationTableFieldDefinition" value="Weakened" enumeration_type_name="StatusAnimationType" version="1" />
+        <field name="StillAnimationPriority" type="EnumerationTableFieldDefinition" value="Weakened" enumeration_type_name="StillAnimPriority" version="1" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_DAZZLED" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="RollBonus(Attack,-1d4)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="a15aaf6c-5fcd-4602-a7b5-343c98d49591" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Negative" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="0ad2c4dd-f4a7-4b44-ae18-7dde502971e3" />

@@ -721,7 +721,7 @@
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(06cf51c4-651d-4959-947d-82e8b8ea9d32,,,,AlwaysPrepared)" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="464a3bfd-859a-43d5-a20d-d6a9270ce6eb" />
-        <field name="PassivesAdded" type="StringTableFieldDefinition" value="CosmicOmen;CosmicOmen_Rest;CosmicOmen_Ability" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Dusk" />
         <field name="Boosts" type="StringTableFieldDefinition" value="Proficiency(LightArmor);Proficiency(MediumArmor);Proficiency(Shields);Proficiency(Clubs);Proficiency(Daggers);Proficiency(Javelins);Proficiency(Maces);Proficiency(Quarterstaffs);Proficiency(Sickles);Proficiency(Spears)" />
         <field name="IsMulticlass" type="BoolTableFieldDefinition" value="True" />
       </fields>
@@ -736,7 +736,7 @@
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="Boosts" type="StringTableFieldDefinition" value="ProficiencyBonus(SavingThrow,Wisdom);ProficiencyBonus(SavingThrow,Constitution);Proficiency(LightArmor);Proficiency(MediumArmor);Proficiency(Shields);Proficiency(Clubs);Proficiency(Daggers);Proficiency(Javelins);Proficiency(Maces);Proficiency(Quarterstaffs);Proficiency(Sickles);Proficiency(Spears)" />
         <field name="Selectors" type="StringTableFieldDefinition" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(b65fa7bc-0683-47eb-bb87-25ef7b4625b7,4);SelectSkillsExpertise(f974ebd6-3725-4b90-bb5c-2b647d41615d,2);AddSpells(06cf51c4-651d-4959-947d-82e8b8ea9d32,,,,AlwaysPrepared)" />
-        <field name="PassivesAdded" type="StringTableFieldDefinition" value="CosmicOmen;CosmicOmen_Rest;CosmicOmen_Ability" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Dusk" />
         <field name="IsMulticlass" type="BoolTableFieldDefinition" value="False" />
       </fields>
     </stat_object>
@@ -748,6 +748,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Starchild" />
         <field name="Level" type="ByteTableFieldDefinition" value="2" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(4b77d306-be5b-4378-96c9-48365fb45dbc,,,,AlwaysPrepared)" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
@@ -758,7 +759,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Starchild" />
         <field name="Level" type="ByteTableFieldDefinition" value="3" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
-        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Star_I;Arcana_Passive_Aspect_Star_Awakening" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Star_Awakening;Arcana_Passive_Aspect_Star_I" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(dc0de737-2953-465d-9407-9f58e7391280,,,,AlwaysPrepared)" />
       </fields>
     </stat_object>
@@ -770,6 +771,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Starchild" />
         <field name="Level" type="ByteTableFieldDefinition" value="4" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Nightfall" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
@@ -791,6 +793,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Starchild" />
         <field name="Level" type="ByteTableFieldDefinition" value="6" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(a9180422-9867-4add-8b1b-ab6e3b62ac69,,,,AlwaysPrepared)" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
@@ -813,6 +816,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Starchild" />
         <field name="Level" type="ByteTableFieldDefinition" value="8" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_LightInTheDark" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
@@ -834,6 +838,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Starchild" />
         <field name="Level" type="ByteTableFieldDefinition" value="10" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
+        <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(7e382fdb-7990-4f3f-a7cc-71ea25d93d52,,,,AlwaysPrepared)" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">
@@ -856,7 +861,6 @@
         <field name="Level" type="ByteTableFieldDefinition" value="12" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Star_III" />
-        <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(c411afc3-58b2-4288-82d0-f4aaf951f543,,,,AlwaysPrepared)" />
       </fields>
     </stat_object>
     <stat_object color="#FF800080" is_substat="false">

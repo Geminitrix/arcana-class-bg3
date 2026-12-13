@@ -1994,4 +1994,17 @@
   <content contentuid="h744353f9g7407g9c2dgdc49ge5f22b486b0e" version="1">Raise the great star over the field. For 2 turns, on each of your turns it heals the ally in &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt; with the fewest hit points and answers the mark.</content>
   <content contentuid="hf487e093ge236gae65g9206g4a73773eda48" version="1">A great star shines over the field. On each of your turns, it heals the ally in &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt; with the fewest hit points and answers the mark.</content>
   <content contentuid="h2e25d3f7gb31dg4ec7g93cbg4affffee56b7" version="1">The great star answers: the Stars' focused heal at your highest spell slot, without spending it.</content>
+  <content contentuid="heb74a3e7g7b35gca2eg5d8fg059e27905c39" version="1">Dazzled</content>
+  <content contentuid="h8b216f9eg4203gca2egba6eg3ba7edc1e315" version="1">Blinded by starlight. Attack rolls are reduced by [1].</content>
+  <content contentuid="hf59217dagd463gb064g9962gfd741dce0b3e" version="1">Eclipse</content>
+  <content contentuid="h93c5be20g316eg8e30g6dacgd83142d4a6a3" version="1">It heals with the stars' light whatever Hymn you sang, as strongly as your highest spell slot, and costs no slot.</content>
+  <content contentuid="h09fa6d46g68dag0a7fg0e42gc9f34973343c" version="1">Starfall: Stars</content>
+  <content contentuid="hc5eff09dg8017g6215gfce5g4cca944112d3" version="1">Your next hit on an enemy within 2 turns leaves it &lt;LSTag Type="Status" Tooltip="STARCHILD_DAZZLED"&gt;Dazzled&lt;/LSTag&gt; for 1 turn.</content>
+  <content contentuid="h16a0b301gd30cgcfe5g3dbfga51ba584cb3e" version="1">Your next hit on an enemy within 2 turns leaves it &lt;LSTag Type="Status" Tooltip="STARCHILD_DAZZLED"&gt;Dazzled&lt;/LSTag&gt; for 2 turns.</content>
+  <content contentuid="h5b42f0b1g3a59gcb3cg8e8cgc4a655de32df" version="1">Starfall: Sun</content>
+  <content contentuid="hcf4bb5e9gdc04g2d54g6d82ge1c47521db8b" version="1">Your next hit on an enemy within 2 turns sets it &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burning&lt;/LSTag&gt; for 2 turns.</content>
+  <content contentuid="hc9ec1718g6827gcb33g4479gc115b8c1dbc0" version="1">Your next hit on an enemy within 2 turns sets it &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burning&lt;/LSTag&gt; for 3 turns.</content>
+  <content contentuid="h57bc1c11gf2e0ge8ffge800gda18ecae5a78" version="1">Starfall: Moon</content>
+  <content contentuid="h427234b8g4f7fg3fa7g9dcfgc7a4024b2ebc" version="1">Your next hit on an enemy within 2 turns halves its movement speed for 2 turns.</content>
+  <content contentuid="h3841aff3g7ba3gc8f5g9ecdge68b7826cc75" version="1">Your next hit on an enemy within 2 turns halves its movement speed for 3 turns.</content>
 </contentList>

@@ -662,6 +662,60 @@
         <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="348f8acc-af5e-9869-b1e0-ad770dcbbe03" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_1" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(1d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
+        <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="3" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead()" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf59217dagd463gb064g9962gfd741dce0b3e" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
+        <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
+        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="1bfe6e59-3b70-b706-8898-4cf3bd37bf94" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_2" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="348f8acc-af5e-9869-b1e0-ad770dcbbe03" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(2d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="27089365-b087-bf46-9954-50df1399d975" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_3" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="1bfe6e59-3b70-b706-8898-4cf3bd37bf94" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(3d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="50453b83-69c1-1cfb-104c-c0f26fba0c0d" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="27089365-b087-bf46-9954-50df1399d975" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(4d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="267f4573-98d4-a5ca-654d-7aa5393f726b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="50453b83-69c1-1cfb-104c-c0f26fba0c0d" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(5d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="056e71bb-27ce-3bcc-6004-7114c28e6f32" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="267f4573-98d4-a5ca-654d-7aa5393f726b" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(6d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="79cc101d-7c70-4efe-a167-0a69a60cb3e6" />

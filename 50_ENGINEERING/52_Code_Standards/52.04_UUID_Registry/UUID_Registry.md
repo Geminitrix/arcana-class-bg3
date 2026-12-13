@@ -12,3 +12,6 @@ UUIDs that already existed before a ticket reused them (a placeholder row rewrit
 | `7e438827-66b6-49e9-9ecd-56c9f3fc01c0` | `Lists/SpellLists.lsx` | Lionheart Level 6 (Roar / Seal) | ARC-0009 |
 | `003c1476-218b-4aec-848b-c89f4d0f21c7` | `Lists/SpellLists.lsx` | Lionheart Level 10 (Fang / Palm) | ARC-0009 |
 | `d8d5eba5-a413-45c3-b43b-11588cf19e4b` | `Lists/SpellLists.lsx` | Lionheart Level 11 (Lion's Judgement) | ARC-0009 |
+| `4b77d306-be5b-4378-96c9-48365fb45dbc` | `Lists/SpellLists.lsx` | Starchild Level 2 (Lantern, Hesperus) | ARC-0025 |
+| `a9180422-9867-4add-8b1b-ab6e3b62ac69` | `Lists/SpellLists.lsx` | Starchild Level 6 (Halo, Guiding Light) | ARC-0025 |
+| `7e382fdb-7990-4f3f-a7cc-71ea25d93d52` | `Lists/SpellLists.lsx` | Starchild Level 10 (Long Twilight, Flare) | ARC-0025 |

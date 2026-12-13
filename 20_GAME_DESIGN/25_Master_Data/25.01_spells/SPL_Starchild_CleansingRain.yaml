@@ -11,6 +11,7 @@ values:
   range:      { value: 6, unit: metres }
   cooldown:   { value: "short rest", note: "OncePerShortRest on the container and each child" }
   upcast_die: { value: each, unit: healing, note: "N x 1d4 / 1d8 written 2d4 / 2d8 at slot 2; one die more per slot (gen_upcast_variants.pl)" }
+  upcast_status: { value: "STARCHILD_TIDE Projectile_Arcana_Inner_Spell_EclipseSpill", note: "the Eclipse tide and spill, written _2 for the card level (19b)" }
   conditions_unmarked: { value: 5, unit: count, note: "the vanilla Lesser Restoration list: SG_Poisoned, SG_Disease, SG_Paralyzed, SG_Blinded, ASTARION_WEAK (Owner 2026-12-10: the functors can't pick one condition)" }
   conditions_marked:   { value: 21, unit: count, note: "the 3.1 Solar Purge list without SG_Polymorph: SG_Charmed, SG_Dominated, SG_Confused, SG_Mad, SG_Frightened, SG_Sleeping, SG_Sleeping_Magical, SG_Paralyzed, SG_Stunned, SG_Petrified, SG_Blinded, SG_Restrained, SG_Helpable_Condition, SG_Condition, BURNING, CHILLED, SHOCKED, SG_Poisoned, SG_Cursed, SG_Disease, ASTARION_WEAK; the mark answered, no answer bonus" }
   marked_heal:     { value: "1d4 per slot level + spellcasting modifier", unit: healing }

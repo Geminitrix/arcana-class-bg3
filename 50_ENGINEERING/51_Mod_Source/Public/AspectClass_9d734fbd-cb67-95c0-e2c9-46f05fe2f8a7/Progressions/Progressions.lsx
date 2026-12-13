@@ -583,7 +583,7 @@
                     <attribute id="IsMulticlass" type="bool" value="true"/>
                     <attribute id="Level" type="uint8" value="1"/>
                     <attribute id="Name" type="LSString" value="Starchild"/>
-                    <attribute id="PassivesAdded" type="LSString" value="CosmicOmen;CosmicOmen_Rest;CosmicOmen_Ability"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Dusk"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(06cf51c4-651d-4959-947d-82e8b8ea9d32,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="464a3bfd-859a-43d5-a20d-d6a9270ce6eb"/>
@@ -594,7 +594,7 @@
                     <attribute id="IsMulticlass" type="bool" value="false"/>
                     <attribute id="Level" type="uint8" value="1"/>
                     <attribute id="Name" type="LSString" value="Starchild"/>
-                    <attribute id="PassivesAdded" type="LSString" value="CosmicOmen;CosmicOmen_Rest;CosmicOmen_Ability"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Dusk"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="SelectAbilityBonus(b9149c8e-52c8-46e5-9cb6-fc39301c05fe,AbilityBonus,2,1);SelectSkills(b65fa7bc-0683-47eb-bb87-25ef7b4625b7,4);SelectSkillsExpertise(f974ebd6-3725-4b90-bb5c-2b647d41615d,2);AddSpells(06cf51c4-651d-4959-947d-82e8b8ea9d32,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="464a3bfd-859a-43d5-a20d-d6a9270ce6eb"/>
@@ -604,13 +604,14 @@
                     <attribute id="Level" type="uint8" value="2"/>
                     <attribute id="Name" type="LSString" value="Starchild"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="AddSpells(4b77d306-be5b-4378-96c9-48365fb45dbc,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="464a3bfd-859a-43d5-a20d-d6a9270ce6eb"/>
                     <attribute id="UUID" type="guid" value="5aeac789-0ed2-4b08-b0fd-a866866e228c"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="3"/>
                     <attribute id="Name" type="LSString" value="Starchild"/>
-                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Star_I;Arcana_Passive_Aspect_Star_Awakening"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Star_Awakening;Arcana_Passive_Aspect_Star_I"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(dc0de737-2953-465d-9407-9f58e7391280,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="464a3bfd-859a-43d5-a20d-d6a9270ce6eb"/>
@@ -619,6 +620,7 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="4"/>
                     <attribute id="Name" type="LSString" value="Starchild"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Nightfall"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="464a3bfd-859a-43d5-a20d-d6a9270ce6eb"/>
                     <attribute id="UUID" type="guid" value="db39192b-6139-429c-99fe-218366047e22"/>
@@ -635,6 +637,7 @@
                     <attribute id="Level" type="uint8" value="6"/>
                     <attribute id="Name" type="LSString" value="Starchild"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="AddSpells(a9180422-9867-4add-8b1b-ab6e3b62ac69,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="464a3bfd-859a-43d5-a20d-d6a9270ce6eb"/>
                     <attribute id="UUID" type="guid" value="283dda3a-a412-44fc-9db3-ebd381d5800b"/>
                 </node>
@@ -650,6 +653,7 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="8"/>
                     <attribute id="Name" type="LSString" value="Starchild"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_LightInTheDark"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="464a3bfd-859a-43d5-a20d-d6a9270ce6eb"/>
                     <attribute id="UUID" type="guid" value="f447af6a-70cd-4960-9d98-0e4d2a0681c7"/>
@@ -666,6 +670,7 @@
                     <attribute id="Level" type="uint8" value="10"/>
                     <attribute id="Name" type="LSString" value="Starchild"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="AddSpells(7e382fdb-7990-4f3f-a7cc-71ea25d93d52,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="464a3bfd-859a-43d5-a20d-d6a9270ce6eb"/>
                     <attribute id="UUID" type="guid" value="7284f879-0efa-43c6-9115-c0a034289265"/>
                 </node>
@@ -682,7 +687,6 @@
                     <attribute id="Name" type="LSString" value="Starchild"/>
                     <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Star_III"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
-                    <attribute id="Selectors" type="LSString" value="AddSpells(c411afc3-58b2-4288-82d0-f4aaf951f543,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="464a3bfd-859a-43d5-a20d-d6a9270ce6eb"/>
                     <attribute id="UUID" type="guid" value="a78eaf69-9b36-4014-b00c-04665b240129"/>
                 </node>
