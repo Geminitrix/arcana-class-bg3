@@ -1,0 +1,10 @@
+DB_ARCANA_Starchild_Burst("STARCHILD_HESPERUS_SPILL_TECH", "Projectile_Arcana_Inner_Spell_Hesperus_Spill", 1);
+DB_ARCANA_Starchild_Burst("STARCHILD_RAIN_SPILL_TECH", "Projectile_Arcana_Inner_Spell_CleansingRain_Spill", 2);
+DB_ARCANA_Starchild_Burst("STARCHILD_RAIN_SPILL_TECH_3", "Projectile_Arcana_Inner_Spell_CleansingRain_Spill_3", 3);
+DB_ARCANA_Starchild_Burst("STARCHILD_RAIN_SPILL_TECH_4", "Projectile_Arcana_Inner_Spell_CleansingRain_Spill_4", 4);
+DB_ARCANA_Starchild_Burst("STARCHILD_RAIN_SPILL_TECH_5", "Projectile_Arcana_Inner_Spell_CleansingRain_Spill_5", 5);
+DB_ARCANA_Starchild_Burst("STARCHILD_RAIN_SPILL_TECH_6", "Projectile_Arcana_Inner_Spell_CleansingRain_Spill_6", 6);
+DB_ARCANA_Starchild_Burst("STARCHILD_REKINDLE_SPILL_TECH", "Projectile_Arcana_Inner_Spell_Rekindle_Spill", 3);
+DB_ARCANA_Starchild_Burst("STARCHILD_REKINDLE_SPILL_TECH_4", "Projectile_Arcana_Inner_Spell_Rekindle_Spill_4", 4);
+DB_ARCANA_Starchild_Burst("STARCHILD_REKINDLE_SPILL_TECH_5", "Projectile_Arcana_Inner_Spell_Rekindle_Spill_5", 5);
+DB_ARCANA_Starchild_Burst("STARCHILD_REKINDLE_SPILL_TECH_6", "Projectile_Arcana_Inner_Spell_Rekindle_Spill_6", 6);

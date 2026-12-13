@@ -406,3 +406,12 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   `_wip` copy is updated; check_osiris 46 goals 0 errors on the 51 copy). Found while preparing it, not yet fixed: the
   Sun children of the same cards (Hesperus Last Ray, Cleansing Rain Sunshower, Rekindle Phoenix Light) carry
   `AreaRadius 3`, the cause of Noonday Pour's doubled cost / heal / answer — same bug class, to confirm with the Owner.
+- 2026-12-13 — **Sun children to one target (Owner: "Sim, incluir")** — prepared with the Eclipse move, waiting for
+  `[fechado] ARC-0025`. Last Ray, Sunshower (+_3–_6) and Phoenix Light (+_4–_6) lose `AreaRadius 3` and `TARGET:`; each
+  AOE spill becomes its own projectile `Projectile_Arcana_Inner_Spell_<Hesperus|CleansingRain|Rekindle>_Spill[_k]`
+  (copy of the Outpouring spill: ExplodeRadius 3, same functors as before), and the spell puts `STARCHILD_SPILL_TECH` +
+  `STARCHILD_<HESPERUS|RAIN|REKINDLE>_SPILL_TECH[_k]` (new, hidden) on the ally. The goal table becomes
+  `DB_ARCANA_Starchild_Burst(Status, Spill, N)` for both the Eclipse and these spills.
+  `205_mk_sun_children.pl` → `205_sun_children.patch` + `205_goal_rows.txt`; goal edit `206_goal_burst.pl`.
+  check_castable 10 OK; check_osiris 46 goals 0 errors (51 copy). Apply order: 203 patch, 205 patch, goal copy, then
+  docs (DESIGN, SPEC §3/§4, SPL files) and QA_ARC-0025 replays.
