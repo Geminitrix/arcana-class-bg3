@@ -158,13 +158,17 @@ AND
 DB_ARCANA_Starchild_PourTarget(_SC, _Old, _OldID)
 THEN
 NOT DB_ARCANA_Starchild_PourTarget(_SC, _Old, _OldID);
+PROC_ARCANA_Starchild_PourClear(_SC, _OldID);
 
+// The mark is read here, before the heal lands: a heal that lifts the ally above 1/2 fires HitpointsChanged before
+// CastSpell, and the Dusk goal's rising rule takes the mark off first (osirislog 2026-12-13 19:55, QA L3.2).
 IF
 UsingSpellOnTarget((CHARACTER)_SC, (CHARACTER)_Ally, _Spell, _, _, _ID)
 AND
 DB_ARCANA_Starchild_Pour(_Spell, _, _)
 THEN
 DB_ARCANA_Starchild_PourTarget(_SC, _Ally, _ID);
+PROC_ARCANA_Starchild_PourRead(_SC, _Ally, _ID);
 
 IF
 CastSpell((CHARACTER)_SC, _Spell, _, _, _ID)
@@ -175,7 +179,6 @@ DB_ARCANA_Starchild_PourTarget(_SC, _Ally, _ID)
 THEN
 NOT DB_ARCANA_Starchild_PourTarget(_SC, _Ally, _ID);
 DB_ARCANA_Starchild_PourCast(_SC, _Ally, _Hymn, _N, _ID);
-PROC_ARCANA_Starchild_PourRead(_SC, _Ally, _ID);
 
 PROC
 PROC_ARCANA_Starchild_PourRead((CHARACTER)_SC, (CHARACTER)_Ally, (INTEGER)_ID)

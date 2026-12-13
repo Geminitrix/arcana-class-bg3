@@ -460,3 +460,11 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   Checks: check_enums OK, check_cards OK, check_osiris 0 errors, validate 0 errors, selftest 1597 equal, XML parses, no
   old loca version left. Docs: SPEC §6 note; QA L2.7, L3.1. Not verified in game: one reaction per Hymn, the greyed-out
   panel, the `DISEASED` tooltip.
+- 2026-12-13 — **Awakening count missed Outpouring answers, prepared (gate closed)**. Owner: at level 3, two heals on
+  an ally in Dusk gave no Awakening progress. osirislog 19:55: the two Rising Tide (`_2`) casts healed the ally from
+  11% to 100%; `HitpointsChanged` ran before `CastSpell`, the Dusk goal's rising rule lifted the mark, and
+  `PROC_ARCANA_Starchild_PourRead` (called on `CastSpell`) found no mark, so no answer and no count. The level 2 Lodestar
+  Balm cast shows the same. (The five Hesperus answers earlier in the log were at level 2, before the Awakening passive.)
+  Fix in `_wip/Starchild/arc0025/ARCANA_Starchild_Outpouring.txt`: the mark is read on `UsingSpellOnTarget`, before the
+  heal lands; a new target clears the previous unfinished cast's read. check_osiris on the 51 goals + this copy: 0
+  errors. Apply with `[fechado] ARC-0025` (copy the goal, then the Owner recompiles the Story).
