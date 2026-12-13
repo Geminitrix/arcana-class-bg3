@@ -471,3 +471,17 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
 - 2026-12-13 — **Applied (`[fechado] ARC-0025`)**: `ARCANA_Starchild_Outpouring.txt` copied from `_wip` (the mark is
   read on `UsingSpellOnTarget`). Backup `90_ARCHIVE/94_Safety_Backups/ARC-0025_2026-12-13_pour_read/`. check_osiris 46
   goals 0 errors, validate 0 errors. SPEC §4 note, QA L3.2. Needs the Owner's Story recompile; not verified in game.
+- 2026-12-13 — **QA round 4, prepared (gate closed)**. Owner answers: marks persist ("Toda cura responde"); Sunshower
+  neighbours lose what the target lost ("Igual ao alvo"). `_wip/Starchild/arc0025/213_marks_stay.patch` (written by
+  `213_mk_marks_stay.pl` from the 51 copy): the 56 `IF(...):RemoveStatus(STARCHILD_DUSK|NIGHTFALL)` functors of 28 heal
+  entries go (Cleansing Rain, Elpis' Jar, Flare, the Hesperus heals, The Great Star, with upcasts); Sunshower puts the
+  hidden `STARCHILD_RAIN_FULL_TECH` on her when the target is marked and the rain spill then applies
+  `STARCHILD_RAIN_CLEANSE` (new status). Goal copy `_wip/.../ARCANA_Starchild_Dusk.txt`: the Answered -> Lift rule goes.
+  check_osiris on the 51 goals + this copy: 0 errors; longest patch line 3511.
+  Toolkit freeze (Owner: "nada na tela"): no Osiris loop and no mod error at combat start (osirislog 20:14, log 20:12).
+  At the moment the Owner quit, a reaction popup (`ReactionsPopup`, Portent icon `Interrupt_Portent_14`) had been open
+  10 s; every other popup closed within 1 s. Lead, not proven: an invisible reaction prompt holding the input. Portent
+  comes from the Arcana base class at level 2 (by design). Other findings (not ARC-0025): `COMPREHEND_MISTERY` boosts
+  `MinimumRollResult(SkillCheck,20,X)` fail to parse (expects 2 parameters); the `ArcanaReactHesperus` action resource
+  icon is missing (`Assets/Shared/Resources/ArcanaReactHesperus.png`); stale loca versions in Veilwalker and Kingmaker
+  descriptions (the game falls back).
