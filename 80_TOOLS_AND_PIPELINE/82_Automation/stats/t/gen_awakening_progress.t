@@ -11,7 +11,7 @@ sub block { my ($p, $id) = @_; my ($b) = $p =~ /(^new entry "\Q$id\E"\n.*?)\n\n/
 my %goals = Awake::goals();
 is_deeply($goals{TEMPERANCE}, [3, 6, 15], 'goals read from the live ARCANA_Aspect_Common rows (Temperance)');
 is_deeply($goals{FOOL}, [3, 5, 8], 'goals: Fool');
-is_deeply($goals{STAR}, [500, 800, 1200], 'goals: Star (healing x 100 / level)');
+is_deeply($goals{STAR}, [3, 5, 8], 'goals: Star (marks answered, ARC-0025)');
 
 my ($p, %lt) = Awake::build_patch();
 my @ids = map { my $a = $_; map { "ASPECT_PROGRESS_${a}_$_" } qw(I II III) } @Awake::ORDER;
@@ -30,7 +30,7 @@ is($lt{AW_ASPECT_PROGRESS_STRENGTH_III_DESC}, '<LSTag Type="Status" Tooltip="LIO
 unlike($p, qr/^\@loca \S+ Spend .*Courage.* during a fight/m, 'Strength: its Awakening passive belongs to gen_lionheart (not in this patch)');
 like(block($p, 'ASPECT_PROGRESS_STRENGTH_I'), qr/^data "Icon" "Action_Mag_SpellSlotRestoration"$/m, 'Strength: the Awakening icon');
 is($lt{AW_ASPECT_PROGRESS_TEMPERANCE_I_DESC}, 'Reactions left to cause to awaken Resonance.', 'text: what is left and the next tier');
-is($lt{AW_ASPECT_PROGRESS_STAR_II_DESC}, 'Hit points left to heal to awaken Sunrise.', 'text: Star in hit points');
+like($lt{AW_ASPECT_PROGRESS_STAR_II_DESC}, qr/^Answers left to awaken <LSTag Type="Status" Tooltip="STARFALL">Starfall<\/LSTag>\./, 'text: Star in answers (the Windborn model)');
 is($lt{AW_ASPECT_PROGRESS_DEATH_III_DESC}, 'Hit points left to lose to awaken the Aspect of Sorrow.', 'text: Death in hit points');
 is($lt{AW_ASPECT_PROGRESS_FOOL_I_DESC}, 'Different enemies left to strike this round to awaken Wanderlust.', 'text: Fool, this round');
 none('progress texts are one line, ASCII', grep { $lt{$_} =~ /<br>|[^\x00-\x7F]/ } grep { /^AW_ASPECT_PROGRESS_/ } keys %lt);
@@ -44,7 +44,7 @@ for my $a (grep { !$is_model{$_} } @Awake::ORDER) {
     like($t, qr/<br><br>The Awakening status shows how much is left to the next tier\.$/, "$a: says what the number means");
 }
 like($pt{TEMPERANCE}, qr/Level 3: cause 3 reactions to gain/, 'Temperance: goal from the rows');
-like($pt{STAR}, qr/Level 7: heal hit points equal to 8 times your level to also gain/, 'Star: 800 -> 8 times your level');
+like($pt{STAR}, qr/Level 7: answer marks worth 5 to also gain/, 'Star: goal from the rows');
 like($pt{DEATH}, qr/Level 12: lose 70% of your hit point maximum to awaken/, 'Death: 700 -> 70%');
 like($pt{FOOL}, qr/If fewer enemies stand when your turn begins than a goal asks for, strikes on any enemy count towards that goal instead\./, 'Fool keeps its rule');
 like($p, qr/^\@loca h76abef56g542egceedg9549gf86ef239edc5 /m, 'Fool\'s passive text changes in place (its handle)');

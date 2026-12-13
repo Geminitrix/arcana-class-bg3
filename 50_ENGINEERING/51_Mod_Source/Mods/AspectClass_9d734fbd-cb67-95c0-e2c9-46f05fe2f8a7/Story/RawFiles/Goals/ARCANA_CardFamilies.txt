@@ -72,6 +72,7 @@ DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_AeolusBag_EurusBoreas", "Shout_
 DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_AeolusBag_Notus", "Shout_Arcana_Created_Spell_AeolusBag_Notus");
 DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_AeolusBag_NotusEurus", "Shout_Arcana_Created_Spell_AeolusBag_NotusEurus");
 DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_Aspect_Infinity", "Shout_Arcana_Created_Spell_Aspect_Infinity");
+DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_Aspect_TheGreatStar", "Shout_Arcana_Created_Spell_Aspect_TheGreatStar");
 DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_Aspect_TwoCups", "Shout_Arcana_Created_Spell_Aspect_TwoCups");
 DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_Aspect_VeilLifts", "Shout_Arcana_Created_Spell_Aspect_VeilLifts");
 DB_ARCANA_CardFamily("Shout_Arcana_Created_Spell_Dawnbringer_Daystar", "Shout_Arcana_Created_Spell_Dawnbringer_Daystar");

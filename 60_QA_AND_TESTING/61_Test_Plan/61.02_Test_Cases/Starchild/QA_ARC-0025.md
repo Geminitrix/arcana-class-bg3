@@ -261,14 +261,14 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L3.4 · Undying Hope keeps the first falling ally at 1 HP in Dusk
 - **Rule:** SC18, SC39 (D2); SPEC §19 (P12)
 - **Steps:** At Tier I, let an ally take a blow that would drop them to 0.
-- **Expected:** they stay at 1 HP carrying *Dusk*; a second ally falling later in the fight is Downed normally.
+- **Expected:** they stay at 1 HP carrying *Dusk*; a second ally falling later in the fight is Downed normally. As built (19a): the hope goes to every ally in her fight when Tier I wakes (not her); **P12**: check the mark is still there once the ally stands (if the game reports the catch as Downed, the goal marks again when the ally rises).
 - **Fails if:** Downed, no mark, or it happens twice.
 - **Result:** —
 
 ### L3.5 · The Great Star heals the lowest marked ally on the cast and on her next turn
 - **Rule:** SC41 (D4); SPEC §19 (P13)
 - **Steps:** Two allies marked at different HP; cast The Great Star; pass to her next turn.
-- **Expected:** on the cast, the ally with fewer HP is healed with Lodestar Balm at slot 2 (2d10 + modifier) and the mark is consumed; at her next turn start, the lowest marked ally again; no slot spent; the countdown counts each; her action and bonus action stay free.
+- **Expected:** on the cast, the ally with fewer HP is healed with Lodestar Balm at slot 2 (2d10 + modifier) and the mark is consumed; at her next turn start, the lowest marked ally again; no slot spent; the countdown counts each; her action and bonus action stay free. As built (19a): casting the card takes her **action** (SC44: set-up cards on the action) — **Owner: confirm, or make the cast free**; the answers take nothing. **P13**: the answer is cast by the goal with `UseSpell` at her turn start; check it lands, heals with her modifier and counts. "Fewest hit points" is absolute HP.
 - **Fails if:** the wrong ally, a slot spent, no second heal, or it uses another Hymn's heal.
 - **Result:** —
 

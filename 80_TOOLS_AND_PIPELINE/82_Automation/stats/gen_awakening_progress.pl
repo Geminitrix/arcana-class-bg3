@@ -62,12 +62,17 @@ our %A = (
         left => 'Courage left to spend',
         do => 'Spend Courage',
         goal => sub { "spend $_[0] Courage" } },
-    STAR => { passive => 'Star', aspect => 'Hope', icon => 'Spell_Evocation_DancingLights', mode => 'HEAL',
-        tiers => ['Beacon', 'Sunrise', 'Aspect of Hope'],
-        left => 'Hit points left to heal',
-        do => 'Heal your allies',
-        rule => 'Healing beyond an ally\'s maximum <LSTag Tooltip="HitPoints">hit points</LSTag> doesn\'t count.',
-        goal => sub { 'heal hit points equal to ' . ($_[0] / 100) . ' times your level' } },
+    # ARC-0025 (the Starchild), 17 - The Star: marks answered, Dusk 1 and Nightfall 2 (SPEC_ARC-0025.md §19); the Windborn
+    # model: ARC-0025's 190a patch writes the Awakening passive's text.
+    STAR => { passive => 'Star', aspect => 'Hope', icon => 'Action_Mag_SpellSlotRestoration', mode => 'COUNT',
+        tiers => ['First Star', 'Starfall', 'Eclipse'], model => 1,
+        progress => [map { 'Answers left to awaken ' . $_ . '. Each <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> answered counts 1, each <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag> 2.' }
+            '<LSTag Type="Status" Tooltip="FIRST_STAR">First Star</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TheGreatStar">The Great Star</LSTag>',
+            '<LSTag Type="Status" Tooltip="STARFALL">Starfall</LSTag>',
+            '<LSTag Type="Status" Tooltip="ECLIPSE">Eclipse</LSTag>'],
+        left => 'Answers left',
+        do => 'Answer Dusk and Nightfall',
+        goal => sub { "answer marks worth $_[0]" } },
     DEATH => { passive => 'Death', aspect => 'Sorrow', icon => 'Spell_Conjuration_ArmsOfHadar', mode => 'LOSS',
         tiers => ['Sorrow', 'Mourning', 'Aspect of Sorrow'],
         left => 'Hit points left to lose',

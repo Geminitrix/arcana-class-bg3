@@ -28,20 +28,18 @@
 @loca AW_ASPECT_PROGRESS_WHEEL_III_NAME Awakening
 @loca AW_ASPECT_PROGRESS_WHEEL_III_DESC Crossings left to cause to awaken the Aspect of Anticipation.
 @loca h14195875g0974g11f1g034dgfee9405d137d Make your enemies fall while your allies reign during a fight to awaken the Aspect of Anticipation until combat ends. Every Crossing counts, and while only one enemy is on the Wheel each Crossing counts twice. Each goal you reach awakens one more tier.<br><br>Level 3: cause 3 Crossings to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_WheelOfFortune_I">Tyche</LSTag>.<br><br>Level 7: cause 5 Crossings to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_WheelOfFortune_II">Nemesis</LSTag>.<br><br>Level 12: cause 8 Crossings to awaken as the <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_WheelOfFortune_III">Aspect of Anticipation</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.
-@loca AW_ASPECT_PROGRESS_STRENGTH_I_NAME Awakening
-@loca AW_ASPECT_PROGRESS_STRENGTH_I_DESC Courage left to spend to awaken Wear the Hide.
-@loca AW_ASPECT_PROGRESS_STRENGTH_II_NAME Awakening
-@loca AW_ASPECT_PROGRESS_STRENGTH_II_DESC Courage left to spend to awaken Many Heads.
-@loca AW_ASPECT_PROGRESS_STRENGTH_III_NAME Awakening
-@loca AW_ASPECT_PROGRESS_STRENGTH_III_DESC Courage left to spend to awaken the Aspect of Courage.
-@loca h5047538eg6e9bg555dgb75fg542ad1e9f727 Spend Courage during a fight to awaken the Aspect of Courage until combat ends. Each goal you reach awakens one more tier.<br><br>Level 3: spend 3 Courage to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Strength_I">Wear the Hide</LSTag>.<br><br>Level 7: spend 5 Courage to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Strength_II">Many Heads</LSTag>.<br><br>Level 12: spend 8 Courage to awaken as the <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Strength_III">Aspect of Courage</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.
-@loca AW_ASPECT_PROGRESS_STAR_I_NAME Awakening
-@loca AW_ASPECT_PROGRESS_STAR_I_DESC Hit points left to heal to awaken Beacon.
-@loca AW_ASPECT_PROGRESS_STAR_II_NAME Awakening
-@loca AW_ASPECT_PROGRESS_STAR_II_DESC Hit points left to heal to awaken Sunrise.
-@loca AW_ASPECT_PROGRESS_STAR_III_NAME Awakening
-@loca AW_ASPECT_PROGRESS_STAR_III_DESC Hit points left to heal to awaken the Aspect of Hope.
-@loca hf66e491dgf092g1d03g1087g5a9b9f5c2406 Heal your allies during a fight to awaken the Aspect of Hope until combat ends. Healing beyond an ally's maximum <LSTag Tooltip="HitPoints">hit points</LSTag> doesn't count. Each goal you reach awakens one more tier.<br><br>Level 3: heal hit points equal to 5 times your level to gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Star_I">Beacon</LSTag>.<br><br>Level 7: heal hit points equal to 8 times your level to also gain <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Star_II">Sunrise</LSTag>.<br><br>Level 12: heal hit points equal to 12 times your level to awaken as the <LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Star_III">Aspect of Hope</LSTag>.<br><br>The Awakening status shows how much is left to the next tier.
+@loca AW_ASPECT_PROGRESS_STRENGTH_I_NAME Awakening Progress
+@loca AW_ASPECT_PROGRESS_STRENGTH_I_DESC <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> left to spend to awaken <LSTag Type="Status" Tooltip="LIONHEART_WEAR_THE_HIDE">Wear the Hide</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_Infinity">Infinity</LSTag>.
+@loca AW_ASPECT_PROGRESS_STRENGTH_II_NAME Awakening Progress
+@loca AW_ASPECT_PROGRESS_STRENGTH_II_DESC <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> left to spend to awaken <LSTag Type="Status" Tooltip="LIONHEART_MANY_HEADS">Many Heads</LSTag>.
+@loca AW_ASPECT_PROGRESS_STRENGTH_III_NAME Awakening Progress
+@loca AW_ASPECT_PROGRESS_STRENGTH_III_DESC <LSTag Type="Status" Tooltip="LIONHEART_COURAGE_1">Courage</LSTag> left to spend to awaken <LSTag Type="Status" Tooltip="LIONHEART_TWELFTH_LABOUR">The Twelfth Labour</LSTag>.
+@loca AW_ASPECT_PROGRESS_STAR_I_NAME Awakening Progress
+@loca AW_ASPECT_PROGRESS_STAR_I_DESC Answers left to awaken <LSTag Type="Status" Tooltip="FIRST_STAR">First Star</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TheGreatStar">The Great Star</LSTag>. Each <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> answered counts 1, each <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag> 2.
+@loca AW_ASPECT_PROGRESS_STAR_II_NAME Awakening Progress
+@loca AW_ASPECT_PROGRESS_STAR_II_DESC Answers left to awaken <LSTag Type="Status" Tooltip="STARFALL">Starfall</LSTag>. Each <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> answered counts 1, each <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag> 2.
+@loca AW_ASPECT_PROGRESS_STAR_III_NAME Awakening Progress
+@loca AW_ASPECT_PROGRESS_STAR_III_DESC Answers left to awaken <LSTag Type="Status" Tooltip="ECLIPSE">Eclipse</LSTag>. Each <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> answered counts 1, each <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag> 2.
 @loca AW_ASPECT_PROGRESS_DEATH_I_NAME Awakening
 @loca AW_ASPECT_PROGRESS_DEATH_I_DESC Hit points left to lose to awaken Sorrow.
 @loca AW_ASPECT_PROGRESS_DEATH_II_NAME Awakening
@@ -202,7 +200,7 @@ type "StatusData"
 data "StatusType" "BOOST"
 data "DisplayName" "{{AW_ASPECT_PROGRESS_STRENGTH_I_NAME}}"
 data "Description" "{{AW_ASPECT_PROGRESS_STRENGTH_I_DESC}}"
-data "Icon" "Spell_Enchantment_Heroism"
+data "Icon" "Action_Mag_SpellSlotRestoration"
 data "StackId" "ASPECT_PROGRESS_STRENGTH"
 data "StackType" "Overwrite"
 data "RemoveEvents" "OnCombatEnded"
@@ -214,7 +212,7 @@ type "StatusData"
 data "StatusType" "BOOST"
 data "DisplayName" "{{AW_ASPECT_PROGRESS_STRENGTH_II_NAME}}"
 data "Description" "{{AW_ASPECT_PROGRESS_STRENGTH_II_DESC}}"
-data "Icon" "Spell_Enchantment_Heroism"
+data "Icon" "Action_Mag_SpellSlotRestoration"
 data "StackId" "ASPECT_PROGRESS_STRENGTH"
 data "StackType" "Overwrite"
 data "RemoveEvents" "OnCombatEnded"
@@ -226,7 +224,7 @@ type "StatusData"
 data "StatusType" "BOOST"
 data "DisplayName" "{{AW_ASPECT_PROGRESS_STRENGTH_III_NAME}}"
 data "Description" "{{AW_ASPECT_PROGRESS_STRENGTH_III_DESC}}"
-data "Icon" "Spell_Enchantment_Heroism"
+data "Icon" "Action_Mag_SpellSlotRestoration"
 data "StackId" "ASPECT_PROGRESS_STRENGTH"
 data "StackType" "Overwrite"
 data "RemoveEvents" "OnCombatEnded"
@@ -238,7 +236,7 @@ type "StatusData"
 data "StatusType" "BOOST"
 data "DisplayName" "{{AW_ASPECT_PROGRESS_STAR_I_NAME}}"
 data "Description" "{{AW_ASPECT_PROGRESS_STAR_I_DESC}}"
-data "Icon" "Spell_Evocation_DancingLights"
+data "Icon" "Action_Mag_SpellSlotRestoration"
 data "StackId" "ASPECT_PROGRESS_STAR"
 data "StackType" "Overwrite"
 data "RemoveEvents" "OnCombatEnded"
@@ -250,7 +248,7 @@ type "StatusData"
 data "StatusType" "BOOST"
 data "DisplayName" "{{AW_ASPECT_PROGRESS_STAR_II_NAME}}"
 data "Description" "{{AW_ASPECT_PROGRESS_STAR_II_DESC}}"
-data "Icon" "Spell_Evocation_DancingLights"
+data "Icon" "Action_Mag_SpellSlotRestoration"
 data "StackId" "ASPECT_PROGRESS_STAR"
 data "StackType" "Overwrite"
 data "RemoveEvents" "OnCombatEnded"
@@ -262,7 +260,7 @@ type "StatusData"
 data "StatusType" "BOOST"
 data "DisplayName" "{{AW_ASPECT_PROGRESS_STAR_III_NAME}}"
 data "Description" "{{AW_ASPECT_PROGRESS_STAR_III_DESC}}"
-data "Icon" "Spell_Evocation_DancingLights"
+data "Icon" "Action_Mag_SpellSlotRestoration"
 data "StackId" "ASPECT_PROGRESS_STAR"
 data "StackType" "Overwrite"
 data "RemoveEvents" "OnCombatEnded"

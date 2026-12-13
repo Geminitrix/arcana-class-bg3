@@ -298,3 +298,17 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   their variants (and Solar Flare_6, which writes the inherited fire). Counts: Spell_Target +1, Spell_Shout +3,
   Status_BOOST +3 on both sides, same order; selftest 1523 equal; check_castable 4 OK; check_cards OK; check_osiris
   44 goals 0 errors; validate 0 errors, 6 warnings (as before); sync_data.
+- 2026-12-13 — **Stage 5, feature 19a applied** (the Awakening's count, tiers and First Star). Backup
+  `94_Safety_Backups/ARC-0025_2026-12-13_f19a/`. `ARCANA_Aspect_Common.txt`: STAR goals 3 / 5 / 8, shown as COUNT.
+  `gen_awakening_progress.pl`: STAR in the Windborn model (its 3 Star tests updated, 47 pass). `190a_awakening.patch`
+  (written by `190_mk_awakening.pl`): the Awakening and tier passives and the tier / progress statuses rewritten in
+  place (same ids and handles), `FIRST_STAR`, `STARFALL`, `ECLIPSE`, `STARCHILD_UNDYING_HOPE` (+ `_DOWNED`),
+  `STARCHILD_GREAT_STAR`, `Shout_Arcana_Created_Spell_Aspect_TheGreatStar`, `Target_Arcana_Inner_Spell_TheGreatStar_Answer`.
+  Goals: `ARCANA_Aspect_Star.txt` rewritten (the old healing count, Moonlit / Sunlit and the old Undying Hope go),
+  `ARCANA_Starchild_TheGreatStar.txt` new. +12 English strings (Undying Hope's and the star's status texts are drafts);
+  +1 row in `ARCANA_CardFamilies`. Changed outside the new entries: only the 12 Star Awakening entries. Selftest 1531
+  equal; check_castable 2 OK; check_cards OK; check_osiris 45 goals 0 errors; validate 0 errors, 6 warnings (as before);
+  sync_data. Open: The Great Star's cost (built as an Action, SC44; the Owner confirms), P12, P13.
+- 2026-12-13 — Found by `check_enums.pl`: `Projectile_Arcana_Inner_Spell_Outpouring_Sunburn` has `ExplodeRadius "1.5"`
+  (feature 4) in an Integer field; vanilla never uses a decimal there, and the Toolkit drops every entry after a bad
+  value (21 entries after it in `Projectile.stats`). Not changed yet: the radius is a design value (the Owner decides).

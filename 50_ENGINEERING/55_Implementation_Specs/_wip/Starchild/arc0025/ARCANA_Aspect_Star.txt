@@ -1,0 +1,151 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_Starchild_HopeGiver((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_Starchild_HopeGiver((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+DB_ARCANA_Starchild_HopeCaught((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_Starchild_HopeCaught((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+
+KBSECTION
+// Aspect of the Star (the Starchild, ARC-0025 feature 19). Goal, Hope: every mark she answers counts, Dusk 1 and
+// Nightfall 2 (a Dusk answered as a Dawn under Dawnbringer counts 2: its heal sends the Nightfall answer); the tiers
+// wake at the totals of ARCANA_Aspect_Common.txt (3 / 5 / 8). Tier I, First Star: The Great Star (Stats, and
+// ARCANA_Starchild_TheGreatStar.txt) and Undying Hope -- once per fight, the first ally who would fall stays at 1 HP
+// with the deepest mark she knows (Dusk, or Nightfall once she has it). Tier II Starfall and Tier III Eclipse ride on
+// the first heal of her turn (Stats, feature 19b).
+//
+// DBs:
+//   DB_ARCANA_Starchild_HopeGiver(Ally, SC)    an ally holding Undying Hope from that Starchild. Deleted when the first
+//                                              one falls (every hope is spent) and by the reset.
+//   DB_ARCANA_Starchild_HopeCaught(Ally, SC)   the ally Undying Hope caught, until it rises or its next turn; deleted
+//                                              then and by the reset.
+// Reads: DB_ARCANA_Aspect_InCombat (ARCANA_Aspect_Common.txt). Answers PROC_ARCANA_Starchild_Answered
+// (ARCANA_Starchild_Dusk.txt). Calls PROC_ARCANA_Aspect_Step. Hooks: PROC_ARCANA_Aspect_OnTier,
+// PROC_ARCANA_Aspect_Reset.
+
+//REGION Goal: marks answered (Dusk 1, Nightfall 2; her own mark never counts)
+PROC
+PROC_ARCANA_Starchild_Answered((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Mark)
+AND
+_SC != _Ally
+AND
+HasPassive(_SC, "Arcana_Passive_Aspect_Star_Awakening", 1)
+THEN
+PROC_ARCANA_Aspect_Step(_SC, "STAR");
+
+PROC
+PROC_ARCANA_Starchild_Answered((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Mark)
+AND
+_Mark == "NIGHTFALL"
+AND
+_SC != _Ally
+AND
+HasPassive(_SC, "Arcana_Passive_Aspect_Star_Awakening", 1)
+THEN
+PROC_ARCANA_Aspect_Step(_SC, "STAR");
+//END_REGION
+
+//REGION Tier I - Undying Hope on every ally in her fight (not her)
+// DB_ARCANA_AspectReached keeps no Aspect: the tier passive tells the Starchild's Tier I from another subclass's.
+PROC
+PROC_ARCANA_Aspect_OnTier((CHARACTER)_SC, (STRING)_Aspect, (INTEGER)_Tier)
+AND
+_Aspect == "STAR"
+AND
+_Tier == 1
+AND
+HasPassive(_SC, "Arcana_Passive_Aspect_Star_I", 1)
+AND
+DB_ARCANA_Aspect_InCombat(_SC, _Combat)
+AND
+DB_ARCANA_Aspect_InCombat(_Ally, _Combat)
+AND
+_Ally != _SC
+AND
+IsAlly(_SC, _Ally, 1)
+AND
+IsDead(_Ally, 0)
+THEN
+DB_ARCANA_Starchild_HopeGiver(_Ally, _SC);
+ApplyStatus(_Ally, "STARCHILD_UNDYING_HOPE", -1.0, 1, _SC);
+
+// The ward caught a fall (the DOWNED status removes it and heals 1): mark the ally and spend every other hope.
+// Downed clears marks (ARCANA_Starchild_Dusk.txt): if the game reports the fall as Downed, the mark is applied again
+// when the ally rises (P12).
+IF
+StatusApplied((CHARACTER)_Ally, "STARCHILD_UNDYING_HOPE_DOWNED", _, _)
+AND
+DB_ARCANA_Starchild_HopeGiver(_Ally, _SC)
+THEN
+DB_ARCANA_Starchild_HopeCaught(_Ally, _SC);
+PROC_ARCANA_Starchild_HopeMark(_Ally, _SC);
+PROC_ARCANA_Starchild_HopeSpent(_SC);
+
+IF
+DownedChanged((CHARACTER)_Ally, 0)
+AND
+DB_ARCANA_Starchild_HopeCaught(_Ally, _SC)
+THEN
+NOT DB_ARCANA_Starchild_HopeCaught(_Ally, _SC);
+PROC_ARCANA_Starchild_HopeMark(_Ally, _SC);
+
+IF
+TurnStarted((CHARACTER)_Ally)
+AND
+DB_ARCANA_Starchild_HopeCaught(_Ally, _SC)
+THEN
+NOT DB_ARCANA_Starchild_HopeCaught(_Ally, _SC);
+
+// the deepest mark she knows: Nightfall once she has it, Dusk before
+PROC
+PROC_ARCANA_Starchild_HopeMark((CHARACTER)_Ally, (CHARACTER)_SC)
+AND
+HasPassive(_SC, "Arcana_Passive_Nightfall", 1)
+THEN
+RemoveStatus(_Ally, "STARCHILD_DUSK", _SC);
+ApplyStatus(_Ally, "STARCHILD_NIGHTFALL", -1.0, 1, _SC);
+
+PROC
+PROC_ARCANA_Starchild_HopeMark((CHARACTER)_Ally, (CHARACTER)_SC)
+AND
+HasPassive(_SC, "Arcana_Passive_Nightfall", 0)
+THEN
+RemoveStatus(_Ally, "STARCHILD_NIGHTFALL", _SC);
+ApplyStatus(_Ally, "STARCHILD_DUSK", -1.0, 1, _SC);
+
+PROC
+PROC_ARCANA_Starchild_HopeSpent((CHARACTER)_SC)
+AND
+DB_ARCANA_Starchild_HopeGiver(_Other, _SC)
+THEN
+NOT DB_ARCANA_Starchild_HopeGiver(_Other, _SC);
+RemoveStatus(_Other, "STARCHILD_UNDYING_HOPE", _SC);
+//END_REGION
+
+//REGION Cleanup
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Starchild_HopeGiver(_Char, _SC)
+THEN
+NOT DB_ARCANA_Starchild_HopeGiver(_Char, _SC);
+RemoveStatus(_Char, "STARCHILD_UNDYING_HOPE", _SC);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Starchild_HopeGiver(_Ally, _Char)
+THEN
+NOT DB_ARCANA_Starchild_HopeGiver(_Ally, _Char);
+RemoveStatus(_Ally, "STARCHILD_UNDYING_HOPE", _Char);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Starchild_HopeCaught(_Char, _SC)
+THEN
+NOT DB_ARCANA_Starchild_HopeCaught(_Char, _SC);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

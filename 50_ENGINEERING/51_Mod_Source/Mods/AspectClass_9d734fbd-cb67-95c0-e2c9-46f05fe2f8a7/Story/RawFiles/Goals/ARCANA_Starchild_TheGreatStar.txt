@@ -1,0 +1,110 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_Starchild_Best((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0);
+NOT DB_ARCANA_Starchild_Best((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, (CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0);
+
+KBSECTION
+// The Great Star (ARC-0025 feature 19a): the Aspect card of 17 - The Star. While STARCHILD_GREAT_STAR shines on her
+// (2 turns), on the cast and at her turn start the marked ally with the fewest hit points gets the hidden answer
+// Target_Arcana_Inner_Spell_TheGreatStar_Answer (cost-free; Lodestar Balm at her highest slot; it answers the mark
+// like her own heal, so it counts for the Awakening). Her action and bonus action stay free. Her own mark is never
+// answered. The nearest-candidate pattern of the High Priestess' Two Pillars (clear, consider, offer).
+//
+// DBs: DB_ARCANA_Starchild_Best(SC, Ally, HP)   transient, the best candidate of one answer; deleted before and after.
+// Reads: DB_ARCANA_Aspect_InCombat (ARCANA_Aspect_Common.txt). Hooks: PROC_ARCANA_Aspect_Reset.
+
+//REGION The star answers
+IF
+StatusApplied((CHARACTER)_SC, "STARCHILD_GREAT_STAR", _, _)
+THEN
+PROC_ARCANA_Starchild_GreatStar(_SC);
+
+IF
+TurnStarted((CHARACTER)_SC)
+AND
+HasActiveStatus(_SC, "STARCHILD_GREAT_STAR", 1)
+THEN
+PROC_ARCANA_Starchild_GreatStar(_SC);
+
+PROC
+PROC_ARCANA_Starchild_GreatStar((CHARACTER)_SC)
+THEN
+PROC_ARCANA_Starchild_GreatStar_Clear(_SC);
+
+PROC
+PROC_ARCANA_Starchild_GreatStar((CHARACTER)_SC)
+AND
+DB_ARCANA_Aspect_InCombat(_SC, _Combat)
+AND
+DB_ARCANA_Aspect_InCombat(_Ally, _Combat)
+AND
+_Ally != _SC
+AND
+IsAlly(_SC, _Ally, 1)
+AND
+IsDead(_Ally, 0)
+AND
+QRY_ARCANA_Starchild_Marked(_Ally)
+AND
+GetHitpoints(_Ally, _HP)
+THEN
+PROC_ARCANA_Starchild_GreatStar_Consider(_SC, _Ally, _HP);
+
+PROC
+PROC_ARCANA_Starchild_GreatStar((CHARACTER)_SC)
+AND
+DB_ARCANA_Starchild_Best(_SC, _Ally, _HP)
+THEN
+UseSpell(_SC, "Target_Arcana_Inner_Spell_TheGreatStar_Answer", _Ally, _Ally, 1);
+PROC_ARCANA_Starchild_GreatStar_Clear(_SC);
+
+QRY
+QRY_ARCANA_Starchild_Marked((CHARACTER)_X)
+AND
+HasActiveStatus(_X, "STARCHILD_DUSK", 1)
+THEN
+DB_NOOP(1);
+
+QRY
+QRY_ARCANA_Starchild_Marked((CHARACTER)_X)
+AND
+HasActiveStatus(_X, "STARCHILD_NIGHTFALL", 1)
+THEN
+DB_NOOP(1);
+
+// the first candidate is kept; a later one replaces it only with fewer hit points
+PROC
+PROC_ARCANA_Starchild_GreatStar_Consider((CHARACTER)_SC, (CHARACTER)_Ally, (INTEGER)_HP)
+AND
+NOT DB_ARCANA_Starchild_Best(_SC, _, _)
+THEN
+DB_ARCANA_Starchild_Best(_SC, _Ally, _HP);
+
+PROC
+PROC_ARCANA_Starchild_GreatStar_Consider((CHARACTER)_SC, (CHARACTER)_Ally, (INTEGER)_HP)
+AND
+DB_ARCANA_Starchild_Best(_SC, _Old, _OldHP)
+AND
+_HP < _OldHP
+THEN
+NOT DB_ARCANA_Starchild_Best(_SC, _Old, _OldHP);
+DB_ARCANA_Starchild_Best(_SC, _Ally, _HP);
+
+PROC
+PROC_ARCANA_Starchild_GreatStar_Clear((CHARACTER)_SC)
+AND
+DB_ARCANA_Starchild_Best(_SC, _Ally, _HP)
+THEN
+NOT DB_ARCANA_Starchild_Best(_SC, _Ally, _HP);
+//END_REGION
+
+//REGION Cleanup
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+THEN
+PROC_ARCANA_Starchild_GreatStar_Clear(_Char);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

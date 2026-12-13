@@ -1071,14 +1071,15 @@
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_AWAKENED_STAR" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h8b5fb260gf49dg014eg6dfcg58b122c9c8dc" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h60bdf991g89d4gc4c0g257fg214a46a3e291" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_STAR" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Ignore" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpell(Shout_Arcana_Created_Spell_Aspect_TheGreatStar);" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(ASPECT_AWAKENED_STAR_I);RemoveStatus(ASPECT_AWAKENED_STAR_II);RemoveStatus(ASPECT_AWAKENED_STAR_III)" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="61fe31f9-ae4b-4926-a033-e56ea67c7d92" />
-        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(ASPECT_AWAKENED_STAR_I);RemoveStatus(ASPECT_AWAKENED_STAR_II);RemoveStatus(ASPECT_AWAKENED_STAR_III)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -1086,12 +1087,12 @@
         <field name="UUID" type="IdTableFieldDefinition" value="5e6be1ea-12ae-bde2-575b-b7f26437dc3e" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_AWAKENED_STAR_I" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h48cfe3c7g0abdgc16bg0dfag3ae33c435c5f" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf4daf011g2c36g4b72ga613ga2286714d583" version="1" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1d4,Cold)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf4daf011g2c36g4b72ga613ga2286714d583" version="2" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration_1" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_STAR_TIER" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Star_I;" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead;IgnoreResting" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
@@ -1102,12 +1103,12 @@
         <field name="UUID" type="IdTableFieldDefinition" value="e95ec604-969c-12d4-3fc6-9e6aa07f703c" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_AWAKENED_STAR_II" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf3e56f0bg1d28ga4b5gfdaag0e1394a43295" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h23887126g4b5dg73aaga8ccg9a2d65f1d8f8" version="1" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1d4,Cold);DealDamage(2d4,Cold);DealDamage(1d4,Fire)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h23887126g4b5dg73aaga8ccg9a2d65f1d8f8" version="2" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration_2" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_STAR_TIER" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Star_I;Arcana_Passive_Aspect_Star_II;" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead;IgnoreResting" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
@@ -1118,12 +1119,12 @@
         <field name="UUID" type="IdTableFieldDefinition" value="d2ffef7d-acdd-6244-944d-265cf76003b9" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_AWAKENED_STAR_III" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9cfcaedbg1cb6gbc4dg4e28gc905cb12400c" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4072b1f8g1f9cgc6d4g20c0gefd77bb3774d" version="1" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1d4,Cold);DealDamage(2d4,Cold);DealDamage(1d4,Fire);3;DealDamage(2d4,Fire)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4072b1f8g1f9cgc6d4g20c0gefd77bb3774d" version="2" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration_3" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_STAR_TIER" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="3" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
+        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Star_I;Arcana_Passive_Aspect_Star_II;Arcana_Passive_Aspect_Star_III;" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead;IgnoreResting" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" value="SG_RemoveOnRespec" enumeration_type_name="StatusGroupFlags" version="1" />
@@ -1134,8 +1135,8 @@
         <field name="UUID" type="IdTableFieldDefinition" value="d769032e-5426-1ad5-c02f-31ea47ed97b6" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_PROGRESS_STAR" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h234eb2e8gccb0g7a38g71edgde5fde284760" version="2" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc8c497e6gb5d3ged95gb7dfg0b6310de4a9d" version="3" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc8c497e6gb5d3ged95gb7dfg0b6310de4a9d" version="4" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_PROGRESS_STAR" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
@@ -1147,9 +1148,9 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="00e101b8-6a71-2f43-28fc-f88a61629c82" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_PROGRESS_STAR_I" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="ha1a6c741g6935g5ff4g0310gb69f71cc5d7f" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h96707f59g9a70gf830g1cd3g2850e05b8eab" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="ha1a6c741g6935g5ff4g0310gb69f71cc5d7f" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h96707f59g9a70gf830g1cd3g2850e05b8eab" version="2" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_PROGRESS_STAR" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
@@ -1161,9 +1162,9 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="c7874828-ed98-2db3-75f5-ce8081a528fb" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_PROGRESS_STAR_II" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hff3c4b36g3871g2de3g55eag41dadee04822" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2cd59a96g6bddg6623ga29agb2657022b332" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hff3c4b36g3871g2de3g55eag41dadee04822" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2cd59a96g6bddg6623ga29agb2657022b332" version="2" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_PROGRESS_STAR" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
@@ -1175,9 +1176,9 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="eb2c9131-543c-18eb-29ee-c08ee10ddb08" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_PROGRESS_STAR_III" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0ab366d5gd5ceg255agada2g031225dd57f1" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h738427bfg6365g2446g182eg2e7d435bc24d" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0ab366d5gd5ceg255agada2g031225dd57f1" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h738427bfg6365g2446g182eg2e7d435bc24d" version="2" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_PROGRESS_STAR" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
         <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
@@ -1886,6 +1887,66 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hb21d001ag19f0gd9edge57cg0e24391f18b0" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4d621204ge88dgb4eeg2882g2ce6cd7f365a" version="1" />
         <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_DAWNBRINGER_SUNRISE" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="48a0dd7f-68cb-4df3-b5c2-38524aa402ce" />
+        <field name="Name" type="NameTableFieldDefinition" value="FIRST_STAR" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h2792b74bg19b9gb2cag3612gbf4ca9c6c03e" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h64bc7218g01b6gafbfg6a6dgaf8bb9583b59" version="1" />
+        <field name="StackId" type="StringTableFieldDefinition" value="FIRST_STAR" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="17020324-38d9-80e4-3e47-44f33401b5a1" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARFALL" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h00cdafe9g1e04gdca7g19cbg8304f6d2575f" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h23a5a9b9g1a5egf905g07dbg69a97ce95e5e" version="1" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARFALL" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7ef13cc9-cc8d-ec19-64d2-3ee2e77e08ec" />
+        <field name="Name" type="NameTableFieldDefinition" value="ECLIPSE" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hbf15da1bg218cg612fg47b7gd96c6e15024f" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h9291a1bbgb4aegf12fg5295ga1da693b3b13" version="1" />
+        <field name="StackId" type="StringTableFieldDefinition" value="ECLIPSE" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="f876aa45-0a1f-b0ee-ddf3-ad951ee5f65e" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_UNDYING_HOPE" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9185fea2g406cgcb04g292bgaff0ac017ffd" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1a4266degd8fagd63fg5745g87bd49282b41" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_DeathWard" />
+        <field name="SoundStop" type="StringTableFieldDefinition" value="Spell_Impact_Buff_DeathWardRecover_L1to3,HEAD;" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_UNDYING_HOPE" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="DownedStatus(STARCHILD_UNDYING_HOPE_DOWNED,10)" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="IgnoreResting" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="515e6133-db71-4fbd-8b2f-fd9380dc4171" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="850a004b-df01-0b7b-5f7c-e6e083bd0c2a" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_GREAT_STAR" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hb9e6dba6g9826gf414g141egbf35a256e0c7" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hf487e093ge236gae65g9206g4a73773eda48" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_GREAT_STAR" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
+        <field name="RemoveEvents" type="EnumerationListTableFieldDefinition" value="OnCombatEnded" enumeration_type_name="StatusEvent" version="1" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead;IgnoreResting" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">

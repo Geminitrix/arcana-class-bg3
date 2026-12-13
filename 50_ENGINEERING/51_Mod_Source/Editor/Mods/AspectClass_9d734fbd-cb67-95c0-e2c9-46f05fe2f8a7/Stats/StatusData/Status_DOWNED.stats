@@ -7,6 +7,17 @@
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD DOWNED STATUS" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d2ce0ddc-ce7f-b1b4-18ea-a6842bb49ba6" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_UNDYING_HOPE_DOWNED" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="bb1e3ba1-dab0-4f46-8c25-a7c62cf0eae3" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9185fea2g406cgcb04g292bgaff0ac017ffd" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" clear_inherited_value="true" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_DeathWard" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(STARCHILD_UNDYING_HOPE);RegainHitPoints(1,Guaranteed)" />
+      </fields>
+    </stat_object>
     <stat_object color="#FF2F4F4F" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="1db4a987-e6a7-9bb8-9f62-f3f5b4117cd2" />
