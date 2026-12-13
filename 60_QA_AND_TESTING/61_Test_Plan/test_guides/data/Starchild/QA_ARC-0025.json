@@ -93,12 +93,12 @@
                "title" : "Another healer's heal never answers a mark"
             },
             {
-               "expected" : "unmarked: 1d10 + her modifier; on Dusk: 1d10 + modifier + 1d4, and *Dusk* is gone.",
-               "fails" : "no bonus on Dusk, the bonus on an unmarked ally, or the mark stays.",
+               "expected" : "unmarked: 1d10 + her modifier; on Dusk: 1d10 + modifier + 1d4 each time, and *Dusk* stays on without flickering off and on; each heal counts for the Awakening from level 3; the heal that lifts them above ½ answers too and *Dusk* goes.",
+               "fails" : "no bonus on Dusk, the bonus on an unmarked ally, *Dusk* vanishes (or vanishes and comes back) while the ally is still below ½, or it stays above ½.",
                "id" : "L1.11",
-               "rule" : "SC8, SC33; SPEC §2 and §4 (P4)",
-               "steps" : "With Hymn of the Stars, cast Lodestar Balm on an unmarked ally, later on an ally in *Dusk*.",
-               "title" : "Outpouring on Dusk heals more and consumes the mark"
+               "rule" : "SC8, SC33; SPEC §2 and §4 (P4); Owner 2026-12-13 (round 4): the marks persist, every heal answers",
+               "steps" : "With Hymn of the Stars, cast Lodestar Balm on an unmarked ally, later on an ally in *Dusk* deep enough that the heal leaves them below ½; heal them again; then heal them above ½.",
+               "title" : "Outpouring on Dusk heals more and the mark stays below the line"
             },
             {
                "expected" : "she loses 10% of her maximum HP (rounded as the game shows).",
@@ -325,7 +325,7 @@
                "title" : "Undying Hope keeps the first falling ally at 1 HP in Dusk"
             },
             {
-               "expected" : "on the cast, the ally with fewer HP is healed with Lodestar Balm at slot 2 (2d10 + modifier) and the mark is consumed; at her next turn start, the lowest marked ally again; no slot spent; the countdown counts each; her action and bonus action stay free. As built (19a): casting the card takes her **action** (SC44: set-up cards on the action) — **Owner: confirm, or make the cast free**; the answers take nothing. **P13**: the answer is cast by the goal with `UseSpell` at her turn start; check it lands, heals with her modifier and counts. \"Fewest hit points\" is absolute HP.",
+               "expected" : "on the cast, the ally with fewer HP is healed with Lodestar Balm at slot 2 (2d10 + modifier) and answered (the mark stays while that ally is still below ½); at her next turn start, the lowest marked ally again; no slot spent; the countdown counts each; her action and bonus action stay free. As built (19a): casting the card takes her **action** (SC44: set-up cards on the action) — **Owner: confirm, or make the cast free**; the answers take nothing. **P13**: the answer is cast by the goal with `UseSpell` at her turn start; check it lands, heals with her modifier and counts. \"Fewest hit points\" is absolute HP.",
                "fails" : "the wrong ally, a slot spent, no second heal, or it uses another Hymn's heal.",
                "id" : "L3.5",
                "rule" : "SC41 (D4); SPEC §19 (P13)",
@@ -373,12 +373,12 @@
                "title" : "Outpouring at slot 2 heals with two dice"
             },
             {
-               "expected" : "the marked ally is cleansed, healed once and answered; the other is cleansed of Poisoned (the short list) but keeps any mark and gets no main heal; the Star count rises by one (one answer).",
-               "fails" : "the other ally is healed or answered, or the count rises by two.",
+               "expected" : "(a) both lose Poisoned (the short list). (b) the marked ally is cleansed of every condition, healed once and answered; the other also loses Petrified (the Solar Purge list) but keeps any mark and gets no main heal; the Star count rises by one (one answer).",
+               "fails" : "(b) the other ally stays Petrified; (a) the other ally loses a condition outside the short list; the other ally is healed or answered, or the count rises by two.",
                "id" : "L3.11",
-               "rule" : "SC35; SPEC §7 (2026-12-13: `AreaRadius` removed, the spill moves to the Story)",
-               "steps" : "Hymn of the Sun; two allies within 3 m, both Poisoned, one in Dusk; cast Sunshower on the marked one.",
-               "title" : "Sunshower lifts the marked ally once and spills once"
+               "rule" : "SC35; SPEC §7 (2026-12-13: `AreaRadius` removed, the spill moves to the Story); Owner 2026-12-13 (round 4): \"Igual ao alvo\"",
+               "steps" : "Hymn of the Sun; (a) two allies within 3 m, both Poisoned, neither marked: cast Sunshower on one. (b) Two allies within 3 m, both Petrified (debug spell), one in Dusk: cast Sunshower on the marked one.",
+               "title" : "Sunshower cleanses the neighbours like the target and answers once"
             }
          ]
       },

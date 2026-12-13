@@ -245,14 +245,14 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Steps:** With *Hesperus*, let an ally within 18 m fall below half on an enemy's turn; accept the reaction.
 - **Expected:** 1d6 + modifier on the ally; *Dusk* consumed; one charge left. The reaction is offered when the mark lands; not when she herself is marked. Since 2026-12-13 the condition reads the mark with `HasStatus` (it never fired with `StatusId`): note whether it is also offered when another status lands on an ally already marked (a known trade-off, not a fail). **Check the modifier:** the heal is cast by `UseSpell` from the reaction; if it comes without the modifier, plan B is `IntelligenceModifier`. The reaction does not take her first heal of the turn (Starfall / Eclipse, L7).
 - **Fails if:** no reaction offered, or the mark stays.
-- **Result:** FAIL
+- **Result:** pass
 
 ### L2.6 · After two answers Hesperus has no more charges
 - **Rule:** SC35; SPEC §6
 - **Steps:** Two allies fall into Dusk in the same round, then a third in a later round, then a fourth.
 - **Expected:** one reaction in the first round (1 a round); the third fall is answered (second use) and *Hesperus* leaves her; the fourth gets no reaction. Casting the card again gives 2 new uses.
 - **Fails if:** a third reaction.
-- **Result:** —
+- **Result:** pass
 
 ### L2.7 · Evening Star, Last Ray and Moonrise
 - **Rule:** SC35; SPEC §6
@@ -260,14 +260,14 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Expected:** the three children read Evening Star, Last Ray and Moonrise (the container stays Hesperus); Evening Star 2d6 + modifier; Last Ray also heals allies within 3 m 1d4; Moonrise heals 1d6 + modifier now and 1d4 at the ally's next turn start (a 1-turn tide, `STARCHILD_TIDE_1`; 2 / 3 from levels 5 / 9; Owner 2026-12-10), and a hit on the ally chills the attacker meanwhile. From level 5 / 9 the base is 2d6 / 3d6.
 - **Also:** only the current Hymn's reaction is offered when the mark lands; in the reaction panel the other two are greyed out (since 2026-12-13 each interrupt checks its Hymn).
 - **Fails if:** a child does another's effect, or a reaction of another Hymn is offered.
-- **Result:** FAIL
+- **Result:** pass
 
 ### L2.8 · Last Ray heals the chosen ally once and spills once
 - **Rule:** SC35; SPEC §6 (2026-12-13: `AreaRadius` removed, the spill moves to the Story)
 - **Steps:** Hymn of the Sun; two allies within 3 m of each other, both hurt; the first falls into Dusk and Hesperus answers with Last Ray. Read the combat log.
 - **Expected:** the marked ally gets the main heal (1d6 + modifier) once and loses the mark; the other ally gets 1d4 once and keeps any mark of their own; one Hesperus charge spent.
 - **Fails if:** the other ally gets the main heal, loses their mark, or either heal comes twice; or no spill at all.
-- **Result:** —
+- **Result:** pass
 
 ## Level 3 — The Awakening, First Star, The Great Star, Cleansing Rain
 
