@@ -871,6 +871,104 @@
         <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(6d4,Radiant,Magical)" />
       </fields>
     </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="a04f17c0-da52-5d10-370a-ffa1646007c6" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Hesperus_Spill" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(1d4);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH') and HasStatus('STARCHILD_DAWNBRINGER_SUNRISE',context.Source)):RegainHitPoints(4d4)" />
+        <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="3" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead()" />
+        <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0020af62g146eg33feg4c6fg427ec1ca5d97" version="1" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="652fad02-9d91-19d3-03c6-5aa7c72b8395" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_CleansingRain_Spill" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Poisoned);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Disease);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Paralyzed);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Blinded);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(ASTARION_WEAK);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH') and HasStatus('STARCHILD_DAWNBRINGER_SUNRISE',context.Source)):RegainHitPoints(2d4)" />
+        <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="3" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead()" />
+        <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h47f61d9ag61b4gbd1cgd9b9gb330abc77223" version="1" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="08398f4c-2711-d665-d13f-a7318394754d" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_CleansingRain_Spill_3" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="652fad02-9d91-19d3-03c6-5aa7c72b8395" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Poisoned);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Disease);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Paralyzed);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Blinded);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(ASTARION_WEAK);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH') and HasStatus('STARCHILD_DAWNBRINGER_SUNRISE',context.Source)):RegainHitPoints(3d4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="740fa188-1ee3-4ffe-fd9f-cadebc5ef69b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_CleansingRain_Spill_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="652fad02-9d91-19d3-03c6-5aa7c72b8395" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Poisoned);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Disease);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Paralyzed);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Blinded);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(ASTARION_WEAK);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH') and HasStatus('STARCHILD_DAWNBRINGER_SUNRISE',context.Source)):RegainHitPoints(4d4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="8c7d21ad-8132-ec22-4dc1-ac96ceec6044" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_CleansingRain_Spill_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="652fad02-9d91-19d3-03c6-5aa7c72b8395" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Poisoned);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Disease);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Paralyzed);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Blinded);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(ASTARION_WEAK);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH') and HasStatus('STARCHILD_DAWNBRINGER_SUNRISE',context.Source)):RegainHitPoints(5d4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d021ade6-8111-8bc8-9b55-2af5488ca3af" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_CleansingRain_Spill_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="652fad02-9d91-19d3-03c6-5aa7c72b8395" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Poisoned);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Disease);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Paralyzed);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(SG_Blinded);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RemoveStatus(ASTARION_WEAK);AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH') and HasStatus('STARCHILD_DAWNBRINGER_SUNRISE',context.Source)):RegainHitPoints(6d4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="a7e00fbb-8189-a5fd-ca7e-eeae7db72ccd" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Rekindle_Spill" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(3d4)" />
+        <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="3" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead()" />
+        <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h333a50eegca43gee2dg7916g8e79bead8783" version="1" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="0efdf2a5-13f0-a97b-3f04-24c0c906b457" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Rekindle_Spill_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a7e00fbb-8189-a5fd-ca7e-eeae7db72ccd" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(4d4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="319d4893-9014-3ec4-0963-e0333770dd1a" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Rekindle_Spill_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a7e00fbb-8189-a5fd-ca7e-eeae7db72ccd" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(5d4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="1980851a-1050-1e08-3211-6c4ee9a5001f" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Rekindle_Spill_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a7e00fbb-8189-a5fd-ca7e-eeae7db72ccd" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(6d4)" />
+      </fields>
+    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="79cc101d-7c70-4efe-a167-0a69a60cb3e6" />

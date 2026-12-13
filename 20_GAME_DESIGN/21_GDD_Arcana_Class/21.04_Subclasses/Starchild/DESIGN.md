@@ -397,7 +397,8 @@ The Kingmaker's pattern: each feature that needs Osiris has its own goal, named 
   with the lowest HP and cast the hidden heal on them (SC41).
 - **`ARCANA_Starchild_Outpouring`** — Outpouring and Comet Sunspark hit one target; this goal answers Outpouring's mark,
   adds the Tier II / III riders, Noonday Pour's spill and Sunburn, the Eclipse spill, the first-heal gate and Sunspark's
-  splash (2026-12-13, QA notes).
+  splash (2026-12-13, QA notes); it also sets off, from a hidden status on the ally, the Eclipse spill of Hesperus,
+  Cleansing Rain and Rekindle and the spill of their Sun children, which hit one ally (2026-12-13).
 - **`ARCANA_Aspect_Star`** — the count (COUNT type), the tiers, *Undying Hope*'s mark (Dusk or Nightfall by level).
 
 ### 12.2 Stats — vanilla patterns

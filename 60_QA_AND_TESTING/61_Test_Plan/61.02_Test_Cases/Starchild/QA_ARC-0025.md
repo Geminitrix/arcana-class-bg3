@@ -261,6 +261,13 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Fails if:** a child does another's effect.
 - **Result:** —
 
+### L2.8 · Last Ray heals the chosen ally once and spills once
+- **Rule:** SC35; SPEC §6 (2026-12-13: `AreaRadius` removed, the spill moves to the Story)
+- **Steps:** Hymn of the Sun; two allies within 3 m of each other, both hurt; the first falls into Dusk and Hesperus answers with Last Ray. Read the combat log.
+- **Expected:** the marked ally gets the main heal (1d6 + modifier) once and loses the mark; the other ally gets 1d4 once and keeps any mark of their own; one Hesperus charge spent.
+- **Fails if:** the other ally gets the main heal, loses their mark, or either heal comes twice; or no spill at all.
+- **Result:** —
+
 ## Level 3 — The Awakening, First Star, The Great Star, Cleansing Rain
 
 **Setup:** level 3 (slot L2), Hymn sung, the reference fight.
@@ -335,6 +342,13 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Fails if:** one die each.
 - **Result:** —
 
+### L3.11 · Sunshower lifts the marked ally once and spills once
+- **Rule:** SC35; SPEC §7 (2026-12-13: `AreaRadius` removed, the spill moves to the Story)
+- **Steps:** Hymn of the Sun; two allies within 3 m, both Poisoned, one in Dusk; cast Sunshower on the marked one.
+- **Expected:** the marked ally is cleansed, healed once and answered; the other is cleansed of Poisoned (the short list) but keeps any mark and gets no main heal; the Star count rises by one (one answer).
+- **Fails if:** the other ally is healed or answered, or the count rises by two.
+- **Result:** —
+
 ## Level 4 — Nightfall and Dawn (Outpouring rank II)
 
 **Setup:** level 4; the level-up shows the feat and *Nightfall*.
@@ -404,6 +418,13 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Steps:** Cast Comet at slot 3.
 - **Expected:** 3d8 Radiant (+ the child's part).
 - **Fails if:** fewer dice.
+- **Result:** —
+
+### L5.5 · Phoenix Light revives one ally and spills once
+- **Rule:** SC35; SPEC §9 (2026-12-13: `AreaRadius` removed, the spill moves to the Story)
+- **Steps:** Hymn of the Sun; a dead ally with a living, hurt ally within 3 m (and a second dead ally nearby); cast Phoenix Light on the first dead ally.
+- **Expected:** only the chosen ally revives (in Nightfall); the living ally gets 3d4 once; the second dead ally stays dead.
+- **Fails if:** a second ally revives, or the living ally is healed twice or not at all.
 - **Result:** —
 
 ## Level 6 — Halo, Guiding Light
@@ -644,6 +665,13 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Fails if:** another Hymn's shape.
 - **Result:** —
 
+### L12.4 · Eclipse from Hesperus, Cleansing Rain and Rekindle spills once
+- **Rule:** SC16, SC19; SPEC §19 (2026-12-13: the Eclipse spill moves to the Story)
+- **Steps:** At Tier III, Hymn of the Stars or the Moon; two allies within 3 m. Make the first heal of a turn a Hesperus answer (Moonrise or Hesperus); on another turn Cleansing Rain Starwater / Moondew; on another Rekindle Nova / New Moon (slot 6).
+- **Expected:** each first heal spills N x 1d4 on the other ally once (Hesperus 4, Cleansing Rain and Rekindle at their slot) and 2d4 Fire on enemies there; the chosen ally is not hit by their own spill; the second heal of the turn spills nothing.
+- **Fails if:** no spill, two spills, the chosen ally gets the spill, or the second heal spills.
+- **Result:** —
+
 ## Any level — full run
 
 | Test | Level | Expected | Result |
@@ -815,3 +843,4 @@ the build kit.
 - 2026-12-09 — SC45: Design and Narrative gates passed; the level-by-level tests come with the build kit.
 - 2026-12-09 — SC46: old 3.1 entries deleted; the build kit tests that none of them is left in the spellbook or lists.
 - 2026-12-09 — Stage 4 (build kit): status `ready`; 77 level tests (L1.1–L12.3) and 10 full-run tests written level by level from `SPEC_ARC-0025` (probes P1–P13 in the Rule lines), SC0–SC47 and the numbers of `25`; the stage-1 probes, TC_ARC-0023 and the draft additions D1–D8 move to the appendix (folded into the level tests).
+- 2026-12-13 — L2.8, L3.11, L5.5, L12.4 added: Last Ray, Sunshower and Phoenix Light hit one ally; the Eclipse spill of Hesperus, Cleansing Rain and Rekindle moves to the Story.

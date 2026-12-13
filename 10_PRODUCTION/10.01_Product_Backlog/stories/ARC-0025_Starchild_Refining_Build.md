@@ -415,3 +415,10 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   `205_mk_sun_children.pl` → `205_sun_children.patch` + `205_goal_rows.txt`; goal edit `206_goal_burst.pl`.
   check_castable 10 OK; check_osiris 46 goals 0 errors (51 copy). Apply order: 203 patch, 205 patch, goal copy, then
   docs (DESIGN, SPEC §3/§4, SPL files) and QA_ARC-0025 replays.
+- 2026-12-13 — **Applied (`[fechado] ARC-0025`)**: `203_eclipse_story.patch` (20 children, 5 statuses) and
+  `205_sun_children.patch` (10 children, 10 projectiles, 10 statuses) with stats_add `--apply`; goal
+  `ARCANA_Starchild_Outpouring.txt` copied from `_wip`. Backup `90_ARCHIVE/94_Safety_Backups/ARC-0025_2026-12-13_eclipse_sun_story/`.
+  Checks: check_enums OK (4473), check_cards OK, check_castable 10 OK, check_osiris 46 goals 0 errors, validate 0 errors
+  (6 old warnings), no line over 4095, XML parses, selftest 1596 equal (+25). Docs: SPEC goals row, §4 note, §6/§7/§9/§19
+  paragraphs; DESIGN goal entry. QA_ARC-0025: L2.8, L3.11, L5.5, L12.4 added. Not verified in game: the Osiris burst
+  (StatusApplied → CreateExplosion) and that the spill skips the chosen ally.
