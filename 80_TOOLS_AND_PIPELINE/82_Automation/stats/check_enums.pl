@@ -5,6 +5,8 @@
 # the .txt anyway, so nothing shows in play (ARC-0040: HitAnimationType "PhysicalDirect" hid half the Target table).
 # An Integer field holding a non-integer ("1.5") does the same (ARC-0042: the six Throw landings hid themselves and
 # everything after them, twice: WEAPON SPELLS and Moonstone included).
+# A line of 4096 characters or more stops the Toolkit from opening at all ("Destination buffer too small to read
+# line! Buffer size 4096", ls::FileReader::ReadLine; ARC-0025: a long SpellProperties), in the .stats and in the .txt.
 # Run it after every stats_add --apply, before the Owner opens the Toolkit.
 #   perl 80_TOOLS_AND_PIPELINE/82_Automation/stats/check_enums.pl            (exit 1 on an invalid value)
 use strict; use warnings; use File::Find;
@@ -25,6 +27,7 @@ for my $f (sort @files) {
     open my $h, '<:raw', $f or die "$f: $!\n"; my $name = ''; (my $short = $f) =~ s|^\Q$DIR\E/||;
     while (<$h>) {
         $name = $1 if /name="Name"[^>]*value="([^"]*)"/;
+        if (length($_) >= 4000) { printf "LINE TOO LONG  %s  %s  %d characters (the Toolkit reads 4096)\n", $short, $name, length; $bad++ }
         while (/name="(\w+)" type="IntegerTableFieldDefinition" value="([^"]*)"/g) {
             my ($field, $v) = ($1, $2); $seen++;
             next if $v =~ /^-?\d+$/;
@@ -41,5 +44,10 @@ for my $f (sort @files) {
         }
     }
 }
+my $PUB = "$G/Public/$M/Stats/Generated/Data";
+for my $f (sort glob(qq{"$PUB/*.txt"})) {
+    open my $h, '<:raw', $f or die "$f: $!\n"; my $name = ''; (my $short = $f) =~ s|^.*/||;
+    while (<$h>) { $name = $1 if /^new entry "([^"]*)"/;
+        if (length($_) >= 4000) { printf "LINE TOO LONG  %s  %s  %d characters (the Toolkit reads 4096)\n", $short, $name, length; $bad++ } } }
 print $bad ? "$bad invalid of $seen values\n" : "OK -- $seen enum and integer values, all valid\n";
 exit($bad ? 1 : 0);

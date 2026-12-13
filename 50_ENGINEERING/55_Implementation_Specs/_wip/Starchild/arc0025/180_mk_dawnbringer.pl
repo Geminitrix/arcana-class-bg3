@@ -20,7 +20,7 @@ sub dawn { my ($list, $daystar, $sunrise) = @_;   # daystar: [cond-extra, dice];
     if ($daystar && !$didDay && ($x =~ /,context\.Source\)\) and (not HasStatus\('STARCHILD_NIGHTFALL'\)|HasStatus\('STARCHILD_DUSK'\))\):RegainHitPoints\(SpellCastingAbilityModifier\)/ || $x =~ /ANSWERED_(NIGHTFALL|DUSK)_TECH/)) {
       push @o, "${pre}IF($daystar->[0]$DAWN and $DAY):RegainHitPoints($daystar->[1])"; $didDay = 1 }
     unless ($x =~ /:RemoveStatus\(STARCHILD_(NIGHTFALL|DUSK)\)$/) {
-      $x =~ s/HasStatus\('STARCHILD_NIGHTFALL'\)/\x01/g; $x =~ s/HasStatus\('STARCHILD_DUSK'\)/$DUSK/g; $x =~ s/\x01/$DAWN/g }
+      $x =~ s/HasStatus\('STARCHILD_NIGHTFALL'\)/\x01/g; $x =~ s/HasStatus\('STARCHILD_DUSK'\)/$DUSK/g; $x =~ s/\x01/$DAWN/g; $x =~ s/\Q($DUSK or $DAWN)\E/(HasStatus('STARCHILD_DUSK') or HasStatus('STARCHILD_NIGHTFALL'))/g }
     push @o, $x;
     if ($sunrise && $i == $lastAoe) { push @o, "TARGET:AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH') and $SUN):RegainHitPoints($sunrise)"; $didSun = 1 }
   }

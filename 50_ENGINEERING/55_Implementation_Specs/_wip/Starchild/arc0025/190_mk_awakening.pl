@@ -51,8 +51,7 @@ my @f;
 for my $b (@band) { my ($lo, $hi, $n) = @$b;
   my $c = join ' and ', ($lo ? $CL->($lo) : ()), ($hi ? 'not ' . $CL->($hi) : ());
   push @f, "IF($c and $DAWN):RegainHitPoints(${n}d10+${n}d8+SpellCastingAbilityModifier)",
-           "IF($c and $DUSK):RegainHitPoints(${n}d10+${n}d4+SpellCastingAbilityModifier)",
-           "IF($c and not $DUSK and not $DAWN):RegainHitPoints(${n}d10+SpellCastingAbilityModifier)" }
+           "IF($c and $DUSK):RegainHitPoints(${n}d10+${n}d4+SpellCastingAbilityModifier)" }
 push @f, "IF($DAWN and HasStatus('STARCHILD_DAWNBRINGER_DAYSTAR',context.Source)):RegainHitPoints(6d4)",
   "IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)) and not $DAWN):RegainHitPoints(SpellCastingAbilityModifier)",
   "IF($DAWN and not Self()):ApplyStatus(STARCHILD_ANSWERED_NIGHTFALL_TECH,100,0)",
@@ -83,6 +82,7 @@ print $o <<"EOF";
 #   (2 at 3, 3 at 5, 4 at 7, 5 at 9, 6 at 11) instead of the SPEC's LevelMapValue table (no new LevelMap: the Dawn and
 #   Dusk dice differ per mark, so it would take three tables); the Dawn rule of §18, Daystar 6d4, Light in the Dark;
 #   her own mark is never answered.
+# - Since 196: no unmarked branch (the goal answers only marked allies); keeps the line under the Toolkit's 4096 limit.
 
 EOF
 print $o "$_\n" for @L, @awloca;

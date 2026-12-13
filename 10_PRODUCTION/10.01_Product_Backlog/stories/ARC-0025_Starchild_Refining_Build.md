@@ -315,3 +315,13 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
 - 2026-12-13 — **Owner: Sunburn's radius 1.5 m -> 2 m** (`ExplodeRadius` is an Integer field). `195_sunburn_radius.patch`
   (one `@set`); backup `94_Safety_Backups/ARC-0025_2026-12-13_sunburn/`. check_enums: 4370 values, all valid; selftest
   1531 equal; validate 0 errors, 6 warnings; sync_data. YAML, SPEC and QA L1 say 2 m.
+- 2026-12-13 — **The Toolkit would not open** (Owner: "Destination buffer too small to read line! Buffer size 4096,
+  needed 5320", `ls::FileReader::ReadLine`). Cause: stats lines of 4096 characters or more. Feature 18's Dawn transform
+  spelled the Cleansing Rain's "Dusk or Nightfall" as "(Dusk-only or Dawn)" 17-19 times per child (5321 / 6384 / 5842
+  characters, 15 entries with the variants), and The Great Star's answer (19a) had an unmarked branch (5501).
+  `196_line_length.patch` (by `196_mk_line_length.pl`): the same logic, shorter — (DUSK and not DB) or NIGHTFALL or
+  (DUSK and DB) is DUSK or NIGHTFALL; the answer drops the unmarked branch (the goal only answers marked allies). Now
+  2761 / 3824 / 2984 and 3604; the longest line in the mod is 3907 (`Target.stats`). `180_mk_dawnbringer.pl` and
+  `190_mk_awakening.pl` write the short forms. Backup `94_Safety_Backups/ARC-0025_2026-12-13_linelen/`.
+  `check_enums.pl` now also fails on a line of 4000 characters or more (.stats and .txt; it flags the 32 lines of the
+  backup). Selftest 1531 equal; check_cards OK; check_enums OK; validate 0 errors, 6 warnings; sync_data.
