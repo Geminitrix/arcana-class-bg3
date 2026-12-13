@@ -30,6 +30,9 @@ KBSECTION
 //   the Eclipse spill (not Noonday Pour). Every cast then sets STARCHILD_FIRST_HEAL_TECH for the turn. Tier III's
 //   focused heal stays in the spell (a heal), behind the same gate.
 // - the spells put STARCHILD_SPILL_TECH on the ally, so the spills skip them; a 1.5 s timer takes it off.
+// Hesperus, Cleansing Rain, Rekindle (Tier III, first heal): the spell puts STARCHILD_SPILL_TECH and
+// STARCHILD_ECLIPSE_SPILL_TECH_<N> on the ally (Hesperus is cast by UseSpell from its interrupt, so no cast events);
+// the Eclipse spill bursts around them, then both statuses come off.
 // Comet Sunspark: a hit puts STARCHILD_SUNSPARK_TECH on the target; the splash then burns the other enemies within 2 m
 // and a 1.5 s timer takes the status off.
 //
@@ -37,6 +40,7 @@ KBSECTION
 //      DB_ARCANA_Starchild_PourShape(N, Tide, Eclipse, Spill, SpillDouble) constant: the shapes at slot level N.
 //      DB_ARCANA_Starchild_Starfall(Hymn, Status, Status12)      constant.
 //      DB_ARCANA_Starchild_Spark(Spell, Splash, N)               constant: Comet Sunspark.
+//      DB_ARCANA_Starchild_EclipseTech(Status, Spill, N)         constant: the other cards' Eclipse spill.
 //      DB_ARCANA_Starchild_PourTarget(SC, Ally, ID)              transient, from UsingSpellOnTarget to CastSpell.
 //      DB_ARCANA_Starchild_PourCast(SC, Ally, Hymn, N, ID)       transient, from CastSpell to CastedSpell.
 //      DB_ARCANA_Starchild_PourAnswer(SC, ID, Mark)              transient, the mark the cast answers.
@@ -72,6 +76,13 @@ AND
 DB_ARCANA_Starchild_Spark(_A, _B, _C)
 THEN
 NOT DB_ARCANA_Starchild_Spark(_A, _B, _C);
+
+PROC
+PROC_ARCANA_Starchild_Outpouring_Init()
+AND
+DB_ARCANA_Starchild_EclipseTech(_A, _B, _C)
+THEN
+NOT DB_ARCANA_Starchild_EclipseTech(_A, _B, _C);
 
 PROC
 PROC_ARCANA_Starchild_Outpouring_Init()
@@ -113,6 +124,12 @@ DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_3", "P
 DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_4", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_4", 4);
 DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_5", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_5", 5);
 DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_6", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_6", 6);
+// Hesperus, Cleansing Rain, Rekindle: their Eclipse spill at slot level N
+DB_ARCANA_Starchild_EclipseTech("STARCHILD_ECLIPSE_SPILL_TECH_2", "Projectile_Arcana_Inner_Spell_EclipseSpill_2", 2);
+DB_ARCANA_Starchild_EclipseTech("STARCHILD_ECLIPSE_SPILL_TECH_3", "Projectile_Arcana_Inner_Spell_EclipseSpill_3", 3);
+DB_ARCANA_Starchild_EclipseTech("STARCHILD_ECLIPSE_SPILL_TECH_4", "Projectile_Arcana_Inner_Spell_EclipseSpill_4", 4);
+DB_ARCANA_Starchild_EclipseTech("STARCHILD_ECLIPSE_SPILL_TECH_5", "Projectile_Arcana_Inner_Spell_EclipseSpill_5", 5);
+DB_ARCANA_Starchild_EclipseTech("STARCHILD_ECLIPSE_SPILL_TECH_6", "Projectile_Arcana_Inner_Spell_EclipseSpill_6", 6);
 
 IF
 SavegameLoaded()
@@ -352,6 +369,18 @@ IF
 ObjectTimerFinished((CHARACTER)_Ally, "ARCANA_Starchild_Spill")
 THEN
 RemoveStatus(_Ally, "STARCHILD_SPILL_TECH", _Ally);
+//END_REGION
+
+//REGION Hesperus, Cleansing Rain, Rekindle: the Eclipse spill around the ally
+IF
+StatusApplied((CHARACTER)_Ally, _Status, (CHARACTER)_SC, _)
+AND
+DB_ARCANA_Starchild_EclipseTech(_Status, _Spill, _N)
+THEN
+CreateExplosion(_Ally, _Spill, _N, _SC);
+RemoveStatus(_Ally, _Status, _Ally);
+RealtimeObjectTimerCancel(_Ally, "ARCANA_Starchild_Spill");
+RealtimeObjectTimerLaunch(_Ally, "ARCANA_Starchild_Spill", 1500);
 //END_REGION
 
 //REGION Comet Sunspark: the splash around the target hit

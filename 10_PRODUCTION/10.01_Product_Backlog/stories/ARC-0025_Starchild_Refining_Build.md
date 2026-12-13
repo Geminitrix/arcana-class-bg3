@@ -396,3 +396,13 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   updated. Story compile and Toolkit reload: Owner (OR-15). Left as is: Hesperus, Cleansing Rain and Rekindle still
   carry their Eclipse `CreateExplosion` in Stats (same suspect, Tier III only, not reported yet); the Owner's test-only
   edit of Sing a Hymn's cooldown is untouched.
+- 2026-12-13 — **Eclipse spill of Hesperus, Cleansing Rain and Rekindle to the Story (Owner: "Sim, mover já")** —
+  prepared, waiting for `[fechado] ARC-0025`. The 20 children (Cleansing Rain Starwater / Moondew, Rekindle Nova /
+  New Moon, Hesperus / Moonrise) swap their `CreateExplosion(EclipseSpill_N)` between SPILL_TECH on/off for
+  `STARCHILD_SPILL_TECH` + `STARCHILD_ECLIPSE_SPILL_TECH_N` (new, hidden, N 2–6) on the ally under the same Tier III /
+  first-heal gate; `ARCANA_Starchild_Outpouring` answers the second on `StatusApplied` with the explosion and clears
+  both (Hesperus is cast by `UseSpell` from its interrupt, so the goal does not rely on the cast events).
+  `_wip/Starchild/arc0025/203_mk_eclipse_story.pl` → `203_eclipse_story.patch`; goal edit `204_goal_eclipse.pl` (the
+  `_wip` copy is updated; check_osiris 46 goals 0 errors on the 51 copy). Found while preparing it, not yet fixed: the
+  Sun children of the same cards (Hesperus Last Ray, Cleansing Rain Sunshower, Rekindle Phoenix Light) carry
+  `AreaRadius 3`, the cause of Noonday Pour's doubled cost / heal / answer — same bug class, to confirm with the Owner.
