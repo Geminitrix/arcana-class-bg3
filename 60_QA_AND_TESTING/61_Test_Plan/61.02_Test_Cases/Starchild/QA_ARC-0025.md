@@ -38,42 +38,42 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Steps:** Take a long rest; open Comet and Outpouring.
 - **Expected:** *Unsung* shows on her; every child inside both containers is greyed out; Sing a Hymn is castable.
 - **Fails if:** no *Unsung*, or a child can be cast.
-- **Result:** —
+- **Result:** pass
 
 ### L1.2 · Singing a Hymn gives its status and ends Unsung
 - **Rule:** SC2, SC3; SPEC §1
 - **Steps:** Out of combat, cast Sing a Hymn and choose Hymn of the Sun.
 - **Expected:** *Hymn of the Sun* shows on her; *Unsung* is gone; it took her bonus action (P3, plan B: singing is only possible while Unsung, so it is always a bonus action).
 - **Fails if:** both statuses show, or neither, or it cost nothing.
-- **Result:** —
+- **Result:** pass
 
 ### L1.3 · The Hymn unlocks only its own child in each card
 - **Rule:** SC22; SPEC Global constraints — Hymn lock (P2)
 - **Steps:** With Hymn of the Sun, open Comet and Outpouring.
 - **Expected:** Sunspark and Noonday Pour are castable; Shooting Star, Crescent Dart, Lodestar Balm and Rising Tide are greyed out.
 - **Fails if:** another Hymn's child can be cast, or the Sun's can't.
-- **Result:** —
+- **Result:** pass
 
 ### L1.4 · In combat, while Unsung, Sing a Hymn takes the bonus action
 - **Rule:** SC23; SPEC §1 (P3)
 - **Steps:** After a long rest, start a fight without singing; on her turn cast Sing a Hymn.
 - **Expected:** it uses the bonus action; her action is still free.
 - **Fails if:** it uses the action. *Built as plan B (always a bonus action, 2026-12-09): the long-rest cooldown and Unsung return together, so she can only sing while Unsung and the result is the same.*
-- **Result:** —
+- **Result:** pass
 
 ### L1.5 · Sing a Hymn is once per long rest
 - **Rule:** SC2; SPEC §1
 - **Steps:** After singing, try to cast it again; take a short rest and try again.
 - **Expected:** greyed out until the next long rest.
 - **Fails if:** she can sing twice in a day.
-- **Result:** —
+- **Result:** pass
 
 ### L1.6 · An ally falling below half gets Dusk
 - **Rule:** SC8, SC10; SPEC §2
 - **Steps:** In a fight, let an ally drop from above 50% to below 50% HP.
 - **Expected:** *Dusk* appears on the ally the moment they cross; no mark while they stay above half.
 - **Fails if:** no mark, or a mark above half.
-- **Result:** —
+- **Result:** FAIL — Não funcionou, não apareceu nenhuma marca no aliado.
 
 ### L1.7 · Rising above half clears Dusk, and a new fall gives it again
 - **Rule:** SC10; SPEC §2

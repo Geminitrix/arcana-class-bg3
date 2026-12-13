@@ -347,3 +347,12 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
 - 2026-12-13 — Lua 5.4.6 installed (winget `DEVCOM.Lua`, Owner's request): the deck suite passes offline on the synced
   copy (`53.03_Validators/run_tests.lua`: 139 passed, 0 failed); the Starchild case fails as it should when Rekindle
   loses Unique (mutation in the scratchpad). `!arcanatest` in game is no longer needed for feature 21.
+- 2026-12-13 — **Playtest, first results** (test guides sync): L1.1–L1.5 pass; **L1.6 FAIL** (no Dusk on the ally).
+  Owner: Sing a Hymn's cooldown taken off in the Toolkit only to switch Hymns while testing; to be restored when the
+  tests end. Cause, from the Toolkit's osirislog (15:06): the goal ran; the ally went 100 → **50.0** exactly, and the
+  goal reads 50 as "above half" (`_New >= _Dusk` lifts, `_New < _Dusk` marks), so no mark; the next hit took her to 0
+  (Downed: no mark, by design), and the first fight's ally went 100 → 0 in one hit, then rose to 14 (no downward
+  crossing: no mark, by design, DESIGN §4.1). Bug to fix (OR-11): a line counts as reached — exactly ½ is Dusk, exactly
+  ¼ Nightfall (DESIGN's table "¼–½ Dusk"); small HP pools land on exact halves often. Fixed goal ready in
+  `_wip/Starchild/arc0025/ARCANA_Starchild_Dusk.txt` (6 comparisons; Long Twilight's ⅔ / ⅓ follow the same rule);
+  waits for `[fechado] ARC-0025` and a Story compile.
