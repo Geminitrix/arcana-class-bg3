@@ -282,8 +282,8 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 
 ### L3.2 · Answering Dusk counts 1
 - **Rule:** SC17; SPEC §2, §19
-- **Steps:** Answer one ally's *Dusk* with Outpouring.
-- **Expected:** the countdown drops by 1.
+- **Steps:** Answer one ally's *Dusk* with Outpouring, with a heal that lifts them above half (the usual case), and once with one that does not.
+- **Expected:** the countdown drops by 1 each time. (Before 2026-12-13 a heal that lifted the ally above half lost the answer: the mark came off before the goal read it.)
 - **Fails if:** no change, or 2.
 - **Result:** —
 
@@ -847,3 +847,4 @@ the build kit.
 - 2026-12-13 — L2.8, L3.11, L5.5, L12.4 added: Last Ray, Sunshower and Phoenix Light hit one ally; the Eclipse spill of Hesperus, Cleansing Rain and Rekindle moves to the Story.
 - 2026-12-13 — L2.5 and L2.7 updated: the Hesperus interrupt reads the mark with HasStatus; the Stars child is Evening Star.
 - 2026-12-13 — L2.7 and L3.1 updated: each Hesperus reaction checks its Hymn; the Star Awakening passive takes the common mould.
+- 2026-12-13 — L3.2 updated: an Outpouring heal that lifts the ally above half answers too (the mark is read before the heal).

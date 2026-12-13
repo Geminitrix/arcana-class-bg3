@@ -301,11 +301,11 @@
                "title" : "The Awakening passive names the tiers and the countdown starts at 3"
             },
             {
-               "expected" : "the countdown drops by 1.",
+               "expected" : "the countdown drops by 1 each time. (Before 2026-12-13 a heal that lifted the ally above half lost the answer: the mark came off before the goal read it.)",
                "fails" : "no change, or 2.",
                "id" : "L3.2",
                "rule" : "SC17; SPEC §2, §19",
-               "steps" : "Answer one ally's *Dusk* with Outpouring.",
+               "steps" : "Answer one ally's *Dusk* with Outpouring, with a heal that lifts them above half (the usual case), and once with one that does not.",
                "title" : "Answering Dusk counts 1"
             },
             {

@@ -468,3 +468,6 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   Fix in `_wip/Starchild/arc0025/ARCANA_Starchild_Outpouring.txt`: the mark is read on `UsingSpellOnTarget`, before the
   heal lands; a new target clears the previous unfinished cast's read. check_osiris on the 51 goals + this copy: 0
   errors. Apply with `[fechado] ARC-0025` (copy the goal, then the Owner recompiles the Story).
+- 2026-12-13 — **Applied (`[fechado] ARC-0025`)**: `ARCANA_Starchild_Outpouring.txt` copied from `_wip` (the mark is
+  read on `UsingSpellOnTarget`). Backup `90_ARCHIVE/94_Safety_Backups/ARC-0025_2026-12-13_pour_read/`. check_osiris 46
+  goals 0 errors, validate 0 errors. SPEC §4 note, QA L3.2. Needs the Owner's Story recompile; not verified in game.
