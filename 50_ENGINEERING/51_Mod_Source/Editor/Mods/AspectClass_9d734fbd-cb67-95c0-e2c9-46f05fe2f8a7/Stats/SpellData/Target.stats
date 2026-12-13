@@ -2215,8 +2215,8 @@
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Self()" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Bard_SongOfRest" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h2cb91e7cgc071g69a5g1bb0g07795b78b733" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h90f6163agefdbg3295ge30cg76286cd34774" version="1" />
-        <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="h0c21c2fdg9b07gef33gaa1cge3f45ff75136" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h90f6163agefdbg3295ge30cg76286cd34774" version="2" />
+        <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="h0c21c2fdg9b07gef33gaa1cge3f45ff75136" version="2" />
         <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Healing_MassHealingWord_L1to3" />
         <field name="VocalComponentSound" type="StringTableFieldDefinition" value="Vocal_Component_HealingHPMass" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
@@ -2318,7 +2318,7 @@
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and Ally() and not Self() and not Dead() and not Tagged('UNDEAD') and not Tagged('CONSTRUCT') and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd0d2ee44gedd4g38f1g0bf1g4c7dc0ce043e" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2076dbdag1592g5c9bg1cf8g5fe994b98f47" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2076dbdag1592g5c9bg1cf8g5fe994b98f47" version="2" />
         <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="h845507bagbbe6g4262g58e8g4b82265acf8e" version="2" />
         <field name="ExtraDescriptionParams" type="StringTableFieldDefinition" value="10%;11%" />
         <field name="TooltipPermanentWarnings" type="StringTableFieldDefinition" value="662e013d-e5cb-4669-9a4b-771636b24aa2" />
@@ -2675,7 +2675,7 @@
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="not HasStatus('STARCHILD_HESPERUS',context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_StarryForm_Chalice" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h48cf8a22g233bg2df0g98aeg876bf950f200" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd27eccf3g3885gffaegf9e6g3b2ae4f8f018" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd27eccf3g3885gffaegf9e6g3b2ae4f8f018" version="2" />
         <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="hdc44468bg1a11g3c50g523cgd5fe3b1b58f5" version="1" />
         <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Healing_MassHealingWord_L1to3" />
         <field name="VocalComponentSound" type="StringTableFieldDefinition" value="Vocal_Component_HealingHPMass" />
@@ -2809,8 +2809,8 @@
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and Ally() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_LesserRestoration" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h86829005g3bffg48degce60g39d78308523e" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1c64f202g9b43g475fg523fg8a732bf0d240" version="1" />
-        <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="hdfb87d72g3caagc9f1ge024g26d687d72df0" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1c64f202g9b43g475fg523fg8a732bf0d240" version="2" />
+        <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="hdfb87d72g3caagc9f1ge024g26d687d72df0" version="2" />
         <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Healing_LesserRestoration_L1to3" />
         <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Healing_LesserRestoration_L1to3" />
         <field name="VocalComponentSound" type="StringTableFieldDefinition" value="Vocal_Component_RemoveNegativeStatuses" />

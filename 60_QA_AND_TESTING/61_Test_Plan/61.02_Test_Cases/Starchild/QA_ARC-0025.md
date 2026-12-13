@@ -122,7 +122,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Steps:** Bring her to 11% HP or below; open Outpouring. Then, with a maximum HP below 10 (level 1, e.g. 7): cast Outpouring without Afterglow at full HP; bring her to 1 HP and open it again.
 - **Expected:** at 11% or below: greyed out. Below 10 maximum HP: the cast costs 1 HP, and at 1 HP Outpouring is greyed out. The tooltip says "at least 1" and "or at 1 hit point".
 - **Fails if:** castable at 11% or below, a cost of 0, or castable at 1 HP.
-- **Result:** FAIL — Como o personagem no começo do jogo geralmente começa com a vida baixa, por exemplo nos testes começando com 7 de HP, 10% de 7 é menor que 1, então o Outpouring está dando 0 de dano, tem que fazer com que se o HP total for menor que 10, dar pelo menos 1 de dano como sacrificio. Além disso, como o HP é menor que 10, por exemplo o 7, os 11% não está sendo validado nem com 1 de HP, então tem que fazer com que quando tiver menos de 10 de HP Total, a habilidade não pode ser usada com 1 de HP. Isso vale apenas para casos específicos em que o HP maximo do personagem é menor que 10.
+- **Result:** pass
 
 ### L1.14 · Comet hits, slows and gives Afterglow
 - **Rule:** SC35; SPEC §3
@@ -143,7 +143,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Steps:** Hit an enemy with each Comet; once with the target next to an ally in *Dusk*, once with no marked ally near.
 - **Expected:** *Afterglow* for 2 turns every time.
 - **Fails if:** 3 turns, or no Afterglow on a hit.
-- **Result:** FAIL — Não funcionou, e na verdade pode tirar essa funcionalidade.
+- **Result:** pass
 
 ### L1.17 · The three Comets
 - **Rule:** SC35; SPEC §3
@@ -192,21 +192,21 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Steps:** Two allies side by side, both hurt. Without Afterglow, cast each Outpouring (one Hymn a day: Lodestar Balm, Noonday Pour, Rising Tide) on one of them, five times each; read the combat log.
 - **Expected:** each cast heals the chosen ally once (Noonday Pour also spills on the other, L1.18); her HP drops by 10% once per cast; Rising Tide's tide is only on the chosen ally.
 - **Fails if:** the other ally gets the main heal or the tide, or the cost is paid twice.
-- **Result:** —
+- **Result:** pass
 
 ### L1.24 · Noonday Pour burns each enemy once
 - **Rule:** SC6, SC42; SPEC §4 (QA notes 2026-12-13: the fire hit twice)
 - **Steps:** Hymn of the Sun; two allies within 3 m of each other and an enemy next to the target; cast Noonday Pour on one ally.
 - **Expected:** the enemy takes 1d4 Fire once (2d4 from level 7); the other ally gets the spill once.
 - **Fails if:** two fire hits on the same enemy, or two spills on the same ally.
-- **Result:** —
+- **Result:** pass
 
 ### L1.25 · Sunspark: 1d8 on the target, sparks only on the enemies beside it
 - **Rule:** SC35; SPEC §3 (Owner 2026-12-13: never the target again, never allies)
 - **Steps:** Hymn of the Sun; an enemy with another enemy and an ally within 2 m of it; hit it with Sunspark. Then miss once.
 - **Expected:** the target takes 1d8 Radiant once and is slowed; the other enemy takes 1d4 Radiant; the ally takes nothing. A miss gives no sparks.
 - **Fails if:** the target is hit two or three times, the ally takes damage, or the enemy beside gets nothing.
-- **Result:** —
+- **Result:** pass
 
 ## Level 2 — Lantern, Hesperus
 
@@ -217,35 +217,35 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Steps:** Out of combat, one day each Hymn: cast Wayfinder, Noonlight, Moonshadow; check the skills of her and an ally within 6 m.
 - **Expected:** Wayfinder medium light, +1 Perception and Investigation; Noonlight the largest light, +1 Insight and Persuasion; Moonshadow a dim small light, +1 Deception and Sleight of Hand; until a long rest. Light radius 7.5 m / 15 m / 3 m (Owner 2026-12-10). The ally shows the light's name (`STARCHILD_LANTERN_<X>_ALLY`) only within 6 m, and loses it on walking away. Each light is greyed out without its Hymn; a second Lantern replaces the first.
 - **Fails if:** wrong skills, no light, the ally doesn't get it (or keeps it far away), or the ally becomes a light too. *Watch the overhead text on the ally when walking in and out of the 6 m: if it repeats too often, drop `ForceOverhead` from the ally status.*
-- **Result:** —
+- **Result:** pass
 
 ### L2.2 · Lantern goes out in combat and comes back after
 - **Rule:** SC27; SPEC §5 (P8)
 - **Steps:** With Lantern on, start a fight; end it.
 - **Expected:** the light and the bonus are gone during the fight and back when it ends. Built with `ARCANA_Starchild_Lantern`: removed on her `EnteredCombat`, back on her `LeftCombat`, the same light. Also: let her fall in the fight (Downed or dead) and end it; the light comes back only if she is alive and left the fight standing or revived. Long rest after: the light is gone.
 - **Fails if:** the bonus works in combat, or doesn't come back.
-- **Result:** —
+- **Result:** pass
 
 ### L2.3 · Lantern can't be cast in combat
 - **Rule:** SC27; SPEC §5
 - **Steps:** In a fight, open Lantern.
 - **Expected:** greyed out.
 - **Fails if:** castable.
-- **Result:** —
+- **Result:** pass
 
 ### L2.4 · Hesperus lights the evening star with 2 charges
 - **Rule:** SC35; SPEC §6 (P1)
 - **Steps:** In a fight, cast Hesperus (the child of the day).
 - **Expected:** the card casts (a `Shout` child of a container); *Hesperus* shows on her until combat ends (2 uses, no more than 1 a round; the count is the hidden `STARCHILD_HESPERUS_SPENT`, so no number shows). The card is greyed out while *Hesperus* is on. Cast out of combat, it stays until a fight ends or a long rest.
 - **Fails if:** the child can't be cast, or no status.
-- **Result:** —
+- **Result:** pass
 
 ### L2.5 · An ally falling into Dusk offers the reaction, and it answers the mark
 - **Rule:** SC35; SPEC §6 (P9)
 - **Steps:** With *Hesperus*, let an ally within 18 m fall below half on an enemy's turn; accept the reaction.
 - **Expected:** 1d6 + modifier on the ally; *Dusk* consumed; one charge left. The reaction is offered when the mark lands; not when she herself is marked. Since 2026-12-13 the condition reads the mark with `HasStatus` (it never fired with `StatusId`): note whether it is also offered when another status lands on an ally already marked (a known trade-off, not a fail). **Check the modifier:** the heal is cast by `UseSpell` from the reaction; if it comes without the modifier, plan B is `IntelligenceModifier`. The reaction does not take her first heal of the turn (Starfall / Eclipse, L7).
 - **Fails if:** no reaction offered, or the mark stays.
-- **Result:** —
+- **Result:** FAIL
 
 ### L2.6 · After two answers Hesperus has no more charges
 - **Rule:** SC35; SPEC §6
@@ -258,8 +258,9 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Rule:** SC35; SPEC §6
 - **Steps:** One day each Hymn, trigger the reaction.
 - **Expected:** the three children read Evening Star, Last Ray and Moonrise (the container stays Hesperus); Evening Star 2d6 + modifier; Last Ray also heals allies within 3 m 1d4; Moonrise heals 1d6 + modifier now and 1d4 at the ally's next turn start (a 1-turn tide, `STARCHILD_TIDE_1`; 2 / 3 from levels 5 / 9; Owner 2026-12-10), and a hit on the ally chills the attacker meanwhile. From level 5 / 9 the base is 2d6 / 3d6.
-- **Fails if:** a child does another's effect.
-- **Result:** —
+- **Also:** only the current Hymn's reaction is offered when the mark lands; in the reaction panel the other two are greyed out (since 2026-12-13 each interrupt checks its Hymn).
+- **Fails if:** a child does another's effect, or a reaction of another Hymn is offered.
+- **Result:** FAIL
 
 ### L2.8 · Last Ray heals the chosen ally once and spills once
 - **Rule:** SC35; SPEC §6 (2026-12-13: `AreaRadius` removed, the spill moves to the Story)
@@ -275,7 +276,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L3.1 · The Awakening passive names the tiers and the countdown starts at 3
 - **Rule:** SC17, SC38 (D8); SPEC §19
 - **Steps:** Read *17 - The Star: Awakening*; start a fight.
-- **Expected:** the passive names First Star, Starfall, Eclipse and The Great Star; *Awakening Progress* shows 3 to go.
+- **Expected:** the passive reads like the other Awakening passives (the rule, "Each goal you reach awakens one more tier", then Level 3: 3 answers — First Star and The Great Star; Level 7: 5 — Starfall; Level 12: 8 — Eclipse; the Awakening Progress line); *Awakening Progress* shows 3 to go.
 - **Fails if:** old names, or no countdown.
 - **Result:** —
 
@@ -845,3 +846,4 @@ the build kit.
 - 2026-12-09 — Stage 4 (build kit): status `ready`; 77 level tests (L1.1–L12.3) and 10 full-run tests written level by level from `SPEC_ARC-0025` (probes P1–P13 in the Rule lines), SC0–SC47 and the numbers of `25`; the stage-1 probes, TC_ARC-0023 and the draft additions D1–D8 move to the appendix (folded into the level tests).
 - 2026-12-13 — L2.8, L3.11, L5.5, L12.4 added: Last Ray, Sunshower and Phoenix Light hit one ally; the Eclipse spill of Hesperus, Cleansing Rain and Rekindle moves to the Story.
 - 2026-12-13 — L2.5 and L2.7 updated: the Hesperus interrupt reads the mark with HasStatus; the Stars child is Evening Star.
+- 2026-12-13 — L2.7 and L3.1 updated: each Hesperus reaction checks its Hymn; the Star Awakening passive takes the common mould.

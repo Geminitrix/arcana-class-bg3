@@ -455,3 +455,8 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   check goes into each interrupt's `Conditions` and `EnableCondition`; the status unlocks the three plainly. LSTags on
   Sing a Hymn, Outpouring, Hesperus, Cleansing Rain; the Star Awakening passive rewritten to the other subclasses'
   mould (3 / 5 / 8 answers). Docs (SPEC §6 and §19, QA L2.5/L2.7) follow at apply.
+- 2026-12-13 — **Applied (`[fechado] ARC-0025`)**: `211_qa_notes3.patch` (Hesperus Hymn gate in the 3 interrupts, the
+  status unlocks plainly; 7 loca strings). Backup `90_ARCHIVE/94_Safety_Backups/ARC-0025_2026-12-13_qa_notes3/`.
+  Checks: check_enums OK, check_cards OK, check_osiris 0 errors, validate 0 errors, selftest 1597 equal, XML parses, no
+  old loca version left. Docs: SPEC §6 note; QA L2.7, L3.1. Not verified in game: one reaction per Hymn, the greyed-out
+  panel, the `DISEASED` tooltip.

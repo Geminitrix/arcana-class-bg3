@@ -270,7 +270,7 @@
             },
             {
                "expected" : "the three children read Evening Star, Last Ray and Moonrise (the container stays Hesperus); Evening Star 2d6 + modifier; Last Ray also heals allies within 3 m 1d4; Moonrise heals 1d6 + modifier now and 1d4 at the ally's next turn start (a 1-turn tide, `STARCHILD_TIDE_1`; 2 / 3 from levels 5 / 9; Owner 2026-12-10), and a hit on the ally chills the attacker meanwhile. From level 5 / 9 the base is 2d6 / 3d6.",
-               "fails" : "a child does another's effect.",
+               "fails" : "a child does another's effect, or a reaction of another Hymn is offered.",
                "id" : "L2.7",
                "rule" : "SC35; SPEC §6",
                "steps" : "One day each Hymn, trigger the reaction.",
@@ -293,7 +293,7 @@
          "setup" : "level 3 (slot L2), Hymn sung, the reference fight.",
          "tests" : [
             {
-               "expected" : "the passive names First Star, Starfall, Eclipse and The Great Star; *Awakening Progress* shows 3 to go.",
+               "expected" : "the passive reads like the other Awakening passives (the rule, \"Each goal you reach awakens one more tier\", then Level 3: 3 answers — First Star and The Great Star; Level 7: 5 — Starfall; Level 12: 8 — Eclipse; the Awakening Progress line); *Awakening Progress* shows 3 to go.",
                "fails" : "old names, or no countdown.",
                "id" : "L3.1",
                "rule" : "SC17, SC38 (D8); SPEC §19",
