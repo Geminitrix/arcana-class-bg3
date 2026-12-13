@@ -155,7 +155,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L1.18 · Noonday Pour spills on allies and burns enemies, and the spill answers no mark
 - **Rule:** SC6, SC33, SC42; SPEC §4
 - **Steps:** Hymn of the Sun; an ally in *Dusk* within 3 m of the target, an enemy next to the target; cast Noonday Pour.
-- **Expected:** target 1d6 + modifier; the nearby ally 1d4 and keeps *Dusk*; the enemy next to the target takes 1d4 Fire. The target is not healed a second time by the spill; she is not in the spill; an enemy 2–3 m from the target takes no fire (the burn is 1.5 m). From character level 7 the fire is 2d4.
+- **Expected:** target 1d6 + modifier; the nearby ally 1d4 and keeps *Dusk*; the enemy next to the target takes 1d4 Fire. The target is not healed a second time by the spill; she is not in the spill; an enemy 2–3 m from the target takes no fire (the burn is 2 m). From character level 7 the fire is 2d4.
 - **Fails if:** the spill answers the mark, misses the ally, heals the target twice, or no fire. *Built with `STARCHILD_SPILL_TECH` and `Projectile_Arcana_Inner_Spell_Outpouring_Sunburn` (Owner 2026-12-09).*
 - **Result:** —
 

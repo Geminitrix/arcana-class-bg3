@@ -312,3 +312,6 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
 - 2026-12-13 — Found by `check_enums.pl`: `Projectile_Arcana_Inner_Spell_Outpouring_Sunburn` has `ExplodeRadius "1.5"`
   (feature 4) in an Integer field; vanilla never uses a decimal there, and the Toolkit drops every entry after a bad
   value (21 entries after it in `Projectile.stats`). Not changed yet: the radius is a design value (the Owner decides).
+- 2026-12-13 — **Owner: Sunburn's radius 1.5 m -> 2 m** (`ExplodeRadius` is an Integer field). `195_sunburn_radius.patch`
+  (one `@set`); backup `94_Safety_Backups/ARC-0025_2026-12-13_sunburn/`. check_enums: 4370 values, all valid; selftest
+  1531 equal; validate 0 errors, 6 warnings; sync_data. YAML, SPEC and QA L1 say 2 m.

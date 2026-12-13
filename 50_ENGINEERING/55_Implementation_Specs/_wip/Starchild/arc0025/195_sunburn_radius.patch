@@ -1,0 +1,5 @@
+# ARC-0025 -- Sunburn's ExplodeRadius 1.5 -> 2 (an Integer field: the Toolkit drops every entry after a decimal;
+# vanilla never uses one). Owner 2026-12-13.
+
+@file Spell_Projectile
+@set Projectile_Arcana_Inner_Spell_Outpouring_Sunburn ExplodeRadius "2"

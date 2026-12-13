@@ -17,8 +17,8 @@ values:
   sun_target:   { value: "1d6 per slot level + spellcasting modifier", unit: healing, note: "Noonday Pour, the target" }
   sun_spill_share:  { value: "1d4 per slot level", unit: healing, note: "each other ally within 3 m; answers no mark (STARCHILD_SPILL_TECH keeps the target out)" }
   sun_spill_radius: { value: 3, unit: metres }
-  sun_burn:     { value: "1d4 (2d4 from character level 7)", unit: damage, type: Fire, note: "enemies within 1.5 m of the target (Projectile_Arcana_Inner_Spell_Outpouring_Sunburn); does not grow with the slot" }
-  sun_burn_radius:  { value: 1.5, unit: metres }
+  sun_burn:     { value: "1d4 (2d4 from character level 7)", unit: damage, type: Fire, note: "enemies within 2 m of the target (Projectile_Arcana_Inner_Spell_Outpouring_Sunburn); does not grow with the slot" }
+  sun_burn_radius:  { value: 2, unit: metres, note: "1.5 rounded up, Owner 2026-12-13: ExplodeRadius is an Integer field" }
   moon_now_share:   { value: "1d4 per slot level + spellcasting modifier", unit: healing, note: "Rising Tide: part now" }
   moon_tide_turns:  { value: 2, unit: turns, note: "1d4 per slot level at the start of each of the next 2 turns; STA_Starchild_Tide" }
   moon_chill:       { value: "-3 m movement, 1 turn", unit: penalty, note: "whoever hits the ally (vanilla RAY_OF_FROST through Arcana_Passive_RisingTideChill)" }
