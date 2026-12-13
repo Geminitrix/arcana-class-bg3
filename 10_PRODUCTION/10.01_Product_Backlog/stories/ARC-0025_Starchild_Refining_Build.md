@@ -449,3 +449,9 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   (`_wip/Starchild/arc0025/210_lstag_typos.patch`); the other 14 languages had none. Backup
   `90_ARCHIVE/94_Safety_Backups/ARC-0025_2026-12-13_lstag/`. Checks: check_enums, check_cards, validate 0 errors,
   selftest 1597 equal, XML parses; every `<LSTag` is closed except one self-closing image tag (by design).
+- 2026-12-13 — **QA third round, prepared (gate closed)**: `_wip/Starchild/arc0025/211_qa_notes3.patch`. Hesperus now
+  fires but offered all three reactions under the Stars Hymn: osirislog 19:13 shows three `ReactionInterruptAdded` when
+  `STARCHILD_HESPERUS` landed, so the `IF(HasStatus(hymn))` before each `UnlockInterrupt` is not honoured. Fix: the Hymn
+  check goes into each interrupt's `Conditions` and `EnableCondition`; the status unlocks the three plainly. LSTags on
+  Sing a Hymn, Outpouring, Hesperus, Cleansing Rain; the Star Awakening passive rewritten to the other subclasses'
+  mould (3 / 5 / 8 answers). Docs (SPEC §6 and §19, QA L2.5/L2.7) follow at apply.
