@@ -422,3 +422,17 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   (6 old warnings), no line over 4095, XML parses, selftest 1596 equal (+25). Docs: SPEC goals row, §4 note, §6/§7/§9/§19
   paragraphs; DESIGN goal entry. QA_ARC-0025: L2.8, L3.11, L5.5, L12.4 added. Not verified in game: the Osiris burst
   (StatusApplied → CreateExplosion) and that the spill skips the chosen ally.
+- 2026-12-13 — **QA notes, second round** (Owner, pasted list) — prepared, waiting for `[fechado] ARC-0025`
+  (`_wip/Starchild/arc0025/207_mk_qa_notes2.pl` → `207_qa_notes2.patch`):
+  - Lantern, Wayfinder, Noonlight, Moonshadow: LSTags on Long Rest and the six skills (tooltip ids checked in the game's
+    english.loca: `LongRest`, `Perception`, `Investigation`, `Insight`, `Persuasion`, `Deception`, `SleightOfHand`).
+  - Hesperus: the Stars child is **Evening Star** (Owner; one loca string shared by the card child, its interrupt and its
+    heal; ids stay — Owner: "Only the shown name").
+  - **Bug — Hesperus interrupt never fired.** osirislog 18:00–18:53: `STARCHILD_HESPERUS` up (Sun, then Moon), Dusk
+    landed on the ally three times (two in combat), no reaction; the only heals were Outpourings. Cause (likely, not
+    proven): the condition read `StatusId('STARCHILD_DUSK')`; the three vanilla `OnStatusApplied` interrupts all read
+    `HasStatus(…, context.Target)`. Fix: the same, Owner chose it; if it still fails, SPEC P9 plan B (the goal casts it).
+  - Last Ray, Sunshower, Phoenix Light: the Noonday Pour preview (AreaRadius 3 + `AoEConditions "HasStatus('NO_ONE');"`).
+  - Owner's own Toolkit changes recorded in SPEC §4 (Noonday Pour and Sunspark previews).
+  - Seen in passing, not ARC-0025: three `LStag` typos in english.xml (h73964a1a…, h7c05d104…, h91f6d816…) fail to parse
+    in game (Toolkit log: "Parsing for tag LSTag has failed").

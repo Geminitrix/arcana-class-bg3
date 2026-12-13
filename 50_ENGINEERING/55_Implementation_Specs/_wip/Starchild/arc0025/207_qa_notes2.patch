@@ -1,0 +1,18 @@
+# ARC-0025 -- QA notes 2026-12-13 (second round). Written by 207_mk_qa_notes2.pl from the game's current stats.
+
+@loca h6e9ac8edg94d0g81dfg176dg3de75aa6ecc2 Become the light until your next <LSTag Tooltip="LongRest">Long Rest</LSTag>. You and allies nearby gain a bonus to two skills outside combat.
+@loca h09907c0ag448ageb4cg7f24g884c9349b0c8 A steady light; <LSTag Tooltip="Perception">Perception</LSTag> and <LSTag Tooltip="Investigation">Investigation</LSTag>.
+@loca hafc2cf7agd755g3593gc698g518d460669fa The brightest light; <LSTag Tooltip="Insight">Insight</LSTag> and <LSTag Tooltip="Persuasion">Persuasion</LSTag>.
+@loca h0d8059a4g7ef6g7e0cgc83eg3a7b3632465a A dim, small light; <LSTag Tooltip="Deception">Deception</LSTag> and <LSTag Tooltip="SleightOfHand">Sleight of Hand</LSTag>.
+@loca h1f2a7edfgb02ag2456g04feg0204c194c5f6 Evening Star
+
+@file Interrupt
+@set Interrupt_Arcana_Inner_Reaction_Hesperus_Hesperus Conditions "IsAbleToReact(context.Observer) and (HasStatus('STARCHILD_DUSK',context.Target) or HasStatus('STARCHILD_NIGHTFALL',context.Target)) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not Dead(context.Target) and not DistanceToEntityGreaterThan(18, context.ObserverPosition, context.Target)"
+
+@file Spell_Target
+@set Target_Arcana_Inner_Spell_Hesperus_LastRay AreaRadius "3"
+@set Target_Arcana_Inner_Spell_Hesperus_LastRay AoEConditions "HasStatus('NO_ONE');"
+@set Target_Arcana_Created_Spell_CleansingRain_Sunshower AreaRadius "3"
+@set Target_Arcana_Created_Spell_CleansingRain_Sunshower AoEConditions "HasStatus('NO_ONE');"
+@set Target_Arcana_Created_Spell_Rekindle_PhoenixLight AreaRadius "3"
+@set Target_Arcana_Created_Spell_Rekindle_PhoenixLight AoEConditions "HasStatus('NO_ONE');"
