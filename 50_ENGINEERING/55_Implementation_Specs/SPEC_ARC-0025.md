@@ -185,6 +185,16 @@ the list above; `check_cards` and the Story compile with 0 errors.
 
 **Built 2026-12-09** (`_wip/Starchild/arc0025/20_dusk.patch`, goal `ARCANA_Starchild_Dusk`). As built: who marks whom is `QRY_ARCANA_Starchild_Marks` (an ally with `Arcana_Passive_Dusk`; herself only with `Arcana_Passive_LightInTheDark`, so §13 needs no goal change); the Starchild and the ally must share the fight (`DB_ARCANA_Aspect_InCombat` with the same combat); the lines (½, ¼; Long Twilight ⅔, Blue Hour ⅓) sit in a transient `DB_ARCANA_Starchild_Lines`, so §16 needs no goal change either; the first HP reading is taken on `EnteredCombat` (`GetHitpointsPercentage`, :696), so the first blow of a fight can already mark; `HitpointsChanged` is 0–100 (vanilla compares `< 25.0`). No `DB_ARCANA_Starchild_Owner`: the roster and the passive are enough. The marks end with the fight in Stats (`RemoveEvents "OnCombatEnded"`) and on `PROC_ARCANA_Aspect_Reset`. `PROC_ARCANA_Starchild_Answered` is defined here and only makes sure the mark is gone (never her own); **the count (Dusk 1, Nightfall 2) is left to §19**, which rewrites the Star tier rows — a call to `PROC_ARCANA_Aspect_Progress` now would run against the 3.1 thresholds. `_TECH` statuses follow `LIONHEART_COURAGE_FILL_TECH` (hidden, `StackType "Additive"`).
 
+**Changed 2026-12-13** (QA L1.6; backup `ARC-0025_2026-12-13_dusk_fix`; `_wip/Starchild/arc0025/ARCANA_Starchild_Dusk.txt`):
+(1) a line counts as reached: the downward test is `_Old > line` and `_New <= line`, the rising tests `_New > line`
+(the osirislog showed an ally hit to exactly 50.0, read as "above half"); (2) in and out of combat (Owner): the
+Starchild is any `DB_Players` with the passive, not one in the same fight; `QRY_ARCANA_Starchild_Watched` (a
+character, an ally of a party Starchild) gates the readings, which are taken on `EnteredCombat`, `CharacterJoinedParty`,
+`SavegameLoaded` or the first change, and kept (no reset); `PROC_ARCANA_Starchild_Cross` lost its combat parameter;
+the goal no longer answers `PROC_ARCANA_Aspect_Reset`; `STARCHILD_DUSK` / `_NIGHTFALL` lost `RemoveEvents
+"OnCombatEnded"` (`.txt` + `.stats`). The Awakening count still moves only in combat (`PROC_ARCANA_Aspect_Step`
+reads `IsInCombat`). Hesperus, an interrupt on the mark, can now fire out of combat too.
+
 ### 3 · Card · *Comet* (level 1, Action)
 
 `Target_Arcana_Drawn_Gen_Comet` (+ `_2`…`_6`) → `Projectile_Arcana_Created_Spell_Comet_ShootingStar`, `_Sunspark`,

@@ -106,12 +106,15 @@ set. The ability preset belongs to the class chassis (`10.06` row 12, SC42).
 | Ally's HP | Mark | From |
 |---|---|---|
 | above ½ | none | — |
-| ¼–½ | **Dusk** | level 1 |
-| below ¼ | **Nightfall** (replaces Dusk; one StackId) | level 4 (Outpouring II); before it, Dusk |
+| ½ or less, above ¼ | **Dusk** | level 1 |
+| ¼ or less | **Nightfall** (replaces Dusk; one StackId) | level 4 (Outpouring II); before it, Dusk |
 | 0 (Downed) | none | — |
 
 - A mark appears on each **downward crossing** of a threshold. Rising above ¼ turns Nightfall into Dusk; rising above
   ½ removes it, whatever the healing source (SC10).
+- A line counts as reached: exactly ½ is Dusk, exactly ¼ Nightfall (QA L1.6, 2026-12-13).
+- **In and out of combat** (Owner, 2026-12-13): any Starchild in the party marks every ally, wherever they are, and
+  a mark outlives the fight; it ends only by rising, Downed or her heal (a rest that heals lifts it by rising).
 - **Her heal answers the mark** and consumes it: a heal on Dusk is stronger; on Nightfall it brings **Dawn** — the
   strongest heal and the Hymn's effect at its peak (SC8, SC10). After an answer, no new mark until the next downward
   crossing.

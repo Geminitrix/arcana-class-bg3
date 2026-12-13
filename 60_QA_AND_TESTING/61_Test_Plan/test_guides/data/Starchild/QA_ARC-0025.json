@@ -57,7 +57,7 @@
                "fails" : "no mark, or a mark above half.",
                "id" : "L1.6",
                "rule" : "SC8, SC10; SPEC §2",
-               "steps" : "In a fight, let an ally drop from above 50% to below 50% HP.",
+               "steps" : "In a fight, let an ally drop from above 50% to below 50% HP. Once with a hit that leaves them at exactly 50% (fixed 2026-12-13: exactly half counts).",
                "title" : "An ally falling below half gets Dusk"
             },
             {
@@ -179,6 +179,14 @@
                "rule" : "SC46, OR-62; SPEC §0",
                "steps" : "Open her spellbook, passives and the level-up screens 1–12 (`dump_progression.pl` for the levels not played).",
                "title" : "Nothing of the 3.1 kit is left"
+            },
+            {
+               "expected" : "*Dusk* appears out of combat on the downward crossing; the in-combat mark stays after the fight ends; healing above half lifts it, from any source; a long rest (back to full HP) leaves no mark. An ally far from her in the party is marked too.",
+               "fails" : "no mark out of combat, the mark vanishes when the fight ends, or a mark survives a rise above half.",
+               "id" : "L1.22",
+               "rule" : "SC8, SC10; SPEC §2 (Owner 2026-12-13)",
+               "steps" : "Out of combat, let an ally lose HP to below half (a fall, a trap, a hostile surface). Then mark an ally in a fight and end the fight with them still below half. Then heal one of them above half out of combat.",
+               "title" : "Marks out of combat, and a mark outlives the fight"
             }
          ]
       },

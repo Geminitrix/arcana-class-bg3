@@ -70,7 +70,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 
 ### L1.6 · An ally falling below half gets Dusk
 - **Rule:** SC8, SC10; SPEC §2
-- **Steps:** In a fight, let an ally drop from above 50% to below 50% HP.
+- **Steps:** In a fight, let an ally drop from above 50% to below 50% HP. Once with a hit that leaves them at exactly 50% (fixed 2026-12-13: exactly half counts).
 - **Expected:** *Dusk* appears on the ally the moment they cross; no mark while they stay above half.
 - **Fails if:** no mark, or a mark above half.
 - **Result:** FAIL — Não funcionou, não apareceu nenhuma marca no aliado.
@@ -178,6 +178,13 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Steps:** Open her spellbook, passives and the level-up screens 1–12 (`dump_progression.pl` for the levels not played).
 - **Expected:** no Starcall, Astral Infusion, Rejuvenation, Lunar Wisp, Lunar Aegis, Solar Purge, Stellar Anchor, Equinox, Star Radiance, Wish, Final Spark, Lucent Singularity, Moon Gravity, Starbreath, Stellar Grace, Astral Fortitude, Moonlit / Sunlit.
 - **Fails if:** any of them appears.
+- **Result:** —
+
+### L1.22 · Marks out of combat, and a mark outlives the fight
+- **Rule:** SC8, SC10; SPEC §2 (Owner 2026-12-13)
+- **Steps:** Out of combat, let an ally lose HP to below half (a fall, a trap, a hostile surface). Then mark an ally in a fight and end the fight with them still below half. Then heal one of them above half out of combat.
+- **Expected:** *Dusk* appears out of combat on the downward crossing; the in-combat mark stays after the fight ends; healing above half lifts it, from any source; a long rest (back to full HP) leaves no mark. An ally far from her in the party is marked too.
+- **Fails if:** no mark out of combat, the mark vanishes when the fight ends, or a mark survives a rise above half.
 - **Result:** —
 
 ## Level 2 — Lantern, Hesperus

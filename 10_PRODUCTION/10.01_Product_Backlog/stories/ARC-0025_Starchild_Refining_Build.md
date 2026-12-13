@@ -356,3 +356,11 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   ¼ Nightfall (DESIGN's table "¼–½ Dusk"); small HP pools land on exact halves often. Fixed goal ready in
   `_wip/Starchild/arc0025/ARCANA_Starchild_Dusk.txt` (6 comparisons; Long Twilight's ⅔ / ⅓ follow the same rule);
   waits for `[fechado] ARC-0025` and a Story compile.
+- 2026-12-13 — **Dusk fixed and extended (Owner, `[fechado] ARC-0025`)**: (1) the L1.6 fix — a line counts as reached;
+  (2) Owner's request: the marks work out of combat too. Decisions (Owner, asked): a mark outlives the fight (ends by
+  rising, Downed or her heal); the whole party is marked, wherever they are. Built: goal `ARCANA_Starchild_Dusk`
+  (Starchild = `DB_Players` with the passive; readings kept, seeded on EnteredCombat / CharacterJoinedParty /
+  SavegameLoaded; no reset), `STARCHILD_DUSK` / `_NIGHTFALL` without `RemoveEvents "OnCombatEnded"` (`.txt` + `.stats`).
+  Backup `ARC-0025_2026-12-13_dusk_fix`. check_osiris 45 goals 0 errors; validate 0 errors / 6 warnings; check_enums
+  OK; check_cards OK; sync_data run. New test QA L1.22; L1.6 to replay. DESIGN §4.1, SPEC §2 updated. Story compile:
+  Owner (OR-15).
