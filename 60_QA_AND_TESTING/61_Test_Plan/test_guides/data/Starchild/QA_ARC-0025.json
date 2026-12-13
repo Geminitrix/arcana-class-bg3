@@ -253,7 +253,7 @@
                "title" : "Hesperus lights the evening star with 2 charges"
             },
             {
-               "expected" : "1d6 + modifier on the ally; *Dusk* consumed; one charge left. The reaction is offered only when the mark lands, not when another status lands on an ally already marked; not when she herself is marked. **Check the modifier:** the heal is cast by `UseSpell` from the reaction; if it comes without the modifier, plan B is `IntelligenceModifier`. The reaction does not take her first heal of the turn (Starfall / Eclipse, L7).",
+               "expected" : "1d6 + modifier on the ally; *Dusk* consumed; one charge left. The reaction is offered when the mark lands; not when she herself is marked. Since 2026-12-13 the condition reads the mark with `HasStatus` (it never fired with `StatusId`): note whether it is also offered when another status lands on an ally already marked (a known trade-off, not a fail). **Check the modifier:** the heal is cast by `UseSpell` from the reaction; if it comes without the modifier, plan B is `IntelligenceModifier`. The reaction does not take her first heal of the turn (Starfall / Eclipse, L7).",
                "fails" : "no reaction offered, or the mark stays.",
                "id" : "L2.5",
                "rule" : "SC35; SPEC §6 (P9)",
@@ -269,12 +269,12 @@
                "title" : "After two answers Hesperus has no more charges"
             },
             {
-               "expected" : "Hesperus 2d6 + modifier; Last Ray also heals allies within 3 m 1d4; Moonrise heals 1d6 + modifier now and 1d4 at the ally's next turn start (a 1-turn tide, `STARCHILD_TIDE_1`; 2 / 3 from levels 5 / 9; Owner 2026-12-10), and a hit on the ally chills the attacker meanwhile. From level 5 / 9 the base is 2d6 / 3d6.",
+               "expected" : "the three children read Evening Star, Last Ray and Moonrise (the container stays Hesperus); Evening Star 2d6 + modifier; Last Ray also heals allies within 3 m 1d4; Moonrise heals 1d6 + modifier now and 1d4 at the ally's next turn start (a 1-turn tide, `STARCHILD_TIDE_1`; 2 / 3 from levels 5 / 9; Owner 2026-12-10), and a hit on the ally chills the attacker meanwhile. From level 5 / 9 the base is 2d6 / 3d6.",
                "fails" : "a child does another's effect.",
                "id" : "L2.7",
                "rule" : "SC35; SPEC §6",
                "steps" : "One day each Hymn, trigger the reaction.",
-               "title" : "Hesperus, Last Ray and Moonrise"
+               "title" : "Evening Star, Last Ray and Moonrise"
             },
             {
                "expected" : "the marked ally gets the main heal (1d6 + modifier) once and loses the mark; the other ally gets 1d4 once and keeps any mark of their own; one Hesperus charge spent.",

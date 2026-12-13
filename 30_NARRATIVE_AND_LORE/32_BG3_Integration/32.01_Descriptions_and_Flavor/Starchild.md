@@ -98,7 +98,7 @@ Narrative gate (`bg3_english_writing_style`).
 | `Projectile_Arcana_Drawn_Spell_Starcall` | Starcall | **Comet** | Shooting Star · Sunspark · Crescent Dart |
 | `REJUVENATION` | Rejuvenation | **Afterglow** (status) | — |
 | `Target_Arcana_Drawn_Spell_AstralInfusion` | Astral Infusion | **Outpouring** | Lodestar Balm · Noonday Pour · Rising Tide |
-| `Shout_Arcana_Drawn_Passive_LunarWisp` | Lunar Wisp | **Hesperus** | Hesperus · Last Ray · Moonrise |
+| `Shout_Arcana_Drawn_Passive_LunarWisp` | Lunar Wisp | **Hesperus** | Evening Star · Last Ray · Moonrise |
 | `Target_Arcana_Drawn_Spell_SolarPurge` | Solar Purge | **Cleansing Rain** | Starwater · Sunshower · Moondew |
 | `Teleportation_Arcana_Drawn_Spell_Starbreath` | Starbreath | **Rekindle** | Nova · Phoenix Light · New Moon |
 | `Target_Arcana_Drawn_Spell_LunarAegis` | Lunar Aegis | **Halo** | Starshield · Corona · Moon Ring |

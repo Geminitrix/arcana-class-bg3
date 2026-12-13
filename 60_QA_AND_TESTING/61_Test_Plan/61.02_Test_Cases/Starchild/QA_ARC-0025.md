@@ -243,7 +243,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 ### L2.5 · An ally falling into Dusk offers the reaction, and it answers the mark
 - **Rule:** SC35; SPEC §6 (P9)
 - **Steps:** With *Hesperus*, let an ally within 18 m fall below half on an enemy's turn; accept the reaction.
-- **Expected:** 1d6 + modifier on the ally; *Dusk* consumed; one charge left. The reaction is offered only when the mark lands, not when another status lands on an ally already marked; not when she herself is marked. **Check the modifier:** the heal is cast by `UseSpell` from the reaction; if it comes without the modifier, plan B is `IntelligenceModifier`. The reaction does not take her first heal of the turn (Starfall / Eclipse, L7).
+- **Expected:** 1d6 + modifier on the ally; *Dusk* consumed; one charge left. The reaction is offered when the mark lands; not when she herself is marked. Since 2026-12-13 the condition reads the mark with `HasStatus` (it never fired with `StatusId`): note whether it is also offered when another status lands on an ally already marked (a known trade-off, not a fail). **Check the modifier:** the heal is cast by `UseSpell` from the reaction; if it comes without the modifier, plan B is `IntelligenceModifier`. The reaction does not take her first heal of the turn (Starfall / Eclipse, L7).
 - **Fails if:** no reaction offered, or the mark stays.
 - **Result:** —
 
@@ -254,10 +254,10 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Fails if:** a third reaction.
 - **Result:** —
 
-### L2.7 · Hesperus, Last Ray and Moonrise
+### L2.7 · Evening Star, Last Ray and Moonrise
 - **Rule:** SC35; SPEC §6
 - **Steps:** One day each Hymn, trigger the reaction.
-- **Expected:** Hesperus 2d6 + modifier; Last Ray also heals allies within 3 m 1d4; Moonrise heals 1d6 + modifier now and 1d4 at the ally's next turn start (a 1-turn tide, `STARCHILD_TIDE_1`; 2 / 3 from levels 5 / 9; Owner 2026-12-10), and a hit on the ally chills the attacker meanwhile. From level 5 / 9 the base is 2d6 / 3d6.
+- **Expected:** the three children read Evening Star, Last Ray and Moonrise (the container stays Hesperus); Evening Star 2d6 + modifier; Last Ray also heals allies within 3 m 1d4; Moonrise heals 1d6 + modifier now and 1d4 at the ally's next turn start (a 1-turn tide, `STARCHILD_TIDE_1`; 2 / 3 from levels 5 / 9; Owner 2026-12-10), and a hit on the ally chills the attacker meanwhile. From level 5 / 9 the base is 2d6 / 3d6.
 - **Fails if:** a child does another's effect.
 - **Result:** —
 
@@ -844,3 +844,4 @@ the build kit.
 - 2026-12-09 — SC46: old 3.1 entries deleted; the build kit tests that none of them is left in the spellbook or lists.
 - 2026-12-09 — Stage 4 (build kit): status `ready`; 77 level tests (L1.1–L12.3) and 10 full-run tests written level by level from `SPEC_ARC-0025` (probes P1–P13 in the Rule lines), SC0–SC47 and the numbers of `25`; the stage-1 probes, TC_ARC-0023 and the draft additions D1–D8 move to the appendix (folded into the level tests).
 - 2026-12-13 — L2.8, L3.11, L5.5, L12.4 added: Last Ray, Sunshower and Phoenix Light hit one ally; the Eclipse spill of Hesperus, Cleansing Rain and Rekindle moves to the Story.
+- 2026-12-13 — L2.5 and L2.7 updated: the Hesperus interrupt reads the mark with HasStatus; the Stars child is Evening Star.

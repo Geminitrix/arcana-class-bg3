@@ -167,7 +167,7 @@ container with three children (Stars · Sun · Moon): translate the container an
 | answer (a mark) | Her heal consumes the mark and is stronger for it | cure, cleanse (for a mark) |
 | Comet (Shooting Star · Sunspark · Crescent Dart) · Afterglow | The strike · its status | Starcall, Rejuvenation |
 | Outpouring (Lodestar Balm · Noonday Pour · Rising Tide) | The signature heal, ranks I–III | Astral Infusion |
-| Hesperus (Hesperus · Last Ray · Moonrise) | The reaction card-passive | Lunar Wisp |
+| Hesperus (Evening Star · Last Ray · Moonrise) | The reaction card-passive | Lunar Wisp |
 | Cleansing Rain (Starwater · Sunshower · Moondew) | The cleanse | Solar Purge |
 | Rekindle (Nova · Phoenix Light · New Moon) | The revive (into Nightfall) | Starbreath |
 | Halo (Starshield · Corona · Moon Ring) | The defence for the wounded | Lunar Aegis |

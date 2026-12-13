@@ -6,7 +6,7 @@ One sheet per card, passive and status family (00.08). Design: `21.04/Starchild/
 |---|---|---|---|
 | [SPL_Comet](SPL_Comet.md) | Comet (Shooting Star · Sunspark · Crescent Dart) | card (level 1, container) | 1 |
 | [SPL_Outpouring](SPL_Outpouring.md) | Outpouring (Lodestar Balm · Noonday Pour · Rising Tide) | signature card (level 1, container, ranks I–III) | 1 (rank II at 4, rank III at 8) |
-| [SPL_Hesperus](SPL_Hesperus.md) | Hesperus (Hesperus · Last Ray · Moonrise) | card-passive (level 1, Unique, Unravel, container) | 2 |
+| [SPL_Hesperus](SPL_Hesperus.md) | Hesperus (Evening Star · Last Ray · Moonrise) | card-passive (level 1, Unique, Unravel, container) | 2 |
 | [SPL_CleansingRain](SPL_CleansingRain.md) | Cleansing Rain (Starwater · Sunshower · Moondew) | card (level 2, Unique, container) | 3 |
 | [SPL_Rekindle](SPL_Rekindle.md) | Rekindle (Nova · Phoenix Light · New Moon) | card (level 3, Unique, container) | 5 |
 | [SPL_Halo](SPL_Halo.md) | Halo (Starshield · Corona · Moon Ring) | card (level 2, container) | 6 |

@@ -2106,7 +2106,7 @@
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_STARS')" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Light" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hdf60e3a4gf887g46ffg02a9g83dc6778a325" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h09907c0ag448ageb4cg7f24g884c9349b0c8" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h09907c0ag448ageb4cg7f24g884c9349b0c8" version="2" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_LANTERN_STARS,100,-1)" />
         <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Utility_Light_L0" />
         <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Utility_Light_L0" />
@@ -2134,7 +2134,7 @@
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_SUN')" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Daylight" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd2ea9ec6g4a4dgab25gac1fg6e9ed5dc69be" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hafc2cf7agd755g3593gc698g518d460669fa" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hafc2cf7agd755g3593gc698g518d460669fa" version="2" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_LANTERN_SUN,100,-1)" />
       </fields>
     </stat_object>
@@ -2147,7 +2147,7 @@
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_MOON')" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_FaerieFire" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7b89de81ga0fegddc3g37fdg092a2fed8130" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h0d8059a4g7ef6g7e0cgc83eg3a7b3632465a" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h0d8059a4g7ef6g7e0cgc83eg3a7b3632465a" version="2" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_LANTERN_MOON,100,-1)" />
       </fields>
     </stat_object>
@@ -2163,7 +2163,7 @@
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Self() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_STARS') and not HasStatus('STARCHILD_HESPERUS',context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_StarryForm_Chalice" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h1f2a7edfgb02ag2456g04feg0204c194c5f6" version="1" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h1f2a7edfgb02ag2456g04feg0204c194c5f6" version="2" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3218def4g99a4g0aadg791eg44f3a78363a2" version="1" />
         <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="hdc44468bg1a11g3c50g523cgd5fe3b1b58f5" version="1" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_HESPERUS,100,-1)" />

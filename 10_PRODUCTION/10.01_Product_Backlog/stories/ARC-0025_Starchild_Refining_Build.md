@@ -436,3 +436,9 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   - Owner's own Toolkit changes recorded in SPEC §4 (Noonday Pour and Sunspark previews).
   - Seen in passing, not ARC-0025: three `LStag` typos in english.xml (h73964a1a…, h7c05d104…, h91f6d816…) fail to parse
     in game (Toolkit log: "Parsing for tag LSTag has failed").
+- 2026-12-13 — **Applied (`[fechado] ARC-0025`)**: `207_qa_notes2.patch` (5 loca strings to `;2`, the Hesperus interrupt
+  condition, 3 previews). Backup `90_ARCHIVE/94_Safety_Backups/ARC-0025_2026-12-13_qa_notes2/`. Checks: check_enums OK
+  (4482), check_cards OK, check_osiris 46 goals 0 errors, validate 0 errors (6 old warnings), selftest 1597 equal, XML
+  parses, no line over 4095, no `;1` reference left. Docs: Evening Star in DESIGN, SPL_Hesperus (+ index, yaml), the
+  descriptions table, the glossary, SPEC §6 (paragraph + table); QA L2.5 and L2.7. Other languages still say Hesperus
+  for the Stars child (the loca pass comes with ARC-0006). Not verified in game: the interrupt now firing.
