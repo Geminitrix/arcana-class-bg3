@@ -344,3 +344,6 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   after feature 20. Backup `ARC-0025_2026-12-13_f21`. Checks: every CardDB id exists in the stats, check_cards OK,
   check_osiris 45 goals 0 errors, validate 0 errors / 6 warnings, sync_data. Not run here (no Lua on this machine):
   `!arcanatest` in game. Next: the Owner's playtest of QA_ARC-0025 (levels 1-12, both editions).
+- 2026-12-13 — Lua 5.4.6 installed (winget `DEVCOM.Lua`, Owner's request): the deck suite passes offline on the synced
+  copy (`53.03_Validators/run_tests.lua`: 139 passed, 0 failed); the Starchild case fails as it should when Rekindle
+  loses Unique (mutation in the scratchpad). `!arcanatest` in game is no longer needed for feature 21.
