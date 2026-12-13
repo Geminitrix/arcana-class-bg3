@@ -1,0 +1,6 @@
+# ARC-0025 (Owner 2026-12-13: "corrija os LStag dos outros textos") -- four English strings wrote <LStag>, which the game fails to
+# parse (Toolkit log: "Parsing for tag LSTag has failed"). Only the tag spelling changes; the rest of each text stays.
+@loca h73964a1ag6fb8gf74cg4e8bg869c1c2ead5f In the stillness, the Weave draws itself taut again. Regain 1 <LSTag Tooltip="ArcanaSpellSlot">Woven spell slot</LSTag>.
+@loca h518e5fd0g2c0eg9de0gc683gbbce71317ab6 Once per turn in combat, when you cast an Arcane spell, you regain 1 <LSTag Tooltip="ArcanaThread">Thread</LSTag> and 1 <LSTag Tooltip="ArcanaSpellSlot">Woven spell slot</LSTag>.
+@loca h7c05d104g3fcbg6d47gb72ag0e846ae53e82 The next Arcane spell you cast doesn't cost <LSTag Tooltip="ArcanaThread">Threads</LSTag> nor <LSTag Tooltip="ArcanaSpellSlot">Woven spell slots</LSTag>.
+@loca h91f6d816g7dc2gccb0gef5ag84aa37077826 This spell is a reflection and can be casted without expending a <LSTag Tooltip="SpellSlot">spell slot</LSTag>.

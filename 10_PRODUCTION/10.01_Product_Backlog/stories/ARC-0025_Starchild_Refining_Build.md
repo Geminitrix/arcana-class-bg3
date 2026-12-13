@@ -442,3 +442,10 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   parses, no line over 4095, no `;1` reference left. Docs: Evening Star in DESIGN, SPL_Hesperus (+ index, yaml), the
   descriptions table, the glossary, SPEC §6 (paragraph + table); QA L2.5 and L2.7. Other languages still say Hesperus
   for the Stars child (the loca pass comes with ARC-0006). Not verified in game: the interrupt now firing.
+- 2026-12-13 — **`LStag` typos fixed (`[fechado] ARC-0025`; Owner: "corrija os LStag dos outros textos")** — not Starchild
+  text, fixed under this ticket at the Owner's word. Four English strings opened with `<LStag`, which the game fails to
+  parse: h73964a1a… (Woven slot regain, `;11`), h518e5fd0… (Thread + Woven slot, `;3`), h7c05d104… (no Threads nor Woven
+  slots, `;6`), h91f6d816… (reflection without a spell slot, `;2`). Only the tag changed
+  (`_wip/Starchild/arc0025/210_lstag_typos.patch`); the other 14 languages had none. Backup
+  `90_ARCHIVE/94_Safety_Backups/ARC-0025_2026-12-13_lstag/`. Checks: check_enums, check_cards, validate 0 errors,
+  selftest 1597 equal, XML parses; every `<LSTag` is closed except one self-closing image tag (by design).

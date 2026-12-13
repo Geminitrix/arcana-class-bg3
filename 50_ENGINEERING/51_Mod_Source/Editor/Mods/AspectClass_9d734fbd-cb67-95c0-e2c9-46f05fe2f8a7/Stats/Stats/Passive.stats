@@ -129,7 +129,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="f782ca32-05d7-428d-9c1d-9924f162e30b" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_ArcaneMastery" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h5815027egb91cg59c1g2a67g0a088f6f2d14" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7c05d104g3fcbg6d47gb72ag0e846ae53e82" version="5" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7c05d104g3fcbg6d47gb72ag0e846ae53e82" version="6" />
         <field name="EnabledConditions" type="StringTableFieldDefinition" value="not HasStatus('ARCANE_MASTERY_USED',context.Source)" />
         <field name="EnabledContext" type="EnumerationListTableFieldDefinition" value="OnStatusApplied;OnStatusRemoved" enumeration_type_name="StatsFunctorContext" version="1" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsToggled;ToggledDefaultAddToHotbar;Temporary;Highlighted;OncePerLongRest" enumeration_type_name="PassiveFlags" version="1" />
@@ -146,7 +146,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="fedfcf03-d5d7-4572-bf71-58ee4e4feb35" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_ArcaneOverflow" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h71b3f330g7b33ga878g3ac0g527527edc741" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h518e5fd0g2c0eg9de0gc683gbbce71317ab6" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h518e5fd0g2c0eg9de0gc683gbbce71317ab6" version="3" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="1" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
         <field name="StatsFunctorContext" type="EnumerationListTableFieldDefinition" value="OnCast" enumeration_type_name="StatsFunctorContext" version="1" />

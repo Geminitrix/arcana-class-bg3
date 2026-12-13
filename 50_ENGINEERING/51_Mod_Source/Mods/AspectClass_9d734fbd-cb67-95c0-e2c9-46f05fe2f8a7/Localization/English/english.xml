@@ -239,7 +239,7 @@
   <content contentuid="h50317eb2gad44g2122gfc50gc9f7609c39aa" version="1">Weightless IV</content>
   <content contentuid="h6b87442cgc995ge003g1ccbg00a4be080962" version="1">Weightless V</content>
   <content contentuid="h3e550559g7fedg8941g3cdfg7fde0c29c41b" version="1">Arcane Recovery</content>
-  <content contentuid="h73964a1ag6fb8gf74cg4e8bg869c1c2ead5f" version="10">In the stillness, the Weave draws itself taut again. Regain 1 &lt;LStag Tooltip="ArcanaSpellSlot"&gt;Woven spell slot&lt;/LSTag&gt;.</content>
+  <content contentuid="h73964a1ag6fb8gf74cg4e8bg869c1c2ead5f" version="11">In the stillness, the Weave draws itself taut again. Regain 1 &lt;LSTag Tooltip="ArcanaSpellSlot"&gt;Woven spell slot&lt;/LSTag&gt;.</content>
   <content contentuid="h75d3c039g8f97g2447gebeeg60b248ba98bf" version="3">Third Eye</content>
   <content contentuid="h82b6b111ge219gc8b0gafd1ge0f59813a411" version="5">Unveil secrets hidden within the gloom and the veil. You gain the ability to see normally in darkness, both magical and non-magical, to a distance of [1], and also the ability to see &lt;LSTag Type="Status" Tooltip="INVISIBLE"&gt;Invisible&lt;/LSTag&gt; creatures and objects.</content>
   <content contentuid="hb219f10eg73cfg5fc6gad9egabed7b0400f0" version="5">Weave Knowledge: Supernatural</content>
@@ -569,9 +569,9 @@
   <content contentuid="h1c17a198ga773gc4c7g6039gbe223ceb016d" version="1">VEILWALKER STATUS</content>
   <content contentuid="he478c9eagee78g8da6g5481g5763e893c95c" version="1">Arcane Shards Removed</content>
   <content contentuid="h71b3f330g7b33ga878g3ac0g527527edc741" version="1">Arcane Overflow</content>
-  <content contentuid="h518e5fd0g2c0eg9de0gc683gbbce71317ab6" version="2">Once per turn in combat, when you cast an Arcane spell, you regain 1 &lt;LSTag Tooltip="ArcanaThread"&gt;Thread&lt;/LSTag&gt; and 1 &lt;LStag Tooltip="ArcanaSpellSlot"&gt;Woven spell slot&lt;/LSTag&gt;.</content>
+  <content contentuid="h518e5fd0g2c0eg9de0gc683gbbce71317ab6" version="3">Once per turn in combat, when you cast an Arcane spell, you regain 1 &lt;LSTag Tooltip="ArcanaThread"&gt;Thread&lt;/LSTag&gt; and 1 &lt;LSTag Tooltip="ArcanaSpellSlot"&gt;Woven spell slot&lt;/LSTag&gt;.</content>
   <content contentuid="h5815027egb91cg59c1g2a67g0a088f6f2d14" version="1">Arcane Mastery</content>
-  <content contentuid="h7c05d104g3fcbg6d47gb72ag0e846ae53e82" version="5">The next Arcane spell you cast doesn't cost &lt;LSTag Tooltip="ArcanaThread"&gt;Threads&lt;/LSTag&gt; nor &lt;LStag Tooltip="ArcanaSpellSlot"&gt;Woven spell slots&lt;/LSTag&gt;.</content>
+  <content contentuid="h7c05d104g3fcbg6d47gb72ag0e846ae53e82" version="6">The next Arcane spell you cast doesn't cost &lt;LSTag Tooltip="ArcanaThread"&gt;Threads&lt;/LSTag&gt; nor &lt;LSTag Tooltip="ArcanaSpellSlot"&gt;Woven spell slots&lt;/LSTag&gt;.</content>
   <content contentuid="hf174193dg471ag790egdbe6g1f54f44c2c5a" version="1">Freecast</content>
   <content contentuid="h40e78ee4g5ed1ged45g9f6cg48c3dc43c642" version="1">You have discovered a marvellous adaptability within yourself. Spell slots, charges, and similar resource costs for your next action or spell are removed. Refreshes after a &lt;LSTag Tooltip="LongRest"&gt;Long Rest&lt;/LSTag&gt;.</content>
   <content contentuid="hceaf804eg8ad2gd0c0g2c3ag467a2df326ee" version="1">Arcane Mastery Used</content>
@@ -1795,7 +1795,7 @@
   <content contentuid="h5a29ac9eg9cdcgc319g11acg1d366e0372c4" version="1">Once per turn, when an enemy becomes &lt;LSTag Type="Status" Tooltip="DELUDED"&gt;Deluded&lt;/LSTag&gt;, the nearest enemy within [1] of it that carries no &lt;LSTag Type="Status" Tooltip="SEED"&gt;Seed&lt;/LSTag&gt; gains yours.</content>
   <content contentuid="h31b57d87ge51egf78cg687cg95c691da2edc" version="1">Pomegranates</content>
   <content contentuid="hea414a39g3293g1983ga25dgf4f44e5d1f56" version="1">When an enemy destroys one of your Doubles, it bursts in a &lt;LSTag Type="Spell" Tooltip="Shout_Arcana_Inner_Spell_Double_Splinter"&gt;Splinter&lt;/LSTag&gt; where it was struck. You can also prepare &lt;LSTag Type="Spell" Tooltip="Shout_Arcana_Drawn_Reaction_WhichOne"&gt;Ready: Which One?&lt;/LSTag&gt;.</content>
-  <content contentuid="h91f6d816g7dc2gccb0gef5ag84aa37077826" version="1">This spell is a reflection and can be casted without expending a &lt;LStag Tooltip="SpellSlot"&gt;spell slot&lt;/LSTag&gt;.</content>
+  <content contentuid="h91f6d816g7dc2gccb0gef5ag84aa37077826" version="2">This spell is a reflection and can be casted without expending a &lt;LSTag Tooltip="SpellSlot"&gt;spell slot&lt;/LSTag&gt;.</content>
   <content contentuid="h8dd83e6dg93e5g4a8ag414bgcc62b6998daa" version="1">DEBUG: Grease</content>
   <content contentuid="h037468e6ga00bg99c3g9fdag1b11023f12f0" version="1">Grease</content>
   <content contentuid="h58ef2fafg5201gdcabg1b49ga40a947373e4" version="1">Unbowed</content>
