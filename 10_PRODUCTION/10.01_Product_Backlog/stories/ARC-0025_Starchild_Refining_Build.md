@@ -537,3 +537,15 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   0 errors / 0 warnings), synced to 51, SPEC goal table rewritten. Owner: recompile the Story and replay Outpouring,
   Sunspark, the Hesperus / Cleansing Rain / Rekindle spills, Starfall / Eclipse (Tiers II–III), Long Twilight, Light in
   the Dark and Dawn (L4.6, L11.5).
+- 2026-12-14 — **QA round 6 prepared** (Owner's notes after the goals split; gate closed). Owner's calls: Guiding Light
+  heals any ally who hits the star, 2 (Polaris 4); Halo always on, +2 AC (Starshield +3). `218_mk_round6.pl` →
+  `218_round6.patch`: LSTags (Guiding Light, Halo, Elpis' Jar), Starfall's Moon condition named *Undertow*
+  (`STARCHILD_UNDERTOW`, not vanilla Hamstrung), Halo AC and texts, Corona burns an enemy that ends its turn within 3 m
+  (aura → hidden `STARCHILD_CORONA_HEAT`, `TickType EndTurn`, DARKNESS_RISE's form; `Arcana_Passive_HaloCorona`
+  removed; tooltip Burning 2 turns), Guiding Light passives (`Enemy()`, 2 / 4), Rekindle children keep only the
+  revive. Bugs (osirislog 2026-12-14 14:30): **first Dusk** — the ally joined before the Starchild was known, so the
+  first blow only recorded 33% → the first reading now counts as a fall from 100% (`PROC_ARCANA_Starchild_FirstReading`);
+  **Rekindle** — Nightfall, spill, tide and tech were tried on the ally still dead (StatusAttempt before Resurrected)
+  → `ARCANA_Starchild_Rekindle` applies them on RESURRECTING (Tier III heal = `STARCHILD_REKINDLE_FOCUS_<N>`);
+  **Sun Dog** — at Dying `HasActiveStatus` already reads 0 → check dropped, turns left or 2 turns. Checked on a scratch
+  copy: check_osiris 53 goals 0 errors, check_enums OK (4506). Apply on `[fechado] ARC-0025`.

@@ -1,6 +1,8 @@
 Version 1
 SubGoalCombiner SGC_AND
 INITSECTION
+DB_ARCANA_Starchild_Rekindling((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "", 0);
+NOT DB_ARCANA_Starchild_Rekindling((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "", 0);
 PROC_ARCANA_Starchild_Rekindle_Init();
 
 KBSECTION
@@ -9,9 +11,16 @@ KBSECTION
 // AreaRadius, which ran its whole list on every ally around, 2026-12-13): this goal sets the explosion off around the
 // ally and takes the status off. The spell also puts STARCHILD_SPILL_TECH on the ally, so the spill skips them; a 1.5 s
 // timer takes it off.
-// Her first heal of the turn (STARCHILD_HEAL_TECH_<N>, the Awakening's riders) is ARCANA_Aspect_Star.txt's.
+// The revive (QA 2026-12-14): the spell only brings the ally back. Its statuses, tried on the ally still dead, never
+// landed (osirislog 14:30: StatusAttempt before Resurrected); this goal applies them once the ally is alive, on the
+// RESURRECTING status her cast puts on them: Nightfall, Phoenix Light's spill, New Moon's tide (2 turns), Tier III's
+// focused heal on her first heal of the turn (STARCHILD_REKINDLE_FOCUS_<N>, Phoenix Light and New Moon), then
+// STARCHILD_HEAL_TECH_<N> (her first heal: the Awakening's riders, ARCANA_Aspect_Star.txt).
 //
 // DBs: DB_ARCANA_Starchild_RekindleBurst(Status, Spill, N)   constant: burst status, spill, slot level.
+//      DB_ARCANA_Starchild_RekindleSpell(Spell, Hymn, N)     constant: Rekindle's children.
+//      DB_ARCANA_Starchild_RekindleExtra(N, Tide, Focus, Tech) constant: New Moon's tide, the focused heal, the tech.
+//      DB_ARCANA_Starchild_Rekindling(SC, Hymn, N)           her last Rekindle cast, until the ally rises.
 
 //REGION Tables
 PROC
@@ -23,7 +32,37 @@ NOT DB_ARCANA_Starchild_RekindleBurst(_A, _B, _C);
 
 PROC
 PROC_ARCANA_Starchild_Rekindle_Init()
+AND
+DB_ARCANA_Starchild_RekindleSpell(_A, _B, _C)
 THEN
+NOT DB_ARCANA_Starchild_RekindleSpell(_A, _B, _C);
+
+PROC
+PROC_ARCANA_Starchild_Rekindle_Init()
+AND
+DB_ARCANA_Starchild_RekindleExtra(_A, _B, _C, _D)
+THEN
+NOT DB_ARCANA_Starchild_RekindleExtra(_A, _B, _C, _D);
+
+PROC
+PROC_ARCANA_Starchild_Rekindle_Init()
+THEN
+DB_ARCANA_Starchild_RekindleSpell("Target_Arcana_Created_Spell_Rekindle_Nova", "STARS", 3);
+DB_ARCANA_Starchild_RekindleSpell("Target_Arcana_Created_Spell_Rekindle_Nova_4", "STARS", 4);
+DB_ARCANA_Starchild_RekindleSpell("Target_Arcana_Created_Spell_Rekindle_Nova_5", "STARS", 5);
+DB_ARCANA_Starchild_RekindleSpell("Target_Arcana_Created_Spell_Rekindle_Nova_6", "STARS", 6);
+DB_ARCANA_Starchild_RekindleSpell("Target_Arcana_Created_Spell_Rekindle_PhoenixLight", "SUN", 3);
+DB_ARCANA_Starchild_RekindleSpell("Target_Arcana_Created_Spell_Rekindle_PhoenixLight_4", "SUN", 4);
+DB_ARCANA_Starchild_RekindleSpell("Target_Arcana_Created_Spell_Rekindle_PhoenixLight_5", "SUN", 5);
+DB_ARCANA_Starchild_RekindleSpell("Target_Arcana_Created_Spell_Rekindle_PhoenixLight_6", "SUN", 6);
+DB_ARCANA_Starchild_RekindleSpell("Target_Arcana_Created_Spell_Rekindle_NewMoon", "MOON", 3);
+DB_ARCANA_Starchild_RekindleSpell("Target_Arcana_Created_Spell_Rekindle_NewMoon_4", "MOON", 4);
+DB_ARCANA_Starchild_RekindleSpell("Target_Arcana_Created_Spell_Rekindle_NewMoon_5", "MOON", 5);
+DB_ARCANA_Starchild_RekindleSpell("Target_Arcana_Created_Spell_Rekindle_NewMoon_6", "MOON", 6);
+DB_ARCANA_Starchild_RekindleExtra(3, "STARCHILD_TIDE_3", "STARCHILD_REKINDLE_FOCUS_3", "STARCHILD_HEAL_TECH_3");
+DB_ARCANA_Starchild_RekindleExtra(4, "STARCHILD_TIDE_4", "STARCHILD_REKINDLE_FOCUS_4", "STARCHILD_HEAL_TECH_4");
+DB_ARCANA_Starchild_RekindleExtra(5, "STARCHILD_TIDE_5", "STARCHILD_REKINDLE_FOCUS_5", "STARCHILD_HEAL_TECH_5");
+DB_ARCANA_Starchild_RekindleExtra(6, "STARCHILD_TIDE_6", "STARCHILD_REKINDLE_FOCUS_6", "STARCHILD_HEAL_TECH_6");
 DB_ARCANA_Starchild_RekindleBurst("STARCHILD_REKINDLE_SPILL_TECH", "Projectile_Arcana_Inner_Spell_Rekindle_Spill", 3);
 DB_ARCANA_Starchild_RekindleBurst("STARCHILD_REKINDLE_SPILL_TECH_4", "Projectile_Arcana_Inner_Spell_Rekindle_Spill_4", 4);
 DB_ARCANA_Starchild_RekindleBurst("STARCHILD_REKINDLE_SPILL_TECH_5", "Projectile_Arcana_Inner_Spell_Rekindle_Spill_5", 5);
@@ -50,6 +89,97 @@ IF
 ObjectTimerFinished((CHARACTER)_Ally, "ARCANA_Starchild_RekindleSpill")
 THEN
 RemoveStatus(_Ally, "STARCHILD_SPILL_TECH", _Ally);
+//END_REGION
+
+//REGION The revive: her cast, then the ally alive
+IF
+CastSpell((CHARACTER)_SC, _Spell, _, _, _)
+AND
+DB_ARCANA_Starchild_RekindleSpell(_Spell, _Hymn, _N)
+THEN
+PROC_ARCANA_Starchild_RekindleSet(_SC, _Hymn, _N);
+
+PROC
+PROC_ARCANA_Starchild_RekindleSet((CHARACTER)_SC, (STRING)_Hymn, (INTEGER)_N)
+AND
+DB_ARCANA_Starchild_Rekindling(_SC, _OldHymn, _OldN)
+THEN
+NOT DB_ARCANA_Starchild_Rekindling(_SC, _OldHymn, _OldN);
+
+PROC
+PROC_ARCANA_Starchild_RekindleSet((CHARACTER)_SC, (STRING)_Hymn, (INTEGER)_N)
+THEN
+DB_ARCANA_Starchild_Rekindling(_SC, _Hymn, _N);
+
+IF
+CastSpellFailed((CHARACTER)_SC, _Spell, _, _, _)
+AND
+DB_ARCANA_Starchild_RekindleSpell(_Spell, _, _)
+AND
+DB_ARCANA_Starchild_Rekindling(_SC, _Hymn, _N)
+THEN
+NOT DB_ARCANA_Starchild_Rekindling(_SC, _Hymn, _N);
+
+IF
+StatusApplied((CHARACTER)_Ally, "RESURRECTING", (CHARACTER)_SC, _)
+AND
+DB_ARCANA_Starchild_Rekindling(_SC, _Hymn, _N)
+THEN
+NOT DB_ARCANA_Starchild_Rekindling(_SC, _Hymn, _N);
+PROC_ARCANA_Starchild_Rekindled(_SC, _Ally, _Hymn, _N);
+
+// Rules run in file order: the focused heal reads her gate before the tech spends it.
+PROC
+PROC_ARCANA_Starchild_Rekindled((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N)
+THEN
+RemoveStatus(_Ally, "STARCHILD_DUSK", _SC);
+ApplyStatus(_Ally, "STARCHILD_NIGHTFALL", -1.0, 1, _SC);
+
+PROC
+PROC_ARCANA_Starchild_Rekindled((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N)
+AND
+_Hymn == "SUN"
+AND
+DB_ARCANA_Starchild_RekindleBurst(_Burst, _, _N)
+THEN
+ApplyStatus(_Ally, "STARCHILD_SPILL_TECH", 6.0, 1, _SC);
+ApplyStatus(_Ally, _Burst, 6.0, 1, _SC);
+
+PROC
+PROC_ARCANA_Starchild_Rekindled((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N)
+AND
+_Hymn == "MOON"
+AND
+DB_ARCANA_Starchild_RekindleExtra(_N, _Tide, _, _)
+THEN
+ApplyStatus(_Ally, _Tide, 12.0, 1, _SC);
+
+PROC
+PROC_ARCANA_Starchild_Rekindled((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N)
+AND
+_Hymn != "STARS"
+AND
+HasActiveStatus(_SC, "ASPECT_AWAKENED_STAR_III", 1)
+AND
+HasActiveStatus(_SC, "STARCHILD_FIRST_HEAL_TECH", 0)
+AND
+DB_ARCANA_Starchild_RekindleExtra(_N, _, _Focus, _)
+THEN
+ApplyStatus(_Ally, _Focus, 6.0, 1, _SC);
+
+PROC
+PROC_ARCANA_Starchild_Rekindled((CHARACTER)_SC, (CHARACTER)_Ally, (STRING)_Hymn, (INTEGER)_N)
+AND
+DB_ARCANA_Starchild_RekindleExtra(_N, _, _, _Tech)
+THEN
+ApplyStatus(_Ally, _Tech, 6.0, 1, _SC);
+
+PROC
+PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)
+AND
+DB_ARCANA_Starchild_Rekindling(_Char, _Hymn, _N)
+THEN
+NOT DB_ARCANA_Starchild_Rekindling(_Char, _Hymn, _N);
 //END_REGION
 EXITSECTION
 

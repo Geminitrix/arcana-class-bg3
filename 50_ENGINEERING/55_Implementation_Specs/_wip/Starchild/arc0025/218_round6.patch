@@ -1,0 +1,100 @@
+# written by 218_mk_round6.pl -- do not edit by hand
+
+@loca h048beaf0gccb7g4065g331ag37a46d6ed519 Crowned with light. <LSTag Tooltip="ArmourClass">Armour Class</LSTag> increased by 2.
+@loca h05223d02gf8f9g42a5gde1dgaf782dd510a6 Crowned with light. <LSTag Tooltip="ArmourClass">Armour Class</LSTag> increased by 3.
+@loca h090066d8g1776g168fgc2e4gc6cde8e23b96 Their <LSTag Tooltip="ArmourClass">Armour Class</LSTag> increases by 2, for 2 turns longer.
+@loca h21ff6952gab33gac0eg9af8g38816031ce65 A guiding star marks this creature. Allies who hit it regain 4 <LSTag Tooltip="HitPoints">hit points</LSTag>.
+@loca h23887126g4b5dg73aaga8ccg9a2d65f1d8f8 First Star: The first star of the evening. Once per fight, the first ally who would fall stays standing at 1 hit point, marked by <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> or <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag>. Creates <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TheGreatStar">The Great Star</LSTag>.<br><br>Starfall: The first heal of your turn on one ally passes your Hymn to their next hit: the enemy is <LSTag Type="Status" Tooltip="STARCHILD_DAZZLED">Dazzled</LSTag> (Stars), caught in the <LSTag Type="Status" Tooltip="STARCHILD_UNDERTOW">Undertow</LSTag> (Moon) or set <LSTag Type="Status" Tooltip="BURNING">Burning</LSTag> (Sun). It deals no damage.
+@loca h23a5a9b9g1a5egf905g07dbg69a97ce95e5e The first heal of your turn on one ally passes your Hymn to their next hit: the enemy is <LSTag Type="Status" Tooltip="STARCHILD_DAZZLED">Dazzled</LSTag> (Stars), caught in the <LSTag Type="Status" Tooltip="STARCHILD_UNDERTOW">Undertow</LSTag> (Moon) or set <LSTag Type="Status" Tooltip="BURNING">Burning</LSTag> (Sun). It deals no damage.
+@loca h2e5a46b0g9b84g44a1ga794gf03009cbdace The first heal of your turn on one ally passes your Hymn to their next hit: the enemy is <LSTag Type="Status" Tooltip="STARCHILD_DAZZLED">Dazzled</LSTag> (Stars), caught in the <LSTag Type="Status" Tooltip="STARCHILD_UNDERTOW">Undertow</LSTag> (Moon) or set <LSTag Type="Status" Tooltip="BURNING">Burning</LSTag> (Sun). It deals no damage.
+@loca h3f77c67cge0b1g8e7dg5da6gd7b57bd9c175 Crown an ally with light: their <LSTag Tooltip="ArmourClass">Armour Class</LSTag> increases by 2.
+@loca h4072b1f8g1f9cgc6d4g20c0gefd77bb3774d First Star: The first star of the evening. Once per fight, the first ally who would fall stays standing at 1 hit point, marked by <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> or <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag>. Creates <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TheGreatStar">The Great Star</LSTag>.<br><br>Starfall: The first heal of your turn on one ally passes your Hymn to their next hit: the enemy is <LSTag Type="Status" Tooltip="STARCHILD_DAZZLED">Dazzled</LSTag> (Stars), caught in the <LSTag Type="Status" Tooltip="STARCHILD_UNDERTOW">Undertow</LSTag> (Moon) or set <LSTag Type="Status" Tooltip="BURNING">Burning</LSTag> (Sun). It deals no damage.<br><br>Eclipse: In an eclipse the stars come out by day. The first heal of your turn on one ally is focused, radiant and tidal at once, and passes all three conditions.
+@loca h4bc1c9a9gf0bcg543fgc7f3ga79d2a69b195 A guiding star marks this creature. Allies who hit it regain 2 <LSTag Tooltip="HitPoints">hit points</LSTag>. When it dies, the star moves to the nearest enemy.
+@loca h57226cebgd56eg6627g15eega0e181280622 Crowned with light. <LSTag Tooltip="ArmourClass">Armour Class</LSTag> increased by 2. Enemies that end their turn within 3m are set <LSTag Type="Status" Tooltip="BURNING">Burning</LSTag>.
+@loca h77ad07a3gf9f8ga3a2g1c20gc27303c4361f A guiding star marks this creature. Allies who hit it regain 2 <LSTag Tooltip="HitPoints">hit points</LSTag>. Its movement speed is reduced by 3m.
+@loca h90519464gb65egd0f2g1569g83a017e0f232 Their <LSTag Tooltip="ArmourClass">Armour Class</LSTag> increases by 3.
+@loca h943f20d2gd9d0g4523g5dbeg8aa7df24dac2 Open the jar where Hope remained. Heal every ally nearby and answer every <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> and <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag> at once.
+@loca h9ad95d45ga7e8g6904g8929g7e8ff014923c Allies in <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> or <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag> heal more.
+@loca hdeec59b3g527agf2bbg6091g74868f4bfd82 A guiding star marks this creature. Allies who hit it regain 2 <LSTag Tooltip="HitPoints">hit points</LSTag>.
+@loca hf5da9b3ege24eg723dg1dfag546e992968bb Their <LSTag Tooltip="ArmourClass">Armour Class</LSTag> increases by 2, and enemies that end their turn within 3m of them are set <LSTag Type="Status" Tooltip="BURNING">Burning</LSTag>.
+@loca hf6c54577g11e0gb061g1464g046b013745a3 Allies who hit it regain 4 <LSTag Tooltip="HitPoints">hit points</LSTag> instead.
+@loca hf9e93e0eg0cecg942cgaa00gec9488680fd1 Mark an enemy with a guiding star. Allies who hit it regain 2 <LSTag Tooltip="HitPoints">hit points</LSTag>.
+@loca STARCHILD_CORONA_HEAT_NAME Corona Heat
+
+@file Status_BOOST
+@set STARCHILD_HALO Boosts "AC(2)"
+@set STARCHILD_HALO_STARSHIELD Boosts "AC(3)"
+
+new entry "STARCHILD_HALO_CORONA"
+type "StatusData"
+data "StatusType" "BOOST"
+using "STARCHILD_HALO"
+data "DisplayName" "{{h3d589622gd4b1gd7f8ge1a9gf97f40d04f26}}"
+data "Description" "{{h57226cebgd56eg6627g15eega0e181280622}}"
+data "AuraRadius" "3"
+data "AuraStatuses" "TARGET:IF(Character() and Enemy() and not Dead()):ApplyStatus(STARCHILD_CORONA_HEAT,100,-1)"
+
+@section STARCHILD STATUS
+
+new entry "STARCHILD_CORONA_HEAT"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{STARCHILD_CORONA_HEAT_NAME}}"
+data "Icon" "Spell_Abjuration_ShieldOfFaith"
+data "StackId" "STARCHILD_CORONA_HEAT"
+data "TickType" "EndTurn"
+data "TickFunctors" "ApplyStatus(BURNING,100,2)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+
+new entry "STARCHILD_REKINDLE_FOCUS_3"
+type "StatusData"
+data "StatusType" "BOOST"
+data "Icon" "GenericIcon_Intent_Healing"
+data "StackId" "STARCHILD_REKINDLE_FOCUS_3"
+data "OnApplyFunctors" "RegainHitPoints(3d4)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable"
+
+new entry "STARCHILD_REKINDLE_FOCUS_4"
+type "StatusData"
+data "StatusType" "BOOST"
+data "Icon" "GenericIcon_Intent_Healing"
+data "StackId" "STARCHILD_REKINDLE_FOCUS_4"
+data "OnApplyFunctors" "RegainHitPoints(4d4)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable"
+
+new entry "STARCHILD_REKINDLE_FOCUS_5"
+type "StatusData"
+data "StatusType" "BOOST"
+data "Icon" "GenericIcon_Intent_Healing"
+data "StackId" "STARCHILD_REKINDLE_FOCUS_5"
+data "OnApplyFunctors" "RegainHitPoints(5d4)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable"
+
+new entry "STARCHILD_REKINDLE_FOCUS_6"
+type "StatusData"
+data "StatusType" "BOOST"
+data "Icon" "GenericIcon_Intent_Healing"
+data "StackId" "STARCHILD_REKINDLE_FOCUS_6"
+data "OnApplyFunctors" "RegainHitPoints(6d4)"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable"
+
+@file Passive
+@remove Arcana_Passive_HaloCorona
+@set Arcana_Passive_GuidingLight Conditions "IsAttack() and HasDamageEffectFlag(DamageFlags.Hit) and Enemy()"
+@set Arcana_Passive_GuidingLight StatsFunctors "RegainHitPoints(SELF,2)"
+@set Arcana_Passive_GuidingLight_Polaris StatsFunctors "RegainHitPoints(SELF,4)"
+
+@file Spell_Target
+@set Target_Arcana_Created_Spell_Halo_Corona TooltipStatusApply "ApplyStatus(STARCHILD_HALO_CORONA,100,3);ApplyStatus(BURNING,100,2)"
+@set Target_Arcana_Created_Spell_Rekindle_Nova SpellProperties "RegainHitPoints(1);Resurrect(100,15);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_Nova_4 SpellProperties "RegainHitPoints(1);Resurrect(100,20);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_Nova_5 SpellProperties "RegainHitPoints(1);Resurrect(100,24);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_Nova_6 SpellProperties "RegainHitPoints(1);Resurrect(100,24);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_PhoenixLight SpellProperties "RegainHitPoints(1);Resurrect(100,10);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_PhoenixLight_4 SpellProperties "RegainHitPoints(1);Resurrect(100,15);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_PhoenixLight_5 SpellProperties "RegainHitPoints(1);Resurrect(100,20);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_PhoenixLight_6 SpellProperties "RegainHitPoints(1);Resurrect(100,24);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_NewMoon SpellProperties "RegainHitPoints(1);Resurrect(100,10);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_NewMoon_4 SpellProperties "RegainHitPoints(1);Resurrect(100,15);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_NewMoon_5 SpellProperties "RegainHitPoints(1);Resurrect(100,20);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1)"
+@set Target_Arcana_Created_Spell_Rekindle_NewMoon_6 SpellProperties "RegainHitPoints(1);Resurrect(100,24);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1)"
