@@ -509,3 +509,10 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   check_cards OK, check_osiris 46 goals 0 errors, validate 0 errors (6 old warnings), selftest 1605/1 (the known
   label), no line over 4095, the 3 .stats parse; 0 gated riders and 0 `ECLIPSE_SPILL_TECH` left. SPEC §19, QA L3.5,
   L12.4, new L7.7. Story recompile needed.
+- 2026-12-13 — Owner: Story compiled with the story-rules refactor, 0 errors. **QA notes round 5 prepared** (gate
+  closed): Nightfall passive LSTags on "hit points" and "Dawn"; Rekindle LSTag on "Nightfall"; the three children say
+  the revive percentage ([1] from each variant's own `Resurrect`, 10–24%) with "hit points" tagged. Bug "no way to see
+  the Dawn" → Owner: "Status Dawn no aliado": new visible `STARCHILD_DAWN` (also the "Dawn" tooltip), put on and taken
+  off by `ARCANA_Starchild_Dusk` (region Dawn) on Nightfall, and on Dusk while a Starchild who marks them has
+  Dawnbringer; the heals still read the marks. `_wip/.../216_mk_dawn_texts.pl` → `216_dawn_texts.patch`, goal copy
+  `ARCANA_Starchild_Dusk.txt` (check_osiris 46 goals 0 errors). Apply on `[fechado] ARC-0025`.

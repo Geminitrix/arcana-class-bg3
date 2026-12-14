@@ -20,7 +20,8 @@ KBSECTION
 //      DB_ARCANA_Starchild_Known(SC)              every character seen with Arcana_Passive_Dusk; kept. (DB_Players
 //                                                 is not enough: in the Toolkit test level it lacks the created
 //                                                 characters -- osirislog 2026-12-13 15:42.)
-// Defines PROC_ARCANA_Starchild_Answered.
+//      DB_ARCANA_Starchild_DawnOn(Char)           transient, one Dawn check (region Dawn).
+// Defines PROC_ARCANA_Starchild_Answered and PROC_ARCANA_Starchild_DawnCheck.
 
 //REGION Who is a Starchild
 PROC
@@ -334,6 +335,98 @@ PROC_ARCANA_Starchild_Answered(_SC, _Ally, "NIGHTFALL");
 
 // An answer no longer takes the mark off (Owner 2026-12-13: the marks stay while the ally is below the line, and
 // every heal answers). The crossings above move it: up past 1/4 Nightfall steps back to Dusk, up past 1/2 either lifts.
+//END_REGION
+
+//REGION Dawn
+// STARCHILD_DAWN (Owner 2026-12-13: "Status Dawn no aliado") shows that her heal on this ally is a Dawn: the ally is in
+// Nightfall, or in Dusk while a Starchild who marks them has Dawnbringer. It only shows it: the heals still read
+// Nightfall and Dawnbringer themselves. Checked on every change of those statuses and on loading a save. Applied with
+// no HasActiveStatus guard: a removal in the same frame may not have landed yet (Dusk -> Nightfall).
+// DB: DB_ARCANA_Starchild_DawnOn(Char)  transient, the result of one check.
+IF
+StatusApplied((CHARACTER)_X, "STARCHILD_NIGHTFALL", _, _)
+THEN
+PROC_ARCANA_Starchild_DawnCheck(_X);
+
+IF
+StatusRemoved((CHARACTER)_X, "STARCHILD_NIGHTFALL", _, _)
+THEN
+PROC_ARCANA_Starchild_DawnCheck(_X);
+
+IF
+StatusApplied((CHARACTER)_X, "STARCHILD_DUSK", _, _)
+THEN
+PROC_ARCANA_Starchild_DawnCheck(_X);
+
+IF
+StatusRemoved((CHARACTER)_X, "STARCHILD_DUSK", _, _)
+THEN
+PROC_ARCANA_Starchild_DawnCheck(_X);
+
+IF
+StatusApplied((CHARACTER)_SC, "STARCHILD_DAWNBRINGER", _, _)
+AND
+DB_ARCANA_Starchild_HP(_X, _)
+THEN
+PROC_ARCANA_Starchild_DawnCheck(_X);
+
+IF
+StatusRemoved((CHARACTER)_SC, "STARCHILD_DAWNBRINGER", _, _)
+AND
+DB_ARCANA_Starchild_HP(_X, _)
+THEN
+PROC_ARCANA_Starchild_DawnCheck(_X);
+
+IF
+SavegameLoaded()
+AND
+DB_ARCANA_Starchild_HP(_X, _)
+THEN
+PROC_ARCANA_Starchild_DawnCheck(_X);
+
+// Rules run in file order: work out DawnOn, apply or remove, then clear it.
+PROC
+PROC_ARCANA_Starchild_DawnCheck((CHARACTER)_X)
+AND
+HasActiveStatus(_X, "STARCHILD_NIGHTFALL", 1)
+THEN
+DB_ARCANA_Starchild_DawnOn(_X);
+
+PROC
+PROC_ARCANA_Starchild_DawnCheck((CHARACTER)_X)
+AND
+HasActiveStatus(_X, "STARCHILD_DUSK", 1)
+AND
+DB_ARCANA_Starchild_Known(_SC)
+AND
+QRY_ARCANA_Starchild_Marks(_SC, _X)
+AND
+HasActiveStatus(_SC, "STARCHILD_DAWNBRINGER", 1)
+THEN
+DB_ARCANA_Starchild_DawnOn(_X);
+
+PROC
+PROC_ARCANA_Starchild_DawnCheck((CHARACTER)_X)
+AND
+DB_ARCANA_Starchild_DawnOn(_X)
+THEN
+ApplyStatus(_X, "STARCHILD_DAWN", -1.0, 1, _X);
+
+PROC
+PROC_ARCANA_Starchild_DawnCheck((CHARACTER)_X)
+AND
+NOT DB_ARCANA_Starchild_DawnOn(_X)
+AND
+HasActiveStatus(_X, "STARCHILD_DAWN", 1)
+THEN
+RemoveStatus(_X, "STARCHILD_DAWN", _X);
+
+PROC
+PROC_ARCANA_Starchild_DawnCheck((CHARACTER)_X)
+AND
+DB_ARCANA_Starchild_DawnOn(_X)
+THEN
+NOT DB_ARCANA_Starchild_DawnOn(_X);
 //END_REGION
 
 EXITSECTION
