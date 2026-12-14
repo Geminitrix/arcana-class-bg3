@@ -492,3 +492,13 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   validate 0 errors (6 old warnings), selftest 1600/1 (the known label), no line over 4095, the 4 .stats parse.
   The Owner's Toolkit edits (debug spells Target_DEBUG_Poison/Petrify, Last Ray preview) kept. Story recompile needed.
   DESIGN §4.1/§6, FEAT/STA Dusk and Nightfall, SPL_CleansingRain, SPEC §2/§7, QA L1.11 (reset), L3.5, L3.11 (rewritten), B1.
+- 2026-12-13 — **Card rules to the Story, prepared (gate closed)**. Owner: crowded `SpellProperties` should move to
+  goals per mechanic; heals stay in the spells; the spell keeps reading the mark. Design `_wip/.../214_story_rules_design.md`,
+  plan `214_story_rules_plan.md`. Prepared: `215_story_rules.patch` (by `215_mk_story_rules.pl`, 51 copy) — 30 first-heal
+  entries (Hesperus 3, Cleansing Rain 15, Rekindle 12) lose their riders and gate and apply `STARCHILD_HEAL_TECH_<N>`
+  (the generator asserts every old rider set equals the Outpouring rule for its Hymn and N); Cleansing Rain's short
+  list → `STARCHILD_RAIN_PURGE` (15 children, 5 spills); The Great Star's answer split into `_Answer`, `_5`, `_7`, `_9`,
+  `_11`; `STARCHILD_ECLIPSE_SPILL_TECH_2..6` removed. Goal copies: `ARCANA_Starchild_Outpouring.txt` (shared
+  `PROC_ARCANA_Starchild_FirstHeal`, `StatusApplied` trigger on the heal tech, Eclipse rule puts `STARCHILD_SPILL_TECH`)
+  and `ARCANA_Starchild_TheGreatStar.txt` (answer by `GetLevel` band). check_osiris 46 goals 0 errors; longest line 1793.
+  Note: `GetLevel` is the character level (equal to Arcana unless multiclassed).
