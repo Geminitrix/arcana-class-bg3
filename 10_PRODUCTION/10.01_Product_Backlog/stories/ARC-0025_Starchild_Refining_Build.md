@@ -516,3 +516,10 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   off by `ARCANA_Starchild_Dusk` (region Dawn) on Nightfall, and on Dusk while a Starchild who marks them has
   Dawnbringer; the heals still read the marks. `_wip/.../216_mk_dawn_texts.pl` → `216_dawn_texts.patch`, goal copy
   `ARCANA_Starchild_Dusk.txt` (check_osiris 46 goals 0 errors). Apply on `[fechado] ARC-0025`.
+- 2026-12-13 — **QA notes round 5 applied** (`[fechado] ARC-0025`; backup `ARC-0025_2026-12-13_dawn`). The Owner had
+  edited the game since the sync (Cleansing Rain TooltipDamageList, Noonday Pour text + DescriptionParams, Rekindle and
+  Nova `Cooldown` removed, `STARCHILD_GREAT_STAR` TickType StartTurn, a Passive text); none overlaps the patch, all
+  kept and left unstaged. Applied `216_dawn_texts.patch` and the Dusk goal copy. Checks: check_enums OK (4487),
+  check_cards OK, check_osiris 46 goals 0 errors, validate 0 errors (6 old warnings), selftest 1606/1 (the known
+  label), no line over 4095, Target/Status_BOOST/english.xml parse; text versions bumped in both stats copies. SPEC
+  §8/§9, QA new L4.6, L5.6, L11.5. Story recompile needed.

@@ -3089,7 +3089,7 @@
         <field name="TargetConditions" type="StringTableFieldDefinition" value="not Tagged('BLOCK_RESURRECTION') and not Self() and not Item() and Dead() and Ally() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Necromancy_Revivify" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd7ee9e24ged00g06daga452gbf2ac55a1368" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4b82afa2g8d10g1cd5gc828g4c49a676e686" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4b82afa2g8d10g1cd5gc828g4c49a676e686" version="2" />
         <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Healing_Revivify_L1to3" />
         <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Healing_Revivify_L1to3" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
@@ -3148,7 +3148,8 @@
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,15);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_HEAL_TECH_3,100,1)" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h025efdbegc0e1gb276g753dg45c4f3ef1238" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7e649311g73fdgc86eg3101gd1affb56f1fa" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7e649311g73fdgc86eg3101gd1affb56f1fa" version="2" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="15%" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
         <field name="Cooldown" type="EnumerationTableFieldDefinition" value="OncePerRest" enumeration_type_name="CooldownType" version="1" />
@@ -3166,6 +3167,7 @@
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,20);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_HEAL_TECH_4,100,1)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="20%" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3178,6 +3180,7 @@
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,24);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_HEAL_TECH_5,100,1)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="24%" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3190,6 +3193,7 @@
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,24);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_HEAL_TECH_6,100,1)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="24%" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3200,12 +3204,13 @@
         <field name="Level" type="IntegerTableFieldDefinition" value="3" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,10);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_SPILL_TECH,100,1);ApplyStatus(STARCHILD_REKINDLE_SPILL_TECH,100,1);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(3d4);ApplyStatus(STARCHILD_HEAL_TECH_3,100,1)" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h333a50eegca43gee2dg7916g8e79bead8783" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h708d301dg591dg287bg6a6fg347e421726e6" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h708d301dg591dg287bg6a6fg347e421726e6" version="2" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="RegainHitPoints(3d4)" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_SUN')" />
         <field name="AreaRadius" type="IntegerTableFieldDefinition" value="3" />
         <field name="AoEConditions" type="StringTableFieldDefinition" value="HasStatus('NO_ONE');" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="10%" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3219,6 +3224,7 @@
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,15);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_SPILL_TECH,100,1);ApplyStatus(STARCHILD_REKINDLE_SPILL_TECH_4,100,1);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(4d4);ApplyStatus(STARCHILD_HEAL_TECH_4,100,1)" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="RegainHitPoints(4d4)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="15%" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3232,6 +3238,7 @@
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,20);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_SPILL_TECH,100,1);ApplyStatus(STARCHILD_REKINDLE_SPILL_TECH_5,100,1);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(5d4);ApplyStatus(STARCHILD_HEAL_TECH_5,100,1)" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="RegainHitPoints(5d4)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="20%" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3245,6 +3252,7 @@
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,24);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_SPILL_TECH,100,1);ApplyStatus(STARCHILD_REKINDLE_SPILL_TECH_6,100,1);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(6d4);ApplyStatus(STARCHILD_HEAL_TECH_6,100,1)" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="RegainHitPoints(6d4)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="24%" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3255,10 +3263,11 @@
         <field name="Level" type="IntegerTableFieldDefinition" value="3" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,10);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_TIDE_3,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(3d4);ApplyStatus(STARCHILD_HEAL_TECH_3,100,1)" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0828a36dg9028gec53g264cg0c11e1c35fd4" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3bf95a8fgfbb2g4aa6g4f4eg1263d9269c02" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3bf95a8fgfbb2g4aa6g4f4eg1263d9269c02" version="2" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_TIDE_3,100,2)" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_MOON')" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="10%" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3271,6 +3280,7 @@
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,15);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_TIDE_4,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(4d4);ApplyStatus(STARCHILD_HEAL_TECH_4,100,1)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="15%" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3283,6 +3293,7 @@
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,20);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_TIDE_5,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(5d4);ApplyStatus(STARCHILD_HEAL_TECH_5,100,1)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="20%" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3295,6 +3306,7 @@
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RegainHitPoints(1);Resurrect(100,24);RestoreResource(Movement,100%,0);UseActionResource(ActionPoint,100%,0);UseActionResource(BonusActionPoint,100%,0);ApplyStatus(RESURRECTING,100,1);ApplyStatus(STARCHILD_NIGHTFALL,100,-1);ApplyStatus(STARCHILD_TIDE_6,100,2);IF(HasStatus('ASPECT_AWAKENED_STAR_III',context.Source) and not HasStatus('STARCHILD_FIRST_HEAL_TECH',context.Source)):RegainHitPoints(6d4);ApplyStatus(STARCHILD_HEAL_TECH_6,100,1)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="24%" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">

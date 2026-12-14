@@ -301,6 +301,8 @@ only as a fallback. Not ARC-0025: `ARCANA_Heartsong_Overload` also reads `DB_Pla
 
 **Built 2026-12-10** (`_wip/Starchild/arc0025/80_nightfall.patch`): the passive in `STARCHILD PASSIVES`, text C4, the name reusing the Nightfall status's string, its icon (`Spell_Evocation_Darkness`). The progression grants it at level 4 (§20).
 
+**Changed 2026-12-13 (QA round 5, `[fechado] ARC-0025`; Owner: "Status Dawn no aliado")** (`_wip/Starchild/arc0025/216_dawn_texts.patch` by `216_mk_dawn_texts.pl`; backup `ARC-0025_2026-12-13_dawn`). The new visible `STARCHILD_DAWN` (*Dawn*, `ForceOverhead`, `Spell_Evocation_Sunbeam`) shows that her heal on the ally is a Dawn: `ARCANA_Starchild_Dusk` (region Dawn) puts it on with *Nightfall*, and on *Dusk* while a Starchild who marks the ally has `STARCHILD_DAWNBRINGER`, and takes it off when neither holds. Checked on `StatusApplied`/`StatusRemoved` of Nightfall, Dusk and Dawnbringer and on `SavegameLoaded`. The heals still read the marks and Dawnbringer themselves. The passive's text tags *hit points* and *Dawn* (the status is its tooltip).
+
 ### 9 · Card · *Rekindle* (level 5, card level 3, Action, long-rest cooldown, Unique)
 
 `Target_Arcana_Drawn_Gen_Rekindle` (+ `_4`…`_6`) → `…_Nova`, `…_PhoenixLight`, `…_NewMoon` (+ variants)
@@ -313,6 +315,8 @@ only as a fallback. Not ARC-0025: `ARCANA_Heartsong_Overload` also reads `DB_Pla
 **Built 2026-12-10** (`_wip/Starchild/arc0025/90_rekindle.patch`; 12 variants). As built: a `Target` spell, as the SPEC names it (vanilla `Target_RiseUndead_DeathShepherd` resurrects a `Dead()` target; the 3.1 Starbreath was a `Teleportation` spell with `OriginSpellProperties`, plan B if QA shows the corpse can't be picked); `TargetConditions` Revivify's corpse test (`not Tagged('BLOCK_RESURRECTION') and not Self() and not Item() and Dead()`) + `Ally()`; 9 m (Revivify's), `OncePerRest`, Revivify's icon, sounds, animation and effects; the functors Revivify_Deva's `RegainHitPoints(1);Resurrect(100,<pct>)` then the 3.1 Starbreath's (Movement back, actions spent, `RESURRECTING`), then `ApplyStatus(STARCHILD_NIGHTFALL,100,-1)`. Hymn locks: Nova Stars, Phoenix Light Sun, New Moon Moon. Phoenix Light is the Noonday Pour spill (`AreaRadius 3`, every functor `TARGET:`, `STARCHILD_SPILL_TECH`, answers nothing); New Moon `STARCHILD_TIDE_3` for 2 turns. The percentage climbs with the slot through a new generator rule, `upcast_resurrect: { value: 5, cap: 24 }` in the card's 25.01 file (`gen_upcast_variants.pl`): 10 / 15 / 20 / 24%, Nova 15 / 20 / 24 / 24%; the burst by `upcast_die each`, the tide by `upcast_status`.
 
 **Rebuilt 2026-12-13:** Phoenix Light (+ `_4`…`_6`) hits one ally; its N×1d4 spill is `Projectile_Arcana_Inner_Spell_Rekindle_Spill[_k]` — see §6.
+
+**Changed 2026-12-13 (QA round 5):** the container's text tags *Nightfall*; each child says the revive percentage (`DescriptionParams` = its own `Resurrect` value: Nova 15/20/24/24%, Phoenix Light and New Moon 10/15/20/24%) with *hit points* tagged. The Owner removed the `Cooldown` field from the container and Nova in the Toolkit (kept).
 
 ### 10 · Card · *Halo* (level 6, card level 2, Bonus Action)
 
