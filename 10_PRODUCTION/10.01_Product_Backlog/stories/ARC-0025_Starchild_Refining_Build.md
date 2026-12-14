@@ -549,3 +549,9 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   → `ARCANA_Starchild_Rekindle` applies them on RESURRECTING (Tier III heal = `STARCHILD_REKINDLE_FOCUS_<N>`);
   **Sun Dog** — at Dying `HasActiveStatus` already reads 0 → check dropped, turns left or 2 turns. Checked on a scratch
   copy: check_osiris 53 goals 0 errors, check_enums OK (4506). Apply on `[fechado] ARC-0025`.
+- 2026-12-14 — **QA round 6 applied** (`[fechado] ARC-0025`; backup `ARC-0025_2026-12-14_round6`): patch regenerated
+  from the game (same as the prepared one) and applied, 3 goals copied. Checks: check_osiris 53 goals 0 errors,
+  check_enums OK (4506), check_cards OK, validate 0 errors (6 old warnings), selftest 1610 equal / 1 different (the
+  known label), english.xml parses, no line over 4095. Only this round's lines staged; the Owner's Toolkit edits stay
+  unstaged. SPEC notes in §2, §9, §10, §11, §12, §19. Owner: recompile the Story and retest Halo / Corona, Guiding
+  Light (any ally, Sun Dog), Rekindle's three children, the first Dusk at level 1, the texts.

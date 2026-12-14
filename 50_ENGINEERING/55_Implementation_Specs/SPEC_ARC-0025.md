@@ -214,6 +214,8 @@ only as a fallback. Not ARC-0025: `ARCANA_Heartsong_Overload` also reads `DB_Pla
 
 **Changed 2026-12-13, QA round 4** (`[fechado] ARC-0025`; backup `ARC-0025_2026-12-13_marks_stay`; `_wip/Starchild/arc0025/213_marks_stay.patch` by `213_mk_marks_stay.pl`, goal copy `ARCANA_Starchild_Dusk.txt`). Owner: the marks stay after her heal while the ally is below the line ("tem que ser persistentes"); every heal on a marked ally answers ("Toda cura responde"). Before, each heal removed the mark in its own functors and `PROC_ARCANA_Starchild_Answered` lifted it again; the HP rule then re-applied it, so it flickered and `OnStatusApplied` (Hesperus) could fire again. Removed: the 74 `IF(...):RemoveStatus(STARCHILD_DUSK|STARCHILD_NIGHTFALL)` functors in the `SpellProperties`, `SpellSuccess` and `SpellFail` of Cleansing Rain, Elpis' Jar, Flare, the Hesperus heals and The Great Star's answer (with upcasts), and the `Answered -> Lift` rule. The **answer itself** row above now reads: bonus, then `ApplyStatus(STARCHILD_ANSWERED_<M>_TECH,100,0)`; no `RemoveStatus`. The crossings alone move a mark.
 
+**Changed 2026-12-14** (QA round 6, `[fechado] ARC-0025`; `_wip/Starchild/arc0025/218_round6.patch` by `218_mk_round6.pl`; backup `ARC-0025_2026-12-14_round6`). **Bug, first Dusk:** an ally who joined before the Starchild was known had no HP reading, so the first blow only recorded 33% and marked nothing (osirislog 14:30). Every first reading now runs `PROC_ARCANA_Starchild_FirstReading`, which crosses from 100%: an ally first seen below a line is marked.
+
 ### 3 · Card · *Comet* (level 1, Action)
 
 `Target_Arcana_Drawn_Gen_Comet` (+ `_2`…`_6`) → `Projectile_Arcana_Created_Spell_Comet_ShootingStar`, `_Sunspark`,
@@ -325,6 +327,8 @@ only as a fallback. Not ARC-0025: `ARCANA_Heartsong_Overload` also reads `DB_Pla
 
 **Changed 2026-12-13 (QA round 5):** the container's text tags *Nightfall*; each child says the revive percentage (`DescriptionParams` = its own `Resurrect` value: Nova 15/20/24/24%, Phoenix Light and New Moon 10/15/20/24%) with *hit points* tagged. The Owner removed the `Cooldown` field from the container and Nova in the Toolkit (kept).
 
+**Changed 2026-12-14** (QA round 6, `[fechado] ARC-0025`; `_wip/Starchild/arc0025/218_round6.patch` by `218_mk_round6.pl`; backup `ARC-0025_2026-12-14_round6`). **Bug:** the children's Nightfall, spill, tide, tech and Tier III heal were tried on the ally still dead (`StatusAttempt` before `Resurrected`) and never landed. The children keep only the revive (`RegainHitPoints(1);Resurrect(100,<pct>);…;ApplyStatus(RESURRECTING,100,1)`); `ARCANA_Starchild_Rekindle` keeps her last cast (`DB_ARCANA_Starchild_Rekindling`, from `CastSpell`) and on `StatusApplied(ally, "RESURRECTING", her)` applies Nightfall, Phoenix Light's spill (the burst status), New Moon's `STARCHILD_TIDE_N` (2 turns), Tier III's focused heal as the hidden `STARCHILD_REKINDLE_FOCUS_N` (`OnApplyFunctors RegainHitPoints(Nd4)`, behind her first-heal gate; Phoenix Light and New Moon), then `STARCHILD_HEAL_TECH_N`.
+
 ### 10 · Card · *Halo* (level 6, card level 2, Bonus Action)
 
 `Target_Arcana_Drawn_Gen_Halo` (+ `_3`…`_6`) → `…_Starshield`, `…_Corona`, `…_MoonRing`; `STARCHILD_HALO`,
@@ -336,6 +340,8 @@ only as a fallback. Not ARC-0025: `ARCANA_Heartsong_Overload` also reads `DB_Pla
 | Corona | a status with `StatsFunctorContext "OnAttacked"` and a hit condition applies `BURNING` 2 turns to the attacker (the attacker side of the functor is **P10**) | 2 turns | vanilla `OnAttacked` 49× |
 
 **Built 2026-12-11** (`_wip/Starchild/arc0025/100_halo.patch`; 16 variants, slot only). As built: the container is Shield of Faith's presentation (18 m, an ally, bonus action + slot 2); Starshield `STARCHILD_HALO_STARSHIELD` (AC 4), Corona `STARCHILD_HALO_CORONA`, Moon Ring `STARCHILD_HALO` for 5 turns; the three share `StackId "STARCHILD_HALO"` and the two children `using` the base. **P10, plan A:** `Boosts "IF(HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)):AC(3)"` (in a status boost `context.Source` is the carrier: vanilla `IF(Tagged('BRANDED',context.Source)):Advantage(DeathSavingThrow)`). Corona: `StatsFunctorContext` lives only on passives, so `STARCHILD_HALO_CORONA` carries the hidden `Arcana_Passive_HaloCorona` (`OnAttacked`, `IsAttack() and HasDamageEffectFlag(DamageFlags.Hit)`, `ApplyStatus(SWAP,BURNING,100,2)`, the vanilla attacker burn); **Owner 2026-12-11:** it burns all the Halo long, marked or not (D13). Status texts are drafts.
+
+**Changed 2026-12-14** (QA round 6, `[fechado] ARC-0025`; `_wip/Starchild/arc0025/218_round6.patch` by `218_mk_round6.pl`; backup `ARC-0025_2026-12-14_round6`). Owner: always on, +2 (Starshield +3); the children say how much. `STARCHILD_HALO` `AC(2)`, Starshield `AC(3)`, no condition. **Corona:** an enemy that ends its turn within 3 m of the ally is set Burning for 2 turns (Owner: with the AC up, an enemy rarely hit the ally): `AuraRadius 3`, `AuraStatuses` → hidden `STARCHILD_CORONA_HEAT` (`TickType EndTurn`, `TickFunctors ApplyStatus(BURNING,100,2)`, DARKNESS_RISE's form); `Arcana_Passive_HaloCorona` removed; the child's `TooltipStatusApply` shows Burning 2 turns. Texts tag *Armour Class* and *Burning*.
 
 ### 11 · Card · *Guiding Light* (level 6, card level 3, Action)
 
@@ -349,6 +355,8 @@ only as a fallback. Not ARC-0025: `ARCANA_Heartsong_Overload` also reads `DB_Pla
 
 **Built 2026-12-11** (`_wip/Starchild/arc0025/110_guiding_light.patch`, goal `ARCANA_Starchild_GuidingLight`; 12 variants, slot only). As built: an enemy within 18 m, no roll, action + slot 3; one status per child sharing `StackId "STARCHILD_GUIDING_LIGHT"` (`_POLARIS`, `_SUNDOG`, `_MOONPATH` `using` the base; Moonpath `ActionResource(Movement,-3,0)`, Ray of Frost's), each carrying a hidden heal passive (`Arcana_Passive_GuidingLight`, `_Polaris`): `OnAttacked`, a hit by an attacker in Dusk / Nightfall (`context.Source`), `RegainHitPoints(SELF,1d6|2d6+SpellCastingAbilityModifier)` (SELF the attacker). QA: whose modifier it reads (Owner 2026-12-11: test, then decide). **P11, plan B:** the goal keeps who lit the Sun Dog star (`StatusApplied`), and at `Dying` moves it to her nearest living enemy in the same fight (`DB_ARCANA_Aspect_InCombat`, `GetDistanceTo`, the Two Pillars pattern) with `GetStatusTurns` × 6 s, as the plain `STARCHILD_GUIDING_LIGHT`, so it moves once. Status texts are drafts.
 
+**Changed 2026-12-14** (QA round 6, `[fechado] ARC-0025`; `_wip/Starchild/arc0025/218_round6.patch` by `218_mk_round6.pl`; backup `ARC-0025_2026-12-14_round6`). Owner: any ally who hits the star regains 2 hit points (Polaris 4), marked or not: the passives' `Conditions` end `and Enemy()`, `RegainHitPoints(SELF,2|4)`. **Bug, Sun Dog:** at `Dying` the star already reads as inactive (`HasActiveStatus` 0, osirislog 14:30), so it never moved; the check is gone, the move keeps the turns `GetStatusTurns` still gives or lasts 2 turns, and a `StatusRemoved` rule drops the row when the star runs out while the enemy lives.
+
 ### 12 · Card · *Elpis' Jar* (ultimate, level 7, card level 4, Bonus Action, once per combat, Unique)
 
 `Target_Arcana_Drawn_Gen_ElpisJar` (+ `_5`, `_6`) → `Shout_…_WishingStar`, `_Midsummer`, `_HarvestMoon`
@@ -360,6 +368,8 @@ only as a fallback. Not ARC-0025: `ARCANA_Heartsong_Overload` also reads `DB_Pla
 | Wishing Star / Midsummer / Harvest Moon | +N×1d4 on marked / radius 30 m, N×1d6 + mod unmarked / a 1d6 tide 2 turns | — | — |
 
 **Built 2026-12-11** (`_wip/Starchild/arc0025/120_elpis_jar.patch`, written by `120_mk_elpis_litd.pl`; 8 variants, `upcast_die each`). As built: a `Target` container on herself (Hesperus's form, P1; bonus action + slot 4, `OncePerCombat` on it and each child) with `Shout` children, Mass Healing Word's area and presentation (`AreaRadius 18`, `Ally()`, so she is healed too). Per ally, three branches: Nightfall `4d4+4d8+mod`, Dusk `4d4+4d4+mod`, unmarked or herself `4d4+mod` (written at slot 4; the generator gives N dice), then Light in the Dark's +mod (§13), then the answer pair; the answer and its bonus carry `not Self()` (**Owner 2026-12-11:** she is healed, never answered). Wishing Star adds `+4d4` to both marked branches; Midsummer `AreaRadius 30` and the base `4d6` for everyone (**Owner 2026-12-11**); Harvest Moon `ApplyStatus(STARCHILD_TIDE_HARVEST,100,2)` on everyone healed (new, `using STARCHILD_TIDE_1`, pulse 1d6). An area heal: no `STARCHILD_FIRST_HEAL_TECH`.
+
+**Changed 2026-12-14** (QA round 6, `[fechado] ARC-0025`; `_wip/Starchild/arc0025/218_round6.patch` by `218_mk_round6.pl`; backup `ARC-0025_2026-12-14_round6`). Texts tag *Dusk* and *Nightfall*.
 
 ### 13 · *Light in the Dark* — Outpouring rank III (level 8)
 
@@ -443,6 +453,8 @@ HasStatus('STARCHILD_DAWNBRINGER',context.Source)))`.
 - **Her first heal of the turn** for Hesperus (3 heals), Cleansing Rain (15) and Rekindle (12): the Tier II / Tier III riders and the spell's `STARCHILD_FIRST_HEAL_TECH` gate left the spells; each applies the hidden `STARCHILD_HEAL_TECH_<N>` (N 2–6, the card's slot level; Hesperus 4). `ARCANA_Starchild_Outpouring` answers `StatusApplied` of that tech: `PROC_ARCANA_Starchild_Healed` → `PROC_ARCANA_Starchild_FirstHeal(SC, Ally, Hymn, N)` when her gate is unset (Hymn from `STARCHILD_HYMN_<X>` on her), then sets the gate (6 s). Outpouring calls the same `FirstHeal` from `Poured`. The Eclipse rule now puts `STARCHILD_SPILL_TECH` on the ally itself; `STARCHILD_ECLIPSE_SPILL_TECH_2..6` and their burst rows are gone. Tier III's focused heal stays in the spell behind the gate. The generator checked each old rider set against the rule before removing it.
 - **The Great Star's answer**: `_Answer` (2d10), `_Answer_5`, `_7`, `_9`, `_11` (3d10…6d10), no level guards; `ARCANA_Starchild_TheGreatStar` picks by `GetLevel` (character level: equal to the Arcana level unless multiclassed).
 - **Cleansing Rain's short list** (Poisoned, Disease, Paralyzed, Blinded, Astarion's Weak): the hidden `STARCHILD_RAIN_PURGE` (OnApplyFunctors) in the 15 children and the 5 spills.
+
+**Changed 2026-12-14** (QA round 6, `[fechado] ARC-0025`; `_wip/Starchild/arc0025/218_round6.patch` by `218_mk_round6.pl`; backup `ARC-0025_2026-12-14_round6`). Starfall's Moon condition is the mod's *Undertow* (`STARCHILD_UNDERTOW`, halved movement, the Hamstring icon), not vanilla Hamstrung: the four Starfall texts say "caught in the *Undertow*" with its LSTag.
 
 ### 20 · Lists, progression, level map
 

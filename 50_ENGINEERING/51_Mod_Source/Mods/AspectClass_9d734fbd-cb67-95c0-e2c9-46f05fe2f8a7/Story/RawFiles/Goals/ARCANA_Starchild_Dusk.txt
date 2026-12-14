@@ -14,7 +14,8 @@ KBSECTION
 // Dusk and Nightfall (ARC-0025 features 2 and 8): the Starchild's marks, in and out of combat. A mark
 // appears on each downward crossing of a line (Dusk at or below 1/2; at or below 1/4 Nightfall once she has Nightfall,
 // Dusk before it; a line counts as reached, QA L1.6 2026-12-13); rising above 1/4 steps Nightfall back to Dusk, rising
-// above 1/2 lifts either, from any source; Downed clears them. Only her allies carry marks. Any Starchild in the
+// above 1/2 lifts either, from any source; Downed clears them. The first reading of an ally counts as a fall from full
+// health (QA 2026-12-14). Only her allies carry marks. Any Starchild in the
 // party marks every ally, wherever they are; a mark outlives the fight and ends only by rising or Downed; her heal answers it and leaves it
 // (Owner, 2026-12-13).
 // Her heals answer a mark with STARCHILD_ANSWERED_DUSK_TECH / _NIGHTFALL_TECH; the answer runs
@@ -119,7 +120,8 @@ NOT DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night);
 //END_REGION
 
 //REGION HP changes
-// the first reading: on entering a fight, joining the party, loading a save, gaining control, or the first change
+// the first reading: on entering a fight, joining the party, loading a save, gaining control, or the first change;
+// it marks as a fall from full health would (PROC_ARCANA_Starchild_FirstReading, below)
 IF
 EnteredCombat((CHARACTER)_X, _)
 AND
@@ -129,7 +131,7 @@ QRY_ARCANA_Starchild_Watched(_X)
 AND
 GetHitpointsPercentage(_X, _Pct)
 THEN
-DB_ARCANA_Starchild_HP(_X, _Pct);
+PROC_ARCANA_Starchild_FirstReading(_X, _Pct);
 
 IF
 CharacterJoinedParty(_X)
@@ -140,7 +142,7 @@ QRY_ARCANA_Starchild_Watched(_X)
 AND
 GetHitpointsPercentage(_X, _Pct)
 THEN
-DB_ARCANA_Starchild_HP(_X, _Pct);
+PROC_ARCANA_Starchild_FirstReading(_X, _Pct);
 
 IF
 SavegameLoaded()
@@ -153,7 +155,7 @@ QRY_ARCANA_Starchild_Watched(_X)
 AND
 GetHitpointsPercentage(_X, _Pct)
 THEN
-DB_ARCANA_Starchild_HP(_X, _Pct);
+PROC_ARCANA_Starchild_FirstReading(_X, _Pct);
 
 IF
 GainedControl(_X)
@@ -164,7 +166,7 @@ QRY_ARCANA_Starchild_Watched(_X)
 AND
 GetHitpointsPercentage(_X, _Pct)
 THEN
-DB_ARCANA_Starchild_HP(_X, _Pct);
+PROC_ARCANA_Starchild_FirstReading(_X, _Pct);
 
 IF
 HitpointsChanged((CHARACTER)_X, _New)
@@ -186,7 +188,17 @@ NOT DB_ARCANA_Starchild_HP(_X, _)
 AND
 QRY_ARCANA_Starchild_Watched(_X)
 THEN
-DB_ARCANA_Starchild_HP(_X, _New);
+PROC_ARCANA_Starchild_FirstReading(_X, _New);
+
+// The first reading counts as a fall from full health: an ally first seen below a line is marked (QA 2026-12-14: an
+// ally who joined before the Starchild was known took the first blow unmarked, osirislog 14:30)
+PROC
+PROC_ARCANA_Starchild_FirstReading((CHARACTER)_X, (REAL)_Pct)
+THEN
+DB_ARCANA_Starchild_HP(_X, _Pct);
+PROC_ARCANA_Starchild_Lines(_X);
+PROC_ARCANA_Starchild_Cross(_X, 100.0, _Pct);
+PROC_ARCANA_Starchild_ClearLines(_X);
 //END_REGION
 
 //REGION Crossings

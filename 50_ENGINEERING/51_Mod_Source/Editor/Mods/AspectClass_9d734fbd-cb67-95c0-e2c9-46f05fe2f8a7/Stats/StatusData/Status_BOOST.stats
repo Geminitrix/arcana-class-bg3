@@ -1102,7 +1102,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="e95ec604-969c-12d4-3fc6-9e6aa07f703c" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_AWAKENED_STAR_II" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf3e56f0bg1d28ga4b5gfdaag0e1394a43295" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h23887126g4b5dg73aaga8ccg9a2d65f1d8f8" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h23887126g4b5dg73aaga8ccg9a2d65f1d8f8" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration_2" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_STAR_TIER" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
@@ -1118,7 +1118,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="d2ffef7d-acdd-6244-944d-265cf76003b9" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_AWAKENED_STAR_III" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9cfcaedbg1cb6gbc4dg4e28gc905cb12400c" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4072b1f8g1f9cgc6d4g20c0gefd77bb3774d" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4072b1f8g1f9cgc6d4g20c0gefd77bb3774d" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration_3" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_STAR_TIER" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="3" />
@@ -1674,10 +1674,10 @@
         <field name="UUID" type="IdTableFieldDefinition" value="e08ccec7-1d6d-bed5-563f-f1f5627c1a5b" />
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HALO" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3ec3e853g55fag3126g2a0fg6f008528c766" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h048beaf0gccb7g4065g331ag37a46d6ed519" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h048beaf0gccb7g4065g331ag37a46d6ed519" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
         <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_HALO" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source))):AC(3)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="AC(2)" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="87356553-5bed-4e2b-86eb-f0697e5ec648" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
@@ -1689,8 +1689,8 @@
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HALO_STARSHIELD" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e08ccec7-1d6d-bed5-563f-f1f5627c1a5b" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h286754edgc346g469fgde4fg85f4da0560b6" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h05223d02gf8f9g42a5gde1dgaf782dd510a6" version="1" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source))):AC(4)" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h05223d02gf8f9g42a5gde1dgaf782dd510a6" version="2" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="AC(3)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -1699,8 +1699,9 @@
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HALO_CORONA" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="e08ccec7-1d6d-bed5-563f-f1f5627c1a5b" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3d589622gd4b1gd7f8ge1a9gf97f40d04f26" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h57226cebgd56eg6627g15eega0e181280622" version="1" />
-        <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_HaloCorona" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h57226cebgd56eg6627g15eega0e181280622" version="2" />
+        <field name="AuraRadius" type="IntegerTableFieldDefinition" value="3" />
+        <field name="AuraStatuses" type="StringTableFieldDefinition" value="TARGET:IF(Character() and Enemy() and not Dead()):ApplyStatus(STARCHILD_CORONA_HEAT,100,-1)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -1708,7 +1709,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="111ea12c-6948-a1f5-d2d5-b6c5ca381b57" />
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_GUIDING_LIGHT" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h817b7a42g89a7gf8dbg8a82gb45b0d8a9a0b" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hdeec59b3g527agf2bbg6091g74868f4bfd82" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hdeec59b3g527agf2bbg6091g74868f4bfd82" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_GuidingBolt" />
         <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_GUIDING_LIGHT" />
         <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_GuidingLight" />
@@ -1722,7 +1723,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_GUIDING_LIGHT_POLARIS" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="111ea12c-6948-a1f5-d2d5-b6c5ca381b57" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="heef9294egfe62gbec6g5937gabb4d2554876" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h21ff6952gab33gac0eg9af8g38816031ce65" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h21ff6952gab33gac0eg9af8g38816031ce65" version="2" />
         <field name="Passives" type="StringTableFieldDefinition" value="Arcana_Passive_GuidingLight_Polaris" />
       </fields>
     </stat_object>
@@ -1732,7 +1733,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_GUIDING_LIGHT_SUNDOG" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="111ea12c-6948-a1f5-d2d5-b6c5ca381b57" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h06a031a0g8418g76f2gfdc4g43eee97928e3" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4bc1c9a9gf0bcg543fgc7f3ga79d2a69b195" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h4bc1c9a9gf0bcg543fgc7f3ga79d2a69b195" version="2" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -1741,7 +1742,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_GUIDING_LIGHT_MOONPATH" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="111ea12c-6948-a1f5-d2d5-b6c5ca381b57" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="he2e0bc1cg73c5g749bg17f7g9ae82bd7f42d" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h77ad07a3gf9f8ga3a2g1c20gc27303c4361f" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h77ad07a3gf9f8ga3a2g1c20gc27303c4361f" version="2" />
         <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(Movement,-3,0)" />
       </fields>
     </stat_object>
@@ -1901,7 +1902,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="17020324-38d9-80e4-3e47-44f33401b5a1" />
         <field name="Name" type="NameTableFieldDefinition" value="STARFALL" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h00cdafe9g1e04gdca7g19cbg8304f6d2575f" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h23a5a9b9g1a5egf905g07dbg69a97ce95e5e" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h23a5a9b9g1a5egf905g07dbg69a97ce95e5e" version="2" />
         <field name="StackId" type="StringTableFieldDefinition" value="STARFALL" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
@@ -2218,6 +2219,58 @@
         <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_DAWN" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
         <field name="ManagedStatusEffectType" type="EnumerationTableFieldDefinition" value="Positive" enumeration_type_name="ManagedStatusEffectType" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="1dd7e854-d18a-af64-19b0-b7c8a6dd94fd" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_CORONA_HEAT" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h4618a82fg1a19gdbccgef70gdcdf66eae510" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_CORONA_HEAT" />
+        <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
+        <field name="TickFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(BURNING,100,2)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5546ad2e-afe1-5175-7da7-02010b456950" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_REKINDLE_FOCUS_3" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_REKINDLE_FOCUS_3" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(3d4)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="07e30669-b340-9cd3-74f7-69e35c7c9cbd" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_REKINDLE_FOCUS_4" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_REKINDLE_FOCUS_4" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(4d4)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d304f085-3e6f-cb4b-b125-6970585e23b5" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_REKINDLE_FOCUS_5" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_REKINDLE_FOCUS_5" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(5d4)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="19211e26-e0bc-f708-836e-7d8a9d859c15" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_REKINDLE_FOCUS_6" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_REKINDLE_FOCUS_6" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="RegainHitPoints(6d4)" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
