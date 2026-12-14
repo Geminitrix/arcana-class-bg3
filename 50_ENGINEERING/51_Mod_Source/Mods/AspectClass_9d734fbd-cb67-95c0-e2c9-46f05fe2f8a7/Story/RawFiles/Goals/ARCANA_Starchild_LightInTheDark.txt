@@ -1,0 +1,24 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+
+KBSECTION
+// Light in the Dark (ARC-0025 feature 13, Outpouring rank III): her own marks. With the passive, the Starchild marks
+// herself as she marks her allies (Dusk and Nightfall, ARCANA_Starchild_Dusk.txt). Her heal bonus is in Stats; her own
+// mark never counts for the Awakening (ARCANA_Aspect_Star.txt).
+//
+// No DBs. Answers QRY_ARCANA_Starchild_Marks (ARCANA_Starchild_Dusk.txt).
+
+//REGION She marks herself
+QRY
+QRY_ARCANA_Starchild_Marks((CHARACTER)_SC, (CHARACTER)_X)
+AND
+_SC == _X
+AND
+HasPassive(_SC, "Arcana_Passive_LightInTheDark", 1)
+THEN
+DB_NOOP(1);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

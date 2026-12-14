@@ -533,3 +533,7 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   rule kept or moved, the only changes are the hooks, renamed tables (PourSpill, EclipseShape, *Burst) and own spill
   timers. check_osiris on all 53 goals: 0 errors, 0 warnings. Copies in `_wip/Starchild/arc0025`. Apply on
   `[fechado] ARC-0025` (copy 10 goals, Story recompile, replay the card/tier QA cases).
+- 2026-12-13 — **Goals split applied** (`[fechado] ARC-0025`): the 10 goals copied into the game (53 goals, check_osiris
+  0 errors / 0 warnings), synced to 51, SPEC goal table rewritten. Owner: recompile the Story and replay Outpouring,
+  Sunspark, the Hesperus / Cleansing Rain / Rekindle spills, Starfall / Eclipse (Tiers II–III), Long Twilight, Light in
+  the Dark and Dawn (L4.6, L11.5).

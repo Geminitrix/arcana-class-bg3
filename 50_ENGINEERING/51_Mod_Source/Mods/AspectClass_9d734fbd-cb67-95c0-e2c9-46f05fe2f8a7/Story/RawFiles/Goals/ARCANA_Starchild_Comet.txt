@@ -1,0 +1,77 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+DB_ARCANA_Starchild_Sparking((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "", 0);
+NOT DB_ARCANA_Starchild_Sparking((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, "", 0);
+PROC_ARCANA_Starchild_Comet_Init();
+
+KBSECTION
+// Comet, Sunspark (ARC-0025 feature 3; Owner 2026-12-13). The spell keeps the damage and the cost; a hit puts
+// STARCHILD_SUNSPARK_TECH on the target and this goal burns the other enemies within 2 m (the splash at the cast's slot
+// level), then a 1.5 s timer takes the status off. (An ExplodeRadius on the spell ran the splash on its own target and
+// on allies -- osirislog 2026-12-13 16:19.)
+//
+// DBs: DB_ARCANA_Starchild_Spark(Spell, Splash, N)     constant: Sunspark's variants and their splash.
+//      DB_ARCANA_Starchild_Sparking(SC, Splash, N)     her last Sunspark; replaced by the next.
+
+//REGION Tables
+PROC
+PROC_ARCANA_Starchild_Comet_Init()
+AND
+DB_ARCANA_Starchild_Spark(_A, _B, _C)
+THEN
+NOT DB_ARCANA_Starchild_Spark(_A, _B, _C);
+
+PROC
+PROC_ARCANA_Starchild_Comet_Init()
+THEN
+DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash", 1);
+DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_2", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_2", 2);
+DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_3", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_3", 3);
+DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_4", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_4", 4);
+DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_5", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_5", 5);
+DB_ARCANA_Starchild_Spark("Projectile_Arcana_Created_Spell_Comet_Sunspark_6", "Projectile_Arcana_Inner_Spell_Comet_SunsparkSplash_6", 6);
+
+IF
+SavegameLoaded()
+THEN
+PROC_ARCANA_Starchild_Comet_Init();
+//END_REGION
+
+//REGION Sunspark: the splash around the target hit
+IF
+CastSpell((CHARACTER)_SC, _Spell, _, _, _)
+AND
+DB_ARCANA_Starchild_Spark(_Spell, _Splash, _N)
+THEN
+PROC_ARCANA_Starchild_SparkSet(_SC, _Splash, _N);
+
+PROC
+PROC_ARCANA_Starchild_SparkSet((CHARACTER)_SC, (STRING)_Splash, (INTEGER)_N)
+AND
+DB_ARCANA_Starchild_Sparking(_SC, _OldSplash, _OldN)
+THEN
+NOT DB_ARCANA_Starchild_Sparking(_SC, _OldSplash, _OldN);
+
+PROC
+PROC_ARCANA_Starchild_SparkSet((CHARACTER)_SC, (STRING)_Splash, (INTEGER)_N)
+THEN
+DB_ARCANA_Starchild_Sparking(_SC, _Splash, _N);
+
+IF
+StatusApplied((CHARACTER)_Target, "STARCHILD_SUNSPARK_TECH", (CHARACTER)_SC, _)
+AND
+DB_ARCANA_Starchild_Sparking(_SC, _Splash, _N)
+THEN
+CreateExplosion(_Target, _Splash, _N, _SC);
+RealtimeObjectTimerCancel(_Target, "ARCANA_Starchild_Sunspark");
+RealtimeObjectTimerLaunch(_Target, "ARCANA_Starchild_Sunspark", 1500);
+
+IF
+ObjectTimerFinished((CHARACTER)_Target, "ARCANA_Starchild_Sunspark")
+THEN
+RemoveStatus(_Target, "STARCHILD_SUNSPARK_TECH", _Target);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION
