@@ -1,0 +1,54 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+PROC_ARCANA_Starchild_Hesperus_Init();
+
+KBSECTION
+// Hesperus (ARC-0025 feature 6): Last Ray, the Sun's answer, spills on the allies around the ally it heals. Hesperus is
+// cast by UseSpell from its interrupt, so it raises no cast events: the status is the only signal. The spell keeps the
+// heal; its Sun child's spill is a burst status on the ally, STARCHILD_<CARD>_SPILL_TECH[_k] (the child lost its
+// AreaRadius, which ran its whole list on every ally around, 2026-12-13): this goal sets the explosion off around the
+// ally and takes the status off. The spell also puts STARCHILD_SPILL_TECH on the ally, so the spill skips them; a 1.5 s
+// timer takes it off.
+// Her first heal of the turn (STARCHILD_HEAL_TECH_<N>, the Awakening's riders) is ARCANA_Aspect_Star.txt's.
+//
+// DBs: DB_ARCANA_Starchild_HesperusBurst(Status, Spill, N)   constant: burst status, spill, slot level.
+
+//REGION Tables
+PROC
+PROC_ARCANA_Starchild_Hesperus_Init()
+AND
+DB_ARCANA_Starchild_HesperusBurst(_A, _B, _C)
+THEN
+NOT DB_ARCANA_Starchild_HesperusBurst(_A, _B, _C);
+
+PROC
+PROC_ARCANA_Starchild_Hesperus_Init()
+THEN
+DB_ARCANA_Starchild_HesperusBurst("STARCHILD_HESPERUS_SPILL_TECH", "Projectile_Arcana_Inner_Spell_Hesperus_Spill", 1);
+
+IF
+SavegameLoaded()
+THEN
+PROC_ARCANA_Starchild_Hesperus_Init();
+//END_REGION
+
+//REGION The spill around the ally
+IF
+StatusApplied((CHARACTER)_Ally, _Status, (CHARACTER)_SC, _)
+AND
+DB_ARCANA_Starchild_HesperusBurst(_Status, _Spill, _N)
+THEN
+CreateExplosion(_Ally, _Spill, _N, _SC);
+RemoveStatus(_Ally, _Status, _Ally);
+RealtimeObjectTimerCancel(_Ally, "ARCANA_Starchild_HesperusSpill");
+RealtimeObjectTimerLaunch(_Ally, "ARCANA_Starchild_HesperusSpill", 1500);
+
+IF
+ObjectTimerFinished((CHARACTER)_Ally, "ARCANA_Starchild_HesperusSpill")
+THEN
+RemoveStatus(_Ally, "STARCHILD_SPILL_TECH", _Ally);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

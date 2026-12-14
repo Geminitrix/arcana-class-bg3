@@ -1,0 +1,44 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+
+KBSECTION
+// Dawnbringer (ARC-0025 feature 18): while STARCHILD_DAWNBRINGER shines on her, her heal on an ally in Dusk is a Dawn.
+// The heals read it in Stats and Outpouring in its goal; this goal shows it: the ally in Dusk gets STARCHILD_DAWN
+// (ARCANA_Starchild_Dusk.txt, region Dawn) when Dawnbringer starts and loses it when it ends.
+//
+// Reads DB_ARCANA_Starchild_HP and DB_ARCANA_Starchild_Known (ARCANA_Starchild_Dusk.txt); writes
+// DB_ARCANA_Starchild_DawnOn (transient, ARCANA_Starchild_Dusk.txt). Calls PROC_ARCANA_Starchild_DawnCheck; answers
+// PROC_ARCANA_Starchild_DawnWhy (ARCANA_Starchild_Dusk.txt).
+
+//REGION The Dawn on Dusk
+IF
+StatusApplied((CHARACTER)_SC, "STARCHILD_DAWNBRINGER", _, _)
+AND
+DB_ARCANA_Starchild_HP(_X, _)
+THEN
+PROC_ARCANA_Starchild_DawnCheck(_X);
+
+IF
+StatusRemoved((CHARACTER)_SC, "STARCHILD_DAWNBRINGER", _, _)
+AND
+DB_ARCANA_Starchild_HP(_X, _)
+THEN
+PROC_ARCANA_Starchild_DawnCheck(_X);
+
+PROC
+PROC_ARCANA_Starchild_DawnWhy((CHARACTER)_X)
+AND
+HasActiveStatus(_X, "STARCHILD_DUSK", 1)
+AND
+DB_ARCANA_Starchild_Known(_SC)
+AND
+QRY_ARCANA_Starchild_Marks(_SC, _X)
+AND
+HasActiveStatus(_SC, "STARCHILD_DAWNBRINGER", 1)
+THEN
+DB_ARCANA_Starchild_DawnOn(_X);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

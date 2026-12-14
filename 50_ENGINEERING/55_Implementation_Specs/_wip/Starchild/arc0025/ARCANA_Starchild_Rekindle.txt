@@ -1,0 +1,56 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+PROC_ARCANA_Starchild_Rekindle_Init();
+
+KBSECTION
+// Rekindle (ARC-0025 feature 9): Phoenix Light spills on the allies around the ally it brings back. The spell keeps the
+// heal; its Sun child's spill is a burst status on the ally, STARCHILD_<CARD>_SPILL_TECH[_k] (the child lost its
+// AreaRadius, which ran its whole list on every ally around, 2026-12-13): this goal sets the explosion off around the
+// ally and takes the status off. The spell also puts STARCHILD_SPILL_TECH on the ally, so the spill skips them; a 1.5 s
+// timer takes it off.
+// Her first heal of the turn (STARCHILD_HEAL_TECH_<N>, the Awakening's riders) is ARCANA_Aspect_Star.txt's.
+//
+// DBs: DB_ARCANA_Starchild_RekindleBurst(Status, Spill, N)   constant: burst status, spill, slot level.
+
+//REGION Tables
+PROC
+PROC_ARCANA_Starchild_Rekindle_Init()
+AND
+DB_ARCANA_Starchild_RekindleBurst(_A, _B, _C)
+THEN
+NOT DB_ARCANA_Starchild_RekindleBurst(_A, _B, _C);
+
+PROC
+PROC_ARCANA_Starchild_Rekindle_Init()
+THEN
+DB_ARCANA_Starchild_RekindleBurst("STARCHILD_REKINDLE_SPILL_TECH", "Projectile_Arcana_Inner_Spell_Rekindle_Spill", 3);
+DB_ARCANA_Starchild_RekindleBurst("STARCHILD_REKINDLE_SPILL_TECH_4", "Projectile_Arcana_Inner_Spell_Rekindle_Spill_4", 4);
+DB_ARCANA_Starchild_RekindleBurst("STARCHILD_REKINDLE_SPILL_TECH_5", "Projectile_Arcana_Inner_Spell_Rekindle_Spill_5", 5);
+DB_ARCANA_Starchild_RekindleBurst("STARCHILD_REKINDLE_SPILL_TECH_6", "Projectile_Arcana_Inner_Spell_Rekindle_Spill_6", 6);
+
+IF
+SavegameLoaded()
+THEN
+PROC_ARCANA_Starchild_Rekindle_Init();
+//END_REGION
+
+//REGION The spill around the ally
+IF
+StatusApplied((CHARACTER)_Ally, _Status, (CHARACTER)_SC, _)
+AND
+DB_ARCANA_Starchild_RekindleBurst(_Status, _Spill, _N)
+THEN
+CreateExplosion(_Ally, _Spill, _N, _SC);
+RemoveStatus(_Ally, _Status, _Ally);
+RealtimeObjectTimerCancel(_Ally, "ARCANA_Starchild_RekindleSpill");
+RealtimeObjectTimerLaunch(_Ally, "ARCANA_Starchild_RekindleSpill", 1500);
+
+IF
+ObjectTimerFinished((CHARACTER)_Ally, "ARCANA_Starchild_RekindleSpill")
+THEN
+RemoveStatus(_Ally, "STARCHILD_SPILL_TECH", _Ally);
+//END_REGION
+EXITSECTION
+
+ENDEXITSECTION

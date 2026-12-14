@@ -523,3 +523,13 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   check_cards OK, check_osiris 46 goals 0 errors, validate 0 errors (6 old warnings), selftest 1606/1 (the known
   label), no line over 4095, Target/Status_BOOST/english.xml parse; text versions bumped in both stats copies. SPEC
   §8/§9, QA new L4.6, L5.6, L11.5. Story recompile needed.
+- 2026-12-13 — **Goals split by feature (OR-16) prepared** (Owner: "Sim, separar tudo"; gate closed). Outpouring kept
+  only Outpouring; new `ARCANA_Starchild_Comet` (Sunspark splash), `_Hesperus`, `_CleansingRain`, `_Rekindle` (each its
+  Sun child's spill, own table and timer); Starfall/Eclipse riders, the first-heal gate and the HEAL_TECH answer moved
+  to `ARCANA_Aspect_Star` (defines `PROC_ARCANA_Starchild_FirstHeal` / `_HealSpent`; Outpouring still reads the gate
+  before its heal and calls them). Dusk kept Dusk + Nightfall (+ Dawn); new `ARCANA_Starchild_LightInTheDark` (answers
+  `QRY_ARCANA_Starchild_Marks`), `_LongTwilight` (hook `PROC_ARCANA_Starchild_LinesMove`), `_Dawnbringer` (its triggers
+  + hook `PROC_ARCANA_Starchild_DawnWhy`); Dusk pins the shared DBs. Rule-by-rule diff against the live goals: every
+  rule kept or moved, the only changes are the hooks, renamed tables (PourSpill, EclipseShape, *Burst) and own spill
+  timers. check_osiris on all 53 goals: 0 errors, 0 warnings. Copies in `_wip/Starchild/arc0025`. Apply on
+  `[fechado] ARC-0025` (copy 10 goals, Story recompile, replay the card/tier QA cases).

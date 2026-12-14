@@ -3,13 +3,18 @@ SubGoalCombiner SGC_AND
 INITSECTION
 DB_ARCANA_Starchild_Known((CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
 NOT DB_ARCANA_Starchild_Known((CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+DB_ARCANA_Starchild_HP((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0.0);
+NOT DB_ARCANA_Starchild_HP((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0.0);
+DB_ARCANA_Starchild_Lines((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0.0, 0.0);
+NOT DB_ARCANA_Starchild_Lines((CHARACTER)NULL_00000000-0000-0000-0000-000000000000, 0.0, 0.0);
+DB_ARCANA_Starchild_DawnOn((CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
+NOT DB_ARCANA_Starchild_DawnOn((CHARACTER)NULL_00000000-0000-0000-0000-000000000000);
 
 KBSECTION
-// Dusk and Nightfall (ARC-0025 features 2, 8, 13, 16): the Starchild's marks, in and out of combat. A mark
+// Dusk and Nightfall (ARC-0025 features 2 and 8): the Starchild's marks, in and out of combat. A mark
 // appears on each downward crossing of a line (Dusk at or below 1/2; at or below 1/4 Nightfall once she has Nightfall,
 // Dusk before it; a line counts as reached, QA L1.6 2026-12-13); rising above 1/4 steps Nightfall back to Dusk, rising
-// above 1/2 lifts either, from any source; Downed clears them. Long Twilight moves the Dusk line to 2/3, Blue Hour the
-// Nightfall line to 1/3. Only her allies carry marks, herself too once she has Light in the Dark. Any Starchild in the
+// above 1/2 lifts either, from any source; Downed clears them. Only her allies carry marks. Any Starchild in the
 // party marks every ally, wherever they are; a mark outlives the fight and ends only by rising or Downed; her heal answers it and leaves it
 // (Owner, 2026-12-13).
 // Her heals answer a mark with STARCHILD_ANSWERED_DUSK_TECH / _NIGHTFALL_TECH; the answer runs
@@ -21,7 +26,10 @@ KBSECTION
 //                                                 is not enough: in the Toolkit test level it lacks the created
 //                                                 characters -- osirislog 2026-12-13 15:42.)
 //      DB_ARCANA_Starchild_DawnOn(Char)           transient, one Dawn check (region Dawn).
-// Defines PROC_ARCANA_Starchild_Answered and PROC_ARCANA_Starchild_DawnCheck.
+// Defines PROC_ARCANA_Starchild_Answered and PROC_ARCANA_Starchild_DawnCheck. Hooks for the features that change the
+// marks: QRY_ARCANA_Starchild_Marks (Light in the Dark marks her too, ARCANA_Starchild_LightInTheDark.txt),
+// PROC_ARCANA_Starchild_LinesMove (Long Twilight moves the lines, ARCANA_Starchild_LongTwilight.txt) and
+// PROC_ARCANA_Starchild_DawnWhy (Dawnbringer makes Dusk a Dawn, ARCANA_Starchild_Dawnbringer.txt).
 
 //REGION Who is a Starchild
 PROC
@@ -69,7 +77,7 @@ PROC_ARCANA_Starchild_Learn(_C);
 //END_REGION
 
 //REGION Who marks whom
-// a Starchild marks an ally; herself only with Light in the Dark
+// a Starchild marks an ally (herself too with Light in the Dark: ARCANA_Starchild_LightInTheDark.txt)
 QRY
 QRY_ARCANA_Starchild_Marks((CHARACTER)_SC, (CHARACTER)_X)
 AND
@@ -78,15 +86,6 @@ AND
 HasPassive(_SC, "Arcana_Passive_Dusk", 1)
 AND
 IsAlly(_SC, _X, 1)
-THEN
-DB_NOOP(1);
-
-QRY
-QRY_ARCANA_Starchild_Marks((CHARACTER)_SC, (CHARACTER)_X)
-AND
-_SC == _X
-AND
-HasPassive(_SC, "Arcana_Passive_LightInTheDark", 1)
 THEN
 DB_NOOP(1);
 
@@ -104,30 +103,12 @@ DB_NOOP(1);
 //END_REGION
 
 //REGION The lines
+// Dusk at 1/2, Nightfall at 1/4; another feature may move them (hook)
 PROC
 PROC_ARCANA_Starchild_Lines((CHARACTER)_X)
 THEN
 DB_ARCANA_Starchild_Lines(_X, 50.0, 25.0);
-
-PROC
-PROC_ARCANA_Starchild_Lines((CHARACTER)_X)
-AND
-HasActiveStatus(_X, "STARCHILD_LONG_TWILIGHT", 1)
-AND
-DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night)
-THEN
-NOT DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night);
-DB_ARCANA_Starchild_Lines(_X, 66.7, _Night);
-
-PROC
-PROC_ARCANA_Starchild_Lines((CHARACTER)_X)
-AND
-HasActiveStatus(_X, "STARCHILD_LONG_TWILIGHT_BLUE", 1)
-AND
-DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night)
-THEN
-NOT DB_ARCANA_Starchild_Lines(_X, _Dusk, _Night);
-DB_ARCANA_Starchild_Lines(_X, 66.7, 33.3);
+PROC_ARCANA_Starchild_LinesMove(_X);
 
 PROC
 PROC_ARCANA_Starchild_ClearLines((CHARACTER)_X)
@@ -339,8 +320,9 @@ PROC_ARCANA_Starchild_Answered(_SC, _Ally, "NIGHTFALL");
 
 //REGION Dawn
 // STARCHILD_DAWN (Owner 2026-12-13: "Status Dawn no aliado") shows that her heal on this ally is a Dawn: the ally is in
-// Nightfall, or in Dusk while a Starchild who marks them has Dawnbringer. It only shows it: the heals still read
-// Nightfall and Dawnbringer themselves. Checked on every change of those statuses and on loading a save. Applied with
+// Nightfall, or in Dusk while a Starchild who marks them has Dawnbringer (ARCANA_Starchild_Dawnbringer.txt, through
+// PROC_ARCANA_Starchild_DawnWhy). It only shows it: the heals still read Nightfall and Dawnbringer themselves.
+// Checked on every change of the marks (and of Dawnbringer, from its goal) and on loading a save. Applied with
 // no HasActiveStatus guard: a removal in the same frame may not have landed yet (Dusk -> Nightfall).
 // DB: DB_ARCANA_Starchild_DawnOn(Char)  transient, the result of one check.
 IF
@@ -364,20 +346,6 @@ THEN
 PROC_ARCANA_Starchild_DawnCheck(_X);
 
 IF
-StatusApplied((CHARACTER)_SC, "STARCHILD_DAWNBRINGER", _, _)
-AND
-DB_ARCANA_Starchild_HP(_X, _)
-THEN
-PROC_ARCANA_Starchild_DawnCheck(_X);
-
-IF
-StatusRemoved((CHARACTER)_SC, "STARCHILD_DAWNBRINGER", _, _)
-AND
-DB_ARCANA_Starchild_HP(_X, _)
-THEN
-PROC_ARCANA_Starchild_DawnCheck(_X);
-
-IF
 SavegameLoaded()
 AND
 DB_ARCANA_Starchild_HP(_X, _)
@@ -392,18 +360,11 @@ HasActiveStatus(_X, "STARCHILD_NIGHTFALL", 1)
 THEN
 DB_ARCANA_Starchild_DawnOn(_X);
 
+// another feature may make it a Dawn (hook)
 PROC
 PROC_ARCANA_Starchild_DawnCheck((CHARACTER)_X)
-AND
-HasActiveStatus(_X, "STARCHILD_DUSK", 1)
-AND
-DB_ARCANA_Starchild_Known(_SC)
-AND
-QRY_ARCANA_Starchild_Marks(_SC, _X)
-AND
-HasActiveStatus(_SC, "STARCHILD_DAWNBRINGER", 1)
 THEN
-DB_ARCANA_Starchild_DawnOn(_X);
+PROC_ARCANA_Starchild_DawnWhy(_X);
 
 PROC
 PROC_ARCANA_Starchild_DawnCheck((CHARACTER)_X)
