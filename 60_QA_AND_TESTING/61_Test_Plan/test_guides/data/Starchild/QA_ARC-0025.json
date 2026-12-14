@@ -427,6 +427,14 @@
                "rule" : "SC39 (D2); SPEC §19",
                "steps" : "As L3.4 at level 4.",
                "title" : "Undying Hope now leaves the ally in Nightfall"
+            },
+            {
+               "expected" : "*Dawn* appears over the ally with *Nightfall* and stays while they stay in Nightfall; it leaves when Nightfall steps back to Dusk, and does not come back on Dusk. The passive's *hit points* and *Dawn* open tooltips (Dawn's: \"The Starchild's heal on this ally is a Dawn…\").",
+               "fails" : "no Dawn status, a Dawn on Dusk outside Dawnbringer, a Dawn left after Nightfall ends, or a tag without a tooltip.",
+               "id" : "L4.6",
+               "rule" : "SC8; SPEC §8 (2026-12-13, QA round 5: the `STARCHILD_DAWN` status)",
+               "steps" : "Let an ally drop below 25%; heal them with Outpouring but keep them below 25%; then heal them above 25%, then above 50%. Read the Nightfall passive's text.",
+               "title" : "The Dawn shows on an ally in Nightfall"
             }
          ]
       },
@@ -475,6 +483,14 @@
                "rule" : "SC35; SPEC §9 (2026-12-13: `AreaRadius` removed, the spill moves to the Story)",
                "steps" : "Hymn of the Sun; a dead ally with a living, hurt ally within 3 m (and a second dead ally nearby); cast Phoenix Light on the first dead ally.",
                "title" : "Phoenix Light revives one ally and spills once"
+            },
+            {
+               "expected" : "Rekindle's *Nightfall* opens its tooltip; Nova says 15% (24% at slot 6), Phoenix Light and New Moon 10% (24%); *hit points* opens its tooltip in all three; the revived ally comes back with that share of their maximum and shows *Dawn* with *Nightfall*.",
+               "fails" : "a number missing or different from the HP they come back with, or a tag without a tooltip.",
+               "id" : "L5.6",
+               "rule" : "SPEC §9 (2026-12-13, QA round 5)",
+               "steps" : "Read Rekindle and its three children at slot 3, then at slot 6.",
+               "title" : "Rekindle's texts: Nightfall tagged, the children give the percentage"
             }
          ]
       },
@@ -747,6 +763,14 @@
                "rule" : "SC43 (D7); SPEC §17",
                "steps" : "Cast Flare at slot 6 with a marked ally inside.",
                "title" : "Flare at slot 6"
+            },
+            {
+               "expected" : "*Dawn* appears over the Dusk ally when Dawnbringer starts and leaves when it ends; an ally in Nightfall keeps theirs.",
+               "fails" : "no Dawn during Dawnbringer, or one left after it ends.",
+               "id" : "L11.5",
+               "rule" : "SC40; SPEC §8, §18 (2026-12-13, QA round 5)",
+               "steps" : "An ally in *Dusk*; cast Dawnbringer; wait for it to end.",
+               "title" : "Dawnbringer shows the Dawn on allies in Dusk"
             }
          ]
       },
