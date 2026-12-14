@@ -9,7 +9,7 @@
 # Reads the 51 copy of the Public stats (synced with the game); writes 215_story_rules.patch for stats_add.pl.
 use strict; use warnings;
 
-my $PUB = 'C:/Lumox Studios/Arcana Class/50_ENGINEERING/51_Mod_Source/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data';
+my $PUB = $ENV{ARC_PUB} // 'C:/Lumox Studios/Arcana Class/50_ENGINEERING/51_Mod_Source/Public/AspectClass_9d734fbd-cb67-95c0-e2c9-46f05fe2f8a7/Stats/Generated/Data';   # ARC_PUB: read another copy (the game, in a [fechado] turn)
 sub entries { my $f = shift; open my $fh, '<:raw', "$PUB/$f.txt" or die "$f: $!"; local $/; my $s = <$fh>; $s =~ s/\r\n/\n/g;
     my (%e, @o); for my $b (split /\n\n+/, $s) { next unless $b =~ /^new entry "([^"]+)"/m; my $n = $1; push @o, $n;
         $e{$n}{$1} = $2 while $b =~ /^data "(\w+)" "(.*)"$/mg; } return (\%e, \@o) }

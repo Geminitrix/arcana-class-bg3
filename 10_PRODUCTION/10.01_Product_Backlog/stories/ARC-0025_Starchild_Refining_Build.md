@@ -502,3 +502,10 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   `PROC_ARCANA_Starchild_FirstHeal`, `StatusApplied` trigger on the heal tech, Eclipse rule puts `STARCHILD_SPILL_TECH`)
   and `ARCANA_Starchild_TheGreatStar.txt` (answer by `GetLevel` band). check_osiris 46 goals 0 errors; longest line 1793.
   Note: `GetLevel` is the character level (equal to Arcana unless multiclassed).
+- 2026-12-13 — **Card rules to the Story applied** (`[fechado] ARC-0025`; backup `ARC-0025_2026-12-13_story_rules`). The
+  game's Spell_Target had the Owner's lower Cleansing Rain heals (Starwater 1d6…5d6, Sunshower/Moondew 1d4…5d4, from the
+  Toolkit); the generator now takes `ARC_PUB` and read the game copy, so they stay (the patch differs only there). In
+  the commit those 15 lines keep the old dice, so the Owner's edit stays unstaged. Checks: check_enums OK (4487),
+  check_cards OK, check_osiris 46 goals 0 errors, validate 0 errors (6 old warnings), selftest 1605/1 (the known
+  label), no line over 4095, the 3 .stats parse; 0 gated riders and 0 `ECLIPSE_SPILL_TECH` left. SPEC §19, QA L3.5,
+  L12.4, new L7.7. Story recompile needed.

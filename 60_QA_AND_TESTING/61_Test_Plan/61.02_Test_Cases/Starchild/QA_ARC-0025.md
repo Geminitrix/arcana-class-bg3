@@ -302,7 +302,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Result:** —
 
 ### L3.5 · The Great Star heals the lowest marked ally on the cast and on her next turn
-- **Rule:** SC41 (D4); SPEC §19 (P13)
+- **Rule:** SC41 (D4); SPEC §19 (P13; 2026-12-13: the goal picks the answer by level, `_Answer` … `_Answer_11`)
 - **Steps:** Two allies marked at different HP; cast The Great Star; pass to her next turn.
 - **Expected:** on the cast, the ally with fewer HP is healed with Lodestar Balm at slot 2 (2d10 + modifier) and answered (the mark stays while that ally is still below ½); at her next turn start, the lowest marked ally again; no slot spent; the countdown counts each; her action and bonus action stay free. As built (19a): casting the card takes her **action** (SC44: set-up cards on the action) — **Owner: confirm, or make the cast free**; the answers take nothing. **P13**: the answer is cast by the goal with `UseSpell` at her turn start; check it lands, heals with her modifier and counts. "Fewest hit points" is absolute HP.
 - **Fails if:** the wrong ally, a slot spent, no second heal, or it uses another Hymn's heal.
@@ -506,6 +506,13 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Fails if:** castable twice, or a child does another's effect.
 - **Result:** —
 
+### L7.7 · Starfall from Hesperus, Cleansing Rain and Rekindle (riders in the Story)
+- **Rule:** SC18, SC34; SPEC §19 (2026-12-13: the riders and the first-heal gate moved from the spells to `ARCANA_Starchild_Outpouring`)
+- **Steps:** At Tier II: on one turn make the first heal Cleansing Rain (any child) on an ally, then cast Outpouring on another; on another turn Rekindle; off her turn, a Hesperus answer as the first heal since her last turn. After each, the healed ally hits an enemy.
+- **Expected:** the first heal of the turn passes the Hymn's condition (Stars *Dazzled*, Sun burn, Moon slow); the second heal passes nothing; Cleansing Rain still removes the short list (and, on a marked ally, every condition); heals unchanged.
+- **Fails if:** no condition from the first heal, a condition from the second, or a heal or cleanse missing.
+- **Result:** —
+
 ## Level 8 — Light in the Dark (Outpouring rank III)
 
 **Setup:** level 8; the level-up shows the feat and *Light in the Dark*.
@@ -667,7 +674,7 @@ Built from `SPEC_ARC-0025` (probes P1–P13 are marked in the Rule line) and the
 - **Result:** —
 
 ### L12.4 · Eclipse from Hesperus, Cleansing Rain and Rekindle spills once
-- **Rule:** SC16, SC19; SPEC §19 (2026-12-13: the Eclipse spill moves to the Story)
+- **Rule:** SC16, SC19; SPEC §19 (2026-12-13: the Eclipse spill moves to the Story; later the same day every first-heal rider of these cards)
 - **Steps:** At Tier III, Hymn of the Stars or the Moon; two allies within 3 m. Make the first heal of a turn a Hesperus answer (Moonrise or Hesperus); on another turn Cleansing Rain Starwater / Moondew; on another Rekindle Nova / New Moon (slot 6).
 - **Expected:** each first heal spills N x 1d4 on the other ally once (Hesperus 4, Cleansing Rain and Rekindle at their slot) and 2d4 Fire on enemies there; the chosen ally is not hit by their own spill; the second heal of the turn spills nothing.
 - **Fails if:** no spill, two spills, the chosen ally gets the spill, or the second heal spills.

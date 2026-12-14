@@ -7,7 +7,8 @@ NOT DB_ARCANA_Starchild_Best((CHARACTER)NULL_00000000-0000-0000-0000-00000000000
 KBSECTION
 // The Great Star (ARC-0025 feature 19a): the Aspect card of 17 - The Star. While STARCHILD_GREAT_STAR shines on her
 // (2 turns), on the cast and at her turn start the marked ally with the fewest hit points gets the hidden answer
-// Target_Arcana_Inner_Spell_TheGreatStar_Answer (cost-free; Lodestar Balm at her highest slot; it answers the mark
+// Target_Arcana_Inner_Spell_TheGreatStar_Answer[_5|_7|_9|_11] (cost-free; Lodestar Balm at her highest slot, picked
+// here by her level since 2026-12-13 -- GetLevel, the character level; it answers the mark
 // like her own heal, so it counts for the Awakening). Her action and bonus action stay free. Her own mark is never
 // answered. The nearest-candidate pattern of the High Priestess' Two Pillars (clear, consider, offer).
 //
@@ -56,8 +57,60 @@ PROC_ARCANA_Starchild_GreatStar((CHARACTER)_SC)
 AND
 DB_ARCANA_Starchild_Best(_SC, _Ally, _HP)
 THEN
-UseSpell(_SC, "Target_Arcana_Inner_Spell_TheGreatStar_Answer", _Ally, _Ally, 1);
+PROC_ARCANA_Starchild_GreatStar_Answer(_SC, _Ally);
 PROC_ARCANA_Starchild_GreatStar_Clear(_SC);
+
+// The answer at her highest slot: one spell per level band (1-4, 5-6, 7-8, 9-10, 11-12)
+PROC
+PROC_ARCANA_Starchild_GreatStar_Answer((CHARACTER)_SC, (CHARACTER)_Ally)
+AND
+GetLevel(_SC, _Level)
+AND
+_Level < 5
+THEN
+UseSpell(_SC, "Target_Arcana_Inner_Spell_TheGreatStar_Answer", _Ally, _Ally, 1);
+
+PROC
+PROC_ARCANA_Starchild_GreatStar_Answer((CHARACTER)_SC, (CHARACTER)_Ally)
+AND
+GetLevel(_SC, _Level)
+AND
+_Level >= 5
+AND
+_Level < 7
+THEN
+UseSpell(_SC, "Target_Arcana_Inner_Spell_TheGreatStar_Answer_5", _Ally, _Ally, 1);
+
+PROC
+PROC_ARCANA_Starchild_GreatStar_Answer((CHARACTER)_SC, (CHARACTER)_Ally)
+AND
+GetLevel(_SC, _Level)
+AND
+_Level >= 7
+AND
+_Level < 9
+THEN
+UseSpell(_SC, "Target_Arcana_Inner_Spell_TheGreatStar_Answer_7", _Ally, _Ally, 1);
+
+PROC
+PROC_ARCANA_Starchild_GreatStar_Answer((CHARACTER)_SC, (CHARACTER)_Ally)
+AND
+GetLevel(_SC, _Level)
+AND
+_Level >= 9
+AND
+_Level < 11
+THEN
+UseSpell(_SC, "Target_Arcana_Inner_Spell_TheGreatStar_Answer_9", _Ally, _Ally, 1);
+
+PROC
+PROC_ARCANA_Starchild_GreatStar_Answer((CHARACTER)_SC, (CHARACTER)_Ally)
+AND
+GetLevel(_SC, _Level)
+AND
+_Level >= 11
+THEN
+UseSpell(_SC, "Target_Arcana_Inner_Spell_TheGreatStar_Answer_11", _Ally, _Ally, 1);
 
 QRY
 QRY_ARCANA_Starchild_Marked((CHARACTER)_X)

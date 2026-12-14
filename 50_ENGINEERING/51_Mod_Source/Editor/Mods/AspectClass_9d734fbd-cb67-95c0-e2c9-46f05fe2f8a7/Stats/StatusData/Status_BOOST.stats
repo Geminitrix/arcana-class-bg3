@@ -2056,51 +2056,6 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="be264a6c-06f8-b874-6876-04ecbcfaf153" />
-        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_ECLIPSE_SPILL_TECH_2" />
-        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
-        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_ECLIPSE_SPILL_TECH_2" />
-        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="6ed659c2-de9e-6d34-37b5-a7b1b3f42454" />
-        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_ECLIPSE_SPILL_TECH_3" />
-        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
-        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_ECLIPSE_SPILL_TECH_3" />
-        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="48f5d966-d23b-b5d8-32b3-29682872ad2e" />
-        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_ECLIPSE_SPILL_TECH_4" />
-        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
-        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_ECLIPSE_SPILL_TECH_4" />
-        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="170e179a-d6d3-60ba-0922-4f8eace51193" />
-        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_ECLIPSE_SPILL_TECH_5" />
-        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
-        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_ECLIPSE_SPILL_TECH_5" />
-        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="b02e9ad2-95ba-7da3-b245-e98bad7a130e" />
-        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_ECLIPSE_SPILL_TECH_6" />
-        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
-        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_ECLIPSE_SPILL_TECH_6" />
-        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="7ac62cca-0a0e-7bc4-5d14-5894c8344160" />
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HESPERUS_SPILL_TECH" />
         <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
@@ -2196,6 +2151,61 @@
         <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
         <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_RAIN_FULL_TECH" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="248945a4-3598-339e-b63b-043a8ea5b40e" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HEAL_TECH_2" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_HEAL_TECH_2" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="48d666d6-53ef-4a6b-b283-b8b7fd05299e" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HEAL_TECH_3" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_HEAL_TECH_3" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="a09188bc-3616-0e6b-3ee1-03ad5a0b64a1" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HEAL_TECH_4" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_HEAL_TECH_4" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="f7762f6d-fb71-9303-d27f-eb32f8a5f773" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HEAL_TECH_5" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_HEAL_TECH_5" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5ca0a842-30ec-181b-f24f-f7901afc504f" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_HEAL_TECH_6" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_HEAL_TECH_6" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator;NonExtendable" enumeration_type_name="StatusPropertyFlags" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="cc274db7-5043-47c2-0e74-18d05c047376" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_RAIN_PURGE" />
+        <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Healing" />
+        <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_RAIN_PURGE" />
+        <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(SG_Poisoned);RemoveStatus(SG_Disease);RemoveStatus(SG_Paralyzed);RemoveStatus(SG_Blinded);RemoveStatus(ASTARION_WEAK)" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
