@@ -51,7 +51,7 @@ my %COLOR = (DEBUG => '#FF000000', ARCANA => '#FF000000', VEILWALKER => '#FFFF69
 my %PROGGROUP = (Arcana => 'ARCANA', map { (ucfirst lc $_ => $_) } @SUBCLASSES);
 # The Aspect of each subclass, as its Awakening ids spell it (Aspect passives, ASPECT_ statuses, Aspect cards, the two
 # Aspect interrupts).
-my @ASPECT = ([qr/HIGHPRIESTESS|HighPriestess|VeilLifts/ => 'VEILWALKER'], [qr/(?:^|_)(?:STAR|Star)(?:_|$)|WishUponAStar/ => 'STARCHILD'],
+my @ASPECT = ([qr/HIGHPRIESTESS|HighPriestess|VeilLifts/ => 'VEILWALKER'], [qr/(?:^|_)(?:STAR|Star)(?:_|$)|WishUponAStar|TheGreatStar/ => 'STARCHILD'],
               [qr/FOOL|Fool/ => 'WINDBORN'], [qr/DEATH|Death|FinalToll/ => 'PALERIDER'], [qr/TEMPERANCE|Temperance|TwoCups/ => 'HEARTSONG'],
               [qr/WHEEL|WheelOfFortune|Foreseen/ => q(KINGMAKER)], [qr/STRENGTH|Strength|Aspect_Infinity/ => q(LIONHEART)]);
 sub aspect_group { my $n = shift; for (@ASPECT) { return $_->[1] if $n =~ $_->[0] } die "sort_stats: no subclass for the Awakening entry $n (add its Aspect to \@ASPECT)\n" }

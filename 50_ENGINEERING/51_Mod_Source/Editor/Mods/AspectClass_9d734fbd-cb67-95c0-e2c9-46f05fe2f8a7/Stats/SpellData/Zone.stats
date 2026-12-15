@@ -232,13 +232,6 @@
         <field name="Range" type="IntegerTableFieldDefinition" value="10" />
       </fields>
     </stat_object>
-    <stat_object color="#FF800080" is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="e3496d27-2700-4800-adbe-90304886c6ab" />
-        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD SPELLS" />
-        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;d30d2b40-c45a-45bd-94d7-9b2baaf0f77b,,;a601b33c-5320-455d-b4d4-74d6dc35b757,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
-      </fields>
-    </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="9a07fb27-5dd5-4b38-b900-93c1b01f8b90" />
@@ -391,6 +384,13 @@
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(6d6,Fire,Magical);ApplyStatus(KINGMAKER_BIND_ENEMY_TECH,100,0)" />
         <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage((6d6)/2,Fire,Magical);ApplyStatus(KINGMAKER_BIND_ENEMY_TECH,100,0)" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(6d6,Fire)" />
+      </fields>
+    </stat_object>
+    <stat_object color="#FF800080" is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="e3496d27-2700-4800-adbe-90304886c6ab" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD SPELLS" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;d30d2b40-c45a-45bd-94d7-9b2baaf0f77b,,;a601b33c-5320-455d-b4d4-74d6dc35b757,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
       </fields>
     </stat_object>
   </stat_objects>

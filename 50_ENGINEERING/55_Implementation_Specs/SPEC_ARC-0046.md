@@ -237,10 +237,29 @@ keep the old strings until the localization round (ARC-0013).
 - The Awakening passive's last line opens the progress status, as every §7.1 Aspect: *The Awakening Progress status shows how
   much is left to the next tier* (N1 said *The Awakening status*; the model's line wins, `32.04` noted).
 
+## Stage 1 — what it found (2026-12-15)
+
+- Applied: `10_engine.patch` (Passive +5, Status_BOOST +3, Spell_Target same count with the Compassion helper renamed; 7
+  removals; 24 strings), the Temperance part of the progress patch (`15_awakening_progress_temperance.patch`: the other
+  Aspects' progress texts also differ from `gen_awakening_progress.pl` and were left as they are), the five level maps
+  (levels 4 and 8 only, both sides). Counts match on `.txt` and `.stats`; field by field, every changed entry comes from
+  the two patches and the other subclasses only moved.
+- **The game had four Toolkit edits the generator did not know** (the Owner's commit `1c6a4522`); the first apply wrote
+  over them, the second put them back: the Weave Surge container's `SpellAnimation`, no `MemoryCost` on the eight
+  emotions, the container and Emotional Contagion, no `ARCANA_IS_SPELL` on Emotional Overload (the Owner's 2026-12-10
+  ruling: only the Veilwalker detonates the Seed) and no `StackType` on Feeling: Awe. The generator now writes all four
+  at stage 5 (tests first; stages 0 and 4 unchanged). Awe against R47 (*feelings stack additively*) is open for the Owner.
+- `20_upcast_targets.patch`: every value was already in the game, nothing applied. `gen_upcast_variants --apply` was not
+  run: it would also add variants for other subclasses (Which One 4–6, Mirrored Self/Spell 5) and drop the Card Families
+  row of the old Compassion helper; that row goes with stage 3 (goals), the other variants to their own subclass.
+- `sort_stats.pl` stopped on *The Great Star* (no Aspect for it): `TheGreatStar` added to the Starchild's pattern. It also
+  writes `</stat_object></stat_objects>` on one line; the line break was put back in the files it touched.
+- `stats_add --selftest`: 1 difference, `PALERIDER_UNDYING_DOWNED` (animation labels), in a file stage 1 did not touch.
+
 ## Acceptance criteria
 
 - [x] Stage 0: generator, progress generator, progression script and goals written test-first; all tests green; patches in `55/_wip/Heartsong/arc0046/`
-- [ ] Stage 1 applied (`[fechado] ARC-0046`): Stats, level maps, loca; counts as planned; `check_cards`, `check_enums`, `stats_add --selftest` OK
+- [x] Stage 1 applied (`[fechado] ARC-0046`): Stats, level maps, loca; counts as planned; `check_cards`, `check_enums`, `stats_add --selftest` OK
 - [ ] Stage 2 applied: `dump_progression.pl` equals `DESIGN.md` §10
 - [ ] Stage 3 applied: Story compiled by the Owner with 0 errors; `check_osiris` OK
 - [ ] `QA_ARC-0046` played levels 1–12: every test pass or skipped; each fail fixed or decided (OR-1)

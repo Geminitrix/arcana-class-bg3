@@ -509,7 +509,9 @@ sub build_statuses {
         push @out, status_entry('FEELING_' . uc $F->{name}, "Feeling: $F->{name}",
             tag_terms("$x and $y, braided together. $F->{text}"),
             $F->{icon}, $F->{kind}, { %$F, stack => 'FEELING_' . uc $F->{name},
-            extra => { %{ $F->{extra} || {} }, StackType => 'Additive' },   # R47: braided again, it adds its turns (vanilla RAGE_FRENZY_BURNOUT)
+            # R47: braided again, it adds its turns (vanilla RAGE_FRENZY_BURNOUT); from stage 5 not Awe, as the game has it
+            # (the Owner took it off in the Toolkit, 1c6a4522)
+            extra => { %{ $F->{extra} || {} }, ((at(5) && $F->{name} eq 'Awe') ? () : (StackType => 'Additive')) },
             onapply => join(';', grep { defined } $consume, $F->{onapply}) });
     }
     # helpers
@@ -684,6 +686,13 @@ sub passive {
 }
 
 # Animation, sounds and effects: Crown of Madness (what Fury already used), the same on all 8.
+# a field of @CAST (the emotions' cast fields)
+sub cast_field { my $k = shift; my %c = @Alchemy::CAST; $c{$k} }
+
+# Emotional Overload's targets: up to stage 4 with ARCANA_IS_SPELL (it detonated the Seed); from stage 5 without it,
+# as the game has it since the Owner's ruling of 2026-12-10 (only Veilwalker spells detonate the Seed; check_cards)
+sub overload_targets { "Character() and not Dead() and not Ally() and not Self() and not Tagged('CONSTRUCT')" . (at(5) ? '' : " and not HasPassive('ARCANA_IS_SPELL', context.Source)") }
+
 our @CAST = (
     PrepareSound => 'Spell_Prepare_Control_Gen_L1to3_01', PrepareLoopSound => 'Spell_Prepare_Control_Gen_L1to3_01_Loop',
     CastSound => 'Spell_Cast_Control_CrownOfMadness_L1to3', TargetSound => 'Spell_Impact_Control_CrownOfMadness_L1to3',
@@ -748,7 +757,7 @@ sub build_spells {
             UseCosts => 'ActionPoint:1;SpellSlotsGroup:1:1:1',
             VerbalIntent => $dark ? 'Control' : 'Buff', SpellStyleGroup => 'Class',
             SpellFlags => 'IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension' . ($dark ? ';IsHarmful' : ''),
-            HitAnimationType => $dark ? 'None' : 'MagicalNonDamage', MemoryCost => 1,
+            HitAnimationType => $dark ? 'None' : 'MagicalNonDamage', (at(5) ? () : (MemoryCost => 1)),   # the game has none (Toolkit edit)
             # R54: a child of the Weave Surge container (Hemoplague's children); R59: it opens at the level it is learnt (probe B6)
             (at(3) ? (SpellContainerID => $WEAVE_SURGE, ContainerSpells => '',
                 RequirementConditions => (unlock_level($e) > 1 ? "ClassLevelHigherOrEqualThan(" . unlock_level($e) . ",'Arcana')" : undef)) : ()));
@@ -767,7 +776,9 @@ sub weave_surge_container {
         Description => loca(key($WEAVE_SURGE, 'DESC'), "Pour an emotion into a creature's Weave. Choose the emotion."),
         PreviewCursor => 'Cast', CastTextEvent => 'Cast', UseCosts => 'ActionPoint:1;SpellSlotsGroup:1:1:1',
         VerbalIntent => 'Control', SpellStyleGroup => 'Class',
-        SpellFlags => 'IsSpell;HasVerbalComponent;HasSomaticComponent;IsLinkedSpellContainer', MemoryCost => 1);
+        SpellFlags => 'IsSpell;HasVerbalComponent;HasSomaticComponent;IsLinkedSpellContainer',
+        # the game's container has the emotions' cast animation and no MemoryCost (Toolkit edits, kept from stage 5)
+        (at(5) ? (SpellAnimation => cast_field('SpellAnimation')) : (MemoryCost => 1)));
 }
 
 # ---------------------------------------------------------------- what the game already has (read only)
@@ -912,7 +923,7 @@ sub build_overload_spell {
         SpellType => 'Target', Level => 0, SpellSchool => 'Enchantment',
         TargetRadius => master('SPL_Heartsong_EmotionalOverload', 'range')->{value}, AmountOfTargets => 1,
         SpellSuccess => $success,
-        TargetConditions => "Character() and not Dead() and not Ally() and not Self() and not Tagged('CONSTRUCT') and not HasPassive('ARCANA_IS_SPELL', context.Source)",   # Arcana spell mark: detonates the Sigil (check_cards)
+        TargetConditions => overload_targets(),   # the Arcana spell mark up to stage 4 (see overload_targets)
         # P8: a requirement greys the action out until the caster is Overloaded (vanilla HasStatus('SG_Rage'));
         # as a target condition it only filtered targets, so it looked castable
         RequirementConditions => "HasStatus('HEARTSONG_OVERLOAD_FULL')",
@@ -945,7 +956,7 @@ sub build_overload_spell2 {
         SpellRoll => 'not SavingThrow(Ability.Wisdom, SourceSpellDC())',
         SpellSuccess => join(';', $spend->($dmg), "IF(not $t3):ApplyStatus(IRRESISTIBLE_DANCE,100,$dance)", "IF($t3):ApplyStatus(IRRESISTIBLE_DANCE,100,$dance3)", $end),
         SpellFail => join(';', $spend->("($dmg)/2"), $end),
-        TargetConditions => "Character() and not Dead() and not Ally() and not Self() and not Tagged('CONSTRUCT') and not HasPassive('ARCANA_IS_SPELL', context.Source)",
+        TargetConditions => overload_targets(),
         RequirementConditions => "HasStatus('HEARTSONG_OVERLOAD_FULL')",
         Icon => 'Spell_IntellectDevourer_SynapticDischarge',
         DisplayName => loca(key($id, 'NAME'), 'Emotional Overload'),
@@ -1256,7 +1267,7 @@ sub build_contagion {
         TooltipStatusApply => "ApplyStatus(HEARTSONG_CONTAGION,100,$dur)",
         @CAST, PreviewCursor => 'Cast', CastTextEvent => 'Cast',
         UseCosts => "ActionPoint:1;SpellSlotsGroup:1:1:$lvl", VerbalIntent => 'Control', SpellStyleGroup => 'Class',
-        SpellFlags => 'IsSpell;HasVerbalComponent;HasSomaticComponent;IsConcentration', HitAnimationType => 'MagicalNonDamage', MemoryCost => 1);
+        SpellFlags => 'IsSpell;HasVerbalComponent;HasSomaticComponent;IsConcentration', HitAnimationType => 'MagicalNonDamage', (at(5) ? () : (MemoryCost => 1)));
     my $status = status_entry('HEARTSONG_CONTAGION', 'Emotional Contagion',
         'Its mood spills over: every ' . (at(5) ? 'ally' : 'creature') . ' within [1] catches it, again each turn.',
         $icon, 'mood', { stack => 'HEARTSONG_CONTAGION', params => "Distance($rad)",

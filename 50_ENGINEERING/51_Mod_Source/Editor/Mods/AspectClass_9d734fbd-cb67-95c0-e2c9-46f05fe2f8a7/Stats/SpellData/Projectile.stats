@@ -8,17 +8,6 @@
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
       </fields>
     </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="0898eafb-9a9d-4d37-a793-e823d0867431" />
-        <field name="Name" type="NameTableFieldDefinition" value="DEBUG_SeedOfDoubt" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="c2a79933-9cfc-447a-add6-f96d24d4b34f" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="DealDamage(1,Force,Magical);ApplyStatus(SEED_TECH,100,0);ApplyStatus(SELF,SEED_OF_DOUBT_LAST_CASTED,100,-1);" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1,Force)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(1,Force)" />
-        <field name="UseCosts" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
-      </fields>
-    </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="754d4e62-b642-4955-837b-a1a1a1c6c5ff" />
@@ -120,6 +109,17 @@
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6;" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="DealDamage(6d6,Force,Magical);ApplyStatus(SEED_TECH,100,0);ApplyStatus(SELF,SEED_OF_DOUBT_LAST_CASTED,100,-1)" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(6d6,Force)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="0898eafb-9a9d-4d37-a793-e823d0867431" />
+        <field name="Name" type="NameTableFieldDefinition" value="DEBUG_SeedOfDoubt" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c2a79933-9cfc-447a-add6-f96d24d4b34f" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="DealDamage(1,Force,Magical);ApplyStatus(SEED_TECH,100,0);ApplyStatus(SELF,SEED_OF_DOUBT_LAST_CASTED,100,-1);" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1,Force)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(1,Force)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -484,6 +484,86 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="a8298cb9-0dd8-8c69-03c7-31ce1a2ae56a" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_CrescentDart" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="07b32acb-5c75-2258-45d1-4e1ccfbf82f3" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(1d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hc5ecffb9g720eg2b12g96d7gda5c47fe694b" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7a290924g5150g99f6g2c1fge59e66a746ee" version="1" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(1d8,Radiant)" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(HAMSTRING,100,2);ApplyStatus(STARCHILD_AFTERGLOW,100,2)" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_MOON')" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="1" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="86d34985-e2e7-484f-a6b3-2efd6a68b47f" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_CrescentDart_2" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a8298cb9-0dd8-8c69-03c7-31ce1a2ae56a" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Comet_2" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Projectile_Arcana_Created_Spell_Comet_CrescentDart" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="2" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:2" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(2d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(2d8,Radiant)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="7eb656a3-371f-4af0-ab16-dc7230bcb6a0" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_CrescentDart_3" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a8298cb9-0dd8-8c69-03c7-31ce1a2ae56a" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Comet_3" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Projectile_Arcana_Created_Spell_Comet_CrescentDart" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(3d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(3d8,Radiant)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="ea3d2f4a-fe6c-42b9-9ada-8dd1d3c93628" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_CrescentDart_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a8298cb9-0dd8-8c69-03c7-31ce1a2ae56a" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Comet_4" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Projectile_Arcana_Created_Spell_Comet_CrescentDart" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(4d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(4d8,Radiant)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="3198e586-8564-4d08-bfd4-363bf9cb01a0" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_CrescentDart_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a8298cb9-0dd8-8c69-03c7-31ce1a2ae56a" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Comet_5" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Projectile_Arcana_Created_Spell_Comet_CrescentDart" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(5d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(5d8,Radiant)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="f20252df-7831-40cd-9656-cf100da0717c" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_CrescentDart_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a8298cb9-0dd8-8c69-03c7-31ce1a2ae56a" />
+        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Comet_6" />
+        <field name="RootSpellID" type="StringTableFieldDefinition" value="Projectile_Arcana_Created_Spell_Comet_CrescentDart" />
+        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(6d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(6d8,Radiant)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="dcd6b0ea-d563-7e51-c23a-144cfad789a0" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_Sunspark" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="07b32acb-5c75-2258-45d1-4e1ccfbf82f3" />
@@ -570,175 +650,57 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="a8298cb9-0dd8-8c69-03c7-31ce1a2ae56a" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_CrescentDart" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="07b32acb-5c75-2258-45d1-4e1ccfbf82f3" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(1d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hc5ecffb9g720eg2b12g96d7gda5c47fe694b" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7a290924g5150g99f6g2c1fge59e66a746ee" version="1" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(1d8,Radiant)" />
-        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(HAMSTRING,100,2);ApplyStatus(STARCHILD_AFTERGLOW,100,2)" />
-        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_MOON')" />
-        <field name="Level" type="IntegerTableFieldDefinition" value="1" />
-        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="86d34985-e2e7-484f-a6b3-2efd6a68b47f" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_CrescentDart_2" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="a8298cb9-0dd8-8c69-03c7-31ce1a2ae56a" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Comet_2" />
-        <field name="RootSpellID" type="StringTableFieldDefinition" value="Projectile_Arcana_Created_Spell_Comet_CrescentDart" />
-        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="2" />
-        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:2" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(2d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(2d8,Radiant)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="7eb656a3-371f-4af0-ab16-dc7230bcb6a0" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_CrescentDart_3" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="a8298cb9-0dd8-8c69-03c7-31ce1a2ae56a" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Comet_3" />
-        <field name="RootSpellID" type="StringTableFieldDefinition" value="Projectile_Arcana_Created_Spell_Comet_CrescentDart" />
-        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
-        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(3d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(3d8,Radiant)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="ea3d2f4a-fe6c-42b9-9ada-8dd1d3c93628" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_CrescentDart_4" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="a8298cb9-0dd8-8c69-03c7-31ce1a2ae56a" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Comet_4" />
-        <field name="RootSpellID" type="StringTableFieldDefinition" value="Projectile_Arcana_Created_Spell_Comet_CrescentDart" />
-        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
-        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(4d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(4d8,Radiant)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="3198e586-8564-4d08-bfd4-363bf9cb01a0" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_CrescentDart_5" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="a8298cb9-0dd8-8c69-03c7-31ce1a2ae56a" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Comet_5" />
-        <field name="RootSpellID" type="StringTableFieldDefinition" value="Projectile_Arcana_Created_Spell_Comet_CrescentDart" />
-        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
-        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(5d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(5d8,Radiant)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="f20252df-7831-40cd-9656-cf100da0717c" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_CrescentDart_6" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="a8298cb9-0dd8-8c69-03c7-31ce1a2ae56a" />
-        <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Comet_6" />
-        <field name="RootSpellID" type="StringTableFieldDefinition" value="Projectile_Arcana_Created_Spell_Comet_CrescentDart" />
-        <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
-        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(6d8,Radiant,Magical);ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(6d8,Radiant)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="875d6246-702a-8cfb-3a32-1f3a4424f7c4" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_FlareCore" />
-        <field name="Level" type="IntegerTableFieldDefinition" value="5" />
-        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Evocation" enumeration_type_name="SpellSchool" version="1" />
-        <field name="AreaRadius" type="IntegerTableFieldDefinition" value="1" />
-        <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="1" />
-        <field name="SpellRoll" type="StringTableFieldDefinition" value="not SavingThrow(Ability.Dexterity, SourceSpellDC())" />
-        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(3d6,Fire,Magical)" />
-        <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage(3d6/2,Fire,Magical)" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="Enemy() and not Dead()" />
-        <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_FlameStrike" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd2e08a96g53eaga6e1g8978ga22c711bf91a" version="1" />
-        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
-        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Damage" enumeration_type_name="VerbalIntent" version="1" />
-        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsHarmful;IsSpell" enumeration_type_name="SpellFlagList" version="1" />
-        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_External" enumeration_type_name="HitAnimationType" version="1" />
-        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
-        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="348f8acc-af5e-9869-b1e0-ad770dcbbe03" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_1" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(1d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
-        <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="3" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead()" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf59217dagd463gb064g9962gfd741dce0b3e" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
-        <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
-        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
-        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
-        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="1bfe6e59-3b70-b706-8898-4cf3bd37bf94" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_2" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="348f8acc-af5e-9869-b1e0-ad770dcbbe03" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(2d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="27089365-b087-bf46-9954-50df1399d975" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_3" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="1bfe6e59-3b70-b706-8898-4cf3bd37bf94" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(3d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="50453b83-69c1-1cfb-104c-c0f26fba0c0d" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_4" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="27089365-b087-bf46-9954-50df1399d975" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(4d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="267f4573-98d4-a5ca-654d-7aa5393f726b" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_5" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="50453b83-69c1-1cfb-104c-c0f26fba0c0d" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(5d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="056e71bb-27ce-3bcc-6004-7114c28e6f32" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_6" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="267f4573-98d4-a5ca-654d-7aa5393f726b" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(6d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="5b420678-917f-3ece-43b3-21870e365467" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Outpouring_Sunburn" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not ClassLevelHigherOrEqualThan(7,'Arcana',context.Source)):DealDamage(1d4,Fire,Magical);AOE:IF(Enemy() and not Dead() and ClassLevelHigherOrEqualThan(7,'Arcana',context.Source)):DealDamage(2d4,Fire,Magical)" />
+        <field name="UUID" type="IdTableFieldDefinition" value="5bef06fa-cf4b-0606-102a-2d0cbac64eb2" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Comet_SunsparkSplash" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(1d4,Radiant,Magical)" />
         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead()" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h17e2b908g3d46g740fg9aa2ge31fd0e75a5c" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
         <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
-        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9ea8b749gaf97g141eg05bdg0a511b564b68" version="1" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
+        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Radiant" enumeration_type_name="Damage Type" version="1" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="c7e61b36-25f6-c5dd-39ac-749789dddccb" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Comet_SunsparkSplash_2" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5bef06fa-cf4b-0606-102a-2d0cbac64eb2" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(2d4,Radiant,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="64a42f07-7cef-e1ec-3be2-28b90cb2a409" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Comet_SunsparkSplash_3" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5bef06fa-cf4b-0606-102a-2d0cbac64eb2" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(3d4,Radiant,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="b0c35d2a-4666-8e8e-d65b-103fa983b0d6" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Comet_SunsparkSplash_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5bef06fa-cf4b-0606-102a-2d0cbac64eb2" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(4d4,Radiant,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="bf71c3aa-36e2-e041-8f97-95f894c3bc06" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Comet_SunsparkSplash_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5bef06fa-cf4b-0606-102a-2d0cbac64eb2" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(5d4,Radiant,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="ee0f8f0e-7156-91fe-0274-1f00710454ae" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Comet_SunsparkSplash_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="5bef06fa-cf4b-0606-102a-2d0cbac64eb2" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(6d4,Radiant,Magical)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -845,57 +807,17 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="5bef06fa-cf4b-0606-102a-2d0cbac64eb2" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Comet_SunsparkSplash" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(1d4,Radiant,Magical)" />
+        <field name="UUID" type="IdTableFieldDefinition" value="5b420678-917f-3ece-43b3-21870e365467" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Outpouring_Sunburn" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not ClassLevelHigherOrEqualThan(7,'Arcana',context.Source)):DealDamage(1d4,Fire,Magical);AOE:IF(Enemy() and not Dead() and ClassLevelHigherOrEqualThan(7,'Arcana',context.Source)):DealDamage(2d4,Fire,Magical)" />
         <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead()" />
-        <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h17e2b908g3d46g740fg9aa2ge31fd0e75a5c" version="1" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9ea8b749gaf97g141eg05bdg0a511b564b68" version="1" />
+        <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
+        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
-        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Radiant" enumeration_type_name="Damage Type" version="1" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="c7e61b36-25f6-c5dd-39ac-749789dddccb" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Comet_SunsparkSplash_2" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="5bef06fa-cf4b-0606-102a-2d0cbac64eb2" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(2d4,Radiant,Magical)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="64a42f07-7cef-e1ec-3be2-28b90cb2a409" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Comet_SunsparkSplash_3" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="5bef06fa-cf4b-0606-102a-2d0cbac64eb2" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(3d4,Radiant,Magical)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="b0c35d2a-4666-8e8e-d65b-103fa983b0d6" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Comet_SunsparkSplash_4" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="5bef06fa-cf4b-0606-102a-2d0cbac64eb2" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(4d4,Radiant,Magical)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="bf71c3aa-36e2-e041-8f97-95f894c3bc06" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Comet_SunsparkSplash_5" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="5bef06fa-cf4b-0606-102a-2d0cbac64eb2" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(5d4,Radiant,Magical)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="ee0f8f0e-7156-91fe-0274-1f00710454ae" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Comet_SunsparkSplash_6" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="5bef06fa-cf4b-0606-102a-2d0cbac64eb2" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not HasStatus('STARCHILD_SUNSPARK_TECH')):DealDamage(6d4,Radiant,Magical)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -994,6 +916,84 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Rekindle_Spill_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="a7e00fbb-8189-a5fd-ca7e-eeae7db72ccd" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(6d4)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="875d6246-702a-8cfb-3a32-1f3a4424f7c4" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_FlareCore" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="5" />
+        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Evocation" enumeration_type_name="SpellSchool" version="1" />
+        <field name="AreaRadius" type="IntegerTableFieldDefinition" value="1" />
+        <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="1" />
+        <field name="SpellRoll" type="StringTableFieldDefinition" value="not SavingThrow(Ability.Dexterity, SourceSpellDC())" />
+        <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(3d6,Fire,Magical)" />
+        <field name="SpellFail" type="StringTableFieldDefinition" value="DealDamage(3d6/2,Fire,Magical)" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="Enemy() and not Dead()" />
+        <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_FlameStrike" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd2e08a96g53eaga6e1g8978ga22c711bf91a" version="1" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Damage" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsHarmful;IsSpell" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_External" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="348f8acc-af5e-9869-b1e0-ad770dcbbe03" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_1" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(1d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
+        <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="3" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead()" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf59217dagd463gb064g9962gfd741dce0b3e" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
+        <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
+        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="1bfe6e59-3b70-b706-8898-4cf3bd37bf94" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_2" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="348f8acc-af5e-9869-b1e0-ad770dcbbe03" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(2d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="27089365-b087-bf46-9954-50df1399d975" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_3" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="1bfe6e59-3b70-b706-8898-4cf3bd37bf94" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(3d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="50453b83-69c1-1cfb-104c-c0f26fba0c0d" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_4" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="27089365-b087-bf46-9954-50df1399d975" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(4d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="267f4573-98d4-a5ca-654d-7aa5393f726b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_5" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="50453b83-69c1-1cfb-104c-c0f26fba0c0d" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(5d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="056e71bb-27ce-3bcc-6004-7114c28e6f32" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_6" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="267f4573-98d4-a5ca-654d-7aa5393f726b" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(6d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
       </fields>
     </stat_object>
     <stat_object color="#FFDAA520" is_substat="false">

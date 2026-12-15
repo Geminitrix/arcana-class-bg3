@@ -60,3 +60,13 @@ check of the new ids (`RESONANCE`, `HARMONY`, `THE_GOLDEN_EWER`) before the buil
 - Nothing in the game changed.
 
 **Next:** `[fechado] ARC-0046` — stage 1.
+
+## Later — stage 1 (`[fechado] ARC-0046`)
+
+- Applied: Stats patch, Temperance progress texts, five level maps; backup in `94_Safety_Backups/ARC-0046_2026-12-15_stage1`.
+- The first apply wrote over four Toolkit edits of the Owner; found by a field-by-field diff against the backup, put back,
+  and the generator taught them (test-first). Details in `SPEC_ARC-0046` (“Stage 1 — what it found”).
+- `sort_stats.pl` learned *The Great Star*. Upcast regeneration not run (it would touch other subclasses).
+
+**Next:** `[fechado] ARC-0046` — stage 2. Do not play the Heartsong until stage 2: the progression still grants Deeper
+Feelings 5 and 9, which are gone.

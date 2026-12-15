@@ -2071,18 +2071,6 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="6698d80a-f367-c8ea-00ca-4ed5a5298eea" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_SingAHymn_Sun" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="f5a933fb-ed82-3aed-ab5f-6f49029b02d4" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="RemoveStatus(SELF,STARCHILD_HYMN_STARS);RemoveStatus(SELF,STARCHILD_HYMN_MOON);ApplyStatus(SELF,STARCHILD_HYMN_SUN,100,-1);RemoveStatus(SELF,STARCHILD_UNSUNG)" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Daylight" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h8eb9a154g24ebgb214ga9e2g580c7472a5cc" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2102e131gac1ag60d0g2b99g0e1eee8be117" version="1" />
-        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_HYMN_SUN,100,-1)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="13201646-ade1-48b5-f534-b88f7b5a1140" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_SingAHymn_Moon" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="f5a933fb-ed82-3aed-ab5f-6f49029b02d4" />
@@ -2091,6 +2079,18 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h08f0a1f1g61c0gfbc9gbaffg9c4bdec48511" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd54b5d1dgfcebgde13ged6eg2dbaa7f575f2" version="1" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_HYMN_MOON,100,-1)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="6698d80a-f367-c8ea-00ca-4ed5a5298eea" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_SingAHymn_Sun" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="f5a933fb-ed82-3aed-ab5f-6f49029b02d4" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="RemoveStatus(SELF,STARCHILD_HYMN_STARS);RemoveStatus(SELF,STARCHILD_HYMN_MOON);ApplyStatus(SELF,STARCHILD_HYMN_SUN,100,-1);RemoveStatus(SELF,STARCHILD_UNSUNG)" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Daylight" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h8eb9a154g24ebgb214ga9e2g580c7472a5cc" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h2102e131gac1ag60d0g2b99g0e1eee8be117" version="1" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_HYMN_SUN,100,-1)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -2637,19 +2637,6 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="e8f2f9bb-e6f7-f51a-c423-6218d6cf464b" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Dawnbringer_Sunrise" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="a48ae620-e18a-f578-fa23-1f7536373a17" />
-        <field name="Level" type="IntegerTableFieldDefinition" value="6" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(SELF,STARCHILD_DAWNBRINGER,100,3);ApplyStatus(SELF,STARCHILD_DAWNBRINGER_SUNRISE,100,3)" />
-        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_SUN')" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hb21d001ag19f0gd9edge57cg0e24391f18b0" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h542c62f2g20f2gac0ag81f0g2ef6111d20ec" version="1" />
-        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="6e21bb51-68cd-2588-fc68-ec888a6d8c30" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Dawnbringer_Moonset" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="a48ae620-e18a-f578-fa23-1f7536373a17" />
@@ -2659,6 +2646,19 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="ha3d28d15gb72fg216fgc621g0f3fbbb9582c" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hec88102cg1f0dgc9a3g4081g0a69c5602231" version="1" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_DAWNBRINGER,100,4)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="e8f2f9bb-e6f7-f51a-c423-6218d6cf464b" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Dawnbringer_Sunrise" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="a48ae620-e18a-f578-fa23-1f7536373a17" />
+        <field name="Level" type="IntegerTableFieldDefinition" value="6" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="ApplyStatus(SELF,STARCHILD_DAWNBRINGER,100,3);ApplyStatus(SELF,STARCHILD_DAWNBRINGER_SUNRISE,100,3)" />
+        <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_SUN')" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hb21d001ag19f0gd9edge57cg0e24391f18b0" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h542c62f2g20f2gac0ag81f0g2ef6111d20ec" version="1" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
       </fields>
     </stat_object>

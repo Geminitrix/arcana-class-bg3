@@ -605,9 +605,12 @@ like($og5, qr/DB_ARCANA_Heartsong_RiderBand\(3, "HEARTSONG_RIDER_TECH_1"\);\r?\n
 like($og5, qr/DB_ARCANA_Heartsong_RiderBand\(8, "HEARTSONG_RIDER_TECH_8"\);/, 'R83: and at 8');
 for my $l (4, 8) { like(block($p5, "Arcana_Passive_DeeperFeelings_$l"), qr/^data "Properties" "Highlighted"$/m, "R83: Deeper Feelings announced at $l") }
 is($lt5{ Alchemy::key('Arcana_Passive_DeeperFeelings_4', 'DESC') }, 'Your moods and feelings grow stronger.', 'N12');
-none('the replaced entries leave the game', grep { $p5 !~ /^\@remove \Q$_\E$/m }
-    qw(HEARTSONG_OVERLOADED_MIND_5 HEARTSONG_OVERLOADED_MIND_9 HEARTSONG_RIDER_TECH_5 HEARTSONG_RIDER_TECH_9
-       Arcana_Passive_DeeperFeelings_5 Arcana_Passive_DeeperFeelings_9 Target_Arcana_Created_Spell_CompassionTrust));
+{ my @old = qw(HEARTSONG_OVERLOADED_MIND_5 HEARTSONG_OVERLOADED_MIND_9 HEARTSONG_RIDER_TECH_5 HEARTSONG_RIDER_TECH_9
+       Arcana_Passive_DeeperFeelings_5 Arcana_Passive_DeeperFeelings_9 Target_Arcana_Created_Spell_CompassionTrust);
+  # on a list, not the game: once stage 1 is applied the game no longer has them to remove
+  my %have = map { $_ => 'Old' } @old;
+  my %got = map { $_->[1] => 1 } do { local $Alchemy::STAGE = 5; Alchemy::removals(\%have, {}) };
+  none('the replaced entries leave the game', grep { !$got{$_} } @old); }
 { local $Alchemy::STAGE = 4; like(Alchemy::dice_levelmaps(), qr/id="Level5" type="LSString" value="1d6"/, 'stage 4 still writes the game of today (5 and 9)') }
 
 # -- 2 · Emotional Contagion's text (R35, N14)
@@ -677,5 +680,17 @@ unlike($og5, qr/HEARTSONG_REFUND_TECH|DB_ARCANA_Heartsong_Reaction/, 'R76: the O
 unlike($og5, qr/carries over between (?:fights|combats)/, 'R53: the header no longer says the meter carries over');
 unlike($ea5 . $og5, qr/[^\x00-\x7F]/, 'ASCII');
 { local $Alchemy::STAGE = 4; like(Alchemy::overload_goal(), qr/HEARTSONG_REFUND_TECH/, 'stage 4 keeps the refund where it is today') }
+
+# -- the game's own edits the generator did not know (stage 1 apply, 2026-12-15): stage 5 writes them as the game has them
+{ my ($anim) = map { $Alchemy::CAST[$_ + 1] } grep { $Alchemy::CAST[$_] eq 'SpellAnimation' } 0 .. $#Alchemy::CAST;
+  like(block($p5, 'Target_Arcana_Drawn_Gen_WeaveSurge'), qr/^data "SpellAnimation" "\Q$anim\E"$/m, 'the Weave Surge container keeps its cast animation (Toolkit edit)'); }
+unlike(join("\n", map { block($p5, $_) } 'Target_Arcana_Drawn_Gen_WeaveSurge', 'Target_Arcana_Drawn_Spell_EmotionalContagion',
+    map { "Target_Arcana_Created_Spell_WeaveSurge_$_" } qw(Joy Trust Fear Surprise Sadness Disgust Anger Anticipation)),
+    qr/MemoryCost/, 'no MemoryCost on the Weave Surge emotions, the container or Contagion (the game has none)');
+unlike(block($p5, 'Target_Arcana_Created_Spell_EmotionalOverload'), qr/ARCANA_IS_SPELL/,
+    'Emotional Overload carries no ARCANA_IS_SPELL: a Heartsong spell never detonates the Seed (Owner, 2026-12-10)');
+
+unlike(block($p5, 'FEELING_AWE'), qr/StackType/, 'Awe has no StackType: the Owner took Additive off it in the Toolkit (1c6a4522)');
+like(block($p5, 'FEELING_LOVE'), qr/^data "StackType" "Additive"$/m, 'the other feelings stay Additive (R47)');
 
 done_testing();

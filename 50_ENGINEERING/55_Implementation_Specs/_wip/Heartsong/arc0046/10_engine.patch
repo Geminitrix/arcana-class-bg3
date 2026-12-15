@@ -245,19 +245,6 @@
 @loca HW_INTERRUPT_ARCANA_ANTICIPATIONGUARD_NAME On Guard
 @loca HW_INTERRUPT_ARCANA_ANTICIPATIONGUARD_DESC When an enemy enters your reach, attack it first.
 
-@file Passive
-@remove Arcana_Passive_DeeperFeelings_5
-@remove Arcana_Passive_DeeperFeelings_9
-
-@file Spell_Target
-@remove Target_Arcana_Created_Spell_CompassionTrust
-
-@file Status_BOOST
-@remove HEARTSONG_OVERLOADED_MIND_5
-@remove HEARTSONG_OVERLOADED_MIND_9
-@remove HEARTSONG_RIDER_TECH_5
-@remove HEARTSONG_RIDER_TECH_9
-
 @file Spell_Target
 @section Target_ARCANA SPELLS
 
@@ -296,7 +283,6 @@ data "VerbalIntent" "Buff"
 data "SpellStyleGroup" "Class"
 data "SpellFlags" "IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension"
 data "HitAnimationType" "MagicalNonDamage"
-data "MemoryCost" "1"
 data "SpellContainerID" "Target_Arcana_Drawn_Gen_WeaveSurge"
 data "ContainerSpells" ""
 
@@ -335,7 +321,6 @@ data "VerbalIntent" "Buff"
 data "SpellStyleGroup" "Class"
 data "SpellFlags" "IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension"
 data "HitAnimationType" "MagicalNonDamage"
-data "MemoryCost" "1"
 data "SpellContainerID" "Target_Arcana_Drawn_Gen_WeaveSurge"
 data "ContainerSpells" ""
 
@@ -374,7 +359,6 @@ data "VerbalIntent" "Control"
 data "SpellStyleGroup" "Class"
 data "SpellFlags" "IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension;IsHarmful"
 data "HitAnimationType" "None"
-data "MemoryCost" "1"
 data "SpellContainerID" "Target_Arcana_Drawn_Gen_WeaveSurge"
 data "ContainerSpells" ""
 
@@ -413,7 +397,6 @@ data "VerbalIntent" "Control"
 data "SpellStyleGroup" "Class"
 data "SpellFlags" "IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension;IsHarmful"
 data "HitAnimationType" "None"
-data "MemoryCost" "1"
 data "SpellContainerID" "Target_Arcana_Drawn_Gen_WeaveSurge"
 data "ContainerSpells" ""
 data "RequirementConditions" "ClassLevelHigherOrEqualThan(3,'Arcana')"
@@ -454,7 +437,6 @@ data "VerbalIntent" "Control"
 data "SpellStyleGroup" "Class"
 data "SpellFlags" "IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension;IsHarmful"
 data "HitAnimationType" "None"
-data "MemoryCost" "1"
 data "SpellContainerID" "Target_Arcana_Drawn_Gen_WeaveSurge"
 data "ContainerSpells" ""
 data "RequirementConditions" "ClassLevelHigherOrEqualThan(3,'Arcana')"
@@ -494,7 +476,6 @@ data "VerbalIntent" "Control"
 data "SpellStyleGroup" "Class"
 data "SpellFlags" "IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension;IsHarmful"
 data "HitAnimationType" "None"
-data "MemoryCost" "1"
 data "SpellContainerID" "Target_Arcana_Drawn_Gen_WeaveSurge"
 data "ContainerSpells" ""
 data "RequirementConditions" "ClassLevelHigherOrEqualThan(5,'Arcana')"
@@ -534,7 +515,6 @@ data "VerbalIntent" "Control"
 data "SpellStyleGroup" "Class"
 data "SpellFlags" "IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension;IsHarmful"
 data "HitAnimationType" "None"
-data "MemoryCost" "1"
 data "SpellContainerID" "Target_Arcana_Drawn_Gen_WeaveSurge"
 data "ContainerSpells" ""
 data "RequirementConditions" "ClassLevelHigherOrEqualThan(5,'Arcana')"
@@ -575,7 +555,6 @@ data "VerbalIntent" "Buff"
 data "SpellStyleGroup" "Class"
 data "SpellFlags" "IsSpell;HasVerbalComponent;HasSomaticComponent;HasHighGroundRangeExtension"
 data "HitAnimationType" "MagicalNonDamage"
-data "MemoryCost" "1"
 data "SpellContainerID" "Target_Arcana_Drawn_Gen_WeaveSurge"
 data "ContainerSpells" ""
 data "RequirementConditions" "ClassLevelHigherOrEqualThan(2,'Arcana')"
@@ -597,7 +576,7 @@ data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:1"
 data "VerbalIntent" "Control"
 data "SpellStyleGroup" "Class"
 data "SpellFlags" "IsSpell;HasVerbalComponent;HasSomaticComponent;IsLinkedSpellContainer"
-data "MemoryCost" "1"
+data "SpellAnimation" "554a18f7-952e-494a-b301-7702a85d4bc9,,;,,;0149cfd3-d80f-4ce8-8cf7-234e0864ba46,,;1c58959b-8cb1-491d-89b7-2a7d0a593215,,;22dfbbf4-f417-4c84-b39e-2039315961e6,,;,,;5bfbe9f9-4fc3-4f26-b112-43d404db6a89,,;,,;,,"
 
 new entry "Target_Arcana_Created_Spell_EmotionalOverload"
 type "SpellData"
@@ -609,7 +588,7 @@ data "AmountOfTargets" "1"
 data "SpellRoll" "not SavingThrow(Ability.Wisdom, SourceSpellDC())"
 data "SpellSuccess" "IF(HasStatus('FEELING_AGGRESSIVENESS')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_AGGRESSIVENESS')):RemoveStatus(FEELING_AGGRESSIVENESS);IF(HasStatus('FEELING_ANXIETY')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_ANXIETY')):RemoveStatus(FEELING_ANXIETY);IF(HasStatus('FEELING_AWE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_AWE')):RemoveStatus(FEELING_AWE);IF(HasStatus('FEELING_CONTEMPT')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_CONTEMPT')):RemoveStatus(FEELING_CONTEMPT);IF(HasStatus('FEELING_CURIOSITY')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_CURIOSITY')):RemoveStatus(FEELING_CURIOSITY);IF(HasStatus('FEELING_CYNICISM')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_CYNICISM')):RemoveStatus(FEELING_CYNICISM);IF(HasStatus('FEELING_DELIGHT')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_DELIGHT')):RemoveStatus(FEELING_DELIGHT);IF(HasStatus('FEELING_DESPAIR')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_DESPAIR')):RemoveStatus(FEELING_DESPAIR);IF(HasStatus('FEELING_DISAPPROVAL')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_DISAPPROVAL')):RemoveStatus(FEELING_DISAPPROVAL);IF(HasStatus('FEELING_DOMINANCE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_DOMINANCE')):RemoveStatus(FEELING_DOMINANCE);IF(HasStatus('FEELING_ENVY')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_ENVY')):RemoveStatus(FEELING_ENVY);IF(HasStatus('FEELING_GUILT')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_GUILT')):RemoveStatus(FEELING_GUILT);IF(HasStatus('FEELING_HOPE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_HOPE')):RemoveStatus(FEELING_HOPE);IF(HasStatus('FEELING_LOVE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_LOVE')):RemoveStatus(FEELING_LOVE);IF(HasStatus('FEELING_MORBIDNESS')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_MORBIDNESS')):RemoveStatus(FEELING_MORBIDNESS);IF(HasStatus('FEELING_OPTIMISM')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_OPTIMISM')):RemoveStatus(FEELING_OPTIMISM);IF(HasStatus('FEELING_OUTRAGE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_OUTRAGE')):RemoveStatus(FEELING_OUTRAGE);IF(HasStatus('FEELING_PESSIMISM')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_PESSIMISM')):RemoveStatus(FEELING_PESSIMISM);IF(HasStatus('FEELING_PRIDE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_PRIDE')):RemoveStatus(FEELING_PRIDE);IF(HasStatus('FEELING_REMORSE')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_REMORSE')):RemoveStatus(FEELING_REMORSE);IF(HasStatus('FEELING_SENTIMENTALITY')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_SENTIMENTALITY')):RemoveStatus(FEELING_SENTIMENTALITY);IF(HasStatus('FEELING_SHAME')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_SHAME')):RemoveStatus(FEELING_SHAME);IF(HasStatus('FEELING_SUBMISSION')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_SUBMISSION')):RemoveStatus(FEELING_SUBMISSION);IF(HasStatus('FEELING_UNBELIEF')):DealDamage(1d6,Psychic,Magical);IF(HasStatus('FEELING_UNBELIEF')):RemoveStatus(FEELING_UNBELIEF);IF(not HasStatus('ASPECT_AWAKENED_TEMPERANCE_III', context.Source)):ApplyStatus(IRRESISTIBLE_DANCE,100,1);IF(HasStatus('ASPECT_AWAKENED_TEMPERANCE_III', context.Source)):ApplyStatus(IRRESISTIBLE_DANCE,100,2);ApplyStatus(HEARTSONG_FATIGUE_TECH,100,0);ApplyStatus(SELF,HEARTSONG_OVERLOAD_SPENT_TECH,100,0)"
 data "SpellFail" "IF(HasStatus('FEELING_AGGRESSIVENESS')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_AGGRESSIVENESS')):RemoveStatus(FEELING_AGGRESSIVENESS);IF(HasStatus('FEELING_ANXIETY')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_ANXIETY')):RemoveStatus(FEELING_ANXIETY);IF(HasStatus('FEELING_AWE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_AWE')):RemoveStatus(FEELING_AWE);IF(HasStatus('FEELING_CONTEMPT')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_CONTEMPT')):RemoveStatus(FEELING_CONTEMPT);IF(HasStatus('FEELING_CURIOSITY')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_CURIOSITY')):RemoveStatus(FEELING_CURIOSITY);IF(HasStatus('FEELING_CYNICISM')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_CYNICISM')):RemoveStatus(FEELING_CYNICISM);IF(HasStatus('FEELING_DELIGHT')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_DELIGHT')):RemoveStatus(FEELING_DELIGHT);IF(HasStatus('FEELING_DESPAIR')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_DESPAIR')):RemoveStatus(FEELING_DESPAIR);IF(HasStatus('FEELING_DISAPPROVAL')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_DISAPPROVAL')):RemoveStatus(FEELING_DISAPPROVAL);IF(HasStatus('FEELING_DOMINANCE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_DOMINANCE')):RemoveStatus(FEELING_DOMINANCE);IF(HasStatus('FEELING_ENVY')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_ENVY')):RemoveStatus(FEELING_ENVY);IF(HasStatus('FEELING_GUILT')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_GUILT')):RemoveStatus(FEELING_GUILT);IF(HasStatus('FEELING_HOPE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_HOPE')):RemoveStatus(FEELING_HOPE);IF(HasStatus('FEELING_LOVE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_LOVE')):RemoveStatus(FEELING_LOVE);IF(HasStatus('FEELING_MORBIDNESS')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_MORBIDNESS')):RemoveStatus(FEELING_MORBIDNESS);IF(HasStatus('FEELING_OPTIMISM')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_OPTIMISM')):RemoveStatus(FEELING_OPTIMISM);IF(HasStatus('FEELING_OUTRAGE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_OUTRAGE')):RemoveStatus(FEELING_OUTRAGE);IF(HasStatus('FEELING_PESSIMISM')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_PESSIMISM')):RemoveStatus(FEELING_PESSIMISM);IF(HasStatus('FEELING_PRIDE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_PRIDE')):RemoveStatus(FEELING_PRIDE);IF(HasStatus('FEELING_REMORSE')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_REMORSE')):RemoveStatus(FEELING_REMORSE);IF(HasStatus('FEELING_SENTIMENTALITY')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_SENTIMENTALITY')):RemoveStatus(FEELING_SENTIMENTALITY);IF(HasStatus('FEELING_SHAME')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_SHAME')):RemoveStatus(FEELING_SHAME);IF(HasStatus('FEELING_SUBMISSION')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_SUBMISSION')):RemoveStatus(FEELING_SUBMISSION);IF(HasStatus('FEELING_UNBELIEF')):DealDamage((1d6)/2,Psychic,Magical);IF(HasStatus('FEELING_UNBELIEF')):RemoveStatus(FEELING_UNBELIEF);ApplyStatus(HEARTSONG_FATIGUE_TECH,100,0);ApplyStatus(SELF,HEARTSONG_OVERLOAD_SPENT_TECH,100,0)"
-data "TargetConditions" "Character() and not Dead() and not Ally() and not Self() and not Tagged('CONSTRUCT') and not HasPassive('ARCANA_IS_SPELL', context.Source)"
+data "TargetConditions" "Character() and not Dead() and not Ally() and not Self() and not Tagged('CONSTRUCT')"
 data "RequirementConditions" "HasStatus('HEARTSONG_OVERLOAD_FULL')"
 data "Icon" "Spell_IntellectDevourer_SynapticDischarge"
 data "DisplayName" "{{HW_TARGET_ARCANA_CREATED_EMOTIONALOVERLOAD_NAME}}"
@@ -733,7 +712,6 @@ data "VerbalIntent" "Control"
 data "SpellStyleGroup" "Class"
 data "SpellFlags" "IsSpell;HasVerbalComponent;HasSomaticComponent;IsConcentration"
 data "HitAnimationType" "MagicalNonDamage"
-data "MemoryCost" "1"
 
 new entry "Target_Arcana_Inner_Spell_CompassionTrust"
 type "SpellData"
@@ -1834,7 +1812,6 @@ data "DisplayName" "{{HW_FEELING_AWE_NAME}}"
 data "Description" "{{HW_FEELING_AWE_DESC}}"
 data "Icon" "Spell_Illusion_HypnoticPattern"
 data "StackId" "FEELING_AWE"
-data "StackType" "Additive"
 data "OnApplyFunctors" "RemoveStatus(MOOD_APPREHENSIVE);RemoveStatus(MOOD_DISTRACTED);BreakConcentration()"
 
 @file Passive

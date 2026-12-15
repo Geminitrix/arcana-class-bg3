@@ -2,7 +2,7 @@
 id: 22.05/Resonant
 owner: Balance Designer
 source: 21.04/Resonant/DECISIONS.md (R1–R48) and R49–R68 (ARC-0014), 25 (*_Resonant_*), 2026-10-11_ARC-0002_Resonant_Balance.md
-reviewed: 2026-10-16 ARC-0014 — directions of R49–R68 added (design, build pending); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — goals 3 / 5 / 8 (R79); growth at 4 and 8 (R83) moves each step one level earlier, same sizes; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change)
+reviewed: 2026-10-16 ARC-0014 — directions of R49–R68 added (design, build pending); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — goals 3 / 5 / 8 (R79); growth at 4 and 8 (R83) moves each step one level earlier, same sizes; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change)
 ---
 
 # 22.05 · Balance — The Resonant (current verdict)

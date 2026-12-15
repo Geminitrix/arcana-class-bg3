@@ -2,7 +2,7 @@
 id: 31.02/Heartsong
 owner: Lore Writer
 source: 21.04/Heartsong/DESIGN.md §2, §12 · DECISIONS.md R1–R3, R20–R21 · 31.01_Lore_Bible.md
-reviewed: 2026-10-16 ARC-0014 — R49–R68: the Overload as compassion fatigue (Mental Fatigue), the dance (Seraphine), excess once per fight; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — Tier III *The Golden Ewer* (R80); 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change)
+reviewed: 2026-10-16 ARC-0014 — R49–R68: the Overload as compassion fatigue (Mental Fatigue), the dance (Seraphine), excess once per fight; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — Tier III *The Golden Ewer* (R80); 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change)
 ---
 
 # 31.02 · Theme — The Heartsong (XIV · Temperance · Aspect of Empathy)

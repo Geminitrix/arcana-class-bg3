@@ -98,3 +98,8 @@ The standards pass changes where things arrive and how they show, not what they 
   green; stages 0 and 4 byte-identical to before), `gen_awakening_progress.pl` Temperance on the §7.1 model (48 green),
   `64_progression_arc0046.pl` + test (29 green on a scratch copy), outputs in `55/_wip/Heartsong/arc0046/` (128 entries,
   7 removals, dry runs clean). Next: `[fechado] ARC-0046` for stage 1 (Stats, level maps, loca).
+- 2026-12-15 — Stage 1 applied under `[fechado] ARC-0046`: Stats (Passive +5, Status_BOOST +3, 7 removals, 24 strings),
+  Temperance's progress texts, the five level maps (4 and 8). Four Toolkit edits of the Owner (`1c6a4522`) the generator
+  did not know were put back and the generator now writes them (Weave Surge container animation, no MemoryCost, no
+  ARCANA_IS_SPELL on Emotional Overload, no StackType on Awe; 399 green). Checks OK. Open: Awe against R47 (Owner).
+  Next: `[fechado] ARC-0046` for stage 2 (lists and progression).

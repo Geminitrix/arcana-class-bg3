@@ -3,7 +3,7 @@ id: 23.02/Heartsong/SPL_WeaveSurge
 owner: Spell Designer
 game_id: (new container — id per 33.03 at the build)
 design: 21.04/Heartsong/DESIGN.md §7.1
-reviewed: 2026-10-16 ARC-0014 — created (R54, R55); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-15 ARC-0046 — R70–R83 checked, no change; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change)
+reviewed: 2026-10-16 ARC-0014 — created (R54, R55); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-15 ARC-0046 — R70–R83 checked, no change; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change)
 ---
 
 # Weave Surge — container (the eight emotions)
