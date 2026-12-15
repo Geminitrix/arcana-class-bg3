@@ -248,7 +248,7 @@ keep the old strings until the localization round (ARC-0013).
   over them, the second put them back: the Weave Surge container's `SpellAnimation`, no `MemoryCost` on the eight
   emotions, the container and Emotional Contagion, no `ARCANA_IS_SPELL` on Emotional Overload (the Owner's 2026-12-10
   ruling: only the Veilwalker detonates the Seed) and no `StackType` on Feeling: Awe. The generator now writes all four
-  at stage 5 (tests first; stages 0 and 4 unchanged). Awe against R47 (*feelings stack additively*) is open for the Owner.
+  at stage 5 (tests first; stages 0 and 4 unchanged). Awe not stacking became R85 (Owner, 2026-12-15).
 - `20_upcast_targets.patch`: every value was already in the game, nothing applied. `gen_upcast_variants --apply` was not
   run: it would also add variants for other subclasses (Which One 4–6, Mirrored Self/Spell 5) and drop the Card Families
   row of the old Compassion helper; that row goes with stage 3 (goals), the other variants to their own subclass.

@@ -495,3 +495,4 @@ edition with the deck on.
   and its §7.1 texts, Contagion at 10, the refund after the goal split, Compassion after the rename).
 - 2026-12-15 — stage 0 (generator outputs in `55/_wip`): no test changes.
 - 2026-12-15 — stage 1 applied (Stats, level maps): no test changes.
+- 2026-12-15 — R85 (Awe does not stack): no test reads feeling stacking; no change.

@@ -510,7 +510,7 @@ sub build_statuses {
             tag_terms("$x and $y, braided together. $F->{text}"),
             $F->{icon}, $F->{kind}, { %$F, stack => 'FEELING_' . uc $F->{name},
             # R47: braided again, it adds its turns (vanilla RAGE_FRENZY_BURNOUT); from stage 5 not Awe, as the game has it
-            # (the Owner took it off in the Toolkit, 1c6a4522)
+            # (the Owner took it off in the Toolkit, 1c6a4522; R85)
             extra => { %{ $F->{extra} || {} }, ((at(5) && $F->{name} eq 'Awe') ? () : (StackType => 'Additive')) },
             onapply => join(';', grep { defined } $consume, $F->{onapply}) });
     }

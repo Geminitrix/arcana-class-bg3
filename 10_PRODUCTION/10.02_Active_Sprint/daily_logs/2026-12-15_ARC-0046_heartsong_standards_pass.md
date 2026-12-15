@@ -70,3 +70,5 @@ check of the new ids (`RESONANCE`, `HARMONY`, `THE_GOLDEN_EWER`) before the buil
 
 **Next:** `[fechado] ARC-0046` — stage 2. Do not play the Heartsong until stage 2: the progression still grants Deeper
 Feelings 5 and 9, which are gone.
+
+- R85 (Owner): Awe does not stack; recorded in DECISIONS, DESIGN, STA_Feelings. No game change.

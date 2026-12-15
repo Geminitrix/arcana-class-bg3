@@ -210,7 +210,7 @@ causes no reaction and refunds nothing.
   old, so at most one mood comes out of it.
 - Moods share `StackId MOOD`: **one mood** at a time, so each Surge causes at most one reaction.
 - Every feeling has **its own** StackId: different feelings coexist on one creature, and a feeling braided again adds
-  its turns (`StackType Additive`, R47).
+  its turns (`StackType Additive`, R47) — except *Awe*, which does not stack (R85).
 
 ### 4.6 Targets and saves
 
@@ -442,7 +442,7 @@ plain peak, R57). Once per round.
 cast **every linked creature feels Joy** (a peak — no reaction, refund, Overload or Awakening); when it fades it leaves
 *Serene* on the party. A **helpful feeling** braided in one linked creature is braided in **all** of them (R46, R57): one
 reaction braids Love or Hope into the whole party. It counts once for the refund, the Overload and the Awakening
-(R19). A Catharsis on a linked ally heals every linked ally (R44). Feelings stack additively (R47).
+(R19). A Catharsis on a linked ally heals every linked ally (R44). Feelings stack additively (R47), except Awe (R85).
 
 ### 7.7 Read the Room — removed (R37)
 

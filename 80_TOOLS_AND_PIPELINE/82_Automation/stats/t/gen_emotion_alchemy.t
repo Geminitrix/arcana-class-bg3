@@ -690,7 +690,7 @@ unlike(join("\n", map { block($p5, $_) } 'Target_Arcana_Drawn_Gen_WeaveSurge', '
 unlike(block($p5, 'Target_Arcana_Created_Spell_EmotionalOverload'), qr/ARCANA_IS_SPELL/,
     'Emotional Overload carries no ARCANA_IS_SPELL: a Heartsong spell never detonates the Seed (Owner, 2026-12-10)');
 
-unlike(block($p5, 'FEELING_AWE'), qr/StackType/, 'Awe has no StackType: the Owner took Additive off it in the Toolkit (1c6a4522)');
+unlike(block($p5, 'FEELING_AWE'), qr/StackType/, 'R85: Awe has no StackType (the Owner took Additive off it in the Toolkit, 1c6a4522)');
 like(block($p5, 'FEELING_LOVE'), qr/^data "StackType" "Additive"$/m, 'the other feelings stay Additive (R47)');
 
 done_testing();

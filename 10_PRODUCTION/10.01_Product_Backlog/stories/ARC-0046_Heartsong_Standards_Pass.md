@@ -103,3 +103,5 @@ The standards pass changes where things arrive and how they show, not what they 
   did not know were put back and the generator now writes them (Weave Surge container animation, no MemoryCost, no
   ARCANA_IS_SPELL on Emotional Overload, no StackType on Awe; 399 green). Checks OK. Open: Awe against R47 (Owner).
   Next: `[fechado] ARC-0046` for stage 2 (lists and progression).
+- 2026-12-15 — R85: the Owner keeps Feeling: Awe without stacking (amends R47 for Awe); DESIGN, STA_Feelings, SPEC and the
+  generator say so. The game already had it. Next: `[fechado] ARC-0046` for stage 2.
