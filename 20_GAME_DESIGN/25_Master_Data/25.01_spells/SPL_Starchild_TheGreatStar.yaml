@@ -8,5 +8,5 @@ balance_report: "22.05/Starchild.md"
 game_ids: [Shout_Arcana_Created_Spell_Aspect_TheGreatStar]
 values:
   name:        { value: "The Great Star", note: "SC16, SC32; the Aspect card, created at Tier I (ASPECT_AWAKENED_STAR), 0 Threads, Action, once per combat; Stars only, no children" }
-  duration:    { value: 2, unit: turns, note: "STARCHILD_GREAT_STAR on her (TickType EndTurn): on the cast and at her next turn start, ARCANA_Starchild_TheGreatStar answers the marked ally with the fewest hit points (SC41); counts for the Awakening" }
+  duration:    { value: 2, unit: turns, note: "STARCHILD_GREAT_STAR on her (TickType StartTurn, the Owner's Toolkit edit): on the cast and at her next turn start, ARCANA_Starchild_TheGreatStar answers the marked ally with the fewest hit points (SC41); counts for the Awakening" }
   answer_heal: { value: "Lodestar Balm at her highest slot level, no slot spent", unit: healing, by_level: { 3: "2d10 (+2d8 Dawn / +2d4 Dusk) + mod", 5: "3d10 ...", 7: "4d10 ...", 9: "5d10 ...", 11: "6d10 ..." }, note: "Target_Arcana_Inner_Spell_TheGreatStar_Answer; the Dawn rule (§18), Daystar 6d4, Light in the Dark" }

@@ -2,18 +2,30 @@
 id: 22.05/Starchild
 owner: Balance Designer
 source: 21.04/Starchild/DECISIONS.md (SC0–SC44), DESIGN.md §12, REFINE_Starchild.md, 25 (*_Starchild_*)
-reviewed: 2026-10-16 ARC-0023 — created (propagation, 00.08); directions only, values in the balance pass; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-09 ARC-0025 — standards pass SC37–SC44: section added; 2026-12-09 ARC-0025 — SC45 (Design and Narrative gates passed) checked, no change; 2026-12-09 ARC-0025 — SC46 (old entries deleted, stats order) checked, no change; 2026-12-09 ARC-0025 — SC47 (build ids) checked, no change
+reviewed: 2026-10-16 ARC-0023 — created (propagation, 00.08); directions only, values in the balance pass; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-09 ARC-0025 — standards pass SC37–SC44: section added; 2026-12-09 ARC-0025 — SC45 (Design and Narrative gates passed) checked, no change; 2026-12-09 ARC-0025 — SC46 (old entries deleted, stats order) checked, no change; 2026-12-09 ARC-0025 — SC47 (build ids) checked, no change; 2026-12-15 ARC-0025 — DoD: current verdict and the playtest changes (SC51–SC53)
 ---
 
-# 22.05 · Balance — The Starchild (current verdict)
+# 22.05 · Balance — The Starchild
 
-No balance arithmetic has been recorded for the Starchild: the 3.1 kit in the game (`05.02`, numbers re-checked
-2026-10-02) shipped without a balance report. ARC-0023 (SC0–SC32, 2026-10-16) replaces almost the whole kit; this file
-holds the **direction** of each change and what would prove it wrong. Values: `25` (`*_Starchild_*`); new sizes are
-‹placeholders› in the `pending_build` blocks until the balance pass (ADR-0005). Currency and parameters:
+**Current verdict (2026-12-15, ARC-0025 DoD):** the rework is built and the Owner played `QA_ARC-0025` whole (87 pass,
+2 skipped, 0 failed). The arithmetic of SC33–SC44 below stands; the playtests changed the sizes in the table that
+follows (Owner, SC51–SC53; values in `25`). Nothing in play read as above band; V5 and V6 stay to watch in long
+campaigns. The 3.1 sections below are history (the kit has left the game). Currency and parameters:
 `22.06/Arcana_Power_Budget.md`.
 
-## Today's game (3.1 kit) — verdict until the build replaces it
+## Playtest changes — SC51–SC53 (QA_ARC-0025, 2026-12-14 / 15)
+
+| Change | Direction | Arithmetic (level and slot of first use, modifier +4 to 7, +5 from 8) | Verdict |
+|---|---|---|---|
+| Halo +2 AC always on (Starshield +3; was +3 / +4 only while marked) | **Down** in size, **up** in uptime | A slot-2 bonus action: +2 AC for 3 turns on any ally ≈ Shield of Faith without Concentration | ✅ in the slot-2 band |
+| Corona: Burning on an enemy that ends its turn within 3 m | **Up** (area, no hit needed) | Burning 1d4 a turn on each enemy that stays near the ally | ✅ a zone of denial; small dice |
+| Guiding Light 2 per hit to any ally (Polaris 4; was 1d6 + mod, marked allies) | **Down** per hit, **up** in reach | 3 turns × ~2 hits × 2 = 12 over the mark (Polaris 24) | ✅ a slot-3 action that supports martial allies |
+| Cleansing Rain heals 1d4 / 1d6 per slot above 1, no modifier (was 1d4 / 1d8 per slot + mod) | **Down** | Slot 2 marked: 2.5 (Starwater 3.5) instead of 9 + 4 | ✅ the cleanse is the card; the heal a bonus |
+| High Noon: Burning on every enemy still inside (was a 9 m zone) | **Sideways** | 1d4 a turn × 2 turns on each enemy held, plus the Restrain save | ✅ the larger zone did not match the visual |
+| Flare once per combat (3 copies) | **Down** | One Flare a fight from a deck of three | ✅ brakes the area damage the 3.1 kit left open |
+| The playtests' cooldowns back (Sing a Hymn, Rekindle Nova, Cleansing Rain Starwater) | — | as designed (SC23, Rekindle once per long rest, Cleansing Rain per short rest) | ✅ |
+
+## History — the 3.1 kit (left the game with ARC-0025)
 
 | Feature | Verdict | Why |
 |---|---|---|
@@ -25,7 +37,7 @@ holds the **direction** of each change and what would prove it wrong. Values: `2
 | Awakening goals 5× / 8× / 12× level of healing | ❓ untested | Depends on allies being hurt first; replaced by SC17 |
 | Tier III +3 Wisdom | ❌ off-standard | An ability bonus (DM-A2); removed by SC16 |
 
-## SC0–SC32 — approved design, not built yet (ARC-0023, 2026-10-16)
+## SC0–SC32 — approved design (ARC-0023, 2026-10-16; built by ARC-0025)
 
 | Change | Direction | Knob (`25`, `pending_build`) | Verdict until tested |
 |---|---|---|---|

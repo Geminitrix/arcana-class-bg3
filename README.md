@@ -21,7 +21,7 @@ Extender) turns combat into a **deck builder** paid with **Threads**.
 |---|---|---|
 | Windborn | 0 · The Fool | Existing — rework done (ARC-0026) |
 | Veilwalker | II · The High Priestess | Implemented — done (ARC-0020), playtested 1–12; English only |
-| Starchild | XVII · The Star | Existing — rework designed, build ready (ARC-0025) |
+| Starchild | XVII · The Star | Implemented — done (ARC-0025), playtested 1–12; English only |
 | Palerider | XIII · Death | Existing — rework |
 | Heartsong | XIV · Temperance | Implemented — refining built, tests pending (ARC-0017) |
 | Kingmaker | X · Wheel of Fortune | Implemented — done (ARC-0008), playtested 1–12 |

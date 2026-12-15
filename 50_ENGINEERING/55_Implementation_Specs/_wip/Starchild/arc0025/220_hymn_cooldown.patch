@@ -1,0 +1,14 @@
+# ARC-0025 -- DoD 2026-12-15: Sing a Hymn once per long rest again (the Owner took the cooldown off for the playtests;
+# feature 1 set it on the container and on Stars, which Sun and Moon use). Rekindle Nova too (Owner: "Sim, voltar na
+# Nova"; feature 8 set it there; the card kept its own), and Cleansing Rain Starwater (OncePerShortRest, the same case: the
+# Stars child the other two children use; the card kept its own).
+
+@file Spell_Target
+@set Target_Arcana_Util_Gen_SingAHymn Cooldown "OncePerRest"
+
+@file Spell_Shout
+@set Shout_Arcana_Created_Spell_SingAHymn_Stars Cooldown "OncePerRest"
+
+@file Spell_Target
+@set Target_Arcana_Created_Spell_Rekindle_Nova Cooldown "OncePerRest"
+@set Target_Arcana_Created_Spell_CleansingRain_Starwater Cooldown "OncePerShortRest"

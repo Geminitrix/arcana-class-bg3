@@ -1,18 +1,12 @@
 id: FEAT_Starchild_UndyingHope
-reviewed: "2026-10-16 ARC-0023 — values read from the game (3.1 kit, 05.02, numbers re-checked 2026-10-02); SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass"
+reviewed: "2026-12-15 ARC-0025 — DoD: pending_build moved to values (built in feature 19a): Tier I, 1 hit point with the deepest mark she knows (SC18, SC39)"
 kind: feature
 subclass: Starchild
-ticket: ARC-0023
+ticket: ARC-0025
 design: "21.04/Starchild/DESIGN.md §6, §8"
 balance_report: "22.05/Starchild.md"
-game_ids: [Arcana_Passive_Aspect_Star_III]
+game_ids: [Arcana_Passive_Aspect_Star_I, STARCHILD_UNDYING_HOPE, STARCHILD_UNDYING_HOPE_DOWNED]
 values:
-  heal:  { value: "half their maximum hit points", unit: healing, note: "Tier III today: the first ally who would be downed this fight" }
-  uses:  { value: 1, unit: count, note: "once per fight" }
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  tier_next: { value: "I", note: "SC18: moves to Tier I (level 3)" }
-  hp_next:   { value: 1, unit: points, note: "stays at 1 hit point with the deepest mark she knows: Dusk at level 3, Nightfall from level 4 (SC39; vanilla Death Ward pattern)" }
-  retires:   { value: "heal" }
+  tier: { value: "I", note: "First Star, level 3 (SC18)" }
+  hp:   { value: 1, unit: points, note: "the first ally who would fall this fight stays at 1 hit point, marked Dusk at level 3, Nightfall from level 4 (SC39; DownedStatus, vanilla Death Ward pattern)" }
+  uses: { value: 1, unit: count, note: "once per fight" }

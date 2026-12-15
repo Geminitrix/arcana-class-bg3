@@ -1,8 +1,8 @@
 ---
 id: 21.04/Starchild/DESIGN
 owner: Lead Class Designer
-state: design approved — Design gate and Narrative gate passed (SC45, 2026-12-09), standard v2.1 (SC0–SC45); sizes in 25 (SC33–SC36, SC43); not built — the game still has the 3.1 kit (`05.02/Starchild.md`)
-reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REFINE_Starchild.md; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — standards pass (SC37–SC42): level map v2 (Outpouring ranks at 4 and 8), tier names, Undying Hope's deepest mark, Dawnbringer the capstone at 11, the Great Star's technique, action types; rewritten in the Lionheart's layout with Osiris goals per feature and ids in taxonomy v2; 2026-12-09 ARC-0025 — SC43: Flare a level-5 card at 10; 2026-12-09 ARC-0025 — SC44: Tether and Dawnbringer Actions (they pair with Outpouring, a bonus action); 2026-12-09 ARC-0025 — SC45: Design and Narrative gates passed, ids approved
+state: built and done — ARC-0025 (DoD 2026-12-15, `QA_ARC-0025` 89 / 89); Design gate and Narrative gate passed (SC45); standard v2.1 (SC0–SC53); sizes in 25
+reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REFINE_Starchild.md; 2026-10-17 ARC-0025 — R1–R4 sizes (SC33–SC36); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-09 ARC-0025 — standards pass (SC37–SC42): level map v2 (Outpouring ranks at 4 and 8), tier names, Undying Hope's deepest mark, Dawnbringer the capstone at 11, the Great Star's technique, action types; rewritten in the Lionheart's layout with Osiris goals per feature and ids in taxonomy v2; 2026-12-09 ARC-0025 — SC43: Flare a level-5 card at 10; 2026-12-09 ARC-0025 — SC44: Tether and Dawnbringer Actions (they pair with Outpouring, a bonus action); 2026-12-09 ARC-0025 — SC45: Design and Narrative gates passed, ids approved; 2026-12-15 ARC-0025 — DoD: the playtest decisions SC48–SC53 (marks in play, card fixes, rules in the Story, rounds 6–7, the Owner's tuning, the cooldowns back)
 ---
 
 # The Starchild — XVII · The Star · Aspect of Hope
@@ -12,7 +12,7 @@ reviewed: 2026-10-16 ARC-0023 — written from DECISIONS.md (SC0–SC32) and REF
 > cases and the technical pattern that builds it.
 >
 > Designed through the process in `21.04_Subclasses/_SUBCLASS_STANDARD.md` (tickets ARC-0023 and ARC-0025; decisions
-> SC0–SC45 in `DECISIONS.md`; the card review in `REFINE_Starchild.md`). Every gameplay effect lives in Stats, Osiris
+> SC0–SC53 in `DECISIONS.md`; the card review in `REFINE_Starchild.md`). Every gameplay effect lives in Stats, Osiris
 > and Khonsu, so the subclass runs in **both editions** (PC with the deck, console without Script Extender).
 >
 > **Numbers live in `25_Master_Data`** (ADR-0005). Where a value is needed this document says *(25)*; every size is
@@ -203,13 +203,13 @@ All cards are containers (§5.2). The level is the card level (slot level); *gai
 | **Hesperus** | 1 · 2 | card-passive, Unique, Unravel | Until long rest or combat ends: when an ally within 18 m falls into Dusk or Nightfall, **reaction**: a small heal that answers the mark. 2 charges | **Evening Star** — bigger | **Last Ray** — also heals allies within 3 m a little | **Moonrise** — comes as a tide |
 | **Cleansing Rain** | 2 · 3 | Action, short-rest cooldown, Unique | Remove one condition from an ally; on a marked ally answer the mark, remove every condition of the Solar Purge list and heal a little | **Starwater** — the heal bigger | **Sunshower** — allies within 3 m lose what the target lost: on a marked target the Solar Purge list, otherwise one condition | **Moondew** — the removed conditions can't return for 2 turns |
 | **Rekindle** | 3 · 5 | Action, long-rest cooldown, Unique | Revive a dead ally at low HP **in Nightfall** | **Nova** — more HP | **Phoenix Light** — a burst heals allies within 3 m a little | **New Moon** — a tide for 2 turns |
-| **Halo** | 2 · 6 | Bonus Action | 18 m, 3 turns, no Concentration: +AC to an ally **while in Dusk or Nightfall** | **Starshield** — +1 more | **Corona** — an enemy that hits the ally is set Burning | **Moon Ring** — 2 turns longer |
-| **Guiding Light** | 3 · 6 | **Action** (SC42) | Mark an enemy for 3 turns, no Concentration; allies in Dusk / Nightfall who hit it regain HP | **Polaris** — bigger | **Sun Dog** — jumps to the nearest enemy when it dies | **Moonpath** — 2 turns longer, the enemy is slowed |
+| **Halo** | 2 · 6 | Bonus Action | 18 m, 3 turns, no Concentration: +AC to an ally, marked or not (SC51) | **Starshield** — +1 more | **Corona** — an enemy that ends its turn within 3 m of the ally is set Burning (SC51) | **Moon Ring** — 2 turns longer |
+| **Guiding Light** | 3 · 6 | **Action** (SC42) | Mark an enemy for 3 turns, no Concentration; any ally who hits it regains a few HP (SC51) | **Polaris** — bigger | **Sun Dog** — jumps to the nearest enemy when it dies | **Moonpath** — 2 turns longer, the enemy is slowed |
 | **Elpis' Jar** (ultimate) | 4 · 7 | Bonus Action, once per combat, Unique | Heals every ally within 18 m and **answers every mark at once** (Nightfall → Dawn, Dusk → strong, unmarked → plain) | **Wishing Star** — marked allies' heals bigger | **Midsummer** — radius larger | **Harvest Moon** — every ally healed keeps a tide |
-| **Tether** | 4 · 9 | **Action** (SC44) | 18 m: pull an ally 9 m toward her, no opportunity attacks; a marked ally also ends Stunned / Restrained / Paralysed | **Starline** — the ally +AC until their turn | **Solar Wake** — enemies next to the ally's start are set Burning | **Undertow** — those enemies get half movement |
-| **Stillness** | 5 · 9 | Action | 18 m, 6 m zone for 1 turn: enemies inside Silenced; still inside at the end, Restrained; an enemy inside attacking a marked ally has Disadvantage | **Fixed Stars** — Restrain save harder | **High Noon** — zone larger | **Midnight** — Silence 1 turn longer |
+| **Tether** | 4 · 9 | **Action** (SC44) | 18 m: pull an ally 9 m toward her, no opportunity attacks; a marked ally also ends Stunned / Restrained / Paralysed | **Starline** — the ally +AC until their turn | **Solar Wake** — enemies near the ally's start are set Burning | **Undertow** — those enemies are caught in the Undertow (half movement) |
+| **Stillness** | 5 · 9 | Action | 18 m, 6 m zone for 1 turn: enemies inside Silenced; still inside at the end, Restrained; an enemy inside attacking a marked ally has Disadvantage | **Fixed Stars** — Restrain save harder | **High Noon** — every enemy still inside at the end is also set Burning (SC52) | **Midnight** — Silence 1 turn longer |
 | **Long Twilight** | 5 · 10 | Action | Allies within 6 m for 3 turns: Dusk begins at ⅔ | **Blue Hour** — Nightfall begins at ⅓ | **Golden Hour** — radius larger | **Long Night** — longer |
-| **Flare** | 5 · 10 | Action, no cooldown (3 copies) | 18 m, 3 m radius, DEX save: Fire and Burning; allies in the area in Dusk / Nightfall are answered | **Supernova** — more damage on the centre target | **Solar Flare** — radius larger | **Moonburn** — Burning longer, the burnt slowed |
+| **Flare** | 5 · 10 | Action, once per combat (3 copies, SC52) | 18 m, 3 m radius, DEX save: Fire and Burning; allies in the area in Dusk / Nightfall are answered | **Supernova** — more damage on the centre target | **Solar Flare** — radius larger | **Moonburn** — Burning longer, the burnt caught in the Undertow |
 | **Dawnbringer** (capstone) | 6 · 11 | **Action** (SC44), long-rest cooldown, Unique, no Concentration | For 3 turns, every heal she casts on an ally in Dusk answers as if it were Nightfall | **Daystar** — Dawn bigger | **Sunrise** — the Sun's spill wider | **Moonset** — longer |
 
 ### 6.1 *Outpouring* — the signature button in ranks (§6.4 of the standard)
@@ -257,7 +257,8 @@ answers at once.
 |---|---|---|---|
 | Hymn of the Stars / Sun / Moon | her | yes | until long rest; locks / unlocks children |
 | Unsung | her | yes | until she sings |
-| Dusk / Nightfall | ally (her from 8) | yes, on the portrait | one StackId; Osiris applies on downward crossings |
+| Dusk / Nightfall | ally (her from 8) | yes, on the portrait | one StackId; Osiris applies on downward crossings, in and out of combat; an answer leaves it (SC48) |
+| Dawn | ally | yes | while her heal on them is a Dawn: on Nightfall, or on Dusk under Dawnbringer (SC48) |
 | Afterglow | her | yes | from Comet |
 | Dazzled | enemy | yes | `RollBonus(Attack,-1d4)` (vanilla Bane without the saves) |
 | First-heal gate | her | hidden | 1 turn, `TickType StartTurn` |
@@ -400,7 +401,12 @@ The Kingmaker's pattern: each feature that needs Osiris has its own goal, named 
   adds the Tier II / III riders, Noonday Pour's spill and Sunburn, the Eclipse spill, the first-heal gate and Sunspark's
   splash (2026-12-13, QA notes); it also sets off, from a hidden status on the ally, the Eclipse spill of Hesperus,
   Cleansing Rain and Rekindle and the spill of their Sun children, which hit one ally (2026-12-13).
-- **`ARCANA_Aspect_Star`** — the count (COUNT type), the tiers, *Undying Hope*'s mark (Dusk or Nightfall by level).
+- **`ARCANA_Aspect_Star`** — the count (COUNT type), the tiers, *Undying Hope*'s mark (Dusk or Nightfall by level); the
+  Tier II / III riders, the first-heal gate and the heal-tech answer of the cards (SC50).
+- Split by feature on 2026-12-13 (SC50): **`ARCANA_Starchild_Comet`** (Sunspark's splash), **`_Hesperus`**,
+  **`_CleansingRain`**, **`_Rekindle`** (each its Sun child's spill; Rekindle's Nightfall, tide and Tier III heal when
+  the ally rises), **`_GuidingLight`** (Sun Dog), **`_LightInTheDark`**, **`_LongTwilight`**, **`_Dawnbringer`**; Dusk
+  keeps the marks and the Dawn status. 14 Starchild goals in all.
 
 ### 12.2 Stats — vanilla patterns
 
@@ -459,7 +465,7 @@ check (OR-13) ran on 2026-12-09 against the Stats of Shared, Gustav and GustavX:
 | Other statuses | `STARCHILD_AFTERGLOW`, `STARCHILD_DAZZLED`, `STARCHILD_TIDE`, `STARCHILD_HALO`, `STARCHILD_GUIDING_LIGHT`, `STARCHILD_LONG_TWILIGHT`, `STARCHILD_DAWNBRINGER`, `STARCHILD_GREAT_STAR`, `STARCHILD_UNDYING_HOPE`, `STARCHILD_HESPERUS`, `STARCHILD_LANTERN_STARS`, `_SUN`, `_MOON`, `STARCHILD_STARFALL_STARS`, `_SUN`, `_MOON` (the condition carried to the ally's next hit) | — |
 | Added at the build kit (SC47) | `STARCHILD_ANSWERED_DUSK_TECH`, `_NIGHTFALL_TECH` · `STARCHILD_TIDE_1`…`_6`, `_GREAT` (replace `STARCHILD_TIDE`) · `STARCHILD_HALO_STARSHIELD`, `_CORONA` · `STARCHILD_COMET_SLOW`, `STARCHILD_MOONDEW`, `STARCHILD_STARLINE`, `STARCHILD_STILLNESS`, `_AURA`, `STARCHILD_LONG_TWILIGHT_BLUE` · level map `Starchild_GreatStar` | — |
 | Vanilla, reused | `BURNING`, `SILENCED`, `RESTRAINED` | — |
-| Osiris | goals `ARCANA_Starchild_Hymns`, `ARCANA_Starchild_Dusk`, `ARCANA_Starchild_Lantern`, `ARCANA_Starchild_TheGreatStar`, `ARCANA_Aspect_Star` · `LevelMapValue(Starchild_GreatStar)` | — |
+| Osiris | goals `ARCANA_Aspect_Star` and `ARCANA_Starchild_` Hymns, Dusk, Lantern, TheGreatStar, Outpouring, Comet, Hesperus, CleansingRain, Rekindle, GuidingLight, LightInTheDark, LongTwilight, Dawnbringer (§12.1) | — |
 
 **Removed from the game** (SC46: deleted from both copies of the game files, with every reference and their strings; the
 backup of `94_Safety_Backups` keeps them): Final Spark and Recast, Cosmic Omen (3 passives), Stellar Anchor, Lucent Singularity, `Target_Light`,
@@ -474,10 +480,12 @@ Gravity, Lunar Aegis, Solar Purge, Starbreath, Stellar Grace, Starcall (`STARCAL
 
 | Item | Decided in |
 |---|---|
-| Container type for a card whose children are `Shout` (Hesperus, Elpis' Jar, Long Twilight, Dawnbringer) — `Target` container as the Lionheart's | `SPEC_ARC-0025` probe |
+| ~~Container type for a card whose children are `Shout`~~ — settled: a `Target` container, as the Lionheart's (built, played in `QA_ARC-0025`) | `SPEC_ARC-0025` |
 | Emoji 🌟 confirmed; Aspect VFX | Owner, Icon Artist |
 
 ## 14. To test in game
+
+Played in full in `QA_ARC-0025` (89 / 89, 2026-12-15); the table stays as the subclass's proof list.
 
 | Test | What proves it |
 |---|---|
@@ -486,7 +494,7 @@ Gravity, Lunar Aegis, Solar Purge, Starbreath, Stellar Grace, Starcall (`STARCAL
 | Dusk | An ally crossing ½ downward gets Dusk; rising above ½ removes it; another crossing gives it again |
 | Nightfall | Before level 4 an ally below ¼ carries Dusk; from level 4, Nightfall replaces it (one status at a time) |
 | Downed clears | A marked ally Downed carries no mark; raising them gives none |
-| Answer | Her heal on a Dusk ally is bigger and removes Dusk; on Nightfall it is a Dawn; the Awakening counts 1 / 2 |
+| Answer | Her heal on a Dusk ally is bigger; on Nightfall it is a Dawn; the mark stays (SC48); the Awakening counts 1 / 2 |
 | Spill and pulses | The Sun's spill and the Moon's tide pulses never remove a mark |
 | First heal | Starfall's condition rides only on the first single-ally heal of her turn; the second heal of the turn carries nothing |
 | Undying Hope | At level 3 the ally stays at 1 HP in Dusk; at level 4, in Nightfall; once per fight |

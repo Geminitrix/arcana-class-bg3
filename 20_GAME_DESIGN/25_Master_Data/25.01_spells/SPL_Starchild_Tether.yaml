@@ -1,5 +1,5 @@
 id: SPL_Starchild_Tether
-reviewed: "2026-12-11 ARC-0025 — built (feature 14): values moved from pending_build to the game; R3 sizes (SC35); the pull is the Lionheart's Shelter form (proven in game); new id STARCHILD_UNDERTOW (Owner 2026-12-11)"
+reviewed: "2026-12-11 ARC-0025 — built (feature 14): values moved from pending_build to the game; R3 sizes (SC35); the pull is the Lionheart's Shelter form (proven in game); new id STARCHILD_UNDERTOW (Owner 2026-12-11); 2026-12-15 ARC-0025 — DoD: the Owner fixed it in the Toolkit (works in game), the wake 3 m, enemies only"
 kind: spell
 subclass: Starchild
 ticket: ARC-0025
@@ -11,6 +11,6 @@ values:
   range:         { value: 18, unit: metres }
   pull_distance: { value: 9, unit: metres, note: "Force(-9,OriginToEntity,Friendly); no opportunity attacks; a marked ally also ends Stunned, Restrained, Paralysed" }
   stars_ac:      { value: "+2 until the ally's next turn", unit: bonus, note: "Starline: STARCHILD_STARLINE" }
-  sun_burning:   { value: "vanilla Burning, 2 turns", note: "Solar Wake: enemies within 2 m of the ally's start" }
-  moon_slow:     { value: "half movement, 2 turns", unit: penalty, note: "Undertow: STARCHILD_UNDERTOW on those enemies" }
+  sun_burning:   { value: "vanilla Burning, 2 turns", note: "Solar Wake: enemies within 3 m of the ally's start (AoEConditions Enemy())" }
+  moon_slow:     { value: "half movement, 2 turns", unit: penalty, note: "Undertow: STARCHILD_UNDERTOW on the enemies within 3 m of the ally's start" }
   upcast:        { value: none, note: "variants change only the slot" }

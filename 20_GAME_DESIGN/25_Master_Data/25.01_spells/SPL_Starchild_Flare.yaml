@@ -1,5 +1,5 @@
 id: SPL_Starchild_Flare
-reviewed: "2026-12-11 ARC-0025 — built (feature 17): values moved from pending_build to the game; SC43 sizes; Flame Strike's form; new id Projectile_Arcana_Inner_Spell_FlareCore (Owner 2026-12-11); Stun retired"
+reviewed: "2026-12-11 ARC-0025 — built (feature 17): values moved from pending_build to the game; SC43 sizes; Flame Strike's form; new id Projectile_Arcana_Inner_Spell_FlareCore (Owner 2026-12-11); Stun retired; 2026-12-15 ARC-0025 — DoD: once per combat (the Owner's Toolkit edit), Supernova's text says the centre's 3d6"
 kind: spell
 subclass: Starchild
 ticket: ARC-0025
@@ -15,5 +15,5 @@ values:
   stars_centre: { value: "+3d6 on the centre creature", unit: damage, note: "Supernova: FlareCore, 1 m, its own save, no upcast" }
   sun_radius:  { value: 5, unit: metres, note: "Solar Flare" }
   moon_burning: { value: "3 turns, and half movement 1 turn", unit: turns, note: "Moonburn: STARCHILD_UNDERTOW on the burnt" }
-  copies:      { value: 3, unit: count, note: "no cooldown" }
+  copies:      { value: 3, unit: count, note: "Cooldown OncePerCombat on the card (Owner, Toolkit)" }
   upcast_die:  { value: each, note: "the fire and the answer heal (5d6->6d6, 5d4->6d4)" }

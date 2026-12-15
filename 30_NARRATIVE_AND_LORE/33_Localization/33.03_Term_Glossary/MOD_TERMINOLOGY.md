@@ -151,9 +151,9 @@ English is final in game (`32.01/Windborn.md`; ARC-0026 done, every row is in th
 | Gale Burst · Wind Blast · Wind Whispers · Flow State · Ready: Gale Deflection · Zephyr: Tempest · Untethered · Zephyr: Ally Tempest | Her cards (WB54, WB55) | Thunderclap, Evasive Flow, Storm Fists, Leap of Faith (retired); Whind Whispers |
 | Be the Leaf · Agility · Precision · Extra Attack (vanilla) · Magic Strikes · Empty State | Her passives (WB63) | Momentum, Eye of the Storm (retired) |
 
-## The Starchild (reviewed 2026-10-16 ARC-0023 — SC0–SC32 terms; 2026-10-17 ARC-0025 — SC33–SC36 sizes, no new term; stage 1 probes, no change; rows marked ★ reach the game with the build)
+## The Starchild (reviewed 2026-10-16 ARC-0023 — SC0–SC32 terms; 2026-10-17 ARC-0025 — SC33–SC36 sizes, no new term; stage 1 probes, no change; 2026-12-15 ARC-0025 done — built, English final in game, SC48–SC53 terms)
 
-English is final in game for the unmarked rows (`32.01/Starchild.md`); the other 15 languages carry the 3.1 kit's old
+English is final in game (`32.01/Starchild.md`); the other 15 languages carry the 3.1 kit's old
 strings. Internal ids keep the old names (`Starcall`, `AstralInfusion`, `LunarWisp`, `SolarPurge`, `Starbreath`,
 `LunarAegis`, `StarRadiance`, `Wish`, `MoonGravity`, `Equinox`, `AstralFortitude`, `SolarFlare`, `StellarGrace`,
 `LucentSingularity`, `WishUponAStar`, `StellarAnchor`, `REJUVENATION`) — never translate or show them. Each card is a
@@ -164,13 +164,13 @@ container with three children (Stars · Sun · Moon): translate the container an
 | Hymn · Sing a Hymn · Hymn of the Stars / of the Sun / of the Moon | The daily choice of one light, once per long rest · the utility that makes it · the three lights (SC3) | path, Prayer, Oath, Vow, Invoke |
 | Unsung | Her state after a long rest until she sings (SC5) | Dim Light, Silent Sky |
 | Dusk · Nightfall · Dawn | The mark on an ally below half · below a quarter of their hit points · her heal that answers Nightfall (SC9, SC10) | Darkest Hour, Falling Star |
-| answer (a mark) | Her heal consumes the mark and is stronger for it | cure, cleanse (for a mark) |
+| answer (a mark) | Her heal on a marked ally, stronger for it; the mark stays while the ally is below the line (SC48) | cure, cleanse (for a mark) |
 | Comet (Shooting Star · Sunspark · Crescent Dart) · Afterglow | The strike · its status | Starcall, Rejuvenation |
 | Outpouring (Lodestar Balm · Noonday Pour · Rising Tide) | The signature heal, ranks I–III | Astral Infusion |
 | Hesperus (Evening Star · Last Ray · Moonrise) | The reaction card-passive | Lunar Wisp |
 | Cleansing Rain (Starwater · Sunshower · Moondew) | The cleanse | Solar Purge |
 | Rekindle (Nova · Phoenix Light · New Moon) | The revive (into Nightfall) | Starbreath |
-| Halo (Starshield · Corona · Moon Ring) | The defence for the wounded | Lunar Aegis |
+| Halo (Starshield · Corona · Moon Ring) | The defence (+2 AC; Corona burns enemies that end their turn near the ally) | Lunar Aegis |
 | Guiding Light (Polaris · Sun Dog · Moonpath) | The enemy mark | Star Radiance |
 | Elpis' Jar (Wishing Star · Midsummer · Harvest Moon) | The ultimate: answers every mark at once | Wish |
 | Tether (Starline · Solar Wake · Undertow) | The pull of an ally | Moon Gravity |
@@ -182,7 +182,7 @@ container with three children (Stars · Sun · Moon): translate the container an
 | The Great Star | The Aspect card (Stars only) | Wish Upon a Star |
 | Light in the Dark | Passive at 8 (Outpouring rank III): her own Dusk empowers her heals | Stellar Anchor (leaves) |
 | First Star · Starfall · Eclipse | Awakening tiers I · II · III, the night sky in order (SC38) | Aspect of Hope (as a tier) |
-| Undying Hope · Dazzled · Tide | Tier I effect · Stars condition (−1d4 attack) · the Moon's heal over time | Moonlit, Sunlit, Beacon, Sunrise, Aspect of Hope (as Awakening words, they leave) |
+| Undying Hope · Dazzled · Undertow · Tide | Tier I effect · Stars condition (−1d4 attack) · Moon condition (the pull of Tether's and Moonburn's Moon) · the Moon's heal over time | Moonlit, Sunlit, Beacon, Sunrise, Aspect of Hope (as Awakening words, they leave) |
 | 17 - The Star | Awakening | — |
 | The Starchild | The subclass (display name unchanged, ARC-0021) | — |
 

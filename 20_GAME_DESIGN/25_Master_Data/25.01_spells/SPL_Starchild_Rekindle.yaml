@@ -1,5 +1,5 @@
 id: SPL_Starchild_Rekindle
-reviewed: "2026-12-10 ARC-0025 — built (feature 9): values moved from pending_build to the game; R3 sizes (SC35); a Target spell (as vanilla Target_RiseUndead_DeathShepherd), not the 3.1 Teleportation"
+reviewed: "2026-12-10 ARC-0025 — built (feature 9): values moved from pending_build to the game; R3 sizes (SC35); a Target spell (as vanilla Target_RiseUndead_DeathShepherd), not the 3.1 Teleportation; 2026-12-15 ARC-0025 — DoD: the children keep only the revive, Nightfall / burst / tide / Tier III heal applied by ARCANA_Starchild_Rekindle when the ally rises (QA round 6); Nova's cooldown back (Owner)"
 kind: spell
 subclass: Starchild
 ticket: ARC-0025
@@ -9,7 +9,7 @@ game_ids: [Target_Arcana_Created_Spell_Rekindle_Nova, Target_Arcana_Created_Spel
 values:
   name:      { value: "Rekindle (Nova · Phoenix Light · New Moon)", note: "SC20, SC32; container Target_Arcana_Drawn_Gen_Rekindle; learned at level 5, slot 3, Action, Unique" }
   range:     { value: 9, unit: metres, note: "Revivify's" }
-  cooldown:  { value: "long rest", note: "OncePerRest" }
+  cooldown:  { value: "long rest", note: "OncePerRest on the card and on Nova (which the other two use)" }
   revive_hp: { value: "a share of maximum hit points", by_level: { 3: "10%", 4: "15%", 5: "20%", 6: "24%" }, note: "keys are slot levels; always below a quarter, so the ally rises in Nightfall" }
   stars_hp:  { value: "+5% (cap 24%)", by_level: { 3: "15%", 4: "20%", 5: "24%", 6: "24%" }, note: "Nova" }
   sun_burst_heal:  { value: "1d4 per slot level", unit: healing, note: "Phoenix Light: the other allies within 3 m; answers no mark" }

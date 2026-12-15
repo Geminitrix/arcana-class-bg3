@@ -76,9 +76,9 @@ Pattern `<Type>_Arcana_<Origin>_<Kind>_<Name>[_N]` (taxonomy v2, OR-59, ARC-0037
 | **Twice-Told / Reflected** | Veilwalker | Bonus-action recast of her last card (`…_Created_TwiceTold_X`) / the Doubles' half-damage copies (`…_Arcana_Inner_Spell_Double_ReflectedSeed`, `_ReflectedFalsehood`) |
 | **Doubles / Doubt / Deluded** | Veilwalker | 1-HP illusions of her (The Veil) / stacking debuff on enemies / the 3rd stack: Confused 1 turn |
 | **Which One?** | Veilwalker | Tier III reaction card: swap with the nearest Double when an attack would hit |
-| **Rejuvenation** | Starchild | Starcall self-buff; makes Astral Infusion free |
-| **Moonlit / Sunlit / Eclipse** | Starchild | Awakening riders on allies (Cold / Fire / resistances) |
-| **Undying Hope** | Starchild | Tier III: first ally downed regains half HP |
+| **Afterglow** | Starchild | Comet's status on a hit; her next Outpouring is free (`STARCHILD_AFTERGLOW`) |
+| **Dusk / Nightfall / Dawn** | Starchild | Marks on an ally below ½ / ¼ HP; her heal answers them, a Nightfall answered is a Dawn (`STARCHILD_DUSK`, `_NIGHTFALL`, `_DAWN`) |
+| **Undying Hope** | Starchild | Tier I (First Star): the first ally who would fall stays at 1 HP, marked (once per fight) |
 | **Darkness Rise** | Palerider | Tier I aura of decay |
 | **Mourning** | Palerider | Tier II: drop to 1 HP once; isolated enemy has Disadvantage |
 | **Harvest** | Palerider | Tier III: extra action when a hostile dies within 9 m |

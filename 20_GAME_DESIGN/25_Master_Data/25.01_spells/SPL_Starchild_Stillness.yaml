@@ -1,5 +1,5 @@
 id: SPL_Starchild_Stillness
-reviewed: "2026-12-11 ARC-0025 — built (feature 15): values moved from pending_build to the game; R3 sizes (SC35); new ids STARCHILD_STILLNESS_FIXED, _AURA_FIXED, _AURA_WIDE; leaving early also makes the save, as the 3.1 Equinox (Owner 2026-12-11)"
+reviewed: "2026-12-11 ARC-0025 — built (feature 15): values moved from pending_build to the game; R3 sizes (SC35); new ids STARCHILD_STILLNESS_FIXED, _AURA_FIXED, _AURA_WIDE; leaving early also makes the save, as the 3.1 Equinox (Owner 2026-12-11); 2026-12-15 ARC-0025 — DoD: QA round 7, High Noon burns instead of widening (_AURA_WIDE removed; _AURA_NOON, STARCHILD_STILLNESS_NOON)"
 kind: spell
 subclass: Starchild
 ticket: ARC-0025
@@ -13,6 +13,6 @@ values:
   duration:     { value: 1, unit: turns, note: "Silenced inside (STARCHILD_STILLNESS); when it leaves them, a Strength save or Restrained 1 turn" }
   marked_guard: { value: "Disadvantage", note: "an enemy inside attacking an ally in Dusk or Nightfall" }
   stars_save:   { value: "Disadvantage on the Restrain save", note: "Fixed Stars" }
-  sun_zone:     { value: 9, unit: metres, note: "High Noon" }
+  sun_burning:  { value: "vanilla Burning, 2 turns", note: "High Noon: every enemy still inside at the end, save or not, then the Restrain save; the normal 6 m zone (Owner 2026-12-15: the larger zone did not match its visual)" }
   moon_silence: { value: "+1", unit: turns, note: "Midnight: the zone 2 turns" }
   upcast:       { value: none, note: "variants change only the slot" }

@@ -26,10 +26,10 @@ created: 2026-10-17
 
 - [x] Design gate (`_SUBCLASS_STANDARD` §15) and Narrative gate (`32.04`) recorded — Owner, 2026-12-09 (SC45)
 - [x] Stage 0: the sizes of `25` (`‹…›` in `pending_build`) decided with the Owner, round by round; arithmetic in `22.05/Starchild.md`
-- [ ] Probes P1–P6 recorded, plan B applied where one failed
-- [ ] Stages 1–5 applied, one `[fechado] ARC-0025` message each; Story compiled with 0 errors after each goal change
-- [ ] `61.02/Starchild/` rows pass in game
-- [ ] Stage 6: `25` holds no Starchild `pending_build` block; `05.02` synced; `check_propagation` OK
+- [x] Probes P1–P6 recorded, plan B applied where one failed — the probes ran in the stage tests and in `QA_ARC-0025` (P1–P13 in its Rule lines)
+- [x] Stages 1–5 applied, one `[fechado] ARC-0025` message each; Story compiled with 0 errors after each goal change — features 1–15 and rounds 1–7 in the Log
+- [x] `61.02/Starchild/` rows pass in game — `QA_ARC-0025` 89 of 89 done (87 pass, 2 skipped, 0 failed), Owner 2026-12-15
+- [x] Stage 6: `25` holds no Starchild `pending_build` block; `05.02` synced; `check_propagation` OK — 2026-12-15
 
 ## Gates
 
@@ -570,3 +570,16 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   validate 0 errors (6 old warnings), selftest 1613 equal / 1 different (the known label), english.xml parses, no line
   over 4095. Only this round's lines staged (2 rejected hunks next to the Owner's edits fixed by hand); the Owner's
   Toolkit edits (Tether among them) stay unstaged. SPEC notes in §13–§18. Owner: retest the texts and High Noon.
+- 2026-12-15 — **The Owner: "testado e funcionando corretamente. A subclasse Starchild está DoD."** Results synced
+  (`playtests.pl sync`): `QA_ARC-0025` 89 of 89 done, 87 pass, 2 skipped (L7.4, L9.6), 0 failed; notes on L6.1–L6.4 and
+  L9.4 were the Owner's own Toolkit tuning. `QA_ARC-0025` `done`; the Starchild leaves Arcana Test Guides (commit
+  `d6d7215`). The Owner's Toolkit edits through the playtests committed as the tested state (`1c6a452`).
+- 2026-12-15 — The Owner took the cooldown off Sing a Hymn for the tests: `_wip/Starchild/arc0025/220_hymn_cooldown.patch`
+  puts `OncePerRest` back on the container and on Stars (the child Sun and Moon use), on Rekindle Nova (Owner: "Sim,
+  voltar na Nova") and `OncePerShortRest` on Cleansing Rain Starwater (the same case, added by analogy). Checked on a
+  scratch copy: 4 fields set, check_enums OK (4521), check_cards OK. Apply on `[fechado] ARC-0025`.
+- 2026-12-15 — DoD propagation (00.08): DECISIONS SC48–SC53; DESIGN (built and done); `25` sizes of the playtests
+  (Halo, Guiding Light, Cleansing Rain, Tether, Stillness High Noon, Flare, Rekindle, The Great Star, marks, features);
+  23.02 sheets (In game: built and played); 22.05 current verdict and the playtest changes; 26.01 (the built game);
+  32.01 regenerated from the game texts; 33.03 terms; 21.03, 21.08, 31.02, 42.04 reviewed; 05.02 rewritten for the built
+  rework, 05.00 and README: Implemented — done. check_propagation OK, verify_context 0 misses, validate 0 errors.

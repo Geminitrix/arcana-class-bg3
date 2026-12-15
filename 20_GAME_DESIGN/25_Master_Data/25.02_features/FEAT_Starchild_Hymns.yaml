@@ -1,17 +1,13 @@
 id: FEAT_Starchild_Hymns
-reviewed: "2026-10-16 ARC-0023 — not in the game yet; SC0–SC32 approved; the block pending_build holds what the build applies, sizes ‹…› for the balance pass; 2026-10-17 ARC-0025 — stage 1 probes (_wip): no change"
+reviewed: "2026-12-15 ARC-0025 — DoD: pending_build moved to values (built in feature 1); the playtests' cooldown removal undone (220_hymn_cooldown.patch, Owner)"
 kind: feature
 subclass: Starchild
-ticket: ARC-0023
+ticket: ARC-0025
 design: "21.04/Starchild/DESIGN.md §4.1, §5.1"
 balance_report: "22.05/Starchild.md"
-game_ids: []
-values: {}   # not in the game: the level-1 ritual is the vanilla Cosmic Omen today (05.02 §7), which leaves (SC26)
-
-# Approved in ARC-0023 (SC0–SC32), applied by the build. Keys differ from values: so values: keeps the game of today
-# until the build moves them. ‹…› sizes are placeholders for the balance pass (ADR-0005).
-pending_build:
-  uses:          { value: 1, unit: count, note: "Sing a Hymn once per long rest; a bonus action in combat while Unsung (SC23)" }
-  hymn_duration: { value: "until the next long rest" }
+game_ids: [Target_Arcana_Util_Gen_SingAHymn, Shout_Arcana_Created_Spell_SingAHymn_Stars, Shout_Arcana_Created_Spell_SingAHymn_Sun, Shout_Arcana_Created_Spell_SingAHymn_Moon, STARCHILD_HYMN_STARS, STARCHILD_HYMN_SUN, STARCHILD_HYMN_MOON, STARCHILD_UNSUNG]
+values:
+  uses:          { value: 1, unit: count, note: "Sing a Hymn once per long rest (Cooldown OncePerRest on the container and on Stars, which Sun and Moon use); a bonus action in combat while Unsung (SC23)" }
+  hymn_duration: { value: "until the next long rest", note: "one StackId STARCHILD_HYMN; Unsung after a long rest (goal ARCANA_Starchild_Hymns)" }
   sun_spill_cap: { value: "Sun total over several allies < Stars on one ally", note: "SC6 brake, checked in 22.05" }
-  moon_tide_turns: { value: "2", unit: turns }
+  moon_tide_turns: { value: 2, unit: turns, note: "STA_Starchild_Tide" }
