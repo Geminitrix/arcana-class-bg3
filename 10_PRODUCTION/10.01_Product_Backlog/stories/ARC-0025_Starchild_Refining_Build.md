@@ -4,14 +4,14 @@ title: "Starchild refining build: the game plays SC0–SC32"
 type: rework
 epic: EPIC_Rework_Subclasses
 subclass: starchild
-status: in_progress
+status: done
 owner: Mod Engineer
 implementation: claude
 priority: must
 value: 5
 effort: 5
 inputs: [21.04/Starchild/DESIGN.md, 21.04/Starchild/DECISIONS.md, 25 (*_Starchild_*, pending_build), 22.05/Starchild.md, 61.02/Starchild/]
-outputs: [55/SPEC_ARC-0025.md, 55/_wip/Starchild/arc0025/, game files (Stats, LSX, Osiris, loca), 05.02/Starchild.md]
+outputs: [55/SPEC_ARC-0025.md, 55/_wip/Starchild/arc0025/, game files (Stats, LSX, Osiris, loca), 05.02/Starchild.md, 61.02/Starchild/QA_ARC-0025.md (89 of 89), 10.02/daily_logs/2026-12-15_ARC-0025_starchild_done.md]
 blocked_by: []
 sprint:
 created: 2026-10-17
@@ -35,7 +35,7 @@ created: 2026-10-17
 
 - [x] Design gate (`21.04/_SUBCLASS_STANDARD.md` §15) — Owner, 2026-12-09 (SC45); answers below; ids of DESIGN §12.5 approved
 - [x] Narrative gate (`32.04`) — `32.04/ARC-0025_Starchild.md`, pass (Owner, 2026-12-09); vanilla names checked
-- [ ] DoD (`00.03`)
+- [x] DoD (`00.03`) — 2026-12-15: QA_ARC-0025 passed whole, propagation OK, cooldowns back in the game
 
 ## Log
 
@@ -583,3 +583,7 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   23.02 sheets (In game: built and played); 22.05 current verdict and the playtest changes; 26.01 (the built game);
   32.01 regenerated from the game texts; 33.03 terms; 21.03, 21.08, 31.02, 42.04 reviewed; 05.02 rewritten for the built
   rework, 05.00 and README: Implemented — done. check_propagation OK, verify_context 0 misses, validate 0 errors.
+- 2026-12-15 — **Cooldowns applied** (`[fechado] ARC-0025`; backup `94_Safety_Backups/ARC-0025_2026-12-15_cooldowns/`):
+  `220_hymn_cooldown.patch` set 4 fields on both sides (Sing a Hymn and Stars, Rekindle Nova `OncePerRest`; Cleansing
+  Rain Starwater `OncePerShortRest`); nothing else changed in the four files. check_enums OK (4521), check_cards OK,
+  selftest 1613 equal / 1 different (the known label), validate 0 errors (6 old warnings); sync_data. **ARC-0025 done.**

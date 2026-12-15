@@ -11,5 +11,7 @@ Starwater once per short rest (by analogy with Nova) — checked on a scratch co
 31.02, 42.04, 05.02 (rewritten for the built rework), 05.00 and README (Implemented — done, English only).
 check_propagation OK, verify_context 0 misses, validate 0 errors.
 
-**Next:** `[fechado] ARC-0025` applies the cooldowns; then ARC-0025 `done`. Other languages (ARC-0013 round) and the
+**Applied** under `[fechado] ARC-0025`: the cooldowns are back; ARC-0025 `done`.
+
+**Next:** Other languages (ARC-0013 round) and the
 English polish (ARC-0006); not yet published.
