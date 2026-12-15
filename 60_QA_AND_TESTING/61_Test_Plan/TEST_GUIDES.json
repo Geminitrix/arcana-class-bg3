@@ -3,12 +3,6 @@
    "tabs" : [
       {
          "guides" : [
-            "test_guides/data/Starchild/QA_ARC-0025.json"
-         ],
-         "name" : "Starchild"
-      },
-      {
-         "guides" : [
             "test_guides/data/Veilwalker/QA_ARC-0045.json"
          ],
          "name" : "Veilwalker"
