@@ -493,3 +493,4 @@ edition with the deck on.
 - 2026-12-15 — written with the build kit (`SPEC_ARC-0046`), before the build: the never-played tests of `QA_ARC-0017` (all but the
   old R59 level map), moved to the levels of R83, plus the ARC-0046 tests: 49 in all (UI passives, growth at 4 and 8, Awakening 3 / 5 / 8
   and its §7.1 texts, Contagion at 10, the refund after the goal split, Compassion after the rename).
+- 2026-12-15 — stage 0 (generator outputs in `55/_wip`): no test changes.

@@ -563,4 +563,119 @@ like($lt{ Alchemy::key(Alchemy::spell_id('Joy'), 'EXTRA') } // '', qr/\(level 6\
 # R65
 like($lt{ Alchemy::key(Alchemy::spell_id('Anger'), 'DESC') } // '', qr/Strike it first to draw its rage\./, 'R65: Anger is a taunt');
 
+
+# ==== ARC-0046 (stage 5) -- the standards pass (R70-R84; SPEC_ARC-0046)
+my ($p5, $og5, $ag5, $cr5, $ea5, $dl5, $cl5, $up5);
+{ local $Alchemy::STAGE = 5;
+  $p5 = Alchemy::build_engine_patch(); $og5 = Alchemy::overload_goal(); $ag5 = Alchemy::temperance_goal();
+  $cr5 = Alchemy::common_rows(); $ea5 = Alchemy::emotional_alchemy_goal(); $dl5 = Alchemy::dice_levelmaps(); $cl5 = Alchemy::catharsis_levelmap(); }
+my %lt5 = $p5 =~ /^\@loca (\S+) (.*)$/mg;
+my %def5 = map { $_ => 1 } $p5 =~ /^new entry "([^"]+)"/mg;
+sub lv { my ($xml, $name, $L) = @_; my ($node) = $xml =~ /(<node id="LevelMapSeries">(?:(?!<\/node>).)*value="\Q$name\E".*?<\/node>)/s; ($node // '') =~ /id="Level$L" type="LSString" value="([^"]*)"/ ? $1 : '' }
+
+# -- 1 · growth at 4 and 8 (R62, R67, R83)
+is(join(' ', map { lv($dl5, 'Heartsong_Die4', $_) } 1, 3, 4, 7, 8, 12), '1d4 1d4 1d6 1d6 1d8 1d8', 'R83: the d4 map steps at 4 and 8');
+is(join(' ', map { lv($dl5, 'Heartsong_Die6', $_) } 1, 3, 4, 7, 8), '1d6 1d6 1d8 1d8 1d10', 'R83: the d6 map steps at 4 and 8');
+is(join(' ', map { lv($dl5, 'Heartsong_Die4Neg', $_) } 3, 4, 8), '-1d4 -1d6 -1d8', 'R83: the negative d4 map');
+is(join(' ', map { lv($dl5, 'Heartsong_Die6Neg', $_) } 3, 4, 8), '-1d6 -1d8 -1d10', 'R83: the negative d6 map');
+is(join(' ', map { lv($cl5, 'Catharsis_Damage', $_) } 1, 3, 4, 7, 8), '2d8 2d8 3d8 3d8 4d8', 'R83: Catharsis 2d8 / 3d8 at 4 / 4d8 at 8');
+like($dl5, qr/value="e7480976-ff78-4826-9576-e31f2ee9e7e0"/, 'the maps keep their UUIDs');
+{   # every growing die of 25 moves with one of the two maps
+    my %want = (4 => Alchemy::master('STA_Heartsong_Feelings', 'hope_bonus_arc0046')->{by_level},
+                6 => Alchemy::master('STA_Heartsong_Feelings', 'remorse_damage_arc0046')->{by_level});
+    my @bad;
+    for my $k ([qw(STA_Heartsong_Feelings aggressiveness_damage_arc0046)], [qw(STA_Heartsong_Feelings delight_regeneration_arc0046)],
+               [qw(STA_Heartsong_Feelings pessimism_penalty_arc0046)], [qw(STA_Heartsong_Feelings morbidness_healing_arc0046)],
+               [qw(STA_Heartsong_Feelings despair_penalty_arc0046)], [qw(STA_Heartsong_States apprehensive_penalty_arc0046)]) {
+        my $by = Alchemy::master(@$k)->{by_level};
+        my $die = Alchemy::plain($by->{1}) =~ /d(\d+)/ ? $1 : 0;
+        push @bad, $k->[1] unless $want{$die} && join(',', map { "$_=" . Alchemy::plain($by->{$_}) } sort keys %$by) eq join(',', map { "$_=" . Alchemy::plain($want{$die}{$_}) } sort keys %{ $want{$die} });
+    }
+    none('R83: the other growing dice of 25 agree with the two maps', @bad);
+}
+none('R83: the Overloaded bands are 1 / 4 / 8', grep { !$def5{$_} } map { ("HEARTSONG_OVERLOADED_MIND_$_", "HEARTSONG_RIDER_TECH_$_") } 1, 4, 8);
+none('R83: no band at 5 or 9 left', grep { $def5{$_} } map { ("HEARTSONG_OVERLOADED_MIND_$_", "HEARTSONG_RIDER_TECH_$_", "Arcana_Passive_DeeperFeelings_$_") } 5, 9);
+like(block($p5, 'HEARTSONG_OVERLOADED_MIND_4'), qr/RollBonus\(SavingThrow,-2,Intelligence\)/, 'R83: -2 from level 4');
+like(block($p5, 'HEARTSONG_RIDER_TECH_8'), qr/DealDamage\(3d4,Psychic,Magical\)/, 'R83: the rider 3d4 from level 8');
+my $full5 = block($p5, 'HEARTSONG_OVERLOAD_FULL');
+like($full5, qr/^data "TickFunctors" "IF\(not ClassLevelHigherOrEqualThan\(4,'Arcana'\)\):DealDamage\(1d4,Psychic,Magical\);IF\(ClassLevelHigherOrEqualThan\(4,'Arcana'\) and not ClassLevelHigherOrEqualThan\(8,'Arcana'\)\):DealDamage\(2d4,Psychic,Magical\);IF\(ClassLevelHigherOrEqualThan\(8,'Arcana'\)\):DealDamage\(3d4,Psychic,Magical\)"$/m, 'R83: Overloaded ticks by the 1 / 4 / 8 bands');
+like($full5, qr/^data "OnRemoveFunctors" "RemoveStatus\(HEARTSONG_OVERLOADED_MIND_1\);RemoveStatus\(HEARTSONG_OVERLOADED_MIND_4\);RemoveStatus\(HEARTSONG_OVERLOADED_MIND_8\)"$/m, 'R83: and removes the three penalties');
+like($lt5{ Alchemy::key('HEARTSONG_OVERLOAD_FULL', 'DESC') } // '', qr/both growing at levels 4 and 8\./, 'N13: the text says 4 and 8');
+like($og5, qr/DB_ARCANA_Heartsong_RiderBand\(3, "HEARTSONG_RIDER_TECH_1"\);\r?\nDB_ARCANA_Heartsong_RiderBand\(4, "HEARTSONG_RIDER_TECH_4"\);/, 'R83: the rider band moves at 4');
+like($og5, qr/DB_ARCANA_Heartsong_RiderBand\(8, "HEARTSONG_RIDER_TECH_8"\);/, 'R83: and at 8');
+for my $l (4, 8) { like(block($p5, "Arcana_Passive_DeeperFeelings_$l"), qr/^data "Properties" "Highlighted"$/m, "R83: Deeper Feelings announced at $l") }
+is($lt5{ Alchemy::key('Arcana_Passive_DeeperFeelings_4', 'DESC') }, 'Your moods and feelings grow stronger.', 'N12');
+none('the replaced entries leave the game', grep { $p5 !~ /^\@remove \Q$_\E$/m }
+    qw(HEARTSONG_OVERLOADED_MIND_5 HEARTSONG_OVERLOADED_MIND_9 HEARTSONG_RIDER_TECH_5 HEARTSONG_RIDER_TECH_9
+       Arcana_Passive_DeeperFeelings_5 Arcana_Passive_DeeperFeelings_9 Target_Arcana_Created_Spell_CompassionTrust));
+{ local $Alchemy::STAGE = 4; like(Alchemy::dice_levelmaps(), qr/id="Level5" type="LSString" value="1d6"/, 'stage 4 still writes the game of today (5 and 9)') }
+
+# -- 2 · Emotional Contagion's text (R35, N14)
+like($lt5{ Alchemy::key('Target_Arcana_Drawn_Spell_EmotionalContagion', 'DESC') }, qr/every ally of it within \[1\] catches the same mood/, 'N14: the spell says every ally of it');
+like($lt5{ Alchemy::key('HEARTSONG_CONTAGION', 'DESC') }, qr/every ally within \[1\] catches it/, 'N14: the status says every ally');
+unlike(join(' ', @lt5{ Alchemy::key('Target_Arcana_Drawn_Spell_EmotionalContagion', 'DESC'), Alchemy::key('HEARTSONG_CONTAGION', 'DESC') }), qr/every creature/, 'N14: no "every creature"');
+
+# -- 3 · the UI passives (R72, R81, R83)
+my %ui = (
+    Arcana_Passive_WeaveSurge_2 => ['Weave Surge: Anticipation', 'Your Weave Surge can now pour Anticipation. It braids with Joy and Anger, and snaps against Surprise.', 'Spell_Transmutation_Longstrider'],
+    Arcana_Passive_WeaveSurge_3 => ['Weave Surge: Surprise and Sadness', 'Your Weave Surge can now pour Surprise and Sadness. Opposite emotions now snap into Catharsis.', 'Spell_Enchantment_Enthrall'],
+    Arcana_Passive_WeaveSurge_5 => ['Weave Surge: Disgust and Anger', 'Your Weave Surge can now pour Disgust and Anger: the whole wheel of emotions is yours.', 'Spell_Conjuration_StinkingCloud'],
+    Arcana_Passive_EmotionalOverload_5 => ['Emotional Overload II', 'Emotional Overload now reaches 2 creatures.', 'Spell_IntellectDevourer_SynapticDischarge'],
+    Arcana_Passive_EmotionalOverload_9 => ['Emotional Overload III', 'Emotional Overload now reaches every enemy within [1] of a point.', 'Spell_IntellectDevourer_SynapticDischarge'],
+);
+none('N7-N11: names and texts', grep { ($lt5{ Alchemy::key($_, 'NAME') } // '') ne $ui{$_}[0] || ($lt5{ Alchemy::key($_, 'DESC') } // '') ne $ui{$_}[1] } sort keys %ui);
+none('R81: the UI passives show the icon of what they announce', grep { block($p5, $_) !~ /^data "Icon" "\Q$ui{$_}[2]\E"$/m } sort keys %ui);
+none('R81: only texts, an icon and Highlighted -- nothing reads them', grep { my @f = block($p5, $_) =~ /^data "(\w+)"/mg;
+    join(',', @f) ne ($_ =~ /_9$/ ? 'DisplayName,Description,DescriptionParams,Icon,Properties' : 'DisplayName,Description,Icon,Properties') } sort keys %ui);
+like(block($p5, 'Arcana_Passive_EmotionalOverload_9'), qr/^data "DescriptionParams" "Distance\(9\)"$/m, 'N11: the rank III radius');
+{ local $Alchemy::STAGE = 4; unlike(Alchemy::build_engine_patch(), qr/Arcana_Passive_WeaveSurge_2/, 'stage 4 has no UI passives') }
+
+# -- 4 · the Awakening, the 7.1 model (R75, R79, R80)
+my $aw = 'Action_Mag_SpellSlotRestoration';
+my %named = (RESONANCE => ['Resonance', 'Catharsis deals or restores an extra 1d8.'],
+    HARMONY => ['Harmony', 'Feelings you braid last 2 turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once.'],
+    THE_GOLDEN_EWER => ['The Golden Ewer', 'When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for 2 turns.']);
+none('N2-N4: the named statuses', grep { ($lt5{ Alchemy::key($_, 'NAME') } // '') ne $named{$_}[0] || ($lt5{ Alchemy::key($_, 'DESC') } // '') ne $named{$_}[1] } sort keys %named);
+none('R75: named statuses are hidden text holders (no icon, own StackId, nothing shown)', grep { my $b = block($p5, $_);
+    $b !~ /^data "StatusType" "BOOST"$/m || $b =~ /^data "(?:Icon|Boosts|Passives)"/m || $b !~ /^data "StackId" "$_"$/m
+    || $b !~ /^data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"$/m } sort keys %named);
+like(block($p5, 'ASPECT_AWAKENED_TEMPERANCE'), qr/^data "Icon" "$aw"$/m, 'R75: the Awakening icon on the hidden status');
+like(block($p5, 'ASPECT_PROGRESS_TEMPERANCE'), qr/^data "Icon" "$aw"$/m, 'R75: and on the progress status');
+my @rn = qw(I II III);
+none('R75: tier statuses carry the numbered icon and the tier passives so far', grep { my $i = $_; my $b = block($p5, "ASPECT_AWAKENED_TEMPERANCE_$rn[$i]");
+    $b !~ /^data "Icon" "${aw}_${\($i + 1)}"$/m || $b !~ /^data "Passives" "${\join('', map { "Arcana_Passive_Aspect_Temperance_$rn[$_];" } 0 .. $i)}"$/m } 0 .. 2);
+none('R75: tier passives carry the numbered icon, hidden', grep { my $b = block($p5, "Arcana_Passive_Aspect_Temperance_$rn[$_]");
+    $b !~ /^data "Icon" "${aw}_${\($_ + 1)}"$/m || $b !~ /^data "Properties" "IsHidden"$/m } 0 .. 2);
+is($lt5{ Alchemy::key('Arcana_Passive_Aspect_Temperance_III', 'NAME') }, 'The Golden Ewer', 'R80: Tier III is The Golden Ewer');
+like($lt5{ Alchemy::key('ASPECT_AWAKENED_TEMPERANCE_III', 'DESC') }, qr/^Resonance: .*<br><br>Harmony: .*<br><br>The Golden Ewer: When it awakens/, 'N5: cumulative, like the Windborn');
+is($lt5{ Alchemy::key('Arcana_Passive_Aspect_Temperance_Awakening', 'DESC') },
+    'Cause reactions during a fight to awaken the Aspect of Empathy until combat ends. Every feeling you braid, every emotion you intensify and every Catharsis counts. Each goal you reach awakens one more tier.'
+    . '<br><br>Level 3: cause 3 reactions to gain <LSTag Type="Status" Tooltip="RESONANCE">Resonance</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TwoCups">The Two Cups</LSTag>.'
+    . '<br><br>Level 7: cause 5 reactions to also gain <LSTag Type="Status" Tooltip="HARMONY">Harmony</LSTag>.'
+    . '<br><br>Level 12: cause 8 reactions to gain <LSTag Type="Status" Tooltip="THE_GOLDEN_EWER">The Golden Ewer</LSTag>.'
+    . '<br><br>The <LSTag Type="Status" Tooltip="ASPECT_PROGRESS_TEMPERANCE">Awakening Progress</LSTag> status shows how much is left to the next tier.',
+    'N1: the Awakening passive, on the 7.1 model, goals 3 / 5 / 8');
+like(block($p5, 'Arcana_Passive_Aspect_Temperance_Awakening'), qr/^data "Icon" "$aw"$/m, 'R75: the Awakening passive icon');
+none('the rest of the family keeps its icon', grep { block($p5, $_) !~ /^data "Icon" "Spell_Enchantment_CalmEmotions"$/m }
+    qw(HEARTSONG_TWO_CUPS_CATHARSIS HEARTSONG_SURGE_FREE Shout_Arcana_Created_Spell_Aspect_TwoCups));
+like($cr5, qr/DB_ARCANA_AspectTier\("TEMPERANCE", 2, "Arcana_Passive_Aspect_Temperance_II", "ASPECT_AWAKENED_TEMPERANCE_II", 5\);\r\nDB_ARCANA_AspectTier\("TEMPERANCE", 3, "Arcana_Passive_Aspect_Temperance_III", "ASPECT_AWAKENED_TEMPERANCE_III", 8\);/, 'R79: goals 5 and 8 in the common rows');
+like($ag5, qr{3 / 5 / 8}, 'R79: the goal header says 3 / 5 / 8');
+unlike($ag5, qr/Aspect of Empathy.*Tier III|Tier III.*Aspect of Empathy/, 'R80: the goal no longer names Tier III the Aspect of Empathy');
+
+# -- 5 · Ready: Compassion's helper (R77)
+my $inner = 'Target_Arcana_Inner_Spell_CompassionTrust';
+like(block($p5, 'Interrupt_Arcana_Inner_Reaction_Compassion'), qr/"Properties" "UseSpell\(OBSERVER_TARGET,$inner,true,true,true\);/, 'R77: Compassion casts the Inner helper');
+like(block($p5, $inner), qr/^using "Target_Arcana_Created_Spell_WeaveSurge_Trust"$/m, 'R77: the helper is the kind Trust, as before');
+ok(!$def5{Target_Arcana_Created_Spell_CompassionTrust}, 'R77: the Created id is gone');
+
+# -- 7 · Osiris: the refund in its own goal (R76, OR-16)
+like($ea5, qr/^Version 1\r\nSubGoalCombiner SGC_AND\r\nINITSECTION\r\nPROC_ARCANA_Heartsong_EmotionalAlchemy_Init\(\);\r\n/, 'R76: a goal of its own, its table built by its Init');
+like($ea5, qr/StatusApplied\(_Target, _Status, \(CHARACTER\)_Heartsong, _\)\r\nAND\r\nDB_ARCANA_Heartsong_Reaction\(_Status\)\r\nAND\r\nHasPassive\(_Heartsong, "Arcana_Passive_EmotionalAlchemy", 1\)\r\nTHEN\r\nApplyStatus\(_Heartsong, "HEARTSONG_REFUND_TECH", 0\.0, 1, _Heartsong\);/, 'R16: the refund, word for word');
+is(scalar(() = $ea5 =~ /^DB_ARCANA_Heartsong_Reaction\("\w+"\);/mg), 8 + 24 + 1, 'R16: the reactions -- 8 intense, 24 feelings, Catharsis');
+like($ea5, qr{^// Reads: nothing}m, 'OR-16: the header says what it reads');
+unlike($og5, qr/HEARTSONG_REFUND_TECH|DB_ARCANA_Heartsong_Reaction/, 'R76: the Overload goal no longer refunds nor holds the table');
+unlike($og5, qr/carries over between (?:fights|combats)/, 'R53: the header no longer says the meter carries over');
+unlike($ea5 . $og5, qr/[^\x00-\x7F]/, 'ASCII');
+{ local $Alchemy::STAGE = 4; like(Alchemy::overload_goal(), qr/HEARTSONG_REFUND_TECH/, 'stage 4 keeps the refund where it is today') }
+
 done_testing();

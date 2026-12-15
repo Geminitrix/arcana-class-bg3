@@ -37,8 +37,13 @@ our %A = (
         left => 'Stacks of Doubt left to apply',
         do => 'Sow <LSTag Type="Status" Tooltip="DOUBT_1">Doubt</LSTag> in your enemies',
         goal => sub { "apply $_[0] stacks of Doubt" } },
-    TEMPERANCE => { passive => 'Temperance', aspect => 'Empathy', icon => 'Spell_Enchantment_CalmEmotions', mode => 'COUNT',
-        tiers => ['Resonance', 'Harmony', 'Aspect of Empathy'],
+    # ARC-0046 (R75, R80): the Windborn model; gen_emotion_alchemy.pl writes the passive and the named statuses
+    TEMPERANCE => { passive => 'Temperance', aspect => 'Empathy', icon => 'Action_Mag_SpellSlotRestoration', mode => 'COUNT',
+        tiers => ['Resonance', 'Harmony', 'The Golden Ewer'], model => 1,
+        progress => [map { "Reactions left to cause to awaken $_." }
+            '<LSTag Type="Status" Tooltip="RESONANCE">Resonance</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TwoCups">The Two Cups</LSTag>',
+            '<LSTag Type="Status" Tooltip="HARMONY">Harmony</LSTag>',
+            '<LSTag Type="Status" Tooltip="THE_GOLDEN_EWER">The Golden Ewer</LSTag>'],
         left => 'Reactions left to cause',
         do => 'Cause reactions',
         rule => 'Every feeling you braid, every emotion you intensify and every Catharsis counts.',

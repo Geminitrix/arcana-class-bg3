@@ -48,3 +48,8 @@ as the Windborn's Awakening names its card with its tier.
   (`31.02/Heartsong.md`).
 
 **Translations affected:** the other languages keep the old strings until the localization round (ARC-0013).
+
+## Build note (2026-12-15, stage 0)
+
+N1's last line is built as every §7.1 Aspect writes it: *The <Awakening Progress> status shows how much is left to the
+next tier*, the name opening the progress status (the Windborn's text). N5 keeps plain tier labels, as the Windborn's.

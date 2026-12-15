@@ -27,6 +27,9 @@ our $MASTER = "$ROOT/20_GAME_DESIGN/25_Master_Data";
 # (1 moods and loops, 2 the Overload, 3 the container, 4 the rest). Unset = 0 = the game of ARC-0002.
 our $STAGE = $ENV{ARC17_STAGE} // 0;
 sub at { $STAGE >= $_[0] }
+# ARC-0046 (R70-R84, SPEC_ARC-0046) is stage 5: the standards pass on top of ARC-0017. Its numbers are the 25 keys
+# *_arc0046; stages 1-4 read the ARC-0017 keys *_next.
+sub nx { my $k = shift; at(5) ? "${k}_arc0046" : "${k}_next" }
 # 25 placeholders ‹…› are the balance pass's proposals: the build uses the number inside
 sub plain { (my $v = shift // '') =~ s/[^\x00-\x7F]|"//g; $v }   # by_level keeps the quotes of "‹1d6›"
 # a 25 by_level table (1 / 5 / 9) as bands [from, next band or undef, value]
@@ -94,7 +97,7 @@ sub levelmap_node {
     $s .= qq{                    <attribute id="UUID" type="guid" value="$uuid"/>\n                </node>\n};
 }
 sub catharsis_levelmap { levelmap_node($CATHARSIS_MAP, $CATHARSIS_MAP_UUID,
-    master('STA_Heartsong_Catharsis', at(4) ? 'damage_next' : 'damage')->{by_level}) }   # R67: 1 / 5 / 9 from stage 4
+    master('STA_Heartsong_Catharsis', at(4) ? nx('damage') : 'damage')->{by_level}) }   # R67: 1 / 5 / 9 from stage 4; R83: 1 / 4 / 8 from stage 5
 # ARC-0017 stage 4 (R62, R67): the dice states grow at 5 and 9 -- one level map per die family (fixed UUIDs), negative
 # twins for the penalties. Pattern: vanilla RollBonus(Attack,LevelMapValue(SuperiorityDie)); whose level -- probe B7.
 our %DICE_MAP = (Heartsong_Die4 => 'e7480976-ff78-4826-9576-e31f2ee9e7e0', Heartsong_Die4Neg => '259ccc06-9888-4067-ae84-429e4cea474e',
@@ -102,10 +105,10 @@ our %DICE_MAP = (Heartsong_Die4 => 'e7480976-ff78-4826-9576-e31f2ee9e7e0', Heart
 sub dice_by { my ($key, $neg) = @_; my $by = master('STA_Heartsong_Feelings', $key)->{by_level};
     +{ map { $_ => ($neg ? '-' : '') . plain($by->{$_}) } keys %$by } }
 sub dice_levelmaps {
-    levelmap_node('Heartsong_Die4', $DICE_MAP{Heartsong_Die4}, dice_by('hope_bonus_next'))
-  . levelmap_node('Heartsong_Die4Neg', $DICE_MAP{Heartsong_Die4Neg}, dice_by('hope_bonus_next', 1))
-  . levelmap_node('Heartsong_Die6', $DICE_MAP{Heartsong_Die6}, dice_by('remorse_damage_next'))
-  . levelmap_node('Heartsong_Die6Neg', $DICE_MAP{Heartsong_Die6Neg}, dice_by('remorse_damage_next', 1));
+    levelmap_node('Heartsong_Die4', $DICE_MAP{Heartsong_Die4}, dice_by(nx('hope_bonus')))
+  . levelmap_node('Heartsong_Die4Neg', $DICE_MAP{Heartsong_Die4Neg}, dice_by(nx('hope_bonus'), 1))
+  . levelmap_node('Heartsong_Die6', $DICE_MAP{Heartsong_Die6}, dice_by(nx('remorse_damage')))
+  . levelmap_node('Heartsong_Die6Neg', $DICE_MAP{Heartsong_Die6Neg}, dice_by(nx('remorse_damage'), 1));
 }
 our @GROWING = qw(FEELING_HOPE FEELING_DESPAIR MOOD_APPREHENSIVE FEELING_AGGRESSIVENESS FEELING_REMORSE_TECH FEELING_MORBIDNESS_TECH FEELING_DELIGHT FEELING_PESSIMISM);
 sub grow { my $s = shift;
@@ -539,11 +542,11 @@ sub build_statuses {
     # R29/R30: Overloaded -- silenced (BlockSpellCast(), as Unbelief) and weapon hits deal Psychic by level
     # (CharacterWeaponDamage(LevelMapValue(...)), as the vanilla rage damage). Osiris sets its duration (level x 6 s).
     if (at(2)) {   # ARC-0017 stage 2 -- R51/R52/R67: a Mental Fatigue variant on the Heartsong, no silence
-        my @tick = bands(master('FEAT_Heartsong_Overload', 'overloaded_tick_next')->{by_level});
-        my @pen  = bands(master('FEAT_Heartsong_Overload', 'overloaded_save_penalty_next')->{by_level});
+        my @tick = bands(master('FEAT_Heartsong_Overload', nx('overloaded_tick'))->{by_level});
+        my @pen  = bands(master('FEAT_Heartsong_Overload', nx('overloaded_save_penalty'))->{by_level});
         push @out, ['Status_BOOST', entry('HEARTSONG_OVERLOAD_FULL', 'StatusData', StatusType => 'BOOST',
             DisplayName => loca(key('HEARTSONG_OVERLOAD_FULL', 'NAME'), 'Overloaded'),
-            Description => loca(key('HEARTSONG_OVERLOAD_FULL', 'DESC'), tag_terms('Your own feelings overwhelm you. You have a penalty to Intelligence, Wisdom and Charisma Saving Throws and take Psychic damage at the start of each turn, both growing at levels 5 and 9. Once per turn, a Weave Surge that takes hold of an enemy also deals it the same Psychic damage. Emotional Overload pours it out.')),
+            Description => loca(key('HEARTSONG_OVERLOAD_FULL', 'DESC'), tag_terms('Your own feelings overwhelm you. You have a penalty to Intelligence, Wisdom and Charisma Saving Throws and take Psychic damage at the start of each turn, both growing at levels ' . (at(5) ? '4 and 8' : '5 and 9') . '. Once per turn, a Weave Surge that takes hold of an enemy also deals it the same Psychic damage. Emotional Overload pours it out.')),
             Icon => 'GenericIcon_Intent_Debuff', StackId => 'HEARTSONG_OVERLOAD_FULL', TickType => 'StartTurn',   # vanilla Mental Fatigue's icon until ICO_Heartsong_Overloaded
             TickFunctors => join(';', map { band_if($_->[0], $_->[1]) . "DealDamage($_->[2],Psychic,Magical)" } @tick),
             OnApplyFunctors => join(';', map { band_if($_->[0], $_->[1]) . "ApplyStatus(HEARTSONG_OVERLOADED_MIND_$_->[0],100,-1)" } @pen),
@@ -624,7 +627,7 @@ sub build_passives {
             "A Weave Surge poured into the mood of its opposite emotion snaps into $catharsis: an enemy takes [1] and an ally regains [2], and the mood is spent.",
             'Spell_Enchantment_CalmEmotions', DescriptionParams => "DealDamage($CATHARSIS_DICE,Psychic);RegainHitPoints($CATHARSIS_DICE)")
           . join('', map { passive("Arcana_Passive_DeeperFeelings_$_", 'Deeper Feelings',   # R62: the growth, announced at 5 and 9
-            'Your moods and feelings grow stronger.', 'Spell_Enchantment_Bless') } 5, 9)
+            'Your moods and feelings grow stronger.', 'Spell_Enchantment_Bless') } at(5) ? (4, 8) : (5, 9))   # R83: 4 and 8 from stage 5
         : passive('Arcana_Passive_EmotionalAlchemy', 'Emotional Alchemy',
         "When your Weave Surge touches a creature that already carries a mood, the threads react instead of surging, and the mood is spent.<br><br>Neighbouring emotions braid into a feeling, such as $love, that lasts $FEELING_TURNS turns.<br><br>Opposing emotions snap into $catharsis: an enemy takes [1] and an ally regains [2].<br><br>When your Weave Surge causes a reaction, you regain the spell slot it used. Once per turn.",
         'Spell_Enchantment_CalmEmotions', DescriptionParams => "DealDamage($CATHARSIS_DICE,Psychic);RegainHitPoints($CATHARSIS_DICE)");
@@ -635,6 +638,7 @@ sub build_passives {
         : passive('Arcana_Passive_Overload', 'Overload',
         'You feel what you make others feel. Each emotion that takes hold fills your Overload a little, and each reaction fills it more; it carries over from one fight to the next. At 100% you become Overloaded: you can\'t cast spells, your weapon attacks deal extra Psychic damage, and you take Psychic damage each turn, for a number of turns equal to your level. From level 5, Emotional Overload ends it at once.',
         'Spell_Enchantment_CalmEmotions');
+    $out .= ui_passives() if at(5);
     $out .= passive('Arcana_Passive_EmpathicSight', 'Empathic Sight',
         tag_terms('You read the threads of feeling in others. You have Advantage on Insight checks.'),
         'Spell_Divination_SeeInvisibility', Boosts => 'Advantage(Skill,Insight)');
@@ -657,6 +661,19 @@ sub build_passives {
             StatsFunctors => "ApplyStatus(SELF,$tech,100,1)");
     }
     $out;
+}
+
+# R81: the level-up names what arrives inside the Weave Surge and Emotional Overload. Only texts and an icon (the icon
+# of what it announces, 42.04); Highlighted, as Deeper Feelings; nothing reads them.
+sub ui_passives {
+    my $eo = 'Spell_IntellectDevourer_SynapticDischarge';
+    my @ui = (['Arcana_Passive_WeaveSurge_2', 'Weave Surge: Anticipation', 'Your Weave Surge can now pour Anticipation. It braids with Joy and Anger, and snaps against Surprise.', $EMO{Anticipation}{icon}],
+        ['Arcana_Passive_WeaveSurge_3', 'Weave Surge: Surprise and Sadness', 'Your Weave Surge can now pour Surprise and Sadness. Opposite emotions now snap into Catharsis.', $EMO{Surprise}{icon}],
+        ['Arcana_Passive_WeaveSurge_5', 'Weave Surge: Disgust and Anger', 'Your Weave Surge can now pour Disgust and Anger: the whole wheel of emotions is yours.', $EMO{Disgust}{icon}],
+        ['Arcana_Passive_EmotionalOverload_5', 'Emotional Overload II', 'Emotional Overload now reaches 2 creatures.', $eo],
+        ['Arcana_Passive_EmotionalOverload_9', 'Emotional Overload III', 'Emotional Overload now reaches every enemy within [1] of a point.', $eo,
+            DescriptionParams => 'Distance(' . master('SPL_Heartsong_EmotionalOverload', 'rank3_radius_next')->{value} . ')']);
+    join '', map { passive(@$_) } @ui;
 }
 
 sub passive {
@@ -778,6 +795,9 @@ our %RETIRED = map { $_ => 1 } qw(Interrupt_Arcana_TrustFollowUp
     Target_Arcana_Drawn_Spell_Temper_Left Target_Arcana_Drawn_Spell_Temper_Right HEARTSONG_TEMPER_LEFT_TECH HEARTSONG_TEMPER_RIGHT_TECH
     Shout_Arcana_Util_ReadTheRoom HEARTSONG_READ_THE_ROOM Shout_Arcana_Util_DEBUG_Heartsong HEARTSONG_DEBUG
     HEARTSONG_SHARED_REFUND_TECH);   # R46: Shared Heart no longer makes Surges free
+# ARC-0046 (stage 5) replaces these: the bands move to 4 / 8 (R83), the helper becomes Inner (R77)
+our %RETIRED46 = map { $_ => 1 } qw(HEARTSONG_OVERLOADED_MIND_5 HEARTSONG_OVERLOADED_MIND_9 HEARTSONG_RIDER_TECH_5 HEARTSONG_RIDER_TECH_9
+    Arcana_Passive_DeeperFeelings_5 Arcana_Passive_DeeperFeelings_9 Target_Arcana_Created_Spell_CompassionTrust);
 sub removals {
     my ($have, $new) = @_;   # $new: name => file
     # the variants of every card generated here (Emotional Contagion also matches the old Emotion* pattern)
@@ -786,7 +806,7 @@ sub removals {
     for my $n (sort keys %$have) {
         next if $ours{$n};
         # v2 Surges (ARC-0037) and the v1 Emotion*/Feeling* names, kept so an old copy is still cleaned up
-        next unless $n =~ /^Target_Arcana_(?:Created_Spell_WeaveSurge_|Card_Spell_(?:Emotion|Feeling))\w*$/ || $n =~ /^(?:EMOTION|MOOD|FEELING)_\w+$/ || $RETIRED{$n};
+        next unless $n =~ /^Target_Arcana_(?:Created_Spell_WeaveSurge_|Card_Spell_(?:Emotion|Feeling))\w*$/ || $n =~ /^(?:EMOTION|MOOD|FEELING)_\w+$/ || $RETIRED{$n} || ($RETIRED46{$n} && at(5));
         push @rm, [$have->{$n}, $n] unless ($new->{$n} // '') eq $have->{$n};
     }
     @rm;
@@ -952,14 +972,13 @@ sub overload_goal {
     push @rows, map { qq{DB_ARCANA_Heartsong_OverloadPoints("FEELING_} . uc($FEELING{$_}{name}) . qq{", $react);} } sort keys %FEELING;
     push @rows, qq{DB_ARCANA_Heartsong_OverloadPoints("CATHARSIS", $react);};
     # R16: the statuses that are a reaction -- each refunds the Surge's slot (once per turn, HEARTSONG_REFUND_USED)
-    push @rows, map { qq{DB_ARCANA_Heartsong_Reaction("$_");} } (map { intense_id($_) } @WHEEL),
-        (map { 'FEELING_' . uc $FEELING{$_}{name} } sort keys %FEELING), 'CATHARSIS';
+    push @rows, reaction_rows() unless at(5);
     for my $L (1 .. 20) { my ($t) = grep { $_ <= $L } reverse @th; $t //= $th[0]; push @rows, "DB_ARCANA_Heartsong_OverloadMax($L, $by->{$t});" }
     my @clear2;
     if (at(2)) {   # ARC-0017 stage 2: the statuses a landed Surge leaves (a status applied = the save failed), and the rider bands
         push @rows, map { qq{DB_ARCANA_Heartsong_Landed("$_");} } (map { (peak_id($_), intense_id($_)) } @WHEEL),
             (map { 'FEELING_' . uc $FEELING{$_}{name} } sort keys %FEELING), 'CATHARSIS';
-        my @rb = bands(master('FEAT_Heartsong_Overload', 'overloaded_tick_next')->{by_level});
+        my @rb = bands(master('FEAT_Heartsong_Overload', nx('overloaded_tick'))->{by_level});
         for my $L (1 .. 20) { my ($b) = grep { $L >= $_->[0] } reverse @rb; push @rows, qq{DB_ARCANA_Heartsong_RiderBand($L, "HEARTSONG_RIDER_TECH_$b->[0]");} }
         @clear2 = map { ('PROC', 'PROC_ARCANA_Heartsong_Overload_Init()', 'AND', $_->[0], 'THEN', "NOT $_->[0];", '') }
             ['DB_ARCANA_Heartsong_Landed(_Status)'], ['DB_ARCANA_Heartsong_RiderBand(_Lvl, _Tech)'];
@@ -969,13 +988,15 @@ sub overload_goal {
     my $g = join "\n", 'Version 1', 'SubGoalCombiner SGC_AND', 'INITSECTION', $pin, "NOT $pin", 'PROC_ARCANA_Heartsong_Overload_Init();', '', 'KBSECTION',
         '// Overload (Heartsong): the meter that fills as her emotions land (+1 per peak, +2 per reaction, R12), sized by',
         '// level (25: FEAT_Heartsong_Overload) and shown as a frozen duration of N x 6 s, like the Awakening countdown.',
-        '// Full -> Overloaded for turns equal to the level (R29). It carries over between fights' . (at(2) ? ', settling to half' : '') . '.',
+        (at(5) ? '// Full -> Overloaded for turns equal to the level (R29). After a fight it settles to half (R53).'
+            : '// Full -> Overloaded for turns equal to the level (R29). It carries over between fights' . (at(2) ? ', settling to half' : '') . '.'),
         '// Generated by gen_emotion_alchemy.pl from the wheel table, so the status lists never drift: edit the',
         '// generator, not this file.',
         '//',
         '// DBs (tables, rebuilt by PROC_ARCANA_Heartsong_Overload_Init on a new game and on every load):',
         '//   DB_ARCANA_Heartsong_OverloadPoints(Status, Points)   DB_ARCANA_Heartsong_OverloadMax(Level, Max)',
-        '//   DB_ARCANA_Heartsong_Reaction(Status)' . (at(2) ? '   DB_ARCANA_Heartsong_Landed(Status)   DB_ARCANA_Heartsong_RiderBand(Level, Tech)' : ''),
+        (at(5) ? '//   DB_ARCANA_Heartsong_Landed(Status)   DB_ARCANA_Heartsong_RiderBand(Level, Tech)'
+            : '//   DB_ARCANA_Heartsong_Reaction(Status)' . (at(2) ? '   DB_ARCANA_Heartsong_Landed(Status)   DB_ARCANA_Heartsong_RiderBand(Level, Tech)' : '')),
         '// DBs (state):',
         '//   DB_ARCANA_Heartsong_Overload(Heartsong, N)    the count. Deleted when it fills, resets' . (at(2) ? ' or settles to 0.' : '.'),
         '//   DB_ARCANA_Heartsong_OverloadFull(Heartsong)   Overloaded. Deleted by the reset' . (at(2) ? ' or the settle' : '') . '. Read by',
@@ -988,14 +1009,12 @@ sub overload_goal {
         '//REGION Tables',
         'PROC', 'PROC_ARCANA_Heartsong_Overload_Init()', 'AND', 'DB_ARCANA_Heartsong_OverloadPoints(_Status, _Pts)', 'THEN', 'NOT DB_ARCANA_Heartsong_OverloadPoints(_Status, _Pts);', '',
         'PROC', 'PROC_ARCANA_Heartsong_Overload_Init()', 'AND', 'DB_ARCANA_Heartsong_OverloadMax(_Lvl, _Max)', 'THEN', 'NOT DB_ARCANA_Heartsong_OverloadMax(_Lvl, _Max);', '',
-        'PROC', 'PROC_ARCANA_Heartsong_Overload_Init()', 'AND', 'DB_ARCANA_Heartsong_Reaction(_Status)', 'THEN', 'NOT DB_ARCANA_Heartsong_Reaction(_Status);', '',
+        (at(5) ? () : ('PROC', 'PROC_ARCANA_Heartsong_Overload_Init()', 'AND', 'DB_ARCANA_Heartsong_Reaction(_Status)', 'THEN', 'NOT DB_ARCANA_Heartsong_Reaction(_Status);', '')),
         @clear2,
         'PROC', 'PROC_ARCANA_Heartsong_Overload_Init()', 'THEN', @rows, '',
         'IF', 'SavegameLoaded()', 'THEN', 'PROC_ARCANA_Heartsong_Overload_Init();', '//END_REGION', '',
-        '//REGION Refund (R16): a reaction gives the Surge\'s slot back; HEARTSONG_REFUND_TECH holds the once-per-turn guard',
-        'IF', 'StatusApplied(_Target, _Status, (CHARACTER)_Heartsong, _)', 'AND', 'DB_ARCANA_Heartsong_Reaction(_Status)',
-        'AND', 'HasPassive(_Heartsong, "Arcana_Passive_EmotionalAlchemy", 1)', 'THEN', 'ApplyStatus(_Heartsong, "HEARTSONG_REFUND_TECH", 0.0, 1, _Heartsong);', '//END_REGION', '',
-        '//REGION Overload count: +1 per peak that lands, +2 per reaction, at any time; it carries over between combats (R12, R31)',
+        (at(5) ? () : refund_region()),
+        '//REGION Overload count: +1 per peak that lands, +2 per reaction, at any time' . (at(5) ? '; after a fight it settles to half (R12, R53)' : '; it carries over between combats (R12, R31)'),
         'IF', 'StatusApplied(_Target, _Status, (CHARACTER)_Heartsong, _)', 'AND', 'DB_ARCANA_Heartsong_OverloadPoints(_Status, _Pts)',
         'AND', 'HasPassive(_Heartsong, "Arcana_Passive_Overload", 1)', 'AND', 'NOT DB_ARCANA_Heartsong_OverloadFull(_Heartsong)',
         'THEN', 'PROC_ARCANA_Heartsong_Overload_Add(_Heartsong, _Pts);', '',
@@ -1041,6 +1060,36 @@ sub overload_goal {
         'IF', 'CharacterJoinedParty(_Heartsong)', 'THEN', 'PROC_ARCANA_Heartsong_Overload_ShowEmpty(_Heartsong);', '',
         'IF', 'EnteredCombat((CHARACTER)_Heartsong, _)', 'THEN', 'PROC_ARCANA_Heartsong_Overload_ShowEmpty(_Heartsong);', '//END_REGION',
         (at(2) ? overload_stage2() : ()),
+        'EXITSECTION', '', 'ENDEXITSECTION', '';
+    $g =~ s/\n/\r\n/g;
+    $g;
+}
+
+# R16: the statuses that are a reaction -- each refunds the Surge's slot (once per turn, HEARTSONG_REFUND_TECH)
+sub reaction_rows { map { qq{DB_ARCANA_Heartsong_Reaction("$_");} } (map { intense_id($_) } @WHEEL),
+    (map { 'FEELING_' . uc $FEELING{$_}{name} } sort keys %FEELING), 'CATHARSIS' }
+sub refund_region {
+    ('//REGION Refund (R16): a reaction gives the Surge\'s slot back; HEARTSONG_REFUND_TECH holds the once-per-turn guard',
+     'IF', 'StatusApplied(_Target, _Status, (CHARACTER)_Heartsong, _)', 'AND', 'DB_ARCANA_Heartsong_Reaction(_Status)',
+     'AND', 'HasPassive(_Heartsong, "Arcana_Passive_EmotionalAlchemy", 1)', 'THEN', 'ApplyStatus(_Heartsong, "HEARTSONG_REFUND_TECH", 0.0, 1, _Heartsong);', '//END_REGION', '')
+}
+# R76 (OR-16, one goal per feature): Emotional Alchemy's refund leaves the Overload goal. The rule is the same, word for
+# word; the reaction table moves with it.
+sub emotional_alchemy_goal {
+    my $g = join "\n", 'Version 1', 'SubGoalCombiner SGC_AND', 'INITSECTION', 'PROC_ARCANA_Heartsong_EmotionalAlchemy_Init();', '', 'KBSECTION',
+        '// Emotional Alchemy (Heartsong): a Weave Surge that reacts with a mood gives its spell slot back, once per turn',
+        '// (R16). HEARTSONG_REFUND_TECH restores the slot and holds the once-per-turn guard. Generated by',
+        '// gen_emotion_alchemy.pl from the wheel table: edit the generator, not this file.',
+        '//',
+        '// DBs (table, rebuilt by PROC_ARCANA_Heartsong_EmotionalAlchemy_Init on a new game and on every load):',
+        '//   DB_ARCANA_Heartsong_Reaction(Status)   every status that is a reaction: intense emotions, feelings, Catharsis',
+        '// Reads: nothing from other goals. PROCs called: none.',
+        '',
+        '//REGION Tables',
+        'PROC', 'PROC_ARCANA_Heartsong_EmotionalAlchemy_Init()', 'AND', 'DB_ARCANA_Heartsong_Reaction(_Status)', 'THEN', 'NOT DB_ARCANA_Heartsong_Reaction(_Status);', '',
+        'PROC', 'PROC_ARCANA_Heartsong_EmotionalAlchemy_Init()', 'THEN', reaction_rows(), '',
+        'IF', 'SavegameLoaded()', 'THEN', 'PROC_ARCANA_Heartsong_EmotionalAlchemy_Init();', '//END_REGION', '',
+        refund_region(),
         'EXITSECTION', '', 'ENDEXITSECTION', '';
     $g =~ s/\n/\r\n/g;
     $g;
@@ -1142,7 +1191,7 @@ sub build_temper {
 # unique while ready) applies a READY status until the combat ends, and the status unlocks the reaction. The
 # reaction is vanilla Hellish Rebuke's: OnCastHit + UseSpell(<target>,<spell>,true,true,true); only the reaction
 # is paid. Nearby + an ally within range as Trust's shoulder (Interrupt_Arcana_Inner_Reaction_TrustShoulder).
-our $KIND_TRUST = 'Target_Arcana_Created_Spell_CompassionTrust';   # R57: the Trust Ready: Compassion casts
+sub kind_trust { at(5) ? 'Target_Arcana_Inner_Spell_CompassionTrust' : 'Target_Arcana_Created_Spell_CompassionTrust' }   # R57; R77: Inner
 sub build_compassion {
     my $lvl = master('SPL_Heartsong_Compassion', 'card_level')->{value};
     my $r   = master('SPL_Heartsong_Compassion', 'range')->{value};
@@ -1173,7 +1222,7 @@ sub build_compassion {
         DescriptionParams => "Distance($r)", Icon => $icon,
         InterruptContext => 'OnCastHit', InterruptContextScope => 'Nearby', Container => 'YesNoDecision',
         Conditions => "IsAbleToReact(context.Observer) and Enemy(context.Source,context.Observer) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and HasFunctor(StatsFunctorType.DealDamage) and IsHit() and not DistanceToEntityGreaterThan($r, context.ObserverPosition, context.Target) and not AnyEntityIsItem() and HasLastAttackTriggered()",
-        Properties => 'UseSpell(OBSERVER_TARGET,' . (at(1) ? $KIND_TRUST : spell_id('Trust')) . ',true,true,true);ApplyStatus(OBSERVER_OBSERVER,COMPASSION_USED_TECH,100,0)',
+        Properties => 'UseSpell(OBSERVER_TARGET,' . (at(1) ? kind_trust() : spell_id('Trust')) . ',true,true,true);ApplyStatus(OBSERVER_OBSERVER,COMPASSION_USED_TECH,100,0)',
         Cost => 'ReactionActionPoint:1;ArcanaReactCompassion:1',
         InterruptDefaultValue => 'Ask;Enabled',
         # the PC deck: holding the card IS the charge (CardDB D.reactions); the use mark discards one copy
@@ -1181,7 +1230,7 @@ sub build_compassion {
         EnableContext => 'OnActionResourcesChanged;OnStatusApplied;OnStatusRemoved');
     my $used = hidden_status('COMPASSION_USED_TECH', 'Compassion used', 'StackType', 'Overwrite');
     # R57: the Trust a rule casts is kind -- the Surge itself, without the reactions that hinder (Created: never a card)
-    my $kind = at(1) ? entry($KIND_TRUST, 'SpellData', SpellType => 'Target', using => spell_id('Trust'),
+    my $kind = at(1) ? entry(kind_trust(), 'SpellData', SpellType => 'Target', using => spell_id('Trust'),
         SpellSuccess => spell_success('Trust', 1)) : '';
     ($card, $status, $interrupt, $used, $kind);
 }
@@ -1202,14 +1251,14 @@ sub build_contagion {
         TargetConditions => "Character() and not Dead() and not Tagged('CONSTRUCT') and (" . any_mood() . ") and $CARD_MARK",
         Icon => $icon,
         DisplayName => loca(key($id, 'NAME'), 'Emotional Contagion'),
-        Description => loca(key($id, 'DESC'), 'Let the mood of a creature spill over: every creature within [1] of it catches the same mood, and catches it again each turn. No saving throw.'),
+        Description => loca(key($id, 'DESC'), 'Let the mood of a creature spill over: ' . (at(5) ? 'every ally of it within [1]' : 'every creature within [1] of it') . ' catches the same mood, and catches it again each turn. No saving throw.'),
         DescriptionParams => "Distance($rad)",
         TooltipStatusApply => "ApplyStatus(HEARTSONG_CONTAGION,100,$dur)",
         @CAST, PreviewCursor => 'Cast', CastTextEvent => 'Cast',
         UseCosts => "ActionPoint:1;SpellSlotsGroup:1:1:$lvl", VerbalIntent => 'Control', SpellStyleGroup => 'Class',
         SpellFlags => 'IsSpell;HasVerbalComponent;HasSomaticComponent;IsConcentration', HitAnimationType => 'MagicalNonDamage', MemoryCost => 1);
     my $status = status_entry('HEARTSONG_CONTAGION', 'Emotional Contagion',
-        'Its mood spills over: every creature within [1] catches it, again each turn.',
+        'Its mood spills over: every ' . (at(5) ? 'ally' : 'creature') . ' within [1] catches it, again each turn.',
         $icon, 'mood', { stack => 'HEARTSONG_CONTAGION', params => "Distance($rad)",
         extra => { AuraRadius => $rad, StatusPropertyFlags => 'ForceOverhead',
             AuraStatuses => join(';', map { my $m = mood_id($_); "IF(not Self() and Ally() and HasStatus('$m', context.Source)):ApplyStatus($m,100,1)" } @WHEEL) } });
@@ -1222,11 +1271,11 @@ sub build_contagion {
 # lists every bonus so far), ASPECT_PROGRESS_<X> (a frozen count), hidden tier passives granted at 3 / 7 / 12 and a
 # visible Awakening passive. ARCANA_Aspect_Common.txt counts and awakens (common_rows); temperance_goal holds the goal
 # and the Osiris effects.
-sub aspect_goal { master('FEAT_Heartsong_AspectAwakening', "goal_tier$_[0]")->{value} }
+sub aspect_goal { master('FEAT_Heartsong_AspectAwakening', "goal_tier$_[0]" . (at(5) ? '_arc0046' : ''))->{value} }   # R79: 3 / 5 / 8
 sub tier_texts {   # [label, text] for each tier, with DescriptionParams [1] Tier III's radius
     (['Resonance', at(4) ? "Catharsis deals or restores an extra $TIER1_BONUS." : "Catharsis deals or restores an extra $TIER1_BONUS, and the moods you create last $TIER1_EXTEND turns longer."],
      ['Harmony', "Feelings you braid last $TIER2_EXTEND turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once."],   # R40, R42
-     ['Aspect of Empathy', (at(2) ? 'When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for ' . plain(master('SPL_Heartsong_EmotionalOverload', 'dance_tier3_next')->{value}) . ' turns.' : 'Emotional Overload also reaches every enemy within [1] of the target that carries a feeling: it loses its feelings and is Paralysed for ' . master('FEAT_Heartsong_AspectAwakening', 'tier3_paralysed_others')->{value} . ' turn.')])
+     [at(5) ? 'The Golden Ewer' : 'Aspect of Empathy', (at(2) ? 'When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for ' . plain(master('SPL_Heartsong_EmotionalOverload', 'dance_tier3_next')->{value}) . ' turns.' : 'Emotional Overload also reaches every enemy within [1] of the target that carries a feeling: it loses its feelings and is Paralysed for ' . master('FEAT_Heartsong_AspectAwakening', 'tier3_paralysed_others')->{value} . ' turn.')])
 }
 sub aspect_params { at(2) ? undef : 'Distance(' . master('FEAT_Heartsong_AspectAwakening', 'tier3_radius')->{value} . ')' }
 
@@ -1238,14 +1287,39 @@ sub weave_surge_khn {
         '-- reading the marker keeps every upcast variant in, which SpellId() would miss. Used by HEARTSONG_SURGE_FREE (Tier II).',
         'function IsWeaveSurge()', "    return HasStringInSpellConditions('ARCANA_IS_SURGE')", 'end', '';
 }
+# ARC-0007: the shape every Awakening passive shared (gen_awakening_progress.pl tested that both said the same)
+sub awakening_passive_v1 { my $icon = shift;
+    my $tt = sub { my $i = shift; my $r = (qw(I II III))[$i]; qq{<LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Temperance_$r">} . (tier_texts())[$i][0] . '</LSTag>' };
+    passive('Arcana_Passive_Aspect_Temperance_Awakening', '14 - Temperance: Awakening',
+        'Cause reactions during a fight to awaken the Aspect of Empathy until combat ends. Every feeling you braid, every emotion you intensify and every Catharsis counts. Each goal you reach awakens one more tier.'
+        . '<br><br>Level 3: cause ' . aspect_goal(1) . ' reactions to gain ' . $tt->(0) . '.<br><br>Level 7: cause ' . aspect_goal(2)
+        . ' reactions to also gain ' . $tt->(1) . '.<br><br>Level 12: cause ' . aspect_goal(3) . ' reactions to awaken as the ' . $tt->(2) . '.'
+        . '<br><br>The Awakening status shows how much is left to the next tier.', $icon);
+}
+# R75/R79/R80 (the 7.1 model, the Windborn's text): tier names open the named statuses, Tier I names The Two Cups,
+# the last line opens the progress status
+our @NAMED_TIER = qw(RESONANCE HARMONY THE_GOLDEN_EWER);
+sub awakening_passive { my $aw = shift; my @t = tier_texts();
+    my $tag = sub { st_tag($NAMED_TIER[$_[0]], $t[$_[0]][0]) };
+    passive('Arcana_Passive_Aspect_Temperance_Awakening', '14 - Temperance: Awakening',
+        'Cause reactions during a fight to awaken the Aspect of Empathy until combat ends. Every feeling you braid, every emotion you intensify and every Catharsis counts. Each goal you reach awakens one more tier.'
+        . '<br><br>Level 3: cause ' . aspect_goal(1) . ' reactions to gain ' . $tag->(0) . ' and ' . sp_tag('Shout_Arcana_Created_Spell_Aspect_TwoCups', 'The Two Cups') . '.'
+        . '<br><br>Level 7: cause ' . aspect_goal(2) . ' reactions to also gain ' . $tag->(1) . '.'
+        . '<br><br>Level 12: cause ' . aspect_goal(3) . ' reactions to gain ' . $tag->(2) . '.'
+        . '<br><br>The ' . st_tag('ASPECT_PROGRESS_TEMPERANCE', 'Awakening Progress') . ' status shows how much is left to the next tier.', $aw);
+}
+
 sub build_aspect {
     my $icon = 'Spell_Enchantment_CalmEmotions';
+    # R75 (the 7.1 model, as the Windborn's): the Awakening icon on the passive, the hidden and the progress statuses; _1/_2/_3
+    # on the tier statuses and passives. The rest of the family (The Two Cups, Harmony's free Surge) keeps its own.
+    my $aw = at(5) ? 'Action_Mag_SpellSlotRestoration' : $icon;
     my @t = tier_texts(); my @roman = qw(I II III);
     my @st;
     push @st, ['Status_BOOST', entry($AWAKENED, 'StatusData', StatusType => 'BOOST',
         DisplayName => loca(key($AWAKENED, 'NAME'), '14 - Temperance'),
         Description => loca(key($AWAKENED, 'DESC'), 'Awakened as the Aspect of Empathy until combat ends.'),
-        Icon => $icon, StackId => $AWAKENED, StackType => 'Ignore',
+        Icon => $aw, StackId => $AWAKENED, StackType => 'Ignore',
         Boosts => 'UnlockSpell(Shout_Arcana_Created_Spell_Aspect_TwoCups)', RemoveEvents => 'OnCombatEnded',
         StatusPropertyFlags => 'IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator',
         OnRemoveFunctors => join(';', map { "RemoveStatus(${AWAKENED}_$_)" } @roman), StatusGroups => 'SG_RemoveOnRespec')];
@@ -1254,15 +1328,22 @@ sub build_aspect {
         push @st, ['Status_BOOST', entry($id, 'StatusData', StatusType => 'BOOST',
             DisplayName => loca(key($id, 'NAME'), "14 - Temperance: Awakened $roman[$i]"),
             Description => loca(key($id, 'DESC'), join('<br><br>', map { tag_terms("$t[$_][0]: $t[$_][1]") } 0 .. $i)),
-            DescriptionParams => aspect_params(), Icon => $icon,
-            StackId => "${AWAKENED}_TIER", StackPriority => $i + 1, StackType => 'Overwrite', RemoveEvents => 'OnCombatEnded',
+            DescriptionParams => aspect_params(), Icon => (at(5) ? "${aw}_" . ($i + 1) : $icon),
+            StackId => "${AWAKENED}_TIER", StackPriority => $i + 1, StackType => 'Overwrite',
+            Passives => (at(5) ? join('', map { "Arcana_Passive_Aspect_Temperance_$roman[$_];" } 0 .. $i) : undef), RemoveEvents => 'OnCombatEnded',
             StatusPropertyFlags => 'ForceOverhead;IgnoreResting', StatusGroups => 'SG_RemoveOnRespec')];
     }
     push @st, ['Status_BOOST', entry('ASPECT_PROGRESS_TEMPERANCE', 'StatusData', StatusType => 'BOOST',
         DisplayName => loca(key('ASPECT_PROGRESS_TEMPERANCE', 'NAME'), 'Awakening Progress'),
         Description => loca(key('ASPECT_PROGRESS_TEMPERANCE', 'DESC'), 'Reactions you have caused this fight, towards your next Awakening tier.'),
-        Icon => $icon, StackId => 'ASPECT_PROGRESS_TEMPERANCE', StackType => 'Overwrite', RemoveEvents => 'OnCombatEnded',
+        Icon => $aw, StackId => 'ASPECT_PROGRESS_TEMPERANCE', StackType => 'Overwrite', RemoveEvents => 'OnCombatEnded',
         StatusPropertyFlags => 'FreezeDuration;IgnoreResting;ForceOverhead', StatusGroups => 'SG_RemoveOnRespec')];
+    # R75: each tier's name opens a status tooltip -- hidden statuses that only hold the text; the tier effects stay
+    # where they work (Catharsis dice, HEARTSONG_TIER2, HEARTSONG_SURGE_FREE, the Osiris fill)
+    if (at(5)) { for my $i (0 .. 2) { my $id = $NAMED_TIER[$i];
+        push @st, ['Status_BOOST', entry($id, 'StatusData', StatusType => 'BOOST', DisplayName => loca(key($id, 'NAME'), $t[$i][0]),
+            Description => loca(key($id, 'DESC'), tag_terms($t[$i][1])), StackId => $id,
+            StatusPropertyFlags => 'DisableOverhead;DisableCombatlog;DisablePortraitIndicator')] } }
     # The Two Cups' Catharsis: its own status, so the Overload does not count it (R38) and the Awakening does
     push @st, status_entry('HEARTSONG_TWO_CUPS_CATHARSIS', 'Catharsis', 'Opposing emotions, snapped at once by The Two Cups. Every mood is spent.',
         $icon, 'mood', { stack => 'HEARTSONG_TWO_CUPS_CATHARSIS', onapply => join(';', map { 'RemoveStatus(' . mood_id($_) . ')' } @WHEEL) });
@@ -1283,15 +1364,10 @@ sub build_aspect {
     for my $i (0 .. 2) {
         my $id = "Arcana_Passive_Aspect_Temperance_$roman[$i]";
         $passives .= entry($id, 'PassiveData', DisplayName => loca(key($id, 'NAME'), $t[$i][0]),
-            Description => loca(key($id, 'DESC'), tag_terms($t[$i][1])), DescriptionParams => aspect_params(), Icon => $icon, Properties => 'IsHidden');
+            Description => loca(key($id, 'DESC'), tag_terms($t[$i][1])), DescriptionParams => aspect_params(),
+            Icon => (at(5) ? "${aw}_" . ($i + 1) : $icon), Properties => 'IsHidden');
     }
-    # ARC-0007: the shape every Awakening passive shares (gen_awakening_progress.pl tests that both say the same)
-    my $tt = sub { my $i = shift; my $r = (qw(I II III))[$i]; qq{<LSTag Type="Passive" Tooltip="Arcana_Passive_Aspect_Temperance_$r">} . (tier_texts())[$i][0] . '</LSTag>' };
-    $passives .= passive('Arcana_Passive_Aspect_Temperance_Awakening', '14 - Temperance: Awakening',
-        'Cause reactions during a fight to awaken the Aspect of Empathy until combat ends. Every feeling you braid, every emotion you intensify and every Catharsis counts. Each goal you reach awakens one more tier.'
-        . '<br><br>Level 3: cause ' . aspect_goal(1) . ' reactions to gain ' . $tt->(0) . '.<br><br>Level 7: cause ' . aspect_goal(2)
-        . ' reactions to also gain ' . $tt->(1) . '.<br><br>Level 12: cause ' . aspect_goal(3) . ' reactions to awaken as the ' . $tt->(2) . '.'
-        . '<br><br>The Awakening status shows how much is left to the next tier.', $icon);
+    $passives .= at(5) ? awakening_passive($aw) : awakening_passive_v1($icon);
     # The Two Cups (§9.1): the Aspect card, as The Veil Lifts (Shout, AreaRadius, OncePerCombat, Requirements Combat)
     my $id = 'Shout_Arcana_Created_Spell_Aspect_TwoCups';
     my $foe = 'IF(not Ally() and not Self())'; my $friend = 'IF(Ally() or Self())';
@@ -1332,7 +1408,7 @@ sub temperance_goal {
     my @dbs = ('DB_ARCANA_Heartsong_AwakeningStatus(_S)', 'DB_ARCANA_Heartsong_SurgeRoot(_R,_E)', 'DB_ARCANA_Heartsong_Feeling(_F)');
     my @clear = map { my $d = $_; (my $c = $d) =~ s/,/, /g; ('PROC', 'PROC_ARCANA_Heartsong_Temperance_Init()', 'AND', $c, 'THEN', "NOT $c;", '') } @dbs;
     my $g = join "\n", 'Version 1', 'SubGoalCombiner SGC_AND', 'INITSECTION', 'PROC_ARCANA_Heartsong_Temperance_Init();', '', 'KBSECTION',
-        '// Aspect of Temperance (the Heartsong). Goal: cause reactions; 3 / 6 / 15 in ARCANA_Aspect_Common.txt (spec 9).',
+        '// Aspect of Temperance (the Heartsong). Goal: cause reactions; ' . join(' / ', map { aspect_goal($_) } 1 .. 3) . ' in ARCANA_Aspect_Common.txt (spec 9).',
         '// Tier I Resonance and the feelings +2 of Tier II live in Stats. Here: the count, the free Surge of Tier II',
         '// Harmony and Tier III. Generated by gen_emotion_alchemy.pl: edit the generator, not this file.',
         '//',
@@ -1361,7 +1437,7 @@ sub temperance_goal {
         'AND', 'HasActiveStatus(_Heartsong, "HEARTSONG_SURGE_FREE", 1)', 'THEN', 'RemoveStatus(_Heartsong, "HEARTSONG_SURGE_FREE", _Heartsong);', '',
         'PROC', 'PROC_ARCANA_Aspect_Reset((CHARACTER)_Char)', 'THEN', 'RemoveStatus(_Char, "HEARTSONG_SURGE_FREE", _Char);', 'RemoveStatus(_Char, "HEARTSONG_TIER2", _Char);', '//END_REGION', '',
         (at(2) ? (   # ARC-0017 stage 2: the area is Emotional Overload's rank III (R67); waking Tier III fills the meter (R56)
-        '//REGION Tier III: the dam breaks -- waking it fills the Overload meter (R56)',
+        '//REGION Tier III' . (at(5) ? ', The Golden Ewer' : '') . ': the dam breaks -- waking it fills the Overload meter (R56)',
         'PROC', 'PROC_ARCANA_Aspect_OnTier((CHARACTER)_Heartsong, (STRING)_Aspect, (INTEGER)_Tier)', 'AND', '_Aspect == "TEMPERANCE"', 'AND', '_Tier == 3',
         'AND', 'NOT DB_ARCANA_Heartsong_OverloadFull(_Heartsong)', 'THEN', 'PROC_ARCANA_Heartsong_Overload_Fill(_Heartsong);', '//END_REGION') : (
         "//REGION Tier III: Emotional Overload reaches every enemy within $radius m of the target that carries a feeling (first collect, then apply)",
@@ -1466,6 +1542,7 @@ sub main {
     write_file("$out/40_overload_goal.txt", overload_goal());
     write_file("$out/42_temperance_goal.txt", temperance_goal());
     write_file("$out/43_common_rows.txt", common_rows());
+    write_file("$out/41_emotional_alchemy_goal.txt", emotional_alchemy_goal()) if at(5);   # ARC-0046 R76: the refund, its own goal
     write_file("$out/45_shared_heart_goal.txt", shared_heart_goal());
     write_file("$out/44_IsWeaveSurge.khn", weave_surge_khn());   # ARC-0005: goes into ArcanaHelpers.khn (its own section), never as a separate file
     printf "10_engine.patch: %d new entries, %d removals, %d strings\n",

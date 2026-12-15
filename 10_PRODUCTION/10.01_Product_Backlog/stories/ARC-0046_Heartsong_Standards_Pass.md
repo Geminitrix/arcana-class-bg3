@@ -94,3 +94,7 @@ The standards pass changes where things arrive and how they show, not what they 
 - 2026-12-15 — Build kit written: `SPEC_ARC-0046` (features 1–9 in implementation order, stages 0–5, stage 0 project
   only) and `QA_ARC-0046` (49 tests, levels 1–12, `ready`; the never-played tests of QA_ARC-0017 moved to the R83
   levels). Next: stage 0 (generator test-first), then `[fechado] ARC-0046` for stages 1–3. Nothing in the game changed.
+- 2026-12-15 — Stage 0 done (project only): `gen_emotion_alchemy.pl` stage 5 (features 1–5, 7; 54 new assertions, 394
+  green; stages 0 and 4 byte-identical to before), `gen_awakening_progress.pl` Temperance on the §7.1 model (48 green),
+  `64_progression_arc0046.pl` + test (29 green on a scratch copy), outputs in `55/_wip/Heartsong/arc0046/` (128 entries,
+  7 removals, dry runs clean). Next: `[fechado] ARC-0046` for stage 1 (Stats, level maps, loca).

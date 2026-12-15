@@ -50,3 +50,13 @@ check of the new ids (`RESONANCE`, `HARMONY`, `THE_GOLDEN_EWER`) before the buil
   `playtests.pl sync`).
 
 **Next:** stage 0 — the generator changes, test-first; then `[fechado] ARC-0046` for stages 1–3.
+
+## Later — stage 0
+
+- Generator stage 5 written test-first (54 new assertions; 394 green); stages 0 and 4 write byte for byte what they wrote
+  before. Temperance moved to the §7.1 model in `gen_awakening_progress.pl` (48 green). Progression script + test (29 green).
+- Findings kept in `SPEC_ARC-0046` (“Stage 0 — what it found”): the Overload count never read the reaction table; Grudge and
+  Shared Heart need no header change; an Inner helper gets no card-family row; N1's last line follows the model.
+- Nothing in the game changed.
+
+**Next:** `[fechado] ARC-0046` — stage 1.

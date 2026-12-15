@@ -2,7 +2,7 @@
 id: 21.04/Heartsong/DESIGN
 owner: Lead Class Designer
 state: R1–R69 in the game (R1–R48 built and tested in ARC-0002; R49–R68 built by ARC-0017 stages 1–4, 2026-10-16, never played — QA retired); R70–R83 approved 2026-12-15 (ARC-0046 standards pass), build pending. The game today: 05.02/Heartsong.md
-reviewed: 2026-10-16 ARC-0014 — rewritten with R49–R68 and the documentation fixes of SG13; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-15 ARC-0046 — standards pass (R70–R83): level map v2 (growth at 4 and 8, Emotional Contagion at 10), UI passives that announce each arrival, Awakening 3 / 5 / 8 in the §7.1 model with Tier III *The Golden Ewer*, one Osiris goal per feature, `CompassionTrust` → `Inner`; checked against the game files (51); 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change
+reviewed: 2026-10-16 ARC-0014 — rewritten with R49–R68 and the documentation fixes of SG13; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-15 ARC-0046 — standards pass (R70–R83): level map v2 (growth at 4 and 8, Emotional Contagion at 10), UI passives that announce each arrival, Awakening 3 / 5 / 8 in the §7.1 model with Tier III *The Golden Ewer*, one Osiris goal per feature, `CompassionTrust` → `Inner`; checked against the game files (51); 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change)
 ---
 
 # The Heartsong — XIV · Temperance · Aspect of Empathy
