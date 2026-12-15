@@ -276,7 +276,6 @@ DB_ARCANA_CardFamily("Target_Arcana_Created_Spell_Command_Halt_3", "Target_Arcan
 DB_ARCANA_CardFamily("Target_Arcana_Created_Spell_Command_Halt_4", "Target_Arcana_Created_Spell_Command_Halt");
 DB_ARCANA_CardFamily("Target_Arcana_Created_Spell_Command_Halt_5", "Target_Arcana_Created_Spell_Command_Halt");
 DB_ARCANA_CardFamily("Target_Arcana_Created_Spell_Command_Halt_6", "Target_Arcana_Created_Spell_Command_Halt");
-DB_ARCANA_CardFamily("Target_Arcana_Created_Spell_CompassionTrust", "Target_Arcana_Created_Spell_CompassionTrust");
 DB_ARCANA_CardFamily("Target_Arcana_Created_Spell_EmotionalOverload", "Target_Arcana_Created_Spell_EmotionalOverload");
 DB_ARCANA_CardFamily("Target_Arcana_Created_Spell_EmotionalOverload_2", "Target_Arcana_Created_Spell_EmotionalOverload");
 DB_ARCANA_CardFamily("Target_Arcana_Created_Spell_EmotionalOverload_3", "Target_Arcana_Created_Spell_EmotionalOverload");

@@ -108,3 +108,6 @@ The standards pass changes where things arrive and how they show, not what they 
 - 2026-12-15 — Stage 2 applied under `[fechado] ARC-0046`: progression and lists (UI passives, Deeper Feelings 4/8,
   Emotional Overload ranks, Contagion + Compassion at 10, the level-9 list gone); `dump_progression` equals DESIGN §10.
   Next: `[fechado] ARC-0046` for stage 3 (goals; the Owner compiles the Story).
+- 2026-12-15 — Stage 3 applied under `[fechado] ARC-0046`: the Overload goal (bands 1/4/8, refund out), the new
+  ARCANA_Heartsong_EmotionalAlchemy goal, the Temperance goal, Common tiers 5 and 8, the old Card Families row out.
+  check_osiris 54 goals OK. Waiting: the Owner compiles the Story, then plays QA_ARC-0046.

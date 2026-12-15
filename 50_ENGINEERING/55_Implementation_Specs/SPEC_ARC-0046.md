@@ -262,9 +262,23 @@ keep the old strings until the localization round (ARC-0013).
   backup in `94_Safety_Backups/ARC-0046_2026-12-15_stage2`. `dump_progression.pl` equals `DESIGN.md` §10, levels 1–12.
 - `sort_stats` moved Deeper Feelings 4/8 and the UI passives into the HEARTSONG block (order only, field by field the
   same). *Resonance*, *Harmony* and *The Golden Ewer* stay orphans in the ARCANA status section: nothing in the Stats
-  reaches them (the stage-3 goal applies them), as the Windborn's named statuses.
+  reaches them (tooltip holders; see stage 3), as the Windborn's named statuses.
 - Until stage 3 the goals still name the retired ids (`HEARTSONG_RIDER_TECH_5/_9` in the Overload goal, the old
   Compassion helper in Card Families): the riders from level 4 do not work until then.
+
+## Stage 3 — what it found (2026-12-15)
+
+- Before copying, each game goal was compared with the generator's stage-4 output: identical (no Owner edit to carry, unlike
+  stage 1); the IsWeaveSurge block of `ArcanaHelpers.khn` and Shared Heart do not change at stage 5.
+- Applied (CRLF; backup in `94_Safety_Backups/ARC-0046_2026-12-15_stage3`): `ARCANA_Heartsong_Overload` (bands 1/4/8,
+  no refund, no reaction table), the new `ARCANA_Heartsong_EmotionalAlchemy` (table + refund), `ARCANA_Aspect_Temperance`
+  (header 3 / 5 / 8, Tier III named), `ARCANA_Aspect_Common` (Temperance tiers II and III: 6 → 5, 15 → 8; the countdown
+  block already matches `gen_awakening_progress.pl`), `ARCANA_CardFamilies` (the old Compassion helper's row out).
+- `check_osiris`: 54 goals, 0 errors, 0 warnings. No goal or helper names a retired id; the reaction table and the refund
+  live only in the new goal.
+- Correction to stage 2: *Resonance*, *Harmony* and *The Golden Ewer* are tooltip holders (the LSTags of the Awakening
+  texts), as the Windborn's named statuses: nothing applies them, and none is expected to.
+- Waiting: the Owner compiles the Story (0 errors), then plays `QA_ARC-0046`.
 
 ## Acceptance criteria
 

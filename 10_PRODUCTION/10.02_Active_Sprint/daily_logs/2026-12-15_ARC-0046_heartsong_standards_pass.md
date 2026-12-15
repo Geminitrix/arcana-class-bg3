@@ -79,3 +79,9 @@ Feelings 5 and 9, which are gone.
 
 **Next:** `[fechado] ARC-0046` — stage 3 (goals). Do not play the Heartsong until then: the Overload goal still names the
 old riders.
+
+## Later — stage 3 (`[fechado] ARC-0046`)
+
+- Goals applied after comparing each with the generator's stage-4 output (no Owner edits this time); check_osiris OK.
+
+**Next:** the Owner compiles the Story (Toolkit), then plays `QA_ARC-0046` level by level.
