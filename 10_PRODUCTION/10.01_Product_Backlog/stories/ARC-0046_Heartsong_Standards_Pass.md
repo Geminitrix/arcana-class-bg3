@@ -33,8 +33,9 @@ starts from the game.
 
 - [x] Audit from the game: `21.04/Heartsong/REFINE_Heartsong_2026-12-15.md` (findings F1–F10, level map options A/B/C)
 - [x] Owner's verdict on every finding logged (R70–R78)
-- [ ] Open questions answered one per message, each logged as an R line: Tier III goal size (R79, 3 / 5 / 8), Tier III name (R80, The Golden Ewer), how the level-up announces (R81, UI-only passives), how the
-      level-up announces what arrives (mechanism), Emotional Overload ranks at 4 and 8 (technique, T2)
+- [x] Open questions answered one per message, each logged as an R line: Tier III goal size (R79, 3 / 5 / 8), Tier III
+      name (R80, The Golden Ewer), how the level-up announces (R81, UI-only passives), Emotional Overload one spell with
+      its upcast variants (R82), the final level map (R83: growth at 4 and 8, Contagion at 10)
 - [ ] `DESIGN.md` rewritten to the result; propagation (00.08) — `21.03`, `25`, `32.01`, `05` — `check_propagation` OK
 - [ ] Design gate and Narrative gate
 - [ ] `SPEC_ARC-0046` and `TOOLKIT_ARC-0046` in implementation order (OR-5); `QA_ARC-0046` level by level, before the build
@@ -54,3 +55,8 @@ starts from the game.
   arrives, the Tier III goal goes down, the Awakening moves to §7.1, one goal per feature, `CompassionTrust` becomes
   `Inner`, documents follow the game, a new QA level by level. **Not adopted:** card level = the slot of the level it
   arrives (F4) — a card's level is its Thread cost on PC and follows its power; a spell-level audit comes later (R73).
+- 2026-12-15 — Open questions answered (R79–R83): goals 3 / 5 / 8; Tier III *The Golden Ewer*; UI-only passives announce
+  the new emotions and ranks; Emotional Overload stays one spell whose ranks are its upcast variants (the Owner: no
+  container, no `ModifyNumberOfTargets`), so the level map was reopened and closed as R83 — growth steps at 4 and 8,
+  Emotional Overload II / III at 5 / 9, Emotional Contagion at 10. Next: `DESIGN.md` rewritten to the result, then
+  propagation.
