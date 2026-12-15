@@ -37,15 +37,15 @@ starts from the game.
       name (R80, The Golden Ewer), how the level-up announces (R81, UI-only passives), Emotional Overload one spell with
       its upcast variants (R82), the final level map (R83: growth at 4 and 8, Contagion at 10)
 - [x] `DESIGN.md` rewritten to the result; propagation (00.08) — `21.03`, `25`, `32.01`, `05` and every artifact of the map — `check_propagation` OK (2026-12-15)
-- [ ] Design gate and Narrative gate
+- [x] Design gate and Narrative gate (R84, 2026-12-15)
 - [ ] `SPEC_ARC-0046` and `TOOLKIT_ARC-0046` in implementation order (OR-5); `QA_ARC-0046` level by level, before the build
 - [ ] Build typed by the Owner and verified (OR-11); `QA_ARC-0046` played levels 1–12
 - [ ] Close: `05` updated, patch-notes line, `/fechar-ticket`
 
 ## Gates
 
-- [ ] Design gate (`21.04/_SUBCLASS_STANDARD.md` §15) — answers below, prepared 2026-12-15; waits for the Owner
-- [ ] Narrative gate (`32.04/ARC-0046_Heartsong.md`) — texts and collision check prepared 2026-12-15; waits for the Owner
+- [x] Design gate (`21.04/_SUBCLASS_STANDARD.md` §15) — answers below; passed 2026-12-15 (Owner, R84), which approves the ids of `DESIGN.md` §13.3
+- [x] Narrative gate (`32.04/ARC-0046_Heartsong.md`) — N1–N14, no vanilla collision; passed 2026-12-15 (Owner, R84)
 
 ### Design gate — answers (2026-12-15)
 
@@ -85,3 +85,5 @@ The standards pass changes where things arrive and how they show, not what they 
 - 2026-12-15 — The Owner confirmed the UI passives for the ranks at 5 and 9 (noted in R83). Vanilla collision check of
   the new ids and names: none (`Shared` / `Gustav` Stats and `english.loca`). Design gate answered (above) and
   Narrative gate opened (`32.04/ARC-0046_Heartsong.md`, N1–N14); both wait for the Owner. Nothing in the game changed.
+- 2026-12-15 — **Design and Narrative gates passed** (Owner: "Aprovo os dois"; R84). The ids of `DESIGN.md` §13.3 are
+  approved. Next: the build kit. Nothing in the game changed.

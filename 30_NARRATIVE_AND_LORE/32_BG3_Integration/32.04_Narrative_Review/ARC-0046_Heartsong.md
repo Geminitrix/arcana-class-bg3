@@ -3,12 +3,12 @@ id: 32.04/ARC-0046_Heartsong
 owner: Lore Writer
 ticket: ARC-0046
 source: 32.01/Heartsong.md §"Texts the ARC-0046 build needs" (drafts, 2026-12-15) · 21.04/Heartsong/DESIGN.md §8–§10 · DECISIONS.md R35, R62, R75, R79–R83 · 33.03
-reviewed: 2026-12-15 ARC-0046 — Narrative gate opened, the build's texts; waits for the Owner
+reviewed: 2026-12-15 ARC-0046 — Narrative gate, the build's texts — pass
 ---
 
 # 32.04 · Narrative gate — The Heartsong, standards pass (ARC-0046)
 
-Result: **open** — waits for the Owner. Applied with the build; the final polish waits for ARC-0006. Numbers in the
+Result: **pass** — Owner, 2026-12-15 ("Aprovo os dois", R84). Applied with the build; the final polish waits for ARC-0006. Numbers in the
 texts come from `25` (`*_arc0046` keys) through `[n]` parameters, never typed.
 
 ## The texts
