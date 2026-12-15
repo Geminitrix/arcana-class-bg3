@@ -1933,9 +1933,9 @@
   <content contentuid="hd1d30cbcg9afcg1e04gc71egc6c93b77aeea" version="1">Harvest Moon</content>
   <content contentuid="h7ad96944g1628g4d91g8710g2ce16c3ce126" version="1">Every ally healed keeps a tide.</content>
   <content contentuid="h0a380bbegaa9cg7031ga899gde5dabf79d20" version="1">Light in the Dark</content>
-  <content contentuid="he6c2b038gc884g16b6gae59gc7ad77c623ac" version="1">You can fall into Dusk and Nightfall yourself. While you do, your heals restore an additional [1].</content>
+  <content contentuid="he6c2b038gc884g16b6gae59gc7ad77c623ac" version="2">You can fall into &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; and &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt; yourself. While you do, your heals restore an additional [1].</content>
   <content contentuid="h0e4fac97gdc51g0642g7ddeg0c61b795a701" version="1">Tether</content>
-  <content contentuid="h34819c38g58cdg3166g7c7ag12e0f9622c83" version="1">Pull an ally to you along a thread of the Weave, without provoking Opportunity Attacks. An ally in Dusk or Nightfall is freed from being Stunned, Restrained and Paralysed.</content>
+  <content contentuid="h34819c38g58cdg3166g7c7ag12e0f9622c83" version="2">Pull an ally to you along a thread of the Weave, without provoking &lt;LSTag Tooltip="OpportunityAttack"&gt;Opportunity Attacks&lt;/LSTag&gt;. An ally in &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt; is freed from being &lt;LSTag Type="Status" Tooltip="STUNNED"&gt;Stunned&lt;/LSTag&gt;, &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restrained&lt;/LSTag&gt; and &lt;LSTag Type="Status" Tooltip="PARALYZED"&gt;Paralysed&lt;/LSTag&gt;.</content>
   <content contentuid="h7ad2a9a0g89d5g98edg3a66gd81e53abf9f3" version="1">Starline</content>
   <content contentuid="h06c1af06g58c2g2e78gbaa7gcb200698db3a" version="1">The ally's Armour Class increases until their turn.</content>
   <content contentuid="he08cd6afgf1f1g5f3dg4c55g98b24a55ff01" version="1">Solar Wake</content>
@@ -1945,42 +1945,42 @@
   <content contentuid="he8c29313g0d6fg2c7bg9419g6a6f854374e6" version="1">Drawn along a starline. Armour Class increased by 2 until the start of this creature's turn.</content>
   <content contentuid="haadff075gb1c0ga1ddg7e53g7ab2a9e71775" version="1">Caught in the undertow. Movement speed halved.</content>
   <content contentuid="h0691688bg9978g2bcdgb418g2f32554b263a" version="1">Stillness</content>
-  <content contentuid="h02c74a8egafafg397bg430cg951e052f0ff2" version="1">Hush the field. Enemies inside are Silenced, and those still inside at the end are Restrained. Enemies inside have Disadvantage on attacks against allies in Dusk or Nightfall.</content>
+  <content contentuid="h02c74a8egafafg397bg430cg951e052f0ff2" version="2">Hush the field. Enemies inside are &lt;LSTag Type="Status" Tooltip="SILENCED"&gt;Silenced&lt;/LSTag&gt;, and those still inside at the end are &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restrained&lt;/LSTag&gt;. Enemies inside have &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on attacks against allies in &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt;.</content>
   <content contentuid="hbe273f3eg76e2g0c4egd467gd8621ce56d17" version="1">Fixed Stars</content>
   <content contentuid="h988ce27fg645eg0e04gd9c8g5a9892a01c27" version="1">The Restraint is harder to resist.</content>
   <content contentuid="h94ef9871g60eegfa44gc066gb927711138d8" version="1">High Noon</content>
-  <content contentuid="h9b46d2bcga452g2355ga1degb0c025ac4450" version="1">The zone is larger.</content>
+  <content contentuid="h9b46d2bcga452g2355ga1degb0c025ac4450" version="2">Enemies still inside at the end are also set &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burning&lt;/LSTag&gt; for 2 turns.</content>
   <content contentuid="h79c912a3ge14bg0d7cgd1e1g39fdb8220701" version="1">Midnight</content>
   <content contentuid="hc6de1123gc846ga3f8ge7d9ge7e682800830" version="1">The Silence lasts a turn longer.</content>
-  <content contentuid="h28c303a2g7534g59edg9bdege84f0fd71e20" version="1">The field is still. This creature is Silenced and has Disadvantage on attacks against allies in Dusk or Nightfall. When the stillness leaves it, it must succeed a Strength saving throw or be Restrained.</content>
+  <content contentuid="h28c303a2g7534g59edg9bdege84f0fd71e20" version="2">The field is still. This creature is &lt;LSTag Type="Status" Tooltip="SILENCED"&gt;Silenced&lt;/LSTag&gt; and has &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on attacks against allies in &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt;. When the stillness leaves it, it must succeed a Strength saving throw or be &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restrained&lt;/LSTag&gt;.</content>
   <content contentuid="h050f6778gfe3ag1c09gd3dbg994860325c75" version="1">Long Twilight</content>
-  <content contentuid="h02fb46fag80dag29ddg318fg6b7940b3b617" version="1">Hold the hour at dusk. Allies nearby fall into Dusk below two thirds of their hit points.</content>
+  <content contentuid="h02fb46fag80dag29ddg318fg6b7940b3b617" version="2">Hold the hour at dusk. Allies nearby fall into &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; below two thirds of their &lt;LSTag Tooltip="HitPoints"&gt;hit points&lt;/LSTag&gt;.</content>
   <content contentuid="h6748da8fg5db3g069bg2f6bg694d563edf27" version="1">Blue Hour</content>
   <content contentuid="h6b4b607bgf101g7ed5g15f2g7cfdcf5129df" version="1">Nightfall begins below a third.</content>
   <content contentuid="h67de7479g63a2g210dgf751g5b5323ab5c1c" version="1">Golden Hour</content>
   <content contentuid="h17c03501g718fg1a31gfa90ga6e92c0a0fa0" version="1">The twilight reaches farther.</content>
   <content contentuid="h95e07570gb1d1ge494g8b16g2b3679828a92" version="1">Long Night</content>
   <content contentuid="h1076da1ag176agba0fg239cgdc9eab9bd5c1" version="1">It lasts longer.</content>
-  <content contentuid="h656e65eag36dcg6294g0f66geca681ff0218" version="1">The hour is held at dusk. This creature falls into Dusk below two thirds of its hit points.</content>
-  <content contentuid="h0a028ad0g637fg0947g7bb4gddc91e0fea7f" version="1">The hour is held at dusk. This creature falls into Dusk below two thirds of its hit points, and into Nightfall below a third.</content>
+  <content contentuid="h656e65eag36dcg6294g0f66geca681ff0218" version="2">The hour is held at dusk. This creature falls into &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; below two thirds of its &lt;LSTag Tooltip="HitPoints"&gt;hit points&lt;/LSTag&gt;.</content>
+  <content contentuid="h0a028ad0g637fg0947g7bb4gddc91e0fea7f" version="2">The hour is held at dusk. This creature falls into &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; below two thirds of its &lt;LSTag Tooltip="HitPoints"&gt;hit points&lt;/LSTag&gt;, and into &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt; below a third.</content>
   <content contentuid="h936ea0a8g2f8cg627ag5523g85934ba40fde" version="1">Flare</content>
-  <content contentuid="h73fe19fbgd5d3g4247gdd54g7adc69a023e9" version="1">Call down stellar fire on the area, damaging enemies and possibly setting them Burning. Allies in the area in Dusk or Nightfall are answered.</content>
+  <content contentuid="h73fe19fbgd5d3g4247gdd54g7adc69a023e9" version="2">Call down stellar fire on the area, damaging enemies and possibly setting them &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burning&lt;/LSTag&gt;. Allies in the area in &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt; are answered.</content>
   <content contentuid="hd2e08a96g53eaga6e1g8978ga22c711bf91a" version="1">Supernova</content>
-  <content contentuid="h3e6a8c5fg5b5bg985bg2192g9b65bf264056" version="1">The target at the centre takes more damage.</content>
+  <content contentuid="h3e6a8c5fg5b5bg985bg2192g9b65bf264056" version="2">Enemies within 1m of the centre take an additional [1], halved on a successful Dexterity saving throw.</content>
   <content contentuid="he3b2ffa9gf2e0g816dg5349g974ca706e314" version="1">Solar Flare</content>
   <content contentuid="h3319f207gd0d2gdba5g768cge3c4851c901f" version="1">The area is larger.</content>
   <content contentuid="he203f443g1dd4ga161g7a7eg1acaf0eb947e" version="1">Moonburn</content>
-  <content contentuid="hab2880bfg228fgdb0eg05ffgcf6ccc1f9708" version="1">Burning lasts longer, and the burnt are slowed.</content>
+  <content contentuid="hab2880bfg228fgdb0eg05ffgcf6ccc1f9708" version="2">&lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burning&lt;/LSTag&gt; lasts longer, and the burnt are caught in the &lt;LSTag Type="Status" Tooltip="STARCHILD_UNDERTOW"&gt;Undertow&lt;/LSTag&gt;.</content>
   <content contentuid="h72149ecag553fg0d8fgc270gff5c7eb6b458" version="1">Dawnbringer</content>
-  <content contentuid="h11d8377egef85gcf0bgfa7fgc70dbd01485e" version="1">Bring the dawn early. For 3 turns, your heals answer Dusk as if it were Nightfall.</content>
+  <content contentuid="h11d8377egef85gcf0bgfa7fgc70dbd01485e" version="2">Bring the dawn early. For 3 turns, your heals answer &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; as they answer &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt;, with &lt;LSTag Type="Status" Tooltip="STARCHILD_DAWN"&gt;Dawn&lt;/LSTag&gt;.</content>
   <content contentuid="h34352208g67fag7c61g1771g2ffe5c76e04b" version="1">Daystar</content>
-  <content contentuid="h3482019egf72bg81b9g1c84g2db95e42a27e" version="1">The Dawn heals more.</content>
+  <content contentuid="h3482019egf72bg81b9g1c84g2db95e42a27e" version="2">The &lt;LSTag Type="Status" Tooltip="STARCHILD_DAWN"&gt;Dawn&lt;/LSTag&gt; heals more.</content>
   <content contentuid="hb21d001ag19f0gd9edge57cg0e24391f18b0" version="1">Sunrise</content>
   <content contentuid="h542c62f2g20f2gac0ag81f0g2ef6111d20ec" version="1">The Sun's spill heals more.</content>
   <content contentuid="ha3d28d15gb72fg216fgc621g0f3fbbb9582c" version="1">Moonset</content>
   <content contentuid="hec88102cg1f0dgc9a3g4081g0a69c5602231" version="1">The dawn lasts longer.</content>
-  <content contentuid="hbe8b63b0ga907g5bf6g54d7g7fbd42c3a2b8" version="1">The dawn comes early. Your heals answer Dusk as if it were Nightfall.</content>
-  <content contentuid="he9ed9f62g0e48g8be3g0469g38837792f09d" version="1">The Dawn heals more.</content>
+  <content contentuid="hbe8b63b0ga907g5bf6g54d7g7fbd42c3a2b8" version="2">The dawn comes early. Your heals answer &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; as they answer &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt;, with &lt;LSTag Type="Status" Tooltip="STARCHILD_DAWN"&gt;Dawn&lt;/LSTag&gt;.</content>
+  <content contentuid="he9ed9f62g0e48g8be3g0469g38837792f09d" version="2">The &lt;LSTag Type="Status" Tooltip="STARCHILD_DAWN"&gt;Dawn&lt;/LSTag&gt; heals more.</content>
   <content contentuid="h4d621204ge88dgb4eeg2882g2ce6cd7f365a" version="1">The Sun's spill heals more.</content>
   <content contentuid="h64bc7218g01b6gafbfg6a6dgaf8bb9583b59" version="1">The first star of the evening. Once per fight, the first ally who would fall stays standing at 1 hit point, marked by &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt;. Creates &lt;LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TheGreatStar"&gt;The Great Star&lt;/LSTag&gt;.</content>
   <content contentuid="h23a5a9b9g1a5egf905g07dbg69a97ce95e5e" version="2">The first heal of your turn on one ally passes your Hymn to their next hit: the enemy is &lt;LSTag Type="Status" Tooltip="STARCHILD_DAZZLED"&gt;Dazzled&lt;/LSTag&gt; (Stars), caught in the &lt;LSTag Type="Status" Tooltip="STARCHILD_UNDERTOW"&gt;Undertow&lt;/LSTag&gt; (Moon) or set &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burning&lt;/LSTag&gt; (Sun). It deals no damage.</content>
@@ -2010,4 +2010,5 @@
   <content contentuid="hc343f095g07f1g92d0gcf9ag52a73967d8c2" version="1">Dawn</content>
   <content contentuid="h8935671ag7842geef2g7e9bg506306c46372" version="1">The Starchild's heal on this ally is a Dawn: it heals more, and her Hymn is at its peak.</content>
   <content contentuid="h4618a82fg1a19gdbccgef70gdcdf66eae510" version="1">Corona Heat</content>
+  <content contentuid="h8391187fg9c1bgc349g3ed5g6b87db881fd0" version="1">The field is still. This creature is &lt;LSTag Type="Status" Tooltip="SILENCED"&gt;Silenced&lt;/LSTag&gt; and has &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on attacks against allies in &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt;. When the stillness leaves it, it is set &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burning&lt;/LSTag&gt; for 2 turns and must succeed a Strength saving throw or be &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restrained&lt;/LSTag&gt;.</content>
 </contentList>

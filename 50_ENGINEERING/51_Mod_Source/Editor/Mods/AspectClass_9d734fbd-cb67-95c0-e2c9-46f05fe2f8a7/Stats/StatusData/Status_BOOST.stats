@@ -1779,7 +1779,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="518d4628-1661-543c-cee6-89a2ee1d197a" />
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STILLNESS" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0691688bg9978g2bcdgb418g2f32554b263a" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h28c303a2g7534g59edg9bdege84f0fd71e20" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h28c303a2g7534g59edg9bdege84f0fd71e20" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Illusion_Silence" />
         <field name="SoundStart" type="StringTableFieldDefinition" value="Misc_Status_Silence_Gameobject_Mute" />
         <field name="SoundStop" type="StringTableFieldDefinition" value="Misc_Status_Silence_Gameobject_Unmute" />
@@ -1804,10 +1804,19 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="39bbde09-9b29-01ad-203c-725a229a70e8" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STILLNESS_NOON" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="518d4628-1661-543c-cee6-89a2ee1d197a" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h8391187fg9c1bgc349g3ed5g6b87db881fd0" version="1" />
+        <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="IF(not Dead()):ApplyStatus(BURNING,100,2);IF(not Dead() and not SavingThrow(Ability.Strength, SourceSpellDC())):ApplyStatus(RESTRAINED,100,1)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="898580d3-3231-1b7b-02e2-1af4e9ce0c1a" />
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STILLNESS_AURA" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0691688bg9978g2bcdgb418g2f32554b263a" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h02c74a8egafafg397bg430cg951e052f0ff2" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h02c74a8egafafg397bg430cg951e052f0ff2" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Illusion_Silence" />
         <field name="SoundStart" type="StringTableFieldDefinition" value="Misc_Status_Silence_Gameobject_Mute" />
         <field name="SoundStop" type="StringTableFieldDefinition" value="Misc_Status_Silence_Gameobject_Unmute" />
@@ -1827,10 +1836,10 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="9b89bc33-730d-0f3e-d9cc-48cf20554854" />
-        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STILLNESS_AURA_WIDE" />
+        <field name="UUID" type="IdTableFieldDefinition" value="64439e63-5395-ae27-4628-6cc9cba0ed47" />
+        <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_STILLNESS_AURA_NOON" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="898580d3-3231-1b7b-02e2-1af4e9ce0c1a" />
-        <field name="AuraRadius" type="IntegerTableFieldDefinition" value="9" />
+        <field name="AuraStatuses" type="StringTableFieldDefinition" value="IF(Enemy() and not Dead()):ApplyStatus(STARCHILD_STILLNESS_NOON)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -1838,7 +1847,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="7e189e34-806c-c591-1674-9f048fc11ff4" />
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_LONG_TWILIGHT" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h050f6778gfe3ag1c09gd3dbg994860325c75" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h656e65eag36dcg6294g0f66geca681ff0218" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h656e65eag36dcg6294g0f66geca681ff0218" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_BeaconOfHope" />
         <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_LONG_TWILIGHT" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="2b1ca2c8-fa5e-48da-984b-5d733df6449d" />
@@ -1851,7 +1860,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="a3a835f7-1290-458b-5610-e279a5a47bca" />
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_LONG_TWILIGHT_BLUE" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="7e189e34-806c-c591-1674-9f048fc11ff4" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h0a028ad0g637fg0947g7bb4gddc91e0fea7f" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h0a028ad0g637fg0947g7bb4gddc91e0fea7f" version="2" />
         <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_LONG_TWILIGHT_BLUE" />
       </fields>
     </stat_object>
@@ -1860,7 +1869,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="aa04cc63-8325-0f1e-3faa-bdedd8367ea1" />
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_DAWNBRINGER" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h72149ecag553fg0d8fgc270gff5c7eb6b458" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hbe8b63b0ga907g5bf6g54d7g7fbd42c3a2b8" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hbe8b63b0ga907g5bf6g54d7g7fbd42c3a2b8" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Daylight" />
         <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_DAWNBRINGER" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="ForceOverhead" enumeration_type_name="StatusPropertyFlags" version="1" />
@@ -1873,7 +1882,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD_DAWNBRINGER_DAYSTAR" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="aa04cc63-8325-0f1e-3faa-bdedd8367ea1" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h34352208g67fag7c61g1771g2ffe5c76e04b" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he9ed9f62g0e48g8be3g0469g38837792f09d" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he9ed9f62g0e48g8be3g0469g38837792f09d" version="2" />
         <field name="StackId" type="StringTableFieldDefinition" value="STARCHILD_DAWNBRINGER_DAYSTAR" />
       </fields>
     </stat_object>

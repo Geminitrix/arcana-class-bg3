@@ -379,6 +379,8 @@ under `IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.So
 
 **Built 2026-12-11** (`_wip/Starchild/arc0025/130_light_in_the_dark.patch`, `` lines written by `120_mk_elpis_litd.pl` from the live entries). The passive (C6, `[1]` = `RegainHitPoints(SpellCastingAbilityModifier)`). No goal change: §2 already reads her with the passive. **Owner 2026-12-11:** the main heal of Outpouring (3), Hesperus (3) and Cleansing Rain (3) gets, right before the answer, `IF((HasStatus('STARCHILD_DUSK',context.Source) or HasStatus('STARCHILD_NIGHTFALL',context.Source)) and not HasStatus('STARCHILD_NIGHTFALL')):RegainHitPoints(SpellCastingAbilityModifier)` (Cleansing Rain heals only a marked ally: `and HasStatus('STARCHILD_DUSK')`); Elpis' Jar carries it from §12; not the Sun's spill, the tides or Phoenix Light. Her mark is never answered: Outpouring and Hesperus never target her; Cleansing Rain's answer pair gained `not Self()`. The variants were regenerated (only those 9 heals and their variants changed).
 
+**Changed 2026-12-15** (QA round 7, `[fechado] ARC-0025`; `_wip/Starchild/arc0025/219_round7.patch` by `219_mk_round7.pl`; backup `ARC-0025_2026-12-15_round7`). The passive's text tags *Dusk* and *Nightfall*.
+
 ### 14 · Card · *Tether* (level 9, card level 4, Action)
 
 `Target_Arcana_Drawn_Gen_Tether` (+ `_5`, `_6`) → `…_Starline`, `…_SolarWake`, `…_Undertow`; `STARCHILD_STARLINE`
@@ -389,6 +391,8 @@ under `IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.So
 | Starline / Solar Wake / Undertow | +2 AC until their turn / Burning 2 turns on enemies next to the start / half movement 2 turns | — | — |
 
 **Built 2026-12-11** (`_wip/Starchild/arc0025/140_tether.patch`; 8 variants, slot only). As built: an ally within 18 m, action + slot 4, Thorn Whip's presentation; the pull is the Lionheart's Shelter form, `Force(-9,OriginToEntity,Friendly)` (proven in game, LH94), not the Neutral form written above; a marked ally loses `SG_Stunned`, `SG_Restrained`, `SG_Paralyzed` before the pull; no answer. Starline `STARCHILD_STARLINE` (`AC(2)`, 1 turn, `TickType "StartTurn"`); Solar Wake and Undertow read the enemies within 2 m of the start before the pull (`AreaRadius 2`, every functor `TARGET:`, `TARGET:AOE:IF(Enemy() and not Dead())`): `BURNING` 2 turns, or `STARCHILD_UNDERTOW` (**new, Owner 2026-12-11**: `ActionResourceMultiplier(Movement,50,0)`, 2 turns). Status texts are drafts.
+
+**Changed 2026-12-15** (QA round 7, `[fechado] ARC-0025`; `_wip/Starchild/arc0025/219_round7.patch` by `219_mk_round7.pl`; backup `ARC-0025_2026-12-15_round7`). The Owner fixed Tether's stats in the Toolkit (it did not work; it works now; those edits are the Owner's). The text tags *Opportunity Attacks*, *Dusk*, *Nightfall*, *Stunned*, *Restrained*, *Paralysed*.
 
 ### 15 · Card · *Stillness* (level 9, card level 5, Action)
 
@@ -401,12 +405,16 @@ under `IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.So
 
 **Built 2026-12-11** (`_wip/Starchild/arc0025/150_stillness.patch`; 4 variants, slot only). As built: the Silence spell's form (`GROUND:Summon(edca6656-…,1,Projectile_AiHelper_Silence,,,STARCHILD_STILLNESS_AURA)`, 1 turn, no Concentration; Midnight 2 turns) and the 3.1 Equinox's: the aura gives enemies `STARCHILD_STILLNESS` (`SILENCED`'s Boosts + `IF(HasStatus('STARCHILD_DUSK',context.Target) or HasStatus('STARCHILD_NIGHTFALL',context.Target)):Disadvantage(AttackRoll)`), whose `OnRemoveFunctors` are `IF(not Dead() and not SavingThrow(Ability.Strength, SourceSpellDC())):ApplyStatus(RESTRAINED,100,1)`. **Owner 2026-12-11:** as the 3.1 Equinox, an enemy who walks out early also makes the save. Fixed Stars: `STARCHILD_STILLNESS_AURA_FIXED` gives `STARCHILD_STILLNESS_FIXED` (the save with Disadvantage); High Noon: `STARCHILD_STILLNESS_AURA_WIDE` (`AuraRadius 9`, the child `AreaRadius 9`) (all three new, Owner 2026-12-11). QA: the DC, read from the summoned zone. Status texts are drafts.
 
+**Changed 2026-12-15** (QA round 7, `[fechado] ARC-0025`; `_wip/Starchild/arc0025/219_round7.patch` by `219_mk_round7.pl`; backup `ARC-0025_2026-12-15_round7`). **High Noon** (Owner: the larger zone did not match its visual; "Todos no fim: Burning"): the normal 6 m zone and summon (`edca6656…`); `STARCHILD_STILLNESS_AURA_NOON` (`using` the aura) puts `STARCHILD_STILLNESS_NOON` (`using` the stillness), whose `OnRemoveFunctors` set every enemy still inside Burning 2 turns, then the Strength save or Restrained; `STARCHILD_STILLNESS_AURA_WIDE` removed. Texts tag *Silenced*, *Restrained*, *Disadvantage*, *Dusk*, *Nightfall*.
+
 ### 16 · Card · *Long Twilight* (level 10, card level 5, Action)
 
 `Target_Arcana_Drawn_Gen_LongTwilight` (+ `_6`) → `Shout_…_BlueHour`, `_GoldenHour`, `_LongNight`;
 `STARCHILD_LONG_TWILIGHT` (+ `_BLUE` for Blue Hour, New id) — the goal of §2 reads them.
 
 **Built 2026-12-11** (`_wip/Starchild/arc0025/160_long_twilight.patch`; 4 variants, slot only). As built: a `Target` container on herself with `Shout` children (Elpis' Jar's form, P1), action + slot 5, Beacon of Hope's presentation and area without Concentration (`AreaRadius 6`, `Ally() and not Dead()`, so she is in it). Blue Hour `STARCHILD_LONG_TWILIGHT_BLUE` 3 turns; Golden Hour `STARCHILD_LONG_TWILIGHT` 3 turns, `AreaRadius 9`; Long Night `STARCHILD_LONG_TWILIGHT` 4 turns. No goal change: `PROC_ARCANA_Starchild_Lines` already reads both (66.7 / 33.3). Status texts are drafts.
+
+**Changed 2026-12-15** (QA round 7, `[fechado] ARC-0025`; `_wip/Starchild/arc0025/219_round7.patch` by `219_mk_round7.pl`; backup `ARC-0025_2026-12-15_round7`). Texts tag *Dusk* and *hit points* (container and both statuses; *Nightfall* on Blue Hour's).
 
 ### 17 · Card · *Flare* (level 10, card level 5, Action, 3 copies)
 
@@ -418,6 +426,8 @@ under `IF(HasAnyStatus({'STARCHILD_DUSK','STARCHILD_NIGHTFALL'},{},{},context.So
 
 **Built 2026-12-11** (`_wip/Starchild/arc0025/170_flare.patch`; 4 variants, `upcast_die each`: `_6` 6d6 / 6d4 + mod). As built: Flame Strike's form (`Target_FlameStrike`: a `Target` spell on a point, `AreaRadius 3`, every creature in the area rolls the DEX save; its presentation). `SpellSuccess` (failed save) `IF(Enemy()):DealDamage(5d6,Fire,Magical);IF(Enemy()):ApplyStatus(BURNING,100,2)`, `SpellFail` `IF(Enemy()):DealDamage(5d6/2,Fire,Magical)`; both branches end with the answer for `Ally()` in Dusk or Nightfall (5d4 + mod, then the answer pair with `not Self()`), so a marked ally is healed whatever it rolls. Burning only on a failed save ("possibly", D24). No ground fire; no Light in the Dark (an area answer, as the Sun's spill). Supernova `GROUND:CreateExplosion(Projectile_Arcana_Inner_Spell_FlareCore)` (**new, Owner 2026-12-11**: 1 m, its own DEX save, 3d6 / half, enemies, no upcast); Solar Flare `AreaRadius 5`; Moonburn `BURNING` 3 turns + `STARCHILD_UNDERTOW` 1 turn on a failed save. The 3 copies are a deck matter (not in the stats).
 
+**Changed 2026-12-15** (QA round 7, `[fechado] ARC-0025`; `_wip/Starchild/arc0025/219_round7.patch` by `219_mk_round7.pl`; backup `ARC-0025_2026-12-15_round7`). Texts tag *Burning*, *Dusk*, *Nightfall*. Supernova says the centre's extra damage: the `Projectile_Arcana_Inner_Spell_FlareCore` explosion, 3d6 Fire to enemies within 1 m, Dexterity save halves (`DescriptionParams DealDamage(3d6,Fire)`; the same at levels 5 and 6). Moonburn's "slowed" is *Undertow* (`STARCHILD_UNDERTOW`).
+
 ### 18 · Card · *Dawnbringer* (capstone, level 11, card level 6, Action, long-rest cooldown, Unique)
 
 `Target_Arcana_Drawn_Gen_Dawnbringer` → `Shout_…_Daystar`, `_Sunrise`, `_Moonset`; `STARCHILD_DAWNBRINGER` — the heal
@@ -425,6 +435,8 @@ children's Dawn branch reads `IF(HasStatus('STARCHILD_NIGHTFALL') or (HasStatus(
 HasStatus('STARCHILD_DAWNBRINGER',context.Source)))`.
 
 **Built 2026-12-13** (`_wip/Starchild/arc0025/180_dawnbringer.patch`, written by `180_mk_dawnbringer.pl` from the live entries; a level-6 card, no variants). As built: a `Target` container on herself with `Shout` children (Elpis' Jar's form, P1), action + slot 6, `OncePerRest`, Daylight's presentation; each child puts `STARCHILD_DAWNBRINGER` on her, 3 turns (Moonset 4). The 15 answering heals (Outpouring 3, Hesperus 3, Cleansing Rain 3, Elpis' Jar 3, Flare 3) read the target's mark as Dawn = `(HasStatus('STARCHILD_NIGHTFALL') or (HasStatus('STARCHILD_DUSK') and HasStatus('STARCHILD_DAWNBRINGER',context.Source)))` and Dusk = `(HasStatus('STARCHILD_DUSK') and not HasStatus('STARCHILD_DAWNBRINGER',context.Source))` in every functor but the `RemoveStatus` of a mark: the Dawn heal, the Hymn's peak and `ANSWERED_NIGHTFALL_TECH` (**Owner 2026-12-13: counted 2**); Light in the Dark stays off a Dawn. **Owner 2026-12-13:** Daystar `STARCHILD_DAWNBRINGER_DAYSTAR`: the Dawn +N×1d4 (N = the heal's slot level, scaled by the variants; Hesperus 4d4, its level-9+ heal); Sunrise `STARCHILD_DAWNBRINGER_SUNRISE`: the Sun's spill heals +N×1d4 (Noonday Pour, Sunshower, Last Ray), not a wider spill (the radius is the spell's `AreaRadius`; D27 changed). Status texts are drafts.
+
+**Changed 2026-12-15** (QA round 7, `[fechado] ARC-0025`; `_wip/Starchild/arc0025/219_round7.patch` by `219_mk_round7.pl`; backup `ARC-0025_2026-12-15_round7`). Texts (container, status, Daystar child and status) tag *Dawn*, *Dusk*, *Nightfall*: "your heals answer Dusk as they answer Nightfall, with Dawn".
 
 ### 19 · The Awakening — 17 · The Star
 

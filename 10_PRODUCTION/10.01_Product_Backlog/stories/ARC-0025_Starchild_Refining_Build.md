@@ -565,3 +565,8 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   (every enemy still inside at the end Burning 2 turns, then the Strength save or Restrained);
   `STARCHILD_STILLNESS_AURA_WIDE` removed. **Tether:** the Owner fixed its stats in the Toolkit and it works (kept as
   is, only its text here). Checked on a scratch copy: check_enums OK (4517), check_cards OK. Apply on `[fechado] ARC-0025`.
+- 2026-12-15 — **QA round 7 applied** (`[fechado] ARC-0025`; backup `ARC-0025_2026-12-15_round7`): patch regenerated
+  from the game (unchanged) and applied. Checks: check_enums OK (4517), check_cards OK, check_osiris 53 goals 0 errors,
+  validate 0 errors (6 old warnings), selftest 1613 equal / 1 different (the known label), english.xml parses, no line
+  over 4095. Only this round's lines staged (2 rejected hunks next to the Owner's edits fixed by hand); the Owner's
+  Toolkit edits (Tether among them) stay unstaged. SPEC notes in §13–§18. Owner: retest the texts and High Noon.
