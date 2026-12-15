@@ -1,0 +1,56 @@
+---
+id: ARC-0046
+title: "Heartsong standards pass: the audit from the game, the level map v2, the Awakening model, then the build and a new QA"
+type: rework
+epic: EPIC_Rework_Subclasses
+subclass: resonant
+status: in_progress
+owner: Lead Class Designer
+implementation: owner
+priority: must
+value: 5
+effort: 4
+inputs: [21.04/_SUBCLASS_STANDARD.md, 21.04/_SUBCLASS_REFINING.md, 21.04/Heartsong/DESIGN.md, 21.04/Heartsong/DECISIONS.md, 05.00, 05.02/Heartsong.md, ARC-0017 (closed, superseded), game files via 51 (Progressions dump, Stats, Story goals), DECISIONS of Windborn WB16, Veilwalker DV35/DV45, Lionheart LH77/LH78/LH85/LH88, Starchild SC37/SC43]
+outputs: [21.04/Heartsong/REFINE_Heartsong_2026-12-15.md, 21.04/Heartsong/DECISIONS.md (R70+), then DESIGN.md, 25, 21.03/Heartsong.md, 55/SPEC_ARC-0046.md, 55/TOOLKIT_ARC-0046.md, 61.02/Heartsong/QA_ARC-0046.md, 05.02/Heartsong.md]
+blocked_by: []
+sprint: S01
+created: 2026-12-15
+---
+
+# ARC-0046 · Heartsong standards pass
+
+**Goal:** bring the Heartsong, as it is in the game today, to the standards the four finished subclasses follow (the
+level map v2, the Awakening of standard §7.1, one Osiris goal per feature, ids v2), then build it and test it level by
+level.
+**Intent:** a level-up the player feels at every level 1–12 — something new and announced at each one, no dense
+level — and an Awakening whose peak happens in a normal fight.
+
+The Owner's call when closing ARC-0017 (2026-12-09): *"the Heartsong and the Palerider go through a mini rework (audit)
+to the new subclass standards; everything related to them can become obsolete, a new QA will be written"*. The audit
+starts from the game.
+
+## Acceptance criteria
+
+- [x] Audit from the game: `21.04/Heartsong/REFINE_Heartsong_2026-12-15.md` (findings F1–F10, level map options A/B/C)
+- [x] Owner's verdict on every finding logged (R70–R78)
+- [ ] Open questions answered one per message, each logged as an R line: Tier III goal size, Tier III name, how the
+      level-up announces what arrives (mechanism), Emotional Overload ranks at 4 and 8 (technique, T2)
+- [ ] `DESIGN.md` rewritten to the result; propagation (00.08) — `21.03`, `25`, `32.01`, `05` — `check_propagation` OK
+- [ ] Design gate and Narrative gate
+- [ ] `SPEC_ARC-0046` and `TOOLKIT_ARC-0046` in implementation order (OR-5); `QA_ARC-0046` level by level, before the build
+- [ ] Build typed by the Owner and verified (OR-11); `QA_ARC-0046` played levels 1–12
+- [ ] Close: `05` updated, patch-notes line, `/fechar-ticket`
+
+## Gates
+
+- [ ] Design gate (`21.04/_SUBCLASS_STANDARD.md` §15)
+- [ ] Narrative gate (`32.04`)
+- [ ] DoD (`00.03`)
+
+## Log
+
+- 2026-12-15 — created. Audit from the game (dump_progression, Stats and Story goals of 51) against the four finished
+  subclasses. The Owner answered every finding the same day (R70–R78): level map option A, the level-up announces what
+  arrives, the Tier III goal goes down, the Awakening moves to §7.1, one goal per feature, `CompassionTrust` becomes
+  `Inner`, documents follow the game, a new QA level by level. **Not adopted:** card level = the slot of the level it
+  arrives (F4) — a card's level is its Thread cost on PC and follows its power; a spell-level audit comes later (R73).

@@ -4,6 +4,7 @@
 
 | Ticket | Title | Type | Owner | Priority | Value/Effort | Status | Impl. | Sprint |
 |---|---|---|---|---|---|---|---|---|
+| [ARC-0046](stories/ARC-0046_Heartsong_Standards_Pass.md) | "Heartsong standards pass: the audit from the game, the level map v2, the Awakening model, then the build and a new QA" | rework | Lead Class Designer | must | 5/4 | in_progress | owner | S01 |
 | [ARC-0006](stories/ARC-0006_Player_Guide_Resonant.md) | Player guide — the Resonant page matches the raised subclass | docs | Producer | should | 3/2 | backlog | claude |  |
 | [ARC-0045](stories/ARC-0045_Veilwalker_Seed_Bursts_Only_On_Hers.md) | "Veilwalker: only her own spells burst her Seed (another Arcana's never do)" | bug | Mod Engineer | should | 3/2 | in_qa | owner | S01 |
 | [ARC-0015](stories/ARC-0015_Kingmaker_Priority_Icons.md) | Kingmaker: own icons for the entries that share Crown of Madness and Detect Thoughts | feature | Icon Artist | should | 3/3 | backlog | pending |  |

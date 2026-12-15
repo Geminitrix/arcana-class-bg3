@@ -5,8 +5,9 @@
 ## To Do (0)
 
 
-## In Progress (0)
+## In Progress (1)
 
+- **ARC-0046** "Heartsong standards pass: the audit from the game, the level map v2, the Awakening model, then the build and a new QA"
 
 ## In Review (0)
 
