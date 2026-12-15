@@ -33,7 +33,7 @@ starts from the game.
 
 - [x] Audit from the game: `21.04/Heartsong/REFINE_Heartsong_2026-12-15.md` (findings F1–F10, level map options A/B/C)
 - [x] Owner's verdict on every finding logged (R70–R78)
-- [ ] Open questions answered one per message, each logged as an R line: Tier III goal size (R79, 3 / 5 / 8), Tier III name, how the
+- [ ] Open questions answered one per message, each logged as an R line: Tier III goal size (R79, 3 / 5 / 8), Tier III name (R80, The Golden Ewer), how the
       level-up announces what arrives (mechanism), Emotional Overload ranks at 4 and 8 (technique, T2)
 - [ ] `DESIGN.md` rewritten to the result; propagation (00.08) — `21.03`, `25`, `32.01`, `05` — `check_propagation` OK
 - [ ] Design gate and Narrative gate
