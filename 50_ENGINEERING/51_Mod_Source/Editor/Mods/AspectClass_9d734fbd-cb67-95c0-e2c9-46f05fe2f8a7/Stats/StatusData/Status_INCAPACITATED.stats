@@ -5,6 +5,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="b59bc823-d4fa-45ed-b4eb-fe47ebff0ed1" />
         <field name="Name" type="NameTableFieldDefinition" value="VEILWALKER INCAPACITATED STATUS" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h157b4dd1g6123ga70ag3ab7g24b9027ab46b" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -19,10 +20,11 @@
         <field name="RemoveConditions" type="RollConditionsTableFieldDefinition" value="SavingThrow(Ability.Wisdom, SourceSpellDC(), false, HasAnyStatus({'DOUBT_2','DOUBT_3'},{},{},context.Target))" />
       </fields>
     </stat_object>
-    <stat_object color="#FF4B47C2" is_substat="false">
+    <stat_object color="#FFFA8072" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="9adb0aa5-1bc0-3d35-93c1-60f257985231" />
         <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG INCAPACITATED STATUS" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9469ea00gfbcbg9a3egd841g08d68253591a" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -34,7 +36,6 @@
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h5614372ege12bg0f93g878fga256fbeb1105" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Illusion_HypnoticPattern" />
         <field name="StackId" type="StringTableFieldDefinition" value="FEELING_AWE" />
-        <field name="StackType" type="EnumerationTableFieldDefinition" value="Additive" enumeration_type_name="StatusStackType" version="1" />
         <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(MOOD_APPREHENSIVE);RemoveStatus(MOOD_DISTRACTED);BreakConcentration()" />
       </fields>
     </stat_object>
@@ -64,5 +65,6 @@
         <field name="StackId" type="StringTableFieldDefinition" value="EMOTION" />
         <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(MOOD_DISTRACTED);BreakConcentration();ApplyStatus(HEARTSONG_EXCESS_SPENT,100,-1)" />
       </fields>
-    </stat_object></stat_objects>
+    </stat_object>
+  </stat_objects>
 </stats>

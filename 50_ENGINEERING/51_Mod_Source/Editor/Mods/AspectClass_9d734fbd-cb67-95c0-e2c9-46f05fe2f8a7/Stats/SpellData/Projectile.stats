@@ -5,6 +5,18 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="f5082126-a3ec-207c-30e3-95a45fcf078f" />
         <field name="Name" type="NameTableFieldDefinition" value="DEBUG SPELLS" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="0898eafb-9a9d-4d37-a793-e823d0867431" />
+        <field name="Name" type="NameTableFieldDefinition" value="DEBUG_SeedOfDoubt" />
+        <field name="Using" type="BaseClassTableFieldDefinition" value="c2a79933-9cfc-447a-add6-f96d24d4b34f" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="DealDamage(1,Force,Magical);ApplyStatus(SEED_TECH,100,0);ApplyStatus(SELF,SEED_OF_DOUBT_LAST_CASTED,100,-1);" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1,Force)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(1,Force)" />
+        <field name="UseCosts" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
       </fields>
     </stat_object>
     <stat_object color="#FFFF69B4" is_substat="false">
@@ -108,17 +120,6 @@
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6;" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="DealDamage(6d6,Force,Magical);ApplyStatus(SEED_TECH,100,0);ApplyStatus(SELF,SEED_OF_DOUBT_LAST_CASTED,100,-1)" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(6d6,Force)" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="0898eafb-9a9d-4d37-a793-e823d0867431" />
-        <field name="Name" type="NameTableFieldDefinition" value="DEBUG_SeedOfDoubt" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="c2a79933-9cfc-447a-add6-f96d24d4b34f" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="DealDamage(1,Force,Magical);ApplyStatus(SEED_TECH,100,0);ApplyStatus(SELF,SEED_OF_DOUBT_LAST_CASTED,100,-1);" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1,Force)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(1,Force)" />
-        <field name="UseCosts" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -380,10 +381,8 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="07b32acb-5c75-2258-45d1-4e1ccfbf82f3" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Created_Spell_Comet_ShootingStar" />
-        <field name="Using" type="BaseClassTableFieldDefinition" value="21ced5ea-35c7-44d2-af54-6219a50ca455" />
         <field name="Level" type="IntegerTableFieldDefinition" value="1" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Drawn_Gen_Comet" />
-        <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(2d8,Radiant,Magical);ApplyStatus(STARCHILD_COMET_SLOW,100,1);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_GuidingBolt" />
@@ -391,13 +390,31 @@
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7ba51869gba20gef90g9250g041b72827a9f" version="1" />
         <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="hbae0ab9fg868dgcfd5gbd69g6e2783b4005b" version="1" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(2d8,Radiant)" />
-        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_COMET_SLOW,100,1);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
-        <field name="TooltipUpcastDescription" type="GuidObjectTableFieldDefinition" clear_inherited_value="true" value="" />
-        <field name="TooltipUpcastDescriptionParams" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_COMET_SLOW,100,1);ApplyStatus(STARCHILD_AFTERGLOW,100,2)" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
         <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:1" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_STARS')" />
+        <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Evocation" enumeration_type_name="SpellSchool" version="1" />
+        <field name="TargetFloor" type="StringTableFieldDefinition" value="-1" />
+        <field name="TargetRadius" type="StringTableFieldDefinition" value="18" />
+        <field name="SpellRoll" type="StringTableFieldDefinition" value="Attack(AttackType.RangedSpellAttack)" />
+        <field name="ProjectileCount" type="StringTableFieldDefinition" value="1" />
+        <field name="Trajectories" type="StringTableFieldDefinition" value="c63c4527-1bdf-4635-ad59-7d7e2f666fa3" />
+        <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="RangedSpellAttack" />
+        <field name="PrepareSound" type="StringTableFieldDefinition" value="Spell_Prepare_Damage_Radiant_Gen_L1to3" />
+        <field name="PrepareLoopSound" type="StringTableFieldDefinition" value="Spell_Prepare_Damage_Radiant_Gen_L1to3" />
+        <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Damage_Radiant_GuidingBolt_L1to3" />
+        <field name="PreviewCursor" type="EnumerationTableFieldDefinition" value="Cast" enumeration_type_name="CursorMode" version="1" />
+        <field name="CycleConditions" type="StringTableFieldDefinition" value="Enemy() and not Dead()" />
+        <field name="VerbalIntent" type="EnumerationTableFieldDefinition" value="Damage" enumeration_type_name="VerbalIntent" version="1" />
+        <field name="SpellStyleGroup" type="EnumerationTableFieldDefinition" value="Class" enumeration_type_name="SpellStyleGroup" version="1" />
+        <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="HasSomaticComponent;HasVerbalComponent;IsSpell;HasHighGroundRangeExtension;RangeIgnoreVerticalThreshold;IsHarmful" enumeration_type_name="SpellFlagList" version="1" />
+        <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_External" enumeration_type_name="HitAnimationType" version="1" />
+        <field name="SpellPrepareCost" type="IntegerTableFieldDefinition" value="1" />
+        <field name="PrepareEffect" type="GuidObjectTableFieldDefinition" value="51422dfb-bc78-42aa-8c63-67e17535d77e" />
+        <field name="CastEffect" type="GuidObjectTableFieldDefinition" value="79a465b8-6054-47f8-92e4-9c340f96dd77" />
+        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Radiant" enumeration_type_name="Damage Type" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -472,11 +489,13 @@
         <field name="Using" type="BaseClassTableFieldDefinition" value="07b32acb-5c75-2258-45d1-4e1ccfbf82f3" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(1d8,Radiant,Magical);ApplyStatus(STARCHILD_COMET_SLOW,100,1);ApplyStatus(STARCHILD_SUNSPARK_TECH,100,1);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h9ea8b749gaf97g141eg05bdg0a511b564b68" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h6e58dc2bge1d5g5865gf273gf174ef51215f" version="1" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(1d8,Radiant);DealDamage(1d4,Radiant)" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h6e58dc2bge1d5g5865gf273gf174ef51215f" version="2" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(1d8,Radiant)" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_SUN')" />
         <field name="Level" type="IntegerTableFieldDefinition" value="1" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:1" />
+        <field name="AreaRadius" type="IntegerTableFieldDefinition" value="3" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1d4,Radiant)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -489,7 +508,8 @@
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="2" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:2" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(2d8,Radiant,Magical);ApplyStatus(STARCHILD_COMET_SLOW,100,1);ApplyStatus(STARCHILD_SUNSPARK_TECH,100,1);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(2d8,Radiant);DealDamage(2d4,Radiant)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(2d8,Radiant)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(2d4,Radiant)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -502,7 +522,8 @@
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="3" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:3" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(3d8,Radiant,Magical);ApplyStatus(STARCHILD_COMET_SLOW,100,1);ApplyStatus(STARCHILD_SUNSPARK_TECH,100,1);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(3d8,Radiant);DealDamage(3d4,Radiant)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(3d8,Radiant)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(3d4,Radiant)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -515,7 +536,8 @@
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="4" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:4" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(4d8,Radiant,Magical);ApplyStatus(STARCHILD_COMET_SLOW,100,1);ApplyStatus(STARCHILD_SUNSPARK_TECH,100,1);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(4d8,Radiant);DealDamage(4d4,Radiant)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(4d8,Radiant)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(4d4,Radiant)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -528,7 +550,8 @@
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="5" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:5" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(5d8,Radiant,Magical);ApplyStatus(STARCHILD_COMET_SLOW,100,1);ApplyStatus(STARCHILD_SUNSPARK_TECH,100,1);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(5d8,Radiant);DealDamage(5d4,Radiant)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(5d8,Radiant)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(5d4,Radiant)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -541,7 +564,8 @@
         <field name="PowerLevel" type="IntegerTableFieldDefinition" value="6" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
         <field name="SpellSuccess" type="StringTableFieldDefinition" value="DealDamage(6d8,Radiant,Magical);ApplyStatus(STARCHILD_COMET_SLOW,100,1);ApplyStatus(STARCHILD_SUNSPARK_TECH,100,1);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
-        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(6d8,Radiant);DealDamage(6d4,Radiant)" />
+        <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(6d8,Radiant)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(6d4,Radiant)" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -553,7 +577,7 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hc5ecffb9g720eg2b12g96d7gda5c47fe694b" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7a290924g5150g99f6g2c1fge59e66a746ee" version="1" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(1d8,Radiant)" />
-        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(HAMSTRING,100,2);ApplyStatus(SELF,STARCHILD_AFTERGLOW,100,2)" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(HAMSTRING,100,2);ApplyStatus(STARCHILD_AFTERGLOW,100,2)" />
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_MOON')" />
         <field name="Level" type="IntegerTableFieldDefinition" value="1" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:1" />
@@ -626,20 +650,6 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
-        <field name="UUID" type="IdTableFieldDefinition" value="5b420678-917f-3ece-43b3-21870e365467" />
-        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Outpouring_Sunburn" />
-        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not ClassLevelHigherOrEqualThan(7,'Arcana',context.Source)):DealDamage(1d4,Fire,Magical);AOE:IF(Enemy() and not Dead() and ClassLevelHigherOrEqualThan(7,'Arcana',context.Source)):DealDamage(2d4,Fire,Magical)" />
-        <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
-        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead()" />
-        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h17e2b908g3d46g740fg9aa2ge31fd0e75a5c" version="1" />
-        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
-        <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
-        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
-        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
-      </fields>
-    </stat_object>
-    <stat_object is_substat="false">
-      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="875d6246-702a-8cfb-3a32-1f3a4424f7c4" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_FlareCore" />
         <field name="Level" type="IntegerTableFieldDefinition" value="5" />
@@ -658,6 +668,7 @@
         <field name="SpellFlags" type="EnumerationListTableFieldDefinition" value="IsHarmful;IsSpell" enumeration_type_name="SpellFlagList" version="1" />
         <field name="HitAnimationType" type="EnumerationTableFieldDefinition" value="MagicalDamage_External" enumeration_type_name="HitAnimationType" version="1" />
         <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -672,6 +683,7 @@
         <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
         <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -712,6 +724,21 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_EclipseSpill_6" />
         <field name="Using" type="BaseClassTableFieldDefinition" value="267f4573-98d4-a5ca-654d-7aa5393f726b" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Ally() and not Self() and not Dead() and not HasStatus('STARCHILD_SPILL_TECH')):RegainHitPoints(6d4);AOE:IF(Enemy() and not Dead()):DealDamage(2d4,Fire,Magical)" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="5b420678-917f-3ece-43b3-21870e365467" />
+        <field name="Name" type="NameTableFieldDefinition" value="Arcana_Inner_Spell_Outpouring_Sunburn" />
+        <field name="SpellProperties" type="StringTableFieldDefinition" value="AOE:IF(Enemy() and not Dead() and not ClassLevelHigherOrEqualThan(7,'Arcana',context.Source)):DealDamage(1d4,Fire,Magical);AOE:IF(Enemy() and not Dead() and ClassLevelHigherOrEqualThan(7,'Arcana',context.Source)):DealDamage(2d4,Fire,Magical)" />
+        <field name="ExplodeRadius" type="IntegerTableFieldDefinition" value="2" />
+        <field name="TargetConditions" type="StringTableFieldDefinition" value="not Dead()" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h17e2b908g3d46g740fg9aa2ge31fd0e75a5c" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_HealingWord" />
+        <field name="Trajectories" type="StringTableFieldDefinition" value="ff93ba9c-124c-454e-ac8c-436c136bcef2,75d615be-9277-6e22-6c17-fa51981d7560,8c00238b-549d-dc71-8fcb-42ba68bae142" />
+        <field name="DamageType" type="EnumerationTableFieldDefinition" value="Fire" enumeration_type_name="Damage Type" version="1" />
+        <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -1015,6 +1042,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="71ab89f2-03eb-4005-b2b4-d28849592a80" />
         <field name="Name" type="NameTableFieldDefinition" value="KINGMAKER SPELLS" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;38cdb41c-2eec-4e03-bb31-83cff0346c35,,;85414f5f-b448-4dda-9370-1b6c4b38b561,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -1056,6 +1084,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="9c397d49-23ff-177e-2675-0f2e786f3792" />
         <field name="Name" type="NameTableFieldDefinition" value="LIONHEART SPELLS" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="b6bebde2-ecff-4df6-9d24-cd9fabb9fe79,,;,,;f49c1788-7819-481f-9b83-2344d708e682,,;8ee67630-f1c7-441d-aaf6-fa4633c890da,,;f8fe2e89-2313-48f7-963c-0907b6306fd1,,;,,;5abe3725-c152-42de-98c8-0dbf872e1ff2,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">

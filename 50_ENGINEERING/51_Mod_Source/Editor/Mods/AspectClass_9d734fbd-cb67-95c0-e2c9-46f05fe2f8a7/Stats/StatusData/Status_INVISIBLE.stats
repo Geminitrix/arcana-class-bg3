@@ -5,6 +5,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="2c75a8d3-9956-98f8-c491-0ca55848d6a9" />
         <field name="Name" type="NameTableFieldDefinition" value="VEILWALKER INVISIBLE STATUS" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h2b582484ged35g8130g224ag895a451bdcfc" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -20,5 +21,6 @@
         <field name="StatusGroups" type="EnumerationListTableFieldDefinition" clear_inherited_value="true" value="" enumeration_type_name="StatusGroupFlags" version="1" />
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" clear_inherited_value="true" value="" />
       </fields>
-    </stat_object></stat_objects>
+    </stat_object>
+  </stat_objects>
 </stats>

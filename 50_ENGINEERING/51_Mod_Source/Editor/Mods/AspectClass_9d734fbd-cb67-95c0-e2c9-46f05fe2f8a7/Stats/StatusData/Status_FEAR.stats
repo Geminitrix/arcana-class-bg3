@@ -1,10 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <stats stat_object_definition_id="1d8c865f-bfa7-4f37-b0e4-2bdc12ecf6be">
   <stat_objects>
-    <stat_object color="#FF4B47C2" is_substat="false">
+    <stat_object color="#FFFA8072" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="19fb404f-6526-0f4d-04e4-388100a9295a" />
         <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG FEAR STATUS" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h545b1e16ga716g59f3gb3c7gfef617a1cd60" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -21,5 +22,6 @@
         <field name="TooltipSave" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
         <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="RemoveStatus(MOOD_APPREHENSIVE);ApplyStatus(HEARTSONG_EXCESS_SPENT,100,-1)" />
       </fields>
-    </stat_object></stat_objects>
+    </stat_object>
+  </stat_objects>
 </stats>

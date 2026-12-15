@@ -1839,7 +1839,7 @@
   <content contentuid="h3b4f35e0g2953gadffg1350g1583d9a2d47b" version="1">Shooting Star</content>
   <content contentuid="h7ba51869gba20gef90g9250g041b72827a9f" version="1">The star strikes harder.</content>
   <content contentuid="h9ea8b749gaf97g141eg05bdg0a511b564b68" version="1">Sunspark</content>
-  <content contentuid="h6e58dc2bge1d5g5865gf273gf174ef51215f" version="1">Radiant sparks scatter onto enemies nearby.</content>
+  <content contentuid="h6e58dc2bge1d5g5865gf273gf174ef51215f" version="2">Radiant sparks scatter onto enemies nearby, dealing [1] to them.</content>
   <content contentuid="hc5ecffb9g720eg2b12g96d7gda5c47fe694b" version="1">Crescent Dart</content>
   <content contentuid="h7a290924g5150g99f6g2c1fge59e66a746ee" version="1">The target's movement speed is halved for longer.</content>
   <content contentuid="h5042b149gcd25g90dagb2d4g0810ce54b476" version="1">Afterglow</content>
@@ -1850,7 +1850,7 @@
   <content contentuid="haacdb3e4g093cgfa9cg518cg8a52bf4d4203" version="1">Lodestar Balm</content>
   <content contentuid="hcd73fba1g765fg9ffcg3940g1ea737d86569" version="1">A focused heal, all of it on one ally.</content>
   <content contentuid="h17e2b908g3d46g740fg9aa2ge31fd0e75a5c" version="1">Noonday Pour</content>
-  <content contentuid="h7fa0d260gd2cbg49dbgd383ga6f94627babe" version="1">Heal an ally; the light spills onto allies nearby and burns enemies beside them.</content>
+  <content contentuid="h7fa0d260gd2cbg49dbgd383ga6f94627babe" version="3">Heal an ally; the light spills onto allies nearby healing them [1] and burns enemies beside them for [2].</content>
   <content contentuid="h95229ff3g6c83g4837g68f9gdcd5c32d43ef" version="1">Rising Tide</content>
   <content contentuid="h0d168230g9107gdd3eg61fcg3a69b1434f35" version="1">Heal an ally now and again at the start of the next 2 turns; those who strike them are chilled.</content>
   <content contentuid="h92d80099g52a1g63b9g80ecgbc0c0b1dafe9" version="1">Regains [1] hit points at the start of each turn. Enemies that hit this character have their movement speed reduced by [2].</content>
@@ -2007,8 +2007,59 @@
   <content contentuid="h57bc1c11gf2e0ge8ffge800gda18ecae5a78" version="1">Starfall: Moon</content>
   <content contentuid="h427234b8g4f7fg3fa7g9dcfgc7a4024b2ebc" version="1">Your next hit on an enemy within 2 turns halves its movement speed for 2 turns.</content>
   <content contentuid="h3841aff3g7ba3gc8f5g9ecdge68b7826cc75" version="1">Your next hit on an enemy within 2 turns halves its movement speed for 3 turns.</content>
+  <content contentuid="h157b4dd1g6123ga70ag3ab7g24b9027ab46b" version="1">VEILWALKER INCAPACITATED STATUS</content>
+  <content contentuid="h9469ea00gfbcbg9a3egd841g08d68253591a" version="1">HEARTSONG INCAPACITATED STATUS</content>
+  <content contentuid="h2b582484ged35g8130g224ag895a451bdcfc" version="1">VEILWALKER INVISIBLE STATUS</content>
+  <content contentuid="h8eec91f2g63dbgf42eg6e15g1fb4a8a9d672" version="1">%%% EMPTY</content>
+  <content contentuid="h5fe74032g386dg6232g2409g512b8fc8454b" version="1">%%% EMPTY</content>
+  <content contentuid="h05bfb71fg9adfg81f7ga055g623d3225137d" version="1">%%% EMPTY</content>
+  <content contentuid="h0ae0317ege2eeg34efgb22egdda9dfc0a1f9" version="1">%%% EMPTY</content>
+  <content contentuid="h4cd41ddfga741g41c0gb3ccgac90d5061d4f" version="1">%%% EMPTY</content>
+  <content contentuid="h69b46ec8ge9bbge014g6ac1gb37012d42aac" version="1">%%% EMPTY</content>
+  <content contentuid="hbc579e7fgeaceg9373g10d2g3115f55b1b1a" version="1">%%% EMPTY</content>
+  <content contentuid="h1caca591g8fedg6baeg97e0gec2a0cf1fe75" version="1">%%% EMPTY</content>
+  <content contentuid="he0a2a453g371dg6c7fg1e70g18f9afb2143e" version="1">%%% EMPTY</content>
+  <content contentuid="h5de4b746g18adg4d3egc20ag4faa0178a371" version="1">HEARTSONG STATUS</content>
+  <content contentuid="hcdd0887ag4d6bg23d1g3248g7fc91f074692" version="1">KINGMAKER STATUS</content>
+  <content contentuid="h85e430dbg9200g6da5g3e82g0434419a7acc" version="1">%%% EMPTY</content>
+  <content contentuid="ha66dfc2bgfdecg00d8g0b79g5aeab7fb6cbd" version="1">%%% EMPTY</content>
+  <content contentuid="h3b3b9eb4gffa4g68ecg6af1gdacaa99e7669" version="1">%%% EMPTY</content>
+  <content contentuid="hd0b0fc48g0995g5907g2265g7125da1dbd32" version="1">%%% EMPTY</content>
+  <content contentuid="hca87d474g8e95g0d7bgb2b6g0c997381a38a" version="1">%%% EMPTY</content>
+  <content contentuid="h401214b2g5ae9gbe52g14efg874138e041eb" version="1">%%% EMPTY</content>
+  <content contentuid="he0513ac9g5c8cg5255g553egb01205c3f2f6" version="1">%%% EMPTY</content>
+  <content contentuid="he0b13fb7gc906gc784gd344gfc1ab8ac3749" version="1">%%% EMPTY</content>
+  <content contentuid="h392d3f6dg0872gc834g87cbg121937bbf075" version="1">%%% EMPTY</content>
+  <content contentuid="hd7efe13ege168gc483gd1d8g16058c27ed32" version="1">%%% EMPTY</content>
+  <content contentuid="h1e615e90g6d99g7a9bg876cgd87417b6fd38" version="1">%%% EMPTY</content>
+  <content contentuid="h77ce3383g83e4g899dg7e7eg6e91b491623d" version="1">%%% EMPTY</content>
+  <content contentuid="hb487b7f4g87e1gff62gef45g3bde09d2907a" version="1">%%% EMPTY</content>
+  <content contentuid="h5e203e66g2099gbe31g2ca5ge2f18871a384" version="1">%%% EMPTY</content>
+  <content contentuid="h845946e0g12f3g7ab7gb74fg847a632a8d6d" version="1">%%% EMPTY</content>
+  <content contentuid="h5719f5d8g174ega5e5gf5dcgd639915936dd" version="1">LIONHEART STATUS</content>
+  <content contentuid="ha562b482ga6abg5e40gfdb6g87bba591c3f5" version="1">STARCHILD DOWNED STATUS</content>
+  <content contentuid="h1e368b25g08f2g6943g732dg05b489ee23d6" version="1">PALERIDER DOWNED STATUS</content>
+  <content contentuid="h08250524g3fb1gb63fg5a87ge660e9ead887" version="1">LIONHEART DOWNED STATUS</content>
+  <content contentuid="h25cb50b1gcb89gb486gccfbg04302da66646" version="1">VEILWALKER EFFECT STATUS</content>
+  <content contentuid="h5ef771efg94d8g35abg823cg3f0da0623a3e" version="1">WINDBORN EFFECT STATUS</content>
+  <content contentuid="h0c39c55cg0bb4ga28fg5bc9g04edab4234ae" version="1">Use your reaction to reduce the damage from ranged weapon attacks made by non-&lt;LSTag Type="Status" Tooltip="WINDSWEPT"&gt;Windswept&lt;/LSTag&gt; enemies by 1d10 + your Dexterity &lt;LSTag Tooltip="AbilityModifier"&gt;Modifier&lt;/LSTag&gt; + your Arcana level. If the damage is reduced to 0, you can &lt;LSTag Type="Spell" Tooltip="Projectile_Arcana_Inner_Spell_GaleDeflection"&gt;Deflect the Missile&lt;/LSTag&gt;.</content>
+  <content contentuid="h545b1e16ga716g59f3gb3c7gfef617a1cd60" version="1">HEARTSONG FEAR STATUS</content>
+  <content contentuid="h26f0fceegae63ga5f3g19d4gc4196be6cf65" version="3">DEBUG: Damage 50%</content>
+  <content contentuid="h73339609g0cf0g6b72g92d9g25f34f2da14e" version="3">Damage 50%</content>
+  <content contentuid="h265da6cbgae4dg6d3eg096bg84de553e213a" version="3">DEBUG: Damage 75%</content>
+  <content contentuid="h3f1ff767g905cgf3d9ge3bag3f5ba5029f36" version="3">Damage 75%</content>
+  <content contentuid="hf6628e07ge749g7339g431cgda49b7d3e5e5" version="1">No One</content>
+  <content contentuid="h24f67dddgb8ebg5ae8gcf72g4bba3c93ac31" version="1">DEBUG: Poison</content>
+  <content contentuid="h0c632389g1273g0404g9d94gfb575a4a2474" version="1">Poison</content>
+  <content contentuid="hf8ee0005g711age07fg8258gde2f3832800b" version="1">DEBUG: Petrify</content>
+  <content contentuid="h730318d8g169fg8608gbe03g8167b0ca38c8" version="1">Petrify</content>
   <content contentuid="hc343f095g07f1g92d0gcf9ag52a73967d8c2" version="1">Dawn</content>
   <content contentuid="h8935671ag7842geef2g7e9bg506306c46372" version="1">The Starchild's heal on this ally is a Dawn: it heals more, and her Hymn is at its peak.</content>
   <content contentuid="h4618a82fg1a19gdbccgef70gdcdf66eae510" version="1">Corona Heat</content>
+  <content contentuid="hfd6b8a07g748fg74c5g738cg04cc9607fd96" version="2">Silence</content>
+  <content contentuid="hfaf71676g82cdg3064gd627g05e42c3360b6" version="1">DEBUG: Stun</content>
+  <content contentuid="h0dc1d63agac9fg529cg3dcag2eaf8ac7b71a" version="1">Stun</content>
+  <content contentuid="h1958a7d7g503eg2ac8g335fgc8558faed2c9" version="2">DEBUG: Damage 40%</content>
+  <content contentuid="hc199c727ge78eg87cag3562g9f46a7a71cc6" version="2">Damage 40%</content>
   <content contentuid="h8391187fg9c1bgc349g3ed5g6b87db881fd0" version="1">The field is still. This creature is &lt;LSTag Type="Status" Tooltip="SILENCED"&gt;Silenced&lt;/LSTag&gt; and has &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on attacks against allies in &lt;LSTag Type="Status" Tooltip="STARCHILD_DUSK"&gt;Dusk&lt;/LSTag&gt; or &lt;LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL"&gt;Nightfall&lt;/LSTag&gt;. When the stillness leaves it, it is set &lt;LSTag Type="Status" Tooltip="BURNING"&gt;Burning&lt;/LSTag&gt; for 2 turns and must succeed a Strength saving throw or be &lt;LSTag Type="Status" Tooltip="RESTRAINED"&gt;Restrained&lt;/LSTag&gt;.</content>
 </contentList>

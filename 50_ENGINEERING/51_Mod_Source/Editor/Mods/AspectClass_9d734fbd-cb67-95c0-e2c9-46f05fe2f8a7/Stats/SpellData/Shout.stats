@@ -1088,7 +1088,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="1eed1f08-474a-4a80-a170-ef74795476c3" />
         <field name="Name" type="NameTableFieldDefinition" value="VEILWALKER SPELLS" />
-        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="b94b9184-9bd0-4840-be7d-003700173b37,,;,,;5df11e35-f081-44f7-bd6f-7049d0e533cd,,;8dccb0f6-24e3-44b7-a60b-1f217b7db523,,;066f8e0e-b3e1-4b76-a473-d1e23a3b7230,,;,,;7a28f440-1b0b-4a18-96a8-3767959b601a,,;,,;,," />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="dd86aa43-8189-4d9f-9a5c-454b5fe4a197,,;,,;bcc3b0d9-f04f-4448-aab0-e0ad641167cc,,;bf924cc6-8b39-4c3b-b1c0-eda264cf6150,,;cc5b0caf-3ed1-4711-a50d-11dc3f1fdc6a,,;,,;1715b877-4512-472e-9bd0-fd568a112e90,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -2035,7 +2035,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="ab0b0217-d448-4b5d-8163-961b19894e25" />
         <field name="Name" type="NameTableFieldDefinition" value="STARCHILD SPELLS" />
-        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="03496c4a-49e0-4132-b585-3e5ecd1ad8e5,,;,,;5e7e63e1-0e69-46e7-ade7-fe3dadcc9184,,;e9ad50df-e7f1-43a0-b782-4c08f92b0f5a,,;a9682ef9-5d9e-4ac0-8144-2c7fe6eb868c,,;,,;32fb4d91-7fde-4b05-9144-ea87b9a4284a,,;,,;,," />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;7abe77ed-9c77-4eac-872c-5b8caed070b6,,;cb171bda-f065-4520-b470-e447f678ba1f,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -2046,7 +2046,6 @@
         <field name="SpellSchool" type="EnumerationTableFieldDefinition" value="Evocation" enumeration_type_name="SpellSchool" version="1" />
         <field name="SpellContainerID" type="StringTableFieldDefinition" value="Target_Arcana_Util_Gen_SingAHymn" />
         <field name="ContainerSpells" type="StringTableFieldDefinition" clear_inherited_value="true" value="" />
-        <field name="Cooldown" type="EnumerationTableFieldDefinition" value="OncePerRest" enumeration_type_name="CooldownType" version="1" />
         <field name="SpellProperties" type="StringTableFieldDefinition" value="RemoveStatus(SELF,STARCHILD_HYMN_SUN);RemoveStatus(SELF,STARCHILD_HYMN_MOON);ApplyStatus(SELF,STARCHILD_HYMN_STARS,100,-1);RemoveStatus(SELF,STARCHILD_UNSUNG)" />
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Self()" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_StarryForm_Archer" />
@@ -2386,7 +2385,7 @@
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_STARS')" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_MassHealingWord" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h1c246a04g7259g7c52g1e2aga3c1a8822b62" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h9ad95d45ga7e8g6904g8929g7e8ff014923c" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h9ad95d45ga7e8g6904g8929g7e8ff014923c" version="2" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="RegainHitPoints(4d4+SpellCastingAbilityModifier)" />
         <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Healing_MassHealingWord_L1to3" />
         <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Healing_MassHealingWord_L1to3" />
@@ -2619,8 +2618,8 @@
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_STARS')" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_Daylight" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h34352208g67fag7c61g1771g2ffe5c76e04b" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3482019egf72bg81b9g1c84g2db95e42a27e" version="1" />
-        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(SELF,STARCHILD_DAWNBRINGER,100,3)" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3482019egf72bg81b9g1c84g2db95e42a27e" version="2" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_DAWNBRINGER,100,3)" />
         <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Utility_Gen_Daylight" />
         <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Utility_Daylight_L3" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
@@ -2658,7 +2657,7 @@
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('STARCHILD_HYMN_MOON')" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="ha3d28d15gb72fg216fgc621g0f3fbbb9582c" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hec88102cg1f0dgc9a3g4081g0a69c5602231" version="1" />
-        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(SELF,STARCHILD_DAWNBRINGER,100,4)" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_DAWNBRINGER,100,4)" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6" />
       </fields>
     </stat_object>
@@ -2674,7 +2673,7 @@
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Evocation_DancingLights" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hb9e6dba6g9826gf414g141egbf35a256e0c7" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h744353f9g7407g9c2dgdc49ge5f22b486b0e" version="1" />
-        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(SELF,STARCHILD_GREAT_STAR,100,2)" />
+        <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(STARCHILD_GREAT_STAR,100,2)" />
         <field name="CastSound" type="StringTableFieldDefinition" value="Spell_Cast_Utility_Gen_Daylight" />
         <field name="TargetSound" type="StringTableFieldDefinition" value="Spell_Impact_Utility_Daylight_L3" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
@@ -3144,7 +3143,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="280b874f-98f7-433f-9cd2-1fbf2f17f5f6" />
         <field name="Name" type="NameTableFieldDefinition" value="PALERIDER SPELLS" />
-        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;4156d364-d2c0-4a01-908c-3552f78f434d,,;6f0a29b6-0ae8-4ebf-a1e4-8069c4a6ad16,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;,,;,," />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="5e57443f-284e-47b2-915e-5b6417db269c,,;d8b7f668-db2b-43b0-9707-5da2ed2cf27e,,;7521e279-1bb3-4105-b32d-8206234836a3,,;d172e037-7041-4352-9a20-5f4b185f9ef1,,;5bcdefbb-2194-46c2-ac77-0b2d8472a5f7,,;,,;5fdb66be-7506-411a-a7ea-c4783288aac8,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3577,10 +3576,11 @@
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:6;" />
       </fields>
     </stat_object>
-    <stat_object color="#FF4B47C2" is_substat="false">
+    <stat_object color="#FFFA8072" is_substat="false">
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="b476e7e2-d480-1b39-d1ef-d8f8b965148b" />
         <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG SPELLS" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="355a5479-07c9-4a34-9ab6-3b2669fdd248,,;,,;2ac8ee64-6d74-4cad-a74c-660ef3fc3d06,,;5bf6f6e6-353e-40f9-9a6f-0d6d16e19496,,;1c5627cb-6352-454b-9b84-c5b10ef2d201,,;,,;1cc6ba3b-fa78-48f8-858c-ac4c78fdb8fc,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3703,6 +3703,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="04aeb2b0-3837-4a0c-9559-bd1f53808c51" />
         <field name="Name" type="NameTableFieldDefinition" value="KINGMAKER SPELLS" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="03496c4a-49e0-4132-b585-3e5ecd1ad8e5,,;,,;5e7e63e1-0e69-46e7-ade7-fe3dadcc9184,5e7e63e1-0e69-46e7-ade7-fe3dadcc9184,5e7e63e1-0e69-46e7-ade7-fe3dadcc9184;e9ad50df-e7f1-43a0-b782-4c08f92b0f5a,,;a9682ef9-5d9e-4ac0-8144-2c7fe6eb868c,,;,,;32fb4d91-7fde-4b05-9144-ea87b9a4284a,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -3849,6 +3850,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="5b5abf51-358a-aaaf-1543-408e91eaa632" />
         <field name="Name" type="NameTableFieldDefinition" value="LIONHEART SPELLS" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="5e57443f-284e-47b2-915e-5b6417db269c,,;d8b7f668-db2b-43b0-9707-5da2ed2cf27e,,;7521e279-1bb3-4105-b32d-8206234836a3,,;d172e037-7041-4352-9a20-5f4b185f9ef1,,;5bcdefbb-2194-46c2-ac77-0b2d8472a5f7,,;,,;,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">

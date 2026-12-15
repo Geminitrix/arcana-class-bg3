@@ -5,6 +5,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="b935c3b5-6511-46f7-af9c-7fc8dde4fb9a" />
         <field name="Name" type="NameTableFieldDefinition" value="ARCANA SPELLS" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;d30d2b40-c45a-45bd-94d7-9b2baaf0f77b,,;a601b33c-5320-455d-b4d4-74d6dc35b757,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -333,6 +334,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="bf97d7e5-8913-8d46-4438-3c83785ccd64" />
         <field name="Name" type="NameTableFieldDefinition" value="KINGMAKER SPELLS" />
+        <field name="SpellAnimation" type="CastAnimationsTableFieldDefinition" value="3ff87abf-1ea1-4c32-aadf-c822d74c7dc0,,;,,;d30d2b40-c45a-45bd-94d7-9b2baaf0f77b,,;a601b33c-5320-455d-b4d4-74d6dc35b757,,;d8925ce4-d6d9-400c-92f5-ad772ef7f178,,;,,;eadedcce-d01b-4fbb-a1ae-d218f13aa5d6,,;,,;,," />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -391,5 +393,5 @@
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(6d6,Fire)" />
       </fields>
     </stat_object>
-</stat_objects>
+  </stat_objects>
 </stats>

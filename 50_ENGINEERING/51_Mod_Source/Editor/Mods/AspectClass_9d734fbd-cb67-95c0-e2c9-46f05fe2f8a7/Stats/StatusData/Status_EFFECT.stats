@@ -5,6 +5,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="58a845b8-08b8-48fa-aac9-e751e014c301" />
         <field name="Name" type="NameTableFieldDefinition" value="VEILWALKER EFFECT STATUS" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h25cb50b1gcb89gb486gccfbg04302da66646" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -28,6 +29,7 @@
       <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="3c0b3b0d-83d7-3f81-0b76-1e7274b76e55" />
         <field name="Name" type="NameTableFieldDefinition" value="WINDBORN EFFECT STATUS" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h5ef771efg94d8g35abg823cg3f0da0623a3e" version="1" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -38,5 +40,6 @@
         <field name="StatusEffect" type="GuidObjectTableFieldDefinition" value="b0ceab9b-5cdc-4436-ba89-832763900d72" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="he3f3b236gaab8g745cg0d02gecea5ed8dce3" version="1" />
       </fields>
-    </stat_object></stat_objects>
+    </stat_object>
+  </stat_objects>
 </stats>

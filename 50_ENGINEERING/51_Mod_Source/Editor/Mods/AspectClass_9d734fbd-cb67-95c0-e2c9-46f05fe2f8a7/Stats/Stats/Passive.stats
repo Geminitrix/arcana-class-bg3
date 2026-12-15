@@ -469,7 +469,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="7813f248-998d-e978-8e04-da6320f8b4f3" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_LightInTheDark" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0a380bbegaa9cg7031ga899gde5dabf79d20" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he6c2b038gc884g16b6gae59gc7ad77c623ac" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he6c2b038gc884g16b6gae59gc7ad77c623ac" version="2" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="RegainHitPoints(SpellCastingAbilityModifier)" />
         <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_Generic_Darkness" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
@@ -760,7 +760,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="d4d1f21f-0713-4f77-849e-8b6bc720e58e" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_GaleDeflection" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h897a14fdg9fe4g57c0gf872g62928fc7b142" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hcfea4405g7556g969dg0f13gdb93207a863d" version="8" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h0c39c55cg0bb4ga28fg5bc9g04edab4234ae" version="1" />
         <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="hf3063b7ag3bb9ga30cgc8eagde1503cab63f" version="5" />
         <field name="TooltipUseCosts" type="StringTableFieldDefinition" value="ReactionActionPoint:1" />
         <field name="Icon" type="StringTableFieldDefinition" value="PassiveFeature_DeflectMissiles" />
