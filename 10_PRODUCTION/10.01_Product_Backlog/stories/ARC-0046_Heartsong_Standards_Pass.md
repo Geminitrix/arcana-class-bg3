@@ -44,8 +44,24 @@ starts from the game.
 
 ## Gates
 
-- [ ] Design gate (`21.04/_SUBCLASS_STANDARD.md` §15)
-- [ ] Narrative gate (`32.04`)
+- [ ] Design gate (`21.04/_SUBCLASS_STANDARD.md` §15) — answers below, prepared 2026-12-15; waits for the Owner
+- [ ] Narrative gate (`32.04/ARC-0046_Heartsong.md`) — texts and collision check prepared 2026-12-15; waits for the Owner
+
+### Design gate — answers (2026-12-15)
+
+The standards pass changes where things arrive and how they show, not what they do; the answers cover the subclass as
+`DESIGN.md` now stands (R1–R83).
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Pillar and fantasy (no `21.01` yet: fantasy only) | The empath who plays the room (§2.4): Iris pours the emotions, Temperance mixes them. Every arrival keeps that story — the wheel fills by level 5, blends widen at 6 / 7 / 9, the feeling spreads at 10, one heart at 11, the golden ewer poured at 12 |
+| 2 | Role, no duplicate (`21.08`) | Control and support through emotions; one card buffs or debuffs by target. No other subclass reacts states into states. `21.08` row checked, unchanged |
+| 3 | Resource and recharge (`26`) | *Weave Surge* uses the Arcana's slot (one more target per slot level), refunded once per turn by a reaction; Emotional Overload is free but needs a full Overload meter (fills by peaks and reactions, settles to half after a fight; Tier III fills it); Temper a Bonus Action (PC: 1 Thread); Shared Heart once per long rest. Unchanged by ARC-0046 (`26.01/Heartsong.md`) |
+| 4 | Power on the curve (`22`) | In band except the two watches of `22.05/Heartsong.md` (Emotional Overload frequency, Harmony). ARC-0046 moves each growth step one level earlier (4 and 8, same sizes): levels 4 and 8 sit slightly above the old curve, on feat levels that had nothing. Goals 3 / 5 / 8 wake Harmony about a turn earlier: the Harmony watch gets one more turn of a free Surge per fight — `QA_ARC-0046` measures it |
+| 5 | One tooltip read; complexity budget (§11) | Each new piece is one line: the UI passives name what arrived, *Deeper Feelings* says "grow stronger". **X1** 8 buttons by level 12 (Weave Surge, Heartstring, Temper, Emotional Overload, Emotional Contagion, Ready: Compassion, Shared Heart, The Two Cups) — the eight emotions sit inside one container. **X2** two counters: the Overload meter (status, %) and the Awakening progress (status, counts down). **X3** the signature is Emotional Overload, named on the hotbar from level 1. **J4** new concepts per level 5 · 2 · 3 · 1 · 2 · 1 · 2 · 1 · 2 · 2 · 1 · 1 — level 1 carries the mechanic, every later level 1–3, none empty |
+| 6 | Interactions (§10.3) | Concentration: Emotional Contagion only. Bonus Action: Temper and Emotional Overload compete for it (a choice, by design). Stacking: each feeling its own StackId, one mood at a time, additive dice (R47). Loops: the refund is once per turn; Overload has no self-refill except Tier III's one fill; Overwhelm once per creature per fight. ARC-0046 adds no loop — the UI passives have no Boosts and no functors |
+| 7 | 1–12 works without 13–20 | Yes; 13–20 reserved (`21.07`) |
+| 8 | Intent in one sentence | *The Heartsong now gains something at every level — stronger feelings at 4 and 8, each new emotion and rank named as it arrives — and awakens one tier a turn in a typical fight, up to The Golden Ewer.* |
 - [ ] DoD (`00.03`)
 
 ## Log
@@ -66,3 +82,6 @@ starts from the game.
   ARC-0046 drafts, `05.02` resynced (its rules sections described R1–R48), `05.00`, `21.08`, `22.05`, `23.02`, `26.01`,
   `31.02`, `33.03`, `42.04`, `QA_ARC-0017`. `check_propagation` OK; generator tests 340/340. Next: Design and Narrative
   gates.
+- 2026-12-15 — The Owner confirmed the UI passives for the ranks at 5 and 9 (noted in R83). Vanilla collision check of
+  the new ids and names: none (`Shared` / `Gustav` Stats and `english.loca`). Design gate answered (above) and
+  Narrative gate opened (`32.04/ARC-0046_Heartsong.md`, N1–N14); both wait for the Owner. Nothing in the game changed.

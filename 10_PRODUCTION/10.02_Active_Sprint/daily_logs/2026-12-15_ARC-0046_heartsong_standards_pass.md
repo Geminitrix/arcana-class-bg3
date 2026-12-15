@@ -31,3 +31,12 @@ technique; then `DESIGN.md` and propagation.
 
 **Next:** Design gate and Narrative gate (Owner), then `SPEC_ARC-0046`, `TOOLKIT_ARC-0046`, `QA_ARC-0046`. Vanilla clash
 check of the new ids (`RESONANCE`, `HARMONY`, `THE_GOLDEN_EWER`) before the build.
+
+## Later — gates prepared
+
+- The Owner confirmed the UI passives that announce Emotional Overload II / III (R83 note).
+- Vanilla collision check (Divine: `Shared` / `Gustav` Status_* and Passive, `english.loca`): no clash for
+  `RESONANCE`, `HARMONY`, `THE_GOLDEN_EWER`, the UI passives, the `_4` / `_8` bands, or the new names.
+- Design gate answers in the ticket; Narrative gate `32.04/ARC-0046_Heartsong.md` (N1–N14). Both wait for the Owner.
+
+**Next:** the Owner's verdict on both gates, then `SPEC_ARC-0046`, `TOOLKIT_ARC-0046`, `QA_ARC-0046`.
