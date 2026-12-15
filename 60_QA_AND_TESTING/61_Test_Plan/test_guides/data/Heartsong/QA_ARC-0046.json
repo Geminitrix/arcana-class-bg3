@@ -1,0 +1,519 @@
+{
+   "before" : [
+      "The ARC-0046 build is in the game (`[fechado] ARC-0046`, stages 1–3), the Toolkit project was reloaded before",
+      "A NEW character: Arcana, subclass Heartsong, the class preset. One ally at least; two or three enemies per fight.",
+      "\"The slot\" is the Arcana spell slot level: L1 at levels 1–2, L2 at 3–4, L3 at 5–6, L4 at 7–8, L5 at 9–10, L6 at 11–12.",
+      "Console edition unless a test says PC. Read damage, dice and saves in the combat log; texts on the tooltips.",
+      "A **reaction** is a feeling braided, an emotion intensified, or a Catharsis; a **peak** is an emotion that just landed",
+      "Not tested here: Releases per day and feelings at release on a boss are balance metrics (ARC-0010)."
+   ],
+   "sessions" : [
+      {
+         "id" : "L1",
+         "level" : 1,
+         "name" : "Level 1 — Weave Surge, Heartstring, Emotional Overload",
+         "setup" : "A new Heartsong at level 1, one ally, a normal fight against two or three enemies. Tests marked PC: the PC",
+         "tests" : [
+            {
+               "expected" : "One button. Joy, Trust and Fear can be cast; the other five are greyed out or missing.",
+               "fails" : "Eight separate buttons, all eight castable, or the container opens empty.",
+               "id" : "L1.1",
+               "rule" : "R54",
+               "steps" : "Open the Weave Surge button on the hotbar.",
+               "title" : "Weave Surge opens with the emotions you know"
+            },
+            {
+               "expected" : "The first reaction gives the slot back; the second does not. The next turn the refund works again.",
+               "fails" : "No slot back, or a slot back on both reactions.",
+               "id" : "L1.2",
+               "rule" : "R16, R76",
+               "steps" : "Land Joy on an ally and let it fade into Serene. On one turn, pour Trust into the Serene ally (Love), then pour another Surge that reacts.",
+               "title" : "A reaction refunds the slot, once per turn"
+            },
+            {
+               "expected" : "Castable as a Bonus Action while Overloaded, with no spell slot spent. Only one version of it shows.",
+               "fails" : "It asks for a slot, cannot be cast while Overloaded, or several level versions show.",
+               "id" : "L1.3",
+               "rule" : "R66, R82",
+               "steps" : "Cast Surges until the Overload meter reaches 100%. Open Emotional Overload.",
+               "title" : "Emotional Overload is free"
+            },
+            {
+               "expected" : "You can still cast spells. 1d4 Psychic at the start of your turn. -1 to Intelligence, Wisdom and Charisma saves. The tooltip says both grow at levels 4 and 8.",
+               "fails" : "You are silenced, take no damage, the save penalty is missing, or the text says 5 and 9.",
+               "id" : "L1.4",
+               "rule" : "R51, R52",
+               "steps" : "With the meter full, check the Overloaded status, then cast spells and wait for your next turn.",
+               "title" : "Overloaded is a trade, not a silence"
+            },
+            {
+               "expected" : "The first deals an extra 1d4 Psychic; the second deals none. The next turn it works again.",
+               "fails" : "No extra damage, or extra damage on both Surges.",
+               "id" : "L1.5",
+               "rule" : "R51",
+               "steps" : "While Overloaded, land a Surge on an enemy (it fails its save), then land a second Surge the same turn.",
+               "title" : "The Surge rider, once per turn"
+            },
+            {
+               "expected" : "Failed save: Psychic damage per feeling, the enemy dances for 1 turn, Mental Fatigue shows. Made save: half damage, no dance, Mental Fatigue shows. Either way the feelings are gone, Overloaded ends and the meter empties.",
+               "fails" : "Paralysis, no Mental Fatigue, or the meter stays full.",
+               "id" : "L1.6",
+               "rule" : "R51, R68",
+               "steps" : "Braid a feeling on an enemy, then release Emotional Overload on it. Repeat on an enemy that makes the save.",
+               "title" : "Emotional Overload, rank I"
+            },
+            {
+               "expected" : "No dance. The feelings' damage and Mental Fatigue still land.",
+               "fails" : "It dances.",
+               "id" : "L1.7",
+               "rule" : "R68",
+               "steps" : "Release Emotional Overload on an enemy immune to Charmed that fails the save.",
+               "title" : "Charm-immune creatures don't dance"
+            },
+            {
+               "expected" : "After the first: about half the %. After the second: Overloaded is gone and the meter shows about 50%.",
+               "fails" : "The meter keeps its value, empties, or Overloaded keeps going after the fight.",
+               "id" : "L1.8",
+               "rule" : "R53",
+               "steps" : "End one fight with the meter partly full (note the %). End another fight while Overloaded.",
+               "title" : "When a fight ends, the meter settles to half"
+            },
+            {
+               "expected" : "The cantrip damage plus 1d4 Psychic per feeling (combat log).",
+               "fails" : "No extra damage per feeling.",
+               "id" : "L1.9",
+               "rule" : "R61",
+               "steps" : "Cast Heartstring on an enemy carrying one or two feelings.",
+               "title" : "Heartstring reads feelings"
+            },
+            {
+               "expected" : "The tooltip lists what each emotion would make of it, with the level that unlocks it.",
+               "fails" : "No list.",
+               "id" : "L1.10",
+               "rule" : "R64",
+               "steps" : "Hover a mood on any creature (for example Serene).",
+               "title" : "Moods say what they react with"
+            },
+            {
+               "edition" : "PC",
+               "expected" : "One Weave Surge card; no separate emotion cards; it is often in hand.",
+               "fails" : "Eight emotion cards, or rarely in hand.",
+               "id" : "L1.11",
+               "rule" : "R55",
+               "steps" : "Check the deck list (!arcanapool). Play a few fights.",
+               "title" : "Weave Surge in the deck"
+            },
+            {
+               "edition" : "PC",
+               "expected" : "0 Threads.",
+               "fails" : "It costs Threads.",
+               "id" : "L1.12",
+               "planb" : "Exclude it from the ARCANA_WEAVING check.",
+               "rule" : "R66",
+               "steps" : "While Overloaded in combat, look at Emotional Overload's cost and cast it.",
+               "title" : "Emotional Overload costs no Threads"
+            }
+         ]
+      },
+      {
+         "id" : "L2",
+         "level" : 2,
+         "name" : "Level 2 — Temper, Anticipation",
+         "setup" : "The same Heartsong, levelled up to 2.",
+         "tests" : [
+            {
+               "expected" : "Temper is granted, and Anticipation opens inside Weave Surge.",
+               "fails" : "Either is missing.",
+               "id" : "L2.1",
+               "rule" : "R59, R83",
+               "steps" : "Level up to 2. Open the hotbar and Weave Surge.",
+               "title" : "Temper and Anticipation arrive"
+            },
+            {
+               "expected" : "*Weave Surge: Anticipation* shows, saying it braids with Joy and Anger and snaps against Surprise.",
+               "fails" : "No passive, or it shows on level 1.",
+               "id" : "L2.2",
+               "rule" : "R81",
+               "steps" : "On the level-up screen and then on the character sheet, look at the passives.",
+               "title" : "The level-up names Anticipation"
+            }
+         ]
+      },
+      {
+         "id" : "L3",
+         "level" : 3,
+         "name" : "Level 3 — Surprise and Sadness, Opposites, Tier I Resonance",
+         "setup" : "The Heartsong at level 3, one ally, fights long enough to cause 3 reactions.",
+         "tests" : [
+            {
+               "expected" : "*Weave Surge: Surprise and Sadness* and *Opposites* show; both emotions open inside Weave Surge.",
+               "fails" : "Either passive is missing, or the emotions stay closed.",
+               "id" : "L3.1",
+               "rule" : "R81",
+               "steps" : "Level up to 3. Look at the passives on the level-up screen and the sheet.",
+               "title" : "The level-up names Surprise and Sadness"
+            },
+            {
+               "expected" : "Catharsis: the enemy takes 2d8 Psychic and loses the mood.",
+               "fails" : "A plain Joy peak.",
+               "id" : "L3.2",
+               "rule" : "R60",
+               "steps" : "Pour Joy into a Pensive enemy (Sadness's mood).",
+               "title" : "Opposites snap into Catharsis"
+            },
+            {
+               "expected" : "Goals 3, 5 and 8. Resonance, Harmony and The Golden Ewer open status tooltips; The Two Cups opens the card; the last line names Awakening Progress. The icon is the spell-slot restoration icon.",
+               "fails" : "Goals 3 / 6 / 15, a name opens a passive tooltip, or the old calm-emotions icon.",
+               "id" : "L3.3",
+               "rule" : "R75, R79, R80",
+               "steps" : "Hover *14 - Temperance: Awakening* on the sheet; hover each name inside it.",
+               "title" : "The Awakening passive reads like the other subclasses'"
+            },
+            {
+               "expected" : "It counts down from 3. At 0, *14 - Temperance: Awakened I* shows (Resonance: Catharsis +1d8) and The Two Cups can be cast.",
+               "fails" : "It needs more than 3, or no Two Cups.",
+               "id" : "L3.4",
+               "rule" : "R79, R63",
+               "steps" : "In a fight, watch Awakening Progress while you cause reactions.",
+               "title" : "Tier I wakes at 3 reactions"
+            },
+            {
+               "expected" : "Catharsis deals 2d8 + 1d8; the mood lasts 5 turns.",
+               "fails" : "No extra 1d8, or the mood lasts 7 turns.",
+               "id" : "L3.5",
+               "rule" : "R63",
+               "steps" : "With Tier I awake, cause a Catharsis on an enemy; let a peak fade into a mood.",
+               "title" : "Resonance adds 1d8 to Catharsis, moods keep 5 turns"
+            },
+            {
+               "expected" : "None.",
+               "fails" : "One or more per fight.",
+               "id" : "L3.6",
+               "kind" : "observe",
+               "rule" : "R51",
+               "steps" : "Over your fights at levels 1 to 3, count turns where the Heartsong had nothing useful to do.",
+               "title" : "Nothing-to-do turns (levels 1-3)"
+            }
+         ]
+      },
+      {
+         "id" : "L4",
+         "level" : 4,
+         "name" : "Level 4 — Deeper Feelings (first step)",
+         "setup" : "The Heartsong levelled up to 4 (the feat level), one lower-level ally, a normal fight.",
+         "tests" : [
+            {
+               "expected" : "*Deeper Feelings* shows: \"Your moods and feelings grow stronger.\"",
+               "fails" : "No passive at 4.",
+               "id" : "L4.1",
+               "rule" : "R62, R83",
+               "steps" : "Level up to 4. Look at the passives.",
+               "title" : "Deeper Feelings arrives at 4"
+            },
+            {
+               "expected" : "Apprehensive subtracts 1d6 (combat log).",
+               "fails" : "Still 1d4.",
+               "id" : "L4.2",
+               "rule" : "R62, R83",
+               "steps" : "Land Fear on an enemy and let it fade into Apprehensive; have it make a Wisdom save.",
+               "title" : "Apprehensive grows to 1d6"
+            },
+            {
+               "expected" : "2d4 Psychic per turn, -2 to Intelligence, Wisdom and Charisma saves, and the rider deals 2d4.",
+               "fails" : "Still 1d4 or -1.",
+               "id" : "L4.3",
+               "rule" : "R52, R83",
+               "steps" : "Get Overloaded; wait for your turn start; land a Surge on an enemy.",
+               "title" : "Overloaded grows at 4"
+            },
+            {
+               "expected" : "3d8 Psychic.",
+               "fails" : "2d8.",
+               "id" : "L4.4",
+               "rule" : "R67, R83",
+               "steps" : "Cause a Catharsis on an enemy (no Tier I).",
+               "title" : "Catharsis grows to 3d8"
+            },
+            {
+               "expected" : "It subtracts 1d6: the die follows the Heartsong's level, not the enemy's.",
+               "fails" : "It subtracts 1d4 (the map reads the enemy's level).",
+               "id" : "L4.5",
+               "planb" : "One status version per level band, chosen in the Surge.",
+               "rule" : "R62",
+               "steps" : "Let Fear fade into Apprehensive on a low-level enemy (a goblin, level 1–3) and have it make a Wisdom save.",
+               "title" : "Growing dice read the Heartsong's level"
+            }
+         ]
+      },
+      {
+         "id" : "L5",
+         "level" : 5,
+         "name" : "Level 5 — the whole wheel, Emotional Overload II",
+         "setup" : "The Heartsong at level 5, a fight with several enemies and one ally.",
+         "tests" : [
+            {
+               "expected" : "*Weave Surge: Disgust and Anger* shows; all eight emotions open; *Deeper Feelings* is not granted again here.",
+               "fails" : "No passive, an emotion stays closed, or a second Deeper Feelings at 5.",
+               "id" : "L5.1",
+               "rule" : "R81",
+               "steps" : "Level up to 5. Look at the passives and open Weave Surge.",
+               "title" : "Disgust and Anger, named at level-up"
+            },
+            {
+               "expected" : "*Emotional Overload II*: \"Emotional Overload now reaches 2 creatures.\"",
+               "fails" : "No passive.",
+               "id" : "L5.2",
+               "rule" : "R81, R83",
+               "steps" : "Look at the passives on the level-up screen and the sheet.",
+               "title" : "The level-up names Emotional Overload II"
+            },
+            {
+               "expected" : "One button, and it takes two enemies.",
+               "fails" : "Still one target, or two buttons.",
+               "id" : "L5.3",
+               "rule" : "R51, R82",
+               "steps" : "Fill the meter and release Emotional Overload.",
+               "title" : "Emotional Overload, rank II"
+            },
+            {
+               "expected" : "After the Temper replay: no Bored. After the normal Disgust: Bored appears.",
+               "fails" : "Bored comes back after the replay, or a normal Disgust stops leaving Bored.",
+               "id" : "L5.4",
+               "planb" : "The replay marker clears at the start of the Heartsong's next turn instead.",
+               "rule" : "R49",
+               "steps" : "Land Disgust on an enemy and let it fade into Bored. Cast Temper on it (it fails the save). Wait until the replayed Disgust ends. Later, land a normal Disgust again and let it fade.",
+               "title" : "Temper's replay leaves no mood"
+            },
+            {
+               "expected" : "Not possible: it has no mood until a new Disgust lands.",
+               "fails" : "Temper locks it again with no new Surge.",
+               "id" : "L5.5",
+               "rule" : "R49",
+               "steps" : "Right after L5.4, try to Temper the same enemy again on your next turn.",
+               "title" : "No Temper lock"
+            },
+            {
+               "expected" : "Record what happens: if it fails that save, does it take 1d4 Psychic ('Psychic Discharge') and lose Mental Fatigue?",
+               "fails" : "Nothing fails here: write down what you saw. The Owner decides.",
+               "id" : "L5.6",
+               "kind" : "observe",
+               "rule" : "R68",
+               "steps" : "Release Emotional Overload on an enemy that fails: it dances and has Mental Fatigue (5+ turns). At its turn start it rolls a Wisdom save to stop dancing.",
+               "title" : "Does the dance's save discharge Mental Fatigue?"
+            }
+         ]
+      },
+      {
+         "id" : "L6",
+         "level" : 6,
+         "name" : "Level 6 — Complex Feelings",
+         "setup" : "The Heartsong at level 6, a normal fight.",
+         "tests" : [
+            {
+               "expected" : "Level 5: a plain Joy peak. Level 6: Guilt.",
+               "fails" : "Guilt at level 5.",
+               "id" : "L6.1",
+               "rule" : "R59",
+               "steps" : "At level 5, pour Joy into an Apprehensive enemy. Level up to 6 and repeat.",
+               "title" : "Complex Feelings at 6, not 5"
+            }
+         ]
+      },
+      {
+         "id" : "L7",
+         "level" : 7,
+         "name" : "Level 7 — Overwhelm, Tier II Harmony",
+         "setup" : "The Heartsong at level 7, one ally, a fight long enough to cause 5 reactions.",
+         "tests" : [
+            {
+               "expected" : "The second Ecstasy / Amazement on the same creature lands as a plain peak. When Ecstasy ends it leaves no mood.",
+               "fails" : "The same creature gets Ecstasy or Amazement twice in one fight.",
+               "id" : "L7.1",
+               "rule" : "R49, R50",
+               "steps" : "Joy on an ally, let it fade into Serene, Joy again: Ecstasy. Give it Serene again and pour Joy a third time. Do the same with Surprise on an enemy (Amazement).",
+               "title" : "Excess once per fight"
+            },
+            {
+               "expected" : "It counts 5 reactions to Harmony; *Awakened II* lists Resonance and Harmony, with the spell-slot restoration icon 2.",
+               "fails" : "It needs 6, or the old icon.",
+               "id" : "L7.2",
+               "rule" : "R79",
+               "steps" : "Watch Awakening Progress after Tier I.",
+               "title" : "Tier II wakes at 5 reactions"
+            },
+            {
+               "expected" : "The first costs no action and its mood shows at once; the second costs your action and can react with it.",
+               "fails" : "The first Surge through the container costs an action.",
+               "id" : "L7.3",
+               "rule" : "R40, R54",
+               "steps" : "With Tier II awake, cast an emotion through the Weave Surge container, then another one.",
+               "title" : "Tier II's free Surge through the container"
+            },
+            {
+               "expected" : "Sometimes held, sometimes released.",
+               "fails" : "Always released at once, or never released.",
+               "id" : "L7.4",
+               "kind" : "observe",
+               "rule" : "R51",
+               "steps" : "Over a few fights, note whether you held Overloaded for a turn or two or released it at once.",
+               "title" : "Ride or release (levels 3 to 7)"
+            }
+         ]
+      },
+      {
+         "id" : "L8",
+         "level" : 8,
+         "name" : "Level 8 — Deeper Feelings (second step)",
+         "setup" : "The Heartsong levelled up to 8 (the feat level), one ally, a normal fight.",
+         "tests" : [
+            {
+               "expected" : "*Deeper Feelings* shows again.",
+               "fails" : "Nothing at 8.",
+               "id" : "L8.1",
+               "rule" : "R62, R83",
+               "steps" : "Level up to 8. Look at the passives.",
+               "title" : "Deeper Feelings again at 8"
+            },
+            {
+               "expected" : "Apprehensive 1d8; Overloaded 3d4 and -3; Catharsis 4d8.",
+               "fails" : "The level-4 values.",
+               "id" : "L8.2",
+               "rule" : "R62, R67, R83",
+               "steps" : "Check Apprehensive on an enemy, Overloaded on yourself, and a Catharsis on an enemy (no Tier I).",
+               "title" : "The second growth step"
+            }
+         ]
+      },
+      {
+         "id" : "L9",
+         "level" : 9,
+         "name" : "Level 9 — Mixed Feelings, Emotional Overload III",
+         "setup" : "The Heartsong at level 9, a fight with a group of enemies close together.",
+         "tests" : [
+            {
+               "expected" : "*Mixed Feelings* and *Emotional Overload III* show; Emotional Contagion is **not** granted yet; no Deeper Feelings at 9.",
+               "fails" : "Contagion at 9, or a Deeper Feelings at 9.",
+               "id" : "L9.1",
+               "rule" : "R81, R83",
+               "steps" : "Level up to 9. Look at the passives and the hotbar.",
+               "title" : "Mixed Feelings and Emotional Overload III at level-up"
+            },
+            {
+               "expected" : "Every enemy within 9 m of the point rolls the save and takes its effect.",
+               "fails" : "Only one or two targets.",
+               "id" : "L9.2",
+               "rule" : "R51, R67, R82",
+               "steps" : "Release Emotional Overload on a point in a group of enemies.",
+               "title" : "Emotional Overload, rank III (the area)"
+            }
+         ]
+      },
+      {
+         "id" : "L10",
+         "level" : 10,
+         "name" : "Level 10 — Emotional Contagion, Ready: Compassion",
+         "setup" : "The Heartsong at level 10, two allies, a fight with a group of enemies.",
+         "tests" : [
+            {
+               "expected" : "The card is granted at 10; its text says \"every ally of it\"; the mood spreads to the target's allies within 6 m, not to yours.",
+               "fails" : "Your allies catch the mood, or the text says \"every creature\".",
+               "id" : "L10.1",
+               "rule" : "R35, R83",
+               "steps" : "Level up to 10. Cast Emotional Contagion on an enemy with a mood, standing near its allies and yours.",
+               "title" : "Emotional Contagion arrives at 10 and reaches only allies of the target"
+            },
+            {
+               "expected" : "Trust lands on the ally (once per round).",
+               "fails" : "No Trust.",
+               "id" : "L10.2",
+               "rule" : "R57, R77",
+               "steps" : "Ready Compassion. Let an ally with no mood take damage from an enemy.",
+               "title" : "Compassion casts Trust"
+            },
+            {
+               "expected" : "Compassion casts Trust as a plain peak: no Submission, no Prone.",
+               "fails" : "The ally is knocked Prone.",
+               "id" : "L10.3",
+               "rule" : "R57",
+               "steps" : "Ready Compassion. Let an Apprehensive ally take damage from an enemy.",
+               "title" : "Compassion is kind"
+            },
+            {
+               "expected" : "Each ally gets at most one extra action (Ecstasy) per fight.",
+               "fails" : "An ally gets Ecstasy on two turns.",
+               "id" : "L10.4",
+               "rule" : "R50",
+               "steps" : "Emotional Contagion on a Serene ally, wake Tier II, then pour Joy into the Serene allies each turn.",
+               "title" : "Contagion + Tier II: no mass action loop"
+            }
+         ]
+      },
+      {
+         "id" : "L11",
+         "level" : 11,
+         "name" : "Level 11 — Shared Heart",
+         "setup" : "The Heartsong at level 11, a long fight with the whole party.",
+         "tests" : [
+            {
+               "expected" : "Every linked creature feels Joy now and is Serene when it fades. The meter does not rise from it.",
+               "fails" : "Nothing on cast, or the Overload fills from the Joy.",
+               "id" : "L11.1",
+               "rule" : "R58",
+               "steps" : "Cast Shared Heart with the party within 18 m.",
+               "title" : "Shared Heart acts on cast"
+            },
+            {
+               "expected" : "Love reaches every linked ally; the hindering feeling stays on the one you targeted.",
+               "fails" : "The hindering feeling spreads.",
+               "id" : "L11.2",
+               "rule" : "R57",
+               "steps" : "With the link up, braid Love on one ally, then braid a hindering feeling on another ally by hand.",
+               "title" : "Shared Heart shares only helpful feelings"
+            }
+         ]
+      },
+      {
+         "id" : "L12",
+         "level" : 12,
+         "name" : "Level 12 — Tier III The Golden Ewer",
+         "setup" : "The Heartsong at level 12, the whole party, a typical fight of four or more turns.",
+         "tests" : [
+            {
+               "expected" : "*Awakened III* names The Golden Ewer; the meter fills at once and you are Overloaded; the enemy dances for 2 turns.",
+               "fails" : "It needs 15 reactions, the old name, the meter stays as it was, or the dance lasts 1 turn.",
+               "id" : "L12.1",
+               "rule" : "R56, R68, R79, R80",
+               "steps" : "Wake Tier III with the meter not full. Release Emotional Overload on an enemy that fails.",
+               "title" : "Tier III wakes at 8 reactions: the dam breaks"
+            },
+            {
+               "expected" : "Tier I around turn 2, Tier II around turn 3, Tier III by turn 4 in most fights.",
+               "fails" : "Tier III wakes after turn 4 in most fights, or before turn 3 in most.",
+               "id" : "L12.2",
+               "kind" : "observe",
+               "rule" : "R79",
+               "steps" : "Over three typical fights, note the turn each tier wakes.",
+               "title" : "One tier a turn"
+            }
+         ]
+      },
+      {
+         "id" : "ANY",
+         "name" : "Any level — full run",
+         "setup" : "Across the whole run: a new Heartsong levelled from 1 to 12 in your usual fights.",
+         "tests" : [
+            {
+               "expected" : "Every level 1-12 brings something you can name, 4 and 8 included.",
+               "fails" : "A level you can't name.",
+               "id" : "A.1",
+               "kind" : "observe",
+               "rule" : "R72, R83",
+               "steps" : "Level a Heartsong from 1 to 12 and name what changed at each level from the level-up screen.",
+               "title" : "Every level-up has something"
+            }
+         ]
+      }
+   ],
+   "ticket" : "ARC-0046",
+   "title" : "The Heartsong — standards pass R49–R84 (levels 1–12)"
+}

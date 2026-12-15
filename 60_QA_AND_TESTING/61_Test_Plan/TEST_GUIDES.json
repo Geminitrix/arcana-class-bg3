@@ -3,6 +3,12 @@
    "tabs" : [
       {
          "guides" : [
+            "test_guides/data/Heartsong/QA_ARC-0046.json"
+         ],
+         "name" : "Heartsong"
+      },
+      {
+         "guides" : [
             "test_guides/data/Veilwalker/QA_ARC-0045.json"
          ],
          "name" : "Veilwalker"

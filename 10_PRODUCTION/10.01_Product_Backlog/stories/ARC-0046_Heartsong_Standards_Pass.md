@@ -4,14 +4,14 @@ title: "Heartsong standards pass: the audit from the game, the level map v2, the
 type: rework
 epic: EPIC_Rework_Subclasses
 subclass: resonant
-status: in_progress
+status: spec_ready
 owner: Lead Class Designer
 implementation: owner
 priority: must
 value: 5
 effort: 4
 inputs: [21.04/_SUBCLASS_STANDARD.md, 21.04/_SUBCLASS_REFINING.md, 21.04/Heartsong/DESIGN.md, 21.04/Heartsong/DECISIONS.md, 05.00, 05.02/Heartsong.md, ARC-0017 (closed, superseded), game files via 51 (Progressions dump, Stats, Story goals), DECISIONS of Windborn WB16, Veilwalker DV35/DV45, Lionheart LH77/LH78/LH85/LH88, Starchild SC37/SC43]
-outputs: [21.04/Heartsong/REFINE_Heartsong_2026-12-15.md, 21.04/Heartsong/DECISIONS.md (R70+), then DESIGN.md, 25, 21.03/Heartsong.md, 55/SPEC_ARC-0046.md, 55/TOOLKIT_ARC-0046.md, 61.02/Heartsong/QA_ARC-0046.md, 05.02/Heartsong.md]
+outputs: [21.04/Heartsong/REFINE_Heartsong_2026-12-15.md, 21.04/Heartsong/DECISIONS.md (R70+), then DESIGN.md, 25, 21.03/Heartsong.md, 55/SPEC_ARC-0046.md, 61.02/Heartsong/QA_ARC-0046.md, 05.02/Heartsong.md]
 blocked_by: []
 sprint: S01
 created: 2026-12-15
@@ -38,8 +38,8 @@ starts from the game.
       its upcast variants (R82), the final level map (R83: growth at 4 and 8, Contagion at 10)
 - [x] `DESIGN.md` rewritten to the result; propagation (00.08) — `21.03`, `25`, `32.01`, `05` and every artifact of the map — `check_propagation` OK (2026-12-15)
 - [x] Design gate and Narrative gate (R84, 2026-12-15)
-- [ ] `SPEC_ARC-0046` and `TOOLKIT_ARC-0046` in implementation order (OR-5); `QA_ARC-0046` level by level, before the build
-- [ ] Build typed by the Owner and verified (OR-11); `QA_ARC-0046` played levels 1–12
+- [x] `SPEC_ARC-0046` in implementation order (OR-5); `QA_ARC-0046` level by level, before the build (2026-12-15: 9 features, stages 0–5; 49 tests) — no `TOOLKIT_ARC-0046` (the Owner, 2026-12-15: Claude builds through the generator; OR-3 entry in the log)
+- [ ] Build applied by Claude through `gen_emotion_alchemy.pl`, one `[fechado] ARC-0046` message per stage; `QA_ARC-0046` played levels 1–12
 - [ ] Close: `05` updated, patch-notes line, `/fechar-ticket`
 
 ## Gates
@@ -87,3 +87,10 @@ The standards pass changes where things arrive and how they show, not what they 
   Narrative gate opened (`32.04/ARC-0046_Heartsong.md`, N1–N14); both wait for the Owner. Nothing in the game changed.
 - 2026-12-15 — **Design and Narrative gates passed** (Owner: "Aprovo os dois"; R84). The ids of `DESIGN.md` §13.3 are
   approved. Next: the build kit. Nothing in the game changed.
+- 2026-12-15 — **OR-3 entry:** the Owner decided that Claude implements the ARC-0046 build through the generator
+  (`gen_emotion_alchemy.pl`), as in ARC-0017 and the Starchild (ARC-0025); there is **no `TOOLKIT_ARC-0046`**. Each
+  stage that writes the game needs a `[fechado] ARC-0046` message; the Owner reloads the project in the Toolkit before
+  saving anything there.
+- 2026-12-15 — Build kit written: `SPEC_ARC-0046` (features 1–9 in implementation order, stages 0–5, stage 0 project
+  only) and `QA_ARC-0046` (49 tests, levels 1–12, `ready`; the never-played tests of QA_ARC-0017 moved to the R83
+  levels). Next: stage 0 (generator test-first), then `[fechado] ARC-0046` for stages 1–3. Nothing in the game changed.

@@ -40,3 +40,13 @@ check of the new ids (`RESONANCE`, `HARMONY`, `THE_GOLDEN_EWER`) before the buil
 - Design gate answers in the ticket; Narrative gate `32.04/ARC-0046_Heartsong.md` (N1–N14). Both wait for the Owner.
 
 **Next:** the Owner's verdict on both gates, then `SPEC_ARC-0046`, `TOOLKIT_ARC-0046`, `QA_ARC-0046`.
+
+## Later — gates passed, build kit
+
+- The Owner approved both gates (R84) and chose the build path: Claude through the generator, no `TOOLKIT_ARC-0046`
+  (OR-3 entry in the ticket).
+- `SPEC_ARC-0046` written (growth 4 / 8, Contagion text, UI passives, Awakening §7.1, Compassion helper, lists and
+  progression, Osiris split, loca, close) and `QA_ARC-0046` (49 tests, level by level, `ready`; exported with
+  `playtests.pl sync`).
+
+**Next:** stage 0 — the generator changes, test-first; then `[fechado] ARC-0046` for stages 1–3.
