@@ -256,11 +256,21 @@ keep the old strings until the localization round (ARC-0013).
   writes `</stat_object></stat_objects>` on one line; the line break was put back in the files it touched.
 - `stats_add --selftest`: 1 difference, `PALERIDER_UNDYING_DOWNED` (animation labels), in a file stage 1 did not touch.
 
+## Stage 2 — what it found (2026-12-15)
+
+- `64_progression_arc0046.pl --apply` wrote exactly its dry run (LSX and TBL together; a second run: *nothing to change*);
+  backup in `94_Safety_Backups/ARC-0046_2026-12-15_stage2`. `dump_progression.pl` equals `DESIGN.md` §10, levels 1–12.
+- `sort_stats` moved Deeper Feelings 4/8 and the UI passives into the HEARTSONG block (order only, field by field the
+  same). *Resonance*, *Harmony* and *The Golden Ewer* stay orphans in the ARCANA status section: nothing in the Stats
+  reaches them (the stage-3 goal applies them), as the Windborn's named statuses.
+- Until stage 3 the goals still name the retired ids (`HEARTSONG_RIDER_TECH_5/_9` in the Overload goal, the old
+  Compassion helper in Card Families): the riders from level 4 do not work until then.
+
 ## Acceptance criteria
 
 - [x] Stage 0: generator, progress generator, progression script and goals written test-first; all tests green; patches in `55/_wip/Heartsong/arc0046/`
 - [x] Stage 1 applied (`[fechado] ARC-0046`): Stats, level maps, loca; counts as planned; `check_cards`, `check_enums`, `stats_add --selftest` OK
-- [ ] Stage 2 applied: `dump_progression.pl` equals `DESIGN.md` §10
+- [x] Stage 2 applied: `dump_progression.pl` equals `DESIGN.md` §10
 - [ ] Stage 3 applied: Story compiled by the Owner with 0 errors; `check_osiris` OK
 - [ ] `QA_ARC-0046` played levels 1–12: every test pass or skipped; each fail fixed or decided (OR-1)
 - [ ] Close: `25` without `pending_build`; `05.02` synced; `check_propagation` OK

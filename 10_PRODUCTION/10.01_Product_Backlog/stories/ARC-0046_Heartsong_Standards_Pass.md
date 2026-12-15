@@ -105,3 +105,6 @@ The standards pass changes where things arrive and how they show, not what they 
   Next: `[fechado] ARC-0046` for stage 2 (lists and progression).
 - 2026-12-15 — R85: the Owner keeps Feeling: Awe without stacking (amends R47 for Awe); DESIGN, STA_Feelings, SPEC and the
   generator say so. The game already had it. Next: `[fechado] ARC-0046` for stage 2.
+- 2026-12-15 — Stage 2 applied under `[fechado] ARC-0046`: progression and lists (UI passives, Deeper Feelings 4/8,
+  Emotional Overload ranks, Contagion + Compassion at 10, the level-9 list gone); `dump_progression` equals DESIGN §10.
+  Next: `[fechado] ARC-0046` for stage 3 (goals; the Owner compiles the Story).

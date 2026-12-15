@@ -936,6 +936,7 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="2"/>
                     <attribute id="Name" type="LSString" value="Heartsong"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_WeaveSurge_2"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(74e89dac-4330-83f6-cf7b-881854bd4663,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
@@ -944,7 +945,7 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="3"/>
                     <attribute id="Name" type="LSString" value="Heartsong"/>
-                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Temperance_I;Arcana_Passive_Aspect_Temperance_Awakening;Arcana_Passive_Opposites"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_Aspect_Temperance_I;Arcana_Passive_Aspect_Temperance_Awakening;Arcana_Passive_Opposites;Arcana_Passive_WeaveSurge_3"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="a3489148-9988-240b-2b9c-b0e360c358f3"/>
@@ -952,6 +953,7 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="4"/>
                     <attribute id="Name" type="LSString" value="Heartsong"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_DeeperFeelings_4"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="dd0d6498-33d6-b008-0817-00b08dd3b514"/>
@@ -959,7 +961,7 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="5"/>
                     <attribute id="Name" type="LSString" value="Heartsong"/>
-                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_DeeperFeelings_5"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_WeaveSurge_5;Arcana_Passive_EmotionalOverload_5"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="37a002f2-35d4-4c3f-4987-bd26ec63e7a4"/>
@@ -983,6 +985,7 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="8"/>
                     <attribute id="Name" type="LSString" value="Heartsong"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_DeeperFeelings_8"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="5b746dab-5b89-1f26-b215-b742925f31a2"/>
@@ -990,9 +993,8 @@
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="9"/>
                     <attribute id="Name" type="LSString" value="Heartsong"/>
-                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_MixedFeelings;Arcana_Passive_DeeperFeelings_9"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Arcana_Passive_MixedFeelings;Arcana_Passive_EmotionalOverload_9"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
-                    <attribute id="Selectors" type="LSString" value="AddSpells(f015022c-43e0-42f3-8f0a-0ab542e8641d,,,,AlwaysPrepared)"/>
                     <attribute id="TableUUID" type="guid" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f"/>
                     <attribute id="UUID" type="guid" value="e6a3ecc3-04c3-5a05-de3c-0cffea170b50"/>
                 </node>

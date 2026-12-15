@@ -72,3 +72,10 @@ check of the new ids (`RESONANCE`, `HARMONY`, `THE_GOLDEN_EWER`) before the buil
 Feelings 5 and 9, which are gone.
 
 - R85 (Owner): Awe does not stack; recorded in DECISIONS, DESIGN, STA_Feelings. No game change.
+
+## Later — stage 2 (`[fechado] ARC-0046`)
+
+- Progression and lists applied; `dump_progression` equals DESIGN §10; Stats reordered (order only).
+
+**Next:** `[fechado] ARC-0046` — stage 3 (goals). Do not play the Heartsong until then: the Overload goal still names the
+old riders.

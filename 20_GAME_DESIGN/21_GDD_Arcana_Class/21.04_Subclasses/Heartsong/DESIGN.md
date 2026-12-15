@@ -513,7 +513,7 @@ its targets' feelings — the two never do the same thing.
 `_SUBCLASS_STANDARD.md` §6.3 the Windborn (WB16), the Veilwalker (DV35), the Lionheart (LH77) and the Starchild (SC37)
 took): the feat levels 4 and 8 carry the **growth steps** — a predictable concept, the same states grown, announced by
 *Deeper Feelings*. Emotional Overload's ranks come with their slot (5 and 9, R82). Every arrival shows on the level-up
-screen (R72, R81). **(ARC-0046** — the game today: growth at 5 and 9, Emotional Contagion at 9, no UI passives.**)**
+screen (R72, R81). **(ARC-0046** — stages 1–2 applied 2026-12-15: this map and the UI passives are in the game; until stage 3 the Osiris goals still read the bands at 5 and 9.**)**
 
 | Level | Passives | Spells and features | Headline | New concepts |
 |---|---|---|---|---|
