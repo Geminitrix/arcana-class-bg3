@@ -1,5 +1,5 @@
 id: SPL_Heartsong_EmotionalContagion
-reviewed: "2026-10-16 ARC-0014 — no change (R49–R68 checked); 2026-10-16 ARC-0021 checked"
+reviewed: "2026-10-16 ARC-0014 — no change (R49–R68 checked); 2026-10-16 ARC-0021 checked; 2026-12-15 ARC-0046 — checked against the game (51) and R70–R83: no change"
 kind: spell
 subclass: Heartsong
 ticket: ARC-0002

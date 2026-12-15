@@ -2,7 +2,7 @@
 id: 26.01/Heartsong
 owner: Balance Designer
 source: 21.04/Heartsong/DECISIONS.md (R1–R48), DESIGN.md §4.4, §6, §7, §9
-reviewed: 2026-10-16 ARC-0014 — R49–R68 (design, build pending) added below; 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
+reviewed: 2026-10-16 ARC-0014 — R49–R68 (design, build pending) added below; 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — bands 1/4/8 (R83); refund in its own goal (R76), same economy
 ---
 
 # 26.01 · Resource audit — The Heartsong
@@ -34,7 +34,7 @@ reviewed: 2026-10-16 ARC-0014 — R49–R68 (design, build pending) added below;
 | **Moods** | A used mood is spent — by a reaction, Intensify or Temper (R49); only a peak that fades on its own leaves one. No self-renewing mood remains |
 | **Intense emotions** | Once per creature per fight (R50): a marker cleared at combat end |
 | **Overload meter** | When a fight ends it settles to half (R53) — the carry-over exception with its three answers (`DM-B7`): ‹1–2› releases a day, the counter shows out of combat, the first and fourth fights differ by at most half a meter. Waking Tier III fills it (R56) |
-| ***Overloaded*** | No silence; a flat mental-save penalty and Psychic each turn by band 1/5/9; once per turn a landing Surge deals the same to an enemy (R51, R52, R67). Ends by time, by Emotional Overload, or at combat end. A trade, not a punishment |
+| ***Overloaded*** | No silence; a flat mental-save penalty and Psychic each turn by band 1/4/8 (R83; the game: 1/5/9); once per turn a landing Surge deals the same to an enemy (R51, R52, R67). Ends by time, by Emotional Overload, or at combat end. A trade, not a punishment |
 | **Emotional Overload** | A level-1 slot spell with upcast variants, made free by a hidden passive (R66); its real cost is the full meter. Ranks by slot: 1–2, 3–4, 5–6 |
 | **PC deck** | *Weave Surge* is one card holding 3 copies per emotion known (R55) — the same density as today's eight cards; Temper still 1 Thread |
 

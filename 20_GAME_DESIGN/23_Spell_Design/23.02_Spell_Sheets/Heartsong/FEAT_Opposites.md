@@ -3,7 +3,7 @@ id: 23.02/Heartsong/FEAT_Opposites
 owner: Spell Designer
 game_id: (new passive — id per 33.03 at the build)
 design: 21.04/Heartsong/DESIGN.md §4.3, §8
-reviewed: 2026-10-16 ARC-0014 — created (R60); 2026-10-16 ARC-0021 — display name checked, no change
+reviewed: 2026-10-16 ARC-0014 — created (R60); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-15 ARC-0046 — R70–R83 checked, no change
 ---
 
 # Opposites *(working name)* — passive

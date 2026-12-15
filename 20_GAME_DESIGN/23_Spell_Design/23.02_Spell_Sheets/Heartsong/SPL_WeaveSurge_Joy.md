@@ -3,7 +3,7 @@ id: 23.02/Heartsong/SPL_WeaveSurge_Joy
 owner: Spell Designer
 game_id: Target_Arcana_Created_Spell_WeaveSurge_Joy
 design: 21.04/Heartsong/DESIGN.md §4, §5.1
-reviewed: 2026-10-16 ARC-0014 — R49–R68 (design approved, build pending); 2026-10-16 ARC-0021 — display name checked, no change
+reviewed: 2026-10-16 ARC-0014 — R49–R68 (design approved, build pending); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-15 ARC-0046 — R70–R83 checked, no change
 ---
 
 # Joy — an emotion of Weave Surge (container child)

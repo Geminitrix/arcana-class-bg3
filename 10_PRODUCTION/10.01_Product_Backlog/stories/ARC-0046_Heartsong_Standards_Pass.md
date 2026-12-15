@@ -36,7 +36,7 @@ starts from the game.
 - [x] Open questions answered one per message, each logged as an R line: Tier III goal size (R79, 3 / 5 / 8), Tier III
       name (R80, The Golden Ewer), how the level-up announces (R81, UI-only passives), Emotional Overload one spell with
       its upcast variants (R82), the final level map (R83: growth at 4 and 8, Contagion at 10)
-- [ ] `DESIGN.md` rewritten to the result; propagation (00.08) — `21.03`, `25`, `32.01`, `05` — `check_propagation` OK
+- [x] `DESIGN.md` rewritten to the result; propagation (00.08) — `21.03`, `25`, `32.01`, `05` and every artifact of the map — `check_propagation` OK (2026-12-15)
 - [ ] Design gate and Narrative gate
 - [ ] `SPEC_ARC-0046` and `TOOLKIT_ARC-0046` in implementation order (OR-5); `QA_ARC-0046` level by level, before the build
 - [ ] Build typed by the Owner and verified (OR-11); `QA_ARC-0046` played levels 1–12
@@ -60,3 +60,9 @@ starts from the game.
   container, no `ModifyNumberOfTargets`), so the level map was reopened and closed as R83 — growth steps at 4 and 8,
   Emotional Overload II / III at 5 / 9, Emotional Contagion at 10. Next: `DESIGN.md` rewritten to the result, then
   propagation.
+- 2026-12-15 — `DESIGN.md` rewritten to the result (R70–R83 marked **(ARC-0046)** where the game still differs) and
+  propagated through the whole map: `21.03` rewritten, `25` (`*_arc0046` keys: goals 3 / 5 / 8, bands 1 / 4 / 8),
+  `32.01` regenerated from the game with `dossier_texts.pl` (the R49–R68 drafts were already in the game) plus the
+  ARC-0046 drafts, `05.02` resynced (its rules sections described R1–R48), `05.00`, `21.08`, `22.05`, `23.02`, `26.01`,
+  `31.02`, `33.03`, `42.04`, `QA_ARC-0017`. `check_propagation` OK; generator tests 340/340. Next: Design and Narrative
+  gates.

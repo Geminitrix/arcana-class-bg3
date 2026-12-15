@@ -1,5 +1,5 @@
 id: STA_Heartsong_Catharsis
-reviewed: "2026-10-16 ARC-0014 — R49–R68 approved; the block pending_build holds the values the build applies (the generator still reads values: until then); 2026-10-16 ARC-0021 checked"
+reviewed: "2026-10-16 ARC-0014 — R49–R68 approved; the block pending_build holds the values the build applies (the generator still reads values: until then); 2026-10-16 ARC-0021 checked; 2026-12-15 ARC-0046 — the pending_build *_next keys are in the game since ARC-0017 stages 1–4 (2026-10-16; checked in 51); the *_arc0046 keys are the ARC-0046 build (R79, R83)"
 kind: status
 subclass: Heartsong
 ticket: ARC-0002
@@ -16,3 +16,5 @@ values:
 pending_build:
   damage_next:  { value: 2d8, unit: damage, type: Psychic, by_level: { 1: 2d8, 5: 3d8, 9: 4d8 }, note: "R67: rhythm 1/5/9" }
   healing_next: { value: 2d8, unit: healing, by_level: { 1: 2d8, 5: 3d8, 9: 4d8 } }
+  damage_arc0046:  { value: 2d8, unit: damage, type: Psychic, by_level: { 1: 2d8, 4: 3d8, 8: 4d8 }, note: "R83: rhythm 1 / 4 / 8" }
+  healing_arc0046: { value: 2d8, unit: healing, by_level: { 1: 2d8, 4: 3d8, 8: 4d8 } }

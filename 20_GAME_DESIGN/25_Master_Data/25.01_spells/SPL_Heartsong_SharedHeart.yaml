@@ -1,5 +1,5 @@
 id: SPL_Heartsong_SharedHeart
-reviewed: "2026-10-16 ARC-0014 — R49–R68 approved; the block pending_build holds the values the build applies (the generator still reads values: until then); 2026-10-16 ARC-0021 checked"
+reviewed: "2026-10-16 ARC-0014 — R49–R68 approved; the block pending_build holds the values the build applies (the generator still reads values: until then); 2026-10-16 ARC-0021 checked; 2026-12-15 ARC-0046 — the pending_build *_next keys are in the game since ARC-0017 stages 1–4 (2026-10-16; checked in 51); no ARC-0046 change"
 kind: spell
 subclass: Heartsong
 ticket: ARC-0002

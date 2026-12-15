@@ -1,32 +1,37 @@
 ---
 id: 21.03/Heartsong
 owner: Lead Class Designer
-source: 21.04_Subclasses/Heartsong/DESIGN.md §10 (R59, R67)
-reviewed: 2026-10-16 ARC-0014 — rewritten with the spread map (R59) and the 1/5/9 growth (R67); build pending; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
+source: 21.04_Subclasses/Heartsong/DESIGN.md §10 (R59, R67, R83)
+reviewed: 2026-10-16 ARC-0014 — rewritten with the spread map (R59) and the 1/5/9 growth (R67); 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-15 ARC-0046 — level map v2 (R83): growth at 4 and 8, Emotional Contagion at 10, UI passives, Tier III *The Golden Ewer*
 ---
 
 # 21.03 · Progression — The Heartsong (levels 1–12)
 
-What each level grants **on top of the base class** (`21.03/Arcana.md`). **Approved design (R1–R68); the game still
-has the R1–R48 map** (odd levels only — `05.02/Heartsong.md`) until the ARC-0014 build ships. Numbers:
-`25_Master_Data` (`*_Heartsong_*`). Cards are listed by in-game name; ids in `23.02_Spell_Sheets/Heartsong/`.
+What each level grants **on top of the base class** (`21.03/Arcana.md`). **Approved design (R1–R83).** The game holds
+R1–R68 (growth at 5 and 9, Emotional Contagion at 9, no UI passives, Tier III *Aspect of Empathy* —
+`05.02/Heartsong.md`) until the ARC-0046 build ships. Numbers: `25_Master_Data` (`*_Heartsong_*`). Cards are listed by
+in-game name; ids in `23.02_Spell_Sheets/Heartsong/` and `DESIGN.md` §13.3.
+
+**Level map v2 — every level 1–12 carries something** (R83): the feat levels 4 and 8 carry the growth steps; a
+*(UI)* passive only names on the level-up screen what arrived (R81).
 
 | Level | Passives | Cards and features | Why here |
 |---|---|---|---|
-| **1** | Emotional Alchemy (refund, R49, kindness rule) · Empathic Sight · Overload · *(hidden)* Emotional Overload's free cast | *Weave Surge* (container): Joy, Trust, Fear · Heartstring · Emotional Overload I | The mechanic plays from level 1: two primary feelings, and the meter's release |
-| **2** | — | *Weave Surge*: Anticipation · Temper (Bonus Action) | A second play each turn; Optimism |
-| **3** | Opposites *(working name)* · Tier I Resonance · 14 - Temperance: Awakening | *Weave Surge*: Surprise, Sadness · Aspect card The Two Cups (conjured when Tier I wakes) | The first opposite pairs: Catharsis is taught when it is usable |
-| 4 | — (feat) | — | — |
-| **5** | — | *Weave Surge*: Disgust, Anger (the full wheel) · Emotional Overload II (two targets) · first growth step | The full wheel and a stronger release at vanilla's level-5 spike |
+| **1** | Emotional Alchemy (refund, R49, kindness rule) · Empathic Sight · Overload (also makes Emotional Overload free) | *Weave Surge* (container): Joy, Trust, Fear · Heartstring · Emotional Overload I (one target) | The mechanic plays from level 1: two primary feelings, and the meter's release |
+| **2** | *Weave Surge: Anticipation* (UI) | *Weave Surge*: Anticipation · Temper (Bonus Action) | A second play each turn; Optimism |
+| **3** | Opposites *(working name)* · Tier I *Resonance* · 14 - Temperance: Awakening · *Weave Surge: Surprise and Sadness* (UI) | *Weave Surge*: Surprise, Sadness · Aspect card The Two Cups (conjured when Tier I wakes) | The first opposite pairs: Catharsis is taught when it is usable |
+| **4** | Deeper Feelings | First growth step: the dice states, Catharsis, *Overloaded* | Feat level; a predictable step |
+| **5** | *Weave Surge: Disgust and Anger* (UI) · *Emotional Overload II* (UI) | *Weave Surge*: Disgust, Anger (the whole wheel) · Emotional Overload II (two targets, slot 3) | The whole wheel and a stronger release at vanilla's level-5 spike |
 | **6** | Complex Feelings | — | Distance 2 alone, one level after the wheel completes |
-| **7** | Overwhelm · Tier II Harmony | — | Distance 0, once per creature per fight |
-| 8 | — (feat) | — | — |
-| **9** | Mixed Feelings | Emotional Contagion · Emotional Overload III (the area) · second growth step | Distance 3; feelings spread through a crowd |
-| **10** | — | Ready: Compassion (reaction card) | Answers an ally's pain |
+| **7** | Overwhelm · Tier II *Harmony* | — | Distance 0, once per creature per fight |
+| **8** | Deeper Feelings | Second growth step | Feat level; a predictable step |
+| **9** | Mixed Feelings · *Emotional Overload III* (UI) | Emotional Overload III (the area, slot 5) | Distance 3; the release floods the field |
+| **10** | — | Emotional Contagion (level 3 card) · Ready: Compassion (reaction card) | Feelings spread through a crowd; answers an ally's pain |
 | **11** | — | Shared Heart (capstone, level 5 card) | Links the party; Joy on cast |
-| **12** | Tier III Aspect of Empathy | — | The dam breaks: the meter fills, the dance lasts longer |
+| **12** | Tier III *The Golden Ewer* | — | The dam breaks: the meter fills, the dance lasts longer |
 | 13–20 | Reserved (expansion module, `21.07`) | | |
 
 Emotions are level-1 cards and gain one extra target per slot level above 1 (generated upcast variants). Emotional
-Overload's ranks follow its slot variants (1–2, 3–4, 5–6). Growth steps (the dice states, *Overloaded*, Catharsis) at
-levels 5 and 9; Heartstring's base damage keeps the vanilla cantrip map.
+Overload is one button whose slot variants set its rank (1–2, 3–4, 5–6; R82). Growth steps (the dice states,
+*Overloaded*, Catharsis) at levels 4 and 8; Heartstring's base damage keeps the vanilla cantrip map. A card's level is
+its power and its Thread cost, not the level it is learnt at (R73). Awakening goals: 3 / 5 / 8 reactions (R79).

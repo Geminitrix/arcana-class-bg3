@@ -2,7 +2,7 @@
 id: 42.04/Heartsong
 owner: Icon Artist
 source: 21.04/Heartsong/DESIGN.md §2.7 (colours, spectrum), §5; 31.02/Heartsong.md; icons in game (Stats `Icon`, 2026-10-15)
-reviewed: 2026-10-16 ARC-0014 — R49–R68: the Weave Surge container, Opposites, Overloaded; Emotional Overload takes the vanilla Synaptic Discharge icon (R51); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
+reviewed: 2026-10-16 ARC-0014 — R49–R68: the Weave Surge container, Opposites, Overloaded; Emotional Overload takes the vanilla Synaptic Discharge icon (R51); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — Awakening icons to the §7.1 standard, Tier III *The Golden Ewer* (R75, R80); the UI-only passives (R81) borrow their emotion's or Emotional Overload's icon
 ---
 
 # 42.04 · Icon briefs — The Heartsong
@@ -40,7 +40,7 @@ Pipeline: source `42.01` → PNG `42.02/features/the resonant/` → DDS BC7 `42.
 | ICO_Heartsong_ComplexFeelings | Complex Feelings | Second ring of a wheel lighting up | Spectrum | Spell_Enchantment_Bless | 3 |
 | ICO_Heartsong_Overwhelm | Overwhelm | One colour flooding the whole wheel | Spectrum, one dominant | Spell_Illusion_PhantasmalKiller | 3 |
 | ICO_Heartsong_MixedFeelings | Mixed Feelings | Outer ring of the wheel, opposite colours touching | Spectrum | Spell_Enchantment_Confusion | 3 |
-| ICO_Heartsong_Awakening | 14 - Temperance: Awakening and its tiers (Resonance, Harmony, Aspect of Empathy) | The Temperance card glowing, one cup per tier | Gold + coral | Spell_Enchantment_CalmEmotions (shared) | **1** |
+| ICO_Heartsong_Awakening | 14 - Temperance: Awakening and its tiers (Resonance, Harmony, The Golden Ewer) | The Temperance card glowing, one cup per tier | Gold + coral | Spell_Enchantment_CalmEmotions (shared) → **`Action_Mag_SpellSlotRestoration`** and `_1/_2/_3` for the tiers in the ARC-0046 build (standard §7.1, R75) | **1** |
 
 Priority 1 = the six that today share one icon (readability bug in the hotbar). Statuses (peaks, moods, feelings)
 keep vanilla icons until a status-icon pass is decided.

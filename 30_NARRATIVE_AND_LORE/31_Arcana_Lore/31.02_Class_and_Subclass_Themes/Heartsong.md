@@ -2,7 +2,7 @@
 id: 31.02/Heartsong
 owner: Lore Writer
 source: 21.04/Heartsong/DESIGN.md §2, §12 · DECISIONS.md R1–R3, R20–R21 · 31.01_Lore_Bible.md
-reviewed: 2026-10-16 ARC-0014 — R49–R68: the Overload as compassion fatigue (Mental Fatigue), the dance (Seraphine), excess once per fight; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
+reviewed: 2026-10-16 ARC-0014 — R49–R68: the Overload as compassion fatigue (Mental Fatigue), the dance (Seraphine), excess once per fight; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — Tier III *The Golden Ewer* (R80)
 ---
 
 # 31.02 · Theme — The Heartsong (XIV · Temperance · Aspect of Empathy)
@@ -28,7 +28,7 @@ clashing extremes. The name **Heartsong** comes from *tempering* — bringing tw
 ## Ties to the lore bible
 - **Mystra and the Weave:** *"Mystra wove the Heartsong from the feelings that pass between every living thing, a
   thread that tempers one emotion with another."* Every Surge plucks, braids or snaps a thread of feeling.
-- **Myth:** Iris (the rainbow, the golden ewer — the wheel of emotions as a spectrum); Harmonia, daughter of Ares
+- **Myth:** Iris (the rainbow, the golden ewer — the wheel of emotions as a spectrum; Tier III *The Golden Ewer*, R80, from Hesiod's *Theogony*, where Iris carries the water of the Styx in a golden ewer); Harmonia, daughter of Ares
   and Aphrodite (concord from opposites → Catharsis, Tier II *Harmony*) (R2).
 - **Science:** Plutchik's wheel structures the kit (8 emotions, moods, intense ring, 24 dyads, 4 opposite pairs);
   emotional contagion (Hatfield et al.) and compassion fatigue — the Overload, built on BG3's own Mental Fatigue (R51): the Heartsong's mind frays, and for a while that feeling is also a weapon.

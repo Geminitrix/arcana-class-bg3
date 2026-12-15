@@ -15,3 +15,19 @@ above all the spread of its features over levels 1–12. Gate open: read only in
 
 **Next:** the open questions, one per message — Tier III goal size, Tier III name, the level-up mechanism, the ranks'
 technique; then `DESIGN.md` and propagation.
+
+## Later the same day — open questions, DESIGN and propagation
+
+**Done:**
+- **R79–R83** answered one per message: Awakening goals 3 / 5 / 8 (Tier III on turn 4 of the reference fight); Tier III
+  *The Golden Ewer* (Iris's ewer, Hesiod); UI-only passives that name each arrival on the level-up screen; Emotional
+  Overload stays one button with upcast variants (no container, no `ModifyNumberOfTargets` — the Owner); final level
+  map R83 — growth at 4 and 8, ranks II / III at 5 / 9 with their slots, Emotional Contagion at 10.
+- **`DESIGN.md`** rewritten to the result and **propagated** through `00.08` (21.03, 25, 32.01, 05.00, 05.02, 21.08,
+  22.05, 23.02, 26.01, 31.02, 33.03, 42.04, QA_ARC-0017). `check_propagation` OK; generator tests 340/340.
+- **Found:** `32.01` and `05.02` still described the game before ARC-0017; both now follow the game (32.01 regenerated
+  with `dossier_texts.pl`). Emotional Contagion's text still says *every creature* (R35: the target's allies) — fixed in
+  the ARC-0046 build.
+
+**Next:** Design gate and Narrative gate (Owner), then `SPEC_ARC-0046`, `TOOLKIT_ARC-0046`, `QA_ARC-0046`. Vanilla clash
+check of the new ids (`RESONANCE`, `HARMONY`, `THE_GOLDEN_EWER`) before the build.

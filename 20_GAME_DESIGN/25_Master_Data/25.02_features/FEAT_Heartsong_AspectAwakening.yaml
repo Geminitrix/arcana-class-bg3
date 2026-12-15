@@ -1,5 +1,5 @@
 id: FEAT_Heartsong_AspectAwakening
-reviewed: "2026-10-16 ARC-0014 — R49–R68 approved; the block pending_build holds the values the build applies (the generator still reads values: until then); 2026-10-16 ARC-0021 checked"
+reviewed: "2026-10-16 ARC-0014 — R49–R68 approved; the block pending_build holds the values the build applies (the generator still reads values: until then); 2026-10-16 ARC-0021 checked; 2026-12-15 ARC-0046 — the pending_build *_next keys are in the game since ARC-0017 stages 1–4 (2026-10-16; checked in 51); the *_arc0046 keys are the ARC-0046 build (R79, R83)"
 kind: feature
 subclass: Heartsong
 ticket: ARC-0002
@@ -22,3 +22,6 @@ pending_build:
   tier3_fills_meter_next: { value: true, unit: flag, note: "R56" }
   tier3_dance_next:      { value: "‹2›", unit: turns, note: "R68: Emotional Overload's dance at Tier III" }
   retires:               { value: "tier1_mood_extend, tier3_radius, tier3_paralysed_others", unit: list, note: "R63; the area moved to rank III (R67)" }
+  goal_tier1_arc0046: { value: 3, unit: count, note: "R79" }
+  goal_tier2_arc0046: { value: 5, unit: count, note: "R79 (was 6)" }
+  goal_tier3_arc0046: { value: 8, unit: count, note: "R79 (was 15): Tier III on turn 4 of the reference fight at level 12; Tier III is named The Golden Ewer (R80)" }

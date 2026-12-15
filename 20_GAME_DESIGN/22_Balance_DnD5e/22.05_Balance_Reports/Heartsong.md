@@ -2,7 +2,7 @@
 id: 22.05/Resonant
 owner: Balance Designer
 source: 21.04/Resonant/DECISIONS.md (R1–R48) and R49–R68 (ARC-0014), 25 (*_Resonant_*), 2026-10-11_ARC-0002_Resonant_Balance.md
-reviewed: 2026-10-16 ARC-0014 — directions of R49–R68 added (design, build pending); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change
+reviewed: 2026-10-16 ARC-0014 — directions of R49–R68 added (design, build pending); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — goals 3 / 5 / 8 (R79); growth at 4 and 8 (R83) moves each step one level earlier, same sizes
 ---
 
 # 22.05 · Balance — The Resonant (current verdict)
@@ -17,7 +17,7 @@ Every probe passed in game (functional); the balance playtest of the 10-11 repor
 | Catharsis (2d8 → 3d8 at 5 → 4d8 at 10; Tier I +1d8) | ✅ in band | ≈ A from tier 2, as in the 10-11 report §1; unchanged since |
 | Weave Surges + refund (R16) | ✅ in band | Reaction turn ≈ cost of its action only; once per turn caps the slot economy (no engine, see `26.01`) |
 | Heartstring, feeling dice | ✅ in band | Unchanged (report §5) |
-| Aspect goals 3 / 6 / 15 | ✅ in band | Unchanged (report §3) |
+| Aspect goals 3 / 6 / 15 → **3 / 5 / 8** (R79, ARC-0046) | ✅ in band | 15 woke Tier III after the reference fight; 8 lands it on turn 4 at level 12 (≈ 6 Surge targets, ≈ 65 % enemy save fail: turn 1 0 reactions, 2 ≈ 4, 3 ≈ 1, 4 ≈ 4–5) — the Fool's, the Star's, the Wheel's and Strength's goals; checked in `QA_ARC-0046` |
 | **Overload → Emotional Overload** | ⚠️ **watch — likely above band** | The 10-11 math assumed the meter from level 5 and a reset each combat, giving 1–2 uses per day (10–20 % of D). Since R29/R31 it exists from level 1 and **carries over between combats**: ≈ 16 turns of filling per day at ≈ 4 turns per fill → up to ≈ 3–4 Emotional Overloads per day at ≈ 4–7A each ≈ **30–40 % of D**, and R48 made it a Bonus Action (no action cost). The *Overloaded* silence (character-level turns) is the brake before level 5; from level 5 the release is immediate |
 | **Tier II Harmony** (free Surge once per turn, R40/R42) | ⚠️ **watch** | +1 Surge per turn from about turn 3–4 at level 7 ≈ +1 control action per turn (≈ A) for the rest of the fight — strong for a Tier II; not priced in the 10-11 report |
 | **Shared Heart** (R46: feelings are shared, no free Surges) | ⚠️ re-estimated, **on target if the party fights close** | The 10-11 value (≈ 9A) came from free Surges (R24), removed by R46. Now: a bright feeling braided once lands on ≈ 3 more linked allies; at ≈ 0.5A per ally-turn × 2 turns × 3 allies ≈ 3A per bright reaction; ≈ 1 per turn over the ≈ 3 turns left ≈ 9A — the capstone target, but only while allies stay within 18 m |
