@@ -555,3 +555,13 @@ D1–D2 ✅ · Texts: draft for the Narrative gate · Test plan: `QA_ARC-0025` d
   known label), english.xml parses, no line over 4095. Only this round's lines staged; the Owner's Toolkit edits stay
   unstaged. SPEC notes in §2, §9, §10, §11, §12, §19. Owner: recompile the Story and retest Halo / Corona, Guiding
   Light (any ally, Sun Dog), Rekindle's three children, the first Dusk at level 1, the texts.
+- 2026-12-15 — **QA round 7 prepared** (Owner's notes; gate closed). `219_mk_round7.pl` → `219_round7.patch`: LSTags on
+  Light in the Dark, Tether (Opportunity Attacks, Dusk, Nightfall, Stunned, Restrained, Paralysed), Stillness
+  (Silenced, Restrained, Disadvantage, Dusk, Nightfall), Flare (Burning, Dusk, Nightfall), Long Twilight (Dusk, hit
+  points; statuses too), Dawnbringer (Dawn, Dusk, Nightfall) and Daystar (Dawn); Moonburn "slowed" → *Undertow*;
+  Supernova says the centre's extra damage (`DescriptionParams DealDamage(3d6,Fire)`, the FlareCore explosion: enemies
+  within 1 m, Dexterity save halves). **High Noon** (Owner: "Todos no fim: Burning"): normal 6 m zone and summon
+  (`edca6656…`, the larger one did not match its visual), new `STARCHILD_STILLNESS_AURA_NOON` / `STARCHILD_STILLNESS_NOON`
+  (every enemy still inside at the end Burning 2 turns, then the Strength save or Restrained);
+  `STARCHILD_STILLNESS_AURA_WIDE` removed. **Tether:** the Owner fixed its stats in the Toolkit and it works (kept as
+  is, only its text here). Checked on a scratch copy: check_enums OK (4517), check_cards OK. Apply on `[fechado] ARC-0025`.

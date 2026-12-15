@@ -1,0 +1,40 @@
+# written by 219_mk_round7.pl -- do not edit by hand
+
+@loca h02c74a8egafafg397bg430cg951e052f0ff2 Hush the field. Enemies inside are <LSTag Type="Status" Tooltip="SILENCED">Silenced</LSTag>, and those still inside at the end are <LSTag Type="Status" Tooltip="RESTRAINED">Restrained</LSTag>. Enemies inside have <LSTag Tooltip="Disadvantage">Disadvantage</LSTag> on attacks against allies in <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> or <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag>.
+@loca h02fb46fag80dag29ddg318fg6b7940b3b617 Hold the hour at dusk. Allies nearby fall into <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> below two thirds of their <LSTag Tooltip="HitPoints">hit points</LSTag>.
+@loca h0a028ad0g637fg0947g7bb4gddc91e0fea7f The hour is held at dusk. This creature falls into <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> below two thirds of its <LSTag Tooltip="HitPoints">hit points</LSTag>, and into <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag> below a third.
+@loca h11d8377egef85gcf0bgfa7fgc70dbd01485e Bring the dawn early. For 3 turns, your heals answer <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> as they answer <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag>, with <LSTag Type="Status" Tooltip="STARCHILD_DAWN">Dawn</LSTag>.
+@loca h28c303a2g7534g59edg9bdege84f0fd71e20 The field is still. This creature is <LSTag Type="Status" Tooltip="SILENCED">Silenced</LSTag> and has <LSTag Tooltip="Disadvantage">Disadvantage</LSTag> on attacks against allies in <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> or <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag>. When the stillness leaves it, it must succeed a Strength saving throw or be <LSTag Type="Status" Tooltip="RESTRAINED">Restrained</LSTag>.
+@loca h34819c38g58cdg3166g7c7ag12e0f9622c83 Pull an ally to you along a thread of the Weave, without provoking <LSTag Tooltip="OpportunityAttack">Opportunity Attacks</LSTag>. An ally in <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> or <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag> is freed from being <LSTag Type="Status" Tooltip="STUNNED">Stunned</LSTag>, <LSTag Type="Status" Tooltip="RESTRAINED">Restrained</LSTag> and <LSTag Type="Status" Tooltip="PARALYZED">Paralysed</LSTag>.
+@loca h3482019egf72bg81b9g1c84g2db95e42a27e The <LSTag Type="Status" Tooltip="STARCHILD_DAWN">Dawn</LSTag> heals more.
+@loca h3e6a8c5fg5b5bg985bg2192g9b65bf264056 Enemies within 1m of the centre take an additional [1], halved on a successful Dexterity saving throw.
+@loca h656e65eag36dcg6294g0f66geca681ff0218 The hour is held at dusk. This creature falls into <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> below two thirds of its <LSTag Tooltip="HitPoints">hit points</LSTag>.
+@loca h73fe19fbgd5d3g4247gdd54g7adc69a023e9 Call down stellar fire on the area, damaging enemies and possibly setting them <LSTag Type="Status" Tooltip="BURNING">Burning</LSTag>. Allies in the area in <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> or <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag> are answered.
+@loca h9b46d2bcga452g2355ga1degb0c025ac4450 Enemies still inside at the end are also set <LSTag Type="Status" Tooltip="BURNING">Burning</LSTag> for 2 turns.
+@loca hab2880bfg228fgdb0eg05ffgcf6ccc1f9708 <LSTag Type="Status" Tooltip="BURNING">Burning</LSTag> lasts longer, and the burnt are caught in the <LSTag Type="Status" Tooltip="STARCHILD_UNDERTOW">Undertow</LSTag>.
+@loca hbe8b63b0ga907g5bf6g54d7g7fbd42c3a2b8 The dawn comes early. Your heals answer <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> as they answer <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag>, with <LSTag Type="Status" Tooltip="STARCHILD_DAWN">Dawn</LSTag>.
+@loca he6c2b038gc884g16b6gae59gc7ad77c623ac You can fall into <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> and <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag> yourself. While you do, your heals restore an additional [1].
+@loca he9ed9f62g0e48g8be3g0469g38837792f09d The <LSTag Type="Status" Tooltip="STARCHILD_DAWN">Dawn</LSTag> heals more.
+@loca STARCHILD_STILLNESS_NOON_DESC The field is still. This creature is <LSTag Type="Status" Tooltip="SILENCED">Silenced</LSTag> and has <LSTag Tooltip="Disadvantage">Disadvantage</LSTag> on attacks against allies in <LSTag Type="Status" Tooltip="STARCHILD_DUSK">Dusk</LSTag> or <LSTag Type="Status" Tooltip="STARCHILD_NIGHTFALL">Nightfall</LSTag>. When the stillness leaves it, it is set <LSTag Type="Status" Tooltip="BURNING">Burning</LSTag> for 2 turns and must succeed a Strength saving throw or be <LSTag Type="Status" Tooltip="RESTRAINED">Restrained</LSTag>.
+
+@file Spell_Target
+@set Target_Arcana_Created_Spell_Stillness_HighNoon AreaRadius "6"
+@set Target_Arcana_Created_Spell_Stillness_HighNoon SpellProperties "GROUND:Summon(edca6656-dc8c-410b-9f16-fcc02d5ed803,1,Projectile_AiHelper_Silence,,,STARCHILD_STILLNESS_AURA_NOON)"
+@set Target_Arcana_Created_Spell_Stillness_HighNoon TooltipStatusApply "ApplyStatus(STARCHILD_STILLNESS_NOON,100,1);ApplyStatus(BURNING,100,2);ApplyStatus(RESTRAINED,100,1)"
+@set Target_Arcana_Created_Spell_Flare_Supernova DescriptionParams "DealDamage(3d6,Fire)"
+
+@file Status_BOOST
+@remove STARCHILD_STILLNESS_AURA_WIDE
+
+new entry "STARCHILD_STILLNESS_AURA_NOON"
+type "StatusData"
+data "StatusType" "BOOST"
+using "STARCHILD_STILLNESS_AURA"
+data "AuraStatuses" "IF(Enemy() and not Dead()):ApplyStatus(STARCHILD_STILLNESS_NOON)"
+
+new entry "STARCHILD_STILLNESS_NOON"
+type "StatusData"
+data "StatusType" "BOOST"
+using "STARCHILD_STILLNESS"
+data "Description" "{{STARCHILD_STILLNESS_NOON_DESC}}"
+data "OnRemoveFunctors" "IF(not Dead()):ApplyStatus(BURNING,100,2);IF(not Dead() and not SavingThrow(Ability.Strength, SourceSpellDC())):ApplyStatus(RESTRAINED,100,1)"
