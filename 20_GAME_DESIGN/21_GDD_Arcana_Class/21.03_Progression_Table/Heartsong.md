@@ -2,7 +2,7 @@
 id: 21.03/Heartsong
 owner: Lead Class Designer
 source: 21.04_Subclasses/Heartsong/DESIGN.md §10 (R59, R67, R83)
-reviewed: 2026-10-16 ARC-0014 — rewritten with the spread map (R59) and the 1/5/9 growth (R67); 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-15 ARC-0046 — level map v2 (R83): growth at 4 and 8, Emotional Contagion at 10, UI passives, Tier III *The Golden Ewer*
+reviewed: 2026-10-16 ARC-0014 — rewritten with the spread map (R59) and the 1/5/9 growth (R67); 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-15 ARC-0046 — level map v2 (R83): growth at 4 and 8, Emotional Contagion at 10, UI passives, Tier III *The Golden Ewer*; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change
 ---
 
 # 21.03 · Progression — The Heartsong (levels 1–12)

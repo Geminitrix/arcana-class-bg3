@@ -354,7 +354,7 @@ Header of the original file:
 id: 61.02/Heartsong/TC_ARC-0014
 owner: QA Lead
 source: 21.04/Heartsong/DECISIONS.md R49–R68 · REFINE_Heartsong_2026-10-15.md §11 · DESIGN.md §14
-reviewed: 2026-10-16 ARC-0014 — created (propagation, 00.08); planned, runs after the build; 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-15 ARC-0046 — superseded by `QA_ARC-0046` (level by level, R78), written with the ARC-0046 build kit
+reviewed: 2026-10-16 ARC-0014 — created (propagation, 00.08); planned, runs after the build; 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-15 ARC-0046 — superseded by `QA_ARC-0046` (level by level, R78), written with the ARC-0046 build kit; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change
 status: planned — nothing to run until the R49–R68 build ships
 ```
 
