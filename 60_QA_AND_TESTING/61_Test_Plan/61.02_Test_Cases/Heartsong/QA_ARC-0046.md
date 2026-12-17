@@ -40,7 +40,7 @@ edition with the deck on.
 - **Steps:** Open the Weave Surge button on the hotbar.
 - **Expected:** One button. Joy, Trust and Fear can be cast; the other five are greyed out or missing.
 - **Fails if:** Eight separate buttons, all eight castable, or the container opens empty.
-- **Result:** —
+- **Result:** pass
 
 ### L1.2 · A reaction refunds the slot, once per turn
 
@@ -48,7 +48,7 @@ edition with the deck on.
 - **Steps:** Land Joy on an ally and let it fade into Serene. On one turn, pour Trust into the Serene ally (Love), then pour another Surge that reacts.
 - **Expected:** The first reaction gives the slot back; the second does not. The next turn the refund works again.
 - **Fails if:** No slot back, or a slot back on both reactions.
-- **Result:** —
+- **Result:** pass
 
 ### L1.3 · Emotional Overload is free
 
@@ -72,7 +72,7 @@ edition with the deck on.
 - **Steps:** While Overloaded, land a Surge on an enemy (it fails its save), then land a second Surge the same turn.
 - **Expected:** The first deals an extra 1d4 Psychic; the second deals none. The next turn it works again.
 - **Fails if:** No extra damage, or extra damage on both Surges.
-- **Result:** —
+- **Result:** pass
 
 ### L1.6 · Emotional Overload, rank I
 
@@ -88,7 +88,7 @@ edition with the deck on.
 - **Steps:** Release Emotional Overload on an enemy immune to Charmed that fails the save.
 - **Expected:** No dance. The feelings' damage and Mental Fatigue still land.
 - **Fails if:** It dances.
-- **Result:** —
+- **Result:** pass
 
 ### L1.8 · When a fight ends, the meter settles to half
 
@@ -104,7 +104,7 @@ edition with the deck on.
 - **Steps:** Cast Heartstring on an enemy carrying one or two feelings.
 - **Expected:** The cantrip damage plus 1d4 Psychic per feeling (combat log).
 - **Fails if:** No extra damage per feeling.
-- **Result:** —
+- **Result:** pass
 
 ### L1.10 · Moods say what they react with
 
@@ -112,7 +112,7 @@ edition with the deck on.
 - **Steps:** Hover a mood on any creature (for example Serene).
 - **Expected:** The tooltip lists what each emotion would make of it, with the level that unlocks it.
 - **Fails if:** No list.
-- **Result:** —
+- **Result:** pass
 
 ### L1.11 · Weave Surge in the deck
 
@@ -121,7 +121,7 @@ edition with the deck on.
 - **Expected:** One Weave Surge card; no separate emotion cards; it is often in hand.
 - **Fails if:** Eight emotion cards, or rarely in hand.
 - **Edition:** PC
-- **Result:** —
+- **Result:** skipped
 
 ### L1.12 · Emotional Overload costs no Threads
 
@@ -131,7 +131,7 @@ edition with the deck on.
 - **Fails if:** It costs Threads.
 - **Plan B:** Exclude it from the ARCANA_WEAVING check.
 - **Edition:** PC
-- **Result:** —
+- **Result:** skipped
 
 ### L1.13 · Overloaded leaves you a turn to pour it out
 
