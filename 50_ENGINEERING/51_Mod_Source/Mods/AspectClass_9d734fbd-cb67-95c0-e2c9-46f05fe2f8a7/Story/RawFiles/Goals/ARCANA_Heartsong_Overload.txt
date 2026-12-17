@@ -226,13 +226,16 @@ THEN
 DB_ARCANA_Heartsong_Overload(_Heartsong, _New);
 PROC_ARCANA_Heartsong_Overload_Show(_Heartsong, _New, _Max);
 
-// R29: full -> Overloaded for turns equal to the character level (ApplyStatus duration is in seconds, 6 per turn)
+// R86: full -> Overloaded for the character level + 1 turns: it starts in the character's own turn, so they keep one turn of their own per level
+// (ApplyStatus duration is in seconds, 6 per turn)
 PROC
 PROC_ARCANA_Heartsong_Overload_Set((CHARACTER)_Heartsong, (INTEGER)_New, (INTEGER)_Max, (INTEGER)_Lvl)
 AND
 _New >= _Max
 AND
-IntegerProduct(_Lvl, 6, _Secs)
+IntegerSum(_Lvl, 1, _Turns)
+AND
+IntegerProduct(_Turns, 6, _Secs)
 AND
 IntegerToReal(_Secs, _Dur)
 THEN

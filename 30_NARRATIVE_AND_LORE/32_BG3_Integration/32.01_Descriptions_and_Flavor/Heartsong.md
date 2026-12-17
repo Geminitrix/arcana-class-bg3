@@ -1,8 +1,8 @@
 ---
 id: 32.01/Heartsong
 owner: Lore Writer
-source: game loca (51 Mods/…/Localization/English/english.xml) + Stats ids, extracted 2026-12-15 with dossier_texts.pl (the game after ARC-0017's stages 1–4); 21.04/Heartsong/DESIGN.md §8–§10, §12; DECISIONS.md R1–R83
-reviewed: 2026-10-16 ARC-0014 — texts the R49–R68 build needs (drafts) added at the end; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-15 ARC-0046 — regenerated from the game (the R49–R68 drafts are in the game since ARC-0017, so they leave this file); review notes rechecked; drafts for the ARC-0046 build (R72, R75, R79–R83) at the end; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-15 ARC-0046 — R85 (Awe does not stack), nothing here to change; 2026-12-17 ARC-0046 — R86–R89: Overloaded's duration sentence, the four glossary texts and the tags come with the apply; regenerate with dossier_texts.pl after it
+source: game loca (51 Mods/…/Localization/English/english.xml) + Stats ids, extracted 2026-12-17 with dossier_texts.pl (the game after ARC-0046, R86–R89); 21.04/Heartsong/DESIGN.md §8–§10, §12; DECISIONS.md R1–R83
+reviewed: 2026-10-16 ARC-0014 — texts the R49–R68 build needs (drafts) added at the end; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-15 ARC-0046 — regenerated from the game (the R49–R68 drafts are in the game since ARC-0017, so they leave this file); review notes rechecked; drafts for the ARC-0046 build (R72, R75, R79–R83) at the end; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-15 ARC-0046 — R85 (Awe does not stack), nothing here to change; 2026-12-17 ARC-0046 — R86–R89: Overloaded's duration sentence, the four glossary texts and the tags come with the apply; regenerate with dossier_texts.pl after it; 2026-12-17 ARC-0046 — applied: regenerated from the game, the drafts are in it and leave this file, a UI passives table for the numbered ids, review notes closed
 ---
 
 # 32.01 · Player-facing text — The Heartsong
@@ -11,15 +11,16 @@ Every name and description the player reads, **as it is in the game today** (Eng
 parameters, numbers come from `25`). The 15 other languages do not have these strings yet (Localization).
 Polishing the English waits for the end of the rework (Owner, ARC-0006); the moulds are in `DESIGN.md` §12.
 
-## Review notes (Lore Writer, rechecked 2026-12-15)
+## Review notes (Lore Writer, rechecked 2026-12-17)
 
 | Text | Issue | Fix |
 |---|---|---|
-| Emotional Contagion — spell and `HEARTSONG_CONTAGION` | Says *every creature* within range catches the mood; since R35 only **the target's allies** do | "…every ally of it within [1] catches the same mood…" — in the ARC-0046 build |
-| Awakening texts | *Aspect of Empathy* names Tier III and the Awakening; Tier III becomes *The Golden Ewer* (R80), and the goals 3 / 5 / 8 (R79) | The drafts below — in the ARC-0046 build |
+| Emotional Contagion — spell and `HEARTSONG_CONTAGION` | Says *every creature* within range catches the mood; since R35 only **the target's allies** do | Fixed in the game (ARC-0046, 2026-12-15) |
+| Awakening texts | *Aspect of Empathy* names Tier III and the Awakening; Tier III becomes *The Golden Ewer* (R80), and the goals 3 / 5 / 8 (R79) | Fixed in the game (ARC-0046): *The Golden Ewer*, *Awakening Progress* |
 | Narrative gate | No approval recorded in `32.04` for the ARC-0002 texts (they shipped before the gate existed) | Recorded at the ARC-0046 Narrative gate |
 
-The 2026-10-15 note on Emotional Overload ("this fight") is fixed in the game.
+The 2026-10-15 note on Emotional Overload ("this fight") is fixed in the game. Since ARC-0046 (R89) every Heartsong text tags the first mention of
+emotion, mood, reaction, feeling, Weave Surge, Overloaded, Mental Fatigue and Catharsis; the tables strip the tags.
 
 
 ## Spells and cards
@@ -41,7 +42,7 @@ The 2026-10-15 note on Emotional Overload ("this fight") is fixed in the game.
 | `Target_Arcana_Created_Spell_WeaveSurge_Sadness` | Sadness | Weigh a creature down with a grey thread of sorrow. The target lets go of what it holds: it loses Concentration and its bonus action.When the surge fades, it leaves the target Pensive for 5 turns, with its movement speed reduced by [1]. |
 | `Target_Arcana_Created_Spell_WeaveSurge_Surprise` | Surprise | Snap a thread of surprise before a creature's eyes. The target is caught off guard: it loses its reaction, and the next attack against it has Advantage.When the surge fades, it leaves the target Distracted for 5 turns, with Disadvantage on Saving Throws to maintain Concentration. |
 | `Target_Arcana_Created_Spell_WeaveSurge_Trust` | Trust | Steady an ally with a thread of trust. The target stands shoulder to shoulder with its allies, sharing the blows meant for them.When the surge fades, it leaves the target Accepting for 5 turns, with a +1 bonus to Armour Class. |
-| `Target_Arcana_Drawn_Spell_EmotionalContagion` | Emotional Contagion | Let the mood of a creature spill over: every creature within [1] of it catches the same mood, and catches it again each turn. No saving throw. |
+| `Target_Arcana_Drawn_Spell_EmotionalContagion` | Emotional Contagion | Let the mood of a creature spill over: every ally of it within [1] catches the same mood, and catches it again each turn. No saving throw. |
 
 ## Passives
 
@@ -56,15 +57,18 @@ The 2026-10-15 note on Emotional Overload ("this fight") is fixed in the game.
 | `Arcana_Passive_ComplexFeelings` | Complex Feelings | Emotions two steps apart on the wheel now braid into complex feelings, such as Hope or Despair. |
 | `Arcana_Passive_Overwhelm` | Overwhelm | A Weave Surge on a creature whose mood echoes the same emotion pulls the thread tight into its overwhelming form, such as Ecstasy or Terror. |
 | `Arcana_Passive_MixedFeelings` | Mixed Feelings | Emotions three steps apart on the wheel now braid into mixed feelings, such as Delight or Shame. |
-| `Arcana_Passive_Aspect_Temperance_Awakening` | 14 - Temperance: Awakening | Cause reactions during a fight to awaken the Aspect of Empathy until combat ends. Every feeling you braid, every emotion you intensify and every Catharsis counts. Each goal you reach awakens one more tier.Level 3: cause 3 reactions to gain Resonance.Level 7: cause 6 reactions to also gain Harmony.Level 12: cause 15 reactions to awaken as the Aspect of Empathy.The Awakening status shows how much is left to the next tier. |
 | `Arcana_Passive_Aspect_Temperance_I` | Resonance | Catharsis deals or restores an extra 1d8. |
 | `Arcana_Passive_Aspect_Temperance_II` | Harmony | Feelings you braid last 2 turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once. |
-| `Arcana_Passive_Aspect_Temperance_III` | Aspect of Empathy | When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for 2 turns. |
+| `Arcana_Passive_Aspect_Temperance_III` | The Golden Ewer | When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for 2 turns. |
+| `Arcana_Passive_Aspect_Temperance_Awakening` | 14 - Temperance: Awakening | Cause reactions during a fight to awaken the Aspect of Empathy until combat ends. Every feeling you braid, every emotion you intensify and every Catharsis counts. Each goal you reach awakens one more tier.Level 3: cause 3 reactions to gain Resonance and The Two Cups.Level 7: cause 5 reactions to also gain Harmony.Level 12: cause 8 reactions to gain The Golden Ewer.The Awakening Progress status shows how much is left to the next tier. |
 
 ## Statuses
 
 | Internal id | Name | Description |
 |---|---|---|
+| `HARMONY` | Harmony | Feelings you braid last 2 turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once. |
+| `RESONANCE` | Resonance | Catharsis deals or restores an extra 1d8. |
+| `THE_GOLDEN_EWER` | The Golden Ewer | When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for 2 turns. |
 | `FEELING_AGGRESSIVENESS` | Feeling: Aggressiveness | Anger and Anticipation, braided together. Weapon attacks deal an additional [1]. Has an additional reaction. |
 | `FEELING_ANXIETY` | Feeling: Anxiety | Fear and Anticipation, braided together. Loses Concentration. Can't take reactions and has Disadvantage on Saving Throws to maintain Concentration. |
 | `FEELING_CONTEMPT` | Feeling: Contempt | Disgust and Anger, braided together. Vulnerable to Psychic damage. |
@@ -113,7 +117,7 @@ The 2026-10-15 note on Emotional Overload ("this fight") is fixed in the game.
 | `HEARTSONG_SURPRISE_OPENING` | Off Guard | The next attack against it has Advantage. |
 | `HEARTSONG_TRUST_SHOULDERED` | Shouldered | Resistant to the blow an ally is sharing with it. |
 | `HEARTSONG_FATIGUE_TECH` | Mental Fatigue |  |
-| `HEARTSONG_OVERLOAD_FULL` | Overloaded | Your own feelings overwhelm you. You have a penalty to Intelligence, Wisdom and Charisma Saving Throws and take Psychic damage at the start of each turn, both growing at levels 5 and 9. Once per turn, a Weave Surge that takes hold of an enemy also deals it the same Psychic damage. Emotional Overload pours it out. |
+| `HEARTSONG_OVERLOAD_FULL` | Overloaded | Your own feelings overwhelm you. You have a penalty to Intelligence, Wisdom and Charisma Saving Throws and take Psychic damage at the start of each turn, both growing at levels 4 and 8. Once per turn, a Weave Surge that takes hold of an enemy also deals it the same Psychic damage. Lasts a number of turns equal to your level. Emotional Overload pours it out. |
 | `HEARTSONG_OVERLOAD_SPENT_TECH` | Overload spent |  |
 | `CATHARSIS` | Catharsis | Opposing emotions, snapped at once. Every mood is spent. |
 | `EMOTION_RAGE` | Emotion: Rage | Anger surged again on its own echo. Bears a grudge: attacks the last creature that hurt it, or the nearest one if nobody has, with Advantage. Attacks against it also have Advantage. |
@@ -123,22 +127,26 @@ The 2026-10-15 note on Emotional Overload ("this fight") is fixed in the game.
 | `EMOTION_LOATHING` | Emotion: Loathing | Disgust surged again on its own echo. Can't take actions or bonus actions. Has Disadvantage on Attack Rolls and Ability Checks. |
 | `EMOTION_ECSTASY` | Emotion: Ecstasy | Joy surged again on its own echo. Has an additional action. |
 | `EMOTION_ADMIRATION` | Emotion: Admiration | Trust surged again on its own echo. Resistant to all damage. Cannot be Charmed or Frightened. |
-| `HEARTSONG_CONTAGION` | Emotional Contagion | Its mood spills over: every creature within [1] catches it, again each turn. |
+| `HEARTSONG_CONTAGION` | Emotional Contagion | Its mood spills over: every ally within [1] catches it, again each turn. |
 | `HEARTSONG_ANGER_FALLBACK` | Lashing Out | Angry with no one to blame: attacks the nearest creature, other than the spellcaster. |
 | `HEARTSONG_GRUDGE` | Grudge | Bears a grudge against whoever hurt it last and attacks them. |
 | `HEARTSONG_OVERLOAD` | Overload | Everything you made others feel, felt again. The number shows how full it is: at 100% you become Overloaded. After a fight it settles to half. |
 | `HEARTSONG_REFUND_TECH` | Refund |  |
 | `HEARTSONG_REFUND_USED` | Refund used |  |
 | `HEARTSONG_SHARED_CATHARSIS` | Catharsis | Opposing emotions, snapped through a Shared Heart. Heals, and every mood is spent. |
-| `ASPECT_AWAKENED_TEMPERANCE_III` | 14 - Temperance: Awakened III | Resonance: Catharsis deals or restores an extra 1d8.Harmony: Feelings you braid last 2 turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once.Aspect of Empathy: When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for 2 turns. |
+| `HEARTSONG_TERM_EMOTION` | Emotion | What a Weave Surge pours into a creature, one at a time: Joy, Trust, Fear, Surprise, Sadness, Disgust, Anger or Anticipation. An emotion poured into its own mood grows into its overwhelming form: Ecstasy, Admiration, Terror, Amazement, Grief, Loathing, Rage or Vigilance. An emotion that fades on its own leaves a mood. |
+| `HEARTSONG_TERM_FEELING` | Feeling | Two emotions braided together by a reaction. A creature can carry several feelings at once. Neighbouring emotions braid Love, Submission, Awe, Disapproval, Remorse, Contempt, Aggressiveness and Optimism; Complex Feelings adds Guilt, Curiosity, Despair, Unbelief, Envy, Cynicism, Pride and Hope; Mixed Feelings adds Delight, Sentimentality, Shame, Outrage, Pessimism, Morbidness, Dominance and Anxiety. |
+| `HEARTSONG_TERM_MOOD` | Mood | The fading echo of an emotion, one at a time: Serene (Joy), Accepting (Trust), Apprehensive (Fear), Distracted (Surprise), Pensive (Sadness), Bored (Disgust), Annoyed (Anger) or Interested (Anticipation). A Weave Surge that touches a creature with a mood causes a reaction, and the mood is spent. |
+| `HEARTSONG_TERM_REACTION` | Reaction | What happens when a Weave Surge touches a creature that carries a mood: the mood is spent, and the Surge's emotion meets the one the mood echoes. Neighbouring emotions braid into a feeling. With Opposites, opposite emotions snap into Catharsis. With Complex Feelings and Mixed Feelings, emotions further apart braid into feelings too, and with Overwhelm the same emotion grows into its overwhelming form. |
+| `ASPECT_AWAKENED_TEMPERANCE_III` | 14 - Temperance: Awakened III | Resonance: Catharsis deals or restores an extra 1d8.Harmony: Feelings you braid last 2 turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once.The Golden Ewer: When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for 2 turns. |
 | `ASPECT_AWAKENED_TEMPERANCE` | 14 - Temperance | Awakened as the Aspect of Empathy until combat ends. |
 | `ASPECT_AWAKENED_TEMPERANCE_I` | 14 - Temperance: Awakened I | Resonance: Catharsis deals or restores an extra 1d8. |
 | `ASPECT_AWAKENED_TEMPERANCE_II` | 14 - Temperance: Awakened II | Resonance: Catharsis deals or restores an extra 1d8.Harmony: Feelings you braid last 2 turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once. |
 | `HEARTSONG_TWO_CUPS_CATHARSIS` | Catharsis | Opposing emotions, snapped at once by The Two Cups. Every mood is spent. |
 | `ASPECT_PROGRESS_TEMPERANCE` | Awakening Progress | Reactions you have caused this fight, towards your next Awakening tier. |
-| `ASPECT_PROGRESS_TEMPERANCE_I` | Awakening | Reactions left to cause to awaken Resonance. |
-| `ASPECT_PROGRESS_TEMPERANCE_II` | Awakening | Reactions left to cause to awaken Harmony. |
-| `ASPECT_PROGRESS_TEMPERANCE_III` | Awakening | Reactions left to cause to awaken the Aspect of Empathy. |
+| `ASPECT_PROGRESS_TEMPERANCE_I` | Awakening Progress | Reactions left to cause to awaken Resonance and The Two Cups. |
+| `ASPECT_PROGRESS_TEMPERANCE_II` | Awakening Progress | Reactions left to cause to awaken Harmony. |
+| `ASPECT_PROGRESS_TEMPERANCE_III` | Awakening Progress | Reactions left to cause to awaken The Golden Ewer. |
 | `EMOTION_TERROR` | Emotion: Terror | Fear surged again on its own echo. Flees in terror. Has Disadvantage on Ability Checks and Attack Rolls. |
 | `FEELING_AWE` | Feeling: Awe | Fear and Surprise, braided together. Incapacitated: can't move or take actions, bonus actions or reactions. Taking damage ends the effect. |
 | `EMOTION_GRIEF` | Emotion: Grief | Sadness surged again on its own echo. Incapacitated: can't move or take actions, bonus actions or reactions. |
@@ -150,28 +158,16 @@ The 2026-10-15 note on Emotional Overload ("this fight") is fixed in the game.
 |---|---|---|
 | `Interrupt_Arcana_Inner_Reaction_Compassion` | Compassion | An ally within [1] took damage. Cast Trust on it. |
 
-## Texts the ARC-0046 build needs (R72, R75, R79–R83) — drafts
+## UI passives
 
-**Drafts, not in the game yet.** They replace or add to the rows above when the build ships; the Narrative gate
-(`32.04`) records the approval, and the polish waits for ARC-0006. `[n]` parameters come from `25` (`*_arc0046`).
+Numbered ids, which `dossier_texts.pl` skips as upcast variants; texts read from the same loca.
 
-| Piece | Name | Draft description | Decision |
-|---|---|---|---|
-| `Arcana_Passive_Aspect_Temperance_Awakening` | 14 - Temperance: Awakening | Cause reactions during a fight to awaken the Aspect of Empathy until combat ends. Every feeling you braid, every emotion you intensify and every Catharsis counts. Each goal you reach awakens one more tier.Level 3: cause 3 reactions to gain Resonance and The Two Cups.Level 7: cause 5 reactions to also gain Harmony.Level 12: cause 8 reactions to gain The Golden Ewer.The Awakening status shows how much is left to the next tier. — the tier names open `RESONANCE`, `HARMONY`, `THE_GOLDEN_EWER` (`Type="Status"`), The Two Cups the card (`Type="Spell"`) | R75, R79, R80 |
-| `RESONANCE` (hidden, named) | Resonance | Catharsis deals or restores an extra 1d8. | R75 |
-| `HARMONY` (hidden, named) | Harmony | Feelings you braid last 2 turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once. | R75 |
-| `THE_GOLDEN_EWER` (hidden, named) | The Golden Ewer | When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for [1] turns. | R75, R80 |
-| `Arcana_Passive_Aspect_Temperance_III` | The Golden Ewer | As above. | R80 |
-| `ASPECT_AWAKENED_TEMPERANCE_III` | 14 - Temperance: Awakened III | Resonance: … Harmony: … The Golden Ewer: … (the three texts, cumulative) | R75, R80 |
-| `ASPECT_PROGRESS_TEMPERANCE_III` | Awakening | Reactions left to cause to awaken The Golden Ewer. | R80 |
-| `Arcana_Passive_WeaveSurge_2` (UI) | Weave Surge: Anticipation | Your Weave Surge can now pour Anticipation. It braids with Joy and Anger, and snaps against Surprise. | R81 |
-| `Arcana_Passive_WeaveSurge_3` (UI) | Weave Surge: Surprise and Sadness | Your Weave Surge can now pour Surprise and Sadness. Opposite emotions now snap into Catharsis. | R81 |
-| `Arcana_Passive_WeaveSurge_5` (UI) | Weave Surge: Disgust and Anger | Your Weave Surge can now pour Disgust and Anger: the whole wheel of emotions is yours. | R81 |
-| `Arcana_Passive_EmotionalOverload_5` (UI) | Emotional Overload II | Emotional Overload now reaches 2 creatures. | R81, R83 |
-| `Arcana_Passive_EmotionalOverload_9` (UI) | Emotional Overload III | Emotional Overload now reaches every enemy within [1] of a point. | R81, R83 |
-| `Arcana_Passive_DeeperFeelings_4`, `_8` | Deeper Feelings | Your moods and feelings grow stronger. (today's text, moved from 5 and 9) | R62, R83 |
-| `HEARTSONG_OVERLOAD_FULL` | Overloaded | Today's text with "growing at levels 4 and 8" in place of "5 and 9" | R83 |
-| Emotional Contagion, `HEARTSONG_CONTAGION` | Emotional Contagion | Today's text with "every ally of it" in place of "every creature" | R35 |
-
-The emotion pairs in the *Weave Surge* drafts follow the wheel (`DESIGN.md` §4): the Narrative gate checks them
-against the generator's tables before the build.
+| Internal id | Name | Description |
+|---|---|---|
+| `Arcana_Passive_WeaveSurge_2` | Weave Surge: Anticipation | Your Weave Surge can now pour Anticipation. It braids with Joy and Anger, and snaps against Surprise. |
+| `Arcana_Passive_WeaveSurge_3` | Weave Surge: Surprise and Sadness | Your Weave Surge can now pour Surprise and Sadness. Opposite emotions now snap into Catharsis. |
+| `Arcana_Passive_WeaveSurge_5` | Weave Surge: Disgust and Anger | Your Weave Surge can now pour Disgust and Anger: the whole wheel of emotions is yours. |
+| `Arcana_Passive_EmotionalOverload_5` | Emotional Overload II | Emotional Overload now reaches 2 creatures. |
+| `Arcana_Passive_EmotionalOverload_9` | Emotional Overload III | Emotional Overload now reaches every enemy within [1] of a point. |
+| `Arcana_Passive_DeeperFeelings_4` | Deeper Feelings | Your moods and feelings grow stronger. |
+| `Arcana_Passive_DeeperFeelings_8` | Deeper Feelings | Your moods and feelings grow stronger. |

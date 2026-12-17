@@ -3651,7 +3651,7 @@
         <field name="TargetConditions" type="StringTableFieldDefinition" value="(Ally() or Self()) and Character() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_WardingBond" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h89fe68c0g4f69gf102g53d4g5b6e2a9b2812" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h22facb0ag1b13g075ega3edgdd733597baa4" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h22facb0ag1b13g075ega3edgdd733597baa4" version="3" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(18)" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(SHARED_HEART,100,-1)" />
         <field name="PreviewCursor" type="EnumerationTableFieldDefinition" value="Cast" enumeration_type_name="CursorMode" version="1" />
@@ -3686,7 +3686,7 @@
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Dead() and (HasStatus('MOOD_SERENE') or HasStatus('MOOD_ACCEPTING') or HasStatus('MOOD_APPREHENSIVE') or HasStatus('MOOD_DISTRACTED') or HasStatus('MOOD_PENSIVE') or HasStatus('MOOD_BORED') or HasStatus('MOOD_ANNOYED') or HasStatus('MOOD_INTERESTED')) and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h2d3e33d6g98bbg2448g0570g7015591c2773" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he3d128b7g8554g58c8gb48dg6381cad8c15e" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="he3d128b7g8554g58c8gb48dg6381cad8c15e" version="2" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(LevelMapValue(Catharsis_Damage),Psychic);RegainHitPoints(LevelMapValue(Catharsis_Damage));Distance(18)" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(LevelMapValue(Catharsis_Damage),Psychic)" />
         <field name="PreviewCursor" type="EnumerationTableFieldDefinition" value="Cast" enumeration_type_name="CursorMode" version="1" />

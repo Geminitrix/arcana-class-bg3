@@ -117,3 +117,6 @@ The standards pass changes where things arrive and how they show, not what they 
   every Heartsong text. The Owner's Toolkit edits since stage 3 → R88, kept in the generator (the level 9 passive says
   3 m). Generator 424/424, progress 48/48, checked on a scratch copy of 51 after `sync_data`. QA_ARC-0046: L1.3 FAIL,
   tests L1.13–L1.16 and L5.7 added. Next: `[fechado] ARC-0046` to apply; the Owner compiles the Story and replays.
+- 2026-12-17 — R86–R89 applied under `[fechado] ARC-0046`: three Stats/loca patches, the Overload goal; the game equals
+  the scratch run; check_enums, check_cards, check_castable, selftest, check_osiris OK; 32.01 regenerated. Waiting: the
+  Owner compiles the Story and replays L1.3, L1.13–L1.16, L5.7, L9.2.

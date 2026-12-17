@@ -929,7 +929,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="4d561166-4e56-8c48-9df6-48b09aed5d48" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_EmotionalAlchemy" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h1eed7cf2g32ecg6457g066cg32e70b156dca" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="ha450de33gbdceg52f7g4683g5f6c92fad31b" version="3" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="ha450de33gbdceg52f7g4683g5f6c92fad31b" version="4" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -939,7 +939,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="be2de613-709d-ebc7-e16e-5f6563c2c4a2" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_EmpathicSight" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hef45a808g2b40g0658g9abdgc7956db8465d" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1b2edc4eg6d36gaa2ag2d8cg578338756e03" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1b2edc4eg6d36gaa2ag2d8cg578338756e03" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Divination_SeeInvisibility" />
         <field name="Boosts" type="StringTableFieldDefinition" value="Advantage(Skill,Insight)" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
@@ -950,7 +950,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="e881344a-23c6-6b1d-5190-05856f0ff197" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Overload" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h76c1fec2g94ecg895cg1a7bgcd36acd8d85b" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hcbf080cag064eg2fcbga9dcgd502f0b7ebf0" version="3" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hcbf080cag064eg2fcbga9dcgd502f0b7ebf0" version="4" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
         <field name="Boosts" type="StringTableFieldDefinition" value="UnlockSpellVariant(SpellId('Target_Arcana_Created_Spell_EmotionalOverload') or SpellId('Target_Arcana_Created_Spell_EmotionalOverload_2') or SpellId('Target_Arcana_Created_Spell_EmotionalOverload_3') or SpellId('Target_Arcana_Created_Spell_EmotionalOverload_4') or SpellId('Target_Arcana_Created_Spell_EmotionalOverload_5') or SpellId('Target_Arcana_Created_Spell_EmotionalOverload_6'),ModifyUseCosts(Replace,ArcanaSpellSlot,0,-1,ArcanaSpellSlot),ModifyUseCosts(Replace,SpellSlotsGroup,0,-1,SpellSlotsGroup))" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
@@ -983,7 +983,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="59a414d7-aa7a-a16a-76eb-7079db45b64c" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_WeaveSurge_2" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h13e35b79g06d8g8adfg5522g9891bb3e939b" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h14bb6339g9b5cg4a38g0ef7gae3e3fa493d2" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h14bb6339g9b5cg4a38g0ef7gae3e3fa493d2" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Transmutation_Longstrider" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -993,7 +993,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="a9aaa3ad-141c-7211-dbe7-a33ca83c4148" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Opposites" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h92dbff2dg13a7g4cafg3018gbd3e942003ca" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7c9f194ag24f1gdff8g4335g25b7a9ae33f3" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7c9f194ag24f1gdff8g4335g25b7a9ae33f3" version="2" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(LevelMapValue(Catharsis_Damage),Psychic);RegainHitPoints(LevelMapValue(Catharsis_Damage))" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
@@ -1004,7 +1004,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="ed310033-60cb-6161-b378-bef1d58ac3ed" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_WeaveSurge_3" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h727161cbg1047gdd59g174dg492e964376f7" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hbbcd263ag770dg7ee6gb601g53d24abe20cd" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hbbcd263ag770dg7ee6gb601g53d24abe20cd" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Enthrall" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -1014,7 +1014,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="ee0d9ae7-997c-6b7d-57b5-0251dff38fe5" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_DeeperFeelings_4" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h0d3249e3g72fege8ffg35efgbbbf50bc8dc7" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3eb733f7g3fd5ge29dg60cag1746d15378ae" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h3eb733f7g3fd5ge29dg60cag1746d15378ae" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Bless" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -1034,7 +1034,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="64926167-db0a-c239-c781-95110e13f1ff" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_WeaveSurge_5" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h45896320gbb58gaaa9g1b82g47b994377726" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd35853f7gf029g07c9gf373g336a860941b8" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd35853f7gf029g07c9gf373g336a860941b8" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Conjuration_StinkingCloud" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -1044,7 +1044,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="0370c1b7-25d7-2650-2ef3-83b9a2cc5b4e" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_ComplexFeelings" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h227468d4g79d6gfcd1g02d5gb965c9679fb8" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h341c86b1g763ag2c71geac3gf1a6dd49a7dd" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h341c86b1g763ag2c71geac3gf1a6dd49a7dd" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Bless" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -1054,7 +1054,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="39cc1c5f-5ef4-0e10-e629-0f789f934dc1" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Overwhelm" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h2645ac94g4f0fga0d6g3810gf5ce4dbab9ff" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd9550d94g2accge2b2g685eg53d87abbba7c" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd9550d94g2accge2b2g685eg53d87abbba7c" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Illusion_PhantasmalKiller" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -1064,7 +1064,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="7e674cc1-566c-ca53-2e0c-b36c6951c979" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_DeeperFeelings_8" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="ha3296807g8b47g4d46gd279g6ee555f9ff2b" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd4ead0edg13ccg8a08g679bg677a53db0ee1" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd4ead0edg13ccg8a08g679bg677a53db0ee1" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Bless" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -1075,7 +1075,7 @@
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_EmotionalOverload_9" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="he5d7b0e0g3edfgf3e7g2d92gb20dd4148af5" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hbf650b61g46bbg9153gdd6eg6e48ebc9cc88" version="1" />
-        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(9)" />
+        <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(3)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_IntellectDevourer_SynapticDischarge" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -1085,7 +1085,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="da30b22a-0d9d-7b13-33a0-8f33a4536b16" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_MixedFeelings" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h892f2cacg7b6agf4b4ge63eg2cc147bd8055" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="haf1daeebg73b5ge9ecgaca2g47d0eb8434ec" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="haf1daeebg73b5ge9ecgaca2g47d0eb8434ec" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Confusion" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -1095,7 +1095,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="1f9095ba-357c-86b6-d08d-390a19b6f224" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Aspect_Temperance_I" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h566c1015g2591gcbf4g72a5g3658701025a2" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h5fa3e61ag16c8g4653gc409g3f6c594fecce" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h5fa3e61ag16c8g4653gc409g3f6c594fecce" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration_1" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -1105,7 +1105,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="43a0c998-e895-ecfa-6bd0-c608196c7884" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Aspect_Temperance_II" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h67d48b2dg536ag16f4gddaag99547342ea75" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7ead1f0fg03cfga469g7566ga591ef7cbc1f" version="3" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h7ead1f0fg03cfga469g7566ga591ef7cbc1f" version="4" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration_2" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="IsHidden" enumeration_type_name="PassiveFlags" version="1" />
       </fields>
@@ -1125,7 +1125,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="8ec3f48f-9240-166c-74a2-e5956324e8e9" />
         <field name="Name" type="NameTableFieldDefinition" value="Arcana_Passive_Aspect_Temperance_Awakening" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd3d7d9b5g6ec2gdc23gec81g8c980ca1761d" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h6c55bb90g694fg4b96g7affg9ae3db1e2693" version="3" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h6c55bb90g694fg4b96g7affg9ae3db1e2693" version="4" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration" />
         <field name="Properties" type="EnumerationListTableFieldDefinition" value="Highlighted" enumeration_type_name="PassiveFlags" version="1" />
       </fields>

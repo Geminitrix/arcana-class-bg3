@@ -178,7 +178,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="6e9029ee-7f34-e192-1cf0-d17876d95d59" />
         <field name="Name" type="NameTableFieldDefinition" value="Interrupt_Arcana_Inner_Reaction_TrustShoulder" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="heb4e6df0g8356ga7a5gcbacgb6d34d30f9d8" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h5ecd49f9gf868g1332gabf7g999ee3be8cd5" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h5ecd49f9gf868g1332gabf7g999ee3be8cd5" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_ShieldOfFaith" />
         <field name="InterruptContext" type="EnumerationListTableFieldDefinition" value="OnPreDamage" enumeration_type_name="InterruptContext" version="1" />
         <field name="InterruptContextScope" type="EnumerationListTableFieldDefinition" value="Nearby" enumeration_type_name="InterruptContextScope" version="1" />

@@ -307,12 +307,19 @@ run in the apply.
 **The apply** (`[fechado] ARC-0046`): the usual chain with the three patches and the Overload goal; the Owner compiles
 the Story, then replays the failed tests and the new R86–R89 ones of `QA_ARC-0046`.
 
+**Applied 2026-12-17** (`[fechado] ARC-0046`; backup in `94_Safety_Backups/ARC-0046_2026-12-17_playtest`): the dry run and
+the apply printed the same as the scratch run; `sort_stats` put the glossary in the Heartsong block (its lost line break
+before `</stat_objects>` restored from the backup); the game equals the scratch result field by field, but for the level 9
+passive's `Distance(3)` (fixed after that run); loca identical. `check_enums`, `check_cards`, `check_castable` OK;
+`--selftest` 1625 equal, 1 different (Pale Rider's, already there). `ARCANA_Heartsong_Overload` copied (CRLF): 54 goals OK,
+`--compare` only R86. 32.01 regenerated from the game. Waiting: the Owner compiles the Story and replays.
+
 ## Acceptance criteria
 
 - [x] Stage 0: generator, progress generator, progression script and goals written test-first; all tests green; patches in `55/_wip/Heartsong/arc0046/`
 - [x] Stage 1 applied (`[fechado] ARC-0046`): Stats, level maps, loca; counts as planned; `check_cards`, `check_enums`, `stats_add --selftest` OK
 - [x] Stage 2 applied: `dump_progression.pl` equals `DESIGN.md` §10
 - [ ] Stage 3 applied: Story compiled by the Owner with 0 errors; `check_osiris` OK
-- [ ] Playtest fixes R86–R89 applied (`[fechado] ARC-0046`); the Owner replays their tests
+- [x] Playtest fixes R86–R89 applied (`[fechado] ARC-0046`, 2026-12-17); [ ] the Owner compiles the Story and replays their tests
 - [ ] `QA_ARC-0046` played levels 1–12: every test pass or skipped; each fail fixed or decided (OR-1)
 - [ ] Close: `25` without `pending_build`; `05.02` synced; `check_propagation` OK

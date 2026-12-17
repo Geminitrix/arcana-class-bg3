@@ -537,3 +537,4 @@ edition with the deck on.
 - 2026-12-15 — stage 1 applied (Stats, level maps): no test changes.
 - 2026-12-15 — R85 (Awe does not stack): no test reads feeling stacking; no change.
 - 2026-12-17 — the Owner's playtest (reported in chat): L1.3 FAIL (Emotional Overload not clickable — R86); Joy gave no Advantage to the Joyful ally (R87, no test covered it); tags and a status for the terms asked (R89); the Owner's Toolkit edits kept (R88). New tests L1.13–L1.16 and L5.7; L9.2 expects 3 m (R88). 49 → 54 tests.
+- 2026-12-17 — R86–R89 applied to the game (`[fechado] ARC-0046`); after a Story compile, replay L1.3 and the new tests.

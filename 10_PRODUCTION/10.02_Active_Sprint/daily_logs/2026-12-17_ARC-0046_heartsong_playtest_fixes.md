@@ -25,5 +25,11 @@ cast on the wolf. Gate open: the game was not touched.
   SPEC_ARC-0046 (stage 4 section), QA_ARC-0046 (L1.3 FAIL; L1.13–L1.16, L5.7; L9.2 at 3 m).
 - **Memory:** an aura skips its bearer; an N-turn status applied in the bearer's own turn loses one at their next turn.
 
-**Next:** `[fechado] ARC-0046` to apply; the Owner compiles the Story and replays L1.3 and the new tests. Open: should
-slot 6 keep 9 m, or also go to 3 m?
+## Later the same day — applied
+
+- `[fechado] ARC-0046`: backup, the three patches (the dry run and the apply printed the same as the scratch run),
+  `sort_stats` (its lost line break before `</stat_objects>` restored), the Overload goal. The game equals the scratch
+  result; every check OK; 51 synced; 32.01 regenerated from the game (the ARC-0046 drafts leave it).
+
+**Next:** the Owner compiles the Story and replays L1.3, L1.13–L1.16, L5.7 and L9.2. Open: should slot 6 keep 9 m, or
+also go to 3 m?

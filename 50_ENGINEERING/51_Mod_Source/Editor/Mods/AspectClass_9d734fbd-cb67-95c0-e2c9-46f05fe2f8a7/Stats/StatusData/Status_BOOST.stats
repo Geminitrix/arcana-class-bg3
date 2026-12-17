@@ -347,7 +347,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="d8ad7643-983d-6afe-6aca-03f1b7ea5f40" />
         <field name="Name" type="NameTableFieldDefinition" value="HARMONY" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hea406881ga72eg968eg4e85gc85e9aeed119" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hacf28b6egd499gc054ge93bg94ff598633f9" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hacf28b6egd499gc054ge93bg94ff598633f9" version="2" />
         <field name="StackId" type="StringTableFieldDefinition" value="HARMONY" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
@@ -357,7 +357,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="a4ba182c-4bd5-6b2f-3611-d1fd0f1a6356" />
         <field name="Name" type="NameTableFieldDefinition" value="RESONANCE" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hdf019e3bg107bg4d0fgcb3fg8424c8d6e9fc" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h6d71fb50g35f2ga5d0g08b6gfeddb0621398" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h6d71fb50g35f2ga5d0g08b6gfeddb0621398" version="2" />
         <field name="StackId" type="StringTableFieldDefinition" value="RESONANCE" />
         <field name="StatusPropertyFlags" type="EnumerationListTableFieldDefinition" value="DisableOverhead;DisableCombatlog;DisablePortraitIndicator" enumeration_type_name="StatusPropertyFlags" version="1" />
       </fields>
@@ -4373,7 +4373,7 @@
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
         <field name="AuraRadius" type="IntegerTableFieldDefinition" value="3" />
         <field name="AuraStatuses" type="StringTableFieldDefinition" value="IF(Ally() or Self()):ApplyStatus(HEARTSONG_JOY_CONTAGION,100,1)" />
-        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="IF(HasStatus('HEARTSONG_SURGE_FREE', context.Source)):ApplyStatus(MOOD_SERENE,100,5)" />
+        <field name="OnApplyFunctors" type="FunctorsTableFieldDefinition" value="ApplyStatus(HEARTSONG_JOY_CONTAGION,100,1);IF(HasStatus('HEARTSONG_SURGE_FREE', context.Source)):ApplyStatus(MOOD_SERENE,100,5)" />
         <field name="OnRemoveFunctors" type="FunctorsTableFieldDefinition" value="IF(RemoveCause(StatusRemoveCause.TimeOut) and not HasStatus('HEARTSONG_REPLAY')):ApplyStatus(MOOD_SERENE,100,5);RemoveStatus(HEARTSONG_REPLAY)" />
       </fields>
     </stat_object>
@@ -4440,7 +4440,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="0330bbcf-65fa-836a-4ec6-609d2a804dc9" />
         <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG_SURGE_FREE" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hec9c2252ga079gd84egb12dg02d9afa590b6" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd5dd59c5gc8f1g46cdg009bgba74fd0702f7" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd5dd59c5gc8f1g46cdg009bgba74fd0702f7" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
         <field name="StackId" type="StringTableFieldDefinition" value="HEARTSONG_SURGE_FREE" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
@@ -4507,7 +4507,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="e3738b97-3373-9149-ea9b-5233963849b2" />
         <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG_OVERLOAD_FULL" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h2aebe169gad14gcef1g3240gde925d03dad2" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb27ae609gdff5g20f0g4c90g78e4f5ca440d" version="5" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb27ae609gdff5g20f0g4c90g78e4f5ca440d" version="6" />
         <field name="Icon" type="StringTableFieldDefinition" value="GenericIcon_Intent_Debuff" />
         <field name="StackId" type="StringTableFieldDefinition" value="HEARTSONG_OVERLOAD_FULL" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="StartTurn" enumeration_type_name="TickType" version="1" />
@@ -4562,7 +4562,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="97195fcc-ea8e-c2d2-465c-a709532fe468" />
         <field name="Name" type="NameTableFieldDefinition" value="CATHARSIS" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hfd9f5672g6d69ge1bdg474bgd2247b4b9608" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="ha1f9caedg2e56g9282g2bd3g49592bb4eb18" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="ha1f9caedg2e56g9282g2bd3g49592bb4eb18" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
         <field name="StackId" type="StringTableFieldDefinition" value="CATHARSIS" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
@@ -4703,7 +4703,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="93dd1351-d6e8-10a9-e766-3455959844f1" />
         <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG_CONTAGION" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hfd40d6a6ga7edg5644g6279ge9c7fdd55c78" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h02eb7a90ge1dcg5472g5df5g8061de23ac24" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h02eb7a90ge1dcg5472g5df5g8061de23ac24" version="3" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(6)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Friends" />
         <field name="StackId" type="StringTableFieldDefinition" value="HEARTSONG_CONTAGION" />
@@ -4726,7 +4726,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="77cd17d7-4c69-992e-17b3-6eb235e921cc" />
         <field name="Name" type="NameTableFieldDefinition" value="SHARED_HEART" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h07eb9c82g08c9ge00ag1a61g4d080ba735c4" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h42651a64ga04agca90g6826g0dde151fbcba" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h42651a64ga04agca90g6826g0dde151fbcba" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_WardingBond" />
         <field name="StackId" type="StringTableFieldDefinition" value="SHARED_HEART" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
@@ -4767,7 +4767,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="86e7b111-13b9-2e51-b369-6cfc4f659071" />
         <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG_OVERLOAD" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf787041fg0774g309fgc7e2g78de613fb59e" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h533f9672g0bc9gff22g5181g3ebb9a17a6b5" version="3" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h533f9672g0bc9gff22g5181g3ebb9a17a6b5" version="4" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
         <field name="StackId" type="StringTableFieldDefinition" value="HEARTSONG_OVERLOAD" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
@@ -4830,7 +4830,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="ef687dc3-d468-c18d-915e-7ab2389bc140" />
         <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG_SHARED_CATHARSIS" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h8b22eb56gf890g3f1bgeea0g863dad03ac80" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb657cc22g8582g49e4gd0c9g03f07156cc82" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb657cc22g8582g49e4gd0c9g03f07156cc82" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Abjuration_WardingBond" />
         <field name="StackId" type="StringTableFieldDefinition" value="HEARTSONG_SHARED_CATHARSIS" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
@@ -4839,10 +4839,50 @@
     </stat_object>
     <stat_object is_substat="false">
       <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="3848994a-4717-1fbf-3b29-7379bdf27845" />
+        <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG_TERM_EMOTION" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h62272880g0efbg088fg422eg6f67f40428e1" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h63bdd94dgca0bgc8a2g4917g7184091a7805" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
+        <field name="StackId" type="StringTableFieldDefinition" value="HEARTSONG_TERM_EMOTION" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="196d5d23-65a9-1efe-736e-84cdd6389c5d" />
+        <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG_TERM_FEELING" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hfbf20663g4fe0g213ag59d4ge118021d1c4e" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hc48160dcga6d2g826egf3c4g02628efcaf50" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
+        <field name="StackId" type="StringTableFieldDefinition" value="HEARTSONG_TERM_FEELING" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="d7e07491-b6cd-9485-71c0-6b0badb0705d" />
+        <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG_TERM_MOOD" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h7e1aae6bgde7bgef10g90e1g68d9dbc33958" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hcbe7c037g5520g860dg035ag19694138eab9" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
+        <field name="StackId" type="StringTableFieldDefinition" value="HEARTSONG_TERM_MOOD" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="UUID" type="IdTableFieldDefinition" value="92df5c1e-974b-c82f-bc9e-e1567651f2c9" />
+        <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG_TERM_REACTION" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hcf675b02g96e0g3ef8g6fa7g89cb9b25176a" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hcb92dec7gabcegd8a7gcd96gdae985cfcb59" version="1" />
+        <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
+        <field name="StackId" type="StringTableFieldDefinition" value="HEARTSONG_TERM_REACTION" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
         <field name="UUID" type="IdTableFieldDefinition" value="e29269f6-e4c7-249e-a5f1-abb173fc46a0" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_AWAKENED_TEMPERANCE_III" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h2a677c27gc433ge325ge612gaf0f3b77fe62" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h729806c8gf0f9gd83eg4ecag874a3309e5dc" version="6" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h729806c8gf0f9gd83eg4ecag874a3309e5dc" version="7" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration_3" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_TEMPERANCE_TIER" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="3" />
@@ -4874,7 +4914,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="f7fc9cc2-b47a-13d6-38c1-f4e7d7b97891" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_AWAKENED_TEMPERANCE_I" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hb260a20dg01cfg69cage19bgc811c2d1c6af" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hac49295fgc057g5d86gb2abgdaa58ae5e644" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hac49295fgc057g5d86gb2abgdaa58ae5e644" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration_1" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_TEMPERANCE_TIER" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="1" />
@@ -4890,7 +4930,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="af09a375-b134-86ad-07ec-5e0a5f20f84b" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_AWAKENED_TEMPERANCE_II" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h542ace40gd6d5gc633gb93eg8210d3fbfc81" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd3619171g42ffgc21cgb357g94050ebc64b8" version="4" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hd3619171g42ffgc21cgb357g94050ebc64b8" version="5" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration_2" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_AWAKENED_TEMPERANCE_TIER" />
         <field name="StackPriority" type="IntegerTableFieldDefinition" value="2" />
@@ -4906,7 +4946,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="5fe0f153-d121-5c7c-c006-6722bae99242" />
         <field name="Name" type="NameTableFieldDefinition" value="HEARTSONG_TWO_CUPS_CATHARSIS" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hbb371a74g7561g5a32g4560gd58a7a803446" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1d6819c8ga4b7gbe09ga4ecgbdc2acda03d5" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1d6819c8ga4b7gbe09ga4ecgbdc2acda03d5" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
         <field name="StackId" type="StringTableFieldDefinition" value="HEARTSONG_TWO_CUPS_CATHARSIS" />
         <field name="TickType" type="EnumerationTableFieldDefinition" value="EndTurn" enumeration_type_name="TickType" version="1" />
@@ -4918,7 +4958,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="a168d886-d130-3cf0-0451-806df4fedee7" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_PROGRESS_TEMPERANCE" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h2a5073b9gce8fgdabfg5dc1gd82dd9d499a4" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h75facae4g00fcg3d29g4a02gcd6225798baf" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h75facae4g00fcg3d29g4a02gcd6225798baf" version="2" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_PROGRESS_TEMPERANCE" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
@@ -4932,7 +4972,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="7af93901-a020-fefd-e958-b1b31a73c218" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_PROGRESS_TEMPERANCE_I" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h3045d8a3g9702g0d6dg4391g752478bfdd7e" version="2" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hab93e63bg5150g0df7g61a9gefd288a9ecb1" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hab93e63bg5150g0df7g61a9gefd288a9ecb1" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_PROGRESS_TEMPERANCE" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
@@ -4946,7 +4986,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="bc960049-5d2c-089e-b447-9c207f6180db" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_PROGRESS_TEMPERANCE_II" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h28dd4ae3gcdf4gfd38g6557g376403760179" version="2" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h88e7bbc8g5e85g7357g5169g067d19e9eb3d" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h88e7bbc8g5e85g7357g5169g067d19e9eb3d" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_PROGRESS_TEMPERANCE" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />
@@ -4960,7 +5000,7 @@
         <field name="UUID" type="IdTableFieldDefinition" value="ad512963-f0ab-9f9d-01a8-3f11287cd9b5" />
         <field name="Name" type="NameTableFieldDefinition" value="ASPECT_PROGRESS_TEMPERANCE_III" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h02635742g11f8g0aecg0e36g23f3c22d310a" version="2" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h8bb0134dg4b8dg33dbgf69dg3a0064ce7b60" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h8bb0134dg4b8dg33dbgf69dg3a0064ce7b60" version="3" />
         <field name="Icon" type="StringTableFieldDefinition" value="Action_Mag_SpellSlotRestoration" />
         <field name="StackId" type="StringTableFieldDefinition" value="ASPECT_PROGRESS_TEMPERANCE" />
         <field name="StackType" type="EnumerationTableFieldDefinition" value="Overwrite" enumeration_type_name="StatusStackType" version="1" />

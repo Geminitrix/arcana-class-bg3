@@ -5483,7 +5483,7 @@
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Self() and not Dead() and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_ViciousMockery" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h4429ea88g47bagb3d4g6f7bg5e631985e8de" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h27cd9c35g79dcgfe8ag4a28gffbbc9c787bd" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h27cd9c35g79dcgfe8ag4a28gffbbc9c787bd" version="3" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(LevelMapValue(D4Cantrip),Psychic)" />
         <field name="TooltipDamageList" type="StringTableFieldDefinition" value="DealDamage(LevelMapValue(D4Cantrip),Psychic)" />
         <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="Wisdom" />
@@ -5520,7 +5520,7 @@
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Dead() and not Tagged('CONSTRUCT') and (HasStatus('MOOD_SERENE') or HasStatus('MOOD_ACCEPTING') or HasStatus('MOOD_APPREHENSIVE') or HasStatus('MOOD_DISTRACTED') or HasStatus('MOOD_PENSIVE') or HasStatus('MOOD_BORED') or HasStatus('MOOD_ANNOYED') or HasStatus('MOOD_INTERESTED')) and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_CalmEmotions" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h10258199g698fg5616g12c7g1fb500de4c05" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1c5621b1g4387g6a83g78c3g32aa4127d18a" version="3" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h1c5621b1g4387g6a83g78c3g32aa4127d18a" version="4" />
         <field name="ExtraDescription" type="TranslatedStringTableFieldDefinition" handle="hc27aaec6gee2dg0698gbd69ga78147cb199a" version="1" />
         <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="Wisdom" />
         <field name="PrepareSound" type="StringTableFieldDefinition" value="Spell_Prepare_Control_Gen_L1to3_01" />
@@ -5556,7 +5556,7 @@
         <field name="RequirementConditions" type="StringTableFieldDefinition" value="HasStatus('HEARTSONG_OVERLOAD_FULL')" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_IntellectDevourer_SynapticDischarge" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hf1822c5bg0a2eg2107gadc6g0cc7b38071af" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h29d84958g931egb4cdg53e8g4d442d76d36d" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h29d84958g931egb4cdg53e8g4d442d76d36d" version="3" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="DealDamage(1d6,Psychic)" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(IRRESISTIBLE_DANCE,100,1)" />
         <field name="TooltipAttackSave" type="StringTableFieldDefinition" value="Wisdom" />
@@ -5647,7 +5647,7 @@
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Dead() and not Tagged('CONSTRUCT') and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Heroism" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h122f9102gc0b8ge730gdb09gad2779747d61" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h8e687f7cg327fgb0c3g4500g93705a74d8fc" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h8e687f7cg327fgb0c3g4500g93705a74d8fc" version="2" />
         <field name="PreviewCursor" type="EnumerationTableFieldDefinition" value="Cast" enumeration_type_name="CursorMode" version="1" />
         <field name="CastTextEvent" type="StringTableFieldDefinition" value="Cast" />
         <field name="UseCosts" type="StringTableFieldDefinition" value="ActionPoint:1;SpellSlotsGroup:1:1:1" />
@@ -6539,7 +6539,7 @@
         <field name="TargetConditions" type="StringTableFieldDefinition" value="Character() and not Dead() and not Tagged('CONSTRUCT') and (HasStatus('MOOD_SERENE') or HasStatus('MOOD_ACCEPTING') or HasStatus('MOOD_APPREHENSIVE') or HasStatus('MOOD_DISTRACTED') or HasStatus('MOOD_PENSIVE') or HasStatus('MOOD_BORED') or HasStatus('MOOD_ANNOYED') or HasStatus('MOOD_INTERESTED')) and not HasPassive('ARCANA_IS_CARD', context.Source)" />
         <field name="Icon" type="StringTableFieldDefinition" value="Spell_Enchantment_Friends" />
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="hd4d0a19bg18a8g99e1g4df1g8bc8793cdbff" version="1" />
-        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h9bf35491g0098g6214gc77cgbb500ab9249c" version="2" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h9bf35491g0098g6214gc77cgbb500ab9249c" version="3" />
         <field name="DescriptionParams" type="StringTableFieldDefinition" value="Distance(6)" />
         <field name="TooltipStatusApply" type="StringTableFieldDefinition" value="ApplyStatus(HEARTSONG_CONTAGION,100,10)" />
         <field name="PrepareSound" type="StringTableFieldDefinition" value="Spell_Prepare_Control_Gen_L1to3_01" />
