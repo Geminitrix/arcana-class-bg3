@@ -10,7 +10,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Arcana" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="0" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,2,1)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,4,1)" />
         <field name="Selectors" type="StringTableFieldDefinition" value="SelectSpells(d945724f-6795-4b3a-8aae-e4b0bf1e1fc8,2,0,ArcanaLevel1a,,,AlwaysPrepared);AddSpells(ed96898e-d6c8-4599-bd7c-0cefe6978b95);SelectPassives(80c5c4b2-be3f-47e0-9541-09d1194fe34a,1,ArcaneFamiliar)" />
         <field name="IsMulticlass" type="BoolTableFieldDefinition" value="True" />
       </fields>
@@ -23,7 +23,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Arcana" />
         <field name="Level" type="ByteTableFieldDefinition" value="1" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="0" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,2,1)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,4,1)" />
         <field name="Selectors" type="StringTableFieldDefinition" value="SelectSpells(d945724f-6795-4b3a-8aae-e4b0bf1e1fc8,2,0,ArcanaLevel1a,,,AlwaysPrepared);AddSpells(ed96898e-d6c8-4599-bd7c-0cefe6978b95);SelectPassives(80c5c4b2-be3f-47e0-9541-09d1194fe34a,1,ArcaneFamiliar)" />
         <field name="SubClasses" type="GuidObjectListTableFieldDefinition" value="4831bb91-b13e-4740-b205-0227dbdddd12;c229d522-d294-43e1-8a05-1967e15c17e8;31b64a26-a650-4ef1-aeec-c2872f48ec14;dc2e68d3-5577-4a9f-be4f-1a71707c1995;4d95b491-8ba9-d55f-7d28-7550e4369c95;bf046347-57d5-4774-87a6-13a4ebdddb0a;4aeb16da-0119-4ba3-98df-34a0c1517be9" />
         <field name="IsMulticlass" type="BoolTableFieldDefinition" value="False" />
@@ -50,7 +50,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Arcana" />
         <field name="Level" type="ByteTableFieldDefinition" value="3" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="0" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,6,2);ActionResourceOverride(ArcanaSpellSlot,0,1)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,8,2);ActionResourceOverride(ArcanaSpellSlot,0,1)" />
       </fields>
     </stat_object>
     <stat_object color="#FF808080" is_substat="false">
@@ -75,7 +75,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Arcana" />
         <field name="Level" type="ByteTableFieldDefinition" value="5" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="0" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,10,3);ActionResourceOverride(ArcanaSpellSlot,0,2)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,12,3);ActionResourceOverride(ArcanaSpellSlot,0,2)" />
       </fields>
     </stat_object>
     <stat_object color="#FF808080" is_substat="false">
@@ -87,7 +87,7 @@
         <field name="Level" type="ByteTableFieldDefinition" value="6" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="0" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(78845e81-a866-4494-956e-8f75371fcd29,,,,AlwaysPrepared)" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,2,3)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,1,3)" />
       </fields>
     </stat_object>
     <stat_object color="#FF808080" is_substat="false">
@@ -98,7 +98,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Arcana" />
         <field name="Level" type="ByteTableFieldDefinition" value="7" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="0" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,14,4);ActionResourceOverride(ArcanaSpellSlot,0,3)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,15,4);ActionResourceOverride(ArcanaSpellSlot,0,3)" />
       </fields>
     </stat_object>
     <stat_object color="#FF808080" is_substat="false">
@@ -111,7 +111,7 @@
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="0" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(078625f8-b4ed-4d85-a6f6-68dda60a8261,,,,AlwaysPrepared)" />
         <field name="AllowImprovement" type="BoolTableFieldDefinition" value="True" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,2,4)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,1,4)" />
       </fields>
     </stat_object>
     <stat_object color="#FF808080" is_substat="false">
@@ -134,7 +134,7 @@
         <field name="FSName" type="StringTableFieldDefinition" value="Arcana" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="0" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(238a66a8-4726-48b8-a95b-96138625bc75,,,,AlwaysPrepared)" />
-        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,2,5)" />
+        <field name="Boosts" type="StringTableFieldDefinition" value="ActionResource(ArcanaSpellSlot,1,5)" />
       </fields>
     </stat_object>
     <stat_object color="#FF808080" is_substat="false">
@@ -1208,7 +1208,7 @@
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
         <field name="Selectors" type="StringTableFieldDefinition" value="AddSpells(74e89dac-4330-83f6-cf7b-881854bd4663,,,,AlwaysPrepared)" />
-      <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_WeaveSurge_2" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_WeaveSurge_2" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
@@ -1219,7 +1219,7 @@
         <field name="Level" type="ByteTableFieldDefinition" value="3" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
-      <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Temperance_I;Arcana_Passive_Aspect_Temperance_Awakening;Arcana_Passive_Opposites;Arcana_Passive_WeaveSurge_3" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_Aspect_Temperance_I;Arcana_Passive_Aspect_Temperance_Awakening;Arcana_Passive_Opposites;Arcana_Passive_WeaveSurge_3" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
@@ -1230,7 +1230,7 @@
         <field name="Level" type="ByteTableFieldDefinition" value="4" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
-      <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_DeeperFeelings_4" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_DeeperFeelings_4" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
@@ -1241,7 +1241,7 @@
         <field name="Level" type="ByteTableFieldDefinition" value="5" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
-      <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_WeaveSurge_5;Arcana_Passive_EmotionalOverload_5" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_WeaveSurge_5;Arcana_Passive_EmotionalOverload_5" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
@@ -1274,7 +1274,7 @@
         <field name="Level" type="ByteTableFieldDefinition" value="8" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
-      <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_DeeperFeelings_8" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_DeeperFeelings_8" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">
@@ -1285,7 +1285,7 @@
         <field name="Level" type="ByteTableFieldDefinition" value="9" />
         <field name="ProgressionType" type="ByteTableFieldDefinition" value="1" />
         <field name="TableUUID" type="GuidTableFieldDefinition" value="62727cb1-9114-ffbf-7fdb-51e28f73bd0f" />
-      <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_MixedFeelings;Arcana_Passive_EmotionalOverload_9" />
+        <field name="PassivesAdded" type="StringTableFieldDefinition" value="Arcana_Passive_MixedFeelings;Arcana_Passive_EmotionalOverload_9" />
       </fields>
     </stat_object>
     <stat_object color="#FFFA8072" is_substat="false">

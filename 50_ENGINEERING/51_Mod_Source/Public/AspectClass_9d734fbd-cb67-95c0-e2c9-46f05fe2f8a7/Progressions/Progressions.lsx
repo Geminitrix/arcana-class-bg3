@@ -5,7 +5,7 @@
         <node id="root">
             <children>
                 <node id="Progression">
-                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,2,1)"/>
+                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,4,1)"/>
                     <attribute id="IsMulticlass" type="bool" value="true"/>
                     <attribute id="Level" type="uint8" value="1"/>
                     <attribute id="Name" type="LSString" value="Arcana"/>
@@ -42,7 +42,7 @@
                     </children>
                 </node>
                 <node id="Progression">
-                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,2,1)"/>
+                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,4,1)"/>
                     <attribute id="IsMulticlass" type="bool" value="false"/>
                     <attribute id="Level" type="uint8" value="1"/>
                     <attribute id="Name" type="LSString" value="Arcana"/>
@@ -89,7 +89,7 @@
                     <attribute id="UUID" type="guid" value="e90a675c-7b33-4445-adda-1bb6ac631f71"/>
                 </node>
                 <node id="Progression">
-                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,6,2);ActionResourceOverride(ArcanaSpellSlot,0,1)"/>
+                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,8,2);ActionResourceOverride(ArcanaSpellSlot,0,1)"/>
                     <attribute id="Level" type="uint8" value="3"/>
                     <attribute id="Name" type="LSString" value="Arcana"/>
                     <attribute id="ProgressionType" type="uint8" value="0"/>
@@ -108,7 +108,7 @@
                     <attribute id="UUID" type="guid" value="a791ae94-2b46-430b-9956-3e4431530c2f"/>
                 </node>
                 <node id="Progression">
-                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,10,3);ActionResourceOverride(ArcanaSpellSlot,0,2)"/>
+                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,12,3);ActionResourceOverride(ArcanaSpellSlot,0,2)"/>
                     <attribute id="Level" type="uint8" value="5"/>
                     <attribute id="Name" type="LSString" value="Arcana"/>
                     <attribute id="ProgressionType" type="uint8" value="0"/>
@@ -116,7 +116,7 @@
                     <attribute id="UUID" type="guid" value="e8ecf3a9-81b4-4bf0-a5a0-49afceed4bcb"/>
                 </node>
                 <node id="Progression">
-                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,2,3)"/>
+                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,1,3)"/>
                     <attribute id="Level" type="uint8" value="6"/>
                     <attribute id="Name" type="LSString" value="Arcana"/>
                     <attribute id="ProgressionType" type="uint8" value="0"/>
@@ -125,7 +125,7 @@
                     <attribute id="UUID" type="guid" value="f4856572-c739-4f17-969b-91ea998187aa"/>
                 </node>
                 <node id="Progression">
-                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,14,4);ActionResourceOverride(ArcanaSpellSlot,0,3)"/>
+                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,15,4);ActionResourceOverride(ArcanaSpellSlot,0,3)"/>
                     <attribute id="Level" type="uint8" value="7"/>
                     <attribute id="Name" type="LSString" value="Arcana"/>
                     <attribute id="ProgressionType" type="uint8" value="0"/>
@@ -134,7 +134,7 @@
                 </node>
                 <node id="Progression">
                     <attribute id="AllowImprovement" type="bool" value="true"/>
-                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,2,4)"/>
+                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,1,4)"/>
                     <attribute id="Level" type="uint8" value="8"/>
                     <attribute id="Name" type="LSString" value="Arcana"/>
                     <attribute id="ProgressionType" type="uint8" value="0"/>
@@ -151,7 +151,7 @@
                     <attribute id="UUID" type="guid" value="a5a3cbc2-a242-477c-a839-a9c54f5c2d35"/>
                 </node>
                 <node id="Progression">
-                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,2,5)"/>
+                    <attribute id="Boosts" type="LSString" value="ActionResource(ArcanaSpellSlot,1,5)"/>
                     <attribute id="Level" type="uint8" value="10"/>
                     <attribute id="Name" type="LSString" value="Arcana"/>
                     <attribute id="ProgressionType" type="uint8" value="0"/>

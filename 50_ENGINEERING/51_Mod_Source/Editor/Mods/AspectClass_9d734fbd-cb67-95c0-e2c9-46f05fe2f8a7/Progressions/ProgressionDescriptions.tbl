@@ -48,9 +48,21 @@
         <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="h62e9d6bcg055ag98a8gb5cdg32a088efbdd3" version="1" />
         <field name="Description" type="TranslatedStringTableFieldDefinition" handle="h88b4bccdg66c5gdefbgcb6age32c69490a79" version="1" />
         <field name="Type" type="FixedStringTableFieldDefinition" value="ActionResource" />
-        <field name="ParamMatch" type="FixedStringTableFieldDefinition" value="0:ArcanaSpellSlot;2:1" />
+        <field name="ParamMatch" type="FixedStringTableFieldDefinition" value="0:ArcanaSpellSlot;4:1" />
         <field name="ProgressionId" type="GuidTableFieldDefinition" value="082473bf-d121-4734-8327-ad5a148311f8" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="Level 1 - 2 Slots Gained" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="Level 1 - 4 Slots Gained" />
+      </fields>
+    </stat_object>
+    <stat_object is_substat="false">
+      <fields>
+        <field name="Name" type="NameTableFieldDefinition" value="New_Stat_13" />
+        <field name="UUID" type="IdTableFieldDefinition" value="7d1c3678-2c66-4b1d-8169-edb35cfaa4db" />
+        <field name="DisplayName" type="TranslatedStringTableFieldDefinition" handle="ha400d508gefc9g131egede2gef98107a7cf0" version="1" />
+        <field name="Description" type="TranslatedStringTableFieldDefinition" handle="hb0bbac99g6968g31c9g9b8cg9745445699a7" version="1" />
+        <field name="Type" type="FixedStringTableFieldDefinition" value="ActionResource" />
+        <field name="ParamMatch" type="FixedStringTableFieldDefinition" value="0:ArcanaSpellSlot;4:1" />
+        <field name="ProgressionId" type="GuidTableFieldDefinition" value="39f4e9d3-dfa8-48fa-a4e1-bf2852efd2f8" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="Level 1 - 4 Slots Gained" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -86,7 +98,7 @@
         <field name="Type" type="FixedStringTableFieldDefinition" value="ActionResource" />
         <field name="ParamMatch" type="FixedStringTableFieldDefinition" value="0:ArcanaSpellSlot" />
         <field name="ProgressionId" type="GuidTableFieldDefinition" value="0e3870c7-1bb6-4457-aa7a-c83e15a862db" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="Level 7 - 1 Slot Gained and Improved" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="Level 7 - 2 Slot Gained and Improved" />
       </fields>
     </stat_object>
     <stat_object is_substat="false">
@@ -110,7 +122,7 @@
         <field name="Type" type="FixedStringTableFieldDefinition" value="ActionResource" />
         <field name="ParamMatch" type="FixedStringTableFieldDefinition" value="0:ArcanaSpellSlot" />
         <field name="ProgressionId" type="GuidTableFieldDefinition" value="418141b9-28ae-4d4a-ac69-d8e8415ab6ab" />
-        <field name="Comment" type="CommentTableFieldDefinition" value="Level 11 - 1 Slot Gained and Improved" />
+        <field name="Comment" type="CommentTableFieldDefinition" value="Level 11 - 2 Slot Gained and Improved" />
       </fields>
     </stat_object>
     <stat_object color="#FF000000" is_substat="false">

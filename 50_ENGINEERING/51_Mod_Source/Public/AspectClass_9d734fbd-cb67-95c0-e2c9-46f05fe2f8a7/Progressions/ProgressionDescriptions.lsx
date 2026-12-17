@@ -32,7 +32,7 @@
                 <node id="ProgressionDescription">
                     <attribute id="Description" type="TranslatedString" handle="h88b4bccdg66c5gdefbgcb6age32c69490a79" version="1"/>
                     <attribute id="DisplayName" type="TranslatedString" handle="h62e9d6bcg055ag98a8gb5cdg32a088efbdd3" version="1"/>
-                    <attribute id="ParamMatch" type="FixedString" value="0:ArcanaSpellSlot;2:1"/>
+                    <attribute id="ParamMatch" type="FixedString" value="0:ArcanaSpellSlot;4:1"/>
                     <attribute id="ProgressionId" type="guid" value="082473bf-d121-4734-8327-ad5a148311f8"/>
                     <attribute id="Type" type="FixedString" value="ActionResource"/>
                     <attribute id="UUID" type="guid" value="b7b1fcc2-3cdb-4839-b5b4-a2d300df74bf"/>
@@ -165,6 +165,14 @@
                     <attribute id="ExactMatch" type="FixedString" value="FallDamageMultiplier(0.5)"/>
                     <attribute id="ProgressionTableId" type="guid" value="f6acc595-46b4-4d96-b7d5-6f33366fc2de"/>
                     <attribute id="UUID" type="guid" value="36973b26-297c-4166-8942-55069a3fdfc6"/>
+                </node>
+                <node id="ProgressionDescription">
+                    <attribute id="Description" type="TranslatedString" handle="hb0bbac99g6968g31c9g9b8cg9745445699a7" version="1"/>
+                    <attribute id="DisplayName" type="TranslatedString" handle="ha400d508gefc9g131egede2gef98107a7cf0" version="1"/>
+                    <attribute id="ParamMatch" type="FixedString" value="0:ArcanaSpellSlot;4:1"/>
+                    <attribute id="ProgressionId" type="guid" value="39f4e9d3-dfa8-48fa-a4e1-bf2852efd2f8"/>
+                    <attribute id="Type" type="FixedString" value="ActionResource"/>
+                    <attribute id="UUID" type="guid" value="7d1c3678-2c66-4b1d-8169-edb35cfaa4db"/>
                 </node>
             </children>
         </node>

@@ -2086,4 +2086,6 @@
   <content contentuid="hfb520a42g768cg5e04g22ecg8ef8a0ff2e4e" version="1">Emotional Overload now reaches 2 creatures.</content>
   <content contentuid="he5d7b0e0g3edfgf3e7g2d92gb20dd4148af5" version="1">Emotional Overload III</content>
   <content contentuid="hbf650b61g46bbg9153gdd6eg6e48ebc9cc88" version="1">Emotional Overload now reaches every enemy within [1] of a point.</content>
+  <content contentuid="ha400d508gefc9g131egede2gef98107a7cf0" version="1">Arcana Spell Slots</content>
+  <content contentuid="hb0bbac99g6968g31c9g9b8cg9745445699a7" version="1">You gain &lt;LSTag Tooltip="ArcanaSpellSlot"&gt;Arcana Spell Slots&lt;/LSTag&gt;.</content>
 </contentList>
