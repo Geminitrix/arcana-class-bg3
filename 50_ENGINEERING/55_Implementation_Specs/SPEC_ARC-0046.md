@@ -4,7 +4,7 @@ ticket: ARC-0046
 status: ready
 implementation: claude
 author: Mod Engineer
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # SPEC_ARC-0046 · The Heartsong, standards pass — implementation plan
@@ -280,11 +280,39 @@ keep the old strings until the localization round (ARC-0013).
   texts), as the Windborn's named statuses: nothing applies them, and none is expected to.
 - Waiting: the Owner compiles the Story (0 errors), then plays `QA_ARC-0046`.
 
+## Stage 4 — the Owner's playtest of 2026-12-17 (R86–R89)
+
+The playtest found two bugs and asked for tags and a status; the osirislog of the session showed the causes.
+
+| Report | Cause | Fix |
+|---|---|---|
+| Overloaded, but Emotional Overload not clickable on the wolf; no status said what Overloaded does or how long | `HEARTSONG_OVERLOAD_FULL` applied for level × 6 s at the end of the Heartsong's own turn, removed at their next turn start: level 1 never had a turn with it, and the spell requires it | **R86**: level + 1 turns (`IntegerSum` before the seconds in the Overload goal); the tooltip says it lasts a number of turns equal to the level |
+| Joy gives no Advantage to the ally's attack | An aura never reaches its bearer, even with `Self()`: `HEARTSONG_JOY_CONTAGION` reached only the Heartsong standing nearby (three times), never the Joyful ally | **R87**: `EMOTION_JOY` applies the contagion to itself in `OnApplyFunctors`; the aura stays for its allies |
+| LSTags on Mental Fatigue, Overloaded, Weave Surge, mood; a status explaining mood, reaction, feeling and emotion; tag what is missing in the whole subclass | — | **R89**: four glossary statuses `HEARTSONG_TERM_*` (tooltip holders, texts built from the wheel tables); `loca()` tags the first mention of each term in every description; `gen_awakening_progress.pl` tags "Reactions" in the Awakening Progress texts |
+
+**R88** — the Owner's Toolkit edits made since stage 3 (Overload `IsSpell`, slot 5 area 3 m and no single target on
+`_5`/`_6`, Weave Surge targets 2/2/3/3/4, Heartstring a bonus action) are now written by the generator at stage 5, and the
+level 9 UI passive announces the slot 5 variant's 3 m.
+
+**Checked before the apply (2026-12-17):** generator tests 424/424, `t/gen_awakening_progress.t` 48/48 (test 1 updated to
+the Temperance goals 3 / 5 / 8 of N1); stages 0–4 byte-identical to their snapshot. `sync_data` brought 51 level with the
+game, then the three patches (`10_engine`, `15_awakening_progress_temperance`, `20_upcast_targets`) were applied to a
+scratch copy of 51 (`BG3_DATA`): +4 entries (the glossary), 41 changed fields (40 descriptions whose loca versions move
+with the tags, Joy's `OnApplyFunctors`), none of the Owner's edits reverted; loca 40 changed, 8 new, 0 lost, and every
+changed string differs only by tags except Overloaded's new sentence; `--selftest` adds no difference (the one left is
+Pale Rider's, already in the game); no line of 4096+ characters; `check_castable` OK. `check_osiris`: 54 goals OK, and
+`--compare` shows only R86 in `ARCANA_Heartsong_Overload`. `check_enums` and `check_cards` read the game itself, so they
+run in the apply.
+
+**The apply** (`[fechado] ARC-0046`): the usual chain with the three patches and the Overload goal; the Owner compiles
+the Story, then replays the failed tests and the new R86–R89 ones of `QA_ARC-0046`.
+
 ## Acceptance criteria
 
 - [x] Stage 0: generator, progress generator, progression script and goals written test-first; all tests green; patches in `55/_wip/Heartsong/arc0046/`
 - [x] Stage 1 applied (`[fechado] ARC-0046`): Stats, level maps, loca; counts as planned; `check_cards`, `check_enums`, `stats_add --selftest` OK
 - [x] Stage 2 applied: `dump_progression.pl` equals `DESIGN.md` §10
 - [ ] Stage 3 applied: Story compiled by the Owner with 0 errors; `check_osiris` OK
+- [ ] Playtest fixes R86–R89 applied (`[fechado] ARC-0046`); the Owner replays their tests
 - [ ] `QA_ARC-0046` played levels 1–12: every test pass or skipped; each fail fixed or decided (OR-1)
 - [ ] Close: `25` without `pending_build`; `05.02` synced; `check_propagation` OK

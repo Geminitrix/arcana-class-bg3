@@ -1,5 +1,5 @@
 id: SPL_Heartsong_EmotionalOverload
-reviewed: "2026-10-16 ARC-0014 — R49–R68 approved; the block pending_build holds the values the build applies (the generator still reads values: until then); 2026-10-16 ARC-0021 checked; 2026-12-15 ARC-0046 — the pending_build *_next keys are in the game since ARC-0017 stages 1–4 (2026-10-16; checked in 51); no ARC-0046 change"
+reviewed: "2026-10-16 ARC-0014 — R49–R68 approved; the block pending_build holds the values the build applies (the generator still reads values: until then); 2026-10-16 ARC-0021 checked; 2026-12-15 ARC-0046 — the pending_build *_next keys are in the game since ARC-0017 stages 1–4 (2026-10-16; checked in 51); no ARC-0046 change; 2026-12-17 ARC-0046 — R88 rank3_radius_slot5_arc0046 (3 m) and rank3_radius_slot6_arc0046 (9 m), read by the generator"
 kind: spell
 subclass: Heartsong
 ticket: ARC-0002
@@ -18,6 +18,8 @@ pending_build:
   slot_level_next:      { value: 1, unit: count, note: "R66: a level-1 slot spell with upcast variants, made free by a hidden passive" }
   targets_next:         { value: 1, unit: count, by_level: { 1: 1, 5: 2, 9: area }, note: "R51/R67: ranks by slot variant (1-2, 3-4, 5-6)" }
   rank3_radius_next:    { value: 9, unit: metres, note: "R51: every enemy within this of a point within range" }
+  rank3_radius_slot5_arc0046: { value: 3, unit: metres, note: "R88: the Owner's Toolkit edit (2026-12-17); slot 5 variant" }
+  rank3_radius_slot6_arc0046: { value: 9, unit: metres, note: "R88: slot 6 variant, unchanged in the Toolkit" }
   save_next:            { value: Wisdom, unit: save, note: "R51: feelings spent either way; half damage on a success" }
   dance_next:           { value: 1, unit: turns, note: "R68: IRRESISTIBLE_DANCE on a failed save; replaces paralysed" }
   dance_tier3_next:     { value: "‹2›", unit: turns, note: "R68: at Tier III" }

@@ -2,7 +2,7 @@
 id: 22.05/Resonant
 owner: Balance Designer
 source: 21.04/Resonant/DECISIONS.md (R1–R48) and R49–R68 (ARC-0014), 25 (*_Resonant_*), 2026-10-11_ARC-0002_Resonant_Balance.md
-reviewed: 2026-10-16 ARC-0014 — directions of R49–R68 added (design, build pending); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — goals 3 / 5 / 8 (R79); growth at 4 and 8 (R83) moves each step one level earlier, same sizes; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-15 ARC-0046 — R85 (Awe does not stack), nothing here to change
+reviewed: 2026-10-16 ARC-0014 — directions of R49–R68 added (design, build pending); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — goals 3 / 5 / 8 (R79); growth at 4 and 8 (R83) moves each step one level earlier, same sizes; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-15 ARC-0046 — R85 (Awe does not stack), nothing here to change; 2026-12-17 ARC-0046 — R86–R88 reading added
 ---
 
 # 22.05 · Balance — The Resonant (current verdict)
@@ -52,3 +52,17 @@ balance pass (`25`, blocks `pending_build`); the playtest is ARC-0010.
 **Net reading:** power leaves the loops and the free paralysis, and goes to levels 1–4, the dice states and the end of
 the journey. The total should land near the intended budget; today's real power at tiers 2–3 is above it because of the
 loops.
+
+## R86–R88 — the playtest fixes and the Owner's Toolkit edits (ARC-0046, 2026-12-17)
+
+| Change | Direction | Estimate (`22.06`) | Verdict until tested |
+|---|---|---|---|
+| R86 *Overloaded* lasts the level + 1 turns | **Up** at 1–2, flat after | Against the game it fixes: Emotional Overload was never castable at level 1, so this is the designed power arriving, not new power. The extra turn of penalty and tick is the price of the extra turn of rider | ✅ as designed |
+| R87 Joy's contagion reaches the Joyful creature | **Up** (slight) | One more attack with Advantage per Joy: ≈ +15–25 points of hit chance on that attack (a 50 % hit becomes 75 %) | ✅ as designed (R28) |
+| R88 Weave Surge targets 2 / 2 / 3 / 3 / 4 with slots 2–6 | **Down** mid/late | One target less at slots 3–4, two at slot 5 (5 → 3), two at slot 6 (6 → 4): −25 to −40 % of a Surge's reach at 5–12 | ⚠️ watch: a whole-party Joy or a whole-pack Fear gets rarer; the Overload meter fills more slowly |
+| R88 Emotional Overload rank III, slot 5 at 3 m | **Down** at 9–10 | A 3 m radius covers ≈ 1/9 of the 9 m area: in a packed group 2–4 enemies instead of all; 9 m returns at 11–12 (slot 6) | ⚠️ watch: rank III at 9–10 sits close to rank II (2 targets) |
+| R88 Heartstring a bonus action | **Up** | The cantrip moves out of the action: a Surge and a Heartstring in one turn, ≈ +2.5 / 5 / 7.5 Psychic at 1 / 5 / 10, plus ‹1d4› per feeling on the target. It now competes with Temper and Emotional Overload for the bonus action | ⚠️ watch: the largest power change of the set; check damage per turn at 1–4 against the other subclasses |
+
+**Net reading:** reach goes down (Surge targets, the 3 m rank III) while the turn gets denser (Heartstring beside a
+Surge). The net is near flat at 5–12; at 1–4 the Heartsong gains. The playtest metric is damage and feelings per turn at
+levels 1–4 and 9–10.

@@ -2,7 +2,7 @@
 source: 51 (Progressions, Lists, Stats, Story goals, loca; dump_progression.pl and dossier_texts.pl 2026-12-15) · 21.04/Heartsong/DESIGN.md · HANDOFF ARC-0002 §9–§11
 synced_at: 2026-12-15 (ARC-0046 audit: the game after ARC-0017 stages 1–4)
 state: synced
-reviewed: 2026-10-16 ARC-0014 — no change in the game; R49–R68 are an approved design, build pending (21.04/Heartsong/DESIGN.md); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — resynced from the game (rules sections now describe R49–R68 as built); ARC-0017 superseded, its QA retired; the ARC-0046 standards pass (R70–R83) is a design, build pending; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-15 ARC-0046 — R85 (Awe does not stack), nothing here to change
+reviewed: 2026-10-16 ARC-0014 — no change in the game; R49–R68 are an approved design, build pending (21.04/Heartsong/DESIGN.md); 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-17 ARC-0046 — R88 is in the game (the Owner's Toolkit edits: Surge targets 2/2/3/3/4, rank III 3 m at slot 5); R86, R87 and R89 wait for the apply; 2026-12-15 ARC-0046 — resynced from the game (rules sections now describe R49–R68 as built); ARC-0017 superseded, its QA retired; the ARC-0046 standards pass (R70–R83) is a design, build pending; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-15 ARC-0046 — R85 (Awe does not stack), nothing here to change
 ---
 
 # 🌈 The Heartsong — XIV · Temperance · Aspect of Empathy
@@ -36,8 +36,8 @@ colour coral.
 
 ## How it works in the game
 - **Weave Surge** — one card (container `Target_Arcana_Drawn_Gen_WeaveSurge`), a child per emotion unlocked by level
-  (Joy, Trust, Fear at 1; Anticipation 2; Surprise, Sadness 3; Disgust, Anger 5); each a level-1 card, one more target
-  per slot level. Allies never roll (`SpellAutoResolveOnAlly`), never constructs. A peak (1 turn) fades into a mood
+  (Joy, Trust, Fear at 1; Anticipation 2; Surprise, Sadness 3; Disgust, Anger 5); each a level-1 card, 2 / 2 / 3 / 3 / 4
+  targets with slots 2–6 (the Owner's Toolkit edit, R88). Allies never roll (`SpellAutoResolveOnAlly`), never constructs. A peak (1 turn) fades into a mood
   (5 turns); only a peak that fades on its own leaves a mood. A Surge on a mood reacts by distance on the wheel and
   spends the mood — feeling (1 at 1, 2 at 6, 3 at 9), Overwhelm (0, level 7, once per creature per fight, leaves
   nothing), Catharsis (4, *Opposites* at 3) — and refunds the slot once per turn (Osiris, a region of
@@ -47,7 +47,7 @@ colour coral.
   and once per turn a Surge that takes hold of an enemy deals it the same. **Emotional Overload** (level 1, Bonus
   Action, free through the *Overload* passive, needs *Overloaded*): WIS save, every feeling spent for Psychic per feeling
   (half on a success), dance 1 turn on a fail, Mental Fatigue either way; ranks by slot variant — 1 target, 2 (slots
-  3–4), area 9 m (slots 5–6).
+  3–4), area 3 m (slot 5) or 9 m (slot 6; R88).
 - **Temper** (level 2, Bonus Action) spends a mood to replay its emotion for 1 turn (WIS save if not an ally).
   **Heartstring** (cantrip) adds 1d4 per feeling. **Emotional Contagion** (level 9) copies the target's mood to its
   allies within 6 m (Concentration). **Ready: Compassion** (level 10) casts Trust on an ally hit by an enemy (helper

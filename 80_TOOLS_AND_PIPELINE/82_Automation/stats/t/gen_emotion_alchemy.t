@@ -570,6 +570,8 @@ my ($p5, $og5, $ag5, $cr5, $ea5, $dl5, $cl5, $up5);
   $p5 = Alchemy::build_engine_patch(); $og5 = Alchemy::overload_goal(); $ag5 = Alchemy::temperance_goal();
   $cr5 = Alchemy::common_rows(); $ea5 = Alchemy::emotional_alchemy_goal(); $dl5 = Alchemy::dice_levelmaps(); $cl5 = Alchemy::catharsis_levelmap(); }
 my %lt5 = $p5 =~ /^\@loca (\S+) (.*)$/mg;
+# R89 tags on the terms come on top of the approved texts (N1-N14): the gate checks the words, so they are taken off here
+sub no_r89 { (my $t = shift // '') =~ s{<LSTag Type="(?:Status|Spell)" Tooltip="(?:HEARTSONG_TERM_\w+|Target_Arcana_Drawn_Gen_WeaveSurge|HEARTSONG_OVERLOAD_FULL|MAG_PSYCHIC_MENTAL_FATIGUE|CATHARSIS)">(.*?)</LSTag>}{$1}g; $t }
 my %def5 = map { $_ => 1 } $p5 =~ /^new entry "([^"]+)"/mg;
 sub lv { my ($xml, $name, $L) = @_; my ($node) = $xml =~ /(<node id="LevelMapSeries">(?:(?!<\/node>).)*value="\Q$name\E".*?<\/node>)/s; ($node // '') =~ /id="Level$L" type="LSString" value="([^"]*)"/ ? $1 : '' }
 
@@ -604,7 +606,7 @@ like($lt5{ Alchemy::key('HEARTSONG_OVERLOAD_FULL', 'DESC') } // '', qr/both grow
 like($og5, qr/DB_ARCANA_Heartsong_RiderBand\(3, "HEARTSONG_RIDER_TECH_1"\);\r?\nDB_ARCANA_Heartsong_RiderBand\(4, "HEARTSONG_RIDER_TECH_4"\);/, 'R83: the rider band moves at 4');
 like($og5, qr/DB_ARCANA_Heartsong_RiderBand\(8, "HEARTSONG_RIDER_TECH_8"\);/, 'R83: and at 8');
 for my $l (4, 8) { like(block($p5, "Arcana_Passive_DeeperFeelings_$l"), qr/^data "Properties" "Highlighted"$/m, "R83: Deeper Feelings announced at $l") }
-is($lt5{ Alchemy::key('Arcana_Passive_DeeperFeelings_4', 'DESC') }, 'Your moods and feelings grow stronger.', 'N12');
+is(no_r89($lt5{ Alchemy::key('Arcana_Passive_DeeperFeelings_4', 'DESC') }), 'Your moods and feelings grow stronger.', 'N12');
 { my @old = qw(HEARTSONG_OVERLOADED_MIND_5 HEARTSONG_OVERLOADED_MIND_9 HEARTSONG_RIDER_TECH_5 HEARTSONG_RIDER_TECH_9
        Arcana_Passive_DeeperFeelings_5 Arcana_Passive_DeeperFeelings_9 Target_Arcana_Created_Spell_CompassionTrust);
   # on a list, not the game: once stage 1 is applied the game no longer has them to remove
@@ -626,11 +628,11 @@ my %ui = (
     Arcana_Passive_EmotionalOverload_5 => ['Emotional Overload II', 'Emotional Overload now reaches 2 creatures.', 'Spell_IntellectDevourer_SynapticDischarge'],
     Arcana_Passive_EmotionalOverload_9 => ['Emotional Overload III', 'Emotional Overload now reaches every enemy within [1] of a point.', 'Spell_IntellectDevourer_SynapticDischarge'],
 );
-none('N7-N11: names and texts', grep { ($lt5{ Alchemy::key($_, 'NAME') } // '') ne $ui{$_}[0] || ($lt5{ Alchemy::key($_, 'DESC') } // '') ne $ui{$_}[1] } sort keys %ui);
+none('N7-N11: names and texts', grep { ($lt5{ Alchemy::key($_, 'NAME') } // '') ne $ui{$_}[0] || no_r89($lt5{ Alchemy::key($_, 'DESC') }) ne $ui{$_}[1] } sort keys %ui);
 none('R81: the UI passives show the icon of what they announce', grep { block($p5, $_) !~ /^data "Icon" "\Q$ui{$_}[2]\E"$/m } sort keys %ui);
 none('R81: only texts, an icon and Highlighted -- nothing reads them', grep { my @f = block($p5, $_) =~ /^data "(\w+)"/mg;
     join(',', @f) ne ($_ =~ /_9$/ ? 'DisplayName,Description,DescriptionParams,Icon,Properties' : 'DisplayName,Description,Icon,Properties') } sort keys %ui);
-like(block($p5, 'Arcana_Passive_EmotionalOverload_9'), qr/^data "DescriptionParams" "Distance\(9\)"$/m, 'N11: the rank III radius');
+like(block($p5, 'Arcana_Passive_EmotionalOverload_9'), qr/^data "DescriptionParams" "Distance\(3\)"$/m, 'N11, R88: level 9 announces the radius of the slot 5 variant it gets');
 { local $Alchemy::STAGE = 4; unlike(Alchemy::build_engine_patch(), qr/Arcana_Passive_WeaveSurge_2/, 'stage 4 has no UI passives') }
 
 # -- 4 · the Awakening, the 7.1 model (R75, R79, R80)
@@ -638,7 +640,7 @@ my $aw = 'Action_Mag_SpellSlotRestoration';
 my %named = (RESONANCE => ['Resonance', 'Catharsis deals or restores an extra 1d8.'],
     HARMONY => ['Harmony', 'Feelings you braid last 2 turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once.'],
     THE_GOLDEN_EWER => ['The Golden Ewer', 'When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for 2 turns.']);
-none('N2-N4: the named statuses', grep { ($lt5{ Alchemy::key($_, 'NAME') } // '') ne $named{$_}[0] || ($lt5{ Alchemy::key($_, 'DESC') } // '') ne $named{$_}[1] } sort keys %named);
+none('N2-N4: the named statuses', grep { ($lt5{ Alchemy::key($_, 'NAME') } // '') ne $named{$_}[0] || no_r89($lt5{ Alchemy::key($_, 'DESC') }) ne $named{$_}[1] } sort keys %named);
 none('R75: named statuses are hidden text holders (no icon, own StackId, nothing shown)', grep { my $b = block($p5, $_);
     $b !~ /^data "StatusType" "BOOST"$/m || $b =~ /^data "(?:Icon|Boosts|Passives)"/m || $b !~ /^data "StackId" "$_"$/m
     || $b !~ /^data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"$/m } sort keys %named);
@@ -651,7 +653,7 @@ none('R75: tier passives carry the numbered icon, hidden', grep { my $b = block(
     $b !~ /^data "Icon" "${aw}_${\($_ + 1)}"$/m || $b !~ /^data "Properties" "IsHidden"$/m } 0 .. 2);
 is($lt5{ Alchemy::key('Arcana_Passive_Aspect_Temperance_III', 'NAME') }, 'The Golden Ewer', 'R80: Tier III is The Golden Ewer');
 like($lt5{ Alchemy::key('ASPECT_AWAKENED_TEMPERANCE_III', 'DESC') }, qr/^Resonance: .*<br><br>Harmony: .*<br><br>The Golden Ewer: When it awakens/, 'N5: cumulative, like the Windborn');
-is($lt5{ Alchemy::key('Arcana_Passive_Aspect_Temperance_Awakening', 'DESC') },
+is(no_r89($lt5{ Alchemy::key('Arcana_Passive_Aspect_Temperance_Awakening', 'DESC') }),
     'Cause reactions during a fight to awaken the Aspect of Empathy until combat ends. Every feeling you braid, every emotion you intensify and every Catharsis counts. Each goal you reach awakens one more tier.'
     . '<br><br>Level 3: cause 3 reactions to gain <LSTag Type="Status" Tooltip="RESONANCE">Resonance</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TwoCups">The Two Cups</LSTag>.'
     . '<br><br>Level 7: cause 5 reactions to also gain <LSTag Type="Status" Tooltip="HARMONY">Harmony</LSTag>.'
@@ -692,5 +694,56 @@ unlike(block($p5, 'Target_Arcana_Created_Spell_EmotionalOverload'), qr/ARCANA_IS
 
 unlike(block($p5, 'FEELING_AWE'), qr/StackType/, 'R85: Awe has no StackType (the Owner took Additive off it in the Toolkit, 1c6a4522)');
 like(block($p5, 'FEELING_LOVE'), qr/^data "StackType" "Additive"$/m, 'the other feelings stay Additive (R47)');
+
+# ==== the Owner's playtest of 2026-12-17 (R86-R89)
+# -- R86: Overloaded starts in her own turn, so level + 1 turns leaves her as many turns of her own as her level
+like($og5, qr/IntegerSum\(_Lvl, 1, _Turns\)\r?\nAND\r?\nIntegerProduct\(_Turns, 6, _Secs\)\r?\nAND\r?\nIntegerToReal\(_Secs, _Dur\)\r?\nTHEN\r?\nDB_ARCANA_Heartsong_Overload\(_Heartsong, _Max\);/,
+    'R86: Overloaded lasts the level + 1 turns');
+{ local $Alchemy::STAGE = 4; like(Alchemy::overload_goal(), qr/IntegerProduct\(_Lvl, 6, _Secs\)\r?\nAND\r?\nIntegerToReal\(_Secs, _Dur\)\r?\nTHEN\r?\nDB_ARCANA_Heartsong_Overload\(_Heartsong, _Max\);/,
+    'stage 4 keeps the level in turns') }
+like($lt5{ Alchemy::key('HEARTSONG_OVERLOAD_FULL', 'DESC') }, qr/Lasts a number of turns equal to your level\./, "R86: Overloaded's tooltip says how long it lasts");
+# -- R87: an aura never reaches its bearer, so Joy gives the Joyful creature its contagion when it lands
+like(block($p5, 'EMOTION_JOY'), qr/^data "OnApplyFunctors" "ApplyStatus\(HEARTSONG_JOY_CONTAGION,100,1\);/m, 'R87: the Joyful creature gets the contagion itself');
+like(block($p5, 'EMOTION_JOY'), qr/^data "AuraStatuses" "IF\(Ally\(\) or Self\(\)\):ApplyStatus\(HEARTSONG_JOY_CONTAGION,100,1\)"$/m, 'R87: the aura stays for its allies');
+{ local $Alchemy::STAGE = 4; unlike(block(Alchemy::build_engine_patch(), 'EMOTION_JOY'), qr/OnApplyFunctors" "ApplyStatus\(HEARTSONG_JOY_CONTAGION/, 'stage 4 is the game of ARC-0017') }
+# -- R88: the Owner's Toolkit edits after stage 3 (field diff of the game against 51, 2026-12-17)
+like(block($p5, 'Target_Arcana_Created_Spell_EmotionalOverload'), qr/^data "SpellFlags" "IsSpell;HasSomaticComponent;IsHarmful"$/m, 'R88: Emotional Overload is a spell');
+like(block($p5, 'Target_Arcana_Drawn_Spell_Heartstring'), qr/^data "UseCosts" "BonusActionPoint:1"$/m, 'R88: Heartstring is a bonus action');
+{ my %vars = map { my $e = $_; map { ("Target_Arcana_Created_Spell_WeaveSurge_${e}_$_" => 'Spell_Target') } 2 .. 6 } @W;
+  $vars{"Target_Arcana_Created_Spell_EmotionalOverload_$_"} = 'Spell_Target' for 2 .. 6;
+  my ($up) = do { local $Alchemy::STAGE = 5; Alchemy::build_upcast_patch(\%vars) };
+  my %t = $up =~ /^\@set (Target_Arcana_Created_Spell_WeaveSurge_Joy_\d) AmountOfTargets (\d+)$/mg;
+  is(join(' ', map { $t{"Target_Arcana_Created_Spell_WeaveSurge_Joy_$_"} // '-' } 2 .. 6), '2 2 3 3 4', 'R88: Weave Surge targets by slot 2-6');
+  is(scalar(() = $up =~ /^\@set Target_Arcana_Created_Spell_WeaveSurge_\w+_6 AmountOfTargets 4$/mg), 8, 'R88: the same for all eight emotions');
+  like($up, qr/^\@set Target_Arcana_Created_Spell_EmotionalOverload_5 AreaRadius 3\n\@set Target_Arcana_Created_Spell_EmotionalOverload_5 AmountOfTargets ""$/m, 'R88: slot 5 is a 3 m area, no single target');
+  like($up, qr/^\@set Target_Arcana_Created_Spell_EmotionalOverload_6 AreaRadius 9\n\@set Target_Arcana_Created_Spell_EmotionalOverload_6 AmountOfTargets ""$/m, 'R88: slot 6 keeps 9 m, no single target');
+  my ($up4) = do { local $Alchemy::STAGE = 4; Alchemy::build_upcast_patch(\%vars) };
+  like($up4, qr/^\@set Target_Arcana_Created_Spell_WeaveSurge_Joy_6 AmountOfTargets 6$/m, 'stage 4 keeps one target per slot level'); }
+# -- R89: the glossary statuses and the tags on the first mention of each term
+my @TERM = qw(EMOTION MOOD REACTION FEELING);
+none('R89: the four glossary statuses exist (tooltip holders: no flags, nothing applies them)',
+    map { my $b = block($p5, "HEARTSONG_TERM_$_"); $b && $b !~ /StatusPropertyFlags|Boosts/ ? () : $_ } @TERM);
+{ local $Alchemy::STAGE = 4; unlike(Alchemy::build_engine_patch(), qr/HEARTSONG_TERM_/, 'stage 4 has no glossary') }
+my %gl = map { $_ => $lt5{ Alchemy::key("HEARTSONG_TERM_$_", 'DESC') } // '' } @TERM;
+none('R89: Emotion lists the eight emotions and their overwhelming forms',
+    grep { $gl{EMOTION} !~ /\b$_\b/ } @W, map { $Alchemy::EMO{$_}{intense}{name} } @W);
+none('R89: Mood lists the eight moods', grep { $gl{MOOD} !~ /\b$_\b/ } map { $Alchemy::EMO{$_}{mood}{name} } @W);
+none('R89: Feeling lists the 24 feelings', grep { $gl{FEELING} !~ /\b$_\b/ } map { $_->{name} } values %Alchemy::FEELING);
+like($gl{REACTION}, qr/Catharsis/, 'R89: Reaction names Catharsis');
+none('R89: display names carry no tag', grep { /_NAME$/ && $lt5{$_} =~ /<LSTag/ } keys %lt5);
+# every text that names a term in the Heartsong's sense has its tag; "reaction" in BG3's sense stays plain
+my %tip = ('Weave Surges?' => 'Target_Arcana_Drawn_Gen_WeaveSurge', 'Overloaded' => 'HEARTSONG_OVERLOAD_FULL',
+           'Mental Fatigue' => 'MAG_PSYCHIC_MENTAL_FATIGUE', 'Catharsis' => 'CATHARSIS',
+           '(?<!Complex )(?<!Mixed )(?<!Deeper )(?<!own )[Ff]eelings?(?!:)' => 'HEARTSONG_TERM_FEELING', '[Mm]oods?(?!:)' => 'HEARTSONG_TERM_MOOD',
+           '[Ee]motions?(?!:)' => 'HEARTSONG_TERM_EMOTION', '(?<!take )(?<!its )(?<!your )(?<!their )(?<!additional )(?<!or )[Rr]eactions?' => 'HEARTSONG_TERM_REACTION');
+none('R89: every Heartsong description tags the terms it names', map { my $k = $_; my $t = $lt5{$k}; (my $plain = $t) =~ s/<LSTag\b[^>]*>.*?<\/LSTag>//g;
+    map { my $id = $tip{$_}; $plain =~ /\b$_\b/ && $t !~ /Tooltip="\Q$id\E"/ && $k ne Alchemy::key(($id =~ /^HEARTSONG_TERM_/ ? $id : 'none'), 'DESC') ? "$k: $id" : () } keys %tip
+    } grep { !/_NAME$/ } keys %lt5);
+none('R89: only the first mention is tagged', map { my $k = $_; my %n; $n{$1}++ while $lt5{$k} =~ /Tooltip="([^"]+)"/g; map { $n{$_} > 1 ? "$k: $_" : () } keys %n } keys %lt5);
+like($lt5{ Alchemy::key('Target_Arcana_Created_Spell_EmotionalOverload', 'DESC') } // '',
+    qr/Tooltip="HEARTSONG_TERM_FEELING">feeling<.*Tooltip="MAG_PSYCHIC_MENTAL_FATIGUE">Mental Fatigue<.*Tooltip="HEARTSONG_OVERLOAD_FULL">Overloaded</, 'R89: Emotional Overload tags feeling, Mental Fatigue and Overloaded');
+like($lt5{ Alchemy::key('Arcana_Passive_EmotionalAlchemy', 'DESC') } // '', qr/Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge<.*Tooltip="HEARTSONG_TERM_MOOD">mood</,
+    'R89: Emotional Alchemy tags Weave Surge and mood');
+like($lt5{ Alchemy::key('EMOTION_TRUST', 'DESC') } // '', qr/use its reaction to share/, "R89: BG3's reaction stays plain");
 
 done_testing();

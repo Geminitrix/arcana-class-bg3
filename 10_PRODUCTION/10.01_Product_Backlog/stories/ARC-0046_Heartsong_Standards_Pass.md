@@ -111,3 +111,9 @@ The standards pass changes where things arrive and how they show, not what they 
 - 2026-12-15 — Stage 3 applied under `[fechado] ARC-0046`: the Overload goal (bands 1/4/8, refund out), the new
   ARCANA_Heartsong_EmotionalAlchemy goal, the Temperance goal, Common tiers 5 and 8, the old Card Families row out.
   check_osiris 54 goals OK. Waiting: the Owner compiles the Story, then plays QA_ARC-0046.
+- 2026-12-17 — The Owner's playtest. Emotional Overload not clickable: Overloaded ended at level 1's next turn start →
+  R86, level + 1 turns. Joy gave no Advantage to the Joyful ally: an aura skips its bearer → R87, OnApplyFunctors. Tags
+  and term statuses asked → R89, four glossary statuses `HEARTSONG_TERM_*`, the first mention of each term tagged in
+  every Heartsong text. The Owner's Toolkit edits since stage 3 → R88, kept in the generator (the level 9 passive says
+  3 m). Generator 424/424, progress 48/48, checked on a scratch copy of 51 after `sync_data`. QA_ARC-0046: L1.3 FAIL,
+  tests L1.13–L1.16 and L5.7 added. Next: `[fechado] ARC-0046` to apply; the Owner compiles the Story and replays.

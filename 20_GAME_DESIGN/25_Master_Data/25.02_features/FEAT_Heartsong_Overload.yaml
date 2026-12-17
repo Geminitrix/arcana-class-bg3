@@ -1,5 +1,5 @@
 id: FEAT_Heartsong_Overload
-reviewed: "2026-10-16 ARC-0014 — R49–R68 approved; the block pending_build holds the values the build applies (the generator still reads values: until then); 2026-10-16 ARC-0021 checked; 2026-12-15 ARC-0046 — the pending_build *_next keys are in the game since ARC-0017 stages 1–4 (2026-10-16; checked in 51); the *_arc0046 keys are the ARC-0046 build (R79, R83); 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-15 ARC-0046 — R85 (Awe does not stack), nothing here to change"
+reviewed: "2026-10-16 ARC-0014 — R49–R68 approved; the block pending_build holds the values the build applies (the generator still reads values: until then); 2026-10-16 ARC-0021 checked; 2026-12-15 ARC-0046 — the pending_build *_next keys are in the game since ARC-0017 stages 1–4 (2026-10-16; checked in 51); the *_arc0046 keys are the ARC-0046 build (R79, R83); 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-15 ARC-0046 — R85 (Awe does not stack), nothing here to change; 2026-12-17 ARC-0046 — R86 overloaded_duration_arc0046 (level + 1 turns)"
 kind: feature
 subclass: Heartsong
 ticket: ARC-0002
@@ -12,6 +12,7 @@ values:
   fill_reaction:   { value: 2, unit: count, note: "each feeling, Intensify or Catharsis; Shared Heart counts once per Surge" }
   full_damage:     { value: "Woven Spell Slot level", unit: damage, type: Psychic, note: "start of each of the Heartsong's turns while full" }
   overloaded_duration: { value: "character level", unit: turns, note: "R29: silenced; ended early by Emotional Overload from level 5" }
+  overloaded_duration_arc0046: { value: "character level + 1", unit: turns, note: "R86 (ARC-0046, 2026-12-17): it starts in the Heartsong's own turn and a status loses a turn at their next turn start, so the +1 keeps one turn of their own per level" }
   weapon_psychic:  { value: 1d6, unit: damage, type: Psychic, by_level: { 1: 1d6, 5: 2d6, 10: 3d6 }, note: "R30: extra on weapon attacks while Overloaded" }
 
 # Approved in ARC-0014 (R49–R68), applied by the build. Keys differ from values: so the generator keeps reading the

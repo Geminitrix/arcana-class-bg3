@@ -9,9 +9,9 @@
 @loca HW_INTERRUPT_ARCANA_REACTION_COMPASSION_DESC An ally within [1] took damage. Cast <LSTag Type="Spell" Tooltip="Target_Arcana_Created_Spell_WeaveSurge_Trust">Trust</LSTag> on it.
 @loca HW_COMPASSION_USED_TECH_NAME Compassion used
 @loca HW_TARGET_ARCANA_CARD_SPELL_EMOTIONALCONTAGION_NAME Emotional Contagion
-@loca HW_TARGET_ARCANA_CARD_SPELL_EMOTIONALCONTAGION_DESC Let the mood of a creature spill over: every ally of it within [1] catches the same mood, and catches it again each turn. No saving throw.
+@loca HW_TARGET_ARCANA_CARD_SPELL_EMOTIONALCONTAGION_DESC Let the <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> of a creature spill over: every ally of it within [1] catches the same mood, and catches it again each turn. No saving throw.
 @loca HW_RESONANT_CONTAGION_NAME Emotional Contagion
-@loca HW_RESONANT_CONTAGION_DESC Its mood spills over: every ally within [1] catches it, again each turn.
+@loca HW_RESONANT_CONTAGION_DESC Its <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> spills over: every ally within [1] catches it, again each turn.
 @loca HW_TARGET_ARCANA_CARD_SPELL_EMOTIONJOY_NAME Joy
 @loca HW_TARGET_ARCANA_CARD_SPELL_EMOTIONJOY_DESC Pluck a bright thread of joy in an ally's Weave. The target's joy is contagious: it and allies near it have <LSTag Tooltip="Advantage">Advantage</LSTag> on their next attack.<br><br>When the surge fades, it leaves the target <LSTag Type="Status" Tooltip="MOOD_SERENE">Serene</LSTag> for 5 turns, with Advantage on Wisdom <LSTag Tooltip="SavingThrow">Saving Throws</LSTag>.
 @loca HW_TARGET_ARCANA_CARD_SPELL_EMOTIONJOY_EXTRA Intense (level 7): <LSTag Type="Status" Tooltip="MOOD_SERENE">Serene</LSTag> into <LSTag Type="Status" Tooltip="EMOTION_ECSTASY">Ecstasy</LSTag>.<br>Primary: <LSTag Type="Status" Tooltip="MOOD_ACCEPTING">Accepting</LSTag> into <LSTag Type="Status" Tooltip="FEELING_LOVE">Love</LSTag>.<br>Primary: <LSTag Type="Status" Tooltip="MOOD_INTERESTED">Interested</LSTag> into <LSTag Type="Status" Tooltip="FEELING_OPTIMISM">Optimism</LSTag>.<br>Secondary (level 6): <LSTag Type="Status" Tooltip="MOOD_APPREHENSIVE">Apprehensive</LSTag> into <LSTag Type="Status" Tooltip="FEELING_GUILT">Guilt</LSTag>.<br>Secondary (level 6): <LSTag Type="Status" Tooltip="MOOD_ANNOYED">Annoyed</LSTag> into <LSTag Type="Status" Tooltip="FEELING_PRIDE">Pride</LSTag>.<br>Tertiary (level 9): <LSTag Type="Status" Tooltip="MOOD_DISTRACTED">Distracted</LSTag> into <LSTag Type="Status" Tooltip="FEELING_DELIGHT">Delight</LSTag>.<br>Tertiary (level 9): <LSTag Type="Status" Tooltip="MOOD_BORED">Bored</LSTag> into <LSTag Type="Status" Tooltip="FEELING_MORBIDNESS">Morbidness</LSTag>.<br>Catharsis: <LSTag Type="Status" Tooltip="MOOD_PENSIVE">Pensive</LSTag> into <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag>.<br>
@@ -37,51 +37,51 @@
 @loca HW_TARGET_ARCANA_CARD_SPELL_EMOTIONANTICIPATION_DESC Pull a taut thread of anticipation through an ally's Weave. The target stands on guard and strikes the first enemy that comes within reach.<br><br>When the surge fades, it leaves the target <LSTag Type="Status" Tooltip="MOOD_INTERESTED">Interested</LSTag> for 5 turns, with its <LSTag Tooltip="MovementSpeed">movement speed</LSTag> increased by [1].
 @loca HW_TARGET_ARCANA_CARD_SPELL_EMOTIONANTICIPATION_EXTRA Intense (level 7): <LSTag Type="Status" Tooltip="MOOD_INTERESTED">Interested</LSTag> into <LSTag Type="Status" Tooltip="EMOTION_VIGILANCE">Vigilance</LSTag>.<br>Primary: <LSTag Type="Status" Tooltip="MOOD_SERENE">Serene</LSTag> into <LSTag Type="Status" Tooltip="FEELING_OPTIMISM">Optimism</LSTag>.<br>Primary: <LSTag Type="Status" Tooltip="MOOD_ANNOYED">Annoyed</LSTag> into <LSTag Type="Status" Tooltip="FEELING_AGGRESSIVENESS">Aggressiveness</LSTag>.<br>Secondary (level 6): <LSTag Type="Status" Tooltip="MOOD_ACCEPTING">Accepting</LSTag> into <LSTag Type="Status" Tooltip="FEELING_HOPE">Hope</LSTag>.<br>Secondary (level 6): <LSTag Type="Status" Tooltip="MOOD_BORED">Bored</LSTag> into <LSTag Type="Status" Tooltip="FEELING_CYNICISM">Cynicism</LSTag>.<br>Tertiary (level 9): <LSTag Type="Status" Tooltip="MOOD_APPREHENSIVE">Apprehensive</LSTag> into <LSTag Type="Status" Tooltip="FEELING_ANXIETY">Anxiety</LSTag>.<br>Tertiary (level 9): <LSTag Type="Status" Tooltip="MOOD_PENSIVE">Pensive</LSTag> into <LSTag Type="Status" Tooltip="FEELING_PESSIMISM">Pessimism</LSTag>.<br>Catharsis: <LSTag Type="Status" Tooltip="MOOD_DISTRACTED">Distracted</LSTag> into <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag>.<br>
 @loca HW_TARGET_ARCANA_CARD_SPELL_WEAVESURGE_NAME Weave Surge
-@loca HW_TARGET_ARCANA_CARD_SPELL_WEAVESURGE_DESC Pour an emotion into a creature's Weave. Choose the emotion.
+@loca HW_TARGET_ARCANA_CARD_SPELL_WEAVESURGE_DESC Pour an <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> into a creature's Weave. Choose the emotion.
 @loca HW_TARGET_ARCANA_CREATED_EMOTIONALOVERLOAD_NAME Emotional Overload
-@loca HW_TARGET_ARCANA_CREATED_EMOTIONALOVERLOAD_DESC Pour everything you feel into a creature's mind. Every feeling it carries is spent. If it fails a Wisdom <LSTag Tooltip="SavingThrow">Saving Throw</LSTag>, each feeling deals [1] and it dances helplessly for 1 turn; if it succeeds, each feeling deals half. Either way it suffers Mental Fatigue. Ends Overloaded.
+@loca HW_TARGET_ARCANA_CREATED_EMOTIONALOVERLOAD_DESC Pour everything you feel into a creature's mind. Every <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">feeling</LSTag> it carries is spent. If it fails a Wisdom <LSTag Tooltip="SavingThrow">Saving Throw</LSTag>, each feeling deals [1] and it dances helplessly for 1 turn; if it succeeds, each feeling deals half. Either way it suffers <LSTag Type="Status" Tooltip="MAG_PSYCHIC_MENTAL_FATIGUE">Mental Fatigue</LSTag>. Ends <LSTag Type="Status" Tooltip="HEARTSONG_OVERLOAD_FULL">Overloaded</LSTag>.
 @loca HW_TARGET_ARCANA_CARD_SPELL_HEARTSTRING_NAME Heartstring
-@loca HW_TARGET_ARCANA_CARD_SPELL_HEARTSTRING_DESC Pluck the string a creature's heart hangs from. It takes [1], and 1d4 more for each feeling it carries.
+@loca HW_TARGET_ARCANA_CARD_SPELL_HEARTSTRING_DESC Pluck the string a creature's heart hangs from. It takes [1], and 1d4 more for each <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">feeling</LSTag> it carries.
 @loca HW_TARGET_ARCANA_CARD_SPELL_TEMPER_NAME Temper
-@loca HW_TARGET_ARCANA_CARD_SPELL_TEMPER_DESC Spend a creature's mood to make it relive the emotion it came from for 1 turn. That emotion leaves nothing behind when it fades. A creature that is not your ally can resist with a Wisdom <LSTag Tooltip="SavingThrow">Saving Throw</LSTag>.
+@loca HW_TARGET_ARCANA_CARD_SPELL_TEMPER_DESC Spend a creature's <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> to make it relive the <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> it came from for 1 turn. That emotion leaves nothing behind when it fades. A creature that is not your ally can resist with a Wisdom <LSTag Tooltip="SavingThrow">Saving Throw</LSTag>.
 @loca HW_TARGET_ARCANA_CARD_SPELL_TEMPER_EXTRA <LSTag Type="Status" Tooltip="MOOD_SERENE">Serene</LSTag> into <LSTag Type="Status" Tooltip="EMOTION_JOY">Joy</LSTag>, <LSTag Type="Status" Tooltip="MOOD_ACCEPTING">Accepting</LSTag> into <LSTag Type="Status" Tooltip="EMOTION_TRUST">Trust</LSTag>, <LSTag Type="Status" Tooltip="MOOD_APPREHENSIVE">Apprehensive</LSTag> into <LSTag Type="Status" Tooltip="EMOTION_FEAR">Fear</LSTag>, <LSTag Type="Status" Tooltip="MOOD_DISTRACTED">Distracted</LSTag> into <LSTag Type="Status" Tooltip="EMOTION_SURPRISE">Surprise</LSTag>, <LSTag Type="Status" Tooltip="MOOD_PENSIVE">Pensive</LSTag> into <LSTag Type="Status" Tooltip="EMOTION_SADNESS">Sadness</LSTag>, <LSTag Type="Status" Tooltip="MOOD_BORED">Bored</LSTag> into <LSTag Type="Status" Tooltip="EMOTION_DISGUST">Disgust</LSTag>, <LSTag Type="Status" Tooltip="MOOD_ANNOYED">Annoyed</LSTag> into <LSTag Type="Status" Tooltip="EMOTION_ANGER">Anger</LSTag>, <LSTag Type="Status" Tooltip="MOOD_INTERESTED">Interested</LSTag> into <LSTag Type="Status" Tooltip="EMOTION_ANTICIPATION">Anticipation</LSTag>.
 @loca HW_ASPECT_AWAKENED_TEMPERANCE_NAME 14 - Temperance
 @loca HW_ASPECT_AWAKENED_TEMPERANCE_DESC Awakened as the Aspect of Empathy until combat ends.
 @loca HW_ASPECT_AWAKENED_TEMPERANCE_I_NAME 14 - Temperance: Awakened I
-@loca HW_ASPECT_AWAKENED_TEMPERANCE_I_DESC Resonance: Catharsis deals or restores an extra 1d8.
+@loca HW_ASPECT_AWAKENED_TEMPERANCE_I_DESC Resonance: <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag> deals or restores an extra 1d8.
 @loca HW_ASPECT_AWAKENED_TEMPERANCE_II_NAME 14 - Temperance: Awakened II
-@loca HW_ASPECT_AWAKENED_TEMPERANCE_II_DESC Resonance: Catharsis deals or restores an extra 1d8.<br><br>Harmony: Feelings you braid last 2 turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once.
+@loca HW_ASPECT_AWAKENED_TEMPERANCE_II_DESC Resonance: <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag> deals or restores an extra 1d8.<br><br>Harmony: <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">Feelings</LSTag> you braid last 2 turns longer. Once per turn, a <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> costs no action, and the <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> it leaves brings its <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> at once.
 @loca HW_ASPECT_AWAKENED_TEMPERANCE_III_NAME 14 - Temperance: Awakened III
-@loca HW_ASPECT_AWAKENED_TEMPERANCE_III_DESC Resonance: Catharsis deals or restores an extra 1d8.<br><br>Harmony: Feelings you braid last 2 turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once.<br><br>The Golden Ewer: When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for 2 turns.
+@loca HW_ASPECT_AWAKENED_TEMPERANCE_III_DESC Resonance: <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag> deals or restores an extra 1d8.<br><br>Harmony: <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">Feelings</LSTag> you braid last 2 turns longer. Once per turn, a <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> costs no action, and the <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> it leaves brings its <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> at once.<br><br>The Golden Ewer: When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for 2 turns.
 @loca HW_ASPECT_PROGRESS_TEMPERANCE_NAME Awakening Progress
-@loca HW_ASPECT_PROGRESS_TEMPERANCE_DESC Reactions you have caused this fight, towards your next Awakening tier.
+@loca HW_ASPECT_PROGRESS_TEMPERANCE_DESC <LSTag Type="Status" Tooltip="HEARTSONG_TERM_REACTION">Reactions</LSTag> you have caused this fight, towards your next Awakening tier.
 @loca HW_RESONANCE_NAME Resonance
-@loca HW_RESONANCE_DESC Catharsis deals or restores an extra 1d8.
+@loca HW_RESONANCE_DESC <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag> deals or restores an extra 1d8.
 @loca HW_HARMONY_NAME Harmony
-@loca HW_HARMONY_DESC Feelings you braid last 2 turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once.
+@loca HW_HARMONY_DESC <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">Feelings</LSTag> you braid last 2 turns longer. Once per turn, a <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> costs no action, and the <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> it leaves brings its <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> at once.
 @loca HW_THE_GOLDEN_EWER_NAME The Golden Ewer
 @loca HW_THE_GOLDEN_EWER_DESC When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for 2 turns.
 @loca HW_RESONANT_TWO_CUPS_CATHARSIS_NAME Catharsis
-@loca HW_RESONANT_TWO_CUPS_CATHARSIS_DESC Opposing emotions, snapped at once by The Two Cups. Every mood is spent.
+@loca HW_RESONANT_TWO_CUPS_CATHARSIS_DESC Opposing <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotions</LSTag>, snapped at once by The Two Cups. Every <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> is spent.
 @loca HW_RESONANT_TIER2_NAME Harmony
 @loca HW_RESONANT_SURGE_FREE_NAME Harmony
-@loca HW_RESONANT_SURGE_FREE_DESC Your next Weave Surge this turn costs no action, and the emotion it leaves brings its mood at once.
+@loca HW_RESONANT_SURGE_FREE_DESC Your next <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> this turn costs no action, and the <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> it leaves brings its <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> at once.
 @loca HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_I_NAME Resonance
-@loca HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_I_DESC Catharsis deals or restores an extra 1d8.
+@loca HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_I_DESC <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag> deals or restores an extra 1d8.
 @loca HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_II_NAME Harmony
-@loca HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_II_DESC Feelings you braid last 2 turns longer. Once per turn, a Weave Surge costs no action, and the emotion it leaves brings its mood at once.
+@loca HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_II_DESC <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">Feelings</LSTag> you braid last 2 turns longer. Once per turn, a <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> costs no action, and the <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> it leaves brings its <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> at once.
 @loca HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_III_NAME The Golden Ewer
 @loca HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_III_DESC When it awakens, your Overload fills at once, and creatures dancing from your Emotional Overload dance for 2 turns.
 @loca HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_AWAKENING_NAME 14 - Temperance: Awakening
-@loca HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_AWAKENING_DESC Cause reactions during a fight to awaken the Aspect of Empathy until combat ends. Every feeling you braid, every emotion you intensify and every Catharsis counts. Each goal you reach awakens one more tier.<br><br>Level 3: cause 3 reactions to gain <LSTag Type="Status" Tooltip="RESONANCE">Resonance</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TwoCups">The Two Cups</LSTag>.<br><br>Level 7: cause 5 reactions to also gain <LSTag Type="Status" Tooltip="HARMONY">Harmony</LSTag>.<br><br>Level 12: cause 8 reactions to gain <LSTag Type="Status" Tooltip="THE_GOLDEN_EWER">The Golden Ewer</LSTag>.<br><br>The <LSTag Type="Status" Tooltip="ASPECT_PROGRESS_TEMPERANCE">Awakening Progress</LSTag> status shows how much is left to the next tier.
+@loca HW_ARCANA_PASSIVE_ASPECT_TEMPERANCE_AWAKENING_DESC Cause <LSTag Type="Status" Tooltip="HEARTSONG_TERM_REACTION">reactions</LSTag> during a fight to awaken the Aspect of Empathy until combat ends. Every <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">feeling</LSTag> you braid, every <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> you intensify and every <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag> counts. Each goal you reach awakens one more tier.<br><br>Level 3: cause 3 reactions to gain <LSTag Type="Status" Tooltip="RESONANCE">Resonance</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TwoCups">The Two Cups</LSTag>.<br><br>Level 7: cause 5 reactions to also gain <LSTag Type="Status" Tooltip="HARMONY">Harmony</LSTag>.<br><br>Level 12: cause 8 reactions to gain <LSTag Type="Status" Tooltip="THE_GOLDEN_EWER">The Golden Ewer</LSTag>.<br><br>The <LSTag Type="Status" Tooltip="ASPECT_PROGRESS_TEMPERANCE">Awakening Progress</LSTag> status shows how much is left to the next tier.
 @loca HW_SHOUT_ARCANA_CREATED_ASPECT_TWOCUPS_NAME The Two Cups
-@loca HW_SHOUT_ARCANA_CREATED_ASPECT_TWOCUPS_DESC Pour one cup into the other. Every creature within [3] that carries a mood undergoes Catharsis at once: an enemy takes [1] and 1d8 more, an ally regains [2] and 1d8 more. Their moods are spent.
+@loca HW_SHOUT_ARCANA_CREATED_ASPECT_TWOCUPS_DESC Pour one cup into the other. Every creature within [3] that carries a <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> undergoes <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag> at once: an enemy takes [1] and 1d8 more, an ally regains [2] and 1d8 more. Their moods are spent.
 @loca HW_SHOUT_ARCANA_CARD_SPELL_SHAREDHEART_NAME Shared Heart
-@loca HW_SHOUT_ARCANA_CARD_SPELL_SHAREDHEART_DESC Bind your heart to your allies' until the end of the fight. You and every ally within [1] are linked: a feeling braided in one linked creature is braided in all of them, and a Catharsis on one heals them all.
+@loca HW_SHOUT_ARCANA_CARD_SPELL_SHAREDHEART_DESC Bind your heart to your allies' until the end of the fight. You and every ally within [1] are linked: a <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">feeling</LSTag> braided in one linked creature is braided in all of them, and a <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag> on one heals them all.
 @loca HW_SHARED_HEART_NAME Shared Heart
-@loca HW_SHARED_HEART_DESC Linked to the Heartsong's heart. A feeling braided in any linked creature is braided in all of them; a Catharsis heals them all.
+@loca HW_SHARED_HEART_DESC Linked to the Heartsong's heart. A <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">feeling</LSTag> braided in any linked creature is braided in all of them; a <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag> heals them all.
 @loca HW_RESONANT_SHARED_CATHARSIS_NAME Catharsis
-@loca HW_RESONANT_SHARED_CATHARSIS_DESC Opposing emotions, snapped through a Shared Heart. Heals, and every mood is spent.
+@loca HW_RESONANT_SHARED_CATHARSIS_DESC Opposing <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotions</LSTag>, snapped through a Shared Heart. Heals, and every <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> is spent.
 @loca HW_EMOTION_JOY_NAME Emotion: Joy
 @loca HW_EMOTION_JOY_DESC Surging with Joy. Its joy is contagious: it and its allies within [1] have <LSTag Tooltip="Advantage">Advantage</LSTag> on their next attack.
 @loca HW_MOOD_SERENE_NAME Mood: Serene
@@ -187,9 +187,9 @@
 @loca HW_RESONANT_REPLAY_NAME Replayed emotion
 @loca HW_RESONANT_EXCESS_SPENT_NAME Excess felt
 @loca HW_RESONANT_OVERLOAD_NAME Overload
-@loca HW_RESONANT_OVERLOAD_DESC Everything you made others feel, felt again. The number shows how full it is: at 100% you become Overloaded. After a fight it settles to half.
+@loca HW_RESONANT_OVERLOAD_DESC Everything you made others feel, felt again. The number shows how full it is: at 100% you become <LSTag Type="Status" Tooltip="HEARTSONG_OVERLOAD_FULL">Overloaded</LSTag>. After a fight it settles to half.
 @loca HW_RESONANT_OVERLOAD_FULL_NAME Overloaded
-@loca HW_RESONANT_OVERLOAD_FULL_DESC Your own feelings overwhelm you. You have a penalty to Intelligence, Wisdom and Charisma <LSTag Tooltip="SavingThrow">Saving Throws</LSTag> and take Psychic damage at the start of each turn, both growing at levels 4 and 8. Once per turn, a Weave Surge that takes hold of an enemy also deals it the same Psychic damage. Emotional Overload pours it out.
+@loca HW_RESONANT_OVERLOAD_FULL_DESC Your own feelings overwhelm you. You have a penalty to Intelligence, Wisdom and Charisma <LSTag Tooltip="SavingThrow">Saving Throws</LSTag> and take Psychic damage at the start of each turn, both growing at levels 4 and 8. Once per turn, a <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> that takes hold of an enemy also deals it the same Psychic damage. Lasts a number of turns equal to your level. Emotional Overload pours it out.
 @loca HW_RESONANT_OVERLOADED_MIND_1_NAME Overloaded
 @loca HW_RESONANT_OVERLOADED_MIND_4_NAME Overloaded
 @loca HW_RESONANT_OVERLOADED_MIND_8_NAME Overloaded
@@ -209,39 +209,47 @@
 @loca HW_RESONANT_GRUDGE_NAME Grudge
 @loca HW_RESONANT_GRUDGE_DESC Bears a grudge against whoever hurt it last and attacks them.
 @loca HW_CATHARSIS_NAME Catharsis
-@loca HW_CATHARSIS_DESC Opposing emotions, snapped at once. Every mood is spent.
+@loca HW_CATHARSIS_DESC Opposing <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotions</LSTag>, snapped at once. Every <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> is spent.
+@loca HW_RESONANT_TERM_EMOTION_NAME Emotion
+@loca HW_RESONANT_TERM_EMOTION_DESC What a <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> pours into a creature, one at a time: Joy, Trust, Fear, Surprise, Sadness, Disgust, Anger or Anticipation. An emotion poured into its own <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> grows into its overwhelming form: Ecstasy, Admiration, Terror, Amazement, Grief, Loathing, Rage or Vigilance. An emotion that fades on its own leaves a mood.
+@loca HW_RESONANT_TERM_MOOD_NAME Mood
+@loca HW_RESONANT_TERM_MOOD_DESC The fading echo of an <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag>, one at a time: Serene (Joy), Accepting (Trust), Apprehensive (Fear), Distracted (Surprise), Pensive (Sadness), Bored (Disgust), Annoyed (Anger) or Interested (Anticipation). A <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> that touches a creature with a mood causes a <LSTag Type="Status" Tooltip="HEARTSONG_TERM_REACTION">reaction</LSTag>, and the mood is spent.
+@loca HW_RESONANT_TERM_REACTION_NAME Reaction
+@loca HW_RESONANT_TERM_REACTION_DESC What happens when a <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> touches a creature that carries a mood: the <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> is spent, and the Surge's <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> meets the one the mood echoes. Neighbouring emotions braid into a <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">feeling</LSTag>. With Opposites, opposite emotions snap into <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag>. With Complex Feelings and Mixed Feelings, emotions further apart braid into feelings too, and with Overwhelm the same emotion grows into its overwhelming form.
+@loca HW_RESONANT_TERM_FEELING_NAME Feeling
+@loca HW_RESONANT_TERM_FEELING_DESC Two <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotions</LSTag> braided together by a <LSTag Type="Status" Tooltip="HEARTSONG_TERM_REACTION">reaction</LSTag>. A creature can carry several feelings at once. Neighbouring emotions braid Love, Submission, Awe, Disapproval, Remorse, Contempt, Aggressiveness and Optimism; Complex Feelings adds Guilt, Curiosity, Despair, Unbelief, Envy, Cynicism, Pride and Hope; Mixed Feelings adds Delight, Sentimentality, Shame, Outrage, Pessimism, Morbidness, Dominance and Anxiety.
 @loca HW_ARCANA_PASSIVE_EMOTIONALALCHEMY_NAME Emotional Alchemy
-@loca HW_ARCANA_PASSIVE_EMOTIONALALCHEMY_DESC When your Weave Surge touches a creature that already carries a mood, the threads react instead of surging, and the mood is spent. Only an emotion that fades on its own leaves a mood.<br><br>Neighbouring emotions braid into a feeling, such as <LSTag Type="Status" Tooltip="FEELING_LOVE">Love</LSTag>, that lasts 2 turns.<br><br>When your Weave Surge causes a reaction, you regain the spell slot it used. Once per turn.<br><br>Weave Surges cast for you never braid a hindering feeling into an ally.
+@loca HW_ARCANA_PASSIVE_EMOTIONALALCHEMY_DESC When your <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> touches a creature that already carries a <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag>, the threads react instead of surging, and the mood is spent. Only an <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> that fades on its own leaves a mood.<br><br>Neighbouring emotions braid into a <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">feeling</LSTag>, such as <LSTag Type="Status" Tooltip="FEELING_LOVE">Love</LSTag>, that lasts 2 turns.<br><br>When your Weave Surge causes a <LSTag Type="Status" Tooltip="HEARTSONG_TERM_REACTION">reaction</LSTag>, you regain the spell slot it used. Once per turn.<br><br>Weave Surges cast for you never braid a hindering feeling into an ally.
 @loca HW_ARCANA_PASSIVE_OPPOSITES_NAME Opposites
-@loca HW_ARCANA_PASSIVE_OPPOSITES_DESC A Weave Surge poured into the mood of its opposite emotion snaps into <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag>: an enemy takes [1] and an ally regains [2], and the mood is spent.
+@loca HW_ARCANA_PASSIVE_OPPOSITES_DESC A <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> poured into the <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> of its opposite <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> snaps into <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag>: an enemy takes [1] and an ally regains [2], and the mood is spent.
 @loca HW_ARCANA_PASSIVE_DEEPERFEELINGS_4_NAME Deeper Feelings
-@loca HW_ARCANA_PASSIVE_DEEPERFEELINGS_4_DESC Your moods and feelings grow stronger.
+@loca HW_ARCANA_PASSIVE_DEEPERFEELINGS_4_DESC Your <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">moods</LSTag> and <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">feelings</LSTag> grow stronger.
 @loca HW_ARCANA_PASSIVE_DEEPERFEELINGS_8_NAME Deeper Feelings
-@loca HW_ARCANA_PASSIVE_DEEPERFEELINGS_8_DESC Your moods and feelings grow stronger.
+@loca HW_ARCANA_PASSIVE_DEEPERFEELINGS_8_DESC Your <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">moods</LSTag> and <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">feelings</LSTag> grow stronger.
 @loca HW_ARCANA_PASSIVE_OVERLOAD_NAME Overload
-@loca HW_ARCANA_PASSIVE_OVERLOAD_DESC You feel what you make others feel. Each emotion that takes hold fills your Overload a little, and each reaction fills it more. At 100% you become Overloaded, and Emotional Overload pours it out. After a fight, your Overload settles to half.
+@loca HW_ARCANA_PASSIVE_OVERLOAD_DESC You feel what you make others feel. Each <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> that takes hold fills your Overload a little, and each <LSTag Type="Status" Tooltip="HEARTSONG_TERM_REACTION">reaction</LSTag> fills it more. At 100% you become <LSTag Type="Status" Tooltip="HEARTSONG_OVERLOAD_FULL">Overloaded</LSTag>, and Emotional Overload pours it out. After a fight, your Overload settles to half.
 @loca HW_ARCANA_PASSIVE_WEAVESURGE_2_NAME Weave Surge: Anticipation
-@loca HW_ARCANA_PASSIVE_WEAVESURGE_2_DESC Your Weave Surge can now pour Anticipation. It braids with Joy and Anger, and snaps against Surprise.
+@loca HW_ARCANA_PASSIVE_WEAVESURGE_2_DESC Your <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> can now pour Anticipation. It braids with Joy and Anger, and snaps against Surprise.
 @loca HW_ARCANA_PASSIVE_WEAVESURGE_3_NAME Weave Surge: Surprise and Sadness
-@loca HW_ARCANA_PASSIVE_WEAVESURGE_3_DESC Your Weave Surge can now pour Surprise and Sadness. Opposite emotions now snap into Catharsis.
+@loca HW_ARCANA_PASSIVE_WEAVESURGE_3_DESC Your <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> can now pour Surprise and Sadness. Opposite <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotions</LSTag> now snap into <LSTag Type="Status" Tooltip="CATHARSIS">Catharsis</LSTag>.
 @loca HW_ARCANA_PASSIVE_WEAVESURGE_5_NAME Weave Surge: Disgust and Anger
-@loca HW_ARCANA_PASSIVE_WEAVESURGE_5_DESC Your Weave Surge can now pour Disgust and Anger: the whole wheel of emotions is yours.
+@loca HW_ARCANA_PASSIVE_WEAVESURGE_5_DESC Your <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> can now pour Disgust and Anger: the whole wheel of <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotions</LSTag> is yours.
 @loca HW_ARCANA_PASSIVE_EMOTIONALOVERLOAD_5_NAME Emotional Overload II
 @loca HW_ARCANA_PASSIVE_EMOTIONALOVERLOAD_5_DESC Emotional Overload now reaches 2 creatures.
 @loca HW_ARCANA_PASSIVE_EMOTIONALOVERLOAD_9_NAME Emotional Overload III
 @loca HW_ARCANA_PASSIVE_EMOTIONALOVERLOAD_9_DESC Emotional Overload now reaches every enemy within [1] of a point.
 @loca HW_ARCANA_PASSIVE_EMPATHICSIGHT_NAME Empathic Sight
-@loca HW_ARCANA_PASSIVE_EMPATHICSIGHT_DESC You read the threads of feeling in others. You have <LSTag Tooltip="Advantage">Advantage</LSTag> on Insight checks.
+@loca HW_ARCANA_PASSIVE_EMPATHICSIGHT_DESC You read the threads of <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">feeling</LSTag> in others. You have <LSTag Tooltip="Advantage">Advantage</LSTag> on Insight checks.
 @loca HW_ARCANA_PASSIVE_COMPLEXFEELINGS_NAME Complex Feelings
-@loca HW_ARCANA_PASSIVE_COMPLEXFEELINGS_DESC Emotions two steps apart on the wheel now braid into complex feelings, such as <LSTag Type="Status" Tooltip="FEELING_HOPE">Hope</LSTag> or <LSTag Type="Status" Tooltip="FEELING_DESPAIR">Despair</LSTag>.
+@loca HW_ARCANA_PASSIVE_COMPLEXFEELINGS_DESC <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">Emotions</LSTag> two steps apart on the wheel now braid into complex <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">feelings</LSTag>, such as <LSTag Type="Status" Tooltip="FEELING_HOPE">Hope</LSTag> or <LSTag Type="Status" Tooltip="FEELING_DESPAIR">Despair</LSTag>.
 @loca HW_ARCANA_PASSIVE_OVERWHELM_NAME Overwhelm
-@loca HW_ARCANA_PASSIVE_OVERWHELM_DESC A Weave Surge on a creature whose mood echoes the same emotion pulls the thread tight into its overwhelming form, such as <LSTag Type="Status" Tooltip="EMOTION_ECSTASY">Ecstasy</LSTag> or <LSTag Type="Status" Tooltip="EMOTION_TERROR">Terror</LSTag>.
+@loca HW_ARCANA_PASSIVE_OVERWHELM_DESC A <LSTag Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge">Weave Surge</LSTag> on a creature whose <LSTag Type="Status" Tooltip="HEARTSONG_TERM_MOOD">mood</LSTag> echoes the same <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">emotion</LSTag> pulls the thread tight into its overwhelming form, such as <LSTag Type="Status" Tooltip="EMOTION_ECSTASY">Ecstasy</LSTag> or <LSTag Type="Status" Tooltip="EMOTION_TERROR">Terror</LSTag>.
 @loca HW_ARCANA_PASSIVE_MIXEDFEELINGS_NAME Mixed Feelings
-@loca HW_ARCANA_PASSIVE_MIXEDFEELINGS_DESC Emotions three steps apart on the wheel now braid into mixed feelings, such as <LSTag Type="Status" Tooltip="FEELING_DELIGHT">Delight</LSTag> or <LSTag Type="Status" Tooltip="FEELING_SHAME">Shame</LSTag>.
+@loca HW_ARCANA_PASSIVE_MIXEDFEELINGS_DESC <LSTag Type="Status" Tooltip="HEARTSONG_TERM_EMOTION">Emotions</LSTag> three steps apart on the wheel now braid into mixed <LSTag Type="Status" Tooltip="HEARTSONG_TERM_FEELING">feelings</LSTag>, such as <LSTag Type="Status" Tooltip="FEELING_DELIGHT">Delight</LSTag> or <LSTag Type="Status" Tooltip="FEELING_SHAME">Shame</LSTag>.
 @loca HW_ARCANA_PASSIVE_FEELINGREMORSE_NAME Remorse
 @loca HW_ARCANA_PASSIVE_FEELINGMORBIDNESS_NAME Morbidness
 @loca HW_INTERRUPT_ARCANA_TRUSTSHOULDER_NAME Shoulder to Shoulder
-@loca HW_INTERRUPT_ARCANA_TRUSTSHOULDER_DESC When a nearby ally is hit by an attack, share the blow: the ally is Resistant to it, and you take the same damage.
+@loca HW_INTERRUPT_ARCANA_TRUSTSHOULDER_DESC When a nearby ally is hit by an attack, share the blow: the ally is <LSTag Tooltip="Resistant">Resistant</LSTag> to it, and you take the same damage.
 @loca HW_INTERRUPT_ARCANA_ANTICIPATIONGUARD_NAME On Guard
 @loca HW_INTERRUPT_ARCANA_ANTICIPATIONGUARD_DESC When an enemy enters your reach, attack it first.
 
@@ -611,7 +619,7 @@ data "CycleConditions" "Enemy() and not Dead()"
 data "UseCosts" "BonusActionPoint:1;SpellSlotsGroup:1:1:1"
 data "VerbalIntent" "Control"
 data "SpellStyleGroup" "Class"
-data "SpellFlags" "HasSomaticComponent;IsHarmful"
+data "SpellFlags" "IsSpell;HasSomaticComponent;IsHarmful"
 data "HitAnimationType" "MagicalNonDamage"
 
 new entry "Target_Arcana_Drawn_Spell_Heartstring"
@@ -643,7 +651,7 @@ data "TargetEffect" "4b5dc428-d623-4203-a7f0-a86c47bf9aa8"
 data "PreviewCursor" "Cast"
 data "CastTextEvent" "Cast"
 data "CycleConditions" "Enemy() and not Dead()"
-data "UseCosts" "ActionPoint:1"
+data "UseCosts" "BonusActionPoint:1"
 data "VerbalIntent" "Damage"
 data "SpellStyleGroup" "Class"
 data "SpellFlags" "IsSpell;HasVerbalComponent;HasSomaticComponent;IsHarmful"
@@ -806,7 +814,7 @@ data "StackId" "EMOTION"
 data "TickType" "EndTurn"
 data "AuraRadius" "3"
 data "AuraStatuses" "IF(Ally() or Self()):ApplyStatus(HEARTSONG_JOY_CONTAGION,100,1)"
-data "OnApplyFunctors" "IF(HasStatus('HEARTSONG_SURGE_FREE', context.Source)):ApplyStatus(MOOD_SERENE,100,5)"
+data "OnApplyFunctors" "ApplyStatus(HEARTSONG_JOY_CONTAGION,100,1);IF(HasStatus('HEARTSONG_SURGE_FREE', context.Source)):ApplyStatus(MOOD_SERENE,100,5)"
 data "OnRemoveFunctors" "IF(RemoveCause(StatusRemoveCause.TimeOut) and not HasStatus('HEARTSONG_REPLAY')):ApplyStatus(MOOD_SERENE,100,5);RemoveStatus(HEARTSONG_REPLAY)"
 
 new entry "MOOD_SERENE"
@@ -1573,6 +1581,38 @@ data "StackId" "CATHARSIS"
 data "TickType" "EndTurn"
 data "OnApplyFunctors" "RemoveStatus(MOOD_SERENE);RemoveStatus(MOOD_ACCEPTING);RemoveStatus(MOOD_APPREHENSIVE);RemoveStatus(MOOD_DISTRACTED);RemoveStatus(MOOD_PENSIVE);RemoveStatus(MOOD_BORED);RemoveStatus(MOOD_ANNOYED);RemoveStatus(MOOD_INTERESTED)"
 
+new entry "HEARTSONG_TERM_EMOTION"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{HW_RESONANT_TERM_EMOTION_NAME}}"
+data "Description" "{{HW_RESONANT_TERM_EMOTION_DESC}}"
+data "Icon" "Spell_Enchantment_CalmEmotions"
+data "StackId" "HEARTSONG_TERM_EMOTION"
+
+new entry "HEARTSONG_TERM_MOOD"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{HW_RESONANT_TERM_MOOD_NAME}}"
+data "Description" "{{HW_RESONANT_TERM_MOOD_DESC}}"
+data "Icon" "Spell_Enchantment_CalmEmotions"
+data "StackId" "HEARTSONG_TERM_MOOD"
+
+new entry "HEARTSONG_TERM_REACTION"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{HW_RESONANT_TERM_REACTION_NAME}}"
+data "Description" "{{HW_RESONANT_TERM_REACTION_DESC}}"
+data "Icon" "Spell_Enchantment_CalmEmotions"
+data "StackId" "HEARTSONG_TERM_REACTION"
+
+new entry "HEARTSONG_TERM_FEELING"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "{{HW_RESONANT_TERM_FEELING_NAME}}"
+data "Description" "{{HW_RESONANT_TERM_FEELING_DESC}}"
+data "Icon" "Spell_Enchantment_CalmEmotions"
+data "StackId" "HEARTSONG_TERM_FEELING"
+
 new entry "COMPASSION_READY"
 type "StatusData"
 data "StatusType" "BOOST"
@@ -1886,7 +1926,7 @@ new entry "Arcana_Passive_EmotionalOverload_9"
 type "PassiveData"
 data "DisplayName" "{{HW_ARCANA_PASSIVE_EMOTIONALOVERLOAD_9_NAME}}"
 data "Description" "{{HW_ARCANA_PASSIVE_EMOTIONALOVERLOAD_9_DESC}}"
-data "DescriptionParams" "Distance(9)"
+data "DescriptionParams" "Distance(3)"
 data "Icon" "Spell_IntellectDevourer_SynapticDischarge"
 data "Properties" "Highlighted"
 

@@ -2,11 +2,11 @@
 # Spec: 50_ENGINEERING/55_Implementation_Specs/SPEC_ARC-0007.md
 
 @loca AW_ASPECT_PROGRESS_TEMPERANCE_I_NAME Awakening Progress
-@loca AW_ASPECT_PROGRESS_TEMPERANCE_I_DESC Reactions left to cause to awaken <LSTag Type="Status" Tooltip="RESONANCE">Resonance</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TwoCups">The Two Cups</LSTag>.
+@loca AW_ASPECT_PROGRESS_TEMPERANCE_I_DESC <LSTag Type="Status" Tooltip="HEARTSONG_TERM_REACTION">Reactions</LSTag> left to cause to awaken <LSTag Type="Status" Tooltip="RESONANCE">Resonance</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TwoCups">The Two Cups</LSTag>.
 @loca AW_ASPECT_PROGRESS_TEMPERANCE_II_NAME Awakening Progress
-@loca AW_ASPECT_PROGRESS_TEMPERANCE_II_DESC Reactions left to cause to awaken <LSTag Type="Status" Tooltip="HARMONY">Harmony</LSTag>.
+@loca AW_ASPECT_PROGRESS_TEMPERANCE_II_DESC <LSTag Type="Status" Tooltip="HEARTSONG_TERM_REACTION">Reactions</LSTag> left to cause to awaken <LSTag Type="Status" Tooltip="HARMONY">Harmony</LSTag>.
 @loca AW_ASPECT_PROGRESS_TEMPERANCE_III_NAME Awakening Progress
-@loca AW_ASPECT_PROGRESS_TEMPERANCE_III_DESC Reactions left to cause to awaken <LSTag Type="Status" Tooltip="THE_GOLDEN_EWER">The Golden Ewer</LSTag>.
+@loca AW_ASPECT_PROGRESS_TEMPERANCE_III_DESC <LSTag Type="Status" Tooltip="HEARTSONG_TERM_REACTION">Reactions</LSTag> left to cause to awaken <LSTag Type="Status" Tooltip="THE_GOLDEN_EWER">The Golden Ewer</LSTag>.
 @file Status_BOOST
 @section ARCANA STATUS
 

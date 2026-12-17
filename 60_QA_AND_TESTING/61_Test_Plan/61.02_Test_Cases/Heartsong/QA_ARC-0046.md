@@ -56,7 +56,7 @@ edition with the deck on.
 - **Steps:** Cast Surges until the Overload meter reaches 100%. Open Emotional Overload.
 - **Expected:** Castable as a Bonus Action while Overloaded, with no spell slot spent. Only one version of it shows.
 - **Fails if:** It asks for a slot, cannot be cast while Overloaded, or several level versions show.
-- **Result:** —
+- **Result:** FAIL — Owner, 2026-12-17 (reported in chat): Overloaded, but Emotional Overload could not be clicked on the wolf. Cause: at level 1 Overloaded ended at the start of the next turn (R29); fix R86 (level + 1 turns), waiting for the apply; replay with L1.13.
 
 ### L1.4 · Overloaded is a trade, not a silence
 
@@ -131,6 +131,38 @@ edition with the deck on.
 - **Fails if:** It costs Threads.
 - **Plan B:** Exclude it from the ARCANA_WEAVING check.
 - **Edition:** PC
+- **Result:** —
+
+### L1.13 · Overloaded leaves you a turn to pour it out
+
+- **Rule:** R86
+- **Steps:** At level 1, fill the meter to 100% during your turn and end the turn. On your next turn, look at the Overloaded status and cast Emotional Overload on an enemy.
+- **Expected:** Overloaded is still on at the start of your next turn and its tooltip says it lasts a number of turns equal to your level. Emotional Overload can be clicked on the enemy and cast.
+- **Fails if:** Overloaded is gone at the start of your next turn, the tooltip says nothing about how long it lasts, or the spell cannot target the enemy.
+- **Result:** —
+
+### L1.14 · Joy's creature gets the Advantage too
+
+- **Rule:** R28, R87
+- **Steps:** Pour Joy into an ally standing near another ally. Attack with the Joyful ally, then with the other ally.
+- **Expected:** Both attacks have Advantage: the Joyful ally's and the nearby ally's.
+- **Fails if:** The Joyful ally attacks without Advantage, or the nearby ally does.
+- **Result:** —
+
+### L1.15 · The Heartsong's terms open their tooltips
+
+- **Rule:** R89
+- **Steps:** Hover over the tags in the descriptions of Emotional Alchemy, Weave Surge, Emotional Overload and Overloaded. Open the Emotion, Mood, Reaction and Feeling tooltips.
+- **Expected:** Weave Surge, mood, emotion, feeling, reaction, Overloaded, Mental Fatigue and Catharsis are tagged the first time each appears in a text, and each opens its tooltip. The four term tooltips say what the term is and list the emotions, moods or feelings. Names are not tagged, and "its reaction" (BG3's reaction) stays plain.
+- **Fails if:** A term is untagged where it first appears, a tag opens nothing, a term tooltip lists the wrong members, or a name or BG3's reaction is tagged.
+- **Result:** —
+
+### L1.16 · The Toolkit edits are kept
+
+- **Rule:** R88
+- **Steps:** Look at Heartstring's cost and Emotional Overload's tooltip.
+- **Expected:** Heartstring costs a bonus action. Emotional Overload still costs a bonus action and no slot (L1.3).
+- **Fails if:** Heartstring costs an action.
 - **Result:** —
 
 ## Level 2 — Temper, Anticipation
@@ -305,6 +337,14 @@ edition with the deck on.
 - **Kind:** observe
 - **Result:** —
 
+### L5.7 · Weave Surge targets by slot
+
+- **Rule:** R88
+- **Steps:** At level 5 (slot 3), cast a Weave Surge and count how many creatures it can target.
+- **Expected:** 2 creatures (2 / 2 / 3 / 3 / 4 with slots 2–6).
+- **Fails if:** 3 creatures (the old one more per slot level).
+- **Result:** —
+
 ## Level 6 — Complex Feelings
 
 **Setup:** The Heartsong at level 6, a normal fight.
@@ -388,10 +428,10 @@ edition with the deck on.
 
 ### L9.2 · Emotional Overload, rank III (the area)
 
-- **Rule:** R51, R67, R82
-- **Steps:** Release Emotional Overload on a point in a group of enemies.
-- **Expected:** Every enemy within 9 m of the point rolls the save and takes its effect.
-- **Fails if:** Only one or two targets.
+- **Rule:** R51, R67, R82, R88
+- **Steps:** Release Emotional Overload on a point in a group of enemies. Read *Emotional Overload III* in the passives.
+- **Expected:** Every enemy within 3 m of the point (the slot 5 version) rolls the save and takes its effect. *Emotional Overload III* says 3 m.
+- **Fails if:** Only one or two targets, or the area or the text is 9 m.
 - **Result:** —
 
 ## Level 10 — Emotional Contagion, Ready: Compassion
@@ -496,3 +536,4 @@ edition with the deck on.
 - 2026-12-15 — stage 0 (generator outputs in `55/_wip`): no test changes.
 - 2026-12-15 — stage 1 applied (Stats, level maps): no test changes.
 - 2026-12-15 — R85 (Awe does not stack): no test reads feeling stacking; no change.
+- 2026-12-17 — the Owner's playtest (reported in chat): L1.3 FAIL (Emotional Overload not clickable — R86); Joy gave no Advantage to the Joyful ally (R87, no test covered it); tags and a status for the terms asked (R89); the Owner's Toolkit edits kept (R88). New tests L1.13–L1.16 and L5.7; L9.2 expects 3 m (R88). 49 → 54 tests.

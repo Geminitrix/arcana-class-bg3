@@ -2,7 +2,7 @@
 id: 21.03/Heartsong
 owner: Lead Class Designer
 source: 21.04_Subclasses/Heartsong/DESIGN.md §10 (R59, R67, R83)
-reviewed: 2026-10-16 ARC-0014 — rewritten with the spread map (R59) and the 1/5/9 growth (R67); 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-15 ARC-0046 — level map v2 (R83): growth at 4 and 8, Emotional Contagion at 10, UI passives, Tier III *The Golden Ewer*; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-15 ARC-0046 — R85 (Awe does not stack), nothing here to change
+reviewed: 2026-10-16 ARC-0014 — rewritten with the spread map (R59) and the 1/5/9 growth (R67); 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-09 ARC-0038 — subclass names checked, no change; 2026-12-15 ARC-0046 — level map v2 (R83): growth at 4 and 8, Emotional Contagion at 10, UI passives, Tier III *The Golden Ewer*; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-15 ARC-0046 — R85 (Awe does not stack), nothing here to change; 2026-12-17 ARC-0046 — R88 Surge targets; R86, R87, R89 do not change the table
 ---
 
 # 21.03 · Progression — The Heartsong (levels 1–12)
@@ -31,7 +31,7 @@ in-game name; ids in `23.02_Spell_Sheets/Heartsong/` and `DESIGN.md` §13.3.
 | **12** | Tier III *The Golden Ewer* | — | The dam breaks: the meter fills, the dance lasts longer |
 | 13–20 | Reserved (expansion module, `21.07`) | | |
 
-Emotions are level-1 cards and gain one extra target per slot level above 1 (generated upcast variants). Emotional
+Emotions are level-1 cards whose generated upcast variants reach 2 / 2 / 3 / 3 / 4 targets with slots 2–6 (R88). Emotional
 Overload is one button whose slot variants set its rank (1–2, 3–4, 5–6; R82). Growth steps (the dice states,
 *Overloaded*, Catharsis) at levels 4 and 8; Heartstring's base damage keeps the vanilla cantrip map. A card's level is
 its power and its Thread cost, not the level it is learnt at (R73). Awakening goals: 3 / 5 / 8 reactions (R79).

@@ -137,7 +137,10 @@ our %EMO = (
         peak    => { boosts => undef, params => 'Distance(' . master('STA_Heartsong_Peaks', 'joy_aura_radius')->{value} . ')',
                      text => 'Its joy is contagious: it and its allies within [1] have Advantage on their next attack.',
                      extra => { AuraRadius => master('STA_Heartsong_Peaks', 'joy_aura_radius')->{value},
-                                AuraStatuses => 'IF(Ally() or Self()):ApplyStatus(HEARTSONG_JOY_CONTAGION,100,1)' } },
+                                AuraStatuses => 'IF(Ally() or Self()):ApplyStatus(HEARTSONG_JOY_CONTAGION,100,1)' },
+                     # R87 (stage 5): an aura never reaches its own bearer, Self() or not (playtest 2026-12-17), so the
+                     # Joyful creature gets the contagion when Joy lands
+                     bearer_arc0046 => 'ApplyStatus(HEARTSONG_JOY_CONTAGION,100,1)' },
         mood    => { name => 'Serene', fx => 'with Advantage on Wisdom Saving Throws', boosts => 'Advantage(SavingThrow,Wisdom)',
                      text => 'Has Advantage on Wisdom Saving Throws.' },
         intense => { name => 'Ecstasy', boosts => 'ActionResource(ActionPoint,1,0)',
@@ -417,10 +420,29 @@ our @TAGS = (
     [qr/\bInvisible\b/,         'Type="Status" Tooltip="INVISIBLE"'],
     [qr/\bStunned\b/,           'Type="Status" Tooltip="STUNNED"'],
 );
+# R89 (stage 5): the Heartsong's own terms -- the glossary statuses (tooltip holders), the Weave Surge container,
+# Overloaded, vanilla Mental Fatigue, Catharsis. Display names and labels ("Mood: Serene", "Complex Feelings") stay plain,
+# and so does "reaction" in BG3's sense (take / its / your / their / additional / or reactions).
+our @TAGS_ARC0046 = (
+    [qr/\bWeave Surges?\b(?!:)/,     'Type="Spell" Tooltip="Target_Arcana_Drawn_Gen_WeaveSurge"'],
+    [qr/\bOverloaded\b/,             'Type="Status" Tooltip="HEARTSONG_OVERLOAD_FULL"'],
+    [qr/\bMental Fatigue\b/,         'Type="Status" Tooltip="MAG_PSYCHIC_MENTAL_FATIGUE"'],
+    [qr/\bCatharsis\b/,              'Type="Status" Tooltip="CATHARSIS"'],
+    [qr/\b[Ee]motions?\b(?!:)/,      'Type="Status" Tooltip="HEARTSONG_TERM_EMOTION"'],
+    [qr/\b[Mm]oods?\b(?!:)/,         'Type="Status" Tooltip="HEARTSONG_TERM_MOOD"'],
+    [qr/(?<!Complex )(?<!Mixed )(?<!Deeper )(?<!own )\b[Ff]eelings?\b(?!:)/, 'Type="Status" Tooltip="HEARTSONG_TERM_FEELING"'],
+    [qr/(?<!take )(?<!its )(?<!your )(?<!their )(?<!additional )(?<!or )\b[Rr]eactions?\b/, 'Type="Status" Tooltip="HEARTSONG_TERM_REACTION"'],
+);
+# From stage 5 the text may already hold tags (st_tag, an earlier pass): they are parked first, and a term whose tooltip is
+# already there is skipped, so a second pass never tags a second mention. `skip` names a tooltip never to add (a glossary
+# status does not link to itself).
 sub tag_terms {
-    my $t = shift; my @hold;
-    for my $tg (@TAGS) {
+    my ($t, %o) = @_; my @hold;
+    $t =~ s/<LSTag\b[^>]*>.*?<\/LSTag>/push @hold, $&; "\x01" . $#hold . "\x01"/ge if at(5);
+    for my $tg (@TAGS, (at(5) ? @TAGS_ARC0046 : ())) {
         my ($re, $attr) = @$tg;
+        if (at(5)) { my ($tip) = $attr =~ /(Tooltip="[^"]+")/;
+            next if grep({ index($_, $tip) >= 0 } @hold) || ($o{skip} && $tip eq qq{Tooltip="$o{skip}"}) }
         # tags already inserted are parked as \x01N\x01, so nothing is ever tagged twice or nested
         $t =~ s/$re/push @hold, "<LSTag $attr>$&<\/LSTag>"; "\x01" . $#hold . "\x01"/e;
     }
@@ -445,7 +467,13 @@ sub entry {
 }
 
 my @LOCA;   # [key, text]
-sub loca { my ($k, $t) = @_; push @LOCA, [$k, $t]; "{{$k}}" }
+our @TERM_IDS = qw(EMOTION MOOD REACTION FEELING);   # R89: the glossary statuses HEARTSONG_TERM_*
+sub loca { my ($k, $t) = @_;
+    if (at(5) && $k !~ /_NAME$/) {   # R89: every Heartsong description tags the first mention of each term
+        my ($self) = grep { key($_, 'DESC') eq $k } map { "HEARTSONG_TERM_$_" } @TERM_IDS;
+        $t = tag_terms($t, ($self ? (skip => $self) : ()));
+    }
+    push @LOCA, [$k, $t]; "{{$k}}" }
 
 # Returns [file, text]. $kind A/I sets combat flags and groups (unless inherited through `using`);
 # $o = { type, using, boosts, extra, params, onapply, onremove, stack, tick }
@@ -491,7 +519,8 @@ sub build_statuses {
             tag_terms("Surging with $e. $E->{peak}{text}"),
             $E->{icon}, $side, { %{ $E->{peak} }, stack => 'EMOTION', onremove => $fade,
                 # R42: the free Surge (Tier II) leaves the mood at once -- on every target, while the spell resolves
-                onapply => join(';', grep { defined } $E->{peak}{onapply}, "IF(HasStatus('HEARTSONG_SURGE_FREE', context.Source)):ApplyStatus($m,100,$long)") });
+                onapply => join(';', grep { defined } (at(5) ? $E->{peak}{bearer_arc0046} : undef), $E->{peak}{onapply},
+                    "IF(HasStatus('HEARTSONG_SURGE_FREE', context.Source)):ApplyStatus($m,100,$long)") });
         push @out, status_entry(mood_id($e), "Mood: $E->{mood}{name}",
             tag_terms("The fading echo of $e. $E->{mood}{text}") . (at(4) ? ' ' . mood_reactions($e) : ''),   # one line: a status text has no <br>
             $E->{icon}, 'mood', { %{ $E->{mood} }, stack => 'MOOD' });
@@ -548,7 +577,8 @@ sub build_statuses {
         my @pen  = bands(master('FEAT_Heartsong_Overload', nx('overloaded_save_penalty'))->{by_level});
         push @out, ['Status_BOOST', entry('HEARTSONG_OVERLOAD_FULL', 'StatusData', StatusType => 'BOOST',
             DisplayName => loca(key('HEARTSONG_OVERLOAD_FULL', 'NAME'), 'Overloaded'),
-            Description => loca(key('HEARTSONG_OVERLOAD_FULL', 'DESC'), tag_terms('Your own feelings overwhelm you. You have a penalty to Intelligence, Wisdom and Charisma Saving Throws and take Psychic damage at the start of each turn, both growing at levels ' . (at(5) ? '4 and 8' : '5 and 9') . '. Once per turn, a Weave Surge that takes hold of an enemy also deals it the same Psychic damage. Emotional Overload pours it out.')),
+            Description => loca(key('HEARTSONG_OVERLOAD_FULL', 'DESC'), tag_terms('Your own feelings overwhelm you. You have a penalty to Intelligence, Wisdom and Charisma Saving Throws and take Psychic damage at the start of each turn, both growing at levels ' . (at(5) ? '4 and 8' : '5 and 9') . '. Once per turn, a Weave Surge that takes hold of an enemy also deals it the same Psychic damage. '
+                . (at(5) ? 'Lasts a number of turns equal to your level. ' : '') . 'Emotional Overload pours it out.')),   # R86: the duration in the tooltip
             Icon => 'GenericIcon_Intent_Debuff', StackId => 'HEARTSONG_OVERLOAD_FULL', TickType => 'StartTurn',   # vanilla Mental Fatigue's icon until ICO_Heartsong_Overloaded
             TickFunctors => join(';', map { band_if($_->[0], $_->[1]) . "DealDamage($_->[2],Psychic,Magical)" } @tick),
             OnApplyFunctors => join(';', map { band_if($_->[0], $_->[1]) . "ApplyStatus(HEARTSONG_OVERLOADED_MIND_$_->[0],100,-1)" } @pen),
@@ -607,7 +637,31 @@ sub build_statuses {
         my %g = map { $_ => 1 } @GROWING;
         for my $e (@out) { my ($n) = $e->[1] =~ /^new entry "([^"]+)"/; $e->[1] = grow($e->[1]) if $n && $g{$n} }
     }
+    push @out, glossary_statuses() if at(5);
     @out;
+}
+
+# R89: the glossary -- one status per term, a tooltip holder like the named tier statuses (R80): nothing applies it, the
+# texts' tags open it. Its lists come from the wheel tables, so they never drift. A status text has no <br>: one paragraph.
+sub list_and { my @l = @_; @l > 1 ? join(', ', @l[0 .. $#l - 1]) . " and $l[-1]" : $l[0] }
+sub list_or  { my @l = @_; @l > 1 ? join(', ', @l[0 .. $#l - 1]) . " or $l[-1]" : $l[0] }
+sub feelings_at { my $d = shift;   # the feelings of emotions $d apart, walking the wheel: Love, Submission ... Optimism
+    map { feeling_of($WHEEL[$_], $WHEEL[($_ + $d) % @WHEEL])->{name} } 0 .. $#WHEEL }
+sub glossary_statuses {
+    my %text = (
+        EMOTION  => ['Emotion', 'What a Weave Surge pours into a creature, one at a time: ' . list_or(@WHEEL) . '. An emotion poured into its own mood grows into its overwhelming form: '
+                     . list_or(map { $EMO{$_}{intense}{name} } @WHEEL) . '. An emotion that fades on its own leaves a mood.'],
+        MOOD     => ['Mood', 'The fading echo of an emotion, one at a time: ' . list_or(map { "$EMO{$_}{mood}{name} ($_)" } @WHEEL)
+                     . '. A Weave Surge that touches a creature with a mood causes a reaction, and the mood is spent.'],
+        REACTION => ['Reaction', "What happens when a Weave Surge touches a creature that carries a mood: the mood is spent, and the Surge's emotion meets the one the mood echoes. "
+                     . 'Neighbouring emotions braid into a feeling. With Opposites, opposite emotions snap into Catharsis. With Complex Feelings and Mixed Feelings, emotions further apart braid into feelings too, and with Overwhelm the same emotion grows into its overwhelming form.'],
+        FEELING  => ['Feeling', 'Two emotions braided together by a reaction. A creature can carry several feelings at once. Neighbouring emotions braid '
+                     . list_and(feelings_at(1)) . '; Complex Feelings adds ' . list_and(feelings_at(2)) . '; Mixed Feelings adds ' . list_and(feelings_at(3)) . '.'],
+    );
+    map { my $id = "HEARTSONG_TERM_$_";
+        ['Status_BOOST', entry($id, 'StatusData', StatusType => 'BOOST',
+            DisplayName => loca(key($id, 'NAME'), $text{$_}[0]), Description => loca(key($id, 'DESC'), $text{$_}[1]),
+            Icon => 'Spell_Enchantment_CalmEmotions', StackId => $id)] } @TERM_IDS;
 }
 
 sub hidden_status {
@@ -674,7 +728,7 @@ sub ui_passives {
         ['Arcana_Passive_WeaveSurge_5', 'Weave Surge: Disgust and Anger', 'Your Weave Surge can now pour Disgust and Anger: the whole wheel of emotions is yours.', $EMO{Disgust}{icon}],
         ['Arcana_Passive_EmotionalOverload_5', 'Emotional Overload II', 'Emotional Overload now reaches 2 creatures.', $eo],
         ['Arcana_Passive_EmotionalOverload_9', 'Emotional Overload III', 'Emotional Overload now reaches every enemy within [1] of a point.', $eo,
-            DescriptionParams => 'Distance(' . master('SPL_Heartsong_EmotionalOverload', 'rank3_radius_next')->{value} . ')']);
+            DescriptionParams => 'Distance(' . master('SPL_Heartsong_EmotionalOverload', 'rank3_radius_slot5_arc0046')->{value} . ')']);   # R88: level 9 gets the slot 5 variant
     join '', map { passive(@$_) } @ui;
 }
 
@@ -887,6 +941,8 @@ sub build_engine_patch {
 }
 
 # +1 target per variant level, only for variants that already exist (gen_upcast_variants makes them).
+# R88 (stage 5): the Owner's Toolkit numbers instead, slot level => targets (2026-12-17)
+our %SURGE_TARGETS_ARC0046 = (2 => 2, 3 => 2, 4 => 3, 5 => 3, 6 => 4);
 sub build_upcast_patch {
     my $have = shift // existing_entries();
     my $p = "# GENERATED by tools/stats/gen_emotion_alchemy.pl -- do not edit by hand.\n"
@@ -895,13 +951,18 @@ sub build_upcast_patch {
     for my $e (@WHEEL) { for my $L (2 .. 6) {
         my $v = spell_id($e) . "_$L";
         next unless ($have->{$v} // '') eq 'Spell_Target';
-        $p .= "\@set $v AmountOfTargets $L\n"; $n++ } }
+        $p .= "\@set $v AmountOfTargets " . (at(5) ? $SURGE_TARGETS_ARC0046{$L} : $L) . "\n"; $n++ } }
     if (at(2)) {   # ARC-0017 R67: Emotional Overload ranks by slot variant -- 1 target (1-2), 2 (3-4), the area from 5 (probe B5)
         my $r3 = master('SPL_Heartsong_EmotionalOverload', 'rank3_radius_next')->{value};
         for my $L (2 .. 6) {
             my $v = "${OVERLOAD_SPELL}_$L";
             next unless ($have->{$v} // '') eq 'Spell_Target';
-            $p .= $L <= 4 ? "\@set $v AmountOfTargets " . ($L <= 2 ? 1 : 2) . "\n" : "\@set $v AreaRadius $r3\n"; $n++ }
+            if ($L <= 4) { $p .= "\@set $v AmountOfTargets " . ($L <= 2 ? 1 : 2) . "\n" }
+            elsif (at(5)) {   # R88: the Owner's radius per variant, and no inherited single target on an area
+                $p .= "\@set $v AreaRadius " . master('SPL_Heartsong_EmotionalOverload', "rank3_radius_slot${L}_arc0046")->{value} . "\n"
+                    . "\@set $v AmountOfTargets \"\"\n" }
+            else { $p .= "\@set $v AreaRadius $r3\n" }
+            $n++ }
     }
     ($p, $n);
 }
@@ -966,7 +1027,7 @@ sub build_overload_spell2 {
         @CAST, PreviewCursor => 'Cast', CastTextEvent => 'Cast',
         CycleConditions => 'Enemy() and not Dead()', UseCosts => 'BonusActionPoint:1;SpellSlotsGroup:1:1:1',
         VerbalIntent => 'Control', SpellStyleGroup => 'Class',
-        SpellFlags => 'HasSomaticComponent;IsHarmful', HitAnimationType => 'MagicalNonDamage');   # not a spell: no IsSpell
+        SpellFlags => (at(5) ? 'IsSpell;' : '') . 'HasSomaticComponent;IsHarmful', HitAnimationType => 'MagicalNonDamage');   # R88: a spell from stage 5 (the Owner's Toolkit edit); not one before
 }
 
 # The Overload counter (R12): +1 per peak that lands, +2 per reaction, size by level (25: FEAT_Heartsong_Overload).
@@ -1035,9 +1096,14 @@ sub overload_goal {
         'THEN', 'NOT DB_ARCANA_Heartsong_Overload(_Heartsong, _Old);', 'PROC_ARCANA_Heartsong_Overload_Set(_Heartsong, _New, _Max, _Lvl);', '',
         'PROC', 'PROC_ARCANA_Heartsong_Overload_Set((CHARACTER)_Heartsong, (INTEGER)_New, (INTEGER)_Max, (INTEGER)_Lvl)', 'AND', '_New < _Max',
         'THEN', 'DB_ARCANA_Heartsong_Overload(_Heartsong, _New);', 'PROC_ARCANA_Heartsong_Overload_Show(_Heartsong, _New, _Max);', '',
-        '// R29: full -> Overloaded for turns equal to the character level (ApplyStatus duration is in seconds, 6 per turn)',
-        'PROC', 'PROC_ARCANA_Heartsong_Overload_Set((CHARACTER)_Heartsong, (INTEGER)_New, (INTEGER)_Max, (INTEGER)_Lvl)', 'AND', '_New >= _Max',
-        'AND', 'IntegerProduct(_Lvl, 6, _Secs)', 'AND', 'IntegerToReal(_Secs, _Dur)',
+        (at(5)   # R86: it starts in the character's own turn and loses a turn at their next turn start, so level + 1
+            ? ("// R86: full -> Overloaded for the character level + 1 turns: it starts in the character's own turn, so they keep one turn of their own per level",
+               '// (ApplyStatus duration is in seconds, 6 per turn)',
+               'PROC', 'PROC_ARCANA_Heartsong_Overload_Set((CHARACTER)_Heartsong, (INTEGER)_New, (INTEGER)_Max, (INTEGER)_Lvl)', 'AND', '_New >= _Max',
+               'AND', 'IntegerSum(_Lvl, 1, _Turns)', 'AND', 'IntegerProduct(_Turns, 6, _Secs)', 'AND', 'IntegerToReal(_Secs, _Dur)')
+            : ('// R29: full -> Overloaded for turns equal to the character level (ApplyStatus duration is in seconds, 6 per turn)',
+               'PROC', 'PROC_ARCANA_Heartsong_Overload_Set((CHARACTER)_Heartsong, (INTEGER)_New, (INTEGER)_Max, (INTEGER)_Lvl)', 'AND', '_New >= _Max',
+               'AND', 'IntegerProduct(_Lvl, 6, _Secs)', 'AND', 'IntegerToReal(_Secs, _Dur)')),
         'THEN', 'DB_ARCANA_Heartsong_Overload(_Heartsong, _Max);', 'DB_ARCANA_Heartsong_OverloadFull(_Heartsong);',
         'RemoveStatus(_Heartsong, "HEARTSONG_OVERLOAD", _Heartsong);', 'ApplyStatus(_Heartsong, "HEARTSONG_OVERLOAD_FULL", _Dur, 1, _Heartsong);', '',
         '// R31: the meter shows the percentage of its maximum (1-99), as the PERCENT mode of ARCANA_Aspect_Common',
@@ -1164,7 +1230,7 @@ sub build_heartstring {
         DescriptionParams => "DealDamage($dmg,Psychic)",
         TooltipDamageList => "DealDamage($dmg,Psychic)", TooltipAttackSave => 'Wisdom',
         @CAST, PreviewCursor => 'Cast', CastTextEvent => 'Cast',
-        CycleConditions => 'Enemy() and not Dead()', UseCosts => 'ActionPoint:1',
+        CycleConditions => 'Enemy() and not Dead()', UseCosts => (at(5) ? 'BonusActionPoint:1' : 'ActionPoint:1'),   # R88: a bonus action (the Owner's Toolkit edit)
         VerbalIntent => 'Damage', SpellStyleGroup => 'Class',
         SpellFlags => 'IsSpell;HasVerbalComponent;HasSomaticComponent;IsHarmful', DamageType => 'Psychic');
 }

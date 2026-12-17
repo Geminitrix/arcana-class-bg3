@@ -9,7 +9,7 @@ sub none { my ($name, @bad) = @_; is_deeply(\@bad, [], $name) }
 sub block { my ($p, $id) = @_; my ($b) = $p =~ /(^new entry "\Q$id\E"\n.*?)\n\n/ms; $b // '' }
 
 my %goals = Awake::goals();
-is_deeply($goals{TEMPERANCE}, [3, 6, 15], 'goals read from the live ARCANA_Aspect_Common rows (Temperance)');
+is_deeply($goals{TEMPERANCE}, [3, 5, 8], 'goals read from the live ARCANA_Aspect_Common rows (Temperance; ARC-0046 N1: 3 / 5 / 8)');
 is_deeply($goals{FOOL}, [3, 5, 8], 'goals: Fool');
 is_deeply($goals{STAR}, [3, 5, 8], 'goals: Star (marks answered, ARC-0025)');
 
@@ -33,8 +33,8 @@ is($lt{AW_ASPECT_PROGRESS_HIGHPRIESTESS_I_DESC}, 'Stacks of Doubt left to apply 
 # ARC-0046 (R75, R80): the Heartsong on the Windborn model
 ok($Awake::A{TEMPERANCE}{model}, 'Temperance: the Windborn model (its passive belongs to gen_emotion_alchemy)');
 is($Awake::A{TEMPERANCE}{tiers}[2], 'The Golden Ewer', 'Temperance: Tier III is The Golden Ewer');
-is($lt{AW_ASPECT_PROGRESS_TEMPERANCE_I_DESC}, 'Reactions left to cause to awaken <LSTag Type="Status" Tooltip="RESONANCE">Resonance</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TwoCups">The Two Cups</LSTag>.', 'Temperance: the progress text opens the tier and the card');
-is($lt{AW_ASPECT_PROGRESS_TEMPERANCE_III_DESC}, 'Reactions left to cause to awaken <LSTag Type="Status" Tooltip="THE_GOLDEN_EWER">The Golden Ewer</LSTag>.', 'N6: Temperance Tier III');
+is($lt{AW_ASPECT_PROGRESS_TEMPERANCE_I_DESC}, '<LSTag Type="Status" Tooltip="HEARTSONG_TERM_REACTION">Reactions</LSTag> left to cause to awaken <LSTag Type="Status" Tooltip="RESONANCE">Resonance</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TwoCups">The Two Cups</LSTag>.', 'Temperance: the progress text opens the tier and the card');
+is($lt{AW_ASPECT_PROGRESS_TEMPERANCE_III_DESC}, '<LSTag Type="Status" Tooltip="HEARTSONG_TERM_REACTION">Reactions</LSTag> left to cause to awaken <LSTag Type="Status" Tooltip="THE_GOLDEN_EWER">The Golden Ewer</LSTag>.', 'N6: Temperance Tier III');
 like(block($p, 'ASPECT_PROGRESS_TEMPERANCE_II'), qr/^data "Icon" "Action_Mag_SpellSlotRestoration"$/m, 'Temperance: the Awakening icon');
 like($lt{AW_ASPECT_PROGRESS_STAR_II_DESC}, qr/^Answers left to awaken <LSTag Type="Status" Tooltip="STARFALL">Starfall<\/LSTag>\./, 'text: Star in answers (the Windborn model)');
 is($lt{AW_ASPECT_PROGRESS_DEATH_III_DESC}, 'Hit points left to lose to awaken the Aspect of Sorrow.', 'text: Death in hit points');

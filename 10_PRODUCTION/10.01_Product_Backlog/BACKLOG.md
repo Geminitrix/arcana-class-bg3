@@ -1,6 +1,6 @@
 # Backlog
 
-*Generated 2026-12-15 by `82_Automation/update_board.pl` — do not edit; change the tickets.*
+*Generated 2026-12-17 by `82_Automation/update_board.pl` — do not edit; change the tickets.*
 
 | Ticket | Title | Type | Owner | Priority | Value/Effort | Status | Impl. | Sprint |
 |---|---|---|---|---|---|---|---|---|

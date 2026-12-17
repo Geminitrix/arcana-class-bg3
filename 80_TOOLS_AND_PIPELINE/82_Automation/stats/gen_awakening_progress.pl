@@ -40,7 +40,7 @@ our %A = (
     # ARC-0046 (R75, R80): the Windborn model; gen_emotion_alchemy.pl writes the passive and the named statuses
     TEMPERANCE => { passive => 'Temperance', aspect => 'Empathy', icon => 'Action_Mag_SpellSlotRestoration', mode => 'COUNT',
         tiers => ['Resonance', 'Harmony', 'The Golden Ewer'], model => 1,
-        progress => [map { "Reactions left to cause to awaken $_." }
+        progress => [map { q{<LSTag Type="Status" Tooltip="HEARTSONG_TERM_REACTION">Reactions</LSTag> left to cause to awaken } . "$_." }   # R89: the glossary tag
             '<LSTag Type="Status" Tooltip="RESONANCE">Resonance</LSTag> and <LSTag Type="Spell" Tooltip="Shout_Arcana_Created_Spell_Aspect_TwoCups">The Two Cups</LSTag>',
             '<LSTag Type="Status" Tooltip="HARMONY">Harmony</LSTag>',
             '<LSTag Type="Status" Tooltip="THE_GOLDEN_EWER">The Golden Ewer</LSTag>'],

@@ -2,7 +2,7 @@
 id: 21.04/Heartsong/DESIGN
 owner: Lead Class Designer
 state: R1–R69 in the game (R1–R48 built and tested in ARC-0002; R49–R68 built by ARC-0017 stages 1–4, 2026-10-16, never played — QA retired); R70–R83 approved 2026-12-15 (ARC-0046 standards pass), build pending. The game today: 05.02/Heartsong.md
-reviewed: 2026-10-16 ARC-0014 — rewritten with R49–R68 and the documentation fixes of SG13; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-15 ARC-0046 — standards pass (R70–R83): level map v2 (growth at 4 and 8, Emotional Contagion at 10), UI passives that announce each arrival, Awakening 3 / 5 / 8 in the §7.1 model with Tier III *The Golden Ewer*, one Osiris goal per feature, `CompassionTrust` → `Inner`; checked against the game files (51); 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change)
+reviewed: 2026-10-16 ARC-0014 — rewritten with R49–R68 and the documentation fixes of SG13; 2026-10-16 ARC-0021 — display name *Heartsong* (R69); 2026-12-15 ARC-0046 — standards pass (R70–R83): level map v2 (growth at 4 and 8, Emotional Contagion at 10), UI passives that announce each arrival, Awakening 3 / 5 / 8 in the §7.1 model with Tier III *The Golden Ewer*, one Osiris goal per feature, `CompassionTrust` → `Inner`; checked against the game files (51); 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-17 ARC-0046 — R86–R89, the Owner's playtest: Overloaded level + 1 turns, Joy's contagion on its bearer, the Toolkit edits kept, the glossary statuses and tags
 ---
 
 # The Heartsong — XIV · Temperance · Aspect of Empathy
@@ -249,7 +249,7 @@ R67, R83 — the game today: 5 and 9): marked ▲.
 
 | Peak | | What the creature does |
 |---|---|---|
-| **Joy** | A | **Contagious:** it and its allies near it gain Advantage on their next attack (R28) |
+| **Joy** | A | **Contagious:** it and its allies near it gain Advantage on their next attack (R28; the Joyful creature gets it through `OnApplyFunctors`, the allies through the aura — R87, **ARC-0046**; the game today: only the allies) |
 | **Trust** | A | **Shoulder to shoulder:** when an ally near it is hit by an attack, it can use its reaction to share the blow — the ally is Resistant to it, and it takes the same damage (R27) |
 | **Anticipation** | A | **On guard:** when an enemy enters its reach, it can use its reaction to attack first; lasts until your next turn (R28) |
 | **Fear** | I | **Frozen with fear:** can't move; Disadvantage on Ability Checks and Attack Rolls (vanilla Frightened boosts and group) |
@@ -357,8 +357,10 @@ one hover away on the feeling's own status.
 
 ### 6.1 *Overloaded* (R51, R52, R67)
 
-When the meter is full the Heartsong becomes ***Overloaded*** — a variant of vanilla *Mental Fatigue* — for turns equal
-to their **character level**:
+When the meter is full the Heartsong becomes ***Overloaded*** — a variant of vanilla *Mental Fatigue* — for as many of
+their own turns as their **character level** (R86: it is applied for the level + 1 turns, because it starts during their
+own turn and a status loses a turn at their next turn start; the tooltip says how long it lasts) **(ARC-0046** — the game
+today: the level in turns, which left level 1 no turn to cast Emotional Overload**)**:
 
 - a flat penalty to **Intelligence, Wisdom and Charisma** saving throws (`FEAT_Heartsong_Overload`: three bands, from
   levels 1, 4 and 8 — R83; the game today: 1, 5, 9), not multiplied by duration, no discharge;
@@ -373,7 +375,7 @@ It ends only when its turns run out, when Emotional Overload transfers it, or wh
 
 The key feature that ties the mechanic together: everything the Heartsong felt, poured into the enemy.
 
-**Bonus Action · not a spell (works whatever the Heartsong's state) · only while *Overloaded* · the full meter is its
+**Bonus Action · a spell (`IsSpell`, R88 — the Owner's Toolkit edit) · only while *Overloaded* · the full meter is its
 cost.** Icon: `Spell_IntellectDevourer_SynapticDischarge`. The target makes a **Wisdom** save, and loses **every feeling**
 it carries either way:
 
@@ -395,7 +397,7 @@ passive (R81, R83) **(ARC-0046)**:
 |---|---|---|
 | **I** | 1–4 (slots 1–2) | One enemy within 18 m |
 | **II** | 5–8 (slots 3–4) | Two enemies |
-| **III** | 9–12 (slots 5–6) | Every enemy within 9 m of a point within 18 m |
+| **III** | 9–12 (slots 5–6) | Every enemy within 3 m (slot 5) or 9 m (slot 6) of a point within 18 m (R88) |
 
 ---
 
@@ -405,14 +407,14 @@ passive (R81, R83) **(ARC-0046)**:
 
 **One spell container, *Weave Surge*,** whose spells are named after the emotions — *Joy*, *Trust*, *Fear*, … — and
 grows as the Heartsong learns them (§10): one hotbar button instead of eight. Each emotion is a level-1 card (1 Thread)
-that gains one target per slot level through generated upcast variants (the container's variants list its children's,
-`gen_upcast_variants.pl` §1b). **PC deck:** the container and its emotions are one card (`CardDB.lua`); it holds **3
+that gains targets through generated upcast variants: **2 / 2 / 3 / 3 / 4** with slots 2–6 (R88 — the Owner's Toolkit
+edit; before, one more per slot level). The container's variants list its children's (`gen_upcast_variants.pl` §1b). **PC deck:** the container and its emotions are one card (`CardDB.lua`); it holds **3
 copies per emotion the Heartsong knows** (9 at level 1, up to 24 at level 5) — an exception to the deck's 3 copies per
 card, for this card only.
 
 ### 7.2 Heartstring — cantrip (level 1, R61)
 
-18 m, Wisdom save: Psychic damage that scales like vanilla cantrips (5 and 10), plus ‹1d4 Psychic› for **each feeling
+**Bonus Action** (R88), 18 m, Wisdom save: Psychic damage that scales like vanilla cantrips (5 and 10), plus ‹1d4 Psychic› for **each feeling
 the target carries**. The turn the Heartsong falls back on still advances the plan: keep feelings on the enemy.
 
 ### 7.3 Temper (level 2) — R4, R6, R49
@@ -613,10 +615,11 @@ and the English strings. Change the table, never the patches; then `gen_upcast_v
 | **Temper** (R49) | Applies the peak and a hidden replay marker, removes the mood; each peak's fade leaves the mood only `not HasStatus(<marker>)`, and removes the marker — **T2** (functor order inside `OnRemoveFunctors`; plan B: the marker clears at the start of the Heartsong's next turn) |
 | **Refund** (§4.4) | Osiris: a reaction status landing applies `HEARTSONG_REFUND_TECH`, guarded by `HEARTSONG_REFUND_USED` (once per turn). It moves to a goal of its own, `ARCANA_Heartsong_EmotionalAlchemy` (R76, OR-16) **(ARC-0046** — the game today: a region of `ARCANA_Heartsong_Overload`**)** |
 | **Osiris goals** (OR-16, R76) | One per feature, each with the OR-16 header, all generated by `gen_emotion_alchemy.pl`: `ARCANA_Heartsong_EmotionalAlchemy` (the refund), `ARCANA_Heartsong_Overload` (the meter, *Overloaded*, its rider, Mental Fatigue, the settle at combat end, the Tier III fill), `ARCANA_Heartsong_Grudge` (Anger, Rage), `ARCANA_Heartsong_SharedHeart`, and the Awakening's `ARCANA_Aspect_Temperance` |
-| **Overload meter** | Osiris counts peaks (+1) and reactions (+2) per Heartsong; percentage on `HEARTSONG_OVERLOAD`; full → *Overloaded* for the character level in turns; on combat end, half the meter and *Overloaded* removed (R53); Tier III waking → full (R56) |
+| **Overload meter** | Osiris counts peaks (+1) and reactions (+2) per Heartsong; percentage on `HEARTSONG_OVERLOAD`; full → *Overloaded* for the character level + 1 turns (R86; `IntegerSum` before the seconds); on combat end, half the meter and *Overloaded* removed (R53); Tier III waking → full (R56) |
 | ***Overloaded*** (R51) | A BOOST on the Heartsong: flat mental-save penalty and Psychic tick by level band; the Surge rider once per turn on an enemy that failed the save (Osiris on the Surge's landing, a per-turn guard like the refund's) |
-| **Emotional Overload** (R51, R66, R68, R82) | One spell, `Target_Arcana_Created_Spell_EmotionalOverload`, level 1, with upcast variants `_2`…`_6` whose own `AmountOfTargets` / `AreaRadius` set the rank: 1 target (slots 1–2), 2 targets (slots 3–4), `AreaRadius 9` (slots 5–6). Made free by the *Overload* passive's Boosts (`UnlockSpellVariant` + `ModifyUseCosts` to 0 on `ArcanaSpellSlot` and `SpellSlotsGroup` — Owner-tested: only the current slot's variant shows); requires `HEARTSONG_OVERLOAD_FULL`; Wisdom save; removes every `FEELING_*` with damage per feeling (half on a save); `IRRESISTIBLE_DANCE` 1 turn on a fail (2 at Tier III); `MAG_PSYCHIC_MENTAL_FATIGUE` + its duration technical status either way; Osiris ends *Overloaded* and empties the meter |
+| **Emotional Overload** (R51, R66, R68, R82) | One spell, `Target_Arcana_Created_Spell_EmotionalOverload`, level 1, with upcast variants `_2`…`_6` whose own `AmountOfTargets` / `AreaRadius` set the rank: 1 target (slots 1–2), 2 targets (slots 3–4), `AreaRadius 3` (slot 5) and `9` (slot 6), both with `AmountOfTargets ""` so the area is not cut to one target (R88). `IsSpell` (R88). Made free by the *Overload* passive's Boosts (`UnlockSpellVariant` + `ModifyUseCosts` to 0 on `ArcanaSpellSlot` and `SpellSlotsGroup` — Owner-tested: only the current slot's variant shows); requires `HEARTSONG_OVERLOAD_FULL`; Wisdom save; removes every `FEELING_*` with damage per feeling (half on a save); `IRRESISTIBLE_DANCE` 1 turn on a fail (2 at Tier III); `MAG_PSYCHIC_MENTAL_FATIGUE` + its duration technical status either way; Osiris ends *Overloaded* and empties the meter |
 | **Weave Surge** (R54, R55) | A spell container (Hemoplague pattern) whose children are the eight emotions; upcast variants per container level; `CardDB.lua` maps container + children to one card with 3 copies per emotion known |
+| **Glossary** (R89) **(ARC-0046)** | Four BOOST statuses `HEARTSONG_TERM_EMOTION` / `_MOOD` / `_REACTION` / `_FEELING`, tooltip holders nothing applies: name, a text built from the wheel tables (what the term is, its members), icon `Spell_Enchantment_CalmEmotions`, own StackId. `gen_emotion_alchemy.pl` tags the first mention of each term in every Heartsong description (`loca()` → `tag_terms`): the glossary statuses, *Weave Surge* (`Type="Spell"`, the container), *Overloaded*, *Mental Fatigue*, *Catharsis*; names and BG3's "its reaction" stay plain. `gen_awakening_progress.pl` tags "Reactions" in the Awakening Progress texts |
 | **Anger's and Rage's grudge** | Osiris (`ARCANA_Heartsong_Grudge`) remembers who last hurt each creature during the fight (R26) |
 | **Shared Heart** | `SHARED_HEART` on the linked creatures; Joy peak on cast (R58); Osiris (`ARCANA_Heartsong_SharedHeart`) copies **helpful** feelings to the others, counted once (R19, R46, R57), and heals them on a Catharsis (R44) |
 | **Ready: Compassion** | Interrupt `Interrupt_Arcana_Inner_Reaction_Compassion` on an enemy's damage to an ally (Hellish Rebuke pattern); it casts the helper `Target_Arcana_Inner_Spell_CompassionTrust` (R77 — the game today: `…_Created_Spell_CompassionTrust`), whose Trust lands as a plain peak when the reaction would be hindering (R57) |

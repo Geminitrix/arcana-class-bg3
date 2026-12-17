@@ -2,7 +2,7 @@
 id: 26.01/Heartsong
 owner: Balance Designer
 source: 21.04/Heartsong/DECISIONS.md (R1–R48), DESIGN.md §4.4, §6, §7, §9
-reviewed: 2026-10-16 ARC-0014 — R49–R68 (design, build pending) added below; 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — bands 1/4/8 (R83); refund in its own goal (R76), same economy; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-15 ARC-0046 — R85 (Awe does not stack), nothing here to change
+reviewed: 2026-10-16 ARC-0014 — R49–R68 (design, build pending) added below; 2026-10-16 ARC-0021 — display name checked, no change; 2026-12-09 ARC-0038 — subclass names (DECISIONS reworded by the rename, no new decision) checked, no change; 2026-12-15 ARC-0046 — bands 1/4/8 (R83); refund in its own goal (R76), same economy; 2026-12-15 ARC-0046 — R83 note (the Owner confirmed the UI passives for the ranks), no change; 2026-12-15 ARC-0046 — R84 (Design and Narrative gates passed, ids of DESIGN §13.3 approved), no change; 2026-12-15 ARC-0046 — stage 0 outputs in 55/_wip (the generator, no design change); 2026-12-15 ARC-0046 — stage 1 applied (the generator keeps four Toolkit edits; no design change); 2026-12-15 ARC-0046 — R85 (Awe does not stack), nothing here to change; 2026-12-17 ARC-0046 — R88 Heartstring in the bonus action row
 ---
 
 # 26.01 · Resource audit — The Heartsong
@@ -40,5 +40,5 @@ reviewed: 2026-10-16 ARC-0014 — R49–R68 (design, build pending) added below;
 
 | Slot (after the build) | Users | Conflict |
 |---|---|---|
-| Bonus Action | Temper (2+), Emotional Overload (1+, only while *Overloaded*) | Rarely the same turn; acceptable |
+| Bonus Action | Temper (2+), Emotional Overload (1+, only while *Overloaded*), Heartstring (1+, R88 — ARC-0046) | Heartstring now competes with Temper and Emotional Overload, and leaves the action free for a Surge: a cantrip and a Surge in one turn (R88; watch in `22.05`) |
 | Reaction | Ready: Compassion (10+) | Competes with vanilla reactions |
